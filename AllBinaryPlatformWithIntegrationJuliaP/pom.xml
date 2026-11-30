@@ -38,16 +38,16 @@
 <!--        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEBasePlatformJavaLibraryJuliaM</module>-->
         <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEPlatformJavaLibraryJuliaM</module>
         
-        <!--<module>../j2me/FullScreenJavaLibraryJuliaM</module>-->
+        <module>../j2me/FullScreenJavaLibraryJuliaM</module>
 
-        <!--<module>../j2me/SWTToJ2MELibraryJuliaM</module>-->
+        <module>../j2me/SWTToJ2MELibraryJuliaM</module>
         
         <module>../j2me/media/graphics/ImageCacheOpenGLESJavaLibraryJuliaM</module>
         <module>../graphics/opengl/Min3dForNullJavaLibraryJuliaM</module>
         <module>../graphics/opengl/OpenGLESFileConfigurationJavaLibraryJuliaM</module>
         <module>../graphics/opengl/OpenGLESJavaLibraryJuliaM</module>
         <module>../j2me/media/graphics/animation/vector/SVGToAllBinaryJavaLibraryJuliaM</module>
-        <!--<module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryJuliaM</module>-->
+        <module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryJuliaM</module>
 
         <module>../j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryJuliaM</module>        
         <module>../j2me/media/graphics/geography/map/GeographicMapLibraryJuliaM</module>
