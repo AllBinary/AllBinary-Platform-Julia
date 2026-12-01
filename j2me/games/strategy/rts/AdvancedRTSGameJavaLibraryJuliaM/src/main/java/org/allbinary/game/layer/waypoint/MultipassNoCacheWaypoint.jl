@@ -1,184 +1,172 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+# extends WaypointBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct MultipassNoCacheWaypoint <: JObject
+    logUtil::Any
+    ownerLayer::Any
+    MultipassNoCacheWaypoint() = new()
+end
 
-from org.allbinary.game.layer.building.event.BuildingEventListenerInterface import BuildingEventListenerInterface
-from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
 
-
-class MultipassNoCacheWaypoint(WaypointBase, BuildingEventListenerInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.ownerLayer: PathFindingLayerInterface = None
+function initFieldsMultipassNoCacheWaypoint(this::MultipassNoCacheWaypoint)
+    this.logUtil = nothing
+    this.ownerLayer = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
     
+    nothing
+end
 
-    def __init__(self, ownerLayer: PathFindingLayerInterface, sound: Sound) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.media.audio.Sound import Sound
-        super().__init__(sound)
-        self._init_fields()
-        self.ownerLayer = ownerLayer
-    
 
-    # throws Exception
-    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager: AllBinaryGameLayerManager) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        super().setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-    
+function initMultipassNoCacheWaypoint(this::MultipassNoCacheWaypoint, ownerLayer, sound)
+        initWaypointBase(this, sound)
+        initFieldsMultipassNoCacheWaypoint(this)
+        this.ownerLayer = ownerLayer
+        nothing
+end
 
-    def releaseCachedPaths(self) -> None:
-        pass
-    
+function newMultipassNoCacheWaypoint(ownerLayer, sound)
+    this = MultipassNoCacheWaypoint()
+    initMultipassNoCacheWaypoint(this, ownerLayer, sound)
+    this
+end
 
-    # throws Exception
-    def getPathFindingInfo(self, geographicMapCellPosition: GeographicMapCellPosition) -> PathFindingInfo:
-        from org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory import PathFindingInfoFactory
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        from org.allbinary.media.graphics.geography.map.racetrack.CustomMapGenerator import CustomMapGenerator
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap import RaceTrackGeographicMap
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-        startGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPosition
-        endGeographicMapCellPosition: GeographicMapCellPosition = self.getEndGeographicMapCellPosition(startGeographicMapCellPosition)
-        if endGeographicMapCellPosition is None:
-            return PathFindingInfo.NULL_PATH_FINDING_INFO
-        if startGeographicMapCellPosition == endGeographicMapCellPosition:
-            if self.ownerLayer.shouldHandleStartSameAsEnd():
-                return PathFindingInfo.NULL_PATH_FINDING_INFO
-            else:
-                raise Exception("Start should not be End: " + str(endGeographicMapCellPosition))
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = self.allBinaryGameLayerManagerP
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        raceTrackGeographicMap: RaceTrackGeographicMap = geographicMapInterface
-        raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory = raceTrackGeographicMap.getGeographicMapCellTypeFactory()
-        customMapGenerator: CustomMapGenerator = raceTrackGeographicMap.getCustomMapGenerator()
-        customMapGenerator.copyMapIntoCustomMap()
-        customMapArray: list[list[int]] = customMapGenerator.getCustomMapArray()
-        customMapArray[startGeographicMapCellPosition.getRow()][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType()
-        customMapArray[endGeographicMapCellPosition.getRow()][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType()
-        pathFindingInfo: PathFindingInfo = PathFindingInfoFactory.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray)
+
+function setAllBinaryGameLayerManager(this::MultipassNoCacheWaypoint, allBinaryGameLayerManager)
+        AllBinary.setAllBinaryGameLayerManager(this, allBinaryGameLayerManager)
+        nothing
+end
+
+
+function releaseCachedPaths(this::MultipassNoCacheWaypoint)
+        nothing
+        nothing
+end
+
+
+function getPathFindingInfo(this::MultipassNoCacheWaypoint, geographicMapCellPosition)
+        local startGeographicMapCellPosition = geographicMapCellPosition
+        local endGeographicMapCellPosition = AllBinary.getEndGeographicMapCellPosition(this, startGeographicMapCellPosition)
+        if endGeographicMapCellPosition === nothing
+            return staticGet_NULL_PATH_FINDING_INFO(PathFindingInfo)
+        end
+        if startGeographicMapCellPosition === endGeographicMapCellPosition
+            if AllBinary.shouldHandleStartSameAsEnd(this.ownerLayer)
+                return staticGet_NULL_PATH_FINDING_INFO(PathFindingInfo)
+            else
+                throw(jNewException("Exception", jstr("Start should not be End: ") * jstr(endGeographicMapCellPosition)))
+            end
+        end
+        local geographicMapCompositeInterface = (this.allBinaryGameLayerManagerP)
+        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+        local raceTrackGeographicMap = (geographicMapInterface)
+        local raceTrackGeographicMapCellTypeFactory = AllBinary.getGeographicMapCellTypeFactory(raceTrackGeographicMap)
+        local customMapGenerator = (AllBinary.getCustomMapGenerator(raceTrackGeographicMap))
+        AllBinary.copyMapIntoCustomMap(customMapGenerator)
+        local customMapArray = AllBinary.getCustomMapArray(customMapGenerator)
+        customMapArray[AllBinary.getRow(startGeographicMapCellPosition) + 1][AllBinary.getColumn(startGeographicMapCellPosition) + 1] = AllBinary.getStartType(raceTrackGeographicMapCellTypeFactory)
+        customMapArray[AllBinary.getRow(endGeographicMapCellPosition) + 1][AllBinary.getColumn(endGeographicMapCellPosition) + 1] = AllBinary.getEndType(raceTrackGeographicMapCellTypeFactory)
+        local pathFindingInfo = AllBinary.getInstancePathFindingInfo(AllBinary.getInstance(PathFindingInfoFactory), raceTrackGeographicMap, customMapArray)
         return pathFindingInfo
-    
+end
 
-    # throws Exception
-    def getPathsList(self, geographicMapCellPosition: GeographicMapCellPosition, pathFindingInfo: PathFindingInfo, multipassState: MultipassState) -> BasicArrayList:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        from org.allbinary.media.graphics.geography.pathfinding.MultipassState import MultipassState
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-        from org.allbinary.media.graphics.geography.pathfinding.PathGenerator import PathGenerator
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        try:
-            if pathFindingInfo is None:
-                self.logUtil.putF("pathFindingInfo: " + str(pathFindingInfo), self, "getPathsList")
-                return BasicArrayListUtil.getInstance().getImmutableInstance()
-            geographicMapCompositeInterface: GeographicMapCompositeInterface = self.allBinaryGameLayerManagerP
-            geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-            list_: BasicArrayList = PathGenerator.getInstance().createN(geographicMapInterface, pathFindingInfo, 2, multipassState)
-            if list_ is not None and list_ != BasicArrayListUtil.getInstance().getImmutableInstance():
-                if list_.size() < 1:
-                    raise Exception("Path may have been cleared by clearing caching")
-                return list_
-            return BasicArrayListUtil.getInstance().getImmutableInstance()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, "getPathsList", e)
-            return BasicArrayListUtil.getInstance().getImmutableInstance()
-    
 
-    # throws Exception
-    def getEndGeographicMapCellPosition(self, startGeographicMapCellPosition: GeographicMapCellPosition) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        endList: BasicArrayList = self.ownerLayer.getEndGeographicMapCellPositionList()
-        endGeographicMapCellPosition: GeographicMapCellPosition = BasicArrayListUtil.getInstance().getRandom(endList)
-        if startGeographicMapCellPosition == endGeographicMapCellPosition:
-            for index in range(endList.size() - 1, 0 - 1, -1):
-                endGeographicMapCellPosition = endList.get(index)
-                if startGeographicMapCellPosition != endGeographicMapCellPosition:
+function getPathsList(this::MultipassNoCacheWaypoint, geographicMapCellPosition, pathFindingInfo, multipassState)
+        try
+            if pathFindingInfo === nothing
+                AllBinary.putF(this.logUtil, jstr("pathFindingInfo: ") * jstr(pathFindingInfo), this, "getPathsList")
+                return AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
+            end
+            local geographicMapCompositeInterface = (this.allBinaryGameLayerManagerP)
+            local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+            local list = AllBinary.createN(AllBinary.getInstance(PathGenerator), geographicMapInterface, pathFindingInfo, Int32(2), multipassState)
+            if list !== nothing && list !== AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
+                if AllBinary.size(list) < Int32(1)
+                    throw(jNewException("Exception", "Path may have been cleared by clearing caching"))
+                end
+                return list
+            end
+            return AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
+        catch e
+            local commonStrings = AllBinary.getInstance(CommonStrings)
+            AllBinary.put(this.logUtil, commonStrings.EXCEPTION, this, "getPathsList", e)
+            return AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
+        end
+end
+
+
+function getEndGeographicMapCellPosition(this::MultipassNoCacheWaypoint, startGeographicMapCellPosition)
+        local endList = AllBinary.getEndGeographicMapCellPositionList(this.ownerLayer)
+        local endGeographicMapCellPosition = (AllBinary.getRandom(AllBinary.getInstance(BasicArrayListUtil), endList))
+        if startGeographicMapCellPosition === endGeographicMapCellPosition
+            let
+                local index::Int32 = AllBinary.size(endList) - Int32(1)
+                while index >= Int32(0)
+                try
+                endGeographicMapCellPosition = (AllBinary.get(endList, index))
+                if startGeographicMapCellPosition !== endGeographicMapCellPosition
                     break
+                end
+                finally
+                    index -= Int32(1)
+                end
+                end
+            end
+        end
         return endGeographicMapCellPosition
-    
+end
 
-    def onEvent(self, eventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventStrings import EventStrings
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
-    
 
-    # throws Exception
-    def onBuildingEvent(self, event: RTSLayerEvent) -> None:
-        from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-        pass
-    
+function onEvent(this::MultipassNoCacheWaypoint, eventObject)
+        AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
+        nothing
+end
 
-    def reset(self) -> None:
-        self.getConnectedWaypointList().clear()
-    
 
-    # throws Exception
-    def visit(self, unitLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.game.layer.unit.UnitWaypointBehavior import UnitWaypointBehavior
-        if unitLayer.getGroupInterface()[0] != self.ownerLayer.getGroupInterface()[0]:
+function onBuildingEvent(this::MultipassNoCacheWaypoint, event)
+        nothing
+        nothing
+end
+
+
+function reset(this::MultipassNoCacheWaypoint)
+        AllBinary.clear(AllBinary.getConnectedWaypointList(this))
+        nothing
+end
+
+
+function visit(this::MultipassNoCacheWaypoint, unitLayer)
+        if AllBinary.getGroupInterface(unitLayer)[Int32(0) + 1] != AllBinary.getGroupInterface(this.ownerLayer)[Int32(0) + 1]
             return
-        size: int = self.getConnectedWaypointList().size()
-        if size > 0:
-            unitWaypointBehavior: UnitWaypointBehavior = unitLayer.getWaypointBehavior()
-            while self.getConnectedWaypointList().size() > 0:
-                rtsLayer: CollidableDestroyableDamageableLayer = self.getConnectedWaypointList().get(0)
-                if rtsLayer.isDestroyed():
-                    self.getConnectedWaypointList().remove(rtsLayer)
-                else:
-                    unitLayer.handleCost(self.ownerLayer)
-                    unitWaypointBehavior.insertWaypoint(0, rtsLayer)
+        end
+        local size::Int32 = AllBinary.size(AllBinary.getConnectedWaypointList(this))
+        if size > Int32(0)
+            local unitWaypointBehavior = (AllBinary.getWaypointBehavior(unitLayer))
+            while AllBinary.size(AllBinary.getConnectedWaypointList(this)) > Int32(0)
+                local rtsLayer = (AllBinary.get(AllBinary.getConnectedWaypointList(this), Int32(0)))
+                if AllBinary.isDestroyed(rtsLayer)
+                    AllBinary.remove(AllBinary.getConnectedWaypointList(this), rtsLayer)
+                else
+                    AllBinary.handleCost(unitLayer, this.ownerLayer)
+                    AllBinary.insertWaypoint(unitWaypointBehavior, Int32(0), rtsLayer)
                     break
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.game.layer.unit.UnitWaypointBehavior import UnitWaypointBehavior
-# from org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory import PathFindingInfoFactory
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.util.event.EventStrings import EventStrings
-# from org.allbinary.media.audio.Sound import Sound
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-# from org.allbinary.media.graphics.geography.map.racetrack.CustomMapGenerator import CustomMapGenerator
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap import RaceTrackGeographicMap
-# from org.allbinary.media.graphics.geography.pathfinding.MultipassState import MultipassState
-# from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-# from org.allbinary.media.graphics.geography.pathfinding.PathGenerator import PathGenerator
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-
+                end
+            end
+        end
+        nothing
+end
 

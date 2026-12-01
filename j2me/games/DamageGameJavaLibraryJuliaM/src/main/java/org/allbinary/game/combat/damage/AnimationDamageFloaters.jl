@@ -49,7 +49,7 @@ function initAnimationDamageFloaters(this::AnimationDamageFloaters, layerInterfa
         initFieldsAnimationDamageFloaters(this)
         this.animationInterfaceArray = animationInterfaceArray
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray)) - Int32(1)
+            local index::Int32 = jArrayLength(this.animationInterfaceArray) - Int32(1)
             while index >= Int32(0)
             try
             AllBinary.setFrame(this.animationInterfaceArray[index + 1], AllBinary.getSize(this.animationInterfaceArray[index + 1]) - Int32(1))
@@ -59,7 +59,7 @@ function initAnimationDamageFloaters(this::AnimationDamageFloaters, layerInterfa
             end
         end
         this.layerInterface = layerInterface
-        this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, Int32(Base.length(this.animationInterfaceArray)))
+        this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, jArrayLength(this.animationInterfaceArray))
         this.dx = dx
         this.dy = dy
         nothing
@@ -87,7 +87,7 @@ function paint(this::AnimationDamageFloaters, graphics)
             local y::Int32 = AllBinary.getY(viewPosition)
             let
                 local index::Int32 = Int32(0)
-                while index < Int32(Base.length(this.animationInterfaceArray))
+                while index < jArrayLength(this.animationInterfaceArray)
                 try
                 local animationInterface = this.animationInterfaceArray[index + 1]
                 if AllBinary.getFrame(animationInterface) < AllBinary.getAnimationSize(animationInterface) - Int32(1)

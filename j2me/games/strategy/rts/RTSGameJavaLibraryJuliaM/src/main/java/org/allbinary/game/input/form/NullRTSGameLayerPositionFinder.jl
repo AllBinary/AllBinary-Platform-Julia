@@ -1,50 +1,63 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
 
-from __future__ import annotations
+mutable struct NullRTSGameLayerPositionFinder <: JObject
+    NullRTSGameLayerPositionFinder() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.input.LayerPositionFinderInterface import LayerPositionFinderInterface
+const NullRTSGameLayerPositionFinder_instanceValue = Ref{Any}(nothing)
+const NullRTSGameLayerPositionFinder_instanceSet = Ref(false)
+function staticGet_instance(::Type{NullRTSGameLayerPositionFinder})
+    if !NullRTSGameLayerPositionFinder_instanceSet[]
+        NullRTSGameLayerPositionFinder_instanceSet[] = true
+        NullRTSGameLayerPositionFinder_instanceValue[] = newNullRTSGameLayerPositionFinder()
+    end
+    NullRTSGameLayerPositionFinder_instanceValue[]
+end
+function staticSet_instance(::Type{NullRTSGameLayerPositionFinder}, value)
+    NullRTSGameLayerPositionFinder_instanceSet[] = true
+    NullRTSGameLayerPositionFinder_instanceValue[] = value
+end
+
+function initFieldsNullRTSGameLayerPositionFinder(this::NullRTSGameLayerPositionFinder)
+    nothing
+end
 
 
-class NullRTSGameLayerPositionFinder(LayerPositionFinderInterface):
-    instance: NullRTSGameLayerPositionFinder = None
-    
+function getInstance(::Type{NullRTSGameLayerPositionFinder})
+        return staticGet_instance(NullRTSGameLayerPositionFinder)
+end
 
-    @staticmethod
-    def getInstance() -> NullRTSGameLayerPositionFinder:
-        return NullRTSGameLayerPositionFinder.instance
-    
 
-    def __init__(self) -> None:
-        pass
-    
+function initNullRTSGameLayerPositionFinder(this::NullRTSGameLayerPositionFinder)
+        initFieldsNullRTSGameLayerPositionFinder(this)
+        nothing
+        nothing
+end
 
-    def getLayerInterface(self, geographicMapCellPosition: GeographicMapCellPosition) -> AllBinaryLayer:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-        layerInterface: AllBinaryLayer = DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
+function newNullRTSGameLayerPositionFinder()
+    this = NullRTSGameLayerPositionFinder()
+    initNullRTSGameLayerPositionFinder(this)
+    this
+end
+
+
+function getLayerInterface(this::NullRTSGameLayerPositionFinder, geographicMapCellPosition)
+        local layerInterface = AllBinary.getLayerInterface(AllBinary.getInstance(DropCellPositionHistory), geographicMapCellPosition)
         return layerInterface
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-
-
-def _NullRTSGameLayerPositionFinder_instance() -> object:
-    return NullRTSGameLayerPositionFinder()
-
-lazy_static(NullRTSGameLayerPositionFinder, "instance", _NullRTSGameLayerPositionFinder_instance)
+end
 

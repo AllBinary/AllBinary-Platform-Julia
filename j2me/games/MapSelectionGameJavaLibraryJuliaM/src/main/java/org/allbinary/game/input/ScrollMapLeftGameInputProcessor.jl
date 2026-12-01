@@ -1,36 +1,45 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+# extends ScrollMapGameInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct ScrollMapLeftGameInputProcessor <: JObject
+    ScrollMapLeftGameInputProcessor() = new()
+end
 
-from org.allbinary.game.input.ScrollMapGameInputProcessor import ScrollMapGameInputProcessor
+
+function initFieldsScrollMapLeftGameInputProcessor(this::ScrollMapLeftGameInputProcessor)
+    nothing
+end
 
 
-class ScrollMapLeftGameInputProcessor(ScrollMapGameInputProcessor):
-    
+function initScrollMapLeftGameInputProcessor(this::ScrollMapLeftGameInputProcessor, scrollMapPlayerGameInput)
+        initScrollMapGameInputProcessor(this, scrollMapPlayerGameInput)
+        nothing
+end
 
-    def __init__(self, scrollMapPlayerGameInput: ScrollMapPlayerGameInput) -> None:
-        super().__init__(scrollMapPlayerGameInput)
-    
+function newScrollMapLeftGameInputProcessor(scrollMapPlayerGameInput)
+    this = ScrollMapLeftGameInputProcessor()
+    initScrollMapLeftGameInputProcessor(this, scrollMapPlayerGameInput)
+    this
+end
 
-    # throws Exception
-    def processEvent(self, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) -> None:
-        from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        self.scrollMapPlayerGameInput.left()
-# from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
 
+function processEvent(this::ScrollMapLeftGameInputProcessor, allbinaryLayerManager, gameKeyEvent)
+        AllBinary.left(this.scrollMapPlayerGameInput)
+        nothing
+end
 

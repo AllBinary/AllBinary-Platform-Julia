@@ -1,59 +1,69 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends WaypointPathRunnableBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct WaypointPathRunnable <: JObject
+    logUtil::Any
+    WaypointPathRunnable() = new()
+end
 
-import time
-import threading
-from org.allbinary.game.layer.WaypointPathRunnableBase import WaypointPathRunnableBase
+
+function initFieldsWaypointPathRunnable(this::WaypointPathRunnable)
+    this.logUtil = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    nothing
+end
 
 
-class WaypointPathRunnable(WaypointPathRunnableBase):
+function initWaypointPathRunnable(this::WaypointPathRunnable)
+        initWaypointPathRunnableBase(this)
+        initFieldsWaypointPathRunnable(this)
+        nothing
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+function newWaypointPathRunnable()
+    this = WaypointPathRunnable()
+    initWaypointPathRunnable(this)
+    this
+end
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
 
-    def run(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        try:
-            self.pathFindingLayer.getWaypointRunnableLogHelper().start(self.pathFindingLayer)
-            waypointBehavior: WaypointBehaviorBase = self.pathFindingLayer.getWaypointBehavior()
-            geographicMapCellPosition: GeographicMapCellPosition = self.pathFindingLayer.getCurrentGeographicMapCellPosition()
-            if geographicMapCellPosition is None:
-                raise Exception("Should never be running here")
-            waypointBehavior.setWaypointPathsList(self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsListRunnable(geographicMapCellPosition))
-            self.pathFindingLayer.getWaypointRunnableLogHelper().end(self.pathFindingLayer)
-            time.sleep((15 + (self.priorityP * 2)) / 1000)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-            self.setRunning(False)
-    
+function run(this::WaypointPathRunnable)
+        try
+            AllBinary.start(AllBinary.getWaypointRunnableLogHelper(this.pathFindingLayer), this.pathFindingLayer)
+            local waypointBehavior = AllBinary.getWaypointBehavior(this.pathFindingLayer)
+            local geographicMapCellPosition = AllBinary.getCurrentGeographicMapCellPosition(this.pathFindingLayer)
+            if geographicMapCellPosition === nothing
+                throw(jNewException("Exception", "Should never be running here"))
+            end
+            AllBinary.setWaypointPathsList(waypointBehavior, AllBinary.getPathsListRunnable(AllBinary.getWaypoint(AllBinary.getWaypointBehavior(this.targetPathFindingLayer)), geographicMapCellPosition))
+            AllBinary.end_(AllBinary.getWaypointRunnableLogHelper(this.pathFindingLayer), this.pathFindingLayer)
+            AllBinary.sleep(Thread, Int64(15) + (this.priorityP * Int32(2)))
+        catch e
+            local commonStrings = AllBinary.getInstance(CommonStrings)
+            AllBinary.put(this.logUtil, commonStrings.EXCEPTION, this, commonStrings.RUN, e)
+            AllBinary.setRunning(this, false)
+        end
+        nothing
+end
 
-    def isDone(self) -> bool:
-        return True
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
 
+function isDone(this::WaypointPathRunnable)
+        return true
+end
 

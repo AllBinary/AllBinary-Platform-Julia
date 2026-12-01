@@ -1,79 +1,103 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+# extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct GeographicMapEventHandler <: JObject
+    list::Any
+    GeographicMapEventHandler() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
+const GeographicMapEventHandler_instanceValue = Ref{Any}(nothing)
+const GeographicMapEventHandler_instanceSet = Ref(false)
+function staticGet_instance(::Type{GeographicMapEventHandler})
+    if !GeographicMapEventHandler_instanceSet[]
+        GeographicMapEventHandler_instanceSet[] = true
+        GeographicMapEventHandler_instanceValue[] = newGeographicMapEventHandler()
+    end
+    GeographicMapEventHandler_instanceValue[]
+end
+function staticSet_instance(::Type{GeographicMapEventHandler}, value)
+    GeographicMapEventHandler_instanceSet[] = true
+    GeographicMapEventHandler_instanceValue[] = value
+end
 
-
-class GeographicMapEventHandler(BasicEventHandler):
-    instance: GeographicMapEventHandler = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.list_: BasicArrayList = BasicArrayListD()
-    
-
-    @staticmethod
-    def getInstance() -> GeographicMapEventHandler:
-        return GeographicMapEventHandler.instance
-    
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
-
-    def addListener(self, gameLayer: AllBinaryGameLayer) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayer import AllBinaryGameLayer
-        if not self.list_.contains(gameLayer):
-            self.list_.add(gameLayer)
-    
-
-    def removeAllListeners(self) -> None:
-        self.list_.clear()
-        super().removeAllListeners()
-    
-
-    def removeListener(self, eventListenerInterface: EventListenerInterface) -> None:
-        from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-        self.list_.remove(eventListenerInterface)
-        super().removeListener(eventListenerInterface)
-    
-
-    def fireEvent(self) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayer import AllBinaryGameLayer
-        from org.allbinary.logic.util.event.EventStrings import EventStrings
-        index = self.list_.size()
-        while (index := index - 1) >= 0:
-            try:
-                gameLayer: AllBinaryGameLayer = self.list_.get(index)
-                gameLayer.move()
-            except Exception as e:
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-# from org.allbinary.game.layer.AllBinaryGameLayer import AllBinaryGameLayer
-# from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-# from org.allbinary.logic.util.event.EventStrings import EventStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+function initFieldsGeographicMapEventHandler(this::GeographicMapEventHandler)
+    this.list = nothing
+    this.list = newBasicArrayListD()
+    nothing
+end
 
 
-def _GeographicMapEventHandler_instance() -> object:
-    return GeographicMapEventHandler()
+function getInstance(::Type{GeographicMapEventHandler})
+        return staticGet_instance(GeographicMapEventHandler)
+end
 
-lazy_static(GeographicMapEventHandler, "instance", _GeographicMapEventHandler_instance)
+
+function initGeographicMapEventHandler(this::GeographicMapEventHandler)
+        initBasicEventHandler(this)
+        initFieldsGeographicMapEventHandler(this)
+        nothing
+        nothing
+end
+
+function newGeographicMapEventHandler()
+    this = GeographicMapEventHandler()
+    initGeographicMapEventHandler(this)
+    this
+end
+
+
+function addListener(this::GeographicMapEventHandler, gameLayer)
+        if !AllBinary.contains(this.list, gameLayer)
+            AllBinary.add(this.list, gameLayer)
+        end
+        nothing
+end
+
+
+function removeAllListeners(this::GeographicMapEventHandler)
+        AllBinary.clear(this.list)
+        AllBinary.removeAllListeners(this)
+        nothing
+end
+
+
+function removeListener(this::GeographicMapEventHandler, eventListenerInterface)
+        AllBinary.remove(this.list, eventListenerInterface)
+        AllBinary.removeListener(this, eventListenerInterface)
+        nothing
+end
+
+
+function fireEvent(this::GeographicMapEventHandler)
+        let
+            local index::Int32 = AllBinary.size(this.list)
+            while (index -= Int32(1)) >= Int32(0)
+            try
+            try
+                local gameLayer = (AllBinary.get(this.list, index))
+                AllBinary.move(gameLayer)
+            catch e
+                AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, AllBinary.getInstance(EventStrings).FIRE_EVENT, e)
+            end
+            finally
+            end
+            end
+        end
+        nothing
+end
 

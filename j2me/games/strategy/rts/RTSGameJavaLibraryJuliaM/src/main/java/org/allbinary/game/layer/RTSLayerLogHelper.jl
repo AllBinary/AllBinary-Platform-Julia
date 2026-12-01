@@ -1,111 +1,150 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+mutable struct RTSLayerLogHelper <: JObject
+    RTSLayerLogHelper() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const RTSLayerLogHelper_instanceValue = Ref{Any}(nothing)
+const RTSLayerLogHelper_instanceSet = Ref(false)
+function staticGet_instance(::Type{RTSLayerLogHelper})
+    if !RTSLayerLogHelper_instanceSet[]
+        RTSLayerLogHelper_instanceSet[] = true
+        RTSLayerLogHelper_instanceValue[] = newRTSLayerLogHelper()
+    end
+    RTSLayerLogHelper_instanceValue[]
+end
+function staticSet_instance(::Type{RTSLayerLogHelper}, value)
+    RTSLayerLogHelper_instanceSet[] = true
+    RTSLayerLogHelper_instanceValue[] = value
+end
 
+function initFieldsRTSLayerLogHelper(this::RTSLayerLogHelper)
+    nothing
+end
 
-class RTSLayerLogHelper:
-    instance: RTSLayerLogHelper = None
-    
+function initRTSLayerLogHelper(this::RTSLayerLogHelper)
+    initFieldsRTSLayerLogHelper(this)
+end
 
-    @staticmethod
-    def getInstance() -> RTSLayerLogHelper:
-        return RTSLayerLogHelper.instance
-    
-
-    def setClosestGeographicMapCellHistory(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, pathsList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-    
-
-    def trackTo(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, dx: int, dy: int, reason: str) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        pass
-    
-
-    def turnTo(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, dx: int, dy: int, angleInfo: AngleInfo, angle: int, movementAngle: NamedAngle, evading: bool, targetAngle: int) -> None:
-        from org.allbinary.math.AngleInfo import AngleInfo
-        from org.allbinary.math.NamedAngle import NamedAngle
-        pass
-    
-
-    def doneMoving(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
-
-    def closeEnough(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
-
-    def movingLeft(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
-
-    def movingRight(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
-
-    def movingUp(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
-
-    def movingDown(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
-
-    def currentMoveEnded(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
-
-    def evade(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
-
-    def rotateLeft(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
-
-    def rotateRight(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
-
-    def handle(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, movementAngle: NamedAngle) -> None:
-        from org.allbinary.math.NamedAngle import NamedAngle
-        pass
-    
-
-    def noRotation(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
-
-    def notOnPath(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, geographicMapCellHistory: GeographicMapCellHistory, currentGeographicMapCellPosition: GeographicMapCellPosition, pathList: BasicArrayList) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-# from org.allbinary.math.AngleInfo import AngleInfo
-# from org.allbinary.math.NamedAngle import NamedAngle
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+function newRTSLayerLogHelper()
+    this = RTSLayerLogHelper()
+    initRTSLayerLogHelper(this)
+    this
+end
 
 
-def _RTSLayerLogHelper_instance() -> object:
-    return RTSLayerLogHelper()
+function getInstance(::Type{RTSLayerLogHelper})
+        return staticGet_instance(RTSLayerLogHelper)
+end
 
-lazy_static(RTSLayerLogHelper, "instance", _RTSLayerLogHelper_instance)
+
+function setClosestGeographicMapCellHistory(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer, pathsList)
+        nothing
+        nothing
+end
+
+
+function trackTo(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason)
+        nothing
+        nothing
+end
+
+
+function turnTo(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer, dx, dy, angleInfo, angle, movementAngle, evading, targetAngle)
+        nothing
+        nothing
+end
+
+
+function doneMoving(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function closeEnough(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function movingLeft(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function movingRight(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function movingUp(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function movingDown(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function currentMoveEnded(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function evade(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function rotateLeft(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function rotateRight(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function handle(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer, movementAngle)
+        nothing
+        nothing
+end
+
+
+function noRotation(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function notOnPath(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer, geographicMapCellHistory, currentGeographicMapCellPosition, pathList)
+        nothing
+        nothing
+end
 

@@ -88,7 +88,7 @@ end
 
 function toStringFromBooleanArray(this::BooleanUtil, booleanArray)
         local stringMaker = newStringMaker()
-        local size::Int32 = Int32(Base.length(booleanArray))
+        local size::Int32 = jArrayLength(booleanArray)
         let
             local index::Int32 = Int32(0)
             while index < size

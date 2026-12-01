@@ -109,7 +109,7 @@ function addHighScore(this::RecordStoreHighScores, newHighScore)
             end
             recordStore = AllBinary.openRecordStore(RecordStore, AllBinary.getRecordId(this, this.abeClientInformation), true)
             local highScoreBytes = AllBinary.getAsBytes(newHighScore)
-            local recordId::Int32 = AllBinary.addRecord(recordStore, highScoreBytes, Int32(0), Int32(Base.length(highScoreBytes)))
+            local recordId::Int32 = AllBinary.addRecord(recordStore, highScoreBytes, Int32(0), jArrayLength(highScoreBytes))
             AllBinary.load(this)
         catch e
             AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.ADD, e)

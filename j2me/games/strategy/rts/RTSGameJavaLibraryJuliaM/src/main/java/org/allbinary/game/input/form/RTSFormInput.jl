@@ -1,232 +1,211 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
 
-from __future__ import annotations
+mutable struct RTSFormInput <: JObject
+    logUtil::Any
+    groupCommonFactory::Any
+    hashtable::Any
+    newUnconstructedRTSLayerInterfaceArray::Any
+    groupInterfaceArray::Any
+    selectedGeographicCellPosition::Any
+    stickyItemSelected::Bool
+    selectedStickyItemIndex::Int32
+    selectedStickyItem::Any
+    RTSFormInput() = new()
+end
 
 
-
-class RTSFormInput:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.identification.GroupCommonFactory import GroupCommonFactory
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.game.identification.Group import Group
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        from org.allbinary.util.ABHashtable import ABHashtable
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.groupCommonFactory: GroupCommonFactory = GroupCommonFactory.getInstance()
-        self.hashtable: ABHashtable[object, object] = StdUtil.getInstance().createHashtable()
-        self.newUnconstructedRTSLayerInterfaceArray: list[CollidableDestroyableDamageableLayer] = [None] * (7)
-        self.groupInterfaceArray: list[Group] = None
-        self.selectedGeographicCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        self.stickyItemSelected: bool = False
-        self.selectedStickyItemIndex: int = 0
-        self.selectedStickyItem: ABCustomItem = ABCustomItem.getNullInstance()
+function initFieldsRTSFormInput(this::RTSFormInput)
+    this.logUtil = nothing
+    this.groupCommonFactory = nothing
+    this.hashtable = nothing
+    this.newUnconstructedRTSLayerInterfaceArray = nothing
+    this.groupInterfaceArray = nothing
+    this.selectedGeographicCellPosition = nothing
+    this.stickyItemSelected = false
+    this.selectedStickyItemIndex = Int32(0)
+    this.selectedStickyItem = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.groupCommonFactory = AllBinary.getInstance(GroupCommonFactory)
+    this.hashtable = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
+    this.newUnconstructedRTSLayerInterfaceArray = jNewArray(Any, Int32(7), nothing)
     
+    this.selectedGeographicCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    this.stickyItemSelected = false
+    this.selectedStickyItemIndex = Int32(0)
+    this.selectedStickyItem = AllBinary.getNullInstance(ABCustomItem)
+    nothing
+end
 
-    def __init__(self, groupInterfaceArray: list[Group]) -> None:
-        from org.allbinary.direction.DirectionFactory import DirectionFactory
-        from org.allbinary.game.identification.Group import Group
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        self._init_fields()
-        size: int = len(self.newUnconstructedRTSLayerInterfaceArray)
-        for index in range(0, size):
-            self.newUnconstructedRTSLayerInterfaceArray[index] = CollidableDestroyableDamageableLayer.getNullInstance()
-        self.groupInterfaceArray = groupInterfaceArray
-        self.hashtable.put(DirectionFactory.getInstance().NAME, DirectionFactory.getInstance().DOWN)
-        if groupInterfaceArray is not None:
-            self.hashtable.put(self.groupCommonFactory.ID, groupInterfaceArray)
-    
 
-    # throws Exception
-    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager: AllBinaryGameLayerManager) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        pass
-    
+function initRTSFormInput(this::RTSFormInput, groupInterfaceArray)
+        initFieldsRTSFormInput(this)
+        local size::Int32 = jArrayLength(this.newUnconstructedRTSLayerInterfaceArray)
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            this.newUnconstructedRTSLayerInterfaceArray[index + 1] = AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        this.groupInterfaceArray = groupInterfaceArray
+        AllBinary.put(this.hashtable, AllBinary.getInstance(DirectionFactory).NAME, AllBinary.getInstance(DirectionFactory).DOWN)
+        if groupInterfaceArray !== nothing
+            AllBinary.put(this.hashtable, this.groupCommonFactory.ID, groupInterfaceArray)
+        end
+        nothing
+end
 
-    # throws Exception
-    def processAtPoint(self, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, point: GPoint) -> None:
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        index: int = self.getIndexAt(rtsPlayerLayerInterface, point)
-        if index < 0:
+function newRTSFormInput(groupInterfaceArray)
+    this = RTSFormInput()
+    initRTSFormInput(this, groupInterfaceArray)
+    this
+end
+
+
+function setAllBinaryGameLayerManager(this::RTSFormInput, allBinaryGameLayerManager)
+        nothing
+        nothing
+end
+
+
+function processAtPoint(this::RTSFormInput, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
+        local index::Int32 = AllBinary.getIndexAt(this, rtsPlayerLayerInterface, point)
+        if index < Int32(0)
             return
-        scrollSelectionForm: ScrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm()
-        item: ABCustomItem = scrollSelectionForm.get(index)
-        if item is None:
+        end
+        local scrollSelectionForm = AllBinary.getCurrentScrollSelectionForm(rtsPlayerLayerInterface)
+        local item = AllBinary.get(scrollSelectionForm, index)
+        if item === nothing
             return
-        self.processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
-    
+        end
+        AllBinary.processGameSpecific(this, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
+        nothing
+end
 
-    # throws Exception
-    def process(self, layerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        self.setAllBinaryGameLayerManager(layerManager)
-    
 
-    # throws Exception
-    def processGameSpecific(self, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, item: ABCustomItem, index: int) -> None:
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        pass
-    
+function process(this::RTSFormInput, layerManager)
+        AllBinary.setAllBinaryGameLayerManager(this, (layerManager))
+        nothing
+end
 
-    # throws Exception
-    def processSticky(self, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, point: GPoint) -> bool:
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        index: int = self.getIndexAt(rtsPlayerLayerInterface, point)
-        if index < 0:
-            return False
-        scrollSelectionForm: ScrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm()
-        item: ABCustomItem = scrollSelectionForm.get(index)
-        if item is None:
-            return False
-        self.processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
-        return True
-    
 
-    # throws Exception
-    def processStickyGameSpecific(self, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, item: ABCustomItem, index: int) -> None:
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        pass
-    
+function processGameSpecific(this::RTSFormInput, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
+        nothing
+        nothing
+end
 
-    # throws Exception
-    def getItemAt(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface, point: GPoint) -> ABCustomItem:
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.logUtil.putF(str(StringMaker().append("Point: ").append(StringUtil.getInstance().toString(point))), self, "getItemAt")
-        scrollSelectionForm: ScrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm()
-        return scrollSelectionForm.getSelectedItem(point)
-    
 
-    # throws Exception
-    def getIndexAt(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface, point: GPoint) -> int:
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.logUtil.putF(str(StringMaker().append("Point: ").append(StringUtil.getInstance().toString(point))), self, "getItemAt")
-        scrollSelectionForm: ScrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm()
-        return scrollSelectionForm.getSelectedIndexForPoint(point)
-    
+function processSticky(this::RTSFormInput, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
+        local index::Int32 = AllBinary.getIndexAt(this, rtsPlayerLayerInterface, point)
+        if index < Int32(0)
+            return false
+        end
+        local scrollSelectionForm = AllBinary.getCurrentScrollSelectionForm(rtsPlayerLayerInterface)
+        local item = AllBinary.get(scrollSelectionForm, index)
+        if item === nothing
+            return false
+        end
+        AllBinary.processStickyGameSpecific(this, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
+        return true
+end
 
-    # throws Exception
-    def getInstance(self, layerManager: AllBinaryLayerManager, aItem: ABCustomItem, geographicMapCellPosition: GeographicMapCellPosition) -> CollidableDestroyableDamageableLayer:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem import LayerInterfaceFactoryImageItem
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        from org.allbinary.layer.LayerInterfaceFactoryInterface import LayerInterfaceFactoryInterface
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        item: LayerInterfaceFactoryImageItem = aItem
-        layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface = item.getLayerInterfaceFactoryInterface()
-        cellPoint: GPoint = geographicMapCellPosition.getPoint()
-        if layerInterfaceFactoryInterface is not None:
-            self.hashtable.put(AllBinaryGameLayerManager.ID, layerManager)
-            return layerInterfaceFactoryInterface.getNextInstance(self.getHashtable(), cellPoint.getX(), cellPoint.getY(), cellPoint.getZ())
-        return CollidableDestroyableDamageableLayer.getNullInstance()
-    
 
-    def getSelectedGeographicCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return self.selectedGeographicCellPosition
-    
+function processStickyGameSpecific(this::RTSFormInput, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
+        nothing
+        nothing
+end
 
-    def setSelectedGeographicCellPosition(self, selectedGeographicCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.logUtil.putF(str(StringMaker().append("Selected GeographicMapCellPosition: ").append(str(selectedGeographicCellPosition))), self, "setSelectedGeographicCellPosition")
-        self.selectedGeographicCellPosition = selectedGeographicCellPosition
-    
 
-    def isStickyItemSelected(self) -> bool:
-        return self.stickyItemSelected
-    
+function getItemAt(this::RTSFormInput, rtsPlayerLayerInterface, point)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Point: "), AllBinary.toString(AllBinary.getInstance(StringUtil), point))), this, "getItemAt")
+        local scrollSelectionForm = AllBinary.getCurrentScrollSelectionForm(rtsPlayerLayerInterface)
+        return AllBinary.getSelectedItem(scrollSelectionForm, point)
+end
 
-    def setStickyItemSelected(self, stickyItemSelected: bool) -> None:
-        self.stickyItemSelected = stickyItemSelected
-    
 
-    def getSelectedStickyItem(self) -> ABCustomItem:
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        return self.selectedStickyItem
-    
+function getIndexAt(this::RTSFormInput, rtsPlayerLayerInterface, point)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Point: "), AllBinary.toString(AllBinary.getInstance(StringUtil), point))), this, "getItemAt")
+        local scrollSelectionForm = AllBinary.getCurrentScrollSelectionForm(rtsPlayerLayerInterface)
+        return AllBinary.getSelectedIndexForPoint(scrollSelectionForm, point)
+end
 
-    def setSelectedStickyItem(self, selectedStickyItem: ABCustomItem) -> None:
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        self.selectedStickyItem = selectedStickyItem
-    
 
-    def getSelectedStickyItemIndex(self) -> int:
-        return self.selectedStickyItemIndex
-    
+function getInstance(this::RTSFormInput, layerManager, aItem, geographicMapCellPosition)
+        local item = (aItem)
+        local layerInterfaceFactoryInterface = AllBinary.getLayerInterfaceFactoryInterface(item)
+        local cellPoint = AllBinary.getPoint(geographicMapCellPosition)
+        if layerInterfaceFactoryInterface !== nothing
+            AllBinary.put(this.hashtable, staticGet_ID(AllBinaryGameLayerManager), layerManager)
+            return (AllBinary.getNextInstance(layerInterfaceFactoryInterface, AllBinary.getHashtable(this), AllBinary.getX(cellPoint), AllBinary.getY(cellPoint), AllBinary.getZ(cellPoint)))
+        end
+        return AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+end
 
-    def setSelectedStickyItemIndex(self, selectedStickyItemIndex: int) -> None:
-        self.selectedStickyItemIndex = selectedStickyItemIndex
-    
 
-    def getHashtable(self) -> ABHashtable[object, object]:
-        from org.allbinary.util.ABHashtable import ABHashtable
-        return self.hashtable
-# from org.allbinary.game.identification.GroupCommonFactory import GroupCommonFactory
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-# from org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem import LayerInterfaceFactoryImageItem
-# from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.direction.DirectionFactory import DirectionFactory
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.layer.LayerInterfaceFactoryInterface import LayerInterfaceFactoryInterface
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-# from org.allbinary.util.ABHashtable import ABHashtable
+function getSelectedGeographicCellPosition(this::RTSFormInput)
+        return this.selectedGeographicCellPosition
+end
 
+
+function setSelectedGeographicCellPosition(this::RTSFormInput, selectedGeographicCellPosition)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Selected GeographicMapCellPosition: "), AllBinary.toString(selectedGeographicCellPosition))), this, "setSelectedGeographicCellPosition")
+        this.selectedGeographicCellPosition = selectedGeographicCellPosition
+        nothing
+end
+
+
+function isStickyItemSelected(this::RTSFormInput)
+        return this.stickyItemSelected
+end
+
+
+function setStickyItemSelected(this::RTSFormInput, stickyItemSelected)
+        this.stickyItemSelected = stickyItemSelected
+        nothing
+end
+
+
+function getSelectedStickyItem(this::RTSFormInput)
+        return this.selectedStickyItem
+end
+
+
+function setSelectedStickyItem(this::RTSFormInput, selectedStickyItem)
+        this.selectedStickyItem = selectedStickyItem
+        nothing
+end
+
+
+function getSelectedStickyItemIndex(this::RTSFormInput)
+        return this.selectedStickyItemIndex
+end
+
+
+function setSelectedStickyItemIndex(this::RTSFormInput, selectedStickyItemIndex)
+        this.selectedStickyItemIndex = selectedStickyItemIndex
+        nothing
+end
+
+
+function getHashtable(this::RTSFormInput)
+        return this.hashtable
+end
 

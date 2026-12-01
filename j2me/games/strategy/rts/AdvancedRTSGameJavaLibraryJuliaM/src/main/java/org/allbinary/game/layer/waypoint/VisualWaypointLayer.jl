@@ -1,55 +1,52 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+# extends WaypointLayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct VisualWaypointLayer <: JObject
+    VisualWaypointLayer() = new()
+end
 
-from org.allbinary.game.layer.waypoint.WaypointLayer import WaypointLayer
+
+function initFieldsVisualWaypointLayer(this::VisualWaypointLayer)
+    nothing
+end
 
 
-class VisualWaypointLayer(WaypointLayer):
-    
+function initVisualWaypointLayer(this::VisualWaypointLayer, remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
+        initWaypointLayer(this, remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
+        nothing
+end
 
-    def __init__(self, remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, groupInterface: list[Group], rootName: str, name: str, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int, y: int) -> None:
-        from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-        from org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
-        from org.allbinary.game.identification.Group import Group
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.graphics.Rectangle import Rectangle
-        from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-        super().__init__(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
-    
+function newVisualWaypointLayer(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
+    this = VisualWaypointLayer()
+    initVisualWaypointLayer(this, remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
+    this
+end
 
-    def createHudPaintable(self) -> SelectionHudPaintable:
-        from org.allbinary.game.layer.waypoint.WaypointInfoHudPaintableSingleton import WaypointInfoHudPaintableSingleton
-        from org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
-        rtsLayerHudPaintable: WaypointInfoHudPaintable = WaypointInfoHudPaintableSingleton.getInstance()
-        rtsLayerHudPaintable.setBasicColorP(self.allBinaryGameLayerManagerP.getForegroundBasicColor())
-        rtsLayerHudPaintable.setRtsLayer(self)
+
+function createHudPaintable(this::VisualWaypointLayer)
+        local rtsLayerHudPaintable = AllBinary.getInstance(WaypointInfoHudPaintableSingleton)
+        AllBinary.setBasicColorP(rtsLayerHudPaintable, AllBinary.getForegroundBasicColor(this.allBinaryGameLayerManagerP))
+        AllBinary.setRtsLayer(rtsLayerHudPaintable, this)
         return rtsLayerHudPaintable
-    
+end
 
-    def getHudPaintable(self) -> SelectionHudPaintable:
-        from org.allbinary.game.layer.waypoint.WaypointInfoHudPaintableSingleton import WaypointInfoHudPaintableSingleton
-        from org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
-        rtsLayerHudPaintable: WaypointInfoHudPaintable = WaypointInfoHudPaintableSingleton.getInstance()
+
+function getHudPaintable(this::VisualWaypointLayer)
+        local rtsLayerHudPaintable = AllBinary.getInstance(WaypointInfoHudPaintableSingleton)
         return rtsLayerHudPaintable
-# from org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
-# from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-# from org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.graphics.Rectangle import Rectangle
-# from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-
+end
 

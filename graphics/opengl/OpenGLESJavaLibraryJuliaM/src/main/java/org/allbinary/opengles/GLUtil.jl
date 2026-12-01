@@ -1,102 +1,131 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.opengles
 
-from __future__ import annotations
+mutable struct GLUtil <: JObject
+    BYTES_PER_FLOAT::Int32
+    NULL_FLOAT_BUFFER::Any
+    GLUtil() = new()
+end
 
-import math
-from java.lang.JavaRuntimeStatic import lazy_static
+const GLUtil_instanceValue = Ref{Any}(nothing)
+const GLUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{GLUtil})
+    if !GLUtil_instanceSet[]
+        GLUtil_instanceSet[] = true
+        GLUtil_instanceValue[] = newGLUtil()
+    end
+    GLUtil_instanceValue[]
+end
+function staticSet_instance(::Type{GLUtil}, value)
+    GLUtil_instanceSet[] = true
+    GLUtil_instanceValue[] = value
+end
+
+function initFieldsGLUtil(this::GLUtil)
+    this.BYTES_PER_FLOAT = Int32(0)
+    this.NULL_FLOAT_BUFFER = nothing
+    this.BYTES_PER_FLOAT = Int32(4)
+    this.NULL_FLOAT_BUFFER = AllBinary.asFloatBuffer(AllBinary.allocateDirect(ByteBuffer, Int32(0)))
+    nothing
+end
+
+function initGLUtil(this::GLUtil)
+    initFieldsGLUtil(this)
+end
+
+function newGLUtil()
+    this = GLUtil()
+    initGLUtil(this)
+    this
+end
 
 
-class GLUtil:
-    instance: GLUtil = None
+function getInstance(::Type{GLUtil})
+        return staticGet_instance(GLUtil)
+end
 
-    def _init_fields(self) -> None:
-        self.BYTES_PER_FLOAT: int = 4
-        self.NULL_FLOAT_BUFFER: FloatBuffer = ByteBuffer.allocateDirect(0).asFloatBuffer()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> GLUtil:
-        return GLUtil.instance
-    
-
-    def makeFloatBuffer3(self, p_a: float, p_b: float, p_c: float) -> FloatBuffer:
-        b: ByteBuffer = ByteBuffer.allocateDirect(3 * self.BYTES_PER_FLOAT)
-        b.order(ByteOrder.nativeOrder())
-        buffer: FloatBuffer = b.asFloatBuffer()
-        buffer.put(p_a)
-        buffer.put(p_b)
-        buffer.put(p_c)
-        self.position(buffer, 0)
+function makeFloatBuffer3(this::GLUtil, p_a, p_b, p_c)
+        local b = AllBinary.allocateDirect(ByteBuffer, Int32(3) * this.BYTES_PER_FLOAT)
+        AllBinary.order(b, AllBinary.nativeOrder(ByteOrder))
+        local buffer = AllBinary.asFloatBuffer(b)
+        AllBinary.put(buffer, p_a)
+        AllBinary.put(buffer, p_b)
+        AllBinary.put(buffer, p_c)
+        AllBinary.position(this, buffer, Int32(0))
         return buffer
-    
+end
 
-    def makeFloatBuffer4(self, p_a: float, p_b: float, p_c: float, p_d: float) -> FloatBuffer:
-        b: ByteBuffer = ByteBuffer.allocateDirect(4 * self.BYTES_PER_FLOAT)
-        b.order(ByteOrder.nativeOrder())
-        buffer: FloatBuffer = b.asFloatBuffer()
-        buffer.put(p_a)
-        buffer.put(p_b)
-        buffer.put(p_c)
-        buffer.put(p_d)
-        self.position(buffer, 0)
+
+function makeFloatBuffer4(this::GLUtil, p_a, p_b, p_c, p_d)
+        local b = AllBinary.allocateDirect(ByteBuffer, Int32(4) * this.BYTES_PER_FLOAT)
+        AllBinary.order(b, AllBinary.nativeOrder(ByteOrder))
+        local buffer = AllBinary.asFloatBuffer(b)
+        AllBinary.put(buffer, p_a)
+        AllBinary.put(buffer, p_b)
+        AllBinary.put(buffer, p_c)
+        AllBinary.put(buffer, p_d)
+        AllBinary.position(this, buffer, Int32(0))
         return buffer
-    
+end
 
-    def makeFloatBuffer(self, byteBuffer: ByteBuffer) -> FloatBuffer:
-        b: ByteBuffer = ByteBuffer.allocateDirect(byteBuffer.limit() * self.BYTES_PER_FLOAT)
-        b.order(ByteOrder.nativeOrder())
-        buffer: FloatBuffer = b.asFloatBuffer()
-        unsigned: int = 0
-        v: float = 0.0
-        while byteBuffer.hasRemaining():
-            unsigned = (int(byteBuffer.get())) & 0xFF
-            v = (float(unsigned)) / 255.0
-            buffer.put(v)
-        self.position(buffer, 0)
+
+function makeFloatBuffer(this::GLUtil, byteBuffer)
+        local b = AllBinary.allocateDirect(ByteBuffer, AllBinary.limit(byteBuffer) * this.BYTES_PER_FLOAT)
+        AllBinary.order(b, AllBinary.nativeOrder(ByteOrder))
+        local buffer = AllBinary.asFloatBuffer(b)
+        local unsigned::Int32 = Int32(0)
+        local v::Float32 = 0.0f0
+        while AllBinary.hasRemaining(byteBuffer)
+            unsigned = (((AllBinary.get(byteBuffer)) % Int32)) & Int32(0xFF)
+            v = (Float32(unsigned)) / 255.0f0
+            AllBinary.put(buffer, v)
+        end
+        AllBinary.position(this, buffer, Int32(0))
         return buffer
-    
-
-    def position(self, buffer: Buffer, newPosition: int) -> Buffer:
-        return buffer.position(newPosition)
-    
-
-    def rotateUVs(self, uvs: list[float], angleDegrees: float, pivotU: float, pivotV: float) -> None:
-        angleRad: float = math.radians(angleDegrees)
-        cosA: float = math.cos(angleRad)
-        sinA: float = math.sin(angleRad)
-        for i in range(0, len(uvs), 2):
-            u: float = uvs[i]
-            v: float = uvs[i + 1]
-            du: float = u - pivotU
-            dv: float = v - pivotV
-            ru: float = (du * cosA - dv * sinA) + pivotU
-            rv: float = (du * sinA + dv * cosA) + pivotV
-            uvs[i] = ru
-            uvs[i + 1] = rv
-# from java.nio.Buffer import Buffer
-# from java.nio.ByteBuffer import ByteBuffer
-# from java.nio.ByteOrder import ByteOrder
-# from java.nio.FloatBuffer import FloatBuffer
+end
 
 
-def _GLUtil_instance() -> object:
-    return GLUtil()
+function position(this::GLUtil, buffer, newPosition)
+        return AllBinary.position(buffer, newPosition)
+end
 
-lazy_static(GLUtil, "instance", _GLUtil_instance)
+
+function rotateUVs(this::GLUtil, uvs, angleDegrees, pivotU, pivotV)
+        local angleRad::Float64 = Base.toRadians(Float64(angleDegrees))
+        local cosA::Float64 = Base.cos(angleRad)
+        local sinA::Float64 = Base.sin(angleRad)
+        let
+            local i::Int32 = Int32(0)
+            while i < jArrayLength(uvs)
+            try
+            local u::Float32 = uvs[i + 1]
+            local v::Float32 = uvs[i + Int32(1) + 1]
+            local du::Float32 = u - pivotU
+            local dv::Float32 = v - pivotV
+            local ru::Float32 = Float32((Float64(du) * cosA - Float64(dv) * sinA)) + pivotU
+            local rv::Float32 = Float32((Float64(du) * sinA + Float64(dv) * cosA)) + pivotV
+            uvs[i + 1] = ru
+            uvs[i + Int32(1) + 1] = rv
+            finally
+                i += Int32(2)
+            end
+            end
+        end
+        nothing
+end
 

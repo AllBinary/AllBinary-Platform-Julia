@@ -1,32 +1,44 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+# extends GameInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct RTSPlayerGameInputProcessor <: JObject
+    rtsPlayerGameInput::Any
+    RTSPlayerGameInputProcessor() = new()
+end
 
-from org.allbinary.game.input.GameInputProcessor import GameInputProcessor
 
-
-class RTSPlayerGameInputProcessor(GameInputProcessor):
-
-    def _init_fields(self) -> None:
-        self.rtsPlayerGameInput: RTSPlayerGameInput = None
+function initFieldsRTSPlayerGameInputProcessor(this::RTSPlayerGameInputProcessor)
+    this.rtsPlayerGameInput = nothing
     
+    nothing
+end
 
-    def __init__(self, rtsPlayerGameInput: RTSPlayerGameInput) -> None:
-        super().__init__()
-        self._init_fields()
-        self.rtsPlayerGameInput = rtsPlayerGameInput
 
+function initRTSPlayerGameInputProcessor(this::RTSPlayerGameInputProcessor, rtsPlayerGameInput)
+        initGameInputProcessor(this)
+        initFieldsRTSPlayerGameInputProcessor(this)
+        this.rtsPlayerGameInput = rtsPlayerGameInput
+        nothing
+end
+
+function newRTSPlayerGameInputProcessor(rtsPlayerGameInput)
+    this = RTSPlayerGameInputProcessor()
+    initRTSPlayerGameInputProcessor(this, rtsPlayerGameInput)
+    this
+end
 

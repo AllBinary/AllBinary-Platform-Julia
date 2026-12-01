@@ -1,56 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends FrictionProperties: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct VehicleFrictionProperties <: JObject
+    TIRE_FRICTION_NOMINATOR::Int32
+    BRAKE_FRICTION_NOMINATOR::Int32
+    AIR_FRICTION_NOMINATOR::Int32
+    CRASH_FRICTION_NOMINATOR::Int32
+    VehicleFrictionProperties() = new()
+end
 
-from org.allbinary.game.physics.FrictionProperties import FrictionProperties
 
-
-class VehicleFrictionProperties(FrictionProperties):
-
-    def _init_fields(self) -> None:
-        self.TIRE_FRICTION_NOMINATOR: int = None
-        self.BRAKE_FRICTION_NOMINATOR: int = None
-        self.AIR_FRICTION_NOMINATOR: int = None
-        self.CRASH_FRICTION_NOMINATOR: int = None
+function initFieldsVehicleFrictionProperties(this::VehicleFrictionProperties)
+    this.TIRE_FRICTION_NOMINATOR = Int32(0)
+    this.BRAKE_FRICTION_NOMINATOR = Int32(0)
+    this.AIR_FRICTION_NOMINATOR = Int32(0)
+    this.CRASH_FRICTION_NOMINATOR = Int32(0)
     
-
-    def __init__(self, tireFriction: int, brakeFriction: int, airFriction: int, crashFriction: int) -> None:
-        from org.allbinary.game.physics.friction.FrictionData import FrictionData
-        super().__init__()
-        self._init_fields()
-        self.TIRE_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - tireFriction
-        self.BRAKE_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - brakeFriction
-        self.AIR_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - airFriction
-        self.CRASH_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - crashFriction
     
-
-    def getTireFrictionNominator(self) -> int:
-        return self.TIRE_FRICTION_NOMINATOR
     
-
-    def getBrakeFrictionNominator(self) -> int:
-        return self.BRAKE_FRICTION_NOMINATOR
     
+    nothing
+end
 
-    def getAirFrictionNominator(self) -> int:
-        return self.AIR_FRICTION_NOMINATOR
-    
 
-    def getCrashFrictionNominator(self) -> int:
-        return self.CRASH_FRICTION_NOMINATOR
-# from org.allbinary.game.physics.friction.FrictionData import FrictionData
+function initVehicleFrictionProperties(this::VehicleFrictionProperties, tireFriction, brakeFriction, airFriction, crashFriction)
+        initFrictionProperties(this)
+        initFieldsVehicleFrictionProperties(this)
+        this.TIRE_FRICTION_NOMINATOR = AllBinary.getFrictionDenominator(FrictionData) - tireFriction
+        this.BRAKE_FRICTION_NOMINATOR = AllBinary.getFrictionDenominator(FrictionData) - brakeFriction
+        this.AIR_FRICTION_NOMINATOR = AllBinary.getFrictionDenominator(FrictionData) - airFriction
+        this.CRASH_FRICTION_NOMINATOR = AllBinary.getFrictionDenominator(FrictionData) - crashFriction
+        nothing
+end
 
+function newVehicleFrictionProperties(tireFriction, brakeFriction, airFriction, crashFriction)
+    this = VehicleFrictionProperties()
+    initVehicleFrictionProperties(this, tireFriction, brakeFriction, airFriction, crashFriction)
+    this
+end
+
+
+function getTireFrictionNominator(this::VehicleFrictionProperties)
+        return this.TIRE_FRICTION_NOMINATOR
+end
+
+
+function getBrakeFrictionNominator(this::VehicleFrictionProperties)
+        return this.BRAKE_FRICTION_NOMINATOR
+end
+
+
+function getAirFrictionNominator(this::VehicleFrictionProperties)
+        return this.AIR_FRICTION_NOMINATOR
+end
+
+
+function getCrashFrictionNominator(this::VehicleFrictionProperties)
+        return this.CRASH_FRICTION_NOMINATOR
+end
 

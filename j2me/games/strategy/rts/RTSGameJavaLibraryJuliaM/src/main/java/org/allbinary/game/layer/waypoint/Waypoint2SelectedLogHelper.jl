@@ -1,313 +1,330 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-# 
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-# 
-# Created By: Travis Berthelot 
-#  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+  
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+  
+  Created By: Travis Berthelot 
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+# extends Waypoint2LogHelper: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct Waypoint2SelectedLogHelper <: JObject
+    logUtil::Any
+    commonSeps::Any
+    positionStrings::Any
+    stringUtil::Any
+    ENEMY_POSSIBLE_TARGET::Any
+    CLOSE_RANGE::Any
+    SENSOR_RANGE::Any
+    ONLY_TARGETS::Any
+    SHORTER_THAN_CURRENT_TARGET_DISTANCE::Any
+    CURRENT_TARGET_DESTROYED::Any
+    CURRENT_TARGET_NOT_AVAILABLE::Any
+    PROCESS_POSSIBLE_TARGET::Any
+    Waypoint2SelectedLogHelper() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.waypoint.Waypoint2LogHelper import Waypoint2LogHelper
+const Waypoint2SelectedLogHelper_instanceCValue = Ref{Any}(nothing)
+const Waypoint2SelectedLogHelper_instanceCSet = Ref(false)
+function staticGet_instanceC(::Type{Waypoint2SelectedLogHelper})
+    if !Waypoint2SelectedLogHelper_instanceCSet[]
+        Waypoint2SelectedLogHelper_instanceCSet[] = true
+        Waypoint2SelectedLogHelper_instanceCValue[] = newWaypoint2SelectedLogHelper()
+    end
+    Waypoint2SelectedLogHelper_instanceCValue[]
+end
+function staticSet_instanceC(::Type{Waypoint2SelectedLogHelper}, value)
+    Waypoint2SelectedLogHelper_instanceCSet[] = true
+    Waypoint2SelectedLogHelper_instanceCValue[] = value
+end
 
+function initFieldsWaypoint2SelectedLogHelper(this::Waypoint2SelectedLogHelper)
+    this.logUtil = nothing
+    this.commonSeps = nothing
+    this.positionStrings = nothing
+    this.stringUtil = nothing
+    this.ENEMY_POSSIBLE_TARGET = nothing
+    this.CLOSE_RANGE = nothing
+    this.SENSOR_RANGE = nothing
+    this.ONLY_TARGETS = nothing
+    this.SHORTER_THAN_CURRENT_TARGET_DISTANCE = nothing
+    this.CURRENT_TARGET_DESTROYED = nothing
+    this.CURRENT_TARGET_NOT_AVAILABLE = nothing
+    this.PROCESS_POSSIBLE_TARGET = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.commonSeps = AllBinary.getInstance(CommonSeps)
+    this.positionStrings = AllBinary.getInstance(PositionStrings)
+    this.stringUtil = AllBinary.getInstance(StringUtil)
+    this.ENEMY_POSSIBLE_TARGET = " Enemy Possible Target: "
+    this.CLOSE_RANGE = "closeRange: "
+    this.SENSOR_RANGE = " sensorRange: "
+    this.ONLY_TARGETS = " Only Targets: "
+    this.SHORTER_THAN_CURRENT_TARGET_DISTANCE = " isShorterThanCurrentTargetDistance: "
+    this.CURRENT_TARGET_DESTROYED = " isCurrentTargetDestroyed: "
+    this.CURRENT_TARGET_NOT_AVAILABLE = " isCurrentTargetNotAvailable: "
+    this.PROCESS_POSSIBLE_TARGET = "selected: processPossibleTarget1"
+    nothing
+end
 
-class Waypoint2SelectedLogHelper(Waypoint2LogHelper):
-    instanceC: Waypoint2SelectedLogHelper = None
+function initWaypoint2SelectedLogHelper(this::Waypoint2SelectedLogHelper)
+    initWaypoint2LogHelper(this)
+    initFieldsWaypoint2SelectedLogHelper(this)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.math.PositionStrings import PositionStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.positionStrings: PositionStrings = PositionStrings.getInstance()
-        self.stringUtil: StringUtil = StringUtil.getInstance()
-        self.ENEMY_POSSIBLE_TARGET: str = " Enemy Possible Target: "
-        self.CLOSE_RANGE: str = "closeRange: "
-        self.SENSOR_RANGE: str = " sensorRange: "
-        self.ONLY_TARGETS: str = " Only Targets: "
-        self.SHORTER_THAN_CURRENT_TARGET_DISTANCE: str = " isShorterThanCurrentTargetDistance: "
-        self.CURRENT_TARGET_DESTROYED: str = " isCurrentTargetDestroyed: "
-        self.CURRENT_TARGET_NOT_AVAILABLE: str = " isCurrentTargetNotAvailable: "
-        self.PROCESS_POSSIBLE_TARGET: str = "selected: processPossibleTarget1"
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> Waypoint2LogHelper:
-        return Waypoint2SelectedLogHelper.instanceC
-    
-
-    def initRange(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, closeRange: int, sensorRange: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(self.CLOSE_RANGE)
-        stringBuffer.appendint(closeRange)
-        stringBuffer.append(self.SENSOR_RANGE)
-        stringBuffer.appendint(sensorRange)
-        self.logUtil.putF(str(stringBuffer), self, "selected: initRange")
-    
-
-    def processPossibleTarget(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, waypointBehaviorBase: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int, isShorterThanCurrentTargetDistance: bool, isCurrentTargetDestroyed: bool) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        if waypointBehaviorBase.isWaypointListEmptyOrOnlyTargets() and waypointBehaviorBase.isInSensorRange(layerInterface, anotherTargetDistance):
-            stringBuffer: StringMaker = StringMaker()
-            stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-            stringBuffer.append(self.ONLY_TARGETS)
-            stringBuffer.appendboolean(waypointBehaviorBase.isWaypointListEmptyOrOnlyTargets())
-            stringBuffer.append(self.SHORTER_THAN_CURRENT_TARGET_DISTANCE)
-            stringBuffer.appendboolean(isShorterThanCurrentTargetDistance)
-            stringBuffer.append(self.CURRENT_TARGET_DESTROYED)
-            stringBuffer.appendboolean(isCurrentTargetDestroyed)
-            stringBuffer.append(self.CURRENT_TARGET_NOT_AVAILABLE)
-            stringBuffer.appendboolean((waypointBehaviorBase.getCurrentTargetLayerInterface() is None))
-            self.logUtil.putF(str(stringBuffer), self, self.PROCESS_POSSIBLE_TARGET)
-    
-
-    def processSetTarget(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, waypointBehaviorBase: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(waypointBehaviorBase.getCurrentTargetingStateString())
-        stringBuffer.append(self.ENEMY_POSSIBLE_TARGET)
-        stringBuffer.append(layerInterface.getName())
-        stringBuffer.append(" anotherTargetDistance: ")
-        stringBuffer.appendint(anotherTargetDistance)
-        self.logUtil.putF(str(stringBuffer), self, "selected: processPossibleTarget2")
-    
-
-    def processPossibleTargetCloser(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, waypointBehaviorBase: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(waypointBehaviorBase.getCurrentTargetingStateString())
-        stringBuffer.append(self.ENEMY_POSSIBLE_TARGET)
-        stringBuffer.append(layerInterface.getName())
-        stringBuffer.append(" anotherTargetDistance: ")
-        stringBuffer.appendint(anotherTargetDistance)
-        self.logUtil.putF(str(stringBuffer), self, "selected: processPossibleTarget3")
-    
-
-    def setTarget(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, waypointBehaviorBase: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(waypointBehaviorBase.getName())
-        stringBuffer.append(" targeting: ")
-        stringBuffer.append(layerInterface.getName())
-        stringBuffer.append(" at: ")
-        stringBuffer.appendint(anotherTargetDistance)
-        stringBuffer.append(" instead of: ")
-        stringBuffer.append(waypointBehaviorBase.getCurrentTargetingStateString())
-        self.logUtil.putF(str(stringBuffer), self, "selected: setTarget")
-    
-
-    def setTargetPath(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        self.logUtil.putF("Target Destroyed", self, "selected: setTargetPath")
-    
-
-    def setTargetPathIgnoreNewPath(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, waypointBehaviorBase: WaypointBehaviorBase) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(" Set Path To Target: ")
-        stringBuffer.append(waypointBehaviorBase.getCurrentTargetLayerInterface().getName())
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(self.stringUtil.toString(waypointBehaviorBase.getCurrentTargetLayerInterface()))
-        self.logUtil.putF(str(stringBuffer), self, "selected: setTargetPath")
-    
-
-    def processWaypoint(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, waypointBehaviorBase: WaypointBehaviorBase, targetLayer: PathFindingLayerInterface, size: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(" Size: ")
-        stringBuffer.appendint(size)
-        stringBuffer.append(" Waypoint: ")
-        stringBuffer.append(targetLayer.getName())
-        stringBuffer.append(" Target: ")
-        stringBuffer.append(self.stringUtil.toString(waypointBehaviorBase.getCurrentTargetLayerInterface()))
-        stringBuffer.append(" isTrackingWaypoint: ")
-        stringBuffer.appendboolean(waypointBehaviorBase.isTrackingWaypoint())
-        stringBuffer.append(" WaypointOverridesAttacking: ")
-        stringBuffer.appendboolean(waypointBehaviorBase.isWaypointOverridesAttacking())
-        self.logUtil.putF(str(stringBuffer), self, "selected: processWaypoint")
-    
-
-    def processWaypointTracked(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, waypointBehaviorBase: WaypointBehaviorBase) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(" currentPathGeographicMapCellPosition: ")
-        stringBuffer.append(self.stringUtil.toString(waypointBehaviorBase.getCurrentPathGeographicMapCellPosition()))
-        stringBuffer.append(" nextUnvisitedPathGeographicMapCellPosition: ")
-        stringBuffer.append(self.stringUtil.toString(waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition()))
-        stringBuffer.append(" Tracked: ")
-        stringBuffer.append(self.stringUtil.toString(waypointBehaviorBase.getCurrentGeographicMapCellHistory().getTracked()))
-        self.logUtil.putF(str(stringBuffer), self, "selected: processWaypoint")
-    
-
-    def processWaypointTrackedVisit(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(" Visited: ")
-        stringBuffer.append(self.stringUtil.toString(geographicMapCellPosition))
-        self.logUtil.putF(str(stringBuffer), self, "selected: processWaypoint")
-    
-
-    def processWaypointTrackedWithoutProgress(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, reason: str) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(reason)), self, "turnTo")
-    
-
-    def wander(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        self.logUtil.putF(associatedAdvancedRTSGameLayer.getName(), self, "wander")
-    
-
-    def targetDestroyed(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Target Destroyed")), self, "selected: processTargeting")
-    
-
-    def processTargeting(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, dx: int, dy: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(self.positionStrings.DX_LABEL)
-        stringBuffer.appendint(dx)
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(self.positionStrings.DY_LABEL)
-        stringBuffer.appendint(dy)
-        self.logUtil.putF(str(stringBuffer), self, "selected: processTargeting")
-    
-
-    def processTargetingNonWayPoint(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, dx: int, dy: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(" Targeting Non Waypoint ")
-        stringBuffer.append(self.positionStrings.DX_LABEL)
-        stringBuffer.appendint(dx)
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(self.positionStrings.DY_LABEL)
-        stringBuffer.appendint(dy)
-        self.logUtil.putF(str(stringBuffer), self, "selected: processTargeting")
-    
-
-    def removeWaypoint(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior2: WaypointBehaviorBase, waypointLayer: PathFindingLayerInterface, reason: str) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(unitWaypointBehavior2.getName())
-        stringBuffer.append(" remove: ")
-        stringBuffer.append(waypointLayer.getName())
-        stringBuffer.append(" because: ")
-        stringBuffer.append(reason)
-        self.logUtil.putF(str(stringBuffer), self, "selected: removeWaypoint")
-    
-
-    def removeWaypointList(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior2: WaypointBehaviorBase, list_: BasicArrayList) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(unitWaypointBehavior2.getName())
-        stringBuffer.append(" Waypoints: ")
-        stringBuffer.append(self.stringUtil.toString(list_))
-        self.logUtil.putF(str(stringBuffer), self, "selected: removeWaypoint")
-    
-
-    def removeWaypointClear(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Clearing removed waypoint")), self, "selected: removeWaypoint")
-    
-
-    def clearTarget(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Cleared Target")), self, "selected: clearTarget")
-    
-
-    def addWaypointFromUser(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(" Adding Waypoint to Selected: ")
-        stringBuffer.append(advancedRTSGameLayer.getName())
-        if advancedRTSGameLayer.getParentLayer() is not None:
-            stringBuffer.append(" With Parent: ")
-            stringBuffer.append(advancedRTSGameLayer.getParentLayer().getName())
-        self.logUtil.putF(str(stringBuffer), self, "selected: onWaypointEvent")
-    
-
-    def targetMovedSoRetarget(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" - target moved so retargeting")), self, "turnTo")
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.math.PositionStrings import PositionStrings
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+function newWaypoint2SelectedLogHelper()
+    this = Waypoint2SelectedLogHelper()
+    initWaypoint2SelectedLogHelper(this)
+    this
+end
 
 
-def _Waypoint2SelectedLogHelper_instanceC() -> object:
-    return Waypoint2SelectedLogHelper()
+function getInstance(::Type{Waypoint2SelectedLogHelper})
+        return staticGet_instanceC(Waypoint2SelectedLogHelper)
+end
 
-lazy_static(Waypoint2SelectedLogHelper, "instanceC", _Waypoint2SelectedLogHelper_instanceC)
+
+function initRange(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, closeRange, sensorRange)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, this.CLOSE_RANGE)
+        AllBinary.appendint(stringBuffer, closeRange)
+        AllBinary.append(stringBuffer, this.SENSOR_RANGE)
+        AllBinary.appendint(stringBuffer, sensorRange)
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: initRange")
+        nothing
+end
+
+
+function processPossibleTarget(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
+        if AllBinary.isWaypointListEmptyOrOnlyTargets(waypointBehaviorBase) && AllBinary.isInSensorRange(waypointBehaviorBase, (layerInterface), anotherTargetDistance)
+            local stringBuffer = newStringMaker()
+            AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+            AllBinary.append(stringBuffer, this.ONLY_TARGETS)
+            AllBinary.appendboolean(stringBuffer, AllBinary.isWaypointListEmptyOrOnlyTargets(waypointBehaviorBase))
+            AllBinary.append(stringBuffer, this.SHORTER_THAN_CURRENT_TARGET_DISTANCE)
+            AllBinary.appendboolean(stringBuffer, isShorterThanCurrentTargetDistance)
+            AllBinary.append(stringBuffer, this.CURRENT_TARGET_DESTROYED)
+            AllBinary.appendboolean(stringBuffer, isCurrentTargetDestroyed)
+            AllBinary.append(stringBuffer, this.CURRENT_TARGET_NOT_AVAILABLE)
+            AllBinary.appendboolean(stringBuffer, (AllBinary.getCurrentTargetLayerInterface(waypointBehaviorBase) === nothing))
+            AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, this.PROCESS_POSSIBLE_TARGET)
+        end
+        nothing
+end
+
+
+function processSetTarget(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, AllBinary.getCurrentTargetingStateString(waypointBehaviorBase))
+        AllBinary.append(stringBuffer, this.ENEMY_POSSIBLE_TARGET)
+        AllBinary.append(stringBuffer, AllBinary.getName(layerInterface))
+        AllBinary.append(stringBuffer, " anotherTargetDistance: ")
+        AllBinary.appendint(stringBuffer, anotherTargetDistance)
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: processPossibleTarget2")
+        nothing
+end
+
+
+function processPossibleTargetCloser(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, AllBinary.getCurrentTargetingStateString(waypointBehaviorBase))
+        AllBinary.append(stringBuffer, this.ENEMY_POSSIBLE_TARGET)
+        AllBinary.append(stringBuffer, AllBinary.getName(layerInterface))
+        AllBinary.append(stringBuffer, " anotherTargetDistance: ")
+        AllBinary.appendint(stringBuffer, anotherTargetDistance)
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: processPossibleTarget3")
+        nothing
+end
+
+
+function setTarget(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, AllBinary.getName(waypointBehaviorBase))
+        AllBinary.append(stringBuffer, " targeting: ")
+        AllBinary.append(stringBuffer, AllBinary.getName(layerInterface))
+        AllBinary.append(stringBuffer, " at: ")
+        AllBinary.appendint(stringBuffer, anotherTargetDistance)
+        AllBinary.append(stringBuffer, " instead of: ")
+        AllBinary.append(stringBuffer, AllBinary.getCurrentTargetingStateString(waypointBehaviorBase))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: setTarget")
+        nothing
+end
+
+
+function setTargetPath(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, "Target Destroyed", this, "selected: setTargetPath")
+        nothing
+end
+
+
+function setTargetPathIgnoreNewPath(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, waypointBehaviorBase)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, " Set Path To Target: ")
+        AllBinary.append(stringBuffer, AllBinary.getName(AllBinary.getCurrentTargetLayerInterface(waypointBehaviorBase)))
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, AllBinary.toString(this.stringUtil, AllBinary.getCurrentTargetLayerInterface(waypointBehaviorBase)))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: setTargetPath")
+        nothing
+end
+
+
+function processWaypoint(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, waypointBehaviorBase, targetLayer, size)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, " Size: ")
+        AllBinary.appendint(stringBuffer, size)
+        AllBinary.append(stringBuffer, " Waypoint: ")
+        AllBinary.append(stringBuffer, AllBinary.getName(targetLayer))
+        AllBinary.append(stringBuffer, " Target: ")
+        AllBinary.append(stringBuffer, AllBinary.toString(this.stringUtil, AllBinary.getCurrentTargetLayerInterface(waypointBehaviorBase)))
+        AllBinary.append(stringBuffer, " isTrackingWaypoint: ")
+        AllBinary.appendboolean(stringBuffer, AllBinary.isTrackingWaypoint(waypointBehaviorBase))
+        AllBinary.append(stringBuffer, " WaypointOverridesAttacking: ")
+        AllBinary.appendboolean(stringBuffer, AllBinary.isWaypointOverridesAttacking(waypointBehaviorBase))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: processWaypoint")
+        nothing
+end
+
+
+function processWaypointTracked(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, waypointBehaviorBase)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, " currentPathGeographicMapCellPosition: ")
+        AllBinary.append(stringBuffer, AllBinary.toString(this.stringUtil, AllBinary.getCurrentPathGeographicMapCellPosition(waypointBehaviorBase)))
+        AllBinary.append(stringBuffer, " nextUnvisitedPathGeographicMapCellPosition: ")
+        AllBinary.append(stringBuffer, AllBinary.toString(this.stringUtil, AllBinary.getNextUnvisitedPathGeographicMapCellPosition(waypointBehaviorBase)))
+        AllBinary.append(stringBuffer, " Tracked: ")
+        AllBinary.append(stringBuffer, AllBinary.toString(this.stringUtil, AllBinary.getTracked(AllBinary.getCurrentGeographicMapCellHistory(waypointBehaviorBase))))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: processWaypoint")
+        nothing
+end
+
+
+function processWaypointTrackedVisit(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, geographicMapCellPosition)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, " Visited: ")
+        AllBinary.append(stringBuffer, AllBinary.toString(this.stringUtil, geographicMapCellPosition))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: processWaypoint")
+        nothing
+end
+
+
+function processWaypointTrackedWithoutProgress(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, reason)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), reason)), this, "turnTo")
+        nothing
+end
+
+
+function wander(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.getName(associatedAdvancedRTSGameLayer), this, "wander")
+        nothing
+end
+
+
+function targetDestroyed(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " Target Destroyed")), this, "selected: processTargeting")
+        nothing
+end
+
+
+function processTargeting(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, dx, dy)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, this.positionStrings.DX_LABEL)
+        AllBinary.appendint(stringBuffer, dx)
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, this.positionStrings.DY_LABEL)
+        AllBinary.appendint(stringBuffer, dy)
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: processTargeting")
+        nothing
+end
+
+
+function processTargetingNonWayPoint(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, dx, dy)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, " Targeting Non Waypoint ")
+        AllBinary.append(stringBuffer, this.positionStrings.DX_LABEL)
+        AllBinary.appendint(stringBuffer, dx)
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, this.positionStrings.DY_LABEL)
+        AllBinary.appendint(stringBuffer, dy)
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: processTargeting")
+        nothing
+end
+
+
+function removeWaypoint(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, waypointLayer, reason)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, AllBinary.getName(unitWaypointBehavior2))
+        AllBinary.append(stringBuffer, " remove: ")
+        AllBinary.append(stringBuffer, AllBinary.getName(waypointLayer))
+        AllBinary.append(stringBuffer, " because: ")
+        AllBinary.append(stringBuffer, reason)
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: removeWaypoint")
+        nothing
+end
+
+
+function removeWaypointList(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, list)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, AllBinary.getName(unitWaypointBehavior2))
+        AllBinary.append(stringBuffer, " Waypoints: ")
+        AllBinary.append(stringBuffer, AllBinary.toString(this.stringUtil, list))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: removeWaypoint")
+        nothing
+end
+
+
+function removeWaypointClear(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " Clearing removed waypoint")), this, "selected: removeWaypoint")
+        nothing
+end
+
+
+function clearTarget(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " Cleared Target")), this, "selected: clearTarget")
+        nothing
+end
+
+
+function addWaypointFromUser(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, " Adding Waypoint to Selected: ")
+        AllBinary.append(stringBuffer, AllBinary.getName(advancedRTSGameLayer))
+        if AllBinary.getParentLayer(advancedRTSGameLayer) !== nothing
+            AllBinary.append(stringBuffer, " With Parent: ")
+            AllBinary.append(stringBuffer, AllBinary.getName(AllBinary.getParentLayer(advancedRTSGameLayer)))
+        end
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: onWaypointEvent")
+        nothing
+end
+
+
+function targetMovedSoRetarget(this::Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " - target moved so retargeting")), this, "turnTo")
+        nothing
+end
 

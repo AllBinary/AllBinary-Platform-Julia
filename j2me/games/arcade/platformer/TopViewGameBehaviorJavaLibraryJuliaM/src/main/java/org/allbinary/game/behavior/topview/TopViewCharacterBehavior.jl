@@ -1,56 +1,68 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.behavior.topview
 
-from __future__ import annotations
+mutable struct TopViewCharacterBehavior <: JObject
+    TopViewCharacterBehavior() = new()
+end
 
 
+function initFieldsTopViewCharacterBehavior(this::TopViewCharacterBehavior)
+    nothing
+end
 
-class TopViewCharacterBehavior:
-    
+function initTopViewCharacterBehavior(this::TopViewCharacterBehavior)
+    initFieldsTopViewCharacterBehavior(this)
+end
 
-    # throws Exception
-    def terrainEvent(self, layer: AllBinaryLayer, direction: Direction, x: int, y: int, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        pass
-    
+function newTopViewCharacterBehavior()
+    this = TopViewCharacterBehavior()
+    initTopViewCharacterBehavior(this)
+    this
+end
 
-    def terrainMove(self, layer: AllBinaryLayer, geographicMapInterfaceArray: list[BasicGeographicMap], x: int, y: int) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        pass
-    
 
-    def hasSolidBlock(self, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellTypeArray: list[GeographicMapCellType]) -> bool:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory import BasicTopViewGeographicMapCellTypeFactory
-        size: int = len(geographicMapInterfaceArray)
-        basicTopViewGeographicMapCellTypeFactory: BasicTopViewGeographicMapCellTypeFactory = None
-        for index in range(0, size):
-            basicTopViewGeographicMapCellTypeFactory = geographicMapInterfaceArray[index].getGeographicMapCellTypeFactory()
-            if basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.isType(geographicMapCellTypeArray[index]):
-                return True
-        return False
-# from org.allbinary.direction.Direction import Direction
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-# from org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory import BasicTopViewGeographicMapCellTypeFactory
+function terrainEvent(this::TopViewCharacterBehavior, layer, direction, x, y, geographicMapInterfaceArray, geographicMapCellPosition)
+        nothing
+        nothing
+end
 
+
+function terrainMove(this::TopViewCharacterBehavior, layer, geographicMapInterfaceArray, x, y)
+        nothing
+        nothing
+end
+
+
+function hasSolidBlock(this::TopViewCharacterBehavior, geographicMapInterfaceArray, geographicMapCellTypeArray)
+        local size::Int32 = jArrayLength(geographicMapInterfaceArray)
+        local basicTopViewGeographicMapCellTypeFactory = nothing
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            basicTopViewGeographicMapCellTypeFactory = (AllBinary.getGeographicMapCellTypeFactory(geographicMapInterfaceArray[index + 1]))
+            if AllBinary.isType(basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE, geographicMapCellTypeArray[index + 1])
+                return true
+            end
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        return false
+end
 

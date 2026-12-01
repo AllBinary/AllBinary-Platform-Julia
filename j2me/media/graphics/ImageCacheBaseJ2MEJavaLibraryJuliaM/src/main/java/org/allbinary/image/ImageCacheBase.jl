@@ -58,7 +58,7 @@ end
 function initImageCacheBase(this::ImageCacheBase)
         initFieldsImageCacheBase(this)
         let
-            local index::Int32 = Int32(Base.length(this.listOfList)) - Int32(1)
+            local index::Int32 = jArrayLength(this.listOfList) - Int32(1)
             while index >= Int32(0)
             try
             this.listOfList[index + 1] = newBasicArrayListD()
@@ -68,7 +68,7 @@ function initImageCacheBase(this::ImageCacheBase)
             end
         end
         let
-            index = Int32(Base.length(this.availableListOfList)) - Int32(1)
+            index = jArrayLength(this.availableListOfList) - Int32(1)
             while index >= Int32(0)
             try
             this.availableListOfList[index + 1] = newBasicArrayListD()
@@ -98,7 +98,7 @@ end
 
 function releaseAll(this::ImageCacheBase)
         let
-            local index::Int32 = Int32(Base.length(this.listOfList)) - Int32(1)
+            local index::Int32 = jArrayLength(this.listOfList) - Int32(1)
             while index >= Int32(0)
             try
             AllBinary.clear(this.availableListOfList[index + 1])
@@ -115,7 +115,7 @@ end
 
 function getIndexWH(this::ImageCacheBase, width, height)
         local foundIndex::Int32 = -Int32(1)
-        local size::Int32 = Int32(Base.length(this.widths))
+        local size::Int32 = jArrayLength(this.widths)
         let
             local index::Int32 = Int32(0)
             while index < size

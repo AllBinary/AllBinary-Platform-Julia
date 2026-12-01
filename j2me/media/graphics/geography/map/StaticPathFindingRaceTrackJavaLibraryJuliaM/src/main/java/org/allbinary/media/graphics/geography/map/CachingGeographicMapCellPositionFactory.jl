@@ -1,44 +1,52 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+# extends BasicGeographicMapCellPositionFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct CachingGeographicMapCellPositionFactory <: JObject
+    CachingGeographicMapCellPositionFactory() = new()
+end
 
-from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
+
+function initFieldsCachingGeographicMapCellPositionFactory(this::CachingGeographicMapCellPositionFactory)
+    nothing
+end
 
 
-class CachingGeographicMapCellPositionFactory(BasicGeographicMapCellPositionFactory):
-    
+function initCachingGeographicMapCellPositionFactory(this::CachingGeographicMapCellPositionFactory, geographicMapInterface)
+        initBasicGeographicMapCellPositionFactory(this, geographicMapInterface)
+        nothing
+end
 
-    def __init__(self, geographicMapInterface: BasicGeographicMap) -> None:
-        super().__init__(geographicMapInterface)
-    
+function newCachingGeographicMapCellPositionFactory(geographicMapInterface)
+    this = CachingGeographicMapCellPositionFactory()
+    initCachingGeographicMapCellPositionFactory(this, geographicMapInterface)
+    this
+end
 
-    # throws Exception
-    def createInstance(self, i_column: int, i_row: int, width: int, height: int) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactory import GeographicMapCellPositionFactory
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.util.ABHashtable import ABHashtable
-        hashtable: ABHashtable[object, object] = GeographicMapCellPositionFactory.getHashtable()
-        cellPositionKey: str = CellPosition.toStringColRow(i_column, i_row)
-        cellPositionCanBeNull: object = hashtable.get(cellPositionKey)
-        if cellPositionCanBeNull is None:
-            cellPositionCanBeNull = self.geographicMapCellPositionFactoryInterface.getInstance(self.geographicMapInterface, i_column, i_row, self.getColumns(), self.getRows(), width, height)
-            self.geographicMapCellPositionArray[i_row][i_column] = cellPositionCanBeNull
-            hashtable.put(cellPositionKey, cellPositionCanBeNull)
-        return cellPositionCanBeNull
-# from org.allbinary.graphics.CellPosition import CellPosition
-# from org.allbinary.util.ABHashtable import ABHashtable
 
+function createInstance(this::CachingGeographicMapCellPositionFactory, i_column, i_row, width, height)
+        local hashtable = AllBinary.getHashtable(GeographicMapCellPositionFactory)
+        local cellPositionKey = AllBinary.toStringColRow(CellPosition, i_column, i_row)
+        local cellPositionCanBeNull = AllBinary.get(hashtable, cellPositionKey)
+        if cellPositionCanBeNull === nothing
+            cellPositionCanBeNull = AllBinary.getInstance(this.geographicMapCellPositionFactoryInterface, this.geographicMapInterface, i_column, i_row, AllBinary.getColumns(this), AllBinary.getRows(this), width, height)
+            this.geographicMapCellPositionArray[i_row + 1][i_column + 1] = (cellPositionCanBeNull)
+            AllBinary.put(hashtable, cellPositionKey, cellPositionCanBeNull)
+        end
+        return (cellPositionCanBeNull)
+end
 

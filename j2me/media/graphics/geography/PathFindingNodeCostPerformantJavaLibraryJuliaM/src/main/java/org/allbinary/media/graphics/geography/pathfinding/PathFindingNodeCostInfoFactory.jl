@@ -1,51 +1,56 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2006 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2006 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+# extends PathFindingNodeCostInfoFactoryBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PathFindingNodeCostInfoFactory <: JObject
+    PathFindingNodeCostInfoFactory() = new()
+end
 
-from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase import PathFindingNodeCostInfoFactoryBase
+
+function initFieldsPathFindingNodeCostInfoFactory(this::PathFindingNodeCostInfoFactory)
+    nothing
+end
 
 
-class PathFindingNodeCostInfoFactory(PathFindingNodeCostInfoFactoryBase):
-    
+function initPathFindingNodeCostInfoFactory(this::PathFindingNodeCostInfoFactory, max)
+        initPathFindingNodeCostInfoFactoryBase(this)
+        initFieldsPathFindingNodeCostInfoFactory(this)
+        nothing
+        nothing
+end
 
-    def __init__(self, max: int) -> None:
-        super().__init__()
-    
+function newPathFindingNodeCostInfoFactory(max)
+    this = PathFindingNodeCostInfoFactory()
+    initPathFindingNodeCostInfoFactory(this, max)
+    this
+end
 
-    # throws Exception
-    def create(self, geographicMapInterface: BasicGeographicMap, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int, costToEnd: int) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        pass
-    
 
-    # throws Exception
-    def getTotalCost(self, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition) -> int:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
-        geographicMapCellType: GeographicMapCellType = geographicMapInterface.getCellTypeAt(comingFromGeographicMapCellPosition)
-        geographicMapCellType2: GeographicMapCellType = geographicMapInterface.getCellTypeAt(geographicMapCellPosition)
-        raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType = geographicMapCellType
-        raceTrackGeographicMapCellType2: RaceTrackGeographicMapCellType = geographicMapCellType2
-        return int(raceTrackGeographicMapCellType.getTravelCost()) + raceTrackGeographicMapCellType2.getTravelCost()
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
+function create(this::PathFindingNodeCostInfoFactory, geographicMapInterface, goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
+        nothing
+        nothing
+end
 
+
+function getTotalCost(this::PathFindingNodeCostInfoFactory, geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition)
+        local geographicMapCellType = AllBinary.getCellTypeAt(geographicMapInterface, comingFromGeographicMapCellPosition)
+        local geographicMapCellType2 = AllBinary.getCellTypeAt(geographicMapInterface, geographicMapCellPosition)
+        local raceTrackGeographicMapCellType = (geographicMapCellType)
+        local raceTrackGeographicMapCellType2 = (geographicMapCellType2)
+        return ((AllBinary.getTravelCost(raceTrackGeographicMapCellType)) % Int64) + AllBinary.getTravelCost(raceTrackGeographicMapCellType2)
+end
 

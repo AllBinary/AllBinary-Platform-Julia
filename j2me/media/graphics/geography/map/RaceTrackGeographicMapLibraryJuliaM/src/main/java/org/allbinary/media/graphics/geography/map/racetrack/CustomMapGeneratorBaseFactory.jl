@@ -1,44 +1,62 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+mutable struct CustomMapGeneratorBaseFactory <: JObject
+    CustomMapGeneratorBaseFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const CustomMapGeneratorBaseFactory_instanceValue = Ref{Any}(nothing)
+const CustomMapGeneratorBaseFactory_instanceSet = Ref(false)
+function staticGet_instance(::Type{CustomMapGeneratorBaseFactory})
+    if !CustomMapGeneratorBaseFactory_instanceSet[]
+        CustomMapGeneratorBaseFactory_instanceSet[] = true
+        CustomMapGeneratorBaseFactory_instanceValue[] = newCustomMapGeneratorBaseFactory()
+    end
+    CustomMapGeneratorBaseFactory_instanceValue[]
+end
+function staticSet_instance(::Type{CustomMapGeneratorBaseFactory}, value)
+    CustomMapGeneratorBaseFactory_instanceSet[] = true
+    CustomMapGeneratorBaseFactory_instanceValue[] = value
+end
+
+function initFieldsCustomMapGeneratorBaseFactory(this::CustomMapGeneratorBaseFactory)
+    nothing
+end
 
 
-class CustomMapGeneratorBaseFactory:
-    instance: CustomMapGeneratorBaseFactory = None
-    
-
-    @staticmethod
-    def getInstance() -> CustomMapGeneratorBaseFactory:
-        return CustomMapGeneratorBaseFactory.instance
-    
-
-    def __init__(self) -> None:
-        pass
-    
-
-    # throws Exception
-    def create(self, raceTrackGeographicMap: RaceTrackGeographicMap) -> CustomMapGeneratorBase:
-        from org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBase import CustomMapGeneratorBase
-        return CustomMapGeneratorBase()
+function getInstance(::Type{CustomMapGeneratorBaseFactory})
+        return staticGet_instance(CustomMapGeneratorBaseFactory)
+end
 
 
-def _CustomMapGeneratorBaseFactory_instance() -> object:
-    return CustomMapGeneratorBaseFactory()
+function initCustomMapGeneratorBaseFactory(this::CustomMapGeneratorBaseFactory)
+        initFieldsCustomMapGeneratorBaseFactory(this)
+        nothing
+        nothing
+end
 
-lazy_static(CustomMapGeneratorBaseFactory, "instance", _CustomMapGeneratorBaseFactory_instance)
+function newCustomMapGeneratorBaseFactory()
+    this = CustomMapGeneratorBaseFactory()
+    initCustomMapGeneratorBaseFactory(this)
+    this
+end
+
+
+function create(this::CustomMapGeneratorBaseFactory, raceTrackGeographicMap)
+        return newCustomMapGeneratorBase()
+end
 

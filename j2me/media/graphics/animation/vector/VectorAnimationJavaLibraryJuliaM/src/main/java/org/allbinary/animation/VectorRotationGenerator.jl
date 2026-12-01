@@ -75,9 +75,9 @@ function getInstanceFrames(this::VectorRotationGenerator, width, height, points,
             local totalAngle::Int16 = this.angleFactory.TOTAL_ANGLE
             local angleIncrement::Int32 = ((totalAngle) % Int32) ÷ frames
             local pointsBasicArrayList = newBasicArrayListS(((totalAngle) % Int32) ÷ angleIncrement)
-            local pointBasicArrayList = newBasicArrayListS(Int32(Base.length(points)))
+            local pointBasicArrayList = newBasicArrayListS(jArrayLength(points))
             local pointFactory = AllBinary.getInstance(PointFactory)
-            local size::Int32 = Int32(Base.length(points))
+            local size::Int32 = jArrayLength(points)
             let
                 local index::Int32 = Int32(0)
                 while index < size

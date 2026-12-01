@@ -109,7 +109,7 @@ end
 
 
 function paint(this::NumberStringHud, graphics)
-        AllBinary.paintDX(this, graphics, this.PREPEND_STRING, Int32(0), Int32(Base.length(this.PREPEND_STRING)), this.valueString, Int32(0), this.valueTotalDigits, this.offset)
+        AllBinary.paintDX(this, graphics, this.PREPEND_STRING, Int32(0), jArrayLength(this.PREPEND_STRING), this.valueString, Int32(0), this.valueTotalDigits, this.offset)
         nothing
 end
 
@@ -117,7 +117,7 @@ end
 function paintXY(this::NumberStringHud, graphics, x, y)
         AllBinary.process(this.myFontProcessor, graphics)
         local charArray = this.PREPEND_STRING
-        local len::Int32 = Int32(Base.length(this.PREPEND_STRING))
+        local len::Int32 = jArrayLength(this.PREPEND_STRING)
         local charArray2 = this.valueString
         local len2::Int32 = this.valueTotalDigits
         AllBinary.setBasicColorP(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this))

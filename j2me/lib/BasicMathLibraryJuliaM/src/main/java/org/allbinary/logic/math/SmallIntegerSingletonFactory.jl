@@ -181,7 +181,7 @@ end
 
 
 function getAtNoThrow(this::SmallIntegerSingletonFactory, index)
-        if index + this.NEGATIVE_MAX > Int32(Base.length(this.INTEGER_ARRAY)) - Int32(1)
+        if index + this.NEGATIVE_MAX > jArrayLength(this.INTEGER_ARRAY) - Int32(1)
             return this.INTEGER_ARRAY[-Int32(1) + this.NEGATIVE_MAX + 1]
         end
         return this.INTEGER_ARRAY[index + this.NEGATIVE_MAX + 1]
@@ -199,7 +199,7 @@ end
 
 function getString(this::SmallIntegerSingletonFactory, index)
         local i::Int32 = index + this.NEGATIVE_MAX
-        if this.STRING_ARRAY[i + 1] === nothing
+        if this.STRING_ARRAY[i + 1] == nothing
             this.STRING_ARRAY[i + 1] = AllBinary.toString(this.INTEGER_ARRAY[i + 1])
         end
         return this.STRING_ARRAY[i + 1]

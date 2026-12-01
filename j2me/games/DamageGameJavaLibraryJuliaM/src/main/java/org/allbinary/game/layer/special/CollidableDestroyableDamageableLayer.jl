@@ -351,7 +351,7 @@ function toStringAppend(this::CollidableDestroyableDamageableLayer, stringBuffer
         AllBinary.toStringAppend(this, stringBuffer)
         AllBinary.append(stringBuffer, commonSeps.NEW_LINE)
         local groupInterfaceArray = AllBinary.getGroupInterface(this)
-        local size::Int32 = Int32(Base.length(groupInterfaceArray))
+        local size::Int32 = jArrayLength(groupInterfaceArray)
         let
             local index::Int32 = Int32(0)
             while index < size

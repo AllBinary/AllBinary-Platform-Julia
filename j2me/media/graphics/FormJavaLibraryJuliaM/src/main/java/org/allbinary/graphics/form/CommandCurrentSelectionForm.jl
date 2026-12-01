@@ -57,7 +57,7 @@ end
 function initAnimations(this::CommandCurrentSelectionForm)
         local nullAnimation = AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), Int32(0))
         let
-            local index::Int32 = Int32(Base.length(this.selectedAnimationArray))
+            local index::Int32 = jArrayLength(this.selectedAnimationArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             this.selectedAnimationArray[index + 1] = nullAnimation
@@ -66,7 +66,7 @@ function initAnimations(this::CommandCurrentSelectionForm)
             end
         end
         let
-            index = Int32(Base.length(this.unSelectedAnimationArray))
+            index = jArrayLength(this.unSelectedAnimationArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             this.unSelectedAnimationArray[index + 1] = nullAnimation
@@ -80,7 +80,7 @@ end
 
 function addAll(this::CommandCurrentSelectionForm, items)
         let
-            local index::Int32 = Int32(Base.length(items))
+            local index::Int32 = jArrayLength(items)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.addAt(this, index, items[index + 1])
@@ -119,7 +119,7 @@ end
 
 function updateAll(this::CommandCurrentSelectionForm, graphics, items)
         let
-            local index::Int32 = Int32(Base.length(items))
+            local index::Int32 = jArrayLength(items)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.preMeasurement(items[index + 1], graphics)

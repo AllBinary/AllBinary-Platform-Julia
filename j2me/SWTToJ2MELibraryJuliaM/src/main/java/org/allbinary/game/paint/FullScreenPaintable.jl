@@ -1,71 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint
 
-from __future__ import annotations
-
-from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
-from org.allbinary.graphics.paint.Paintable import Paintable
-
-
 #SwtToJ2ME
-class FullScreenPaintable(Paintable, UpdateMyFontInterface):
+# extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct FullScreenPaintable <: JObject
+    displayInfo::Any
+    myFontProcessor::Any
+    FULLSCREEN_TEXT::Any
+    anchor::Int32
+    Y::Int32
+    beginWidth::Int32
+    FullScreenPaintable() = new()
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.Anchor import Anchor
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
-        self.displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.myFontProcessor: MyFontProcessor = UpdateMyFontProcessor(self)
-        self.FULLSCREEN_TEXT: str = "F11 - Toggle Fullscreen"
-        self.anchor: int = Anchor.TOP_LEFT
-        self.Y: int = 0
-        self.beginWidth: int = 0
-    
 
-    @staticmethod
-    def getInstance() -> FullScreenPaintable:
-        return FullScreenPaintable()
-    
+function initFieldsFullScreenPaintable(this::FullScreenPaintable)
+    this.displayInfo = nothing
+    this.myFontProcessor = nothing
+    this.FULLSCREEN_TEXT = nothing
+    this.anchor = Int32(0)
+    this.Y = Int32(0)
+    this.beginWidth = Int32(0)
+    this.displayInfo = AllBinary.getInstance(DisplayInfoSingleton)
+    this.myFontProcessor = newUpdateMyFontProcessor(this)
+    this.FULLSCREEN_TEXT = "F11 - Toggle Fullscreen"
+    this.anchor = staticGet_TOP_LEFT(Anchor)
+    this.Y = Int32(0)
+    this.beginWidth = Int32(0)
+    nothing
+end
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
 
-    def updateMeasurement(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        font: Font = graphics.getFont()
-        self.Y = 4 * font.getHeight()
-        self.beginWidth = (font.stringWidth(self.FULLSCREEN_TEXT) >> 1)
-        self.myFontProcessor = MyFontProcessor.getInstance()
-    
+function getInstance(::Type{FullScreenPaintable})
+        return newFullScreenPaintable()
+end
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        self.myFontProcessor.process(graphics)
-        halfWidth: int = self.displayInfo.getLastHalfWidth()
-        height: int = self.displayInfo.getLastHeight()
-        graphics.drawString(self.FULLSCREEN_TEXT, halfWidth - self.beginWidth, height - self.Y, self.anchor)
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.graphics.Anchor import Anchor
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-# from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
 
+function initFullScreenPaintable(this::FullScreenPaintable)
+        initPaintable(this)
+        initFieldsFullScreenPaintable(this)
+        nothing
+        nothing
+end
+
+function newFullScreenPaintable()
+    this = FullScreenPaintable()
+    initFullScreenPaintable(this)
+    this
+end
+
+
+function updateMeasurement(this::FullScreenPaintable, graphics)
+        local font = AllBinary.getFont(graphics)
+        this.Y = Int32(4) * AllBinary.getHeight(font)
+        this.beginWidth = (AllBinary.stringWidth(font, this.FULLSCREEN_TEXT) >> Int32(1))
+        this.myFontProcessor = AllBinary.getInstance(MyFontProcessor)
+        nothing
+end
+
+
+function paint(this::FullScreenPaintable, graphics)
+        AllBinary.process(this.myFontProcessor, graphics)
+        local halfWidth::Int32 = AllBinary.getLastHalfWidth(this.displayInfo)
+        local height::Int32 = AllBinary.getLastHeight(this.displayInfo)
+        AllBinary.drawString(graphics, this.FULLSCREEN_TEXT, halfWidth - this.beginWidth, height - this.Y, this.anchor)
+        nothing
+end
 

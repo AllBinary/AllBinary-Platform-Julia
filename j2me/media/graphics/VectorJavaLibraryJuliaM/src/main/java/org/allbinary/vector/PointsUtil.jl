@@ -54,13 +54,13 @@ end
 
 
 function adjustXY(this::PointsUtil, points, x, y)
-        local size::Int32 = Int32(Base.length(points))
+        local size::Int32 = jArrayLength(points)
         local newPoints = jNewArrayOf(Vector{Vector{Int32}}, size, () -> jNewArrayOf(Vector{Int32}, Int32(0), () -> jNewArray(Int32, Int32(0), Int32(0))))
         let
             local index::Int32 = Int32(0)
             while index < size
             try
-            local size2::Int32 = Int32(Base.length(points[index + 1]))
+            local size2::Int32 = jArrayLength(points[index + 1])
             newPoints[index + 1] = jNewArrayOf(Vector{Int32}, size2, () -> jNewArray(Int32, Int32(2), Int32(0)))
             let
                 local index2::Int32 = Int32(0)
@@ -93,10 +93,10 @@ end
 
 
 function adjust(this::PointsUtil, points, x, y)
-        local newPoints = jNewArrayOf(Vector{Int32}, Int32(Base.length(points)), () -> jNewArray(Int32, Int32(2), Int32(0)))
+        local newPoints = jNewArrayOf(Vector{Int32}, jArrayLength(points), () -> jNewArray(Int32, Int32(2), Int32(0)))
         let
             local index2::Int32 = Int32(0)
-            while index2 < Int32(Base.length(points))
+            while index2 < jArrayLength(points)
             try
             if points[index2 + 1][Int32(0) + 1] != Int32(1000)
                 newPoints[index2 + 1][Int32(0) + 1] = points[index2 + 1][Int32(0) + 1] + x

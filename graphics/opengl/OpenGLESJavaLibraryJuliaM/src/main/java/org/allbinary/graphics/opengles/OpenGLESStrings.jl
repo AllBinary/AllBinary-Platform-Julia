@@ -1,83 +1,98 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
-from __future__ import annotations
+mutable struct OpenGLESStrings <: JObject
+    OpenGLESStrings() = new()
+end
 
 
+function initFieldsOpenGLESStrings(this::OpenGLESStrings)
+    nothing
+end
 
-class OpenGLESStrings:
-    
+function initOpenGLESStrings(this::OpenGLESStrings)
+    initFieldsOpenGLESStrings(this)
+end
 
-    # throws Exception
-    def set(self, gl: GL10) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-    
+function newOpenGLESStrings()
+    this = OpenGLESStrings()
+    initOpenGLESStrings(this)
+    this
+end
 
-    def initFont(self, gl: GL10, width: int, height: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-    
 
-    # throws Exception
-    def update(self, gl: GL10, width: int, height: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-    
+function set(this::OpenGLESStrings, gl)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
 
-    def drawChar(self, gl: GL10, graphics: Graphics, character: str, x: int, y: int, anchor: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.lcdui.Graphics import Graphics
-        raise RuntimeError()
-    
 
-    def drawChars(self, gl: GL10, graphics: Graphics, data: list[str], offset: int, length: int, x: int, y: int, anchor: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.lcdui.Graphics import Graphics
-        raise RuntimeError()
-    
+function initFont(this::OpenGLESStrings, gl, width, height)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
 
-    def drawString(self, gl: GL10, graphics: Graphics, string: str, x: int, y: int, anchor: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.lcdui.Graphics import Graphics
-        raise RuntimeError()
-    
 
-    def drawSubstring(self, gl: GL10, graphics: Graphics, string: str, offset: int, len_: int, x: int, y: int, anchor: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.lcdui.Graphics import Graphics
-        raise RuntimeError()
-    
+function update(this::OpenGLESStrings, gl, width, height)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
 
-    def charWidth(self, ch: str) -> int:
-        raise RuntimeError()
-    
 
-    def charsWidth(self, ch: list[str], offset: int, length: int) -> int:
-        raise RuntimeError()
-    
+function drawChar(this::OpenGLESStrings, gl, graphics, character, x, y, anchor)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
 
-    def stringWidth(self, string: str) -> int:
-        raise RuntimeError()
-    
 
-    # Java overloaded method: Python keeps the last definition
-    def stringWidth(self, string: str, offset: int, len_: int) -> int:
-        raise RuntimeError()
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
+function drawChars(this::OpenGLESStrings, gl, graphics, data, offset, length, x, y, anchor)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
 
+
+function drawString(this::OpenGLESStrings, gl, graphics, string, x, y, anchor)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function drawSubstring(this::OpenGLESStrings, gl, graphics, string, offset, len, x, y, anchor)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function charWidth(this::OpenGLESStrings, ch)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function charsWidth(this::OpenGLESStrings, ch, offset, length)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function stringWidth(this::OpenGLESStrings, string)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function stringWidth(this::OpenGLESStrings, string, offset, len)
+        throw(jNewException("RuntimeException", ""))
+end
 

@@ -82,7 +82,7 @@ function update(this::HealthHudWidget)
         if this.xArray !== nothing
             let
                 local index::Int32 = Int32(0)
-                while index < Int32(Base.length(this.xArray))
+                while index < jArrayLength(this.xArray)
                 try
                 this.xArray[index + 1] = AllBinary.getX(this) + (index * Int32(16))
                 finally

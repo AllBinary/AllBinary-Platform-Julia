@@ -108,7 +108,7 @@ end
 
 function setImageArray(this::ImageArrayAnimation, imageArray)
         this.imageArray = imageArray
-        this.totalFrames = Int32(Base.length(imageArray))
+        this.totalFrames = jArrayLength(imageArray)
         this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, this.totalFrames)
         nothing
 end

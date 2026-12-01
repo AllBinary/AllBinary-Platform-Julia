@@ -78,7 +78,7 @@ function initTitleAnimation(this::TitleAnimation, animationInterfaceArray, basic
         initFieldsTitleAnimation(this)
         this.lastFrameStartTime = AllBinary.currentTimeMillis(this.systemWrapper)
         this.animationInterfaceArray = animationInterfaceArray
-        this.sizeP = Int32(Base.length(this.animationInterfaceArray))
+        this.sizeP = jArrayLength(this.animationInterfaceArray)
         this.basicColorArray = basicColorArray
         this.dxArray = dxArray
         this.dyArray = dyArray

@@ -1,613 +1,699 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
-
-from org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer import MultiPlayerGameLayer
-from org.allbinary.game.input.GameInputInterface import GameInputInterface
-from org.allbinary.game.input.GameKeyEventSourceInterface import GameKeyEventSourceInterface
-from org.allbinary.game.tick.TickableInterface import TickableInterface
-from org.allbinary.game.layer.RTSInterface import RTSInterface
-from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-
-
-class RTSLayer(MultiPlayerGameLayer, TickableInterface, GameInputInterface, GameKeyEventSourceInterface, RTSInterface, PathFindingLayerInterface):
-    id: int = 0
-    MAIN_INDEX: int = 0
-    SECONDARY_INDEX: int = 1
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-        from org.allbinary.animation.Animation import Animation
-        from org.allbinary.animation.IndexedAnimation import IndexedAnimation
-        from org.allbinary.game.health.Health import Health
-        from org.allbinary.game.input.GameInputProcessor import GameInputProcessor
-        from org.allbinary.game.input.InputFactory import InputFactory
-        from org.allbinary.game.layer.waypoint.Waypoint2LogHelper import Waypoint2LogHelper
-        from org.allbinary.game.layer.waypoint.WaypointLogHelper import WaypointLogHelper
-        from org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper import WaypointRunnableLogHelper
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.math.LayerDistanceUtil import LayerDistanceUtil
-        from org.allbinary.util.ABHashtable import ABHashtable
-        self.debug: bool = True
-        self.showMoreCaptionStates: bool = self.debug
-        self.inputProcessorArray: list[GameInputProcessor] = [None] * (InputFactory.getInstance().MAX)
-        self.rtsLayer2LogHelper: RTSLayer2LogHelper = RTSLayer2LogHelper.getInstance()
-        self.waypointLogHelperP: WaypointLogHelper = WaypointLogHelper.getInstance()
-        self.waypoint2LogHelperP: Waypoint2LogHelper = Waypoint2LogHelper.getInstance()
-        self.waypointRunnableLogHelperP: WaypointRunnableLogHelper = WaypointRunnableLogHelper.getInstance()
-        self.rtsFormInput: RTSFormInput = None
-        self.verticleBuildAnimationInterface: IndexedAnimation = None
-        self.rangeAnimation: Animation = None
-        self.initRangeAnimation: Animation = None
-        self.sensorRangeAnimation: Animation = None
-        self.initSensorRangeAnimation: Animation = None
-        self.baseAnimationInterface: Animation = None
-        self.buildFrameTimeHelper: TimeDelayHelper = TimeDelayHelper(50)
-        self.buildAnimationInterface: Animation = None
-        self.animationInterface: Animation = None
-        self.initAnimationInterface: IndexedAnimation = None
-        self.indexedButShouldBeRotationAnimationInterface: IndexedAnimation = None
-        self.emptyAnimationInterface: IndexedAnimation = None
-        self.destroyAnimationInterface: IndexedAnimation = None
-        self.fireTimeHelper: TimeDelayHelper = TimeDelayHelper(700)
-        self.rootName: str = None
-        self.hashtable: ABHashtable[object, object] = StdUtil.getInstance().createHashtable()
-        self.BUILD_VALUE: int = 63
-        self.geographicMapCellPositionAreaBase: GeographicMapCellPositionAreaBase = None
-        self.healthInterface: Health = Health.NULL_HEALTH
-        self.level: int = 1
-        self.maxLevel: int = 1
-        self.hackVerticleBuild: int = self.BUILD_VALUE
-        self.slightAngle: int = 0
-        self.percentCompleteP: int = 0
-        self.destroyed: bool = False
-        self.selected: bool = False
-        self.rtsLayerUtil: RTSLayerUtil = RTSLayerUtil.getInstance()
-        self.layerDistanceUtil: LayerDistanceUtil = LayerDistanceUtil.getInstance()
-    
+# extends MultiPlayerGameLayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct RTSLayer <: JObject
+    debug::Bool
+    showMoreCaptionStates::Bool
+    inputProcessorArray::Any
+    rtsLayer2LogHelper::Any
+    waypointLogHelperP::Any
+    waypoint2LogHelperP::Any
+    waypointRunnableLogHelperP::Any
+    rtsFormInput::Any
+    verticleBuildAnimationInterface::Any
+    rangeAnimation::Any
+    initRangeAnimation::Any
+    sensorRangeAnimation::Any
+    initSensorRangeAnimation::Any
+    baseAnimationInterface::Any
+    buildFrameTimeHelper::Any
+    buildAnimationInterface::Any
+    animationInterface::Any
+    initAnimationInterface::Any
+    indexedButShouldBeRotationAnimationInterface::Any
+    emptyAnimationInterface::Any
+    destroyAnimationInterface::Any
+    fireTimeHelper::Any
+    rootName::Any
+    hashtable::Any
+    BUILD_VALUE::Int32
+    geographicMapCellPositionAreaBase::Any
+    healthInterface::Any
+    level::Int32
+    maxLevel::Int32
+    hackVerticleBuild::Int32
+    slightAngle::Int32
+    percentCompleteP::Int32
+    destroyed::Bool
+    selected::Bool
+    rtsLayerUtil::Any
+    layerDistanceUtil::Any
+    RTSLayer() = new()
+end
+
+const RTSLayer_idValue = Ref{Any}(nothing)
+const RTSLayer_idSet = Ref(false)
+function staticGet_id(::Type{RTSLayer})
+    if !RTSLayer_idSet[]
+        RTSLayer_idSet[] = true
+        RTSLayer_idValue[] = Int32(0)
+    end
+    RTSLayer_idValue[]
+end
+function staticSet_id(::Type{RTSLayer}, value)
+    RTSLayer_idSet[] = true
+    RTSLayer_idValue[] = value
+end
+const RTSLayer_MAIN_INDEXValue = Ref{Any}(nothing)
+const RTSLayer_MAIN_INDEXSet = Ref(false)
+function staticGet_MAIN_INDEX(::Type{RTSLayer})
+    if !RTSLayer_MAIN_INDEXSet[]
+        RTSLayer_MAIN_INDEXSet[] = true
+        RTSLayer_MAIN_INDEXValue[] = Int32(0)
+    end
+    RTSLayer_MAIN_INDEXValue[]
+end
+function staticSet_MAIN_INDEX(::Type{RTSLayer}, value)
+    RTSLayer_MAIN_INDEXSet[] = true
+    RTSLayer_MAIN_INDEXValue[] = value
+end
+const RTSLayer_SECONDARY_INDEXValue = Ref{Any}(nothing)
+const RTSLayer_SECONDARY_INDEXSet = Ref(false)
+function staticGet_SECONDARY_INDEX(::Type{RTSLayer})
+    if !RTSLayer_SECONDARY_INDEXSet[]
+        RTSLayer_SECONDARY_INDEXSet[] = true
+        RTSLayer_SECONDARY_INDEXValue[] = Int32(1)
+    end
+    RTSLayer_SECONDARY_INDEXValue[]
+end
+function staticSet_SECONDARY_INDEX(::Type{RTSLayer}, value)
+    RTSLayer_SECONDARY_INDEXSet[] = true
+    RTSLayer_SECONDARY_INDEXValue[] = value
+end
+
+function initFieldsRTSLayer(this::RTSLayer)
+    this.debug = false
+    this.showMoreCaptionStates = false
+    this.inputProcessorArray = nothing
+    this.rtsLayer2LogHelper = nothing
+    this.waypointLogHelperP = nothing
+    this.waypoint2LogHelperP = nothing
+    this.waypointRunnableLogHelperP = nothing
+    this.rtsFormInput = nothing
+    this.verticleBuildAnimationInterface = nothing
+    this.rangeAnimation = nothing
+    this.initRangeAnimation = nothing
+    this.sensorRangeAnimation = nothing
+    this.initSensorRangeAnimation = nothing
+    this.baseAnimationInterface = nothing
+    this.buildFrameTimeHelper = nothing
+    this.buildAnimationInterface = nothing
+    this.animationInterface = nothing
+    this.initAnimationInterface = nothing
+    this.indexedButShouldBeRotationAnimationInterface = nothing
+    this.emptyAnimationInterface = nothing
+    this.destroyAnimationInterface = nothing
+    this.fireTimeHelper = nothing
+    this.rootName = nothing
+    this.hashtable = nothing
+    this.BUILD_VALUE = Int32(0)
+    this.geographicMapCellPositionAreaBase = nothing
+    this.healthInterface = nothing
+    this.level = Int32(0)
+    this.maxLevel = Int32(0)
+    this.hackVerticleBuild = Int32(0)
+    this.slightAngle = Int32(0)
+    this.percentCompleteP = Int32(0)
+    this.destroyed = false
+    this.selected = false
+    this.rtsLayerUtil = nothing
+    this.layerDistanceUtil = nothing
+    this.debug = true
+    this.showMoreCaptionStates = this.debug
+    this.inputProcessorArray = jNewArray(Any, AllBinary.getInstance(InputFactory).MAX, nothing)
+    this.rtsLayer2LogHelper = AllBinary.getInstance(RTSLayer2LogHelper)
+    this.waypointLogHelperP = AllBinary.getInstance(WaypointLogHelper)
+    this.waypoint2LogHelperP = AllBinary.getInstance(Waypoint2LogHelper)
+    this.waypointRunnableLogHelperP = AllBinary.getInstance(WaypointRunnableLogHelper)
+    
+    
+    
+    
+    
+    
+    
+    this.buildFrameTimeHelper = newTimeDelayHelper(Int32(50))
+    
+    
+    
+    
+    
+    
+    this.fireTimeHelper = newTimeDelayHelper(Int32(700))
+    
+    this.hashtable = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
+    this.BUILD_VALUE = Int32(63)
+    
+    this.healthInterface = staticGet_NULL_HEALTH(Health)
+    this.level = Int32(1)
+    this.maxLevel = Int32(1)
+    this.hackVerticleBuild = this.BUILD_VALUE
+    this.slightAngle = Int32(0)
+    this.percentCompleteP = Int32(0)
+    this.destroyed = false
+    this.selected = false
+    this.rtsLayerUtil = AllBinary.getInstance(RTSLayerUtil)
+    this.layerDistanceUtil = AllBinary.getInstance(LayerDistanceUtil)
+    nothing
+end
+
+
+function createSimulatedInstance(::Type{RTSLayer}, remoteInfo)
+        local nullAnimationInterfaceFactoryInterface = AllBinary.getFactoryInstance(NullAnimationFactory)
+        local nullIndexedAnimationInterfaceFactoryInterface = AllBinary.getFactoryInstance(NullIndexedAnimationFactory)
+        return newRTSLayer(staticGet_REMOTE_INFO(RemoteInfo), AllBinary.getInstance(GroupFactory).NULL_GROUP_ARRAY, AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_NULL_HEALTH(Health), AllBinary.getInstance(NullRTSFormInputFactory), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, AllBinary.getFactoryInstance(NullIndexedAnimationFactory), staticGet_SINGLETON(RectangleFactory), Int32(0), Int32(0), newTileLayerPositionIntoViewPosition())
+end
+
+
+function initRTSLayer(this::RTSLayer, remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
+        initMultiPlayerGameLayer(this, remoteInfo, groupInterface, name, rectangle, viewPosition)
+        initFieldsRTSLayer(this)
+        AllBinary.initInputProcessors(this)
+        this.rootName = rootName
+        this.healthInterface = healthInterface
+        this.rtsFormInput = rtsFormInput
+        AllBinary.setPosition(this, x, y, this.z)
+        this.verticleBuildAnimationInterface = (AllBinary.getInstance(verticleBuildAnimationInterfaceFactoryInterface, Int32(0)))
+        this.buildAnimationInterface = AllBinary.getInstance(buildAnimationInterfaceFactoryInterface, Int32(0))
+        this.baseAnimationInterface = AllBinary.getInstance(baseAnimationInterfaceFactoryInterface, Int32(0))
+        this.emptyAnimationInterface = (AllBinary.getInstance(emptyAnimationInterfaceFactoryInterface, Int32(0)))
+        this.indexedButShouldBeRotationAnimationInterface = (AllBinary.getInstance(animationInterfaceFactoryInterface, Int32(0)))
+        this.initAnimationInterface = this.indexedButShouldBeRotationAnimationInterface
+        this.destroyAnimationInterface = (AllBinary.getInstanceAnimation(proceduralAnimationInterfaceFactoryInterface, this.indexedButShouldBeRotationAnimationInterface))
+        local animation = AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), Int32(0))
+        this.rangeAnimation = animation
+        this.initRangeAnimation = animation
+        this.sensorRangeAnimation = animation
+        this.initSensorRangeAnimation = animation
+        this.animationInterface = this.initAnimationInterface
+        this.geographicMapCellPositionAreaBase = newGeographicMapCellPositionArea(this)
+        nothing
+end
+
+function newRTSLayer(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
+    this = RTSLayer()
+    initRTSLayer(this, remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
+    this
+end
+
+
+function setAllBinaryGameLayerManager(this::RTSLayer, allBinaryGameLayerManager)
+        AllBinary.setAllBinaryGameLayerManager(this, allBinaryGameLayerManager)
+        local geographicMapCompositeInterface = (this.allBinaryGameLayerManagerP)
+        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+        local tiledLayer = AllBinary.getAllBinaryTiledLayer(geographicMapInterface)
+        local viewPosition2 = (AllBinary.getViewPosition(this))
+        AllBinary.setTiledLayer(viewPosition2, tiledLayer)
+        AllBinary.updateWaypointBehavior(this, geographicMapInterface)
+        nothing
+end
 
-    # throws Exception
-    @staticmethod
-    def createSimulatedInstance(remoteInfo: RemoteInfo) -> RTSLayer:
-        from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-        from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-        from org.allbinary.animation.NullIndexedAnimationFactory import NullIndexedAnimationFactory
-        from org.allbinary.game.health.Health import Health
-        from org.allbinary.game.identification.GroupFactory import GroupFactory
-        from org.allbinary.game.input.form.NullRTSFormInputFactory import NullRTSFormInputFactory
-        from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-        from org.allbinary.graphics.RectangleFactory import RectangleFactory
-        from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        nullAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()
-        nullIndexedAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()
-        return RTSLayer(RemoteInfo.REMOTE_INFO, GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0, TileLayerPositionIntoViewPosition())
-    
 
-    def __init__(self, remoteInfo: RemoteInfo, groupInterface: list[Group], rootName: str, name: str, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int, y: int, viewPosition: ViewPositionBase) -> None:
-        from org.allbinary.game.layer.GeographicMapCellPositionArea import GeographicMapCellPositionArea
-        from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-        from org.allbinary.animation.Animation import Animation
-        from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-        from org.allbinary.animation.IndexedAnimation import IndexedAnimation
-        from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-        from org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
-        from org.allbinary.game.health.Health import Health
-        from org.allbinary.game.identification.Group import Group
-        from org.allbinary.graphics.Rectangle import Rectangle
-        from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-        from org.allbinary.view.ViewPositionBase import ViewPositionBase
-        super().__init__(remoteInfo, groupInterface, name, rectangle, viewPosition)
-        self._init_fields()
-        self.initInputProcessors()
-        self.rootName = rootName
-        self.healthInterface = healthInterface
-        self.rtsFormInput = rtsFormInput
-        self.setPosition(x, y, self.z)
-        self.verticleBuildAnimationInterface = verticleBuildAnimationInterfaceFactoryInterface.getInstance(0)
-        self.buildAnimationInterface = buildAnimationInterfaceFactoryInterface.getInstance(0)
-        self.baseAnimationInterface = baseAnimationInterfaceFactoryInterface.getInstance(0)
-        self.emptyAnimationInterface = emptyAnimationInterfaceFactoryInterface.getInstance(0)
-        self.indexedButShouldBeRotationAnimationInterface = animationInterfaceFactoryInterface.getInstance(0)
-        self.initAnimationInterface = self.indexedButShouldBeRotationAnimationInterface
-        self.destroyAnimationInterface = proceduralAnimationInterfaceFactoryInterface.getInstanceAnimation(self.indexedButShouldBeRotationAnimationInterface)
-        animation: Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
-        self.rangeAnimation = animation
-        self.initRangeAnimation = animation
-        self.sensorRangeAnimation = animation
-        self.initSensorRangeAnimation = animation
-        self.animationInterface = self.initAnimationInterface
-        self.geographicMapCellPositionAreaBase = GeographicMapCellPositionArea(self)
-    
+function updateWaypointBehavior(this::RTSLayer, geographicMapInterface)
+        AllBinary.update(this.geographicMapCellPositionAreaBase, geographicMapInterface)
+        nothing
+end
 
-    # throws Exception
-    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager: AllBinaryGameLayerManager) -> None:
-        from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        super().setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = self.allBinaryGameLayerManagerP
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        viewPosition2: TileLayerPositionIntoViewPosition = self.getViewPosition()
-        viewPosition2.setTiledLayer(tiledLayer)
-        self.updateWaypointBehavior(geographicMapInterface)
-    
 
-    # throws Exception
-    def updateWaypointBehavior(self, geographicMapInterface: BasicGeographicMap) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        self.geographicMapCellPositionAreaBase.update(geographicMapInterface)
-    
+function construct(this::RTSLayer, rtsPlayerLayerInterface)
+        AllBinary.addListener(AllBinary.getInstance(ViewPositionEventHandler), (this))
+        this.animationInterface = this.buildAnimationInterface
+        this.hackVerticleBuild = Int32(0)
+        nothing
+end
 
-    # throws Exception
-    def construct(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.view.event.ViewPositionEventHandler import ViewPositionEventHandler
-        ViewPositionEventHandler.getInstance().addListener(self)
-        self.animationInterface = self.buildAnimationInterface
-        self.hackVerticleBuild = 0
-    
 
-    def select(self) -> None:
-        self.rangeAnimation = self.initRangeAnimation
-        self.sensorRangeAnimation = self.initSensorRangeAnimation
-        self.setSelected(True)
-    
+function select(this::RTSLayer)
+        this.rangeAnimation = this.initRangeAnimation
+        this.sensorRangeAnimation = this.initSensorRangeAnimation
+        AllBinary.setSelected(this, true)
+        nothing
+end
 
-    def deselect(self) -> None:
-        from org.allbinary.animation.Animation import Animation
-        from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-        animation: Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
-        self.rangeAnimation = animation
-        self.sensorRangeAnimation = animation
-        self.setSelected(False)
-    
 
-    def setSelected(self, selected: bool) -> None:
-        self.selected = selected
-    
+function deselect(this::RTSLayer)
+        local animation = AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), Int32(0))
+        this.rangeAnimation = animation
+        this.sensorRangeAnimation = animation
+        AllBinary.setSelected(this, false)
+        nothing
+end
 
-    def isSelected(self) -> bool:
-        return self.selected
-    
 
-    def getPercentComplete(self) -> int:
-        return self.percentCompleteP
-    
+function setSelected(this::RTSLayer, selected)
+        this.selected = selected
+        nothing
+end
 
-    def getScrollSelectionForm(self) -> ScrollSelectionForm:
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        return ScrollSelectionForm.getNullScrollSelectionForm()
-    
 
-    def initInputProcessors(self) -> None:
-        from org.allbinary.game.input.GameInputProcessorUtil import GameInputProcessorUtil
-        GameInputProcessorUtil.init(self.inputProcessorArray)
-    
+function isSelected(this::RTSLayer)
+        return this.selected
+end
 
-    # throws Exception
-    def processBuiltTick(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        self.animationInterface = self.indexedButShouldBeRotationAnimationInterface
-    
 
-    def processTick(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        try:
-            if self.isCompleted():
-                self.processBuiltTick(allBinaryLayerManager)
-            else:
-                self.build()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "processTick", e)
-    
+function getPercentComplete(this::RTSLayer)
+        return this.percentCompleteP
+end
 
-    # throws Exception
-    def processInput(self, layerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        pass
-    
 
-    def reload(self) -> None:
-        pass
-    
+function getScrollSelectionForm(this::RTSLayer)
+        return AllBinary.getNullScrollSelectionForm(ScrollSelectionForm)
+end
 
-    def onMovement(self, trackingEvent: TrackingEvent) -> None:
-        from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
-        pass
-    
 
-    # throws Exception
-    def onMovementFound(self, trackingEvent: TrackingEvent) -> None:
-        from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
-        pass
-    
+function initInputProcessors(this::RTSLayer)
+        AllBinary.init(GameInputProcessorUtil, this.inputProcessorArray)
+        nothing
+end
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.view.ViewPositionBase import ViewPositionBase
-        super().paintFirst(graphics)
-        viewPosition: ViewPositionBase = self.getViewPosition()
-        viewX: int = viewPosition.getX()
-        viewY: int = viewPosition.getY()
-        self.getAnimationInterface().paintXY(graphics, viewX, viewY)
-    
 
-    # throws Exception
-    def damage(self, damage: int, damageType: int) -> None:
-        pass
-    
+function processBuiltTick(this::RTSLayer, allBinaryLayerManager)
+        this.animationInterface = this.indexedButShouldBeRotationAnimationInterface
+        nothing
+end
 
-    def getSourceId(self) -> int:
-        return RTSLayer.id
-    
 
-    def downgrade(self) -> None:
-        self.rtsLayerUtil.downgrade(self)
-    
+function processTick(this::RTSLayer, allBinaryLayerManager)
+        try
+            if AllBinary.isCompleted(this)
+                AllBinary.processBuiltTick(this, allBinaryLayerManager)
+            else
+                AllBinary.build(this)
+            end
+        catch e
+            AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, "processTick", e)
+        end
+        nothing
+end
 
-    def upgrade(self) -> None:
-        self.rtsLayerUtil.upgrade(self)
-    
 
-    def isCompleted(self) -> bool:
-        if self.hackVerticleBuild < self.BUILD_VALUE:
-            return False
-        else:
-            return True
-    
+function processInput(this::RTSLayer, layerManager)
+        nothing
+        nothing
+end
 
-    # throws Exception
-    def build(self) -> None:
-        if self.buildFrameTimeHelper.isTimeTNT():
-            self.animationInterface = self.buildAnimationInterface
-            self.verticleBuildAnimationInterface.nextFrame()
-            self.hackVerticleBuild += 1
-        self.percentCompleteP = int(100 * self.hackVerticleBuild / self.BUILD_VALUE)
-        self.getHudPaintable().updateInfo()
-    
 
-    def isSelfUpgradeable(self) -> bool:
-        return True
-    
+function reload(this::RTSLayer)
+        nothing
+        nothing
+end
 
-    def getCost(self) -> int:
-        return self.rtsLayerUtil.getCost(self)
-    
 
-    def getDowngradeCost(self) -> int:
-        return self.rtsLayerUtil.getDowngradeCost(self)
-    
+function onMovement(this::RTSLayer, trackingEvent)
+        nothing
+        nothing
+end
 
-    def getUpgradeCost(self) -> int:
-        return self.rtsLayerUtil.getUpgradeCost(self)
-    
 
-    def isUpgradeable(self) -> bool:
-        if self.getLevel() < self.getMaxLevel():
-            return True
-        else:
-            return False
-    
+function onMovementFound(this::RTSLayer, trackingEvent)
+        nothing
+        nothing
+end
 
-    def isDowngradeable(self) -> bool:
-        if self.getLevel() > 1:
-            return True
-        else:
-            return False
-    
 
-    def getLevel(self) -> int:
-        return self.level
-    
+function paint(this::RTSLayer, graphics)
+        AllBinary.paintFirst(this, graphics)
+        local viewPosition = AllBinary.getViewPosition(this)
+        local viewX::Int32 = AllBinary.getX(viewPosition)
+        local viewY::Int32 = AllBinary.getY(viewPosition)
+        AllBinary.paintXY(AllBinary.getAnimationInterface(this), graphics, viewX, viewY)
+        nothing
+end
 
-    def setLevel(self, level: int) -> None:
-        self.level = level
-    
 
-    def getVerticleBuildAnimationInterface(self) -> Animation:
-        from org.allbinary.animation.Animation import Animation
-        return self.verticleBuildAnimationInterface
-    
+function damage(this::RTSLayer, damage, damageType)
+        nothing
+        nothing
+end
 
-    def getAnimationInterface(self) -> Animation:
-        from org.allbinary.animation.Animation import Animation
-        return self.animationInterface
-    
 
-    def setAnimationInterface(self, animationInterface: Animation) -> None:
-        from org.allbinary.animation.Animation import Animation
-        self.animationInterface = animationInterface
-    
+function getSourceId(this::RTSLayer)
+        return staticGet_id(RTSLayer)
+end
 
-    # throws Exception
-    def setTarget(self, targetGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        anotherTargetDistance: int = self.layerDistanceUtil.getDistance(self, targetGameLayer)
-        waypointBehaviorBase: WaypointBehaviorBase = self.getWaypointBehavior()
-        waypointBehaviorBase.setTargetWithDistance(targetGameLayer, anotherTargetDistance)
-    
 
-    def createHudPaintable(self) -> SelectionHudPaintable:
-        raise RuntimeError()
-    
+function downgrade(this::RTSLayer)
+        AllBinary.downgrade(this.rtsLayerUtil, this)
+        nothing
+end
 
-    def getHudPaintable(self) -> SelectionHudPaintable:
-        raise RuntimeError()
-    
 
-    def getMaxLevel(self) -> int:
-        return self.maxLevel
-    
+function upgrade(this::RTSLayer)
+        AllBinary.upgrade(this.rtsLayerUtil, this)
+        nothing
+end
 
-    def setMaxLevel(self, maxLevel: int) -> None:
-        self.maxLevel = maxLevel
-    
 
-    def getHealthInterface(self) -> Health:
-        from org.allbinary.game.health.Health import Health
-        return self.healthInterface
-    
+function isCompleted(this::RTSLayer)
+        if this.hackVerticleBuild < this.BUILD_VALUE
+            return false
+        else
+            return true
+        end
+end
 
-    def setHealthInterface(self, healthInterface: Health) -> None:
-        from org.allbinary.game.health.Health import Health
-        self.healthInterface = healthInterface
-    
 
-    def getRTSFormInput(self) -> RTSFormInput:
-        from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-        return self.rtsFormInput
-    
+function build(this::RTSLayer)
+        if AllBinary.isTimeTNT(this.buildFrameTimeHelper)
+            this.animationInterface = this.buildAnimationInterface
+            AllBinary.nextFrame(this.verticleBuildAnimationInterface)
+            this.hackVerticleBuild += Int32(1)
+        end
+        this.percentCompleteP = Int32(100) * this.hackVerticleBuild ÷ this.BUILD_VALUE
+        AllBinary.updateInfo(AllBinary.getHudPaintable(this))
+        nothing
+end
 
-    # throws Exception
-    def isDestroyed(self) -> bool:
-        return self.destroyed
-    
 
-    # throws Exception
-    def setDestroyed(self, destroyed: bool) -> None:
-        from org.allbinary.game.combat.destroy.DestroyedLayerProcessor import DestroyedLayerProcessor
-        from org.allbinary.view.event.ViewPositionEventHandler import ViewPositionEventHandler
-        self.destroyed = destroyed
-        if self.isDestroyed():
-            DestroyedLayerProcessor.getInstance().add(self)
-            ViewPositionEventHandler.getInstance().removeListener(self)
-    
+function isSelfUpgradeable(this::RTSLayer)
+        return true
+end
 
-    def getEndGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
-    
 
-    def getGeographicMapCellPositionArea(self) -> GeographicMapCellPositionAreaBase:
-        return self.geographicMapCellPositionAreaBase
-    
+function getCost(this::RTSLayer)
+        return AllBinary.getCost(this.rtsLayerUtil, this)
+end
 
-    def shouldHandleStartSameAsEnd(self) -> bool:
-        return True
-    
 
-    # throws Exception
-    def handleCost(self, ownerLayer: PathFindingLayerInterface) -> None:
-        pass
-    
+function getDowngradeCost(this::RTSLayer)
+        return AllBinary.getDowngradeCost(this.rtsLayerUtil, this)
+end
 
-    def getWaypointBehavior(self) -> WaypointBehaviorBase:
-        raise RuntimeError()
-    
 
-    def getParentLayer(self) -> PathFindingLayerInterface:
-        raise RuntimeError()
-    
+function getUpgradeCost(this::RTSLayer)
+        return AllBinary.getUpgradeCost(this.rtsLayerUtil, this)
+end
 
-    def getRTSLayer2LogHelper(self) -> RTSLayer2LogHelper:
-        return self.rtsLayer2LogHelper
-    
 
-    def getWaypointLogHelper(self) -> WaypointLogHelper:
-        from org.allbinary.game.layer.waypoint.WaypointLogHelper import WaypointLogHelper
-        return self.waypointLogHelperP
-    
+function isUpgradeable(this::RTSLayer)
+        if AllBinary.getLevel(this) < AllBinary.getMaxLevel(this)
+            return true
+        else
+            return false
+        end
+end
 
-    def getWaypoint2LogHelper(self) -> Waypoint2LogHelper:
-        from org.allbinary.game.layer.waypoint.Waypoint2LogHelper import Waypoint2LogHelper
-        return self.waypoint2LogHelperP
-    
 
-    def getWaypointRunnableLogHelper(self) -> WaypointRunnableLogHelper:
-        from org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper import WaypointRunnableLogHelper
-        return self.waypointRunnableLogHelperP
-    
+function isDowngradeable(this::RTSLayer)
+        if AllBinary.getLevel(this) > Int32(1)
+            return true
+        else
+            return false
+        end
+end
 
-    def shouldAddWaypointFromBuilding(self) -> bool:
-        return False
-    
 
-    def getCaptionAnimationHelper(self) -> CaptionAnimationHelperBase:
-        from org.allbinary.animation.caption.CaptionAnimationHelperBase import CaptionAnimationHelperBase
-        raise RuntimeError()
-    
+function getLevel(this::RTSLayer)
+        return this.level
+end
 
-    def isShowMoreCaptionStates(self) -> bool:
-        return self.showMoreCaptionStates
-    
 
-    # throws Exception
-    def init(self, geographicMapCellHistory: GeographicMapCellHistory, geographicMapCellPositionBasicArrayList: BasicArrayList) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-    
+function setLevel(this::RTSLayer, level)
+        this.level = level
+        nothing
+end
 
-    # throws Exception
-    def getCurrentGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
 
-    # throws Exception
-    def getTopLeftGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
+function getVerticleBuildAnimationInterface(this::RTSLayer)
+        return this.verticleBuildAnimationInterface
+end
 
-    def getMoveOutOfBuildAreaPath(self, geographicMapCellPosition: GeographicMapCellPosition) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
 
-    # throws Exception
-    def setClosestGeographicMapCellHistory(self, pathsList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-    
+function getAnimationInterface(this::RTSLayer)
+        return this.animationInterface
+end
 
-    def teleportTo(self, geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        pass
-    
 
-    # throws Exception
-    def setLoad(self, resource: int) -> None:
-        pass
-    
+function setAnimationInterface(this::RTSLayer, animationInterface)
+        this.animationInterface = animationInterface
+        nothing
+end
 
-    # throws Exception
-    def getSurroundingGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
 
-    # throws Exception
-    def trackTo(self, reason: str) -> None:
-        pass
-    
+function setTarget(this::RTSLayer, targetGameLayer)
+        local anotherTargetDistance::Int32 = AllBinary.getDistance(this.layerDistanceUtil, (this), (targetGameLayer))
+        local waypointBehaviorBase = AllBinary.getWaypointBehavior(this)
+        AllBinary.setTargetWithDistance(waypointBehaviorBase, (targetGameLayer), anotherTargetDistance)
+        nothing
+end
 
-    # throws Exception
-    def trackToDXY(self, dx: int, dy: int) -> None:
-        pass
-    
 
-    def isWaypointListEmptyOrOnlyTargets(self) -> bool:
-        return False
-    
+function createHudPaintable(this::RTSLayer)
+        throw(jNewException("RuntimeException", ""))
+end
 
-    def getTrackingEvent(self) -> TrackingEvent:
-        from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
-        raise RuntimeError()
-    
 
-    # throws Exception
-    def buildingChase(self, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition) -> bool:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return False
-    
+function getHudPaintable(this::RTSLayer)
+        throw(jNewException("RuntimeException", ""))
+end
 
-    def allStop(self) -> None:
-        pass
-    
 
-    @staticmethod
-    def getMinStaticType() -> int:
-        return 1
-    
+function getMaxLevel(this::RTSLayer)
+        return this.maxLevel
+end
 
-    @staticmethod
-    def getMaxStaticType() -> int:
-        return 4
-    
 
-    @staticmethod
-    def isRTSLayer(layerInterface: AllBinaryLayer) -> bool:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        if layerInterface.getType() >= RTSLayer.getMinStaticType() and layerInterface.getType() <= RTSLayer.getMaxStaticType():
-            return True
-        return False
-    
+function setMaxLevel(this::RTSLayer, maxLevel)
+        this.maxLevel = maxLevel
+        nothing
+end
 
-    def implmentsTickableInterface(self) -> bool:
-        return True
-    
 
-    def implmentsGameInputInterface(self) -> bool:
-        return True
-    
+function getHealthInterface(this::RTSLayer)
+        return this.healthInterface
+end
 
-    def getRootName(self) -> str:
-        return self.rootName
-    
 
-    def getRotationAnimationInterface(self) -> RotationAnimation:
-        from org.allbinary.animation.RotationAnimation import RotationAnimation
-        return self.indexedButShouldBeRotationAnimationInterface
-    
+function setHealthInterface(this::RTSLayer, healthInterface)
+        this.healthInterface = healthInterface
+        nothing
+end
 
-    def setFrame(self, index: int) -> None:
-        self.getRotationAnimationInterface().setFrame(index)
-    
+
+function getRTSFormInput(this::RTSLayer)
+        return this.rtsFormInput
+end
+
+
+function isDestroyed(this::RTSLayer)
+        return this.destroyed
+end
+
+
+function setDestroyed(this::RTSLayer, destroyed)
+        this.destroyed = destroyed
+        if AllBinary.isDestroyed(this)
+            AllBinary.add(AllBinary.getInstance(DestroyedLayerProcessor), this)
+            AllBinary.removeListener(AllBinary.getInstance(ViewPositionEventHandler), this)
+        end
+        nothing
+end
+
+
+function getEndGeographicMapCellPositionList(this::RTSLayer)
+        return AllBinary.getOccupyingGeographicMapCellPositionList(this.geographicMapCellPositionAreaBase)
+end
+
+
+function getGeographicMapCellPositionArea(this::RTSLayer)
+        return this.geographicMapCellPositionAreaBase
+end
+
+
+function shouldHandleStartSameAsEnd(this::RTSLayer)
+        return true
+end
+
+
+function handleCost(this::RTSLayer, ownerLayer)
+        nothing
+        nothing
+end
+
+
+function getWaypointBehavior(this::RTSLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getParentLayer(this::RTSLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getRTSLayer2LogHelper(this::RTSLayer)
+        return this.rtsLayer2LogHelper
+end
+
+
+function getWaypointLogHelper(this::RTSLayer)
+        return this.waypointLogHelperP
+end
+
+
+function getWaypoint2LogHelper(this::RTSLayer)
+        return this.waypoint2LogHelperP
+end
+
+
+function getWaypointRunnableLogHelper(this::RTSLayer)
+        return this.waypointRunnableLogHelperP
+end
+
+
+function shouldAddWaypointFromBuilding(this::RTSLayer)
+        return false
+end
+
+
+function getCaptionAnimationHelper(this::RTSLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function isShowMoreCaptionStates(this::RTSLayer)
+        return this.showMoreCaptionStates
+end
+
+
+function init(this::RTSLayer, geographicMapCellHistory, geographicMapCellPositionBasicArrayList)
+        nothing
+        nothing
+end
+
+
+function getCurrentGeographicMapCellPosition(this::RTSLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getTopLeftGeographicMapCellPosition(this::RTSLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getMoveOutOfBuildAreaPath(this::RTSLayer, geographicMapCellPosition)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function setClosestGeographicMapCellHistory(this::RTSLayer, pathsList)
+        nothing
+        nothing
+end
+
+
+function teleportTo(this::RTSLayer, geographicMapCellPosition)
+        nothing
+        nothing
+end
+
+
+function setLoad(this::RTSLayer, resource)
+        nothing
+        nothing
+end
+
+
+function getSurroundingGeographicMapCellPositionList(this::RTSLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function trackTo(this::RTSLayer, reason)
+        nothing
+        nothing
+end
+
+
+function trackToDXY(this::RTSLayer, dx, dy)
+        nothing
+        nothing
+end
+
+
+function isWaypointListEmptyOrOnlyTargets(this::RTSLayer)
+        return false
+end
+
+
+function getTrackingEvent(this::RTSLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function buildingChase(this::RTSLayer, allbinaryLayer, cellPosition)
+        return false
+end
+
+
+function allStop(this::RTSLayer)
+        nothing
+        nothing
+end
+
+
+function getMinStaticType(::Type{RTSLayer})
+        return Int32(1)
+end
+
+
+function getMaxStaticType(::Type{RTSLayer})
+        return Int32(4)
+end
+
+
+function isRTSLayer(::Type{RTSLayer}, layerInterface)
+        if AllBinary.getType(layerInterface) >= AllBinary.getMinStaticType(RTSLayer) && AllBinary.getType(layerInterface) <= AllBinary.getMaxStaticType(RTSLayer)
+            return true
+        end
+        return false
+end
+
+
+function implmentsTickableInterface(this::RTSLayer)
+        return true
+end
+
+
+function implmentsGameInputInterface(this::RTSLayer)
+        return true
+end
+
+
+function getRootName(this::RTSLayer)
+        return this.rootName
+end
+
+
+function getRotationAnimationInterface(this::RTSLayer)
+        return (this.indexedButShouldBeRotationAnimationInterface)
+end
+
+
+function setFrame(this::RTSLayer, index)
+        AllBinary.setFrame(AllBinary.getRotationAnimationInterface(this), index)
+        nothing
+end
 
-    def setRotationAnimationInterface(self, rotationAnimationInterface: RotationAnimation) -> None:
-        from org.allbinary.animation.RotationAnimation import RotationAnimation
-        self.indexedButShouldBeRotationAnimationInterface = rotationAnimationInterface
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-# from org.allbinary.animation.Animation import Animation
-# from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-# from org.allbinary.animation.IndexedAnimation import IndexedAnimation
-# from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-# from org.allbinary.animation.NullIndexedAnimationFactory import NullIndexedAnimationFactory
-# from org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
-# from org.allbinary.animation.RotationAnimation import RotationAnimation
-# from org.allbinary.animation.caption.CaptionAnimationHelperBase import CaptionAnimationHelperBase
-# from org.allbinary.game.combat.destroy.DestroyedLayerProcessor import DestroyedLayerProcessor
-# from org.allbinary.game.health.Health import Health
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.game.identification.GroupFactory import GroupFactory
-# from org.allbinary.game.input.GameInputProcessor import GameInputProcessor
-# from org.allbinary.game.input.GameInputProcessorUtil import GameInputProcessorUtil
-# from org.allbinary.game.input.InputFactory import InputFactory
-# from org.allbinary.game.input.form.NullRTSFormInputFactory import NullRTSFormInputFactory
-# from org.allbinary.game.layer.waypoint.Waypoint2LogHelper import Waypoint2LogHelper
-# from org.allbinary.game.layer.waypoint.WaypointLogHelper import WaypointLogHelper
-# from org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper import WaypointRunnableLogHelper
-# from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
-# from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-# from org.allbinary.graphics.Rectangle import Rectangle
-# from org.allbinary.graphics.RectangleFactory import RectangleFactory
-# from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-# from org.allbinary.view.event.ViewPositionEventHandler import ViewPositionEventHandler
-# from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.math.LayerDistanceUtil import LayerDistanceUtil
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.view.ViewPositionBase import ViewPositionBase
-from org.allbinary.game.layer.RTSLayer2LogHelper import RTSLayer2LogHelper
-from org.allbinary.game.layer.RTSLayerUtil import RTSLayerUtil
 
+function setRotationAnimationInterface(this::RTSLayer, rotationAnimationInterface)
+        this.indexedButShouldBeRotationAnimationInterface = rotationAnimationInterface
+        nothing
+end
 

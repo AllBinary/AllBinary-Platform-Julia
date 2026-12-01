@@ -1,53 +1,64 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.view
 
-from __future__ import annotations
+# extends ViewPosition: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct TileLayerPositionIntoViewPosition <: JObject
+    tiledLayer::Any
+    TileLayerPositionIntoViewPosition() = new()
+end
 
-from org.allbinary.view.ViewPosition import ViewPosition
+
+function initFieldsTileLayerPositionIntoViewPosition(this::TileLayerPositionIntoViewPosition)
+    this.tiledLayer = nothing
+    this.tiledLayer = AllBinary.getInstance(NullLayer)
+    nothing
+end
 
 
-class TileLayerPositionIntoViewPosition(ViewPosition):
+function initTileLayerPositionIntoViewPosition(this::TileLayerPositionIntoViewPosition)
+        initViewPosition(this, Int32(0), Int32(0), Int32(0))
+        initFieldsTileLayerPositionIntoViewPosition(this)
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.layer.Layer import Layer
-        from org.allbinary.layer.NullLayer import NullLayer
-        self.tiledLayer: Layer = NullLayer.getInstance()
-    
+function newTileLayerPositionIntoViewPosition()
+    this = TileLayerPositionIntoViewPosition()
+    initTileLayerPositionIntoViewPosition(this)
+    this
+end
 
-    def __init__(self) -> None:
-        super().__init__(0, 0, 0)
-        self._init_fields()
-    
 
-    def getX(self) -> int:
-        return super().getX() - self.tiledLayer.getXP()
-    
+function getX(this::TileLayerPositionIntoViewPosition)
+        return AllBinary.getX(this) - AllBinary.getXP(this.tiledLayer)
+end
 
-    def getY(self) -> int:
-        return super().getY() - self.tiledLayer.getYP()
-    
 
-    def getZ(self) -> int:
-        return super().getZ() - self.tiledLayer.getZP()
-    
+function getY(this::TileLayerPositionIntoViewPosition)
+        return AllBinary.getY(this) - AllBinary.getYP(this.tiledLayer)
+end
 
-    def setTiledLayer(self, tiledLayer: AllBinaryTiledLayer) -> None:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        self.tiledLayer = tiledLayer
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.layer.Layer import Layer
-# from org.allbinary.layer.NullLayer import NullLayer
 
+function getZ(this::TileLayerPositionIntoViewPosition)
+        return AllBinary.getZ(this) - AllBinary.getZP(this.tiledLayer)
+end
+
+
+function setTiledLayer(this::TileLayerPositionIntoViewPosition, tiledLayer)
+        this.tiledLayer = tiledLayer
+        nothing
+end
 

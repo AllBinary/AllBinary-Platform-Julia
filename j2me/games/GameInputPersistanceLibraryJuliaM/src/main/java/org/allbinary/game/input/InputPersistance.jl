@@ -138,7 +138,7 @@ function save(this::InputPersistance, abeClientInformation, hashtable)
             local commonSeps = AllBinary.getInstance(CommonSeps)
             local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
             local inputObjectArray = AllBinary.getKeysAsArray(this.hashtableUtil, hashtable)
-            local size::Int32 = Int32(Base.length(inputObjectArray))
+            local size::Int32 = jArrayLength(inputObjectArray)
             let
                 local index::Int32 = Int32(0)
                 while index < size
@@ -166,7 +166,7 @@ function save(this::InputPersistance, abeClientInformation, hashtable)
                 end
             end
             savedGameBytes = AllBinary.toByteArray(byteArrayOutputStream)
-            AllBinary.addRecord(recordStore, savedGameBytes, Int32(0), Int32(Base.length(savedGameBytes)))
+            AllBinary.addRecord(recordStore, savedGameBytes, Int32(0), jArrayLength(savedGameBytes))
         catch e
             throw(e)
         finally

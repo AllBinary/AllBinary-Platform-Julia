@@ -63,7 +63,7 @@ function getUpdated(this::MakeCountedPartsSingletonArrayFactory, partInterfaceAr
         this.list = newBasicArrayListD()
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(partInterfaceArray))
+            while index < jArrayLength(partInterfaceArray)
             try
             AllBinary.add(this.list, partInterfaceArray[index + 1])
             finally
@@ -93,7 +93,7 @@ function getUpdated(this::MakeCountedPartsSingletonArrayFactory, partInterfaceAr
         local commonStrings = AllBinary.getInstance(CommonStrings)
         AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, commonStrings.GET_INSTANCE)
         local newPartInterfaceArray = jNewArray(Any, AllBinary.size(this.list), nothing)
-        local newSize::Int32 = Int32(Base.length(newPartInterfaceArray))
+        local newSize::Int32 = jArrayLength(newPartInterfaceArray)
         let
             index = Int32(0)
             while index < newSize

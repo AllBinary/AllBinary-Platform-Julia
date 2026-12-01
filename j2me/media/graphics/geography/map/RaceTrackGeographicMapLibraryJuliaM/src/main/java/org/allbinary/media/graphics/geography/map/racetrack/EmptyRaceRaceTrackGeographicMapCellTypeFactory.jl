@@ -1,49 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+# extends RaceTrackGeographicMapCellTypeFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct EmptyRaceRaceTrackGeographicMapCellTypeFactory <: JObject
+    EmptyRaceRaceTrackGeographicMapCellTypeFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
+const EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue = Ref{Any}(nothing)
+const EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet = Ref(false)
+function staticGet_instanceC(::Type{EmptyRaceRaceTrackGeographicMapCellTypeFactory})
+    if !EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet[]
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet[] = true
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue[] = newEmptyRaceRaceTrackGeographicMapCellTypeFactory()
+    end
+    EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue[]
+end
+function staticSet_instanceC(::Type{EmptyRaceRaceTrackGeographicMapCellTypeFactory}, value)
+    EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet[] = true
+    EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue[] = value
+end
 
-
-class EmptyRaceRaceTrackGeographicMapCellTypeFactory(RaceTrackGeographicMapCellTypeFactory):
-    instanceC: EmptyRaceRaceTrackGeographicMapCellTypeFactory = None
-    
-
-    @staticmethod
-    def getInstance() -> EmptyRaceRaceTrackGeographicMapCellTypeFactory:
-        return EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC
-    
-
-    def __init__(self) -> None:
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData import PathFindingNodeCostInfoData
-        super().__init__()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.EMPTY_CELL_TYPE = RaceTrackGeographicMapCellType(commonStrings.EMPTY, 0, PathFindingNodeCostInfoData.getInstance().MAX_NODE_COST, 1)
-        self.EASY_CELL_TYPE = RaceTrackGeographicMapCellType("Easy", 19, 1, 0)
-        self.FINISH_LINE_ROAD_CELL_TYPE = self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData import PathFindingNodeCostInfoData
+function initFieldsEmptyRaceRaceTrackGeographicMapCellTypeFactory(this::EmptyRaceRaceTrackGeographicMapCellTypeFactory)
+    nothing
+end
 
 
-def _EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceC() -> object:
-    return EmptyRaceRaceTrackGeographicMapCellTypeFactory()
+function getInstance(::Type{EmptyRaceRaceTrackGeographicMapCellTypeFactory})
+        return staticGet_instanceC(EmptyRaceRaceTrackGeographicMapCellTypeFactory)
+end
 
-lazy_static(EmptyRaceRaceTrackGeographicMapCellTypeFactory, "instanceC", _EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceC)
+
+function initEmptyRaceRaceTrackGeographicMapCellTypeFactory(this::EmptyRaceRaceTrackGeographicMapCellTypeFactory)
+        initRaceTrackGeographicMapCellTypeFactory(this)
+        initFieldsEmptyRaceRaceTrackGeographicMapCellTypeFactory(this)
+        local commonStrings = AllBinary.getInstance(CommonStrings)
+        this.EMPTY_CELL_TYPE = newRaceTrackGeographicMapCellType(commonStrings.EMPTY, Int32(0), AllBinary.getInstance(PathFindingNodeCostInfoData).MAX_NODE_COST, Int32(1))
+        this.EASY_CELL_TYPE = newRaceTrackGeographicMapCellType("Easy", Int32(19), Int32(1), Int32(0))
+        this.FINISH_LINE_ROAD_CELL_TYPE = this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
+        nothing
+end
+
+function newEmptyRaceRaceTrackGeographicMapCellTypeFactory()
+    this = EmptyRaceRaceTrackGeographicMapCellTypeFactory()
+    initEmptyRaceRaceTrackGeographicMapCellTypeFactory(this)
+    this
+end
 

@@ -1,154 +1,180 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+mutable struct Waypoint2LogHelper <: JObject
+    Waypoint2LogHelper() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const Waypoint2LogHelper_instanceValue = Ref{Any}(nothing)
+const Waypoint2LogHelper_instanceSet = Ref(false)
+function staticGet_instance(::Type{Waypoint2LogHelper})
+    if !Waypoint2LogHelper_instanceSet[]
+        Waypoint2LogHelper_instanceSet[] = true
+        Waypoint2LogHelper_instanceValue[] = newWaypoint2LogHelper()
+    end
+    Waypoint2LogHelper_instanceValue[]
+end
+function staticSet_instance(::Type{Waypoint2LogHelper}, value)
+    Waypoint2LogHelper_instanceSet[] = true
+    Waypoint2LogHelper_instanceValue[] = value
+end
 
+function initFieldsWaypoint2LogHelper(this::Waypoint2LogHelper)
+    nothing
+end
 
-class Waypoint2LogHelper:
-    instance: Waypoint2LogHelper = None
-    
+function initWaypoint2LogHelper(this::Waypoint2LogHelper)
+    initFieldsWaypoint2LogHelper(this)
+end
 
-    @staticmethod
-    def getInstance() -> Waypoint2LogHelper:
-        return Waypoint2LogHelper.instance
-    
-
-    def initRange(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, closeRange: int, sensorRange: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
-
-    def processPossibleTarget(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior2: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int, isShorterThanCurrentTargetDistance: bool, isCurrentTargetDestroyed: bool) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        pass
-    
-
-    def processSetTarget(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior2: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        pass
-    
-
-    def processPossibleTargetCloser(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior2: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        pass
-    
-
-    def setTarget(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior2: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        pass
-    
-
-    def setTargetPath(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
-
-    def setTargetPathIgnoreNewPath(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior2: WaypointBehaviorBase) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        pass
-    
-
-    def processWaypoint(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior2: WaypointBehaviorBase, targetLayer: PathFindingLayerInterface, size: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        pass
-    
-
-    def processWaypointTracked(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior2: WaypointBehaviorBase) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        pass
-    
-
-    def processWaypointTrackedVisit(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        pass
-    
-
-    def processWaypointTrackedWithoutProgress(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, reason: str) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
-
-    def wander(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
-
-    def targetDestroyed(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
-
-    def processTargeting(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, dx: int, dy: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
-
-    def processTargetingNonWayPoint(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, dx: int, dy: int) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
-
-    def removeWaypoint(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior2: WaypointBehaviorBase, waypointLayer: PathFindingLayerInterface, reason: str) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        pass
-    
-
-    def removeWaypointList(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior2: WaypointBehaviorBase, list_: BasicArrayList) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-    
-
-    def removeWaypointClear(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
-
-    def clearTarget(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
-
-    def addWaypointFromUser(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
-
-    def targetMovedSoRetarget(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+function newWaypoint2LogHelper()
+    this = Waypoint2LogHelper()
+    initWaypoint2LogHelper(this)
+    this
+end
 
 
-def _Waypoint2LogHelper_instance() -> object:
-    return Waypoint2LogHelper()
+function getInstance(::Type{Waypoint2LogHelper})
+        return staticGet_instance(Waypoint2LogHelper)
+end
 
-lazy_static(Waypoint2LogHelper, "instance", _Waypoint2LogHelper_instance)
+
+function initRange(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, closeRange, sensorRange)
+        nothing
+        nothing
+end
+
+
+function processPossibleTarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
+        nothing
+        nothing
+end
+
+
+function processSetTarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance)
+        nothing
+        nothing
+end
+
+
+function processPossibleTargetCloser(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance)
+        nothing
+        nothing
+end
+
+
+function setTarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance)
+        nothing
+        nothing
+end
+
+
+function setTargetPath(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function setTargetPathIgnoreNewPath(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2)
+        nothing
+        nothing
+end
+
+
+function processWaypoint(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, targetLayer, size)
+        nothing
+        nothing
+end
+
+
+function processWaypointTracked(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2)
+        nothing
+        nothing
+end
+
+
+function processWaypointTrackedVisit(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, geographicMapCellPosition)
+        nothing
+        nothing
+end
+
+
+function processWaypointTrackedWithoutProgress(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, reason)
+        nothing
+        nothing
+end
+
+
+function wander(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function targetDestroyed(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function processTargeting(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, dx, dy)
+        nothing
+        nothing
+end
+
+
+function processTargetingNonWayPoint(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, dx, dy)
+        nothing
+        nothing
+end
+
+
+function removeWaypoint(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, waypointLayer, reason)
+        nothing
+        nothing
+end
+
+
+function removeWaypointList(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, list)
+        nothing
+        nothing
+end
+
+
+function removeWaypointClear(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function clearTarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function addWaypointFromUser(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
+        nothing
+        nothing
+end
+
+
+function targetMovedSoRetarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer)
+        nothing
+        nothing
+end
 

@@ -1,139 +1,165 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
-from __future__ import annotations
+mutable struct PathParser <: JObject
+    PathParser() = new()
+end
 
 
+function initFieldsPathParser(this::PathParser)
+    nothing
+end
 
-class PathParser:
-    
+function initPathParser(this::PathParser)
+    initFieldsPathParser(this)
+end
 
-    @staticmethod
-    def tokenize(d: str) -> list[str]:
-        from org.allbinary.animation.StringBuffer import StringBuffer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        tokens: BasicArrayList = BasicArrayListD()
-        sb: StringBuffer = StringBuffer()
-        for i in range(0, len(d)):
-            c: str = d[i]
-            if c == ' ' or c == ',' or c == '\t' or c == '\n' or c == '\r':
-                if sb.length() > 0:
-                    tokens.add(str(sb))
-                    sb.setLength(0)
-            elif c == 'M' or c == 'm' or c == 'L' or c == 'l' or c == 'V' or c == 'v' or c == 'C' or c == 'c' or c == 'Z' or c == 'z':
-                if sb.length() > 0:
-                    tokens.add(str(sb))
-                    sb.setLength(0)
-                tokens.add(str(c))
-            else:
-                sb.append(c)
-        if sb.length() > 0:
-            tokens.add(str(sb))
-        res: list[str] = [None] * (tokens.size())
-        tokens.toArrayType(res)
+function newPathParser()
+    this = PathParser()
+    initPathParser(this)
+    this
+end
+
+
+function tokenize(::Type{PathParser}, d)
+        local tokens = newBasicArrayListD()
+        local sb = newStringBuffer()
+        let
+            local i::Int32 = Int32(0)
+            while i < jLength(d)
+            try
+            local c::UInt16 = jCharAt(d, i)
+            if c == UInt16(' ') || c == UInt16(',') || c == UInt16('\t') || c == UInt16('\n') || c == UInt16('\r')
+                if AllBinary.length(sb) > Int32(0)
+                    AllBinary.add(tokens, AllBinary.toString(sb))
+                    AllBinary.setLength(sb, Int32(0))
+                end
+            elseif c == UInt16('M') || c == UInt16('m') || c == UInt16('L') || c == UInt16('l') || c == UInt16('V') || c == UInt16('v') || c == UInt16('C') || c == UInt16('c') || c == UInt16('Z') || c == UInt16('z')
+                if AllBinary.length(sb) > Int32(0)
+                    AllBinary.add(tokens, AllBinary.toString(sb))
+                    AllBinary.setLength(sb, Int32(0))
+                end
+                AllBinary.add(tokens, jstr(c))
+            else
+                AllBinary.append(sb, c)
+            end
+            finally
+                i += Int32(1)
+            end
+            end
+        end
+        if AllBinary.length(sb) > Int32(0)
+            AllBinary.add(tokens, AllBinary.toString(sb))
+        end
+        local res = jNewArray(Any, AllBinary.size(tokens), nothing)
+        AllBinary.toArrayType(tokens, res)
         return res
-    
+end
 
-    @staticmethod
-    def parsePath(d: str, outX: list[int], outY: list[int], maxPoints: int) -> int:
-        from org.allbinary.animation.FixedPoint import FixedPoint
-        from org.allbinary.animation.PGUtil import PGUtil
-        tokens: list[str] = PathParser.tokenize(d)
-        count: list[int] = [0]
-        fixedPoint: FixedPoint = FixedPoint.getInstance()
-        curX: int = 0
-        curY: int = 0
-        startX: int = 0
-        startY: int = 0
-        idx: int = 0
-        while idx < len(tokens):
-            tok: str = tokens[((idx := idx + 1) - 1)]
-            cmd: str = tok[0]
-            if cmd == 'M' or cmd == 'm':
-                x: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                y: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                if cmd == 'm':
+
+function parsePath(::Type{PathParser}, d, outX, outY, maxPoints)
+        local tokens = AllBinary.tokenize(PathParser, d)
+        local count = Int32[Int32(0)]
+        local fixedPoint = AllBinary.getInstance(FixedPoint)
+        local curX::Int32 = Int32(0)
+        local curY::Int32 = Int32(0)
+        local startX::Int32 = Int32(0)
+        local startY::Int32 = Int32(0)
+        local idx::Int32 = Int32(0)
+        while idx < jArrayLength(tokens)
+            local tok = tokens[(let old = idx; idx += Int32(1); old end) + 1]
+            local cmd::UInt16 = jCharAt(tok, Int32(0))
+            if cmd == UInt16('M') || cmd == UInt16('m')
+                x = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                y = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                if cmd == UInt16('m')
                     x += curX
                     y += curY
+                end
                 curX = x
                 curY = y
                 startX = x
                 startY = y
-                outX[count[0]] = curX
-                outY[count[0]] = curY
-                count[0] += 1
-            elif cmd == 'L' or cmd == 'l':
-                x: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                y: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                if cmd == 'l':
+                outX[count[Int32(0) + 1] + 1] = curX
+                outY[count[Int32(0) + 1] + 1] = curY
+                count[Int32(0) + 1] += Int32(1)
+            elseif cmd == UInt16('L') || cmd == UInt16('l')
+                local x::Int32 = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                y = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                if cmd == UInt16('l')
                     x += curX
                     y += curY
+                end
                 curX = x
                 curY = y
-                outX[count[0]] = curX
-                outY[count[0]] = curY
-                count[0] += 1
-            elif cmd == 'V' or cmd == 'v':
-                y: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                if cmd == 'v':
+                outX[count[Int32(0) + 1] + 1] = curX
+                outY[count[Int32(0) + 1] + 1] = curY
+                count[Int32(0) + 1] += Int32(1)
+            elseif cmd == UInt16('V') || cmd == UInt16('v')
+                local y::Int32 = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                if cmd == UInt16('v')
                     y += curY
+                end
                 curY = y
-                outX[count[0]] = curX
-                outY[count[0]] = curY
-                count[0] += 1
-            elif cmd == 'C' or cmd == 'c':
-                x1: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                y1: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                x2: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                y2: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                x3: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                y3: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                if cmd == 'c':
+                outX[count[Int32(0) + 1] + 1] = curX
+                outY[count[Int32(0) + 1] + 1] = curY
+                count[Int32(0) + 1] += Int32(1)
+            elseif cmd == UInt16('C') || cmd == UInt16('c')
+                local x1::Int32 = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                local y1::Int32 = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                local x2::Int32 = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                local y2::Int32 = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                local x3::Int32 = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                local y3::Int32 = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                if cmd == UInt16('c')
                     x1 += curX
                     y1 += curY
                     x2 += curX
                     y2 += curY
                     x3 += curX
                     y3 += curY
-                PGUtil.getInstance().flattenCubicBezier(curX, curY, x1, y1, x2, y2, x3, y3, outX, outY, count, maxPoints)
+                end
+                AllBinary.flattenCubicBezier(AllBinary.getInstance(PGUtil), curX, curY, x1, y1, x2, y2, x3, y3, outX, outY, count, maxPoints)
                 curX = x3
                 curY = y3
-            elif cmd == 'Z' or cmd == 'z':
+            elseif cmd == UInt16('Z') || cmd == UInt16('z')
                 curX = startX
                 curY = startY
-                outX[count[0]] = curX
-                outY[count[0]] = curY
-                count[0] += 1
-            while idx < len(tokens) and not PathParser.isCommand(tokens[idx]):
-                if cmd == 'M' or cmd == 'm' or cmd == 'L' or cmd == 'l':
-                    x: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                    y: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                    if cmd == 'm' or cmd == 'l':
+                outX[count[Int32(0) + 1] + 1] = curX
+                outY[count[Int32(0) + 1] + 1] = curY
+                count[Int32(0) + 1] += Int32(1)
+            end
+            while idx < jArrayLength(tokens) && !AllBinary.isCommand(PathParser, tokens[idx + 1])
+                if cmd == UInt16('M') || cmd == UInt16('m') || cmd == UInt16('L') || cmd == UInt16('l')
+                    x = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                    y = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                    if cmd == UInt16('m') || cmd == UInt16('l')
                         x += curX
                         y += curY
+                    end
                     curX = x
                     curY = y
-                    outX[count[0]] = curX
-                    outY[count[0]] = curY
-                    count[0] += 1
-                elif cmd == 'V' or cmd == 'v':
-                    y: int = fixedPoint.toFixed(float(tokens[((idx := idx + 1) - 1)]))
-                    if cmd == 'v':
+                    outX[count[Int32(0) + 1] + 1] = curX
+                    outY[count[Int32(0) + 1] + 1] = curY
+                    count[Int32(0) + 1] += Int32(1)
+                elseif cmd == UInt16('V') || cmd == UInt16('v')
+                    y = AllBinary.toFixed(fixedPoint, Base.parse(Float64, tokens[(let old = idx; idx += Int32(1); old end) + 1]))
+                    if cmd == UInt16('v')
                         y += curY
+                    end
                     curY = y
-                    outX[count[0]] = curX
-                    outY[count[0]] = curY
-                    count[0] += 1
-        return count[0]
-    
+                    outX[count[Int32(0) + 1] + 1] = curX
+                    outY[count[Int32(0) + 1] + 1] = curY
+                    count[Int32(0) + 1] += Int32(1)
+                end
+            end
+        end
+        return count[Int32(0) + 1]
+end
 
-    @staticmethod
-    def isCommand(tok: str) -> bool:
-        c: str = tok[0]
-        return "MmLlVvCcZz".find(c) >= 0
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.logic.StdUtil import StdUtil
 
+function isCommand(::Type{PathParser}, tok)
+        local c::UInt16 = jCharAt(tok, Int32(0))
+        return jIndexOf("MmLlVvCcZz", c) >= Int32(0)
+end
 

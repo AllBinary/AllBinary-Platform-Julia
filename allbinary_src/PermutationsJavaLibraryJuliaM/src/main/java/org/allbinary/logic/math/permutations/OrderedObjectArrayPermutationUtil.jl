@@ -63,7 +63,7 @@ end
 
 
 function getNext(this::OrderedObjectArrayPermutationUtil, data)
-        local length::Int32 = Int32(Base.length(data))
+        local length::Int32 = jArrayLength(data)
         local i::Int32 = length - Int32(1)
         local tsUtil = AllBinary.getInstance(TsUtil)
         while AllBinary.hashCode(tsUtil, data[i - Int32(1) + 1]) >= AllBinary.hashCode(tsUtil, data[i + 1])
@@ -112,7 +112,7 @@ end
 
 
 function generate(this::OrderedObjectArrayPermutationUtil, data, visitor)
-        local iterations::Int64 = AllBinary.factorial(this, Int32(Base.length(data)))
+        local iterations::Int64 = AllBinary.factorial(this, jArrayLength(data))
         Base.println(jstr(this.TOTAL_ITERATIONS_TABLE))
         Base.println(jstr(iterations))
         let

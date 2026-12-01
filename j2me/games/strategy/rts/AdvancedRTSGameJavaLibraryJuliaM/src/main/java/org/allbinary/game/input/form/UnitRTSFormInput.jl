@@ -1,172 +1,132 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
 
-from __future__ import annotations
+# extends RTSFormInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct UnitRTSFormInput <: JObject
+    noMoneyGameNotificationEvent::Any
+    newUnitGameNotificationEvent::Any
+    UnitRTSFormInput() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
+const UnitRTSFormInput_DECAL_IDValue = Ref{Any}(nothing)
+const UnitRTSFormInput_DECAL_IDSet = Ref(false)
+function staticGet_DECAL_ID(::Type{UnitRTSFormInput})
+    if !UnitRTSFormInput_DECAL_IDSet[]
+        UnitRTSFormInput_DECAL_IDSet[] = true
+        UnitRTSFormInput_DECAL_IDValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(23))
+    end
+    UnitRTSFormInput_DECAL_IDValue[]
+end
+function staticSet_DECAL_ID(::Type{UnitRTSFormInput}, value)
+    UnitRTSFormInput_DECAL_IDSet[] = true
+    UnitRTSFormInput_DECAL_IDValue[] = value
+end
 
-
-class UnitRTSFormInput(RTSFormInput):
-    DECAL_ID: int = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-        self.noMoneyGameNotificationEvent: GameNotificationEvent = None
-        self.newUnitGameNotificationEvent: GameNotificationEvent = None
+function initFieldsUnitRTSFormInput(this::UnitRTSFormInput)
+    this.noMoneyGameNotificationEvent = nothing
+    this.newUnitGameNotificationEvent = nothing
     
-
-    def __init__(self, groupInterface: list[Group]) -> None:
-        from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
-        from org.allbinary.game.layer.waypoint.WorkWaypoint import WorkWaypoint
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        from org.allbinary.game.identification.Group import Group
-        from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        super().__init__(groupInterface)
-        self._init_fields()
-        smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()
-        self.noMoneyGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory.getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
-        self.newUnitGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().NEW_UNIT, smallIntegerSingletonFactory.getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
-        self.getHashtable().put(WorkWaypoint.ID, smallIntegerSingletonFactory.getAt(50))
     
-
-    # throws Exception
-    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager: AllBinaryGameLayerManager) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        super().setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        self.noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        self.newUnitGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-    
-
-    # throws Exception
-    def processGameSpecific(self, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, item: ABCustomItem, itemIndex: int) -> None:
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface import AdvancedRTSPlayerLayerInterface
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        from org.allbinary.layer.Layer import Layer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        super().process(layerManager)
-        associatedRtsLayer2: RTSLayer = associatedRtsLayer
-        geographicMapCellPositionArea: GeographicMapCellPositionAreaBase = associatedRtsLayer2.geographicMapCellPositionAreaBase
-        geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionArea.getNextSurroundingGeographicMapCellPosition()
-        self.getHashtable().put(Layer.ID, associatedRtsLayer)
-        self.getHashtable().put(UnitRTSFormInput.DECAL_ID, (rtsPlayerLayerInterface).getDecalBasicColor())
-        if self.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance():
-            self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = self.getInstance(layerManager, item, geographicMapCellPosition)
-        else:
-            cellPoint: GPoint = geographicMapCellPosition.getPoint()
-            rtsLayer: RTSLayer = self.newUnconstructedRTSLayerInterfaceArray[itemIndex]
-            rtsLayer.setPosition(cellPoint.getX(), cellPoint.getY(), rtsLayer.getZP())
-            geographicMapCompositeInterface: GeographicMapCompositeInterface = rtsLayer.allBinaryGameLayerManagerP
-            geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-            rtsLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface)
-        cellPoint: GPoint = geographicMapCellPosition.getMidPoint()
-        rtsLayer: RTSLayer = self.newUnconstructedRTSLayerInterfaceArray[itemIndex]
-        rtsLayer.setPosition(cellPoint.getX() - rtsLayer.getHalfWidth(), cellPoint.getY() - rtsLayer.getHalfHeight(), rtsLayer.getZP())
-        self.attemptBuild(associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex)
-    
-
-    # throws Exception
-    def attemptBuild(self, associatedRtsLayer: RTSLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, layerInterface: RTSLayer, itemIndex: int) -> None:
-        from org.allbinary.game.input.form.AssignWaypointsUtil import AssignWaypointsUtil
-        from org.allbinary.game.input.form.PlayersSingletonFactory import PlayersSingletonFactory
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.game.layer.AdvancedPlayerOwnedRTSLayers import AdvancedPlayerOwnedRTSLayers
-        from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-        from org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface import AdvancedRTSPlayerLayerInterface
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.game.layer.capital.Capital import Capital
-        from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-        from org.allbinary.media.audio.BuildingSound import BuildingSound
-        from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        from org.allbinary.media.audio.ErrorSound import ErrorSound
-        cost: int = layerInterface.getCost()
-        capital: Capital = rtsPlayerLayerInterface.getCapital()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append("Trying to Build: ")
-        stringBuffer.append(layerInterface.getName())
-        stringBuffer.append(" for: $")
-        stringBuffer.appendint(cost)
-        stringBuffer.append(" with ")
-        stringBuffer.appendint(int(capital.getTotalMoney()))
-        self.logUtil.putF(str(stringBuffer), self, "attemptBuild")
-        if cost <= capital.getTotalMoney():
-            layerInterface.construct(rtsPlayerLayerInterface)
-            self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer.getNullInstance()
-            rtsPlayerLayerInterface.add(BuildingSound.getInstance())
-            capital.removeMoney(cost)
-            AssignWaypointsUtil.getInstance().set(layerInterface, associatedRtsLayer)
-            layerManager.appendAt(layerInterface, PlayersSingletonFactory.total)
-            advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
-            advancedPlayerOwnedRTSLayers: AdvancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface.getAdvancedPlayerOwnedRTSLayers()
-            advancedPlayerOwnedRTSLayers.addUnit(layerInterface)
-            if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                GameNotificationEventHandler.getInstance().fireEvent(self.newUnitGameNotificationEvent)
-        else:
-            rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                GameNotificationEventHandler.getInstance().fireEvent(self.noMoneyGameNotificationEvent)
-# from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.game.layer.AdvancedPlayerOwnedRTSLayers import AdvancedPlayerOwnedRTSLayers
-# from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-# from org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface import AdvancedRTSPlayerLayerInterface
-# from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-# from org.allbinary.game.layer.capital.Capital import Capital
-# from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-# from org.allbinary.game.layer.waypoint.WorkWaypoint import WorkWaypoint
-# from org.allbinary.media.audio.BuildingSound import BuildingSound
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
-# from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-# from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.layer.Layer import Layer
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.media.audio.ErrorSound import ErrorSound
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
+    nothing
+end
 
 
-def _UnitRTSFormInput_DECAL_ID() -> object:
-    from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-    return SmallIntegerSingletonFactory.getInstance().getAt(23)
+function initUnitRTSFormInput(this::UnitRTSFormInput, groupInterface)
+        initRTSFormInput(this, groupInterface)
+        initFieldsUnitRTSFormInput(this)
+        local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
+        local basicColorFactory = AllBinary.getInstance(BasicColorFactory)
+        this.noMoneyGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).NO_MONEY, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.WHITE, AllBinary.getInstance(BooleanFactory).FALSE)
+        this.newUnitGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).NEW_UNIT, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.WHITE, AllBinary.getInstance(BooleanFactory).FALSE)
+        AllBinary.put(AllBinary.getHashtable(this), staticGet_ID(WorkWaypoint), AllBinary.getAt(smallIntegerSingletonFactory, Int32(50)))
+        nothing
+end
 
-lazy_static(UnitRTSFormInput, "DECAL_ID", _UnitRTSFormInput_DECAL_ID)
+function newUnitRTSFormInput(groupInterface)
+    this = UnitRTSFormInput()
+    initUnitRTSFormInput(this, groupInterface)
+    this
+end
+
+
+function setAllBinaryGameLayerManager(this::UnitRTSFormInput, allBinaryGameLayerManager)
+        AllBinary.setAllBinaryGameLayerManager(this, allBinaryGameLayerManager)
+        local geographicMapCompositeInterface = (allBinaryGameLayerManager)
+        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+        AllBinary.setBasicColorP(this.noMoneyGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        AllBinary.setBasicColorP(this.newUnitGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        nothing
+end
+
+
+function processGameSpecific(this::UnitRTSFormInput, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex)
+        AllBinary.process(this, layerManager)
+        local associatedRtsLayer2 = (associatedRtsLayer)
+        local geographicMapCellPositionArea = associatedRtsLayer2.geographicMapCellPositionAreaBase
+        local geographicMapCellPosition = AllBinary.getNextSurroundingGeographicMapCellPosition(geographicMapCellPositionArea)
+        AllBinary.put(AllBinary.getHashtable(this), staticGet_ID(Layer), associatedRtsLayer)
+        AllBinary.put(AllBinary.getHashtable(this), staticGet_DECAL_ID(UnitRTSFormInput), AllBinary.getDecalBasicColor(((rtsPlayerLayerInterface))))
+        if this.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] == AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+            this.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] = AllBinary.getInstance(this, layerManager, item, geographicMapCellPosition)
+        else
+            local selectedCellPoint = AllBinary.getPoint(geographicMapCellPosition)
+            local positionedLayer = (this.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1])
+            AllBinary.setPosition(positionedLayer, AllBinary.getX(selectedCellPoint), AllBinary.getY(selectedCellPoint), AllBinary.getZP(positionedLayer))
+            local geographicMapCompositeInterface = (positionedLayer.allBinaryGameLayerManagerP)
+            local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+            AllBinary.update(positionedLayer.geographicMapCellPositionAreaBase, geographicMapInterface)
+        end
+        local cellPoint = AllBinary.getMidPoint(geographicMapCellPosition)
+        local rtsLayer = (this.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1])
+        AllBinary.setPosition(rtsLayer, AllBinary.getX(cellPoint) - AllBinary.getHalfWidth(rtsLayer), AllBinary.getY(cellPoint) - AllBinary.getHalfHeight(rtsLayer), AllBinary.getZP(rtsLayer))
+        AllBinary.attemptBuild(this, associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, (rtsLayer), itemIndex)
+        nothing
+end
+
+
+function attemptBuild(this::UnitRTSFormInput, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, layerInterface, itemIndex)
+        local cost::Int32 = AllBinary.getCost(layerInterface)
+        local capital = AllBinary.getCapital(rtsPlayerLayerInterface)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, "Trying to Build: ")
+        AllBinary.append(stringBuffer, AllBinary.getName(layerInterface))
+        AllBinary.append(stringBuffer, " for: \$")
+        AllBinary.appendint(stringBuffer, cost)
+        AllBinary.append(stringBuffer, " with ")
+        AllBinary.appendint(stringBuffer, ((AllBinary.getTotalMoney(capital)) % Int32))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "attemptBuild")
+        if cost <= AllBinary.getTotalMoney(capital)
+            AllBinary.construct(layerInterface, rtsPlayerLayerInterface)
+            this.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] = AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+            AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(BuildingSound))
+            AllBinary.removeMoney(capital, cost)
+            AllBinary.set(AllBinary.getInstance(AssignWaypointsUtil), (layerInterface), (associatedRtsLayer))
+            AllBinary.appendAt(layerManager, layerInterface, staticGet_total(PlayersSingletonFactory))
+            local advancedRTSPlayerLayerInterface = (rtsPlayerLayerInterface)
+            local advancedPlayerOwnedRTSLayers = AllBinary.getAdvancedPlayerOwnedRTSLayers(advancedRTSPlayerLayerInterface)
+            AllBinary.addUnit(advancedPlayerOwnedRTSLayers, layerInterface)
+            if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)
+                AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.newUnitGameNotificationEvent)
+            end
+        else
+            AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(ErrorSound))
+            if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)
+                AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.noMoneyGameNotificationEvent)
+            end
+        end
+        nothing
+end
 

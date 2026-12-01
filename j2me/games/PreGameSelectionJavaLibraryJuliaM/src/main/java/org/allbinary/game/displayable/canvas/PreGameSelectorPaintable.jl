@@ -1,63 +1,73 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
-from __future__ import annotations
+# extends InitUpdatePaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PreGameSelectorPaintable <: JObject
+    title::Any
+    canvasDrawLineString::Any
+    preGameScrollSelectionForm::Any
+    PreGameSelectorPaintable() = new()
+end
 
-from org.allbinary.graphics.paint.InitUpdatePaintable import InitUpdatePaintable
 
-
-class PreGameSelectorPaintable(InitUpdatePaintable):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.draw.CanvasDrawLineString import CanvasDrawLineString
-        self.title: str = None
-        self.canvasDrawLineString: CanvasDrawLineString = None
-        self.preGameScrollSelectionForm: PreGameScrollSelectionForm = None
+function initFieldsPreGameSelectorPaintable(this::PreGameSelectorPaintable)
+    this.title = nothing
+    this.canvasDrawLineString = nothing
+    this.preGameScrollSelectionForm = nothing
     
-
-    def __init__(self, title: str, preGameScrollSelectionForm: PreGameScrollSelectionForm) -> None:
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.graphics.draw.CanvasDrawLineString import CanvasDrawLineString
-        super().__init__()
-        self._init_fields()
-        self.title = title
-        displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.canvasDrawLineString = CanvasDrawLineString(displayInfo.getLastHalfWidth(), 0)
-        self.preGameScrollSelectionForm = preGameScrollSelectionForm
     
-
-    def update(self) -> None:
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.graphics.draw.CanvasDrawLineString import CanvasDrawLineString
-        displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.canvasDrawLineString = CanvasDrawLineString(displayInfo.getLastHalfWidth(), 0)
     
+    nothing
+end
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        graphics.setColor(int(BasicColorFactory.getInstance().WHITE))
-        self.canvasDrawLineString.paint(graphics, self.title, 0)
-        self.getPreGameSelectionForm().paint(graphics)
-    
 
-    def getPreGameSelectionForm(self) -> PreGameScrollSelectionForm:
-        return self.preGameScrollSelectionForm
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.draw.CanvasDrawLineString import CanvasDrawLineString
+function initPreGameSelectorPaintable(this::PreGameSelectorPaintable, title, preGameScrollSelectionForm)
+        initInitUpdatePaintable(this)
+        initFieldsPreGameSelectorPaintable(this)
+        this.title = title
+        local displayInfo = AllBinary.getInstance(DisplayInfoSingleton)
+        this.canvasDrawLineString = newCanvasDrawLineString(AllBinary.getLastHalfWidth(displayInfo), Int32(0))
+        this.preGameScrollSelectionForm = preGameScrollSelectionForm
+        nothing
+end
 
+function newPreGameSelectorPaintable(title, preGameScrollSelectionForm)
+    this = PreGameSelectorPaintable()
+    initPreGameSelectorPaintable(this, title, preGameScrollSelectionForm)
+    this
+end
+
+
+function update(this::PreGameSelectorPaintable)
+        local displayInfo = AllBinary.getInstance(DisplayInfoSingleton)
+        this.canvasDrawLineString = newCanvasDrawLineString(AllBinary.getLastHalfWidth(displayInfo), Int32(0))
+        nothing
+end
+
+
+function paint(this::PreGameSelectorPaintable, graphics)
+        AllBinary.setColor(graphics, AllBinary.intValue(AllBinary.getInstance(BasicColorFactory).WHITE))
+        AllBinary.paint(this.canvasDrawLineString, graphics, this.title, Int32(0))
+        AllBinary.paint(AllBinary.getPreGameSelectionForm(this), graphics)
+        nothing
+end
+
+
+function getPreGameSelectionForm(this::PreGameSelectorPaintable)
+        return this.preGameScrollSelectionForm
+end
 

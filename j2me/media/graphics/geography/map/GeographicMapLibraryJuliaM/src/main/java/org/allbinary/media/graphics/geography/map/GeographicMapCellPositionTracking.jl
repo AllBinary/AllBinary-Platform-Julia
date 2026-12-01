@@ -1,74 +1,93 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+mutable struct GeographicMapCellPositionTracking <: JObject
+    currentGeographicMapCellPosition::Any
+    previousGeographicMapCellPosition::Any
+    newGeographicMapCellPosition::Any
+    currentCellType::Any
+    GeographicMapCellPositionTracking() = new()
+end
 
 
+function initFieldsGeographicMapCellPositionTracking(this::GeographicMapCellPositionTracking)
+    this.currentGeographicMapCellPosition = nothing
+    this.previousGeographicMapCellPosition = nothing
+    this.newGeographicMapCellPosition = nothing
+    this.currentCellType = nothing
+    this.currentGeographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    this.previousGeographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    this.newGeographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    this.currentCellType = staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE(GeographicMapCellType)
+    nothing
+end
 
-class GeographicMapCellPositionTracking:
 
-    def _init_fields(self) -> None:
-        self.currentGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        self.previousGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        self.newGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        self.currentCellType: GeographicMapCellType = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
-    
+function initGeographicMapCellPositionTracking(this::GeographicMapCellPositionTracking)
+        initFieldsGeographicMapCellPositionTracking(this)
+        nothing
+        nothing
+end
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+function newGeographicMapCellPositionTracking()
+    this = GeographicMapCellPositionTracking()
+    initGeographicMapCellPositionTracking(this)
+    this
+end
 
-    # throws Exception
-    def getCurrentOverCellType(self, geographicMap: BasicGeographicMap) -> GeographicMapCellType:
-        geographicMapCellPosition: GeographicMapCellPosition = self.currentGeographicMapCellPosition
-        if geographicMapCellPosition != self.previousGeographicMapCellPosition:
-            self.currentCellType = geographicMap.getCellTypeAt(geographicMapCellPosition)
-        return self.currentCellType
-    
 
-    # throws Exception
-    def updateStart(self, gameCanvasInterface: AllBinaryGameCanvasInterface, layer: AllBinaryLayer) -> bool:
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvasInterface import AllBinaryGameCanvasInterface
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        if gameCanvasInterface != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-            geographicMapCompositeInterface: GeographicMapCompositeInterface = gameCanvasInterface.getLayerManager()
-            geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-            self.newGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(layer.getXP() + layer.getHalfWidth(), layer.getYP() + layer.getHalfHeight())
-            if self.newGeographicMapCellPosition != self.currentGeographicMapCellPosition:
-                self.currentGeographicMapCellPosition = self.newGeographicMapCellPosition
-                return True
-        return False
-    
+function getCurrentOverCellType(this::GeographicMapCellPositionTracking, geographicMap)
+        local geographicMapCellPosition = this.currentGeographicMapCellPosition
+        if geographicMapCellPosition !== this.previousGeographicMapCellPosition
+            this.currentCellType = AllBinary.getCellTypeAt(geographicMap, geographicMapCellPosition)
+        end
+        return this.currentCellType
+end
 
-    def updateEnd(self) -> bool:
-        if self.currentGeographicMapCellPosition != self.previousGeographicMapCellPosition:
-            self.previousGeographicMapCellPosition = self.currentGeographicMapCellPosition
-            return True
-        return False
-    
 
-    def getPreviousGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        return self.previousGeographicMapCellPosition
-    
+function updateStart(this::GeographicMapCellPositionTracking, gameCanvasInterface, layer)
+        if gameCanvasInterface !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+            local geographicMapCompositeInterface = (AllBinary.getLayerManager(gameCanvasInterface))
+            local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+            this.newGeographicMapCellPosition = AllBinary.getCellPositionAtXY(geographicMapInterface, AllBinary.getXP(layer) + AllBinary.getHalfWidth(layer), AllBinary.getYP(layer) + AllBinary.getHalfHeight(layer))
+            if this.newGeographicMapCellPosition !== this.currentGeographicMapCellPosition
+                this.currentGeographicMapCellPosition = this.newGeographicMapCellPosition
+                return true
+            end
+        end
+        return false
+end
 
-    def getCurrentGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        return self.currentGeographicMapCellPosition
-# from org.allbinary.game.displayable.canvas.AllBinaryGameCanvasInterface import AllBinaryGameCanvasInterface
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
 
+function updateEnd(this::GeographicMapCellPositionTracking)
+        if this.currentGeographicMapCellPosition !== this.previousGeographicMapCellPosition
+            this.previousGeographicMapCellPosition = this.currentGeographicMapCellPosition
+            return true
+        end
+        return false
+end
+
+
+function getPreviousGeographicMapCellPosition(this::GeographicMapCellPositionTracking)
+        return this.previousGeographicMapCellPosition
+end
+
+
+function getCurrentGeographicMapCellPosition(this::GeographicMapCellPositionTracking)
+        return this.currentGeographicMapCellPosition
+end
 

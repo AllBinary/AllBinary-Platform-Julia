@@ -1,90 +1,105 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+# extends Waypoint: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct WorkWaypoint <: JObject
+    WorkWaypoint() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.waypoint.Waypoint import Waypoint
+const WorkWaypoint_IDValue = Ref{Any}(nothing)
+const WorkWaypoint_IDSet = Ref(false)
+function staticGet_ID(::Type{WorkWaypoint})
+    if !WorkWaypoint_IDSet[]
+        WorkWaypoint_IDSet[] = true
+        WorkWaypoint_IDValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(25))
+    end
+    WorkWaypoint_IDValue[]
+end
+function staticSet_ID(::Type{WorkWaypoint}, value)
+    WorkWaypoint_IDSet[] = true
+    WorkWaypoint_IDValue[] = value
+end
+
+function initFieldsWorkWaypoint(this::WorkWaypoint)
+    nothing
+end
 
 
-class WorkWaypoint(Waypoint):
-    ID: int = None
-    
+function initWorkWaypoint(this::WorkWaypoint, ownerLayer)
+        initWaypoint(this, ownerLayer, AllBinary.getInstance(WorkSound))
+        nothing
+end
 
-    def __init__(self, ownerLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.media.audio.WorkSound import WorkSound
-        super().__init__(ownerLayer, WorkSound.getInstance())
-    
+function newWorkWaypoint(ownerLayer)
+    this = WorkWaypoint()
+    initWorkWaypoint(this, ownerLayer)
+    this
+end
 
-    # throws Exception
-    def visit(self, unitLayer: UnitLayer) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPosition import GeologicalGeographicMapCellPosition
-        from org.allbinary.game.layer.geological.resources.GeologicalResource import GeologicalResource
-        from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-        from org.allbinary.game.layer.unit.UnitWaypointBehavior import UnitWaypointBehavior
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        if unitLayer.getGroupInterface()[0] != self.ownerLayer.getGroupInterface()[0]:
+
+function visit(this::WorkWaypoint, unitLayer)
+        if AllBinary.getGroupInterface(unitLayer)[Int32(0) + 1] != AllBinary.getGroupInterface(this.ownerLayer)[Int32(0) + 1]
             return
-        size: int = self.getConnectedWaypointList().size()
-        if size > 0:
-            occupyList: BasicArrayList = self.ownerLayer.getGeographicMapCellPositionArea().getOccupyingGeographicMapCellPositionList()
-            outOfResources: bool = True
-            geologicalGeographicMapCellPosition: GeologicalGeographicMapCellPosition = None
-            geologicalResource: GeologicalResource = None
-            index = occupyList.size()
-            while (index := index - 1) >= 0:
-                geologicalGeographicMapCellPosition = occupyList.get(index)
-                geologicalResource = geologicalGeographicMapCellPosition.getGeologicalResource()
-                if geologicalResource.getTotal() >= 1:
-                    outOfResources = False
-                    maxResourceLoad: int = int(unitLayer.getMaxResourceLoad())
-                    geologicalResource.remove(maxResourceLoad)
-                    unitLayer.setLoad(maxResourceLoad)
-            waypointInfoHudPaintable: WaypointInfoHudPaintable = self.ownerLayer.getHudPaintable()
-            if self.ownerLayer == waypointInfoHudPaintable.getRtsLayer():
-                waypointInfoHudPaintable.updateSelectionInfo()
-            if not outOfResources:
-                unitWaypointBehavior: UnitWaypointBehavior = unitLayer.getWaypointBehavior()
-                rtsLayer: RTSLayer = None
-                while self.getConnectedWaypointList().size() > 0:
-                    rtsLayer = self.getConnectedWaypointList().get(0)
-                    if rtsLayer.isDestroyed():
-                        self.getConnectedWaypointList().remove(rtsLayer)
-                    else:
-                        unitWaypointBehavior.insertWaypoint(0, rtsLayer)
+        end
+        local size::Int32 = AllBinary.size(AllBinary.getConnectedWaypointList(this))
+        if size > Int32(0)
+            local occupyList = AllBinary.getOccupyingGeographicMapCellPositionList(AllBinary.getGeographicMapCellPositionArea(this.ownerLayer))
+            local outOfResources::Bool = true
+            local geologicalGeographicMapCellPosition = nothing
+            local geologicalResource = nothing
+            let
+                local index::Int32 = AllBinary.size(occupyList)
+                while (index -= Int32(1)) >= Int32(0)
+                try
+                geologicalGeographicMapCellPosition = (AllBinary.get(occupyList, index))
+                geologicalResource = AllBinary.getGeologicalResource(geologicalGeographicMapCellPosition)
+                if AllBinary.getTotal(geologicalResource) >= Int32(1)
+                    outOfResources = false
+                    local maxResourceLoad::Int32 = ((AllBinary.getMaxResourceLoad(unitLayer)) % Int32)
+                    AllBinary.remove(geologicalResource, maxResourceLoad)
+                    AllBinary.setLoad(unitLayer, maxResourceLoad)
+                end
+                finally
+                end
+                end
+            end
+            local waypointInfoHudPaintable = (AllBinary.getHudPaintable(this.ownerLayer))
+            if this.ownerLayer == AllBinary.getRtsLayer(waypointInfoHudPaintable)
+                AllBinary.updateSelectionInfo(waypointInfoHudPaintable)
+            end
+            if !outOfResources
+                local unitWaypointBehavior = (AllBinary.getWaypointBehavior(unitLayer))
+                local rtsLayer = nothing
+                while AllBinary.size(AllBinary.getConnectedWaypointList(this)) > Int32(0)
+                    rtsLayer = (AllBinary.get(AllBinary.getConnectedWaypointList(this), Int32(0)))
+                    if AllBinary.isDestroyed(rtsLayer)
+                        AllBinary.remove(AllBinary.getConnectedWaypointList(this), rtsLayer)
+                    else
+                        AllBinary.insertWaypoint(unitWaypointBehavior, Int32(0), rtsLayer)
                         break
-    
-
-    def getType(self) -> int:
-        return 2
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPosition import GeologicalGeographicMapCellPosition
-# from org.allbinary.game.layer.geological.resources.GeologicalResource import GeologicalResource
-# from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-# from org.allbinary.game.layer.unit.UnitWaypointBehavior import UnitWaypointBehavior
-# from org.allbinary.media.audio.WorkSound import WorkSound
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
+                    end
+                end
+            end
+        end
+        nothing
+end
 
 
-def _WorkWaypoint_ID() -> object:
-    from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-    return SmallIntegerSingletonFactory.getInstance().getAt(25)
-
-lazy_static(WorkWaypoint, "ID", _WorkWaypoint_ID)
+function getType(this::WorkWaypoint)
+        return Int32(2)
+end
 

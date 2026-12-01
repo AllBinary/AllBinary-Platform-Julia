@@ -100,7 +100,7 @@ end
 
 function saveHighScore(this::HighScoreUtil)
         AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.commonStrings.START), AllBinary.toString(AllBinary.getInstance(StringUtil), this.highScore))), this, "saveHighScore")
-        local size::Int32 = Int32(Base.length(this.highScoresArray))
+        local size::Int32 = jArrayLength(this.highScoresArray)
         if this.firstTime && size == Int32(0)
             AllBinary.putF(this.logUtil, "Games canvas did not give us any HighScores", this, "saveHighScore")
             AllBinary.fetchHighScores(this.highScoresFactoryInterface, this.gameInfo, this)

@@ -1,71 +1,84 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.geological.resources
 
-from __future__ import annotations
+# extends BasicGameResources: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct GeologicalGameResources <: JObject
+    GeologicalGameResources() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
+const GeologicalGameResources_instanceValue = Ref{Any}(nothing)
+const GeologicalGameResources_instanceSet = Ref(false)
+function staticGet_instance(::Type{GeologicalGameResources})
+    if !GeologicalGameResources_instanceSet[]
+        GeologicalGameResources_instanceSet[] = true
+        GeologicalGameResources_instanceValue[] = AllBinary.getInstance(NullUtil).NULL_OBJECT
+    end
+    GeologicalGameResources_instanceValue[]
+end
+function staticSet_instance(::Type{GeologicalGameResources}, value)
+    GeologicalGameResources_instanceSet[] = true
+    GeologicalGameResources_instanceValue[] = value
+end
 
-
-class GeologicalGameResources(BasicGameResources):
-    instance: object = None
-    
-
-    @staticmethod
-    def getInstance() -> BasicGameResources:
-        from org.allbinary.logic.NullUtil import NullUtil
-        if GeologicalGameResources.instance == NullUtil.getInstance().NULL_OBJECT:
-            GeologicalGameResources.instance = GeologicalGameResources()
-        return GeologicalGameResources.instance
-    
-
-    def __init__(self) -> None:
-        super().__init__()
-        ROOT: str = "/resource"
-        SMALL: str = "_20_by_20.png"
-        MEDIUM: str = SMALL
-        SIZE_FOUR: str = SMALL
-        SIZE_FIVE: str = SMALL
-        SIZE_SIX: str = SMALL
-        SIZE: list[str] = [SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]
-        super().init(ROOT, SIZE)
-    
-
-    # throws Exception
-    def append(self, ROOT: str, sizeString: str) -> None:
-        super().append(ROOT, sizeString)
-    
-
-    # throws Exception
-    def getString(self) -> str:
-        from org.allbinary.game.layer.resources.GameGraphicsResourceUtil import GameGraphicsResourceUtil
-        from org.allbinary.AndroidUtil import AndroidUtil
-        from org.allbinary.game.configuration.feature.GraphicsFeatureFactory import GraphicsFeatureFactory
-        if AndroidUtil.isAndroid():
-            return GameGraphicsResourceUtil.getInstance().getStringForFeature(GraphicsFeatureFactory.getInstance().SPRITE_QUARTER_ROTATION_GRAPHICS)
-        else:
-            return super().getString()
-# from org.allbinary.game.layer.resources.GameGraphicsResourceUtil import GameGraphicsResourceUtil
-# from org.allbinary.AndroidUtil import AndroidUtil
-# from org.allbinary.game.configuration.feature.GraphicsFeatureFactory import GraphicsFeatureFactory
-# from org.allbinary.logic.NullUtil import NullUtil
+function initFieldsGeologicalGameResources(this::GeologicalGameResources)
+    nothing
+end
 
 
-def _GeologicalGameResources_instance() -> object:
-    from org.allbinary.logic.NullUtil import NullUtil
-    return NullUtil.getInstance().NULL_OBJECT
+function getInstance(::Type{GeologicalGameResources})
+        if staticGet_instance(GeologicalGameResources) === AllBinary.getInstance(NullUtil).NULL_OBJECT
+            staticSet_instance(GeologicalGameResources, newGeologicalGameResources())
+        end
+        return (staticGet_instance(GeologicalGameResources))
+end
 
-lazy_static(GeologicalGameResources, "instance", _GeologicalGameResources_instance)
+
+function initGeologicalGameResources(this::GeologicalGameResources)
+        initBasicGameResources(this)
+        initFieldsGeologicalGameResources(this)
+        local ROOT = "/resource"
+        local SMALL = "_20_by_20.png"
+        local MEDIUM = SMALL
+        local SIZE_FOUR = SMALL
+        local SIZE_FIVE = SMALL
+        local SIZE_SIX = SMALL
+        local SIZE = Any[SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]
+        AllBinary.init(this, ROOT, SIZE)
+        nothing
+end
+
+function newGeologicalGameResources()
+    this = GeologicalGameResources()
+    initGeologicalGameResources(this)
+    this
+end
+
+
+function append(this::GeologicalGameResources, ROOT, sizeString)
+        AllBinary.append(this, ROOT, sizeString)
+        nothing
+end
+
+
+function getString(this::GeologicalGameResources)
+        if AllBinary.isAndroid(AndroidUtil)
+            return AllBinary.getStringForFeature(AllBinary.getInstance(GameGraphicsResourceUtil), AllBinary.getInstance(GraphicsFeatureFactory).SPRITE_QUARTER_ROTATION_GRAPHICS)
+        else
+            return AllBinary.getString(this)
+        end
+end
 

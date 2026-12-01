@@ -1,82 +1,93 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends GeographicMapCellPositionAreaBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct GeographicMapCellPositionArea <: JObject
+    cellPositionsUtil::Any
+    layerCoveringCellPositionsUtil::Any
+    reusableOccupyingGeographicMapCellPositionList::Any
+    reusableSurroundingGeographicMapCellPositionList::Any
+    surroundingCircularIndexUtil::Any
+    layerInterface::Any
+    LIST::Any
+    occupyingGeographicMapCellPositionList::Any
+    surroundingGeographicMapCellPositionList::Any
+    GeographicMapCellPositionArea() = new()
+end
 
-from org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
 
-
-class GeographicMapCellPositionArea(GeographicMapCellPositionAreaBase):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
-        from org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil import LayerCoveringCellPositionsUtil
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.CellPositionsUtil import CellPositionsUtil
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        self.cellPositionsUtil: CellPositionsUtil = CellPositionsUtil.getInstance()
-        self.layerCoveringCellPositionsUtil: LayerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance()
-        self.reusableOccupyingGeographicMapCellPositionList: BasicArrayList = BasicArrayListS(4)
-        self.reusableSurroundingGeographicMapCellPositionList: BasicArrayList = BasicArrayListS(12)
-        self.surroundingCircularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(0)
-        self.layerInterface: AllBinaryLayer = None
-        self.LIST: BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance()
-        self.occupyingGeographicMapCellPositionList: BasicArrayList = self.LIST
-        self.surroundingGeographicMapCellPositionList: BasicArrayList = self.LIST
+function initFieldsGeographicMapCellPositionArea(this::GeographicMapCellPositionArea)
+    this.cellPositionsUtil = nothing
+    this.layerCoveringCellPositionsUtil = nothing
+    this.reusableOccupyingGeographicMapCellPositionList = nothing
+    this.reusableSurroundingGeographicMapCellPositionList = nothing
+    this.surroundingCircularIndexUtil = nothing
+    this.layerInterface = nothing
+    this.LIST = nothing
+    this.occupyingGeographicMapCellPositionList = nothing
+    this.surroundingGeographicMapCellPositionList = nothing
+    this.cellPositionsUtil = AllBinary.getInstance(CellPositionsUtil)
+    this.layerCoveringCellPositionsUtil = AllBinary.getInstance(LayerCoveringCellPositionsUtil)
+    this.reusableOccupyingGeographicMapCellPositionList = newBasicArrayListS(Int32(4))
+    this.reusableSurroundingGeographicMapCellPositionList = newBasicArrayListS(Int32(12))
+    this.surroundingCircularIndexUtil = AllBinary.createInstance(CircularIndexUtil, Int32(0))
     
+    this.LIST = AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
+    this.occupyingGeographicMapCellPositionList = this.LIST
+    this.surroundingGeographicMapCellPositionList = this.LIST
+    nothing
+end
 
-    def __init__(self, layerInterface: AllBinaryLayer) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        super().__init__()
-        self._init_fields()
-        self.layerInterface = layerInterface
-    
 
-    # throws Exception
-    def update(self, geographicMapInterface: BasicGeographicMap) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        self.occupyingGeographicMapCellPositionList = self.layerCoveringCellPositionsUtil.getAllXY(geographicMapInterface, self.layerInterface, self.layerInterface.getXP(), self.layerInterface.getYP(), self.reusableOccupyingGeographicMapCellPositionList)
-        self.surroundingGeographicMapCellPositionList = self.cellPositionsUtil.getAllSurrounding(geographicMapInterface, self.occupyingGeographicMapCellPositionList, self.reusableSurroundingGeographicMapCellPositionList)
-        self.surroundingCircularIndexUtil.setSize(self.surroundingGeographicMapCellPositionList.size())
-    
+function initGeographicMapCellPositionArea(this::GeographicMapCellPositionArea, layerInterface)
+        initGeographicMapCellPositionAreaBase(this)
+        initFieldsGeographicMapCellPositionArea(this)
+        this.layerInterface = layerInterface
+        nothing
+end
 
-    def getOccupyingGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.occupyingGeographicMapCellPositionList
-    
+function newGeographicMapCellPositionArea(layerInterface)
+    this = GeographicMapCellPositionArea()
+    initGeographicMapCellPositionArea(this, layerInterface)
+    this
+end
 
-    def getSurroundingGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.surroundingGeographicMapCellPositionList
-    
 
-    def getNextSurroundingGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        geographicMapCellPosition: GeographicMapCellPosition = self.surroundingGeographicMapCellPositionList.get(self.surroundingCircularIndexUtil.getIndex())
-        self.surroundingCircularIndexUtil.next()
+function update(this::GeographicMapCellPositionArea, geographicMapInterface)
+        this.occupyingGeographicMapCellPositionList = AllBinary.getAllXY(this.layerCoveringCellPositionsUtil, geographicMapInterface, this.layerInterface, AllBinary.getXP(this.layerInterface), AllBinary.getYP(this.layerInterface), this.reusableOccupyingGeographicMapCellPositionList)
+        this.surroundingGeographicMapCellPositionList = AllBinary.getAllSurrounding(this.cellPositionsUtil, geographicMapInterface, this.occupyingGeographicMapCellPositionList, this.reusableSurroundingGeographicMapCellPositionList)
+        AllBinary.setSize(this.surroundingCircularIndexUtil, AllBinary.size(this.surroundingGeographicMapCellPositionList))
+        nothing
+end
+
+
+function getOccupyingGeographicMapCellPositionList(this::GeographicMapCellPositionArea)
+        return this.occupyingGeographicMapCellPositionList
+end
+
+
+function getSurroundingGeographicMapCellPositionList(this::GeographicMapCellPositionArea)
+        return this.surroundingGeographicMapCellPositionList
+end
+
+
+function getNextSurroundingGeographicMapCellPosition(this::GeographicMapCellPositionArea)
+        local geographicMapCellPosition = (AllBinary.get(this.surroundingGeographicMapCellPositionList, AllBinary.getIndex(this.surroundingCircularIndexUtil)))
+        AllBinary.next(this.surroundingCircularIndexUtil)
         return geographicMapCellPosition
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
-# from org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil import LayerCoveringCellPositionsUtil
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.CellPositionsUtil import CellPositionsUtil
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayListS import BasicArrayListS
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-
+end
 

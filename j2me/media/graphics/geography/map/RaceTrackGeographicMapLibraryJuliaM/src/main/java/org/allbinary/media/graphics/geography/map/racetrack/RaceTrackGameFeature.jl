@@ -1,40 +1,65 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+# extends GameFeature: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct RaceTrackGameFeature <: JObject
+    RaceTrackGameFeature() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.configuration.feature.GameFeature import GameFeature
+const RaceTrackGameFeature_MINI_MAPValue = Ref{Any}(nothing)
+const RaceTrackGameFeature_MINI_MAPSet = Ref(false)
+function staticGet_MINI_MAP(::Type{RaceTrackGameFeature})
+    if !RaceTrackGameFeature_MINI_MAPSet[]
+        RaceTrackGameFeature_MINI_MAPSet[] = true
+        RaceTrackGameFeature_MINI_MAPValue[] = newRaceTrackGameFeature("Mini Map")
+    end
+    RaceTrackGameFeature_MINI_MAPValue[]
+end
+function staticSet_MINI_MAP(::Type{RaceTrackGameFeature}, value)
+    RaceTrackGameFeature_MINI_MAPSet[] = true
+    RaceTrackGameFeature_MINI_MAPValue[] = value
+end
+const RaceTrackGameFeature_AUTO_FINISH_AIValue = Ref{Any}(nothing)
+const RaceTrackGameFeature_AUTO_FINISH_AISet = Ref(false)
+function staticGet_AUTO_FINISH_AI(::Type{RaceTrackGameFeature})
+    if !RaceTrackGameFeature_AUTO_FINISH_AISet[]
+        RaceTrackGameFeature_AUTO_FINISH_AISet[] = true
+        RaceTrackGameFeature_AUTO_FINISH_AIValue[] = newRaceTrackGameFeature("Auto Finish AI")
+    end
+    RaceTrackGameFeature_AUTO_FINISH_AIValue[]
+end
+function staticSet_AUTO_FINISH_AI(::Type{RaceTrackGameFeature}, value)
+    RaceTrackGameFeature_AUTO_FINISH_AISet[] = true
+    RaceTrackGameFeature_AUTO_FINISH_AIValue[] = value
+end
+
+function initFieldsRaceTrackGameFeature(this::RaceTrackGameFeature)
+    nothing
+end
 
 
-class RaceTrackGameFeature(GameFeature):
-    MINI_MAP: GameFeature = None
-    AUTO_FINISH_AI: GameFeature = None
-    
+function initRaceTrackGameFeature(this::RaceTrackGameFeature, name)
+        initGameFeature(this, name)
+        nothing
+end
 
-    def __init__(self, name: str) -> None:
-        super().__init__(name)
-
-
-def _RaceTrackGameFeature_MINI_MAP() -> object:
-    return RaceTrackGameFeature("Mini Map")
-
-lazy_static(RaceTrackGameFeature, "MINI_MAP", _RaceTrackGameFeature_MINI_MAP)
-
-def _RaceTrackGameFeature_AUTO_FINISH_AI() -> object:
-    return RaceTrackGameFeature("Auto Finish AI")
-
-lazy_static(RaceTrackGameFeature, "AUTO_FINISH_AI", _RaceTrackGameFeature_AUTO_FINISH_AI)
+function newRaceTrackGameFeature(name)
+    this = RaceTrackGameFeature()
+    initRaceTrackGameFeature(this, name)
+    this
+end
 

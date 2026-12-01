@@ -62,7 +62,7 @@ end
 function initLocalPlayerInputIdFactory(this::LocalPlayerInputIdFactory)
         initFieldsLocalPlayerInputIdFactory(this)
         let
-            local index::Int32 = Int32(Base.length(this.deviceIdToplayerId)) - Int32(1)
+            local index::Int32 = jArrayLength(this.deviceIdToplayerId) - Int32(1)
             while index >= Int32(0)
             try
             this.deviceIdToplayerId[index + 1] = -Int32(1)

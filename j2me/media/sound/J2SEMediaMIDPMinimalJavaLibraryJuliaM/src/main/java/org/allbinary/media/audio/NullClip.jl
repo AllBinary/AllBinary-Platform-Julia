@@ -1,167 +1,213 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+mutable struct NullClip <: JObject
+    NullClip() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-# from javax.sound.sampled.Clip import Clip
+const NullClip_NULL_CONTROLValue = Ref{Any}(nothing)
+const NullClip_NULL_CONTROLSet = Ref(false)
+function staticGet_NULL_CONTROL(::Type{NullClip})
+    if !NullClip_NULL_CONTROLSet[]
+        NullClip_NULL_CONTROLSet[] = true
+        NullClip_NULL_CONTROLValue[] = newNullJ2SEControl(staticGet_Type(BooleanControl).MUTE)
+    end
+    NullClip_NULL_CONTROLValue[]
+end
+function staticSet_NULL_CONTROL(::Type{NullClip}, value)
+    NullClip_NULL_CONTROLSet[] = true
+    NullClip_NULL_CONTROLValue[] = value
+end
 
+function initFieldsNullClip(this::NullClip)
+    nothing
+end
 
-class NullClip(Clip):
-    NULL_CONTROL: NullJ2SEControl = None
-    
+function initNullClip(this::NullClip)
+    initFieldsNullClip(this)
+end
 
-    # throws LineUnavailableException
-    def open(self, format: AudioFormat, data: list[int], offset: int, bufferSize: int) -> None:
-        pass
-    
-
-    # throws LineUnavailableException, IOException
-    # Java overloaded method: Python keeps the last definition
-    def open(self, stream: AudioInputStream) -> None:
-        pass
-    
-
-    def getFrameLength(self) -> int:
-        return 0
-    
-
-    def getMicrosecondLength(self) -> int:
-        return 0
-    
-
-    def setFramePosition(self, frames: int) -> None:
-        pass
-    
-
-    def setMicrosecondPosition(self, microseconds: int) -> None:
-        pass
-    
-
-    def setLoopPoints(self, start: int, end: int) -> None:
-        pass
-    
-
-    def loop(self, count: int) -> None:
-        pass
-    
-
-    def drain(self) -> None:
-        pass
-    
-
-    def flush(self) -> None:
-        pass
-    
-
-    def start(self) -> None:
-        pass
-    
-
-    def stop(self) -> None:
-        pass
-    
-
-    def isRunning(self) -> bool:
-        return False
-    
-
-    def isActive(self) -> bool:
-        return False
-    
-
-    def getFormat(self) -> AudioFormat:
-        from org.allbinary.media.audio.NullAudioFormat import NullAudioFormat
-        return NullAudioFormat.NULL_AUDIO_FORMAT
-    
-
-    def getBufferSize(self) -> int:
-        return 0
-    
-
-    def available(self) -> int:
-        return 0
-    
-
-    def getFramePosition(self) -> int:
-        return 0
-    
-
-    def getLongFramePosition(self) -> int:
-        return 0
-    
-
-    def getMicrosecondPosition(self) -> int:
-        return 0
-    
-
-    def getLevel(self) -> float:
-        return 0.0
-    
-
-    def getLineInfo(self) -> Info:
-        from org.allbinary.media.audio.NullAudioFormat import NullAudioFormat
-        return Info(type(self), NullAudioFormat.NULL_AUDIO_FORMAT)
-    
-
-    # throws LineUnavailableException
-    # Java overloaded method: Python keeps the last definition
-    def open(self) -> None:
-        pass
-    
-
-    def close(self) -> None:
-        pass
-    
-
-    def isOpen(self) -> bool:
-        return False
-    
-
-    def getControls(self) -> list[Control]:
-        return [None] * (0)
-    
-
-    def isControlSupported(self, control: Type) -> bool:
-        return False
-    
-
-    def getControl(self, control: Type) -> Control:
-        return NullClip.NULL_CONTROL
-    
-
-    def addLineListener(self, listener: LineListener) -> None:
-        pass
-    
-
-    def removeLineListener(self, listener: LineListener) -> None:
-        pass
-# from java.io.IOException import IOException
-# from javax.sound.sampled.AudioFormat import AudioFormat
-# from javax.sound.sampled.AudioInputStream import AudioInputStream
-# from javax.sound.sampled.BooleanControl import BooleanControl
-# from javax.sound.sampled.Control import Control
-# from javax.sound.sampled.Control.Type import Type
-# from javax.sound.sampled.Line.Info import Info
-# from javax.sound.sampled.LineListener import LineListener
-# from javax.sound.sampled.LineUnavailableException import LineUnavailableException
+function newNullClip()
+    this = NullClip()
+    initNullClip(this)
+    this
+end
 
 
-def _NullClip_NULL_CONTROL() -> object:
-    from org.allbinary.media.audio.NullJ2SEControl import NullJ2SEControl
-    return NullJ2SEControl(BooleanControl.Type.MUTE)
+function open(this::NullClip, format, data, offset, bufferSize)
+        nothing
+        nothing
+end
 
-lazy_static(NullClip, "NULL_CONTROL", _NullClip_NULL_CONTROL)
+
+function open(this::NullClip, stream)
+        nothing
+        nothing
+end
+
+
+function getFrameLength(this::NullClip)
+        return Int32(0)
+end
+
+
+function getMicrosecondLength(this::NullClip)
+        return Int64(0)
+end
+
+
+function setFramePosition(this::NullClip, frames)
+        nothing
+        nothing
+end
+
+
+function setMicrosecondPosition(this::NullClip, microseconds)
+        nothing
+        nothing
+end
+
+
+function setLoopPoints(this::NullClip, start, end_)
+        nothing
+        nothing
+end
+
+
+function loop(this::NullClip, count)
+        nothing
+        nothing
+end
+
+
+function drain(this::NullClip)
+        nothing
+        nothing
+end
+
+
+function flush(this::NullClip)
+        nothing
+        nothing
+end
+
+
+function start(this::NullClip)
+        nothing
+        nothing
+end
+
+
+function stop(this::NullClip)
+        nothing
+        nothing
+end
+
+
+function isRunning(this::NullClip)
+        return false
+end
+
+
+function isActive(this::NullClip)
+        return false
+end
+
+
+function getFormat(this::NullClip)
+        return staticGet_NULL_AUDIO_FORMAT(NullAudioFormat)
+end
+
+
+function getBufferSize(this::NullClip)
+        return Int32(0)
+end
+
+
+function available(this::NullClip)
+        return Int32(0)
+end
+
+
+function getFramePosition(this::NullClip)
+        return Int32(0)
+end
+
+
+function getLongFramePosition(this::NullClip)
+        return Int64(0)
+end
+
+
+function getMicrosecondPosition(this::NullClip)
+        return Int64(0)
+end
+
+
+function getLevel(this::NullClip)
+        return 0.0f0
+end
+
+
+function getLineInfo(this::NullClip)
+        return newInfo(jClassName(this), staticGet_NULL_AUDIO_FORMAT(NullAudioFormat))
+end
+
+
+function open(this::NullClip)
+        nothing
+        nothing
+end
+
+
+function close(this::NullClip)
+        nothing
+        nothing
+end
+
+
+function isOpen(this::NullClip)
+        return false
+end
+
+
+function getControls(this::NullClip)
+        return jNewArray(Any, Int32(0), nothing)
+end
+
+
+function isControlSupported(this::NullClip, control)
+        return false
+end
+
+
+function getControl(this::NullClip, control)
+        return staticGet_NULL_CONTROL(NullClip)
+end
+
+
+function addLineListener(this::NullClip, listener)
+        nothing
+        nothing
+end
+
+
+function removeLineListener(this::NullClip, listener)
+        nothing
+        nothing
+end
 

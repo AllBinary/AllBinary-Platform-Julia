@@ -1,107 +1,102 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+# extends AdvancedRTSGameLayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct WaypointLayer <: JObject
+    WaypointLayer() = new()
+end
 
-from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
+
+function initFieldsWaypointLayer(this::WaypointLayer)
+    nothing
+end
 
 
-class WaypointLayer(AdvancedRTSGameLayer):
-    
+function initWaypointLayer(this::WaypointLayer, remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
+        initAdvancedRTSGameLayer(this, remoteInfo, parentLayer, AllBinary.createProperties(AdvancedRTSProperties), groupInterface, rootName, name, newHealth(Int32(1000)), AllBinary.getInstance(NullRTSFormInputFactory), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, newTileLayerPositionIntoViewPosition())
+        AllBinary.setCollidableInferface(this, newCollidableWaypointBehavior(true))
+        AllBinary.setWaypoint(AllBinary.getWaypointBehavior(this), newWaypoint(this, AllBinary.getInstance(AttackSound)))
+        AllBinary.setAnimationInterface(this, this.indexedButShouldBeRotationAnimationInterface)
+        nothing
+end
 
-    def __init__(self, remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, groupInterface: list[Group], rootName: str, name: str, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int, y: int) -> None:
-        from org.allbinary.game.layer.waypoint.CollidableWaypointBehavior import CollidableWaypointBehavior
-        from org.allbinary.game.layer.waypoint.Waypoint import Waypoint
-        from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-        from org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
-        from org.allbinary.game.health.Health import Health
-        from org.allbinary.game.identification.Group import Group
-        from org.allbinary.game.input.form.NullRTSFormInputFactory import NullRTSFormInputFactory
-        from org.allbinary.game.layer.AdvancedRTSProperties import AdvancedRTSProperties
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-        from org.allbinary.graphics.Rectangle import Rectangle
-        from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-        from org.allbinary.media.audio.AttackSound import AttackSound
-        super().__init__(remoteInfo, parentLayer, AdvancedRTSProperties.createProperties(), groupInterface, rootName, name, Health(1000), NullRTSFormInputFactory.getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, TileLayerPositionIntoViewPosition())
-        self.setCollidableInferface(CollidableWaypointBehavior(True))
-        self.getWaypointBehavior().setWaypoint(Waypoint(self, AttackSound.getInstance()))
-        self.setAnimationInterface(self.indexedButShouldBeRotationAnimationInterface)
-    
+function newWaypointLayer(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
+    this = WaypointLayer()
+    initWaypointLayer(this, remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
+    this
+end
 
-    def construct(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface) -> None:
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        self.percentCompleteP = 100
-        self.initVisibility(rtsPlayerLayerInterface)
-    
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        if self.isVisible():
-            super().paint(graphics)
-    
+function construct(this::WaypointLayer, rtsPlayerLayerInterface)
+        this.percentCompleteP = Int32(100)
+        AllBinary.initVisibility(this, rtsPlayerLayerInterface)
+        nothing
+end
 
-    def processTick(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        try:
-            self.indexedButShouldBeRotationAnimationInterface.nextFrame()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "processTick", e)
-    
 
-    def damage(self, damage: int, damageType: int) -> None:
-        pass
-    
+function paint(this::WaypointLayer, graphics)
+        if AllBinary.isVisible(this)
+            AllBinary.paint(this, graphics)
+        end
+        nothing
+end
 
-    # throws Exception
-    def getDamage(self, damageType: int) -> int:
-        return 0
-    
 
-    # throws Exception
-    def setDestroyed(self, destroyed: bool) -> None:
-        from org.allbinary.game.layer.waypoint.WaypointCellPositionHistory import WaypointCellPositionHistory
-        super().setDestroyed(destroyed)
-        if self.isDestroyed():
-            WaypointCellPositionHistory.getInstance().removeLayer(self)
-    
+function processTick(this::WaypointLayer, allBinaryLayerManager)
+        try
+            AllBinary.nextFrame(this.indexedButShouldBeRotationAnimationInterface)
+        catch e
+            AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, "processTick", e)
+        end
+        nothing
+end
 
-    def getType(self) -> int:
-        return WaypointLayer.getStaticType()
-    
 
-    @staticmethod
-    def getStaticType() -> int:
-        return 4
-    
+function damage(this::WaypointLayer, damage, damageType)
+        nothing
+        nothing
+end
 
-    def isSelfUpgradeable(self) -> bool:
-        return False
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-# from org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
-# from org.allbinary.game.health.Health import Health
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.game.input.form.NullRTSFormInputFactory import NullRTSFormInputFactory
-# from org.allbinary.game.layer.AdvancedRTSProperties import AdvancedRTSProperties
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-# from org.allbinary.graphics.Rectangle import Rectangle
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-# from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-# from org.allbinary.media.audio.AttackSound import AttackSound
 
+function getDamage(this::WaypointLayer, damageType)
+        return Int32(0)
+end
+
+
+function setDestroyed(this::WaypointLayer, destroyed)
+        AllBinary.setDestroyed(this, destroyed)
+        if AllBinary.isDestroyed(this)
+            AllBinary.removeLayer(AllBinary.getInstance(WaypointCellPositionHistory), this)
+        end
+        nothing
+end
+
+
+function getType(this::WaypointLayer)
+        return AllBinary.getStaticType(WaypointLayer)
+end
+
+
+function getStaticType(::Type{WaypointLayer})
+        return Int32(4)
+end
+
+
+function isSelfUpgradeable(this::WaypointLayer)
+        return false
+end
 

@@ -39,7 +39,7 @@ const WeakCrypt_KEYMAXSet = Ref(false)
 function staticGet_KEYMAX(::Type{WeakCrypt})
     if !WeakCrypt_KEYMAXSet[]
         WeakCrypt_KEYMAXSet[] = true
-        WeakCrypt_KEYMAXValue[] = Int32(Base.length(staticGet_keys(WeakCrypt)))
+        WeakCrypt_KEYMAXValue[] = jArrayLength(staticGet_keys(WeakCrypt))
     end
     WeakCrypt_KEYMAXValue[]
 end

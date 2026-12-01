@@ -1,69 +1,90 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.platform
 
-from __future__ import annotations
+mutable struct BasicPlatormGeographicMapCellType <: JObject
+    types::Any
+    BasicPlatormGeographicMapCellType() = new()
+end
 
 
-
-class BasicPlatormGeographicMapCellType:
-
-    def _init_fields(self) -> None:
-        self.types: list[int] = None
+function initFieldsBasicPlatormGeographicMapCellType(this::BasicPlatormGeographicMapCellType)
+    this.types = nothing
     
+    nothing
+end
 
-    @staticmethod
-    def createType(type_: int) -> BasicPlatormGeographicMapCellType:
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        types: BasicArrayList = BasicArrayListS(1)
-        types.add(SmallIntegerSingletonFactory.getInstance().getAt(type_))
-        basicPlatormGeographicMapCellType: BasicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType(types)
+
+function createType(::Type{BasicPlatormGeographicMapCellType}, type_)
+        local types = newBasicArrayListS(Int32(1))
+        AllBinary.add(types, AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), type_))
+        local basicPlatormGeographicMapCellType = newBasicPlatormGeographicMapCellType(types)
         return basicPlatormGeographicMapCellType
-    
+end
 
-    def __init__(self, types: BasicArrayList) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self._init_fields()
-        size: int = types.size()
-        typeArray: list[int] = [0] * (size)
-        typeAsInteger: int = None
-        type_: int = 0
-        for index in range(0, size):
-            typeAsInteger = (types.get(index))
-            type_ = int(typeAsInteger)
-            GeographicMapCellType(type_, 0)
-            typeArray[index] = type_
-        self.types = typeArray
-    
 
-    def isType(self, type_: GeographicMapCellType) -> bool:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        return self.hasType(type_.getType())
-    
+function initBasicPlatormGeographicMapCellType(this::BasicPlatormGeographicMapCellType, types)
+        initFieldsBasicPlatormGeographicMapCellType(this)
+        local size::Int32 = AllBinary.size(types)
+        local typeArray = jNewArray(Int32, size, Int32(0))
+        local typeAsInteger = nothing
+        local type_::Int32 = Int32(0)
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            typeAsInteger = ((AllBinary.get(types, index)))
+            type_ = AllBinary.intValue(typeAsInteger)
+            newGeographicMapCellType(type_, Int32(0))
+            typeArray[index + 1] = type_
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        this.types = typeArray
+        nothing
+end
 
-    def hasType(self, type_: int) -> bool:
-        size: int = len(self.types)
-        for index in range(0, size):
-            if self.types[index] == type_:
-                return True
-        return False
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListS import BasicArrayListS
+function newBasicPlatormGeographicMapCellType(types)
+    this = BasicPlatormGeographicMapCellType()
+    initBasicPlatormGeographicMapCellType(this, types)
+    this
+end
 
+
+function isType(this::BasicPlatormGeographicMapCellType, type_)
+        return AllBinary.hasType(this, AllBinary.getType(type_))
+end
+
+
+function hasType(this::BasicPlatormGeographicMapCellType, type_)
+        local size::Int32 = jArrayLength(this.types)
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            if this.types[index + 1] == type_
+                return true
+            end
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        return false
+end
 

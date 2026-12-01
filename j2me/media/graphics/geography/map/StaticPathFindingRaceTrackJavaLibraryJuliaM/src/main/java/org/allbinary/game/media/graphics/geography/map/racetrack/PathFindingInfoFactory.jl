@@ -1,63 +1,69 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+# extends BasePathFindingInfoFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PathFindingInfoFactory <: JObject
+    PathFindingInfoFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory import BasePathFindingInfoFactory
+const PathFindingInfoFactory_instanceValue = Ref{Any}(nothing)
+const PathFindingInfoFactory_instanceSet = Ref(false)
+function staticGet_instance(::Type{PathFindingInfoFactory})
+    if !PathFindingInfoFactory_instanceSet[]
+        PathFindingInfoFactory_instanceSet[] = true
+        PathFindingInfoFactory_instanceValue[] = newPathFindingInfoFactory()
+    end
+    PathFindingInfoFactory_instanceValue[]
+end
+function staticSet_instance(::Type{PathFindingInfoFactory}, value)
+    PathFindingInfoFactory_instanceSet[] = true
+    PathFindingInfoFactory_instanceValue[] = value
+end
+
+function initFieldsPathFindingInfoFactory(this::PathFindingInfoFactory)
+    nothing
+end
 
 
-class PathFindingInfoFactory(BasePathFindingInfoFactory):
-    instance: PathFindingInfoFactory = None
-    
+function getInstance(::Type{PathFindingInfoFactory})
+        return staticGet_instance(PathFindingInfoFactory)
+end
 
-    @staticmethod
-    def getInstance() -> PathFindingInfoFactory:
-        return PathFindingInfoFactory.instance
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+function initPathFindingInfoFactory(this::PathFindingInfoFactory)
+        initBasePathFindingInfoFactory(this)
+        initFieldsPathFindingInfoFactory(this)
+        nothing
+        nothing
+end
 
-    # throws Exception
-    def getInstancePathFindingInfo(self, geographicMapInterface: BasicGeographicMap, graphArray: list[list[int]]) -> PathFindingInfo:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase import PathFindingNodeCostInfoFactoryBase
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        PreLogUtil.put(commonStrings.START, self, commonStrings.GET_INSTANCE)
-        pathFindingInfo: PathFindingInfo = PathFindingInfo(PathFindingNodeCostInfoFactoryBase(), BasicArrayListS(1), BasicArrayListS(1))
-        RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance().init()
-        self.init(geographicMapInterface, pathFindingInfo, graphArray)
+function newPathFindingInfoFactory()
+    this = PathFindingInfoFactory()
+    initPathFindingInfoFactory(this)
+    this
+end
+
+
+function getInstancePathFindingInfo(this::PathFindingInfoFactory, geographicMapInterface, graphArray)
+        local commonStrings = AllBinary.getInstance(CommonStrings)
+        AllBinary.put(PreLogUtil, commonStrings.START, this, commonStrings.GET_INSTANCE)
+        local pathFindingInfo = newPathFindingInfo(newPathFindingNodeCostInfoFactoryBase(), newBasicArrayListS(Int32(1)), newBasicArrayListS(Int32(1)))
+        AllBinary.init(AllBinary.getInstance(RaceTrackRoadsGeographicMapCellHistoryFactory))
+        AllBinary.init(this, geographicMapInterface, pathFindingInfo, graphArray)
         return pathFindingInfo
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
-# from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-# from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase import PathFindingNodeCostInfoFactoryBase
-# from org.allbinary.util.BasicArrayListS import BasicArrayListS
-
-
-def _PathFindingInfoFactory_instance() -> object:
-    return PathFindingInfoFactory()
-
-lazy_static(PathFindingInfoFactory, "instance", _PathFindingInfoFactory_instance)
+end
 

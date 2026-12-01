@@ -1,49 +1,68 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
-from __future__ import annotations
+mutable struct FixedPoint <: JObject
+    ONE::Int32
+    FixedPoint() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const FixedPoint_instanceValue = Ref{Any}(nothing)
+const FixedPoint_instanceSet = Ref(false)
+function staticGet_instance(::Type{FixedPoint})
+    if !FixedPoint_instanceSet[]
+        FixedPoint_instanceSet[] = true
+        FixedPoint_instanceValue[] = newFixedPoint()
+    end
+    FixedPoint_instanceValue[]
+end
+function staticSet_instance(::Type{FixedPoint}, value)
+    FixedPoint_instanceSet[] = true
+    FixedPoint_instanceValue[] = value
+end
 
+function initFieldsFixedPoint(this::FixedPoint)
+    this.ONE = Int32(0)
+    this.ONE = Int32(1) << Int32(16)
+    nothing
+end
 
-class FixedPoint:
-    instance: FixedPoint = None
+function initFixedPoint(this::FixedPoint)
+    initFieldsFixedPoint(this)
+end
 
-    def _init_fields(self) -> None:
-        self.ONE: int = 1 << 16
-
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> FixedPoint:
-        return FixedPoint.instance
-    
-
-    def toFixed(self, val: float) -> int:
-        return int((val * 65536.0))
-    
-
-    # Java overloaded method: Python keeps the last definition
-    def toFixed(self, val: float) -> int:
-        return int((val * 65536.0))
-    
-
-    def mul(self, a: int, b: int) -> int:
-        return ((a * b) >> 16)
-    
-
-    def div(self, a: int, b: int) -> int:
-        return (int(((a) << 16) / b))
-    
-
-    def toInt(self, fixed: int) -> int:
-        return fixed >> 16
+function newFixedPoint()
+    this = FixedPoint()
+    initFixedPoint(this)
+    this
+end
 
 
-def _FixedPoint_instance() -> object:
-    return FixedPoint()
+function getInstance(::Type{FixedPoint})
+        return staticGet_instance(FixedPoint)
+end
 
-lazy_static(FixedPoint, "instance", _FixedPoint_instance)
+
+function toFixed(this::FixedPoint, val)
+        return (jToInt32((val * 65536.0)) % Int32)
+end
+
+
+function toFixed(this::FixedPoint, val)
+        return (jToInt32((val * 65536.0f0)) % Int32)
+end
+
+
+function mul(this::FixedPoint, a, b)
+        return ((((((a) % Int64) * ((b) % Int64)) >> Int32(16))) % Int32)
+end
+
+
+function div(this::FixedPoint, a, b)
+        return (((((((a) % Int64)) << Int32(16)) ÷ ((b) % Int64))) % Int32)
+end
+
+
+function toInt(this::FixedPoint, fixed)
+        return fixed >> Int32(16)
+end
 

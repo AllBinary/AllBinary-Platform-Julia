@@ -1,88 +1,86 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
-
-from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-
-
 #Many devices don't support this even though it is supposed to
-class OpenGLESGL11ExtImage(OpenGLESImage):
+# extends OpenGLESImage: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct OpenGLESGL11ExtImage <: JObject
+    logUtil::Any
+    a::Int32
+    rectangle::Any
+    OpenGLESGL11ExtImage() = new()
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.a: int = 0
-        self.rectangle: list[int] = None
+
+function initFieldsOpenGLESGL11ExtImage(this::OpenGLESGL11ExtImage)
+    this.logUtil = nothing
+    this.a = Int32(0)
+    this.rectangle = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.a = Int32(0)
     
+    nothing
+end
 
-    def __init__(self, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-        from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
-        super().__init__(image, bitmapFactory, textureFactory)
-        self._init_fields()
-        self.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
-        self.rectangle = [0, self.getHeight(), self.getWidth(), -self.getHeight()]
-    
 
-    def onDisplayChangeEvent(self, displayChangeEvent: DisplayChangeEvent) -> None:
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
-        try:
-            self.logUtil.putF(self.commonStrings.START, self, "onResize")
-            self.a = DisplayInfoSingleton.getInstance().getLastHeight() - self.getHeight()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "onResize", e)
-    
+function initOpenGLESGL11ExtImage(this::OpenGLESGL11ExtImage, image, bitmapFactory, textureFactory)
+        initOpenGLESImage(this, image, bitmapFactory, textureFactory)
+        initFieldsOpenGLESGL11ExtImage(this)
+        AllBinary.onDisplayChangeEvent(this, AllBinary.getInstance(DisplayInfoSingleton).displayChangeEvent)
+        this.rectangle = Int32[Int32(0), AllBinary.getHeight(this), AllBinary.getWidth(this), -AllBinary.getHeight(this)]
+        nothing
+end
 
-    def set(self, gl: GL) -> None:
-        from javax.microedition.khronos.opengles.GL import GL
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.khronos.opengles.GL11 import GL11
-        from javax.microedition.khronos.opengles.GL11Ext import GL11Ext
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.graphics.opengles.OpenGLLogUtil import OpenGLLogUtil
-        self.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
-        gl11: GL11 = gl
-        if super().initTexture(gl11):
-            self.textureFactory.load(gl11, self.GL10.GL_TEXTURE_2D, 0, self, 0, True)
-            gl11.glTexParameteriv(self.GL10.GL_TEXTURE_2D, GL11Ext.GL_TEXTURE_CROP_RECT_OES, self.rectangle, 0)
-            gl11.glDisable(self.GL10.GL_TEXTURE_2D)
-            OpenGLLogUtil.getInstance().logError(gl11, self)
-    
+function newOpenGLESGL11ExtImage(image, bitmapFactory, textureFactory)
+    this = OpenGLESGL11ExtImage()
+    initOpenGLESGL11ExtImage(this, image, bitmapFactory, textureFactory)
+    this
+end
 
-    def draw(self, gl: GL10, x: int, y: int, z: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.khronos.opengles.GL11Ext import GL11Ext
-        gl.glEnable(self.GL10.GL_TEXTURE_2D)
-        gl.glBindTexture(self.GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
-        gl11Ext: GL11Ext = gl
-        gl11Ext.glDrawTexfOES(float(x), float((self.a - y)), float(z), float(self.getWidth()), float(self.getHeight()))
-        gl.glDisable(self.GL10.GL_TEXTURE_2D)
-# from javax.microedition.khronos.opengles.GL import GL
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from javax.microedition.khronos.opengles.GL11 import GL11
-# from javax.microedition.khronos.opengles.GL11Ext import GL11Ext
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
-# from org.allbinary.graphics.opengles.OpenGLLogUtil import OpenGLLogUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-# from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
 
+function onDisplayChangeEvent(this::OpenGLESGL11ExtImage, displayChangeEvent)
+        try
+            AllBinary.putF(this.logUtil, this.commonStrings.START, this, "onResize")
+            this.a = AllBinary.getLastHeight(AllBinary.getInstance(DisplayInfoSingleton)) - AllBinary.getHeight(this)
+        catch e
+            AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, "onResize", e)
+        end
+        nothing
+end
+
+
+function set(this::OpenGLESGL11ExtImage, gl)
+        AllBinary.onDisplayChangeEvent(this, AllBinary.getInstance(DisplayInfoSingleton).displayChangeEvent)
+        local gl11 = (gl)
+        if AllBinary.initTexture(this, gl11)
+            AllBinary.load(this.textureFactory, gl11, staticGet_GL_TEXTURE_2D(GL10), Int32(0), this, Int32(0), true)
+            AllBinary.glTexParameteriv(gl11, staticGet_GL_TEXTURE_2D(GL10), staticGet_GL_TEXTURE_CROP_RECT_OES(GL11Ext), this.rectangle, Int32(0))
+            AllBinary.glDisable(gl11, staticGet_GL_TEXTURE_2D(GL10))
+            AllBinary.logError(AllBinary.getInstance(OpenGLLogUtil), gl11, this)
+        end
+        nothing
+end
+
+
+function draw(this::OpenGLESGL11ExtImage, gl, x, y, z)
+        AllBinary.glEnable(gl, staticGet_GL_TEXTURE_2D(GL10))
+        AllBinary.glBindTexture(gl, staticGet_GL_TEXTURE_2D(GL10), this.openGLESImageProperties.textureID)
+        local gl11Ext = (gl)
+        AllBinary.glDrawTexfOES(gl11Ext, Float32(x), Float32((this.a - y)), Float32(z), Float32(AllBinary.getWidth(this)), Float32(AllBinary.getHeight(this)))
+        AllBinary.glDisable(gl, staticGet_GL_TEXTURE_2D(GL10))
+        nothing
+end
 

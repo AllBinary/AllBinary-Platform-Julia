@@ -1,65 +1,80 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary
 
-from __future__ import annotations
+mutable struct DisposalUtil <: JObject
+    commonStrings::Any
+    DisposalUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const DisposalUtil_instanceValue = Ref{Any}(nothing)
+const DisposalUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{DisposalUtil})
+    if !DisposalUtil_instanceSet[]
+        DisposalUtil_instanceSet[] = true
+        DisposalUtil_instanceValue[] = newDisposalUtil()
+    end
+    DisposalUtil_instanceValue[]
+end
+function staticSet_instance(::Type{DisposalUtil}, value)
+    DisposalUtil_instanceSet[] = true
+    DisposalUtil_instanceValue[] = value
+end
+
+function initFieldsDisposalUtil(this::DisposalUtil)
+    this.commonStrings = nothing
+    this.commonStrings = AllBinary.getInstance(CommonStrings)
+    nothing
+end
+
+function initDisposalUtil(this::DisposalUtil)
+    initFieldsDisposalUtil(this)
+end
+
+function newDisposalUtil()
+    this = DisposalUtil()
+    initDisposalUtil(this)
+    this
+end
 
 
-class DisposalUtil:
-    instance: DisposalUtil = None
+function getInstance(::Type{DisposalUtil})
+        return staticGet_instance(DisposalUtil)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> DisposalUtil:
-        return DisposalUtil.instance
-    
-
-    def disposeImage(self, image: Image) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.eclipse.swt.graphics.Resource import Resource
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        if image is None:
+function disposeImage(this::DisposalUtil, image)
+        if image === nothing
             return
-        if image.isMutable():
-            mutableImage: SwtMutableImage = image
-            self.disposeResource(mutableImage.getImage())
-        else:
-            pass
-    
-
-    def disposeResource(self, resource: Resource) -> None:
-        from org.eclipse.swt.graphics.Resource import Resource
-        if not resource.isDisposed():
-            print(self.commonStrings.CLOSE)
-            resource.dispose()
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.eclipse.swt.graphics.Resource import Resource
-# from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
+        end
+        if AllBinary.isMutable(image)
+            local mutableImage = (image)
+            AllBinary.disposeResource(this, (AllBinary.getImage(mutableImage)))
+        else
+            nothing
+        end
+        nothing
+end
 
 
-def _DisposalUtil_instance() -> object:
-    return DisposalUtil()
-
-lazy_static(DisposalUtil, "instance", _DisposalUtil_instance)
+function disposeResource(this::DisposalUtil, resource)
+        if !AllBinary.isDisposed(resource)
+            Base.println(jstr(this.commonStrings.CLOSE))
+            AllBinary.dispose(resource)
+        end
+        nothing
+end
 

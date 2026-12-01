@@ -88,7 +88,7 @@ end
 function removeAllListeners(this::UpGameKeyEventHandler)
         AllBinary.removeAllListeners(this)
         let
-            local index::Int32 = Int32(Base.length(staticGet_instanceArray(UpGameKeyEventHandler))) - Int32(1)
+            local index::Int32 = jArrayLength(staticGet_instanceArray(UpGameKeyEventHandler)) - Int32(1)
             while index >= Int32(0)
             try
             AllBinary.removeAllListeners(staticGet_instanceArray(UpGameKeyEventHandler)[index + 1])
@@ -104,7 +104,7 @@ end
 function removeListenerSingleThreaded(this::UpGameKeyEventHandler, eventListenerInterface)
         AllBinary.removeListenerSingleThreaded(this, eventListenerInterface)
         let
-            local index::Int32 = Int32(Base.length(staticGet_instanceArray(UpGameKeyEventHandler))) - Int32(1)
+            local index::Int32 = jArrayLength(staticGet_instanceArray(UpGameKeyEventHandler)) - Int32(1)
             while index >= Int32(0)
             try
             AllBinary.removeListenerSingleThreaded(staticGet_instanceArray(UpGameKeyEventHandler)[index + 1], eventListenerInterface)
@@ -120,7 +120,7 @@ end
 function removeListener(this::UpGameKeyEventHandler, eventListenerInterface)
         AllBinary.removeListener(this, eventListenerInterface)
         let
-            local index::Int32 = Int32(Base.length(staticGet_instanceArray(UpGameKeyEventHandler))) - Int32(1)
+            local index::Int32 = jArrayLength(staticGet_instanceArray(UpGameKeyEventHandler)) - Int32(1)
             while index >= Int32(0)
             try
             AllBinary.removeListener(staticGet_instanceArray(UpGameKeyEventHandler)[index + 1], eventListenerInterface)

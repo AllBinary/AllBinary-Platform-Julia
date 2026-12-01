@@ -1,72 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
-
-from org.allbinary.game.media.graphics.geography.map.racetrack.BasePathFinderGraphVisitor import BasePathFinderGraphVisitor
-
-
 #1.4.2
-class PathFinderGraphHackVisitor(BasePathFinderGraphVisitor):
-    
+# extends BasePathFinderGraphVisitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PathFinderGraphHackVisitor <: JObject
+    PathFinderGraphHackVisitor() = new()
+end
 
-    def __init__(self, geographicMapInterface: BasicGeographicMap, edgeMinimum: int, minPathWeight: int, maxPathWeight: int) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        super().__init__(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
-    
 
-    # throws Exception
-    def visit(self, graph: object, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.fixStart(graph, startPathFindingNodeList)
-        self.fixEnd(graph, endPathFindingNodeList)
-        self.fixOverPassEdges(graph)
-    
+function initFieldsPathFinderGraphHackVisitor(this::PathFinderGraphHackVisitor)
+    nothing
+end
 
-    # throws Exception
-    def fixStart(self, graph: object, startPathFindingNodeList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-    
 
-    # throws Exception
-    def fixEnd(self, graph: object, endPathFindingNodeList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-    
+function initPathFinderGraphHackVisitor(this::PathFinderGraphHackVisitor, geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
+        initBasePathFinderGraphVisitor(this, geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
+        nothing
+end
 
-    # throws Exception
-    def fixOverPassEdges(self, graph: object) -> None:
-        pass
-    
+function newPathFinderGraphHackVisitor(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
+    this = PathFinderGraphHackVisitor()
+    initPathFinderGraphHackVisitor(this, geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
+    this
+end
 
-    # throws Exception
-    def fixPath(self, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, pathList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-    
 
-    # throws Exception
-    def removeOverPassEdges(self, pathList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-    
+function visit(this::PathFinderGraphHackVisitor, graph, startPathFindingNodeList, endPathFindingNodeList)
+        AllBinary.fixStart(this, graph, startPathFindingNodeList)
+        AllBinary.fixEnd(this, graph, endPathFindingNodeList)
+        AllBinary.fixOverPassEdges(this, graph)
+        nothing
+end
 
-    def isValid(self, graphPath: object) -> bool:
-        return False
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
 
+function fixStart(this::PathFinderGraphHackVisitor, graph, startPathFindingNodeList)
+        nothing
+        nothing
+end
+
+
+function fixEnd(this::PathFinderGraphHackVisitor, graph, endPathFindingNodeList)
+        nothing
+        nothing
+end
+
+
+function fixOverPassEdges(this::PathFinderGraphHackVisitor, graph)
+        nothing
+        nothing
+end
+
+
+function fixPath(this::PathFinderGraphHackVisitor, startPathFindingNodeList, endPathFindingNodeList, pathList)
+        nothing
+        nothing
+end
+
+
+function removeOverPassEdges(this::PathFinderGraphHackVisitor, pathList)
+        nothing
+        nothing
+end
+
+
+function isValid(this::PathFinderGraphHackVisitor, graphPath)
+        return false
+end
 

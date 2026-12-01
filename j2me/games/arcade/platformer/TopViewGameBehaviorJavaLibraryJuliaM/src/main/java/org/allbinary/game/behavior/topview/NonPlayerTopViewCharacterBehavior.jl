@@ -1,82 +1,71 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.behavior.topview
 
-from __future__ import annotations
+# extends TopViewCharacterBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct NonPlayerTopViewCharacterBehavior <: JObject
+    geographicMapBehavior::Any
+    CLIFF::Any
+    NonPlayerTopViewCharacterBehavior() = new()
+end
 
-from org.allbinary.game.behavior.topview.TopViewCharacterBehavior import TopViewCharacterBehavior
+
+function initFieldsNonPlayerTopViewCharacterBehavior(this::NonPlayerTopViewCharacterBehavior)
+    this.geographicMapBehavior = nothing
+    this.CLIFF = nothing
+    this.geographicMapBehavior = newMultiGeographicMapBehavior()
+    this.CLIFF = newBasicTerrainInfo(AllBinary.getInstance(AngleFactory).DOWN)
+    nothing
+end
+
+function initNonPlayerTopViewCharacterBehavior(this::NonPlayerTopViewCharacterBehavior)
+    initTopViewCharacterBehavior(this)
+    initFieldsNonPlayerTopViewCharacterBehavior(this)
+end
+
+function newNonPlayerTopViewCharacterBehavior()
+    this = NonPlayerTopViewCharacterBehavior()
+    initNonPlayerTopViewCharacterBehavior(this)
+    this
+end
 
 
-class NonPlayerTopViewCharacterBehavior(TopViewCharacterBehavior):
+function terrainEvent(this::NonPlayerTopViewCharacterBehavior, layer, direction, x, y, geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition)
+        local maxColumns::Int32 = AllBinary.getColumns(AllBinary.getAllBinaryTiledLayer(geographicMapInterfaceArray[Int32(0) + 1]))
+        if AllBinary.getColumn(geographicMapCellPosition) > Int32(0) && AllBinary.getColumn(geographicMapCellPosition) < maxColumns
+            local nextTerrainGeographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+            local geographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(geographicMapInterfaceArray[Int32(0) + 1])
+            if direction === AllBinary.getInstance(DirectionFactory).LEFT
+                nextTerrainGeographicMapCellPosition = AllBinary.getAt(geographicMapCellPositionFactory, AllBinary.getColumn(geographicMapCellPosition) - Int32(1), AllBinary.getRow(geographicMapCellPosition))
+            elseif direction === AllBinary.getInstance(DirectionFactory).RIGHT
+                nextTerrainGeographicMapCellPosition = AllBinary.getAt(geographicMapCellPositionFactory, AllBinary.getColumn(geographicMapCellPosition) + Int32(1), AllBinary.getRow(geographicMapCellPosition))
+            end
+            AllBinary.getCellTypeAt(this.geographicMapBehavior, geographicMapInterfaceArray, geographicMapCellTypeArray, nextTerrainGeographicMapCellPosition)
+            local hasSolidBlock::Bool = AllBinary.hasSolidBlock(this, geographicMapInterfaceArray, geographicMapCellTypeArray)
+            if !hasSolidBlock
+                local terrainEvent = AllBinary.getNext(AllBinary.getInstance(TerrainEventCircularStaticPool), this.CLIFF)
+                AllBinary.fireEvent(AllBinary.getInstance(TerrainEventHandler, layer), terrainEvent)
+            end
+        end
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.media.graphics.geography.map.MultiGeographicMapBehavior import MultiGeographicMapBehavior
-        from org.allbinary.game.terrain.BasicTerrainInfo import BasicTerrainInfo
-        from org.allbinary.math.AngleFactory import AngleFactory
-        self.geographicMapBehavior: MultiGeographicMapBehavior = MultiGeographicMapBehavior()
-        self.CLIFF: BasicTerrainInfo = BasicTerrainInfo(AngleFactory.getInstance().DOWN)
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
-
-    # throws Exception
-    def terrainEvent(self, layer: AllBinaryLayer, direction: Direction, x: int, y: int, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellTypeArray: list[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.direction.DirectionFactory import DirectionFactory
-        from org.allbinary.game.terrain.TerrainEvent import TerrainEvent
-        from org.allbinary.game.terrain.TerrainEventCircularStaticPool import TerrainEventCircularStaticPool
-        from org.allbinary.game.terrain.TerrainEventHandler import TerrainEventHandler
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        maxColumns: int = geographicMapInterfaceArray[0].getAllBinaryTiledLayer().getColumns()
-        if geographicMapCellPosition.getColumn() > 0 and geographicMapCellPosition.getColumn() < maxColumns:
-            nextTerrainGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-            geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory()
-            if direction == DirectionFactory.getInstance().LEFT:
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition.getColumn() - 1, geographicMapCellPosition.getRow())
-            elif direction == DirectionFactory.getInstance().RIGHT:
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition.getColumn() + 1, geographicMapCellPosition.getRow())
-            self.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, nextTerrainGeographicMapCellPosition)
-            hasSolidBlock: bool = self.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
-            if not hasSolidBlock:
-                terrainEvent: TerrainEvent = TerrainEventCircularStaticPool.getInstance().getNext(self.CLIFF)
-                TerrainEventHandler.getInstance(layer).fireEvent(terrainEvent)
-    
-
-    def terrainMove(self, layer: AllBinaryLayer, geographicMapInterfaceArray: list[BasicGeographicMap], x: int, y: int) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        layer.moveDXY(x, y)
-# from org.allbinary.media.graphics.geography.map.MultiGeographicMapBehavior import MultiGeographicMapBehavior
-# from org.allbinary.direction.Direction import Direction
-# from org.allbinary.direction.DirectionFactory import DirectionFactory
-# from org.allbinary.game.terrain.BasicTerrainInfo import BasicTerrainInfo
-# from org.allbinary.game.terrain.TerrainEvent import TerrainEvent
-# from org.allbinary.game.terrain.TerrainEventCircularStaticPool import TerrainEventCircularStaticPool
-# from org.allbinary.game.terrain.TerrainEventHandler import TerrainEventHandler
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.math.AngleFactory import AngleFactory
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-# from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-
+function terrainMove(this::NonPlayerTopViewCharacterBehavior, layer, geographicMapInterfaceArray, x, y)
+        AllBinary.moveDXY(layer, x, y)
+        nothing
+end
 

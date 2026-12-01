@@ -68,12 +68,12 @@ end
 function getIndex(this::ImageCache, key)
         local gdResources = AllBinary.getInstance(GDResources)
         local resourceStringArray = gdResources.resourceStringArray
-        local size::Int32 = Int32(Base.length(resourceStringArray))
+        local size::Int32 = jArrayLength(resourceStringArray)
         let
             local index::Int32 = Int32(0)
             while index < size
             try
-            if resourceStringArray[index + 1] === key
+            if resourceStringArray[index + 1] == key
                 return index
             end
             finally
@@ -97,7 +97,7 @@ function get(this::ImageCache, caller, width, height)
             end
             image = AllBinary.createImage(this, caller, width, height)
             local widths = this.widths
-            if this.nextIndex > Int32(Base.length(widths)) - Int32(1)
+            if this.nextIndex > jArrayLength(widths) - Int32(1)
                 if foundIndex == -Int32(1)
                     foundIndex = this.nextIndex
                     widths[this.nextIndex + 1] = width

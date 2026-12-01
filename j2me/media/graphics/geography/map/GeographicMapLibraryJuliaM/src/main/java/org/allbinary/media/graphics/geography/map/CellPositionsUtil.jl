@@ -1,94 +1,147 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+mutable struct CellPositionsUtil <: JObject
+    reusableSingleThreadedSurroundingList::Any
+    surroundArray::Any
+    CellPositionsUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const CellPositionsUtil_instanceValue = Ref{Any}(nothing)
+const CellPositionsUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{CellPositionsUtil})
+    if !CellPositionsUtil_instanceSet[]
+        CellPositionsUtil_instanceSet[] = true
+        CellPositionsUtil_instanceValue[] = newCellPositionsUtil()
+    end
+    CellPositionsUtil_instanceValue[]
+end
+function staticSet_instance(::Type{CellPositionsUtil}, value)
+    CellPositionsUtil_instanceSet[] = true
+    CellPositionsUtil_instanceValue[] = value
+end
+
+function initFieldsCellPositionsUtil(this::CellPositionsUtil)
+    this.reusableSingleThreadedSurroundingList = nothing
+    this.surroundArray = nothing
+    this.reusableSingleThreadedSurroundingList = newBasicArrayListS(Int32(8))
+    this.surroundArray = Vector{Int32}[Int32[-Int32(1), -Int32(1)], Int32[Int32(0), -Int32(1)], Int32[Int32(1), -Int32(1)], Int32[-Int32(1), Int32(1)], Int32[Int32(0), Int32(1)], Int32[Int32(1), Int32(1)], Int32[Int32(1), Int32(0)], Int32[-Int32(1), Int32(0)]]
+    nothing
+end
+
+function initCellPositionsUtil(this::CellPositionsUtil)
+    initFieldsCellPositionsUtil(this)
+end
+
+function newCellPositionsUtil()
+    this = CellPositionsUtil()
+    initCellPositionsUtil(this)
+    this
+end
 
 
-class CellPositionsUtil:
-    instance: CellPositionsUtil = None
+function getInstance(::Type{CellPositionsUtil})
+        return staticGet_instance(CellPositionsUtil)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        self.reusableSingleThreadedSurroundingList: BasicArrayList = BasicArrayListS(8)
-        self.surroundArray: list[list[int]] = [[-1, -1], [0, -1], [1, -1], [-1, 1], [0, 1], [1, 1], [1, 0], [-1, 0]]
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> CellPositionsUtil:
-        return CellPositionsUtil.instance
-    
-
-    # throws Exception
-    def getAll(self, geographicMapInterface: BasicGeographicMap, topRightGeographicMapCellPosition: GeographicMapCellPosition, columns: int, rows: int, reusableList: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        reusableList.clear()
-        geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        lastColumn: int = topRightGeographicMapCellPosition.getColumn() + columns
-        lastRow: int = topRightGeographicMapCellPosition.getRow() + rows
-        if (columns > 1 and lastColumn > geographicMapInterface.getAllBinaryTiledLayer().getColumns()) or (rows > 1 and lastRow > geographicMapInterface.getAllBinaryTiledLayer().getRows()):
+function getAll(this::CellPositionsUtil, geographicMapInterface, topRightGeographicMapCellPosition, columns, rows, reusableList)
+        AllBinary.clear(reusableList)
+        local geographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface)
+        local lastColumn::Int32 = AllBinary.getColumn(topRightGeographicMapCellPosition) + columns
+        local lastRow::Int32 = AllBinary.getRow(topRightGeographicMapCellPosition) + rows
+        if (columns > Int32(1) && lastColumn > AllBinary.getColumns(AllBinary.getAllBinaryTiledLayer(geographicMapInterface))) || (rows > Int32(1) && lastRow > AllBinary.getRows(AllBinary.getAllBinaryTiledLayer(geographicMapInterface)))
             return reusableList
-        for rowIndex in range(0, rows):
-            for columnIndex in range(0, columns):
-                geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(topRightGeographicMapCellPosition.getColumn() + columnIndex, topRightGeographicMapCellPosition.getRow() + rowIndex)
-                reusableList.add(geographicMapCellPosition)
+        end
+        let
+            local rowIndex::Int32 = Int32(0)
+            while rowIndex < rows
+            try
+            let
+                local columnIndex::Int32 = Int32(0)
+                while columnIndex < columns
+                try
+                local geographicMapCellPosition = AllBinary.getAt(geographicMapCellPositionFactory, AllBinary.getColumn(topRightGeographicMapCellPosition) + columnIndex, AllBinary.getRow(topRightGeographicMapCellPosition) + rowIndex)
+                AllBinary.add(reusableList, geographicMapCellPosition)
+                finally
+                    columnIndex += Int32(1)
+                end
+                end
+            end
+            finally
+                rowIndex += Int32(1)
+            end
+            end
+        end
         return reusableList
-    
+end
 
-    # throws Exception
-    def getAllSurrounding(self, geographicMapInterface: BasicGeographicMap, occupyList: BasicArrayList, reusableList: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        reusableList.clear()
-        for index in range(occupyList.size() - 1, 0 - 1, -1):
-            layerGeographicMapCellPosition: GeographicMapCellPosition = occupyList.get(index)
-            surroundingGeographicMapCellPositionList: BasicArrayList = self.getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, self.reusableSingleThreadedSurroundingList)
-            for index2 in range(surroundingGeographicMapCellPositionList.size() - 1, 0 - 1, -1):
-                geographicMapCellPosition: GeographicMapCellPosition = surroundingGeographicMapCellPositionList.get(index2)
-                if not reusableList.contains(geographicMapCellPosition) and not occupyList.contains(geographicMapCellPosition):
-                    reusableList.add(geographicMapCellPosition)
+
+function getAllSurrounding(this::CellPositionsUtil, geographicMapInterface, occupyList, reusableList)
+        AllBinary.clear(reusableList)
+        let
+            local index::Int32 = AllBinary.size(occupyList) - Int32(1)
+            while index >= Int32(0)
+            try
+            local layerGeographicMapCellPosition = (AllBinary.get(occupyList, index))
+            local surroundingGeographicMapCellPositionList = AllBinary.getAllSurroundingAt(this, geographicMapInterface, layerGeographicMapCellPosition, this.reusableSingleThreadedSurroundingList)
+            let
+                local index2::Int32 = AllBinary.size(surroundingGeographicMapCellPositionList) - Int32(1)
+                while index2 >= Int32(0)
+                try
+                local geographicMapCellPosition = (AllBinary.get(surroundingGeographicMapCellPositionList, index2))
+                if !AllBinary.contains(reusableList, geographicMapCellPosition) && !AllBinary.contains(occupyList, geographicMapCellPosition)
+                    AllBinary.add(reusableList, geographicMapCellPosition)
+                end
+                finally
+                    index2 -= Int32(1)
+                end
+                end
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
         return reusableList
-    
+end
 
-    # throws Exception
-    def getAllSurroundingAt(self, geographicMapInterface: BasicGeographicMap, layerGeographicMapCellPosition: GeographicMapCellPosition, reusableSurroundingList: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        reusableSurroundingList.clear()
-        geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        row: int = 0
-        column: int = 0
-        for index in range(0, 8):
-            column = layerGeographicMapCellPosition.getColumn() + self.surroundArray[index][0]
-            row = layerGeographicMapCellPosition.getRow() + self.surroundArray[index][1]
-            if tiledLayer.isOnTileLayer(column, row):
-                geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, row)
-                reusableSurroundingList.add(geographicMapCellPosition)
+
+function getAllSurroundingAt(this::CellPositionsUtil, geographicMapInterface, layerGeographicMapCellPosition, reusableSurroundingList)
+        AllBinary.clear(reusableSurroundingList)
+        local geographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface)
+        local tiledLayer = AllBinary.getAllBinaryTiledLayer(geographicMapInterface)
+        local row::Int32 = Int32(0)
+        local column::Int32 = Int32(0)
+        let
+            local index::Int32 = Int32(0)
+            while index < Int32(8)
+            try
+            column = AllBinary.getColumn(layerGeographicMapCellPosition) + this.surroundArray[index + 1][Int32(0) + 1]
+            row = AllBinary.getRow(layerGeographicMapCellPosition) + this.surroundArray[index + 1][Int32(1) + 1]
+            if AllBinary.isOnTileLayer(tiledLayer, column, row)
+                local geographicMapCellPosition = AllBinary.getAt(geographicMapCellPositionFactory, column, row)
+                AllBinary.add(reusableSurroundingList, geographicMapCellPosition)
+            end
+            finally
+                index += Int32(1)
+            end
+            end
+        end
         return reusableSurroundingList
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.util.BasicArrayListS import BasicArrayListS
-
-
-def _CellPositionsUtil_instance() -> object:
-    return CellPositionsUtil()
-
-lazy_static(CellPositionsUtil, "instance", _CellPositionsUtil_instance)
+end
 

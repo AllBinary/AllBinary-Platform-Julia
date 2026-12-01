@@ -175,7 +175,7 @@ function save(this::HighScoreNamePersistanceSingleton, abeClientInformation, gam
             local outputStream = newDataOutputStream(byteArrayOutputStream)
             AllBinary.writeUTF(outputStream, name)
             local savedGameBytes = AllBinary.toByteArray(byteArrayOutputStream)
-            AllBinary.addRecord(recordStore, savedGameBytes, Int32(0), Int32(Base.length(savedGameBytes)))
+            AllBinary.addRecord(recordStore, savedGameBytes, Int32(0), jArrayLength(savedGameBytes))
             this.name = name
         catch e
             AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e)

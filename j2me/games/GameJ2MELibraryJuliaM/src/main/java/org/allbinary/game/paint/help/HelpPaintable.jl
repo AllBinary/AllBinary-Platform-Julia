@@ -75,7 +75,7 @@ function updateMeasurement(this::HelpPaintable, graphics)
         local font = AllBinary.getFont(graphics)
         this.titleBeginWidth = (AllBinary.stringWidth(font, this.title) >> Int32(1))
         this.charHeight = AllBinary.getHeight(font)
-        local size::Int32 = Int32(Base.length(this.inputInfo))
+        local size::Int32 = jArrayLength(this.inputInfo)
         let
             local index::Int32 = Int32(0)
             while index < size
@@ -93,7 +93,7 @@ end
 
 function setInputInfoP(this::HelpPaintable, inputInfo)
         this.inputInfo = inputInfo
-        this.beginWidthArray = jNewArray(Int32, Int32(Base.length(this.inputInfo)), Int32(0))
+        this.beginWidthArray = jNewArray(Int32, jArrayLength(this.inputInfo), Int32(0))
         this.myFontProcessor = this.updateMyFontProcessor
         nothing
 end
@@ -104,7 +104,7 @@ function paint(this::HelpPaintable, graphics)
         local halfWidth::Int32 = AllBinary.getLastHalfWidth(this.displayInfo)
         AllBinary.setColor(graphics, AllBinary.intValue(this.basicColor))
         AllBinary.drawString(graphics, this.title, halfWidth - this.titleBeginWidth, this.charHeight, this.anchor)
-        local size::Int32 = Int32(Base.length(this.inputInfo))
+        local size::Int32 = jArrayLength(this.inputInfo)
         let
             local index::Int32 = Int32(0)
             while index < size

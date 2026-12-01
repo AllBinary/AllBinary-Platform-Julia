@@ -33,7 +33,7 @@ function initCompoundRotationAnimation(this::CompoundRotationAnimation, animatio
         initRotationAnimation(this, AllBinary.getInstance(AngleInfo, AllBinary.getInstance(AngleFactory).QUARTER_TOTAL_ANGLE), AllBinary.createInstance(CircularIndexUtil, Int32(4)), animationBehavior)
         initFieldsCompoundRotationAnimation(this)
         this.animationInterfaceArray = animationInterfaceArray
-        this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, Int32(Base.length(this.animationInterfaceArray)))
+        this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, jArrayLength(this.animationInterfaceArray))
         nothing
 end
 
@@ -183,7 +183,7 @@ end
 
 function set(this::CompoundRotationAnimation, gl)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.set(this.animationInterfaceArray[index + 1], gl)

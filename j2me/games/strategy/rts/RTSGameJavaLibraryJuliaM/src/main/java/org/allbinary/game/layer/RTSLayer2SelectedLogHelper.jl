@@ -1,97 +1,125 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends RTSLayer2LogHelper: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct RTSLayer2SelectedLogHelper <: JObject
+    logUtil::Any
+    TRACK_TO_FIRE_OR_MOVE::Any
+    BUILDING_CHASE::Any
+    RTSLayer2SelectedLogHelper() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.RTSLayer2LogHelper import RTSLayer2LogHelper
+const RTSLayer2SelectedLogHelper_instanceCValue = Ref{Any}(nothing)
+const RTSLayer2SelectedLogHelper_instanceCSet = Ref(false)
+function staticGet_instanceC(::Type{RTSLayer2SelectedLogHelper})
+    if !RTSLayer2SelectedLogHelper_instanceCSet[]
+        RTSLayer2SelectedLogHelper_instanceCSet[] = true
+        RTSLayer2SelectedLogHelper_instanceCValue[] = newRTSLayer2SelectedLogHelper()
+    end
+    RTSLayer2SelectedLogHelper_instanceCValue[]
+end
+function staticSet_instanceC(::Type{RTSLayer2SelectedLogHelper}, value)
+    RTSLayer2SelectedLogHelper_instanceCSet[] = true
+    RTSLayer2SelectedLogHelper_instanceCValue[] = value
+end
 
+function initFieldsRTSLayer2SelectedLogHelper(this::RTSLayer2SelectedLogHelper)
+    this.logUtil = nothing
+    this.TRACK_TO_FIRE_OR_MOVE = nothing
+    this.BUILDING_CHASE = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.TRACK_TO_FIRE_OR_MOVE = "trackTo:fireOrMove"
+    this.BUILDING_CHASE = "buildingChase"
+    nothing
+end
 
-class RTSLayer2SelectedLogHelper(RTSLayer2LogHelper):
-    instanceC: RTSLayer2SelectedLogHelper = None
+function initRTSLayer2SelectedLogHelper(this::RTSLayer2SelectedLogHelper)
+    initRTSLayer2LogHelper(this)
+    initFieldsRTSLayer2SelectedLogHelper(this)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.TRACK_TO_FIRE_OR_MOVE: str = "trackTo:fireOrMove"
-        self.BUILDING_CHASE: str = "buildingChase"
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> RTSLayer2SelectedLogHelper:
-        return RTSLayer2SelectedLogHelper.instanceC
-    
-
-    def steeringUp(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Up")), self, self.TRACK_TO_FIRE_OR_MOVE)
-    
-
-    def steeringFireOrStop(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Fire/All Stop")), self, self.TRACK_TO_FIRE_OR_MOVE)
-    
-
-    def buildingAbove(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Above")), self, self.BUILDING_CHASE)
-    
-
-    def buildingChaseLeft(self, pathFindingLayerInterface: PathFindingLayerInterface, angle: int) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Left: ").appendint(angle)), self, self.BUILDING_CHASE)
-    
-
-    def buildingChaseRight(self, pathFindingLayerInterface: PathFindingLayerInterface, angle: int) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Right: ").appendint(angle)), self, self.BUILDING_CHASE)
-    
-
-    def buildingDown(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Below")), self, self.BUILDING_CHASE)
-    
-
-    def buildingChaseDown(self, pathFindingLayerInterface: PathFindingLayerInterface, angle: int) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Down: ").appendint(angle)), self, self.BUILDING_CHASE)
-    
-
-    def buildingChaseUp(self, pathFindingLayerInterface: PathFindingLayerInterface, angle: int) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(" steering - Going Up: ").appendint(angle)), self, self.BUILDING_CHASE)
-    
-
-    def buildingLeft(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Left")), self, self.BUILDING_CHASE)
-    
-
-    def buildingRight(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(" Building Right")), self, self.BUILDING_CHASE)
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
+function newRTSLayer2SelectedLogHelper()
+    this = RTSLayer2SelectedLogHelper()
+    initRTSLayer2SelectedLogHelper(this)
+    this
+end
 
 
-def _RTSLayer2SelectedLogHelper_instanceC() -> object:
-    return RTSLayer2SelectedLogHelper()
+function getInstance(::Type{RTSLayer2SelectedLogHelper})
+        return staticGet_instanceC(RTSLayer2SelectedLogHelper)
+end
 
-lazy_static(RTSLayer2SelectedLogHelper, "instanceC", _RTSLayer2SelectedLogHelper_instanceC)
+
+function steeringUp(this::RTSLayer2SelectedLogHelper, pathFindingLayerInterface)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(pathFindingLayerInterface)), " steering - Up")), this, this.TRACK_TO_FIRE_OR_MOVE)
+        nothing
+end
+
+
+function steeringFireOrStop(this::RTSLayer2SelectedLogHelper, pathFindingLayerInterface)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(pathFindingLayerInterface)), " steering - Fire/All Stop")), this, this.TRACK_TO_FIRE_OR_MOVE)
+        nothing
+end
+
+
+function buildingAbove(this::RTSLayer2SelectedLogHelper, pathFindingLayerInterface)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(pathFindingLayerInterface)), " Building Above")), this, this.BUILDING_CHASE)
+        nothing
+end
+
+
+function buildingChaseLeft(this::RTSLayer2SelectedLogHelper, pathFindingLayerInterface, angle)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(pathFindingLayerInterface)), " steering - Going Left: "), angle)), this, this.BUILDING_CHASE)
+        nothing
+end
+
+
+function buildingChaseRight(this::RTSLayer2SelectedLogHelper, pathFindingLayerInterface, angle)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(pathFindingLayerInterface)), " steering - Going Right: "), angle)), this, this.BUILDING_CHASE)
+        nothing
+end
+
+
+function buildingDown(this::RTSLayer2SelectedLogHelper, pathFindingLayerInterface)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(pathFindingLayerInterface)), " Building Below")), this, this.BUILDING_CHASE)
+        nothing
+end
+
+
+function buildingChaseDown(this::RTSLayer2SelectedLogHelper, pathFindingLayerInterface, angle)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(pathFindingLayerInterface)), " steering - Going Down: "), angle)), this, this.BUILDING_CHASE)
+        nothing
+end
+
+
+function buildingChaseUp(this::RTSLayer2SelectedLogHelper, pathFindingLayerInterface, angle)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(pathFindingLayerInterface)), " steering - Going Up: "), angle)), this, this.BUILDING_CHASE)
+        nothing
+end
+
+
+function buildingLeft(this::RTSLayer2SelectedLogHelper, pathFindingLayerInterface)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(pathFindingLayerInterface)), " Building Left")), this, this.BUILDING_CHASE)
+        nothing
+end
+
+
+function buildingRight(this::RTSLayer2SelectedLogHelper, pathFindingLayerInterface)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(pathFindingLayerInterface)), " Building Right")), this, this.BUILDING_CHASE)
+        nothing
+end
 

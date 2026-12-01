@@ -1,52 +1,69 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends InitUpdatePaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct RTSLayerInfoPaintable <: JObject
+    initUpdatePaintable::Any
+    RTSLayerInfoPaintable() = new()
+end
 
-from org.allbinary.graphics.paint.InitUpdatePaintable import InitUpdatePaintable
+
+function initFieldsRTSLayerInfoPaintable(this::RTSLayerInfoPaintable)
+    this.initUpdatePaintable = nothing
+    this.initUpdatePaintable = AllBinary.getInstance(NullInitUpdatePaintable)
+    nothing
+end
 
 
-class RTSLayerInfoPaintable(InitUpdatePaintable):
+function initRTSLayerInfoPaintable(this::RTSLayerInfoPaintable)
+        initInitUpdatePaintable(this)
+        initFieldsRTSLayerInfoPaintable(this)
+        nothing
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.paint.NullInitUpdatePaintable import NullInitUpdatePaintable
-        self.initUpdatePaintable: InitUpdatePaintable = NullInitUpdatePaintable.getInstance()
-    
+function newRTSLayerInfoPaintable()
+    this = RTSLayerInfoPaintable()
+    initRTSLayerInfoPaintable(this)
+    this
+end
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
 
-    def update(self) -> None:
-        self.initUpdatePaintable.update()
-    
+function update(this::RTSLayerInfoPaintable)
+        AllBinary.update(this.initUpdatePaintable)
+        nothing
+end
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        self.initUpdatePaintable.paint(graphics)
-    
 
-    def updateRTSLayerInfoInit(self, hudPaintable: InitUpdatePaintable) -> None:
-        self.initUpdatePaintable = hudPaintable
-    
+function paint(this::RTSLayerInfoPaintable, graphics)
+        AllBinary.paint(this.initUpdatePaintable, graphics)
+        nothing
+end
 
-    def updateRTSLayerInfoSelection(self, hudPaintable: SelectionHudPaintable) -> None:
-        hudPaintable.updateSelectionInfo()
-        self.initUpdatePaintable = hudPaintable
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.graphics.paint.NullInitUpdatePaintable import NullInitUpdatePaintable
 
+function updateRTSLayerInfoInit(this::RTSLayerInfoPaintable, hudPaintable)
+        this.initUpdatePaintable = hudPaintable
+        nothing
+end
+
+
+function updateRTSLayerInfoSelection(this::RTSLayerInfoPaintable, hudPaintable)
+        AllBinary.updateSelectionInfo(hudPaintable)
+        this.initUpdatePaintable = hudPaintable
+        nothing
+end
 

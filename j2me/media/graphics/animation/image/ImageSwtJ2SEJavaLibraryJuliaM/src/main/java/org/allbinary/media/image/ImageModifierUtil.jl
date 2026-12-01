@@ -1,201 +1,240 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+mutable struct ImageModifierUtil <: JObject
+    logUtil::Any
+    imageCopyUtil::Any
+    features::Any
+    ImageModifierUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const ImageModifierUtil_instanceValue = Ref{Any}(nothing)
+const ImageModifierUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{ImageModifierUtil})
+    if !ImageModifierUtil_instanceSet[]
+        ImageModifierUtil_instanceSet[] = true
+        ImageModifierUtil_instanceValue[] = newImageModifierUtil()
+    end
+    ImageModifierUtil_instanceValue[]
+end
+function staticSet_instance(::Type{ImageModifierUtil}, value)
+    ImageModifierUtil_instanceSet[] = true
+    ImageModifierUtil_instanceValue[] = value
+end
+
+function initFieldsImageModifierUtil(this::ImageModifierUtil)
+    this.logUtil = nothing
+    this.imageCopyUtil = nothing
+    this.features = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.imageCopyUtil = AllBinary.getInstance(ImageCopyUtil)
+    this.features = AllBinary.getInstance(Features)
+    nothing
+end
+
+function initImageModifierUtil(this::ImageModifierUtil)
+    initFieldsImageModifierUtil(this)
+end
+
+function newImageModifierUtil()
+    this = ImageModifierUtil()
+    initImageModifierUtil(this)
+    this
+end
 
 
-class ImageModifierUtil:
-    instance: ImageModifierUtil = None
+function getInstanceOrCreate(::Type{ImageModifierUtil})
+        return staticGet_instance(ImageModifierUtil)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.imageCopyUtil: ImageCopyUtil = ImageCopyUtil.getInstance()
-        self.features: Features = Features.getInstance()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+function setBasicColorP(this::ImageModifierUtil, basicColor)
+        nothing
+        nothing
+end
 
-    @staticmethod
-    def getInstanceOrCreate() -> ImageModifierUtil:
-        return ImageModifierUtil.instance
-    
 
-    def setBasicColorP(self, basicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        pass
-    
+function setColor(this::ImageModifierUtil, unusedOriginalImage, image, imageIndex, basicColor)
+        local newBufferedImage = nothing
+        if AllBinary.isMutable(image)
+            swtImage = (image)
+            newBufferedImage = (AllBinary.getImage(swtImage))
+        else
+            local swtImage = (image)
+            newBufferedImage = (AllBinary.getImage(swtImage))
+        end
+        local r::Int16 = basicColor.red
+        local g::Int16 = basicColor.green
+        local b::Int16 = basicColor.blue
+        local width::Int32 = AllBinary.getWidth(image)
+        local height::Int32 = AllBinary.getHeight(image)
+        local imageData = AllBinary.getImageData(newBufferedImage)
+        if imageData.depth == Int32(24)
+            local rx::Int32 = Int32(0)
+            local gx::Int32 = Int32(0)
+            local bx::Int32 = Int32(0)
+            local index3::Int32 = Int32(0)
+            let
+                local index::Int32 = Int32(0)
+                while index < width
+                try
+                let
+                    local index2::Int32 = Int32(0)
+                    while index2 < height
+                    try
+                    index3 = (index2 * imageData.bytesPerLine) + (index * Int32(4))
+                    rx = (imageData.data[index3 + 1] & Int32(0xFF)) << Int32(16)
+                    gx = (imageData.data[index3 + Int32(1) + 1] & Int32(0xFF)) << Int32(8)
+                    bx = (imageData.data[index3 + Int32(2) + 1] & Int32(0xFF))
+                    if rx != Int32(0) || gx != Int32(0) || bx != Int32(0)
+                        imageData.data[index3 + 1] = ((r) % Int8)
+                        imageData.data[index3 + Int32(1) + 1] = ((g) % Int8)
+                        imageData.data[index3 + Int32(2) + 1] = ((b) % Int8)
+                    end
+                    finally
+                        index2 += Int32(1)
+                    end
+                    end
+                end
+                finally
+                    index += Int32(1)
+                end
+                end
+            end
+        end
+        nothing
+end
 
-    def setColor(self, unusedOriginalImage: Image, image: Image, imageIndex: int, basicColor: BasicColor) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        newBufferedImage: Image = None
-        if image.isMutable():
-            swtImage: SwtMutableImage = image
-            newBufferedImage = swtImage.getImage()
-        else:
-            swtImage: SwtImmutableImage = image
-            newBufferedImage = swtImage.getImage()
-        r: int = basicColor.red
-        g: int = basicColor.green
-        b: int = basicColor.blue
-        width: int = image.getWidth()
-        height: int = image.getHeight()
-        imageData: ImageData = newBufferedImage.getImageData()
-        if imageData.depth == 24:
-            rx: int = 0
-            gx: int = 0
-            bx: int = 0
-            index3: int = 0
-            for index in range(0, width):
-                for index2 in range(0, height):
-                    index3 = (index2 * imageData.bytesPerLine) + (index * 4)
-                    rx = (imageData.data[index3] & 0xFF) << 16
-                    gx = (imageData.data[index3 + 1] & 0xFF) << 8
-                    bx = (imageData.data[index3 + 2] & 0xFF)
-                    if rx != 0 or gx != 0 or bx != 0:
-                        imageData.data[index3] = ((int(r) + 128) % 256 - 128)
-                        imageData.data[index3 + 1] = ((int(g) + 128) % 256 - 128)
-                        imageData.data[index3 + 2] = ((int(b) + 128) % 256 - 128)
-    
 
-    def changeColor(self, unusedOriginalImage: Image, image: Image, imageIndex: int, basicColor: BasicColor) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.image.opengles.ModifierOpenGLESImageProcessor import ModifierOpenGLESImageProcessor
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        if self.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL):
-            if image.getType() >= OpenGLESImage.TYPE:
-                openGLESImage: OpenGLESImage = (image)
-                openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance()
-                openGLESImage.openGLESImageProperties.redf = basicColor.getRedComponent()
-                openGLESImage.openGLESImageProperties.greenf = basicColor.getGreenComponent()
-                openGLESImage.openGLESImageProperties.bluef = basicColor.getBlueComponent()
+function changeColor(this::ImageModifierUtil, unusedOriginalImage, image, imageIndex, basicColor)
+        if AllBinary.isFeature(this.features, AllBinary.getInstance(OpenGLFeatureFactory).OPENGL)
+            if AllBinary.getType(image) >= staticGet_TYPE(OpenGLESImage)
+                local openGLESImage = AllBinary.getOpenGLESImage(SwtOpenGLESImageBridge, image)
+                openGLESImage.imageProcessor = AllBinary.getInstance(ModifierOpenGLESImageProcessor)
+                openGLESImage.openGLESImageProperties.redf = AllBinary.getRedComponent(basicColor)
+                openGLESImage.openGLESImageProperties.greenf = AllBinary.getGreenComponent(basicColor)
+                openGLESImage.openGLESImageProperties.bluef = AllBinary.getBlueComponent(basicColor)
                 return
-        newBufferedImage: Image = None
-        if image.isMutable():
-            swtImage: SwtMutableImage = image
-            newBufferedImage = swtImage.getImage()
-        else:
-            swtImage: SwtImmutableImage = image
-            newBufferedImage = swtImage.getImage()
-        MAX: float = 255.0
-        r: float = (float(basicColor.red)) / MAX
-        g: float = (float(basicColor.green)) / MAX
-        b: float = (float(basicColor.blue)) / MAX
-        rx: int = 0
-        gx: int = 0
-        bx: int = 0
-        imageData: ImageData = newBufferedImage.getImageData()
-        if imageData.depth == 24:
-            size: int = len(imageData.data)
-            for index in range(0, size, 4):
-                rx = (imageData.data[index] & 0xFF) << 16
-                gx = (imageData.data[index + 1] & 0xFF) << 8
-                bx = (imageData.data[index + 2] & 0xFF)
-                rx = int(rx * r)
-                gx = int(gx * g)
-                bx = int(bx * b)
-                imageData.data[index] = ((int(rx) + 128) % 256 - 128)
-                imageData.data[index + 1] = ((int(gx) + 128) % 256 - 128)
-                imageData.data[index + 2] = ((int(bx) + 128) % 256 - 128)
-    
+            end
+        end
+        local newBufferedImage = nothing
+        if AllBinary.isMutable(image)
+            swtImage = (image)
+            newBufferedImage = (AllBinary.getImage(swtImage))
+        else
+            local swtImage = (image)
+            newBufferedImage = (AllBinary.getImage(swtImage))
+        end
+        local MAX::Float32 = 255.0f0
+        local r::Float32 = (Float32(basicColor.red)) / MAX
+        local g::Float32 = (Float32(basicColor.green)) / MAX
+        local b::Float32 = (Float32(basicColor.blue)) / MAX
+        local rx::Int32 = Int32(0)
+        local gx::Int32 = Int32(0)
+        local bx::Int32 = Int32(0)
+        local imageData = AllBinary.getImageData(newBufferedImage)
+        if imageData.depth == Int32(24)
+            local size::Int32 = jArrayLength(imageData.data)
+            let
+                local index::Int32 = Int32(0)
+                while index < size
+                try
+                rx = (imageData.data[index + 1] & Int32(0xFF)) << Int32(16)
+                gx = (imageData.data[index + Int32(1) + 1] & Int32(0xFF)) << Int32(8)
+                bx = (imageData.data[index + Int32(2) + 1] & Int32(0xFF))
+                rx = (jToInt32(rx * r) % Int32)
+                gx = (jToInt32(gx * g) % Int32)
+                bx = (jToInt32(bx * b) % Int32)
+                imageData.data[index + 1] = ((rx) % Int8)
+                imageData.data[index + Int32(1) + 1] = ((gx) % Int8)
+                imageData.data[index + Int32(2) + 1] = ((bx) % Int8)
+                finally
+                    index += Int32(4)
+                end
+                end
+            end
+        end
+        nothing
+end
 
-    def setAlpha(self, unusedOriginalImage: Image, image: Image, imageIndex: int, alphaInt: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.image.opengles.ModifierOpenGLESImageProcessor import ModifierOpenGLESImageProcessor
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        if self.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL):
-            if image.getType() >= OpenGLESImage.TYPE:
-                openGLESImage: OpenGLESImage = (image)
-                openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance()
-                openGLESImage.openGLESImageProperties.alphaf = (float(alphaInt)) / 255.0
+
+function setAlpha(this::ImageModifierUtil, unusedOriginalImage, image, imageIndex, alphaInt)
+        if AllBinary.isFeature(this.features, AllBinary.getInstance(OpenGLFeatureFactory).OPENGL)
+            if AllBinary.getType(image) >= staticGet_TYPE(OpenGLESImage)
+                local openGLESImage = AllBinary.getOpenGLESImage(SwtOpenGLESImageBridge, image)
+                openGLESImage.imageProcessor = AllBinary.getInstance(ModifierOpenGLESImageProcessor)
+                openGLESImage.openGLESImageProperties.alphaf = (Float32(alphaInt)) / 255.0f0
                 return
-        self.setAlphaSWT(image, alphaInt)
-    
+            end
+        end
+        AllBinary.setAlphaSWT(this, image, alphaInt)
+        nothing
+end
 
-    def setAlphaSWT(self, image: Image, alphaInt: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        alpha: int = ((int(alphaInt) + 128) % 256 - 128)
-        newBufferedImage: Image = None
-        if image.isMutable():
-            swtImage: SwtMutableImage = image
-            newBufferedImage = swtImage.getImage()
-        else:
-            swtImage: SwtImmutableImage = image
-            newBufferedImage = swtImage.getImage()
-        newBufferedImage.getImageData().alpha = alpha
-    
 
-    def getImageArray(self, originalImageArray: list[Image]) -> list[Image]:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        try:
-            newImageArray: list[Image] = [None] * (len(originalImageArray))
-            size: int = len(newImageArray)
-            originalImage: Image = None
-            for index in range(0, size):
-                originalImage = originalImageArray[index]
-                image: Image = self.imageCopyUtil.createImage(originalImage)
-                newImageArray[index] = image
+function setAlphaSWT(this::ImageModifierUtil, image, alphaInt)
+        local alpha::Int8 = ((alphaInt) % Int8)
+        local newBufferedImage = nothing
+        if AllBinary.isMutable(image)
+            swtImage = (image)
+            newBufferedImage = (AllBinary.getImage(swtImage))
+        else
+            local swtImage = (image)
+            newBufferedImage = (AllBinary.getImage(swtImage))
+        end
+        AllBinary.getImageData(newBufferedImage).alpha = alpha
+        nothing
+end
+
+
+function getImageArray(this::ImageModifierUtil, originalImageArray)
+        try
+            local newImageArray = jNewArray(Any, jArrayLength(originalImageArray), nothing)
+            local size::Int32 = jArrayLength(newImageArray)
+            local originalImage = nothing
+            let
+                local index::Int32 = Int32(0)
+                while index < size
+                try
+                originalImage = originalImageArray[index + 1]
+                local image = AllBinary.createImage(this.imageCopyUtil, originalImage)
+                newImageArray[index + 1] = image
+                finally
+                    index += Int32(1)
+                end
+                end
+            end
             return newImageArray
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.EXCEPTION, self, "getImageArray", e)
+        catch e
+            local commonStrings = AllBinary.getInstance(CommonStrings)
+            AllBinary.putOE(PreLogUtil, commonStrings.EXCEPTION, this, "getImageArray", e)
             return originalImageArray
-    
-
-    def handleImage(self, imageArray: list[Image], index: int, image: Image) -> None:
-        from javax.microedition.lcdui.Image import Image
-        pass
-    
-
-    def reset(self) -> None:
-        pass
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-# from org.allbinary.image.opengles.ModifierOpenGLESImageProcessor import ModifierOpenGLESImageProcessor
-# from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.eclipse.swt.graphics.ImageData import ImageData
-# from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-# from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
+        end
+end
 
 
-def _ImageModifierUtil_instance() -> object:
-    return ImageModifierUtil()
+function handleImage(this::ImageModifierUtil, imageArray, index, image)
+        nothing
+        nothing
+end
 
-lazy_static(ImageModifierUtil, "instance", _ImageModifierUtil_instance)
+
+function reset(this::ImageModifierUtil)
+        nothing
+        nothing
+end
 

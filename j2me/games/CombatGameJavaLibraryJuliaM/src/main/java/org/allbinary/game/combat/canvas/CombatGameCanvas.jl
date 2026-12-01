@@ -85,7 +85,7 @@ end
 function processPlayingGame(this::CombatGameCanvas)
         AllBinary.processPlayingGame(this)
         let
-            local index::Int32 = Int32(Base.length(staticGet_basicLayerProcessor(CombatGameCanvas)))
+            local index::Int32 = jArrayLength(staticGet_basicLayerProcessor(CombatGameCanvas))
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.process(staticGet_basicLayerProcessor(CombatGameCanvas)[index + 1], this.gameLayerManager)
@@ -100,7 +100,7 @@ end
 function cleanupGame(this::CombatGameCanvas)
         AllBinary.cleanupGame(this)
         let
-            local index::Int32 = Int32(Base.length(staticGet_basicLayerProcessor(CombatGameCanvas)))
+            local index::Int32 = jArrayLength(staticGet_basicLayerProcessor(CombatGameCanvas))
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.clear(AllBinary.getList(staticGet_basicLayerProcessor(CombatGameCanvas)[index + 1]))

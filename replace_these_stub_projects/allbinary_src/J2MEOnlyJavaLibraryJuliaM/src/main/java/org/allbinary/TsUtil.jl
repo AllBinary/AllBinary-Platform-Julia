@@ -73,7 +73,7 @@ function getRecord(this::TsUtil, anyType, recordId)
             data = jNewArray(Int8, AllBinary.getRecordSize(recordStore, recordId), Int8(0))
             AllBinary.getRecord(recordStore, recordId, data, Int32(0))
         end
-        return (Int32(Base.length(data)) < Int32(1) ? AllBinary.getInstance(NullUtil).NULL_BYTE_ARRAY : data)
+        return (jArrayLength(data) < Int32(1) ? AllBinary.getInstance(NullUtil).NULL_BYTE_ARRAY : data)
 end
 
 

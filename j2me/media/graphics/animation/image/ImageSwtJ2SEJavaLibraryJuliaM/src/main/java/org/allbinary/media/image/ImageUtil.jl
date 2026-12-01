@@ -1,211 +1,224 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+mutable struct ImageUtil <: JObject
+    logUtil::Any
+    commonStrings::Any
+    commonSeps::Any
+    IIOIMAGE_POOL_NAME::Any
+    CREATE_BUFFERED_IMAGE::Any
+    ImageUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const ImageUtil_instanceValue = Ref{Any}(nothing)
+const ImageUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{ImageUtil})
+    if !ImageUtil_instanceSet[]
+        ImageUtil_instanceSet[] = true
+        ImageUtil_instanceValue[] = newImageUtil()
+    end
+    ImageUtil_instanceValue[]
+end
+function staticSet_instance(::Type{ImageUtil}, value)
+    ImageUtil_instanceSet[] = true
+    ImageUtil_instanceValue[] = value
+end
+
+function initFieldsImageUtil(this::ImageUtil)
+    this.logUtil = nothing
+    this.commonStrings = nothing
+    this.commonSeps = nothing
+    this.IIOIMAGE_POOL_NAME = nothing
+    this.CREATE_BUFFERED_IMAGE = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.commonStrings = AllBinary.getInstance(CommonStrings)
+    this.commonSeps = AllBinary.getInstance(CommonSeps)
+    this.IIOIMAGE_POOL_NAME = "IIOIMAGE_POOL_NAME"
+    this.CREATE_BUFFERED_IMAGE = "createBufferedImage"
+    nothing
+end
 
 
-class ImageUtil:
-    instance: ImageUtil = None
+function getInstance(::Type{ImageUtil})
+        return staticGet_instance(ImageUtil)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.IIOIMAGE_POOL_NAME: str = "IIOIMAGE_POOL_NAME"
-        self.CREATE_BUFFERED_IMAGE: str = "createBufferedImage"
-    
 
-    @staticmethod
-    def getInstance() -> ImageUtil:
-        return ImageUtil.instance
-    
+function initImageUtil(this::ImageUtil)
+        initFieldsImageUtil(this)
+        try
+            AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+        catch e
+            AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
+        end
+        nothing
+end
 
-    def __init__(self) -> None:
-        self._init_fields()
-        try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-    
+function newImageUtil()
+    this = ImageUtil()
+    initImageUtil(this)
+    this
+end
 
-    def create(self, width: int, height: int) -> Image:
-        from org.allbinary.media.image.Image import Image
-        from org.eclipse.swt.widgets.Display import Display
-        from org.microemu.app.BareMain import BareMain
-        display: Display = BareMain.shell.getDisplay()
-        return Image(display, width, height)
-    
 
-    # throws Exception
-    def createBufferedImage(self, bufferedImageArray: list[Image], percent: int, scale: bool) -> list[Image]:
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        size: int = len(bufferedImageArray)
-        scaledBufferedImageArray: list[Image] = [None] * (size)
-        bufferedImage: Image = None
-        imageData: ImageData = None
-        for index in range(0, size):
-            bufferedImage = bufferedImageArray[index]
-            imageData = bufferedImage.getImageData()
-            newWidth: int = int((imageData.width * percent / 100))
-            newHeight: int = int((imageData.height * percent / 100))
-            scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
+function create(this::ImageUtil, width, height)
+        local display = AllBinary.getDisplay(staticGet_shell(BareMain))
+        return newImage(display, width, height)
+end
+
+
+function createBufferedImage(this::ImageUtil, bufferedImageArray, percent, scale)
+        local size::Int32 = jArrayLength(bufferedImageArray)
+        local scaledBufferedImageArray = jNewArray(Any, size, nothing)
+        local bufferedImage = nothing
+        local imageData = nothing
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            bufferedImage = bufferedImageArray[index + 1]
+            imageData = AllBinary.getImageData(bufferedImage)
+            local newWidth::Int32 = (((imageData.width * percent ÷ Int32(100))) % Int32)
+            local newHeight::Int32 = (((imageData.height * percent ÷ Int32(100))) % Int32)
+            scaledBufferedImageArray[index + 1] = AllBinary.createBufferedImage5(this, bufferedImage, newWidth, newHeight, scale)
+            finally
+                index += Int32(1)
+            end
+            end
+        end
         return scaledBufferedImageArray
-    
+end
 
-    # throws Exception
-    def createBufferedImage2(self, bufferedImageArray: list[Image], percent: float, scale: bool) -> list[Image]:
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        size: int = len(bufferedImageArray)
-        scaledBufferedImageArray: list[Image] = [None] * (size)
-        bufferedImage: Image = None
-        imageData: ImageData = None
-        for index in range(0, size):
-            bufferedImage = bufferedImageArray[index]
-            imageData = bufferedImage.getImageData()
-            newWidth: int = int((imageData.width * percent))
-            newHeight: int = int((imageData.height * percent))
-            scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
+
+function createBufferedImage2(this::ImageUtil, bufferedImageArray, percent, scale)
+        local size::Int32 = jArrayLength(bufferedImageArray)
+        local scaledBufferedImageArray = jNewArray(Any, size, nothing)
+        local bufferedImage = nothing
+        local imageData = nothing
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            bufferedImage = bufferedImageArray[index + 1]
+            imageData = AllBinary.getImageData(bufferedImage)
+            local newWidth::Int32 = (((imageData.width * percent)) % Int32)
+            local newHeight::Int32 = (((imageData.height * percent)) % Int32)
+            scaledBufferedImageArray[index + 1] = AllBinary.createBufferedImage5(this, bufferedImage, newWidth, newHeight, scale)
+            finally
+                index += Int32(1)
+            end
+            end
+        end
         return scaledBufferedImageArray
-    
+end
 
-    # throws Exception
-    def createBufferedImage3(self, bufferedImageArray: list[Image], width: int, height: int, scale: bool) -> list[Image]:
-        size: int = len(bufferedImageArray)
-        scaledBufferedImageArray: list[Image] = [None] * (size)
-        for index in range(0, size):
-            scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImageArray[index], width, height, scale)
+
+function createBufferedImage3(this::ImageUtil, bufferedImageArray, width, height, scale)
+        local size::Int32 = jArrayLength(bufferedImageArray)
+        local scaledBufferedImageArray = jNewArray(Any, size, nothing)
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            scaledBufferedImageArray[index + 1] = AllBinary.createBufferedImage5(this, bufferedImageArray[index + 1], width, height, scale)
+            finally
+                index += Int32(1)
+            end
+            end
+        end
         return scaledBufferedImageArray
-    
+end
 
-    # throws Exception
-    def createBufferedImage4(self, bufferedImage: Image, newWidth: int, newHeight: int) -> Image:
-        return self.createBufferedImage5(bufferedImage, newWidth, newHeight, True)
-    
 
-    # throws Exception
-    def createBufferedImage5(self, bufferedImage: Image, newWidth: int, newHeight: int, scale: bool) -> Image:
-        return self.createBufferedImage6(bufferedImage, newWidth, newHeight, scale, False)
-    
+function createBufferedImage4(this::ImageUtil, bufferedImage, newWidth, newHeight)
+        return AllBinary.createBufferedImage5(this, bufferedImage, newWidth, newHeight, true)
+end
 
-    # throws Exception
-    def createBufferedImage6(self, bufferedImage: Image, newWidth: int, newHeight: int, scale: bool, allowTranslate: bool) -> Image:
-        from org.allbinary.media.image.Image import Image
-        from org.eclipse.swt.SWT import SWT
-        from org.eclipse.swt.graphics.GC import GC
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.eclipse.swt.graphics.Transform import Transform
-        from org.microemu.app.BareMain import BareMain
-        imageData: ImageData = bufferedImage.getImageData()
-        width: float = imageData.width
-        height: float = imageData.height
-        d_newWidth: float = float(newWidth)
-        d_newHeight: float = float(newHeight)
-        widthRatio: float = d_newWidth / width
-        heightRatio: float = d_newHeight / height
-        ratioX: float = 1.0
-        ratioY: float = 1.0
-        if scale:
+
+function createBufferedImage5(this::ImageUtil, bufferedImage, newWidth, newHeight, scale)
+        return AllBinary.createBufferedImage6(this, bufferedImage, newWidth, newHeight, scale, false)
+end
+
+
+function createBufferedImage6(this::ImageUtil, bufferedImage, newWidth, newHeight, scale, allowTranslate)
+        local imageData = AllBinary.getImageData(bufferedImage)
+        local width::Float32 = imageData.width
+        local height::Float32 = imageData.height
+        local d_newWidth::Float32 = Float32(newWidth)
+        local d_newHeight::Float32 = Float32(newHeight)
+        local widthRatio::Float32 = d_newWidth / width
+        local heightRatio::Float32 = d_newHeight / height
+        local ratioX::Float32 = 1.0f0
+        local ratioY::Float32 = 1.0f0
+        if scale
             ratioX = widthRatio
             ratioY = heightRatio
-        self.logUtil.putF(str(StringMaker().appendfloat(width).append(self.commonSeps.FORWARD_SLASH).appendfloat(height).append(self.commonSeps.COLON).appendint(newWidth).append(self.commonSeps.FORWARD_SLASH).appendint(newHeight).append(self.commonSeps.COLON).appendfloat(widthRatio).append(self.commonSeps.FORWARD_SLASH).appendfloat(heightRatio)), self, self.CREATE_BUFFERED_IMAGE)
-        dx: float = 0.0
-        dy: float = 0.0
-        if not scale and allowTranslate:
-            dx = (float(newWidth) - width) / 2.0
-            dy = (float(newHeight) - height) / 2.0
-            self.logUtil.putF(str(StringMaker().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy)), self, self.CREATE_BUFFERED_IMAGE)
-        newBufferedImage: Image = Image(BareMain.shell.getDisplay(), newWidth, newHeight)
-        gc: GC = GC(newBufferedImage)
-        affineTransform: Transform = Transform(gc.getDevice())
-        affineTransform.scale(ratioX, ratioY)
-        affineTransform.translate(dx, dy)
-        gc.setTransform(affineTransform)
-        gc.setAntialias(SWT.ON)
-        gc.setInterpolation(SWT.HIGH)
-        gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, 0, 0, newWidth, newHeight)
-        gc.dispose()
+        end
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendfloat(AllBinary.append(AllBinary.appendfloat(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendfloat(AllBinary.append(AllBinary.appendfloat(newStringMaker(), width), this.commonSeps.FORWARD_SLASH), height), this.commonSeps.COLON), newWidth), this.commonSeps.FORWARD_SLASH), newHeight), this.commonSeps.COLON), widthRatio), this.commonSeps.FORWARD_SLASH), heightRatio)), this, this.CREATE_BUFFERED_IMAGE)
+        local dx::Float32 = 0.0f0
+        local dy::Float32 = 0.0f0
+        if !scale && allowTranslate
+            dx = (Float32(newWidth) - width) ÷ 2.0f0
+            dy = (Float32(newHeight) - height) ÷ 2.0f0
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendfloat(AllBinary.append(AllBinary.appendfloat(AllBinary.append(newStringMaker(), "Translate dx: "), dx), " dy: "), dy)), this, this.CREATE_BUFFERED_IMAGE)
+        end
+        local newBufferedImage = newImage(AllBinary.getDisplay(staticGet_shell(BareMain)), newWidth, newHeight)
+        local gc = newGC(newBufferedImage)
+        local affineTransform = newTransform(AllBinary.getDevice(gc))
+        AllBinary.scale(affineTransform, ratioX, ratioY)
+        AllBinary.translate(affineTransform, dx, dy)
+        AllBinary.setTransform(gc, affineTransform)
+        AllBinary.setAntialias(gc, staticGet_ON(SWT))
+        AllBinary.setInterpolation(gc, staticGet_HIGH(SWT))
+        AllBinary.drawImage(gc, bufferedImage, Int32(0), Int32(0), AllBinary.getBounds(bufferedImage).width, AllBinary.getBounds(bufferedImage).height, Int32(0), Int32(0), newWidth, newHeight)
+        AllBinary.dispose(gc)
         return newBufferedImage
-    
+end
 
-    def drawTransformedImage(self, image: Image, parent: Composite, dx: int, dy: int, width: int, height: int) -> Canvas:
-        from org.eclipse.swt.SWT import SWT
-        from org.eclipse.swt.widgets.Canvas import Canvas
-        from org.eclipse.swt.widgets.Composite import Composite
-        from org.eclipse.swt.graphics.GC import GC
-        from org.eclipse.swt.events.PaintEvent import PaintEvent
-        from org.eclipse.swt.events.PaintListener import PaintListener
-        from org.eclipse.swt.graphics.Transform import Transform
-        imageCanvas: Canvas = Canvas(parent, SWT.NONE)
-        imageCanvas.addPaintListener((PaintListener()  # Java anonymous class body:
-#             
-# 
-#             def paintControl(self, event: PaintEvent) -> None:
-#                 from org.eclipse.swt.SWT import SWT
-#                 from org.eclipse.swt.graphics.GC import GC
-#                 from org.eclipse.swt.events.PaintEvent import PaintEvent
-#                 from org.eclipse.swt.graphics.Transform import Transform
-#                 gc: GC = event.gc
-#                 affineTransform: Transform = Transform(gc.getDevice())
-#                 affineTransform.translate(dx, dy)
-#                 gc.setAntialias(SWT.ON)
-#                 gc.setInterpolation(SWT.HIGH)
-#                 gc.drawImage(image, 0, 0, image.getBounds().width, image.getBounds().height, 0, 0, width, height)
-))
+
+function drawTransformedImage(this::ImageUtil, image, parent, dx, dy, width, height)
+        local imageCanvas = newCanvas(parent, staticGet_NONE(SWT))
+        AllBinary.addPaintListener(imageCanvas, newPaintListener() #= Java anonymous class body: implement it as a named type
+            
+
+function paintControl(this::ImageUtil, event)
+                local gc = event.gc
+                local affineTransform = newTransform(AllBinary.getDevice(gc))
+                AllBinary.translate(affineTransform, dx, dy)
+                AllBinary.setAntialias(gc, staticGet_ON(SWT))
+                AllBinary.setInterpolation(gc, staticGet_HIGH(SWT))
+                AllBinary.drawImage(gc, image, Int32(0), Int32(0), AllBinary.getBounds(image).width, AllBinary.getBounds(image).height, Int32(0), Int32(0), width, height)
+        nothing
+end =#)
         return imageCanvas
-    
-
-    def toString(self, bufferedImage: Image) -> str:
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonLabels import CommonLabels
-        commonLabels: CommonLabels = CommonLabels.getInstance()
-        stringBuffer: StringMaker = StringMaker()
-        imageData: ImageData = bufferedImage.getImageData()
-        stringBuffer.append(" org.eclipse.swt.graphics.Image: ")
-        stringBuffer.append(commonLabels.WIDTH_LABEL)
-        stringBuffer.appendint(int(imageData.width))
-        stringBuffer.append(commonLabels.HEIGHT_LABEL)
-        stringBuffer.appendint(int(imageData.height))
-        stringBuffer.append(" Type: ")
-        stringBuffer.appendint(int(imageData.type_))
-        return str(stringBuffer)
-# from org.eclipse.swt.SWT import SWT
-# from org.eclipse.swt.widgets.Canvas import Canvas
-# from org.eclipse.swt.widgets.Composite import Composite
-# from org.eclipse.swt.graphics.GC import GC
-# from org.eclipse.swt.graphics.ImageData import ImageData
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.eclipse.swt.events.PaintEvent import PaintEvent
-# from org.eclipse.swt.events.PaintListener import PaintListener
-# from org.eclipse.swt.graphics.Transform import Transform
-# from org.eclipse.swt.widgets.Display import Display
-# from org.microemu.app.BareMain import BareMain
+end
 
 
-def _ImageUtil_instance() -> object:
-    return ImageUtil()
-
-lazy_static(ImageUtil, "instance", _ImageUtil_instance)
+function toString(this::ImageUtil, bufferedImage)
+        local commonLabels = AllBinary.getInstance(CommonLabels)
+        local stringBuffer = newStringMaker()
+        local imageData = AllBinary.getImageData(bufferedImage)
+        AllBinary.append(stringBuffer, " org.eclipse.swt.graphics.Image: ")
+        AllBinary.append(stringBuffer, commonLabels.WIDTH_LABEL)
+        AllBinary.appendint(stringBuffer, ((imageData.width) % Int32))
+        AllBinary.append(stringBuffer, commonLabels.HEIGHT_LABEL)
+        AllBinary.appendint(stringBuffer, ((imageData.height) % Int32))
+        AllBinary.append(stringBuffer, " Type: ")
+        AllBinary.appendint(stringBuffer, ((imageData.type_) % Int32))
+        return AllBinary.toString(stringBuffer)
+end
 

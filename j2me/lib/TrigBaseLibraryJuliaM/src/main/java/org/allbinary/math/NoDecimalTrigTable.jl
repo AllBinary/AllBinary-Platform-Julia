@@ -1214,7 +1214,7 @@ function antiTan(this::NoDecimalTrigTable, dx, dy)
             end
         elseif (dx < Int32(0) && dy > Int32(0))
             let
-                index = (Int32(Base.length(this.noDecimalTan)) - Int32(1))
+                index = (jArrayLength(this.noDecimalTan) - Int32(1))
                 while index > Int32(270)
                 try
                 if ratio < this.noDecimalTan[index + 1]
@@ -1280,11 +1280,11 @@ function antiTanDebug(this::NoDecimalTrigTable, screenX, screenY, targetX, targe
         local angle = nothing
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(dx))
+            while index < jArrayLength(dx)
             try
             let
                 local index2::Int32 = Int32(0)
-                while index2 < Int32(Base.length(dy))
+                while index2 < jArrayLength(dy)
                 try
                 angleOfTarget = AllBinary.antiTan(this, dx[index + 1], dy[index2 + 1])
                 angle = AllBinary.getAt(angleFactory, ((angleOfTarget) % Int32))

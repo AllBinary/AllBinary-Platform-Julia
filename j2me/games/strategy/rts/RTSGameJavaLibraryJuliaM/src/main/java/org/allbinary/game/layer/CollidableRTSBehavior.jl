@@ -1,65 +1,77 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends CollidableDestroyableDamageableBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct CollidableRTSBehavior <: JObject
+    CollidableRTSBehavior() = new()
+end
 
-from org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior import CollidableDestroyableDamageableBehavior
+
+function initFieldsCollidableRTSBehavior(this::CollidableRTSBehavior)
+    nothing
+end
 
 
-class CollidableRTSBehavior(CollidableDestroyableDamageableBehavior):
-    
+function initCollidableRTSBehavior(this::CollidableRTSBehavior, collidable)
+        initCollidableDestroyableDamageableBehavior(this, collidable)
+        nothing
+end
 
-    def __init__(self, collidable: bool) -> None:
-        super().__init__(collidable)
-    
+function newCollidableRTSBehavior(collidable)
+    this = CollidableRTSBehavior()
+    initCollidableRTSBehavior(this, collidable)
+    this
+end
 
-    def isCollision(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) -> bool:
-        from org.allbinary.game.collision.CollisionType import CollisionType
-        from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
-        collisionTypeFactory: CollisionTypeFactory = CollisionTypeFactory.getInstance()
-        collisionType: CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP:
-            pass
-        elif collisionType == collisionTypeFactory.COLLISION:
-            return super().isCollision(ownerLayer, collidableInterfaceCompositeInterface)
-        else:
-            if collidableInterfaceCompositeInterface.getX2() <= ownerLayer.getXP() or collidableInterfaceCompositeInterface.getY2() <= ownerLayer.getYP() or collidableInterfaceCompositeInterface.getYP() >= ownerLayer.getY2() or collidableInterfaceCompositeInterface.getXP() >= ownerLayer.getX2():
-                return False
-            else:
-                return True
-        return False
-    
 
-    # throws Exception
-    def collide(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) -> None:
-        from org.allbinary.game.collision.CollisionType import CollisionType
-        from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
-        collisionTypeFactory: CollisionTypeFactory = CollisionTypeFactory.getInstance()
-        collisionType: CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP:
-            pass
-        elif collisionType == collisionTypeFactory.COLLISION:
-            super().collide(ownerLayer, collidableInterfaceCompositeInterface)
-        else:
-            self.collideNone(ownerLayer, collidableInterfaceCompositeInterface)
-    
+function isCollision(this::CollidableRTSBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+        local collisionTypeFactory = AllBinary.getInstance(CollisionTypeFactory)
+        local collisionType = AllBinary.getCollisionTypeWith(AllBinary.getCollidableInferface(collidableInterfaceCompositeInterface), ownerLayer)
+        if collisionType === collisionTypeFactory.PICKUP
+            nothing
+        elseif collisionType === collisionTypeFactory.COLLISION
+            return AllBinary.isCollision(this, ownerLayer, collidableInterfaceCompositeInterface)
+        else
+            if AllBinary.getX2(collidableInterfaceCompositeInterface) <= AllBinary.getXP(ownerLayer) || AllBinary.getY2(collidableInterfaceCompositeInterface) <= AllBinary.getYP(ownerLayer) || AllBinary.getYP(collidableInterfaceCompositeInterface) >= AllBinary.getY2(ownerLayer) || AllBinary.getXP(collidableInterfaceCompositeInterface) >= AllBinary.getX2(ownerLayer)
+                return false
+            else
+                return true
+            end
+        end
+        return false
+end
 
-    # throws Exception
-    def collideNone(self, ownerLayer: CollidableCompositeLayer, collidableInterface: CollidableCompositeLayer) -> None:
-        pass
-# from org.allbinary.game.collision.CollisionType import CollisionType
-# from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
 
+function collide(this::CollidableRTSBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+        local collisionTypeFactory = AllBinary.getInstance(CollisionTypeFactory)
+        local collisionType = AllBinary.getCollisionTypeWith(AllBinary.getCollidableInferface(collidableInterfaceCompositeInterface), ownerLayer)
+        if collisionType === collisionTypeFactory.PICKUP
+            nothing
+        elseif collisionType === collisionTypeFactory.COLLISION
+            AllBinary.collide(this, ownerLayer, collidableInterfaceCompositeInterface)
+        else
+            AllBinary.collideNone(this, ownerLayer, collidableInterfaceCompositeInterface)
+        end
+        nothing
+end
+
+
+function collideNone(this::CollidableRTSBehavior, ownerLayer, collidableInterface)
+        nothing
+        nothing
+end
 

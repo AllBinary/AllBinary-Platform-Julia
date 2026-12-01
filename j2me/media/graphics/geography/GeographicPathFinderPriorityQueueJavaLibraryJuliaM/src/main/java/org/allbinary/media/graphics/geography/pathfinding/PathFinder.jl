@@ -1,269 +1,342 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+# extends GeographicPathFinderBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PathFinder <: JObject
+    logUtil::Any
+    basicArrayListUtil::Any
+    mathUtil::Any
+    openPriorityQueue::Any
+    closedSet::Any
+    geographicMapInterface::Any
+    costArray::Any
+    PathFinder() = new()
+end
 
-from org.allbinary.media.graphics.geography.pathfinding.GeographicPathFinderBase import GeographicPathFinderBase
+
+function initFieldsPathFinder(this::PathFinder)
+    this.logUtil = nothing
+    this.basicArrayListUtil = nothing
+    this.mathUtil = nothing
+    this.openPriorityQueue = nothing
+    this.closedSet = nothing
+    this.geographicMapInterface = nothing
+    this.costArray = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.basicArrayListUtil = AllBinary.getInstance(BasicArrayListUtil)
+    this.mathUtil = AllBinary.getInstance(MathUtil)
+    this.openPriorityQueue = newABPriorityQueue()
+    this.closedSet = newABHashSet()
+    this.geographicMapInterface = AllBinary.getInstance(NullUtil).NULL_OBJECT
+    this.costArray = staticGet_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(PathFindingNodeCost)
+    nothing
+end
+
+function initPathFinder(this::PathFinder)
+    initGeographicPathFinderBase(this)
+    initFieldsPathFinder(this)
+end
+
+function newPathFinder()
+    this = PathFinder()
+    initPathFinder(this)
+    this
+end
 
 
-class PathFinder(GeographicPathFinderBase):
+function init(this::PathFinder, geographicMapInterface)
+        this.geographicMapInterface = geographicMapInterface
+        local tiledLayer = AllBinary.getAllBinaryTiledLayer(geographicMapInterface)
+        this.costArray = jNewArrayOf(Vector{Any}, AllBinary.getColumns(tiledLayer), () -> jNewArray(Any, AllBinary.getRows(tiledLayer), nothing))
+        local basicGeographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface)
+        local node = nothing
+        local sizeX::Int32 = jArrayLength(this.costArray)
+        local sizeY::Int32 = jArrayLength(this.costArray[Int32(0) + 1])
+        let
+            local column::Int32 = Int32(0)
+            while column < sizeX
+            try
+            let
+                local row::Int32 = Int32(0)
+                while row < sizeY
+                try
+                local geographicMapCellType = AllBinary.getCellTypeAt(geographicMapInterface, AllBinary.getAt(basicGeographicMapCellPositionFactory, column, row))
+                local raceTrackGeographicMapCellType = (geographicMapCellType)
+                node = newPathFindingNodeCost(AllBinary.getInstance(NullUtil).NULL_OBJECT, AllBinary.getAt(basicGeographicMapCellPositionFactory, column, row), newPathFindingNodeCostInfo(((AllBinary.getTravelCost(raceTrackGeographicMapCellType)) % Int64), ((-Int32(1)) % Int64)))
+                this.costArray[column + 1][row + 1] = node
+                finally
+                    row += Int32(1)
+                end
+                end
+            end
+            finally
+                column += Int32(1)
+            end
+            end
+        end
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.NullUtil import NullUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.math.MathUtil import MathUtil
-        from org.allbinary.util.ABHashSet import ABHashSet
-        from org.allbinary.util.ABPriorityQueue import ABPriorityQueue
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()
-        self.mathUtil: MathUtil = MathUtil.getInstance()
-        self.openPriorityQueue: ABPriorityQueue[PathFindingNodeCost] = ABPriorityQueue()
-        self.closedSet: ABHashSet[PathFindingNodeCost] = ABHashSet()
-        self.geographicMapInterface: object = NullUtil.getInstance().NULL_OBJECT
-        self.costArray: list[list[PathFindingNodeCost]] = PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+function searchTotalPath(this::PathFinder, startPathFindingNodeList, endPathFindingNodeList, totalPaths)
+        try
+            return AllBinary.search(this, (AllBinary.get(startPathFindingNodeList, Int32(0))), (AllBinary.get(endPathFindingNodeList, Int32(0))))
+        catch e
+            local commonStrings = AllBinary.getInstance(CommonStrings)
+            AllBinary.put(this.logUtil, commonStrings.EXCEPTION, this, "search", e)
+            return AllBinary.getImmutableInstance(this.basicArrayListUtil)
+        end
+end
 
-    # throws Exception
-    def init(self, geographicMapInterface: BasicGeographicMap) -> None:
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCost import PathFindingNodeCost
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfo import PathFindingNodeCostInfo
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.logic.NullUtil import NullUtil
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
-        self.geographicMapInterface = geographicMapInterface
-        tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        self.costArray = [[None] * (tiledLayer.getRows()) for _ in range(tiledLayer.getColumns())]
-        basicGeographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        node: PathFindingNodeCost = None
-        sizeX: int = len(self.costArray)
-        sizeY: int = len(self.costArray[0])
-        for column in range(0, sizeX):
-            for row in range(0, sizeY):
-                geographicMapCellType: GeographicMapCellType = geographicMapInterface.getCellTypeAt(basicGeographicMapCellPositionFactory.getAt(column, row))
-                raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType = geographicMapCellType
-                node = PathFindingNodeCost(NullUtil.getInstance().NULL_OBJECT, basicGeographicMapCellPositionFactory.getAt(column, row), PathFindingNodeCostInfo(int(raceTrackGeographicMapCellType.getTravelCost()), -1))
-                self.costArray[column][row] = node
-    
 
-    def searchTotalPath(self, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int) -> BasicArrayList:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        try:
-            return self.search(startPathFindingNodeList.get(0), endPathFindingNodeList.get(0))
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, "search", e)
-            return self.basicArrayListUtil.getImmutableInstance()
-    
-
-    # throws Exception
-    def searchTotalPathN(self, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int, multipassState: MultipassState) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        if multipassState.step == 0:
+function searchTotalPathN(this::PathFinder, startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState)
+        if multipassState.step == Int32(0)
             multipassState.step += 1
-        elif multipassState.step == 1:
-            self.searchStart(startPathFindingNodeList.get(0), endPathFindingNodeList.get(0), multipassState)
-        elif multipassState.step == 2:
-            return self.searchN(startPathFindingNodeList.get(0), endPathFindingNodeList.get(0), multipassState)
-        return self.basicArrayListUtil.getImmutableInstance()
-    
+        elseif multipassState.step == Int32(1)
+            AllBinary.searchStart(this, (AllBinary.get(startPathFindingNodeList, Int32(0))), (AllBinary.get(endPathFindingNodeList, Int32(0))), multipassState)
+        elseif multipassState.step == Int32(2)
+            return AllBinary.searchN(this, (AllBinary.get(startPathFindingNodeList, Int32(0))), (AllBinary.get(endPathFindingNodeList, Int32(0))), multipassState)
+        end
+        return AllBinary.getImmutableInstance(this.basicArrayListUtil)
+end
 
-    # throws Exception
-    def search(self, startPathFindingNode: PathFindingNode, endPathFindingNode: PathFindingNode) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        list_: BasicArrayList = self.findPath(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition)
-        pathList: BasicArrayList = BasicArrayListD()
-        pathList.add(list_)
+
+function search(this::PathFinder, startPathFindingNode, endPathFindingNode)
+        local list = AllBinary.findPath(this, startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition)
+        local pathList = newBasicArrayListD()
+        AllBinary.add(pathList, list)
         return pathList
-    
+end
 
-    # throws Exception
-    def searchStart(self, startPathFindingNode: PathFindingNode, endPathFindingNode: PathFindingNode, multipassState: MultipassState) -> None:
-        self.findPathStart(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition, multipassState)
-    
 
-    # throws Exception
-    def searchN(self, startPathFindingNode: PathFindingNode, endPathFindingNode: PathFindingNode, multipassState: MultipassState) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        list_: BasicArrayList = self.findPathEnd(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition, multipassState)
-        if list_ is None:
-            return self.basicArrayListUtil.getImmutableInstance()
-        pathList: BasicArrayList = BasicArrayListD()
-        pathList.add(list_)
-        multipassState.iteration = 0
-        multipassState.step = 0
+function searchStart(this::PathFinder, startPathFindingNode, endPathFindingNode, multipassState)
+        AllBinary.findPathStart(this, startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition, multipassState)
+        nothing
+end
+
+
+function searchN(this::PathFinder, startPathFindingNode, endPathFindingNode, multipassState)
+        local list = AllBinary.findPathEnd(this, startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition, multipassState)
+        if list === nothing
+            return AllBinary.getImmutableInstance(this.basicArrayListUtil)
+        end
+        local pathList = newBasicArrayListD()
+        AllBinary.add(pathList, list)
+        multipassState.iteration = Int32(0)
+        multipassState.step = Int32(0)
         return pathList
-    
+end
 
-    # throws Exception
-    def findPath(self, start: GeographicMapCellPosition, target: GeographicMapCellPosition) -> BasicArrayList:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.openPriorityQueue.clear()
-        self.closedSet.clear()
-        discoveryCalculation: int = 0
-        node: PathFindingNodeCost = None
-        targetColumn: int = target.getColumn()
-        targetRow: int = target.getRow()
-        sizeX: int = len(self.costArray)
-        sizeY: int = len(self.costArray[0])
-        for column in range(0, sizeX):
-            for row in range(0, sizeY):
-                discoveryCalculation = int(self.mathUtil.abs(column - targetColumn)) + self.mathUtil.abs(row - targetRow)
-                node = self.costArray[column][row]
-                node.pathFindingNodeCostInfoP.totalCostP = 0
+
+function findPath(this::PathFinder, start, target)
+        AllBinary.clear(this.openPriorityQueue)
+        AllBinary.clear(this.closedSet)
+        local discoveryCalculation::Int64 = Int64(0)
+        local node = nothing
+        local targetColumn::Int32 = AllBinary.getColumn(target)
+        local targetRow::Int32 = AllBinary.getRow(target)
+        local sizeX::Int32 = jArrayLength(this.costArray)
+        local sizeY::Int32 = jArrayLength(this.costArray[Int32(0) + 1])
+        let
+            local column::Int32 = Int32(0)
+            while column < sizeX
+            try
+            let
+                local row::Int32 = Int32(0)
+                while row < sizeY
+                try
+                discoveryCalculation = ((AllBinary.abs(this.mathUtil, column - targetColumn)) % Int64) + AllBinary.abs(this.mathUtil, row - targetRow)
+                node = this.costArray[column + 1][row + 1]
+                node.pathFindingNodeCostInfoP.totalCostP = Int32(0)
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation
-        startNode: PathFindingNodeCost = self.costArray[start.getColumn()][start.getRow()]
-        self.openPriorityQueue.add(startNode)
-        geographicMapInterface: BasicGeographicMap = self.geographicMapInterface
-        basicGeographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        allBinaryTiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        targetNode: PathFindingNodeCost = self.costArray[target.getColumn()][target.getRow()]
-        current: PathFindingNodeCost = None
-        while True:
-            current = self.openPriorityQueue.poll()
-            self.closedSet.add(current)
-            if current.equals(targetNode):
-                return self.extractPath(start, current)
-            neighbor: PathFindingNodeCost = None
-            neighborInfo: PathFindingNodeCostInfo = None
-            calculatedCost: int = 0
-            for column in range(current.geographicMapCellPosition.getColumn() - 1, current.geographicMapCellPosition.getColumn() + 2):
-                for row in range(current.geographicMapCellPosition.getRow() - 1, current.geographicMapCellPosition.getRow() + 2):
-                    if column > 0 and row > 0 and column < allBinaryTiledLayer.getColumns() and row < allBinaryTiledLayer.getRows() and geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row)):
-                        neighbor = self.costArray[column][row]
-                        if self.closedSet.contains(neighbor):
+                finally
+                    row += Int32(1)
+                end
+                end
+            end
+            finally
+                column += Int32(1)
+            end
+            end
+        end
+        local startNode = this.costArray[AllBinary.getColumn(start) + 1][AllBinary.getRow(start) + 1]
+        AllBinary.add(this.openPriorityQueue, startNode)
+        local geographicMapInterface = (this.geographicMapInterface)
+        local basicGeographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface)
+        local allBinaryTiledLayer = AllBinary.getAllBinaryTiledLayer(geographicMapInterface)
+        local targetNode = this.costArray[AllBinary.getColumn(target) + 1][AllBinary.getRow(target) + 1]
+        local current = nothing
+        while true
+            current = AllBinary.poll(this.openPriorityQueue)
+            AllBinary.add(this.closedSet, current)
+            if AllBinary.equals(current, targetNode)
+                return AllBinary.extractPath(this, start, current)
+            end
+            local neighbor = nothing
+            local neighborInfo = nothing
+            local calculatedCost::Int64 = Int64(0)
+            let
+                column = AllBinary.getColumn(current.geographicMapCellPosition) - Int32(1)
+                while column < AllBinary.getColumn(current.geographicMapCellPosition) + Int32(2)
+                try
+                let
+                    row = AllBinary.getRow(current.geographicMapCellPosition) - Int32(1)
+                    while row < AllBinary.getRow(current.geographicMapCellPosition) + Int32(2)
+                    try
+                    if column > Int32(0) && row > Int32(0) && column < AllBinary.getColumns(allBinaryTiledLayer) && row < AllBinary.getRows(allBinaryTiledLayer) && AllBinary.isOnMap(geographicMapInterface, AllBinary.getAt(basicGeographicMapCellPositionFactory, column, row))
+                        neighbor = this.costArray[column + 1][row + 1]
+                        if AllBinary.contains(this.closedSet, neighbor)
                             continue
+                        end
                         neighborInfo = neighbor.pathFindingNodeCostInfoP
                         calculatedCost = neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP
-                        if calculatedCost < neighborInfo.totalCostP or not self.openPriorityQueue.contains(neighbor):
+                        if calculatedCost < neighborInfo.totalCostP || !AllBinary.contains(this.openPriorityQueue, neighbor)
                             neighborInfo.totalCostP = calculatedCost
                             neighbor.parent = current
-                            if not self.openPriorityQueue.contains(neighbor):
-                                if geographicMapInterface.isOfFourDirections(current.geographicMapCellPosition, neighbor.geographicMapCellPosition):
-                                    self.openPriorityQueue.add(neighbor)
-            if not (not self.openPriorityQueue.isEmpty()):
-                break
-        raise RuntimeError()
-    
+                            if !AllBinary.contains(this.openPriorityQueue, neighbor)
+                                if AllBinary.isOfFourDirections(geographicMapInterface, current.geographicMapCellPosition, neighbor.geographicMapCellPosition)
+                                    AllBinary.add(this.openPriorityQueue, neighbor)
+                                end
+                            end
+                        end
+                    end
+                    finally
+                        row += Int32(1)
+                    end
+                    end
+                end
+                finally
+                    column += Int32(1)
+                end
+                end
+            end
+            !AllBinary.isEmpty(this.openPriorityQueue) || break
+        end
+        throw(jNewException("RuntimeException", ""))
+end
 
-    # throws Exception
-    def findPathStart(self, start: GeographicMapCellPosition, target: GeographicMapCellPosition, multipassState: MultipassState) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.openPriorityQueue.clear()
-        self.closedSet.clear()
-        discoveryCalculation: int = 0
-        node: PathFindingNodeCost = None
-        targetColumn: int = target.getColumn()
-        targetRow: int = target.getRow()
-        sizeX: int = len(self.costArray)
-        sizeY: int = len(self.costArray[0])
-        for column in range(0, sizeX):
-            for row in range(0, sizeY):
-                discoveryCalculation = int(self.mathUtil.abs(column - targetColumn)) + self.mathUtil.abs(row - targetRow)
-                node = self.costArray[column][row]
-                node.pathFindingNodeCostInfoP.totalCostP = 0
+
+function findPathStart(this::PathFinder, start, target, multipassState)
+        AllBinary.clear(this.openPriorityQueue)
+        AllBinary.clear(this.closedSet)
+        local discoveryCalculation::Int64 = Int64(0)
+        local node = nothing
+        local targetColumn::Int32 = AllBinary.getColumn(target)
+        local targetRow::Int32 = AllBinary.getRow(target)
+        local sizeX::Int32 = jArrayLength(this.costArray)
+        local sizeY::Int32 = jArrayLength(this.costArray[Int32(0) + 1])
+        let
+            local column::Int32 = Int32(0)
+            while column < sizeX
+            try
+            let
+                local row::Int32 = Int32(0)
+                while row < sizeY
+                try
+                discoveryCalculation = ((AllBinary.abs(this.mathUtil, column - targetColumn)) % Int64) + AllBinary.abs(this.mathUtil, row - targetRow)
+                node = this.costArray[column + 1][row + 1]
+                node.pathFindingNodeCostInfoP.totalCostP = Int32(0)
                 node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation
-        startNode: PathFindingNodeCost = self.costArray[start.getColumn()][start.getRow()]
-        self.openPriorityQueue.add(startNode)
+                finally
+                    row += Int32(1)
+                end
+                end
+            end
+            finally
+                column += Int32(1)
+            end
+            end
+        end
+        local startNode = this.costArray[AllBinary.getColumn(start) + 1][AllBinary.getRow(start) + 1]
+        AllBinary.add(this.openPriorityQueue, startNode)
         multipassState.step += 1
-    
+        nothing
+end
 
-    # throws Exception
-    def findPathEnd(self, start: GeographicMapCellPosition, target: GeographicMapCellPosition, multipassState: MultipassState) -> BasicArrayList:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        geographicMapInterface: BasicGeographicMap = self.geographicMapInterface
-        basicGeographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        allBinaryTiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        targetNode: PathFindingNodeCost = self.costArray[target.getColumn()][target.getRow()]
-        current: PathFindingNodeCost = None
-        total: int = 0
-        while True:
-            current = self.openPriorityQueue.poll()
-            self.closedSet.add(current)
-            if current.equals(targetNode):
-                return self.extractPath(start, current)
-            neighbor: PathFindingNodeCost = None
-            neighborInfo: PathFindingNodeCostInfo = None
-            calculatedCost: int = 0
-            for column in range(current.geographicMapCellPosition.getColumn() - 1, current.geographicMapCellPosition.getColumn() + 2):
-                for row in range(current.geographicMapCellPosition.getRow() - 1, current.geographicMapCellPosition.getRow() + 2):
-                    if column > 0 and row > 0 and column < allBinaryTiledLayer.getColumns() and row < allBinaryTiledLayer.getRows() and geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory.getAt(column, row)):
-                        neighbor = self.costArray[column][row]
-                        if self.closedSet.contains(neighbor):
+
+function findPathEnd(this::PathFinder, start, target, multipassState)
+        local geographicMapInterface = (this.geographicMapInterface)
+        local basicGeographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface)
+        local allBinaryTiledLayer = AllBinary.getAllBinaryTiledLayer(geographicMapInterface)
+        local targetNode = this.costArray[AllBinary.getColumn(target) + 1][AllBinary.getRow(target) + 1]
+        local current = nothing
+        local total::Int32 = Int32(0)
+        while true
+            current = AllBinary.poll(this.openPriorityQueue)
+            AllBinary.add(this.closedSet, current)
+            if AllBinary.equals(current, targetNode)
+                return AllBinary.extractPath(this, start, current)
+            end
+            local neighbor = nothing
+            local neighborInfo = nothing
+            local calculatedCost::Int64 = Int64(0)
+            let
+                local column::Int32 = AllBinary.getColumn(current.geographicMapCellPosition) - Int32(1)
+                while column < AllBinary.getColumn(current.geographicMapCellPosition) + Int32(2)
+                try
+                let
+                    local row::Int32 = AllBinary.getRow(current.geographicMapCellPosition) - Int32(1)
+                    while row < AllBinary.getRow(current.geographicMapCellPosition) + Int32(2)
+                    try
+                    if column > Int32(0) && row > Int32(0) && column < AllBinary.getColumns(allBinaryTiledLayer) && row < AllBinary.getRows(allBinaryTiledLayer) && AllBinary.isOnMap(geographicMapInterface, AllBinary.getAt(basicGeographicMapCellPositionFactory, column, row))
+                        neighbor = this.costArray[column + 1][row + 1]
+                        if AllBinary.contains(this.closedSet, neighbor)
                             continue
+                        end
                         neighborInfo = neighbor.pathFindingNodeCostInfoP
                         calculatedCost = neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP
-                        if calculatedCost < neighborInfo.totalCostP or not self.openPriorityQueue.contains(neighbor):
+                        if calculatedCost < neighborInfo.totalCostP || !AllBinary.contains(this.openPriorityQueue, neighbor)
                             neighborInfo.totalCostP = calculatedCost
                             neighbor.parent = current
-                            if not self.openPriorityQueue.contains(neighbor):
-                                if geographicMapInterface.isOfFourDirections(current.geographicMapCellPosition, neighbor.geographicMapCellPosition):
-                                    self.openPriorityQueue.add(neighbor)
-            total += 1
-            if total > 10:
-                return self.basicArrayListUtil.getImmutableInstance()
-            if not (not self.openPriorityQueue.isEmpty()):
-                break
-        raise RuntimeError()
-    
+                            if !AllBinary.contains(this.openPriorityQueue, neighbor)
+                                if AllBinary.isOfFourDirections(geographicMapInterface, current.geographicMapCellPosition, neighbor.geographicMapCellPosition)
+                                    AllBinary.add(this.openPriorityQueue, neighbor)
+                                end
+                            end
+                        end
+                    end
+                    finally
+                        row += Int32(1)
+                    end
+                    end
+                end
+                finally
+                    column += Int32(1)
+                end
+                end
+            end
+            total += Int32(1)
+            if total > Int32(10)
+                return AllBinary.getImmutableInstance(this.basicArrayListUtil)
+            end
+            !AllBinary.isEmpty(this.openPriorityQueue) || break
+        end
+        throw(jNewException("RuntimeException", ""))
+end
 
-    def extractPath(self, start: GeographicMapCellPosition, current: PathFindingNodeCost) -> BasicArrayList:
-        from org.allbinary.logic.NullUtil import NullUtil
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        path: BasicArrayList = BasicArrayListD()
-        while current.parent != NullUtil.getInstance().NULL_OBJECT:
-            path.add(current.geographicMapCellPosition)
-            current = current.parent
-        path.add(start)
-        self.basicArrayListUtil.reverse(path)
+
+function extractPath(this::PathFinder, start, current)
+        local path = newBasicArrayListD()
+        while current.parent != AllBinary.getInstance(NullUtil).NULL_OBJECT
+            AllBinary.add(path, current.geographicMapCellPosition)
+            current = (current.parent)
+        end
+        AllBinary.add(path, start)
+        AllBinary.reverse(this.basicArrayListUtil, path)
         return path
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.math.MathUtil import MathUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
-# from org.allbinary.util.ABHashSet import ABHashSet
-# from org.allbinary.util.ABPriorityQueue import ABPriorityQueue
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCost import PathFindingNodeCost
-
+end
 

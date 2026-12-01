@@ -67,7 +67,7 @@ function processAI(this::BasicRandomAI, allBinaryLayerManager)
             if !repeat
                 local likelyhoodIntegerArray = AllBinary.getLikelyhoodIntegerArray(this.inputProbability)
                 this.i_random = AllBinary.getAbsoluteNextInt(this.myRandomFactory, AllBinary.getMax(this.inputProbability))
-                local size::Int32 = Int32(Base.length(this.keyArray))
+                local size::Int32 = jArrayLength(this.keyArray)
                 local likelyhoodIntegerKeyArray = nothing
                 let
                     local index::Int32 = Int32(0)
@@ -75,7 +75,7 @@ function processAI(this::BasicRandomAI, allBinaryLayerManager)
                     try
                     local key::Int32 = this.keyArray[index + 1]
                     likelyhoodIntegerKeyArray = likelyhoodIntegerArray[key + 1]
-                    if Int32(Base.length(likelyhoodIntegerArray)) >= key && likelyhoodIntegerKeyArray[Int32(0) + 1] !== nothing
+                    if jArrayLength(likelyhoodIntegerArray) >= key && likelyhoodIntegerKeyArray[Int32(0) + 1] !== nothing
                         if this.i_random >= AllBinary.intValue(likelyhoodIntegerKeyArray[Int32(0) + 1]) && this.i_random < AllBinary.intValue(likelyhoodIntegerKeyArray[Int32(1) + 1])
                             AllBinary.setLastKey(this, key)
                             break

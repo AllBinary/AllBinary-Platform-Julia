@@ -1,123 +1,164 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+mutable struct BasicGeographicMapUtil <: JObject
+    logUtil::Any
+    BasicGeographicMapUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const BasicGeographicMapUtil_instanceValue = Ref{Any}(nothing)
+const BasicGeographicMapUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{BasicGeographicMapUtil})
+    if !BasicGeographicMapUtil_instanceSet[]
+        BasicGeographicMapUtil_instanceSet[] = true
+        BasicGeographicMapUtil_instanceValue[] = newBasicGeographicMapUtil()
+    end
+    BasicGeographicMapUtil_instanceValue[]
+end
+function staticSet_instance(::Type{BasicGeographicMapUtil}, value)
+    BasicGeographicMapUtil_instanceSet[] = true
+    BasicGeographicMapUtil_instanceValue[] = value
+end
+
+function initFieldsBasicGeographicMapUtil(this::BasicGeographicMapUtil)
+    this.logUtil = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    nothing
+end
+
+function initBasicGeographicMapUtil(this::BasicGeographicMapUtil)
+    initFieldsBasicGeographicMapUtil(this)
+end
+
+function newBasicGeographicMapUtil()
+    this = BasicGeographicMapUtil()
+    initBasicGeographicMapUtil(this)
+    this
+end
 
 
-class BasicGeographicMapUtil:
-    instance: BasicGeographicMapUtil = None
+function getInstance(::Type{BasicGeographicMapUtil})
+        return staticGet_instance(BasicGeographicMapUtil)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+function getBorderingRow(this::BasicGeographicMapUtil, direction, oldGeographicMapCellPosition)
+        local LOCATION_CHANGE::Int32 = Int32(1)
+        let selector = direction
+            if selector == Int32(0)
+                return AllBinary.getRow(oldGeographicMapCellPosition)
+            elseif selector == Int32(1)
+                return AllBinary.getRow(oldGeographicMapCellPosition)
+            elseif selector == Int32(2)
+                return AllBinary.getRow(oldGeographicMapCellPosition) + LOCATION_CHANGE
+            elseif selector == Int32(3)
+                return AllBinary.getRow(oldGeographicMapCellPosition) - LOCATION_CHANGE
+            else
+                throw(jNewException("Exception", "Only Four Directions"))
+            end
+        end
+end
 
-    @staticmethod
-    def getInstance() -> BasicGeographicMapUtil:
-        return BasicGeographicMapUtil.instance
-    
 
-    # throws Exception
-    def getBorderingRow(self, direction: int, oldGeographicMapCellPosition: GeographicMapCellPosition) -> int:
-        LOCATION_CHANGE: int = 1
-        switch_value = direction
-        if switch_value in (0,):
-                return oldGeographicMapCellPosition.getRow()
-        elif switch_value in (1,):
-                return oldGeographicMapCellPosition.getRow()
-        elif switch_value in (2,):
-                return oldGeographicMapCellPosition.getRow() + LOCATION_CHANGE
-        elif switch_value in (3,):
-                return oldGeographicMapCellPosition.getRow() - LOCATION_CHANGE
-        else:
-                raise Exception("Only Four Directions")
-    
+function getBorderingColumn(this::BasicGeographicMapUtil, direction, oldGeographicMapCellPosition)
+        local LOCATION_CHANGE::Int32 = Int32(1)
+        let selector = direction
+            if selector == Int32(0)
+                return AllBinary.getColumn(oldGeographicMapCellPosition) - LOCATION_CHANGE
+            elseif selector == Int32(1)
+                return AllBinary.getColumn(oldGeographicMapCellPosition) + LOCATION_CHANGE
+            elseif selector == Int32(2)
+                return AllBinary.getColumn(oldGeographicMapCellPosition)
+            elseif selector == Int32(3)
+                return AllBinary.getColumn(oldGeographicMapCellPosition)
+            else
+                throw(jNewException("Exception", "Only Four Directions"))
+            end
+        end
+end
 
-    # throws Exception
-    def getBorderingColumn(self, direction: int, oldGeographicMapCellPosition: GeographicMapCellPosition) -> int:
-        LOCATION_CHANGE: int = 1
-        switch_value = direction
-        if switch_value in (0,):
-                return oldGeographicMapCellPosition.getColumn() - LOCATION_CHANGE
-        elif switch_value in (1,):
-                return oldGeographicMapCellPosition.getColumn() + LOCATION_CHANGE
-        elif switch_value in (2,):
-                return oldGeographicMapCellPosition.getColumn()
-        elif switch_value in (3,):
-                return oldGeographicMapCellPosition.getColumn()
-        else:
-                raise Exception("Only Four Directions")
-    
 
-    # throws Exception
-    def isSameCellPosition(self, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition) -> bool:
-        fromColumn: int = fromGeographicMapCellPosition.getColumn()
-        fromRow: int = fromGeographicMapCellPosition.getRow()
-        goColumn: int = toGeographicMapCellPosition.getColumn()
-        goRow: int = toGeographicMapCellPosition.getRow()
-        if fromColumn == goColumn and fromRow == goRow:
-            return True
-        else:
-            return False
-    
+function isSameCellPosition(this::BasicGeographicMapUtil, fromGeographicMapCellPosition, toGeographicMapCellPosition)
+        local fromColumn::Int32 = AllBinary.getColumn(fromGeographicMapCellPosition)
+        local fromRow::Int32 = AllBinary.getRow(fromGeographicMapCellPosition)
+        local goColumn::Int32 = AllBinary.getColumn(toGeographicMapCellPosition)
+        local goRow::Int32 = AllBinary.getRow(toGeographicMapCellPosition)
+        if fromColumn == goColumn && fromRow == goRow
+            return true
+        else
+            return false
+        end
+end
 
-    def createAllBinaryTiledLayerArray(self, geographicMapInterfaceArray: list[BasicGeographicMap]) -> list[Layer]:
-        from org.allbinary.layer.Layer import Layer
-        tiledLayerArray: list[Layer] = [None] * (len(geographicMapInterfaceArray))
-        return self.getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, 0)
-    
 
-    def getAllBinaryTiledLayerArray(self, geographicMapInterfaceArray: list[BasicGeographicMap], tiledLayerArray: list[Layer], startIndex: int) -> list[Layer]:
-        from org.allbinary.layer.Layer import Layer
-        geographicMapInterface: BasicGeographicMap = None
-        size: int = len(geographicMapInterfaceArray)
-        count: int = 0
-        index = size + startIndex
-        while (index := index - 1) >= startIndex:
-            geographicMapInterface = geographicMapInterfaceArray[index]
-            tiledLayerArray[((count := count + 1) - 1)] = geographicMapInterface.getAllBinaryTiledLayer()
+function createAllBinaryTiledLayerArray(this::BasicGeographicMapUtil, geographicMapInterfaceArray)
+        local tiledLayerArray = jNewArray(Any, jArrayLength(geographicMapInterfaceArray), nothing)
+        return AllBinary.getAllBinaryTiledLayerArray(this, geographicMapInterfaceArray, tiledLayerArray, Int32(0))
+end
+
+
+function getAllBinaryTiledLayerArray(this::BasicGeographicMapUtil, geographicMapInterfaceArray, tiledLayerArray, startIndex)
+        local geographicMapInterface = nothing
+        local size::Int32 = jArrayLength(geographicMapInterfaceArray)
+        local count::Int32 = Int32(0)
+        let
+            local index::Int32 = size + startIndex
+            while (index -= Int32(1)) >= startIndex
+            try
+            geographicMapInterface = geographicMapInterfaceArray[index + 1]
+            tiledLayerArray[(let old = count; count += Int32(1); old end) + 1] = AllBinary.getAllBinaryTiledLayer(geographicMapInterface)
+            finally
+            end
+            end
+        end
         return tiledLayerArray
-    
-
-    def move(self, geographicMapInterfaceArray: list[BasicGeographicMap], dx: int, dy: int) -> None:
-        geographicMapInterface: BasicGeographicMap = None
-        size: int = len(geographicMapInterfaceArray)
-        index = size
-        while (index := index - 1) >= 0:
-            geographicMapInterface = geographicMapInterfaceArray[index]
-            geographicMapInterface.getAllBinaryTiledLayer().moveDXY(dx, dy)
-    
-
-    def setPosition(self, geographicMapInterfaceArray: list[BasicGeographicMap], x: int, y: int) -> None:
-        geographicMapInterface: BasicGeographicMap = None
-        size: int = len(geographicMapInterfaceArray)
-        index = size
-        while (index := index - 1) >= 0:
-            geographicMapInterface = geographicMapInterfaceArray[index]
-            geographicMapInterface.getAllBinaryTiledLayer().setPosition(x, y, geographicMapInterface.getAllBinaryTiledLayer().getZP())
-# from org.allbinary.layer.Layer import Layer
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+end
 
 
-def _BasicGeographicMapUtil_instance() -> object:
-    return BasicGeographicMapUtil()
+function move(this::BasicGeographicMapUtil, geographicMapInterfaceArray, dx, dy)
+        local geographicMapInterface = nothing
+        local size::Int32 = jArrayLength(geographicMapInterfaceArray)
+        let
+            local index::Int32 = size
+            while (index -= Int32(1)) >= Int32(0)
+            try
+            geographicMapInterface = geographicMapInterfaceArray[index + 1]
+            AllBinary.moveDXY(AllBinary.getAllBinaryTiledLayer(geographicMapInterface), dx, dy)
+            finally
+            end
+            end
+        end
+        nothing
+end
 
-lazy_static(BasicGeographicMapUtil, "instance", _BasicGeographicMapUtil_instance)
+
+function setPosition(this::BasicGeographicMapUtil, geographicMapInterfaceArray, x, y)
+        local geographicMapInterface = nothing
+        local size::Int32 = jArrayLength(geographicMapInterfaceArray)
+        let
+            local index::Int32 = size
+            while (index -= Int32(1)) >= Int32(0)
+            try
+            geographicMapInterface = geographicMapInterfaceArray[index + 1]
+            AllBinary.setPosition(AllBinary.getAllBinaryTiledLayer(geographicMapInterface), x, y, AllBinary.getZP(AllBinary.getAllBinaryTiledLayer(geographicMapInterface)))
+            finally
+            end
+            end
+        end
+        nothing
+end
 

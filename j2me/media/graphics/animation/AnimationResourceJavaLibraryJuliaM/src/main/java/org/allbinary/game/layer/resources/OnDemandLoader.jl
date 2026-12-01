@@ -89,10 +89,10 @@ function initLevel(this::OnDemandLoader, layerPlacementInterfaceBasicArrayListFa
         local portion::Int32 = Int32(120)
         local index::Int32 = Int32(0)
         local onDemandArray = AllBinary.getOnDemandResources(layerPlacementInterfaceBasicArrayListFactoryInterface)
-        AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), commonStrings.START), Int32(Base.length(onDemandArray)))), this, "initLevel")
+        AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), commonStrings.START), jArrayLength(onDemandArray))), this, "initLevel")
         local onDemandResources = nothing
         let
-            local onDemandIndex::Int32 = Int32(Base.length(onDemandArray))
+            local onDemandIndex::Int32 = jArrayLength(onDemandArray)
             while (onDemandIndex -= Int32(1)) >= Int32(0)
             try
             onDemandResources = AllBinary.remove(this.onDemandResourcesFactory, onDemandArray[onDemandIndex + 1])

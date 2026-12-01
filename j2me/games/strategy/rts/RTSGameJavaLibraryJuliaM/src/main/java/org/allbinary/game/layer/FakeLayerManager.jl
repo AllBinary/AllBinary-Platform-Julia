@@ -1,57 +1,62 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends AllBinaryGameLayerManager: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct FakeLayerManager <: JObject
+    geographicMapInterfaceArray::Any
+    cachedGeographicMapCellTypes::Any
+    FakeLayerManager() = new()
+end
 
-from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
+
+function initFieldsFakeLayerManager(this::FakeLayerManager)
+    this.geographicMapInterfaceArray = nothing
+    this.cachedGeographicMapCellTypes = nothing
+    this.geographicMapInterfaceArray = staticGet_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(BasicGeographicMap)
+    this.cachedGeographicMapCellTypes = staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(GeographicMapCellType)
+    nothing
+end
 
 
-class FakeLayerManager(AllBinaryGameLayerManager, GeographicMapCompositeInterface):
+function initFakeLayerManager(this::FakeLayerManager, gameInfo)
+        initAllBinaryGameLayerManager(this, AllBinary.getInstance(BasicColorFactory).BLACK, AllBinary.getInstance(BasicColorFactory).WHITE, gameInfo)
+        initFieldsFakeLayerManager(this)
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        self.geographicMapInterfaceArray: list[BasicGeographicMap] = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
-        self.geographicMapCellTypeArray: list[GeographicMapCellType] = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
-    
+function newFakeLayerManager(gameInfo)
+    this = FakeLayerManager()
+    initFakeLayerManager(this, gameInfo)
+    this
+end
 
-    def __init__(self, gameInfo: GameInfo) -> None:
-        from org.allbinary.game.GameInfo import GameInfo
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        super().__init__(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE, gameInfo)
-        self._init_fields()
-    
 
-    def getGeographicMapInterface(self) -> list[BasicGeographicMap]:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        return self.geographicMapInterfaceArray
-    
+function getGeographicMapInterface(this::FakeLayerManager)
+        return this.geographicMapInterfaceArray
+end
 
-    def setGeographicMapInterface(self, geographicMapInterfaceArray: list[BasicGeographicMap]) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        self.geographicMapInterfaceArray = geographicMapInterfaceArray
-        self.geographicMapCellTypeArray = [None] * (len(self.geographicMapInterfaceArray))
-    
 
-    def geographicMapCellTypeArray(self) -> list[GeographicMapCellType]:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        return self.geographicMapCellTypeArray
-# from org.allbinary.game.GameInfo import GameInfo
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
+function setGeographicMapInterface(this::FakeLayerManager, geographicMapInterfaceArray)
+        this.geographicMapInterfaceArray = geographicMapInterfaceArray
+        this.cachedGeographicMapCellTypes = jNewArray(Any, jArrayLength(this.geographicMapInterfaceArray), nothing)
+        nothing
+end
 
+
+function geographicMapCellTypeArray(this::FakeLayerManager)
+        return this.cachedGeographicMapCellTypes
+end
 

@@ -1,29 +1,46 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
+mutable struct OpenGLStrings <: JObject
+    GL_ERROR_LABEL::Any
+    SET::Any
+    OpenGLStrings() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const OpenGLStrings_instanceValue = Ref{Any}(nothing)
+const OpenGLStrings_instanceSet = Ref(false)
+function staticGet_instance(::Type{OpenGLStrings})
+    if !OpenGLStrings_instanceSet[]
+        OpenGLStrings_instanceSet[] = true
+        OpenGLStrings_instanceValue[] = newOpenGLStrings()
+    end
+    OpenGLStrings_instanceValue[]
+end
+function staticSet_instance(::Type{OpenGLStrings}, value)
+    OpenGLStrings_instanceSet[] = true
+    OpenGLStrings_instanceValue[] = value
+end
+
+function initFieldsOpenGLStrings(this::OpenGLStrings)
+    this.GL_ERROR_LABEL = nothing
+    this.SET = nothing
+    this.GL_ERROR_LABEL = "GLError: "
+    this.SET = "set(GL10)"
+    nothing
+end
+
+function initOpenGLStrings(this::OpenGLStrings)
+    initFieldsOpenGLStrings(this)
+end
+
+function newOpenGLStrings()
+    this = OpenGLStrings()
+    initOpenGLStrings(this)
+    this
+end
 
 
-class OpenGLStrings:
-    instance: OpenGLStrings = None
-
-    def _init_fields(self) -> None:
-        self.GL_ERROR_LABEL: str = "GLError: "
-        self.SET: str = "set(GL10)"
-
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> OpenGLStrings:
-        return OpenGLStrings.instance
-
-
-def _OpenGLStrings_instance() -> object:
-    return OpenGLStrings()
-
-lazy_static(OpenGLStrings, "instance", _OpenGLStrings_instance)
+function getInstance(::Type{OpenGLStrings})
+        return staticGet_instance(OpenGLStrings)
+end
 

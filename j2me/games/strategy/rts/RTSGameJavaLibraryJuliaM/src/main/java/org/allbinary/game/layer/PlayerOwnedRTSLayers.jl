@@ -1,44 +1,47 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+mutable struct PlayerOwnedRTSLayers <: JObject
+    rtsLayerList::Any
+    PlayerOwnedRTSLayers() = new()
+end
 
 
+function initFieldsPlayerOwnedRTSLayers(this::PlayerOwnedRTSLayers)
+    this.rtsLayerList = nothing
+    this.rtsLayerList = newBasicArrayListD()
+    nothing
+end
 
-class PlayerOwnedRTSLayers:
+function initPlayerOwnedRTSLayers(this::PlayerOwnedRTSLayers)
+    initFieldsPlayerOwnedRTSLayers(this)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.rtsLayerList: BasicArrayList = BasicArrayListD()
+function newPlayerOwnedRTSLayers()
+    this = PlayerOwnedRTSLayers()
+    initPlayerOwnedRTSLayers(this)
+    this
+end
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append("All: ")
-        stringBuffer.appendint(self.rtsLayerList.size())
-        return str(stringBuffer)
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-
+function toString(this::PlayerOwnedRTSLayers)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, "All: ")
+        AllBinary.appendint(stringBuffer, AllBinary.size(this.rtsLayerList))
+        return AllBinary.toString(stringBuffer)
+end
 

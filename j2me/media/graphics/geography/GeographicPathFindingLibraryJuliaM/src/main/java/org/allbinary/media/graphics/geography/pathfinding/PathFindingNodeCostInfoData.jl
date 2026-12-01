@@ -1,42 +1,63 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+mutable struct PathFindingNodeCostInfoData <: JObject
+    MAX_TOTAL_COST::Int32
+    MAX_NODE_COST::Int32
+    PathFindingNodeCostInfoData() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const PathFindingNodeCostInfoData_instanceValue = Ref{Any}(nothing)
+const PathFindingNodeCostInfoData_instanceSet = Ref(false)
+function staticGet_instance(::Type{PathFindingNodeCostInfoData})
+    if !PathFindingNodeCostInfoData_instanceSet[]
+        PathFindingNodeCostInfoData_instanceSet[] = true
+        PathFindingNodeCostInfoData_instanceValue[] = newPathFindingNodeCostInfoData()
+    end
+    PathFindingNodeCostInfoData_instanceValue[]
+end
+function staticSet_instance(::Type{PathFindingNodeCostInfoData}, value)
+    PathFindingNodeCostInfoData_instanceSet[] = true
+    PathFindingNodeCostInfoData_instanceValue[] = value
+end
+
+function initFieldsPathFindingNodeCostInfoData(this::PathFindingNodeCostInfoData)
+    this.MAX_TOTAL_COST = Int32(0)
+    this.MAX_NODE_COST = Int32(0)
+    this.MAX_TOTAL_COST = staticGet_MAX_VALUE(Integer)
+    this.MAX_NODE_COST = staticGet_MAX_VALUE(Integer) ÷ Int32(10000)
+    nothing
+end
 
 
-class PathFindingNodeCostInfoData:
-    instance: PathFindingNodeCostInfoData = None
-
-    def _init_fields(self) -> None:
-        self.MAX_TOTAL_COST: int = 2147483647
-        self.MAX_NODE_COST: int = 2147483647 / 10000
-    
-
-    @staticmethod
-    def getInstance() -> PathFindingNodeCostInfoData:
-        return PathFindingNodeCostInfoData.instance
-    
-
-    def __init__(self) -> None:
-        self._init_fields()
+function getInstance(::Type{PathFindingNodeCostInfoData})
+        return staticGet_instance(PathFindingNodeCostInfoData)
+end
 
 
-def _PathFindingNodeCostInfoData_instance() -> object:
-    return PathFindingNodeCostInfoData()
+function initPathFindingNodeCostInfoData(this::PathFindingNodeCostInfoData)
+        initFieldsPathFindingNodeCostInfoData(this)
+        nothing
+        nothing
+end
 
-lazy_static(PathFindingNodeCostInfoData, "instance", _PathFindingNodeCostInfoData_instance)
+function newPathFindingNodeCostInfoData()
+    this = PathFindingNodeCostInfoData()
+    initPathFindingNodeCostInfoData(this)
+    this
+end
 

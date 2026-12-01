@@ -1,71 +1,84 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.unit
 
-from __future__ import annotations
+# extends BasicGameResources: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct Unit1DecalGameResources <: JObject
+    Unit1DecalGameResources() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
+const Unit1DecalGameResources_instanceValue = Ref{Any}(nothing)
+const Unit1DecalGameResources_instanceSet = Ref(false)
+function staticGet_instance(::Type{Unit1DecalGameResources})
+    if !Unit1DecalGameResources_instanceSet[]
+        Unit1DecalGameResources_instanceSet[] = true
+        Unit1DecalGameResources_instanceValue[] = AllBinary.getInstance(NullUtil).NULL_OBJECT
+    end
+    Unit1DecalGameResources_instanceValue[]
+end
+function staticSet_instance(::Type{Unit1DecalGameResources}, value)
+    Unit1DecalGameResources_instanceSet[] = true
+    Unit1DecalGameResources_instanceValue[] = value
+end
 
-
-class Unit1DecalGameResources(BasicGameResources):
-    instance: object = None
-    
-
-    @staticmethod
-    def getInstance() -> BasicGameResources:
-        from org.allbinary.logic.NullUtil import NullUtil
-        if Unit1DecalGameResources.instance == NullUtil.getInstance().NULL_OBJECT:
-            Unit1DecalGameResources.instance = Unit1DecalGameResources()
-        return Unit1DecalGameResources.instance
-    
-
-    def __init__(self) -> None:
-        super().__init__()
-        ROOT: str = "/unit_decal"
-        SMALL: str = "_20_by_20.png"
-        MEDIUM: str = SMALL
-        SIZE_FOUR: str = SMALL
-        SIZE_FIVE: str = SMALL
-        SIZE_SIX: str = SMALL
-        SIZE: list[str] = [SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]
-        super().init(ROOT, SIZE)
-    
-
-    # throws Exception
-    def append(self, ROOT: str, sizeString: str) -> None:
-        super().append(ROOT, sizeString)
-    
-
-    # throws Exception
-    def getString(self) -> str:
-        from org.allbinary.game.layer.resources.GameGraphicsResourceUtil import GameGraphicsResourceUtil
-        from org.allbinary.AndroidUtil import AndroidUtil
-        from org.allbinary.game.configuration.feature.GraphicsFeatureFactory import GraphicsFeatureFactory
-        if AndroidUtil.isAndroid():
-            return GameGraphicsResourceUtil.getInstance().getStringForFeature(GraphicsFeatureFactory.getInstance().SPRITE_QUARTER_ROTATION_GRAPHICS)
-        else:
-            return super().getString()
-# from org.allbinary.game.layer.resources.GameGraphicsResourceUtil import GameGraphicsResourceUtil
-# from org.allbinary.AndroidUtil import AndroidUtil
-# from org.allbinary.game.configuration.feature.GraphicsFeatureFactory import GraphicsFeatureFactory
-# from org.allbinary.logic.NullUtil import NullUtil
+function initFieldsUnit1DecalGameResources(this::Unit1DecalGameResources)
+    nothing
+end
 
 
-def _Unit1DecalGameResources_instance() -> object:
-    from org.allbinary.logic.NullUtil import NullUtil
-    return NullUtil.getInstance().NULL_OBJECT
+function getInstance(::Type{Unit1DecalGameResources})
+        if staticGet_instance(Unit1DecalGameResources) === AllBinary.getInstance(NullUtil).NULL_OBJECT
+            staticSet_instance(Unit1DecalGameResources, newUnit1DecalGameResources())
+        end
+        return (staticGet_instance(Unit1DecalGameResources))
+end
 
-lazy_static(Unit1DecalGameResources, "instance", _Unit1DecalGameResources_instance)
+
+function initUnit1DecalGameResources(this::Unit1DecalGameResources)
+        initBasicGameResources(this)
+        initFieldsUnit1DecalGameResources(this)
+        local ROOT = "/unit_decal"
+        local SMALL = "_20_by_20.png"
+        local MEDIUM = SMALL
+        local SIZE_FOUR = SMALL
+        local SIZE_FIVE = SMALL
+        local SIZE_SIX = SMALL
+        local SIZE = Any[SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]
+        AllBinary.init(this, ROOT, SIZE)
+        nothing
+end
+
+function newUnit1DecalGameResources()
+    this = Unit1DecalGameResources()
+    initUnit1DecalGameResources(this)
+    this
+end
+
+
+function append(this::Unit1DecalGameResources, ROOT, sizeString)
+        AllBinary.append(this, ROOT, sizeString)
+        nothing
+end
+
+
+function getString(this::Unit1DecalGameResources)
+        if AllBinary.isAndroid(AndroidUtil)
+            return AllBinary.getStringForFeature(AllBinary.getInstance(GameGraphicsResourceUtil), AllBinary.getInstance(GraphicsFeatureFactory).SPRITE_QUARTER_ROTATION_GRAPHICS)
+        else
+            return AllBinary.getString(this)
+        end
+end
 

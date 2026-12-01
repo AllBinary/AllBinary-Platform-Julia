@@ -1,112 +1,109 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+mutable struct StaticPathGenerator <: JObject
+    logUtil::Any
+    basicArrayListUtil::Any
+    StaticPathGenerator() = new()
+end
 
-from org.allbinary.media.graphics.geography.pathfinding.PathGeneratorInterface import PathGeneratorInterface
+
+function initFieldsStaticPathGenerator(this::StaticPathGenerator)
+    this.logUtil = nothing
+    this.basicArrayListUtil = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.basicArrayListUtil = AllBinary.getInstance(BasicArrayListUtil)
+    nothing
+end
 
 
-class StaticPathGenerator(PathGeneratorInterface):
+function initStaticPathGenerator(this::StaticPathGenerator)
+        initFieldsStaticPathGenerator(this)
+        AllBinary.put(PreLogUtil, "Using Static Path Finding", this, AllBinary.getInstance(CommonStrings).CONSTRUCTOR)
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()
-    
+function newStaticPathGenerator()
+    this = StaticPathGenerator()
+    initStaticPathGenerator(this)
+    this
+end
 
-    def __init__(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        self._init_fields()
-        PreLogUtil.put("Using Static Path Finding", self, CommonStrings.getInstance().CONSTRUCTOR)
-    
 
-    # throws Exception
-    def init(self, geographicMapInterface: object, totalPaths: int) -> None:
-        pass
-    
+function init(this::StaticPathGenerator, geographicMapInterface, totalPaths)
+        nothing
+        nothing
+end
 
-    # throws Exception
-    def getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(self, geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory, pathList: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        list_: BasicArrayList = BasicArrayListD()
-        size: int = pathList.size()
-        basicGeographicMapCellPosition: CellPosition = None
-        geographicMapCellPosition: GeographicMapCellPosition = None
-        for index in range(0, size):
-            basicGeographicMapCellPosition = pathList.get(index)
-            geographicMapCellPosition = geographicMapCellPositionFactory.getAt(basicGeographicMapCellPosition.getColumn(), basicGeographicMapCellPosition.getRow())
-            list_.add(geographicMapCellPosition)
-        return list_
-    
 
-    # throws Exception
-    def createList(self, geographicMapInterface: BasicGeographicMap, geographicMapCellHistory: GeographicMapCellHistory, pathFindingInfo: PathFindingInfo, totalPaths: int) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.pathfinding.PathCacheFactory import PathCacheFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.media.graphics.geography.map.PathData import PathData
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        try:
-            pathCacheFactory: PathCacheFactory = PathCacheFactory.getInstance()
-            mapIdInteger: int = geographicMapInterface.getAllBinaryTiledLayer().getDataId()
-            list_: BasicArrayList = pathCacheFactory.getOrCreate(mapIdInteger)
-            if list_ == self.basicArrayListUtil.getImmutableInstance():
-                list_ = BasicArrayListD()
-                smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-                geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-                id: int = PathData.getInstance().OFFSET + int(mapIdInteger)
-                basicList: BasicArrayList = pathCacheFactory.getOrCreate(smallIntegerSingletonFactory.getAt(id))
-                size: int = basicList.size()
-                pathList: BasicArrayList = None
-                for index in range(0, size):
-                    pathList = self.getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(geographicMapCellPositionFactory, basicList.get(index))
-                    list_.add(pathList)
-                pathCacheFactory.add(mapIdInteger, list_)
-                pathCacheFactory.remove(smallIntegerSingletonFactory.getAt(id))
-            self.logUtil.putF(str(StringMaker().append("Using Cached Path(s): ").append(StringUtil.getInstance().toString(list_))), self, commonStrings.GET_INSTANCE)
-            return list_
-        except Exception as e:
-            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            return BasicArrayListD()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.graphics.CellPosition import CellPosition
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.PathData import PathData
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+function getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(this::StaticPathGenerator, geographicMapCellPositionFactory, pathList)
+        local list = newBasicArrayListD()
+        local size::Int32 = AllBinary.size(pathList)
+        local basicGeographicMapCellPosition = nothing
+        local geographicMapCellPosition = nothing
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            basicGeographicMapCellPosition = (AllBinary.get(pathList, index))
+            geographicMapCellPosition = AllBinary.getAt(geographicMapCellPositionFactory, AllBinary.getColumn(basicGeographicMapCellPosition), AllBinary.getRow(basicGeographicMapCellPosition))
+            AllBinary.add(list, geographicMapCellPosition)
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        return list
+end
 
+
+function createList(this::StaticPathGenerator, geographicMapInterface, geographicMapCellHistory, pathFindingInfo, totalPaths)
+        local commonStrings = AllBinary.getInstance(CommonStrings)
+        try
+            local pathCacheFactory = AllBinary.getInstance(PathCacheFactory)
+            local mapIdInteger = AllBinary.getDataId(AllBinary.getAllBinaryTiledLayer(geographicMapInterface))
+            local list = AllBinary.getOrCreate(pathCacheFactory, mapIdInteger)
+            if list === AllBinary.getImmutableInstance(this.basicArrayListUtil)
+                list = newBasicArrayListD()
+                local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
+                local geographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface)
+                local id::Int32 = AllBinary.getInstance(PathData).OFFSET + AllBinary.intValue(mapIdInteger)
+                local basicList = AllBinary.getOrCreate(pathCacheFactory, AllBinary.getAt(smallIntegerSingletonFactory, id))
+                local size::Int32 = AllBinary.size(basicList)
+                local pathList = nothing
+                let
+                    local index::Int32 = Int32(0)
+                    while index < size
+                    try
+                    pathList = AllBinary.getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(this, geographicMapCellPositionFactory, (AllBinary.get(basicList, index)))
+                    AllBinary.add(list, pathList)
+                    finally
+                        index += Int32(1)
+                    end
+                    end
+                end
+                AllBinary.add(pathCacheFactory, mapIdInteger, list)
+                AllBinary.remove(pathCacheFactory, AllBinary.getAt(smallIntegerSingletonFactory, id))
+            end
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Using Cached Path(s): "), AllBinary.toString(AllBinary.getInstance(StringUtil), list))), this, commonStrings.GET_INSTANCE)
+            return list
+        catch e
+            AllBinary.put(this.logUtil, commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e)
+            return newBasicArrayListD()
+        end
+end
 

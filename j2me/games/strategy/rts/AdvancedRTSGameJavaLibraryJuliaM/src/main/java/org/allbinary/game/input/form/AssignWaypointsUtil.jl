@@ -1,80 +1,89 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
 
-from __future__ import annotations
+mutable struct AssignWaypointsUtil <: JObject
+    logUtil::Any
+    WAYPOINT_EVENT::Any
+    AssignWaypointsUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const AssignWaypointsUtil_instanceValue = Ref{Any}(nothing)
+const AssignWaypointsUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{AssignWaypointsUtil})
+    if !AssignWaypointsUtil_instanceSet[]
+        AssignWaypointsUtil_instanceSet[] = true
+        AssignWaypointsUtil_instanceValue[] = newAssignWaypointsUtil()
+    end
+    AssignWaypointsUtil_instanceValue[]
+end
+function staticSet_instance(::Type{AssignWaypointsUtil}, value)
+    AssignWaypointsUtil_instanceSet[] = true
+    AssignWaypointsUtil_instanceValue[] = value
+end
 
+function initFieldsAssignWaypointsUtil(this::AssignWaypointsUtil)
+    this.logUtil = nothing
+    this.WAYPOINT_EVENT = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.WAYPOINT_EVENT = newRTSLayerEvent(staticGet_NULL_PATH_FINDING_LAYER(NullPathFindingLayer))
+    nothing
+end
 
-class AssignWaypointsUtil:
-    instance: AssignWaypointsUtil = None
+function initAssignWaypointsUtil(this::AssignWaypointsUtil)
+    initFieldsAssignWaypointsUtil(this)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-        from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.WAYPOINT_EVENT: RTSLayerEvent = RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
-
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> AssignWaypointsUtil:
-        return AssignWaypointsUtil.instance
-    
-
-    def set(self, unitLayer: UnitLayer, ownerAdvancedRTSGameLayer: AdvancedRTSGameLayer) -> None:
-        from org.allbinary.game.input.form.PrimaryWaypointHelper import PrimaryWaypointHelper
-        from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-        from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-        from org.allbinary.game.layer.unit.UnitWaypointBehavior import UnitWaypointBehavior
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.string.CommonStrings import CommonStrings
-        try:
-            list_: BasicArrayList = ownerAdvancedRTSGameLayer.getWaypointBehavior().getOwnedWaypointList()
-            unitWaypointBehavior: UnitWaypointBehavior = unitLayer.getWaypointBehavior()
-            for index in range(list_.size() - 1, 0 - 1, -1):
-                waypointLayer: RTSLayer = list_.get(index)
-                self.WAYPOINT_EVENT.setRtsLayer(waypointLayer)
-                unitWaypointBehavior.onWaypointEvent(self.WAYPOINT_EVENT)
-            waypointLayer: PathFindingLayerInterface = PrimaryWaypointHelper.getInstance().getWaypointLayer()
-            if waypointLayer != NullPathFindingLayer.NULL_PATH_FINDING_LAYER:
-                self.WAYPOINT_EVENT.setRtsLayer(waypointLayer)
-                unitWaypointBehavior.onWaypointEvent(self.WAYPOINT_EVENT)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, "set", e)
-# from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-# from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-# from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-# from org.allbinary.game.layer.unit.UnitWaypointBehavior import UnitWaypointBehavior
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+function newAssignWaypointsUtil()
+    this = AssignWaypointsUtil()
+    initAssignWaypointsUtil(this)
+    this
+end
 
 
-def _AssignWaypointsUtil_instance() -> object:
-    return AssignWaypointsUtil()
+function getInstance(::Type{AssignWaypointsUtil})
+        return staticGet_instance(AssignWaypointsUtil)
+end
 
-lazy_static(AssignWaypointsUtil, "instance", _AssignWaypointsUtil_instance)
+
+function set(this::AssignWaypointsUtil, unitLayer, ownerAdvancedRTSGameLayer)
+        try
+            local list = AllBinary.getOwnedWaypointList(AllBinary.getWaypointBehavior(ownerAdvancedRTSGameLayer))
+            local unitWaypointBehavior = (AllBinary.getWaypointBehavior(unitLayer))
+            let
+                local index::Int32 = AllBinary.size(list) - Int32(1)
+                while index >= Int32(0)
+                try
+                local ownedWaypointLayer = (AllBinary.get(list, index))
+                AllBinary.setRtsLayer(this.WAYPOINT_EVENT, ownedWaypointLayer)
+                AllBinary.onWaypointEvent(unitWaypointBehavior, this.WAYPOINT_EVENT)
+                finally
+                    index -= Int32(1)
+                end
+                end
+            end
+            local waypointLayer = AllBinary.getWaypointLayer(AllBinary.getInstance(PrimaryWaypointHelper))
+            if waypointLayer !== staticGet_NULL_PATH_FINDING_LAYER(NullPathFindingLayer)
+                AllBinary.setRtsLayer(this.WAYPOINT_EVENT, waypointLayer)
+                AllBinary.onWaypointEvent(unitWaypointBehavior, this.WAYPOINT_EVENT)
+            end
+        catch e
+            local commonStrings = AllBinary.getInstance(CommonStrings)
+            AllBinary.put(this.logUtil, commonStrings.EXCEPTION, this, "set", e)
+        end
+        nothing
+end
 

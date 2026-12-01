@@ -1,114 +1,86 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
 
-from __future__ import annotations
+# extends RTSFormInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct TechRTSFormInput <: JObject
+    EVENT::Any
+    noMoneyGameNotificationEvent::Any
+    TechRTSFormInput() = new()
+end
 
-from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
 
-
-class TechRTSFormInput(RTSFormInput):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        self.EVENT: AllBinaryEventObject = AllBinaryEventObject(self)
-        self.noMoneyGameNotificationEvent: GameNotificationEvent = None
+function initFieldsTechRTSFormInput(this::TechRTSFormInput)
+    this.EVENT = nothing
+    this.noMoneyGameNotificationEvent = nothing
+    this.EVENT = newAllBinaryEventObject(this)
     
+    nothing
+end
 
-    def __init__(self, groupInterface: list[Group]) -> None:
-        from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        from org.allbinary.game.identification.Group import Group
-        from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        super().__init__(groupInterface)
-        self._init_fields()
-        basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()
-        self.noMoneyGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().NO_MONEY, SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
-    
 
-    # throws Exception
-    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager: AllBinaryGameLayerManager) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        super().setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        self.noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-    
+function initTechRTSFormInput(this::TechRTSFormInput, groupInterface)
+        initRTSFormInput(this, groupInterface)
+        initFieldsTechRTSFormInput(this)
+        local basicColorFactory = AllBinary.getInstance(BasicColorFactory)
+        this.noMoneyGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).NO_MONEY, AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(2)), basicColorFactory.WHITE, AllBinary.getInstance(BooleanFactory).FALSE)
+        nothing
+end
 
-    # throws Exception
-    def processGameSpecific(self, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, item: ABCustomItem, itemIndex: int) -> None:
-        from org.allbinary.game.layer.RTSInterface import RTSInterface
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.game.layer.TechnologyRTSInterfaceImageItem import TechnologyRTSInterfaceImageItem
-        from org.allbinary.game.layer.capital.Capital import Capital
-        from org.allbinary.game.rts.technology.event.TechEventHandler import TechEventHandler
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.media.audio.BuildingSound import BuildingSound
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.media.audio.ErrorSound import ErrorSound
-        super().process(layerManager)
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        stringMaker: StringMaker = StringMaker()
-        technologyRTSInterfaceImageItem: TechnologyRTSInterfaceImageItem = item
-        rtsInterface: RTSInterface = technologyRTSInterfaceImageItem.getRtsInterface()
-        self.logUtil.putF(str(stringMaker.append("isUpgradeable: ").appendboolean(rtsInterface.isUpgradeable())), self, commonStrings.PROCESS)
-        if rtsInterface.isUpgradeable():
-            cost: int = rtsInterface.getUpgradeCost()
-            capital: Capital = rtsPlayerLayerInterface.getCapital()
-            stringMaker.delete(0, stringMaker.length())
-            self.logUtil.putF(str(stringMaker.appendint(cost).append("<=").appendint(int(capital.getTotalMoney()))), self, commonStrings.PROCESS)
-            if cost <= capital.getTotalMoney():
-                rtsPlayerLayerInterface.add(BuildingSound.getInstance())
-                capital.removeMoney(cost)
-                rtsInterface.upgrade()
-                technologyRTSInterfaceImageItem.update()
-                TechEventHandler.getInstance().fireEvent(self.EVENT)
-            else:
-                rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-                if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                    GameNotificationEventHandler.getInstance().fireEvent(self.noMoneyGameNotificationEvent)
-# from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
-# from org.allbinary.game.layer.RTSInterface import RTSInterface
-# from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-# from org.allbinary.game.layer.TechnologyRTSInterfaceImageItem import TechnologyRTSInterfaceImageItem
-# from org.allbinary.game.layer.capital.Capital import Capital
-# from org.allbinary.game.rts.technology.event.TechEventHandler import TechEventHandler
-# from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-# from org.allbinary.media.audio.BuildingSound import BuildingSound
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-# from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.media.audio.ErrorSound import ErrorSound
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
+function newTechRTSFormInput(groupInterface)
+    this = TechRTSFormInput()
+    initTechRTSFormInput(this, groupInterface)
+    this
+end
 
+
+function setAllBinaryGameLayerManager(this::TechRTSFormInput, allBinaryGameLayerManager)
+        AllBinary.setAllBinaryGameLayerManager(this, allBinaryGameLayerManager)
+        local geographicMapCompositeInterface = (allBinaryGameLayerManager)
+        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+        AllBinary.setBasicColorP(this.noMoneyGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        nothing
+end
+
+
+function processGameSpecific(this::TechRTSFormInput, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex)
+        AllBinary.process(this, layerManager)
+        local commonStrings = AllBinary.getInstance(CommonStrings)
+        local stringMaker = newStringMaker()
+        local technologyRTSInterfaceImageItem = (item)
+        local rtsInterface = AllBinary.getRtsInterface(technologyRTSInterfaceImageItem)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendboolean(AllBinary.append(stringMaker, "isUpgradeable: "), AllBinary.isUpgradeable(rtsInterface))), this, commonStrings.PROCESS)
+        if AllBinary.isUpgradeable(rtsInterface)
+            local cost::Int32 = AllBinary.getUpgradeCost(rtsInterface)
+            local capital = AllBinary.getCapital(rtsPlayerLayerInterface)
+            AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(stringMaker, cost), "<="), ((AllBinary.getTotalMoney(capital)) % Int32))), this, commonStrings.PROCESS)
+            if cost <= AllBinary.getTotalMoney(capital)
+                AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(BuildingSound))
+                AllBinary.removeMoney(capital, cost)
+                AllBinary.upgrade(rtsInterface)
+                AllBinary.update(technologyRTSInterfaceImageItem)
+                AllBinary.fireEvent(AllBinary.getInstance(TechEventHandler), this.EVENT)
+            else
+                AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(ErrorSound))
+                if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)
+                    AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.noMoneyGameNotificationEvent)
+                end
+            end
+        end
+        nothing
+end
 

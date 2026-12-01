@@ -1,86 +1,106 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+mutable struct GeographicMapCellPathHistoryInfo <: JObject
+    previousGeographicMapCellPosition::Any
+    previousOnPathGeographicMapCellPosition::Any
+    nextUnvisitedOnPathGeographicMapCellPosition::Any
+    nextOnPathGeographicMapCellPosition::Any
+    nextChosenOnPathGeographicMapCellPosition::Any
+    GeographicMapCellPathHistoryInfo() = new()
+end
 
 
+function initFieldsGeographicMapCellPathHistoryInfo(this::GeographicMapCellPathHistoryInfo)
+    this.previousGeographicMapCellPosition = nothing
+    this.previousOnPathGeographicMapCellPosition = nothing
+    this.nextUnvisitedOnPathGeographicMapCellPosition = nothing
+    this.nextOnPathGeographicMapCellPosition = nothing
+    this.nextChosenOnPathGeographicMapCellPosition = nothing
+    this.previousGeographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    this.previousOnPathGeographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    this.nextUnvisitedOnPathGeographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    this.nextOnPathGeographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    this.nextChosenOnPathGeographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    nothing
+end
 
-class GeographicMapCellPathHistoryInfo:
+function initGeographicMapCellPathHistoryInfo(this::GeographicMapCellPathHistoryInfo)
+    initFieldsGeographicMapCellPathHistoryInfo(this)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        self.previousGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        self.previousOnPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        self.nextUnvisitedOnPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        self.nextOnPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        self.nextChosenOnPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+function newGeographicMapCellPathHistoryInfo()
+    this = GeographicMapCellPathHistoryInfo()
+    initGeographicMapCellPathHistoryInfo(this)
+    this
+end
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
 
-    def getPreviousGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return self.previousGeographicMapCellPosition
-    
+function getPreviousGeographicMapCellPosition(this::GeographicMapCellPathHistoryInfo)
+        return this.previousGeographicMapCellPosition
+end
 
-    def setPreviousGeographicMapCellPosition(self, previousGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.previousGeographicMapCellPosition = previousGeographicMapCellPosition
-    
 
-    def getPreviousOnPathGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return self.previousOnPathGeographicMapCellPosition
-    
+function setPreviousGeographicMapCellPosition(this::GeographicMapCellPathHistoryInfo, previousGeographicMapCellPosition)
+        this.previousGeographicMapCellPosition = previousGeographicMapCellPosition
+        nothing
+end
 
-    def setPreviousOnPathGeographicMapCellPosition(self, previousOnPathGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.previousOnPathGeographicMapCellPosition = previousOnPathGeographicMapCellPosition
-    
 
-    def getNextUnvisitedOnPathGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return self.nextUnvisitedOnPathGeographicMapCellPosition
-    
+function getPreviousOnPathGeographicMapCellPosition(this::GeographicMapCellPathHistoryInfo)
+        return this.previousOnPathGeographicMapCellPosition
+end
 
-    def setNextUnvisitedOnPathGeographicMapCellPosition(self, nextUnvisitedOnPathGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.nextUnvisitedOnPathGeographicMapCellPosition = nextUnvisitedOnPathGeographicMapCellPosition
-    
 
-    def getNextOnPathGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return self.nextOnPathGeographicMapCellPosition
-    
+function setPreviousOnPathGeographicMapCellPosition(this::GeographicMapCellPathHistoryInfo, previousOnPathGeographicMapCellPosition)
+        this.previousOnPathGeographicMapCellPosition = previousOnPathGeographicMapCellPosition
+        nothing
+end
 
-    def setNextOnPathGeographicMapCellPosition(self, nextOnPathGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.nextOnPathGeographicMapCellPosition = nextOnPathGeographicMapCellPosition
-    
 
-    def getNextChosenOnPathGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return self.nextChosenOnPathGeographicMapCellPosition
-    
+function getNextUnvisitedOnPathGeographicMapCellPosition(this::GeographicMapCellPathHistoryInfo)
+        return this.nextUnvisitedOnPathGeographicMapCellPosition
+end
 
-    def setNextChosenOnPathGeographicMapCellPosition(self, nextChosenOnPathGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.nextChosenOnPathGeographicMapCellPosition = nextChosenOnPathGeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
 
+function setNextUnvisitedOnPathGeographicMapCellPosition(this::GeographicMapCellPathHistoryInfo, nextUnvisitedOnPathGeographicMapCellPosition)
+        this.nextUnvisitedOnPathGeographicMapCellPosition = nextUnvisitedOnPathGeographicMapCellPosition
+        nothing
+end
+
+
+function getNextOnPathGeographicMapCellPosition(this::GeographicMapCellPathHistoryInfo)
+        return this.nextOnPathGeographicMapCellPosition
+end
+
+
+function setNextOnPathGeographicMapCellPosition(this::GeographicMapCellPathHistoryInfo, nextOnPathGeographicMapCellPosition)
+        this.nextOnPathGeographicMapCellPosition = nextOnPathGeographicMapCellPosition
+        nothing
+end
+
+
+function getNextChosenOnPathGeographicMapCellPosition(this::GeographicMapCellPathHistoryInfo)
+        return this.nextChosenOnPathGeographicMapCellPosition
+end
+
+
+function setNextChosenOnPathGeographicMapCellPosition(this::GeographicMapCellPathHistoryInfo, nextChosenOnPathGeographicMapCellPosition)
+        this.nextChosenOnPathGeographicMapCellPosition = nextChosenOnPathGeographicMapCellPosition
+        nothing
+end
 

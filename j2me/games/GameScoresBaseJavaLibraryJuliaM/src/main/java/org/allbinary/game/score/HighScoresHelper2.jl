@@ -56,21 +56,21 @@ end
 
 function setHighScoresArray(this::HighScoresHelper2, highScoresArrayP)
         AllBinary.setHighScoresArray(this, highScoresArrayP)
-        AllBinary.setSize(this.circularIndexUtil, Int32(Base.length(this.highScoresArrayP)))
+        AllBinary.setSize(this.circularIndexUtil, jArrayLength(this.highScoresArrayP))
         AllBinary.selectHighScores(this)
         nothing
 end
 
 
 function selectHighScores(this::HighScoresHelper2)
-        if Int32(Base.length(this.highScoresArrayP)) == Int32(0)
+        if jArrayLength(this.highScoresArrayP) == Int32(0)
             AllBinary.setSelectedHighScores(this, AllBinary.getInstance(NullHighScoresSingletonFactory))
             return
         end
         AllBinary.next(this.circularIndexUtil)
         local highScores = this.highScoresArrayP[AllBinary.getIndex(this.circularIndexUtil) + 1]
         local index::Int32 = Int32(0)
-        while AllBinary.getTotal(highScores) < Int32(1) && index < Int32(Base.length(this.highScoresArrayP))
+        while AllBinary.getTotal(highScores) < Int32(1) && index < jArrayLength(this.highScoresArrayP)
             highScores = this.highScoresArrayP[AllBinary.next(this.circularIndexUtil) + 1]
             index += Int32(1)
         end

@@ -37,25 +37,22 @@ function initFieldsTouchScreenTypeFactory(this::TouchScreenTypeFactory)
     nothing
 end
 
-function initTouchScreenTypeFactory(this::TouchScreenTypeFactory)
-    initFieldsTouchScreenTypeFactory(this)
-end
-
-function newTouchScreenTypeFactory()
-    this = TouchScreenTypeFactory()
-    initTouchScreenTypeFactory(this)
-    this
-end
-
 
 function getInstance(::Type{TouchScreenTypeFactory})
         return staticGet_instance(TouchScreenTypeFactory)
 end
 
 
-function TouchScreenTypeFactory(this::TouchScreenTypeFactory)
+function initTouchScreenTypeFactory(this::TouchScreenTypeFactory)
+        initFieldsTouchScreenTypeFactory(this)
         local touchScreenFactory = AllBinary.getInstance(TouchScreenFactory)
         AllBinary.setTouch(touchScreenFactory, true)
         nothing
+end
+
+function newTouchScreenTypeFactory()
+    this = TouchScreenTypeFactory()
+    initTouchScreenTypeFactory(this)
+    this
 end
 

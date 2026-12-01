@@ -1,40 +1,45 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.view
 
-from __future__ import annotations
+mutable struct TileLayerPositionIntoViewPositionUtil <: JObject
+    TileLayerPositionIntoViewPositionUtil() = new()
+end
 
 
+function initFieldsTileLayerPositionIntoViewPositionUtil(this::TileLayerPositionIntoViewPositionUtil)
+    nothing
+end
 
-class TileLayerPositionIntoViewPositionUtil:
-    
+function initTileLayerPositionIntoViewPositionUtil(this::TileLayerPositionIntoViewPositionUtil)
+    initFieldsTileLayerPositionIntoViewPositionUtil(this)
+end
 
-    @staticmethod
-    def init(gameCanvasInterface: AllBinaryGameCanvas, viewPosition: TileLayerPositionIntoViewPosition) -> None:
-        from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = gameCanvasInterface.getLayerManager()
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        viewPosition.setTiledLayer(tiledLayer)
-# from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-# from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
+function newTileLayerPositionIntoViewPositionUtil()
+    this = TileLayerPositionIntoViewPositionUtil()
+    initTileLayerPositionIntoViewPositionUtil(this)
+    this
+end
 
+
+function init(::Type{TileLayerPositionIntoViewPositionUtil}, gameCanvasInterface, viewPosition)
+        local geographicMapCompositeInterface = (AllBinary.getLayerManager(gameCanvasInterface))
+        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+        local tiledLayer = AllBinary.getAllBinaryTiledLayer(geographicMapInterface)
+        AllBinary.setTiledLayer(viewPosition, tiledLayer)
+        nothing
+end
 

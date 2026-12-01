@@ -89,7 +89,7 @@ function init(this::GroupFactory, groups, nameArray)
         local name = nothing
         while size < ((groups) % Int32)
             name = stringUtil.EMPTY_STRING
-            if size < Int32(Base.length(nameArray))
+            if size < jArrayLength(nameArray)
                 name = nameArray[size + 1]
             else
                 AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))

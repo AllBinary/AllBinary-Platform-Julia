@@ -1,28 +1,41 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+mutable struct GeographicMapCellPositionBaseFactory <: JObject
+    GeographicMapCellPositionBaseFactory() = new()
+end
 
 
+function initFieldsGeographicMapCellPositionBaseFactory(this::GeographicMapCellPositionBaseFactory)
+    nothing
+end
 
-class GeographicMapCellPositionBaseFactory:
-    
+function initGeographicMapCellPositionBaseFactory(this::GeographicMapCellPositionBaseFactory)
+    initFieldsGeographicMapCellPositionBaseFactory(this)
+end
 
-    # throws Exception
-    def getInstance(self, geographicMapInterface: BasicGeographicMap) -> BasicGeographicMapCellPositionFactory:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        return BasicGeographicMapCellPositionFactory(geographicMapInterface)
+function newGeographicMapCellPositionBaseFactory()
+    this = GeographicMapCellPositionBaseFactory()
+    initGeographicMapCellPositionBaseFactory(this)
+    this
+end
 
+
+function getInstance(this::GeographicMapCellPositionBaseFactory, geographicMapInterface)
+        return newBasicGeographicMapCellPositionFactory(geographicMapInterface)
+end
 

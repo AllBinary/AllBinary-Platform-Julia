@@ -1,69 +1,95 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.geological.resources
 
-from __future__ import annotations
+# extends WaypointInfoHudPaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct GeologicalResourceInfoHudPaintable <: JObject
+    keyvalueDrawString::Any
+    fontHeight::Int32
+    GeologicalResourceInfoHudPaintable() = new()
+end
 
-from org.allbinary.game.layer.waypoint.WaypointInfoHudPaintable import WaypointInfoHudPaintable
+const GeologicalResourceInfoHudPaintable_RESOURCESValue = Ref{Any}(nothing)
+const GeologicalResourceInfoHudPaintable_RESOURCESSet = Ref(false)
+function staticGet_RESOURCES(::Type{GeologicalResourceInfoHudPaintable})
+    if !GeologicalResourceInfoHudPaintable_RESOURCESSet[]
+        GeologicalResourceInfoHudPaintable_RESOURCESSet[] = true
+        GeologicalResourceInfoHudPaintable_RESOURCESValue[] = "Resources: "
+    end
+    GeologicalResourceInfoHudPaintable_RESOURCESValue[]
+end
+function staticSet_RESOURCES(::Type{GeologicalResourceInfoHudPaintable}, value)
+    GeologicalResourceInfoHudPaintable_RESOURCESSet[] = true
+    GeologicalResourceInfoHudPaintable_RESOURCESValue[] = value
+end
 
-
-class GeologicalResourceInfoHudPaintable(WaypointInfoHudPaintable):
-    RESOURCES: str = "Resources: "
-
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.draw.KeyValueDrawCharArray import KeyValueDrawCharArray
-        self.keyvalueDrawString: KeyValueDrawCharArray = None
-        self.fontHeight: int = 0
+function initFieldsGeologicalResourceInfoHudPaintable(this::GeologicalResourceInfoHudPaintable)
+    this.keyvalueDrawString = nothing
+    this.fontHeight = Int32(0)
     
+    this.fontHeight = Int32(0)
+    nothing
+end
 
-    def __init__(self) -> None:
-        from org.allbinary.graphics.draw.KeyValueDrawCharArray import KeyValueDrawCharArray
-        super().__init__()
-        self._init_fields()
-        self.keyvalueDrawString = KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, self.textX)
-    
 
-    def updateMeasurement(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        super().updateMeasurement(graphics)
-        font: Font = graphics.getFont()
-        self.fontHeight = (2 * font.getHeight())
-    
+function initGeologicalResourceInfoHudPaintable(this::GeologicalResourceInfoHudPaintable)
+        initWaypointInfoHudPaintable(this)
+        initFieldsGeologicalResourceInfoHudPaintable(this)
+        this.keyvalueDrawString = newKeyValueDrawCharArray(staticGet_RESOURCES(GeologicalResourceInfoHudPaintable), this.textX)
+        nothing
+end
 
-    def updateSelectionInfo(self) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().updateSelectionInfo()
-        rtsLayer: RTSLayer = self.rtsLayerP
-        list_: BasicArrayList = rtsLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
-        total: int = 0
-        index = list_.size()
-        while (index := index - 1) >= 0:
-            geographicMapCellPosition: GeologicalGeographicMapCellPosition = list_.get(index)
-            total += geographicMapCellPosition.getGeologicalResource().getTotal()
-        self.keyvalueDrawString.update(self.getPrimitiveLongUtil().getCharArray(total), self.getPrimitiveLongUtil().getCurrentTotalDigits())
-    
+function newGeologicalResourceInfoHudPaintable()
+    this = GeologicalResourceInfoHudPaintable()
+    initGeologicalResourceInfoHudPaintable(this)
+    this
+end
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        super().paint(graphics)
-        self.keyvalueDrawString.paint(graphics, (self.y + self.fontHeight))
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.graphics.draw.KeyValueDrawCharArray import KeyValueDrawCharArray
 
+function updateMeasurement(this::GeologicalResourceInfoHudPaintable, graphics)
+        AllBinary.updateMeasurement(this, graphics)
+        local font = AllBinary.getFont(graphics)
+        this.fontHeight = (Int32(2) * AllBinary.getHeight(font))
+        nothing
+end
+
+
+function updateSelectionInfo(this::GeologicalResourceInfoHudPaintable)
+        AllBinary.updateSelectionInfo(this)
+        local rtsLayer = (this.rtsLayerP)
+        local list = AllBinary.getOccupyingGeographicMapCellPositionList(rtsLayer.geographicMapCellPositionAreaBase)
+        local total::Int32 = Int32(0)
+        let
+            local index::Int32 = AllBinary.size(list)
+            while (index -= Int32(1)) >= Int32(0)
+            try
+            local geographicMapCellPosition = (AllBinary.get(list, index))
+            total += AllBinary.getTotal(AllBinary.getGeologicalResource(geographicMapCellPosition))
+            finally
+            end
+            end
+        end
+        AllBinary.update(this.keyvalueDrawString, AllBinary.getCharArray(AllBinary.getPrimitiveLongUtil(this), total), AllBinary.getCurrentTotalDigits(AllBinary.getPrimitiveLongUtil(this)))
+        nothing
+end
+
+
+function paint(this::GeologicalResourceInfoHudPaintable, graphics)
+        AllBinary.paint(this, graphics)
+        AllBinary.paint(this.keyvalueDrawString, graphics, (this.y + this.fontHeight))
+        nothing
+end
 

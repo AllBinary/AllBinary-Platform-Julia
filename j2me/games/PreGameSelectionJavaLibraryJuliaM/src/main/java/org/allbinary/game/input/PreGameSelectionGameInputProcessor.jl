@@ -1,159 +1,182 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+# extends Processor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PreGameSelectionGameInputProcessor <: JObject
+    logUtil::Any
+    gameCanvas::Any
+    preGameSelectorPaintable::Any
+    inputTimeHelper::Any
+    nextGameState::Any
+    playerGameInput::Any
+    lockedIndex::Int32
+    abRunnable::Any
+    PreGameSelectionGameInputProcessor() = new()
+end
 
-from org.allbinary.canvas.Processor import Processor
-from org.allbinary.thread.ABRunnable import ABRunnable
-from org.allbinary.game.input.GameInputProcessorInterface import GameInputProcessorInterface
-from org.allbinary.game.input.PlayerGameInputCompositeInterface import PlayerGameInputCompositeInterface
 
-
-class PreGameSelectionGameInputProcessor(Processor, GameInputProcessorInterface, PlayerGameInputCompositeInterface):
-    class PreGameSelectionRunnable(ABRunnable):
-
-        def _init_fields(self) -> None:
-            self.inputProcessor: PreGameSelectionGameInputProcessor = None
-        
-
-        def __init__(self, inputProcessor: PreGameSelectionGameInputProcessor) -> None:
-            super().__init__()
-            self._init_fields()
-            self.inputProcessor = inputProcessor
-        
-
-        def run(self) -> None:
-            from org.allbinary.game.input.event.GameKeyEventHandler import GameKeyEventHandler
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.string.CommonStrings import CommonStrings
-            from org.allbinary.media.audio.SecondaryPlayerQueueFactory import SecondaryPlayerQueueFactory
-            from org.allbinary.media.audio.SelectSound import SelectSound
-            try:
-                self.setRunning(True)
-                SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance())
-                self.inputProcessor.gameCanvas.setGameState(self.inputProcessor.nextGameState)
-                GameKeyEventHandler.getInstance().removeListener(self.inputProcessor.getPlayerGameInput())
-                self.setRunning(False)
-            except Exception as e:
-                self.setRunning(False)
-                logUtil: LogUtil = LogUtil.getInstance()
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-        from org.allbinary.game.displayable.canvas.PreGameSelectorPaintable import PreGameSelectorPaintable
-        from org.allbinary.game.state.GameState import GameState
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.gameCanvas: AllBinaryGameCanvas = None
-        self.preGameSelectorPaintable: PreGameSelectorPaintable = None
-        self.inputTimeHelper: TimeDelayHelper = TimeDelayHelper(650)
-        self.nextGameState: GameState = None
-        self.playerGameInput: PlayerGameInput = None
-        self.lockedIndex: int = None
-        self.abRunnable: ABRunnable = PreGameSelectionRunnable(self)
+function initFieldsPreGameSelectionGameInputProcessor(this::PreGameSelectionGameInputProcessor)
+    this.logUtil = nothing
+    this.gameCanvas = nothing
+    this.preGameSelectorPaintable = nothing
+    this.inputTimeHelper = nothing
+    this.nextGameState = nothing
+    this.playerGameInput = nothing
+    this.lockedIndex = Int32(0)
+    this.abRunnable = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
     
-
-    def __init__(self, gameCanvas: AllBinaryGameCanvas, preGameSelectorPaintable: PreGameSelectorPaintable, nextGameState: GameState, lockedIndex: int) -> None:
-        from org.allbinary.game.input.GameInputProcessorComposite import GameInputProcessorComposite
-        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-        from org.allbinary.game.displayable.canvas.PreGameSelectorPaintable import PreGameSelectorPaintable
-        from org.allbinary.game.state.GameState import GameState
-        super().__init__()
-        self._init_fields()
-        self.gameCanvas = gameCanvas
-        self.preGameSelectorPaintable = preGameSelectorPaintable
-        self.nextGameState = nextGameState
-        self.playerGameInput = GameInputProcessorComposite("Pre Game Selection", self)
-        self.lockedIndex = lockedIndex
     
-
-    # throws Exception
-    def process(self) -> None:
-        self.getPlayerGameInput().update()
+    this.inputTimeHelper = newTimeDelayHelper(Int32(650))
     
+    
+    
+    this.abRunnable = newPreGameSelectionRunnable(this)
+    nothing
+end
 
-    # throws Exception
-    def onInput(self, list_: BasicArrayList) -> None:
-        from javax.microedition.lcdui.Canvas import Canvas
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil import LockedFeatureNotificationUtil
-        from org.allbinary.logic.system.security.licensing.LockedUtil import LockedUtil
-        from org.allbinary.game.input.event.GameKeyEventUtil import GameKeyEventUtil
-        from org.allbinary.media.audio.SecondaryPlayerQueueFactory import SecondaryPlayerQueueFactory
-        from org.allbinary.media.audio.SelectSound import SelectSound
-        from org.allbinary.thread.ThreadObjectUtil import ThreadObjectUtil
-        size: int = list_.size()
-        for index in range(0, size):
-            anyType: object = list_.get(index)
-            key: int = GameKeyEventUtil.getKey(anyType)
-            if key == Canvas.LEFT or key == Canvas.RIGHT or key == Canvas.UP or key == Canvas.DOWN:
-                if self.inputTimeHelper.isTimeTNT():
-                    SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance())
-                    self.getPreGameSelectorPaintable().getPreGameSelectionForm().processInputKey(key)
+
+function initPreGameSelectionGameInputProcessor(this::PreGameSelectionGameInputProcessor, gameCanvas, preGameSelectorPaintable, nextGameState, lockedIndex)
+        initProcessor(this)
+        initFieldsPreGameSelectionGameInputProcessor(this)
+        this.gameCanvas = gameCanvas
+        this.preGameSelectorPaintable = preGameSelectorPaintable
+        this.nextGameState = nextGameState
+        this.playerGameInput = newGameInputProcessorComposite("Pre Game Selection", this)
+        this.lockedIndex = lockedIndex
+        nothing
+end
+
+function newPreGameSelectionGameInputProcessor(gameCanvas, preGameSelectorPaintable, nextGameState, lockedIndex)
+    this = PreGameSelectionGameInputProcessor()
+    initPreGameSelectionGameInputProcessor(this, gameCanvas, preGameSelectorPaintable, nextGameState, lockedIndex)
+    this
+end
+
+
+function process(this::PreGameSelectionGameInputProcessor)
+        AllBinary.update(AllBinary.getPlayerGameInput(this))
+        nothing
+end
+
+
+function onInput(this::PreGameSelectionGameInputProcessor, list)
+        local size::Int32 = AllBinary.size(list)
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            local anyType = AllBinary.get(list, index)
+            local key::Int32 = AllBinary.getKey(GameKeyEventUtil, anyType)
+            if key == staticGet_LEFT(Canvas) || key == staticGet_RIGHT(Canvas) || key == staticGet_UP(Canvas) || key == staticGet_DOWN(Canvas)
+                if AllBinary.isTimeTNT(this.inputTimeHelper)
+                    AllBinary.add(AllBinary.getInstance(SecondaryPlayerQueueFactory), AllBinary.getInstance(SelectSound))
+                    AllBinary.processInputKey(AllBinary.getPreGameSelectionForm(AllBinary.getPreGameSelectorPaintable(this)), key)
                     break
-            elif key == Canvas.KEY_NUM0:
-                selectedIndex: int = self.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex()
-                if selectedIndex < self.lockedIndex or not LockedUtil.getInstance().isLocked():
-                    if not self.abRunnable.isRunning():
-                        self.abRunnable.setRunning(True)
-                        ThreadObjectUtil.getInstance().processThread(self.abRunnable)
+                end
+            elseif key == staticGet_KEY_NUM0(Canvas)
+                local selectedIndex::Int32 = AllBinary.getSelectedIndex(AllBinary.getPreGameSelectionForm(this.preGameSelectorPaintable))
+                if selectedIndex < this.lockedIndex || !AllBinary.isLocked(AllBinary.getInstance(LockedUtil))
+                    if !AllBinary.isRunning(this.abRunnable)
+                        AllBinary.setRunning(this.abRunnable, true)
+                        AllBinary.processThread(AllBinary.getInstance(ThreadObjectUtil), this.abRunnable)
+                    end
                     break
-                else:
-                    LockedFeatureNotificationUtil.getInstance().fire()
-        list_.clear()
+                else
+                    AllBinary.fire(AllBinary.getInstance(LockedFeatureNotificationUtil))
+                end
+            end
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        AllBinary.clear(list)
+        nothing
+end
+
+
+function getPreGameSelectorPaintable(this::PreGameSelectionGameInputProcessor)
+        return this.preGameSelectorPaintable
+end
+
+
+function processInput(this::PreGameSelectionGameInputProcessor, layerManager)
+        nothing
+        nothing
+end
+
+
+function initInputProcessors(this::PreGameSelectionGameInputProcessor)
+        nothing
+        nothing
+end
+
+
+function getName(this::PreGameSelectionGameInputProcessor)
+        return AllBinary.toString(this)
+end
+
+
+function getPlayerGameInput(this::PreGameSelectionGameInputProcessor)
+        return this.playerGameInput
+end
+
+# extends ABRunnable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PreGameSelectionRunnable <: JObject
+    inputProcessor::Any
+    PreGameSelectionRunnable() = new()
+end
+
+
+function initFieldsPreGameSelectionRunnable(this::PreGameSelectionRunnable)
+    this.inputProcessor = nothing
+        
+    nothing
+end
     
 
-    def getPreGameSelectorPaintable(self) -> PreGameSelectorPaintable:
-        from org.allbinary.game.displayable.canvas.PreGameSelectorPaintable import PreGameSelectorPaintable
-        return self.preGameSelectorPaintable
+function initPreGameSelectionRunnable(this::PreGameSelectionRunnable, inputProcessor)
+        initABRunnable(this)
+        initFieldsPreGameSelectionRunnable(this)
+            this.inputProcessor = inputProcessor
+        nothing
+end
+
+function newPreGameSelectionRunnable(inputProcessor)
+    this = PreGameSelectionRunnable()
+    initPreGameSelectionRunnable(this, inputProcessor)
+    this
+end
     
 
-    # throws Exception
-    def processInput(self, layerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        pass
-    
-
-    def initInputProcessors(self) -> None:
-        pass
-    
-
-    def getName(self) -> str:
-        return str(self)
-    
-
-    def getPlayerGameInput(self) -> PlayerGameInput:
-        return self.playerGameInput
-# from javax.microedition.lcdui.Canvas import Canvas
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil import LockedFeatureNotificationUtil
-# from org.allbinary.logic.system.security.licensing.LockedUtil import LockedUtil
-# from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-# from org.allbinary.game.displayable.canvas.PreGameSelectorPaintable import PreGameSelectorPaintable
-# from org.allbinary.game.input.event.GameKeyEventHandler import GameKeyEventHandler
-# from org.allbinary.game.input.event.GameKeyEventUtil import GameKeyEventUtil
-# from org.allbinary.game.state.GameState import GameState
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.media.audio.SecondaryPlayerQueueFactory import SecondaryPlayerQueueFactory
-# from org.allbinary.media.audio.SelectSound import SelectSound
-# from org.allbinary.thread.ThreadObjectUtil import ThreadObjectUtil
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-
+function run(this::PreGameSelectionRunnable)
+            try
+                AllBinary.setRunning(this, true)
+                AllBinary.add(AllBinary.getInstance(SecondaryPlayerQueueFactory), AllBinary.getInstance(SelectSound))
+                AllBinary.setGameState(this.inputProcessor.gameCanvas, this.inputProcessor.nextGameState)
+                AllBinary.removeListener(AllBinary.getInstance(GameKeyEventHandler), AllBinary.getPlayerGameInput(this.inputProcessor))
+                AllBinary.setRunning(this, false)
+            catch e
+                AllBinary.setRunning(this, false)
+                local logUtil = AllBinary.getInstance(LogUtil)
+                local commonStrings = AllBinary.getInstance(CommonStrings)
+                AllBinary.put(logUtil, commonStrings.EXCEPTION, this, commonStrings.RUN, e)
+            end
+        nothing
+end
 

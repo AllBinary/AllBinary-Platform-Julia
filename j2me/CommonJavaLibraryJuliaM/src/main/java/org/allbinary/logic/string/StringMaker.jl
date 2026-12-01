@@ -112,14 +112,14 @@ end
 
 
 function ensureCapacity(this::StringMaker, minSize)
-        local oldCapacity::Int32 = Int32(Base.length(this.charArray))
+        local oldCapacity::Int32 = jArrayLength(this.charArray)
         if minSize > oldCapacity
             local newCapacity::Int32 = oldCapacity * Int32(3)
             if newCapacity < minSize
                 newCapacity = minSize
             end
             local copy = jNewArray(UInt16, newCapacity, UInt16(0))
-            local min::Int32 = AllBinary.min(this, Int32(Base.length(this.charArray)), newCapacity)
+            local min::Int32 = AllBinary.min(this, jArrayLength(this.charArray), newCapacity)
             jArraycopy(this.charArray, Int32(0), copy, Int32(0), min)
             this.charArray = copy
         end

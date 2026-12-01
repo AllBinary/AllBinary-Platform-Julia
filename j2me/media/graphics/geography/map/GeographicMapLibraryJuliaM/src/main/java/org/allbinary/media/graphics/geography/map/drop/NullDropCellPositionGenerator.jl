@@ -1,38 +1,56 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.drop
 
-from __future__ import annotations
+# extends BaseDropCellPositionGenerator: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct NullDropCellPositionGenerator <: JObject
+    NullDropCellPositionGenerator() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator import BaseDropCellPositionGenerator
+const NullDropCellPositionGenerator_instanceValue = Ref{Any}(nothing)
+const NullDropCellPositionGenerator_instanceSet = Ref(false)
+function staticGet_instance(::Type{NullDropCellPositionGenerator})
+    if !NullDropCellPositionGenerator_instanceSet[]
+        NullDropCellPositionGenerator_instanceSet[] = true
+        NullDropCellPositionGenerator_instanceValue[] = newNullDropCellPositionGenerator()
+    end
+    NullDropCellPositionGenerator_instanceValue[]
+end
+function staticSet_instance(::Type{NullDropCellPositionGenerator}, value)
+    NullDropCellPositionGenerator_instanceSet[] = true
+    NullDropCellPositionGenerator_instanceValue[] = value
+end
+
+function initFieldsNullDropCellPositionGenerator(this::NullDropCellPositionGenerator)
+    nothing
+end
+
+function initNullDropCellPositionGenerator(this::NullDropCellPositionGenerator)
+    initBaseDropCellPositionGenerator(this)
+    initFieldsNullDropCellPositionGenerator(this)
+end
+
+function newNullDropCellPositionGenerator()
+    this = NullDropCellPositionGenerator()
+    initNullDropCellPositionGenerator(this)
+    this
+end
 
 
-class NullDropCellPositionGenerator(BaseDropCellPositionGenerator):
-    instance: NullDropCellPositionGenerator = None
-
-    def __init__(self) -> None:
-        super().__init__()
-    
-
-    @staticmethod
-    def getInstance() -> NullDropCellPositionGenerator:
-        return NullDropCellPositionGenerator.instance
-
-
-def _NullDropCellPositionGenerator_instance() -> object:
-    return NullDropCellPositionGenerator()
-
-lazy_static(NullDropCellPositionGenerator, "instance", _NullDropCellPositionGenerator_instance)
+function getInstance(::Type{NullDropCellPositionGenerator})
+        return staticGet_instance(NullDropCellPositionGenerator)
+end
 

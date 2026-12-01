@@ -1,157 +1,185 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
-from __future__ import annotations
+mutable struct OpenGLUtil <: JObject
+    logUtil::Any
+    commonStrings::Any
+    renderStrings::Any
+    canvasStrings::Any
+    displayInfoSingleton::Any
+    preResourceImageUtil::Any
+    lockObject::Any
+    anyType::Any
+    list::Any
+    runnableList::Any
+    created::Bool
+    surfaceCreatedAndInitialized::Bool
+    OpenGLUtil() = new()
+end
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+const OpenGLUtil_instanceValue = Ref{Any}(nothing)
+const OpenGLUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{OpenGLUtil})
+    if !OpenGLUtil_instanceSet[]
+        OpenGLUtil_instanceSet[] = true
+        OpenGLUtil_instanceValue[] = newOpenGLUtil()
+    end
+    OpenGLUtil_instanceValue[]
+end
+function staticSet_instance(::Type{OpenGLUtil}, value)
+    OpenGLUtil_instanceSet[] = true
+    OpenGLUtil_instanceValue[] = value
+end
+
+function initFieldsOpenGLUtil(this::OpenGLUtil)
+    this.logUtil = nothing
+    this.commonStrings = nothing
+    this.renderStrings = nothing
+    this.canvasStrings = nothing
+    this.displayInfoSingleton = nothing
+    this.preResourceImageUtil = nothing
+    this.lockObject = nothing
+    this.anyType = nothing
+    this.list = nothing
+    this.runnableList = nothing
+    this.created = false
+    this.surfaceCreatedAndInitialized = false
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.commonStrings = AllBinary.getInstance(CommonStrings)
+    this.renderStrings = AllBinary.getInstance(RendererStrings)
+    this.canvasStrings = AllBinary.getInstance(CanvasStrings)
+    this.displayInfoSingleton = AllBinary.getInstance(DisplayInfoSingleton)
+    this.preResourceImageUtil = AllBinary.getInstance(PreResourceImageUtil)
+    this.lockObject = newSynchObject()
+    this.anyType = newSynchObject()
+    this.list = newBasicArrayListD()
+    this.runnableList = newBasicArrayListD()
+    this.created = false
+    this.surfaceCreatedAndInitialized = false
+    nothing
+end
+
+function initOpenGLUtil(this::OpenGLUtil)
+    initFieldsOpenGLUtil(this)
+end
+
+function newOpenGLUtil()
+    this = OpenGLUtil()
+    initOpenGLUtil(this)
+    this
+end
 
 
-class OpenGLUtil:
-    instance: OpenGLUtil = None
-    _lock = threading.RLock()
+function getInstance(::Type{OpenGLUtil})
+        return staticGet_instance(OpenGLUtil)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.graphics.opengles.renderer.RendererStrings import RendererStrings
-        from org.allbinary.image.PreResourceImageUtil import PreResourceImageUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.thread.SynchObject import SynchObject
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.renderStrings: RendererStrings = RendererStrings.getInstance()
-        self.canvasStrings: CanvasStrings = CanvasStrings.getInstance()
-        self.displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
-        self.lockObject: SynchObject = SynchObject()
-        self.anyType: SynchObject = SynchObject()
-        self.list_: BasicArrayList = BasicArrayListD()
-        self.runnableList: BasicArrayList = BasicArrayListD()
-        self.created: bool = False
-        self.surfaceCreatedAndInitialized: bool = False
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+function onSurfaceCreated(this::OpenGLUtil, gl)
+        try
+            if !this.created
+                this.created = true
+                AllBinary.put(PreLogUtil, jstr(AllBinary.getInstance(CommonLabels).START_LABEL) * jstr(AllBinary.toString(AllBinary.getInstance(OpenGLCapabilities))), this, this.renderStrings.ON_SURFACE_CREATED)
+            end
+        catch e
+            AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.renderStrings.ON_SURFACE_CREATED, e)
+        end
+        nothing
+end
 
-    @staticmethod
-    def getInstance() -> OpenGLUtil:
-        return OpenGLUtil.instance
-    
 
-    def onSurfaceCreated(self, gl: GL10) -> None:
-        from org.allbinary.graphics.opengles.OpenGLCapabilities import OpenGLCapabilities
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.string.CommonLabels import CommonLabels
-        try:
-            if not self.created:
-                self.created = True
-                PreLogUtil.put(str(CommonLabels.getInstance().START_LABEL) + str(OpenGLCapabilities.getInstance()), self, self.renderStrings.ON_SURFACE_CREATED)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
-    
+function onSurfaceCreated(this::OpenGLUtil, gl, loadTextures)
+        try
+            AllBinary.load(loadTextures, gl)
+            AllBinary.logError(AllBinary.getInstance(OpenGLLogUtil), gl)
+        catch e
+            AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.renderStrings.ON_SURFACE_CREATED, e)
+        end
+        nothing
+end
 
-    # Java overloaded method: Python keeps the last definition
-    def onSurfaceCreated(self, gl: GL10, loadTextures: LoadTextures) -> None:
-        from org.allbinary.graphics.opengles.OpenGLLogUtil import OpenGLLogUtil
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.device.LoadTextures import LoadTextures
-        try:
-            loadTextures.load(gl)
-            OpenGLLogUtil.getInstance().logError(gl)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
-    
 
-    # throws Exception
-    def onSurfaceChanged(self, gl: GL10, graphics: OpenGLESGraphics) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.device.OpenGLESGraphics import OpenGLESGraphics
-        from org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
-        from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
-        from org.allbinary.image.opengles.OpenGLImageCache import OpenGLImageCache
-        from org.allbinary.image.opengles.OpenGLImageCacheFactory import OpenGLImageCacheFactory
-        if not self.surfaceCreatedAndInitialized:
-            graphics.init()
-            self.surfaceCreatedAndInitialized = True
-        graphics.update()
-        progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()
-        progressCanvas.update(graphics)
-        (OpenGLImageCacheFactory.getInstance()).update(gl)
-        self.processRunnables()
-        self.set(gl)
-    
+function onSurfaceChanged(this::OpenGLUtil, gl, graphics)
+        if !this.surfaceCreatedAndInitialized
+            AllBinary.init(graphics)
+            this.surfaceCreatedAndInitialized = true
+        end
+        AllBinary.update(graphics)
+        local progressCanvas = AllBinary.getInstance(ProgressCanvasFactory)
+        AllBinary.update(progressCanvas, graphics)
+        AllBinary.update(((AllBinary.getInstance(OpenGLImageCacheFactory))), gl)
+        AllBinary.processRunnables(this)
+        AllBinary.set(this, gl)
+        nothing
+end
 
-    def addImage(self, image: Image) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        encapsulateImage: Image = self.preResourceImageUtil.encapsulate(image)
-        if encapsulateImage != image:
-            with self._lock:  # synchronized (self.anyType)
-                self.list_.add(encapsulateImage)
+
+function addImage(this::OpenGLUtil, image)
+        local encapsulateImage = AllBinary.encapsulate(this.preResourceImageUtil, image)
+        if encapsulateImage !== image
+            begin
+                AllBinary.add(this.list, encapsulateImage)
+            end
             return encapsulateImage
+        end
         return image
-    
-
-    def clear(self) -> None:
-        with self._lock:  # synchronized (self.anyType)
-            self.list_.clear()
-    
-
-    def addRunnable(self, runnable: object) -> None:
-        with self._lock:  # synchronized (self.lockObject)
-            if not self.runnableList.contains(runnable):
-                self.runnableList.add(runnable)
-                self.displayInfoSingleton.add(self.canvasStrings.SCALED_IMAGES)
-    
-
-    def processRunnables(self) -> None:
-        with self._lock:  # synchronized (self.lockObject)
-            runnable: object = None
-            size: int = self.runnableList.size()
-            for index in range(0, size):
-                runnable = self.runnableList.get(index)
-                runnable.run()
-            self.runnableList.clear()
-    
-
-    # throws Exception
-    def set(self, gl: GL10) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        size: int = self.list_.size()
-        image: OpenGLESImage = None
-        for index2 in range(0, size):
-            image = self.list_.get(index2)
-            image.set(gl)
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.device.LoadTextures import LoadTextures
-# from org.allbinary.device.OpenGLESGraphics import OpenGLESGraphics
-# from org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
-# from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
-# from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.opengles.renderer.RendererStrings import RendererStrings
-# from org.allbinary.image.PreResourceImageUtil import PreResourceImageUtil
-# from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-# from org.allbinary.image.opengles.OpenGLImageCache import OpenGLImageCache
-# from org.allbinary.image.opengles.OpenGLImageCacheFactory import OpenGLImageCacheFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.thread.SynchObject import SynchObject
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+end
 
 
-def _OpenGLUtil_instance() -> object:
-    return OpenGLUtil()
+function clear(this::OpenGLUtil)
+        begin
+            AllBinary.clear(this.list)
+        end
+        nothing
+end
 
-lazy_static(OpenGLUtil, "instance", _OpenGLUtil_instance)
+
+function addRunnable(this::OpenGLUtil, runnable)
+        begin
+            if !AllBinary.contains(this.runnableList, runnable)
+                AllBinary.add(this.runnableList, runnable)
+                AllBinary.add(this.displayInfoSingleton, this.canvasStrings.SCALED_IMAGES)
+            end
+        end
+        nothing
+end
+
+
+function processRunnables(this::OpenGLUtil)
+        begin
+            local runnable = nothing
+            local size::Int32 = AllBinary.size(this.runnableList)
+            let
+                local index::Int32 = Int32(0)
+                while index < size
+                try
+                runnable = (AllBinary.get(this.runnableList, index))
+                AllBinary.run(runnable)
+                finally
+                    index += Int32(1)
+                end
+                end
+            end
+            AllBinary.clear(this.runnableList)
+        end
+        nothing
+end
+
+
+function set(this::OpenGLUtil, gl)
+        local size::Int32 = AllBinary.size(this.list)
+        local image = nothing
+        let
+            local index2::Int32 = Int32(0)
+            while index2 < size
+            try
+            image = (AllBinary.get(this.list, index2))
+            AllBinary.set(image, gl)
+            finally
+                index2 += Int32(1)
+            end
+            end
+        end
+        nothing
+end
 

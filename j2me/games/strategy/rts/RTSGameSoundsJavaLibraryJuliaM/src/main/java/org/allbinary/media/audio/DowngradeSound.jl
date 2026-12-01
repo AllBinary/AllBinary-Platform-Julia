@@ -1,41 +1,56 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+# extends CompositeSound: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct DowngradeSound <: JObject
+    DowngradeSound() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.audio.CompositeSound import CompositeSound
+const DowngradeSound_soundInterfaceValue = Ref{Any}(nothing)
+const DowngradeSound_soundInterfaceSet = Ref(false)
+function staticGet_soundInterface(::Type{DowngradeSound})
+    if !DowngradeSound_soundInterfaceSet[]
+        DowngradeSound_soundInterfaceSet[] = true
+        DowngradeSound_soundInterfaceValue[] = newDowngradeSound()
+    end
+    DowngradeSound_soundInterfaceValue[]
+end
+function staticSet_soundInterface(::Type{DowngradeSound}, value)
+    DowngradeSound_soundInterfaceSet[] = true
+    DowngradeSound_soundInterfaceValue[] = value
+end
+
+function initFieldsDowngradeSound(this::DowngradeSound)
+    nothing
+end
 
 
-class DowngradeSound(CompositeSound):
-    soundInterface: Sound = None
-    
+function initDowngradeSound(this::DowngradeSound)
+        initCompositeSound(this, "resource:/wav/downgrade.wav")
+        nothing
+end
 
-    def __init__(self) -> None:
-        super().__init__("resource:/wav/downgrade.wav")
-    
-
-    @staticmethod
-    def getInstance() -> Sound:
-        from org.allbinary.media.audio.Sound import Sound
-        return DowngradeSound.soundInterface
-# from org.allbinary.media.audio.Sound import Sound
+function newDowngradeSound()
+    this = DowngradeSound()
+    initDowngradeSound(this)
+    this
+end
 
 
-def _DowngradeSound_soundInterface() -> object:
-    from org.allbinary.media.audio.Sound import Sound
-    return DowngradeSound()
-
-lazy_static(DowngradeSound, "soundInterface", _DowngradeSound_soundInterface)
+function getInstance(::Type{DowngradeSound})
+        return staticGet_soundInterface(DowngradeSound)
+end
 

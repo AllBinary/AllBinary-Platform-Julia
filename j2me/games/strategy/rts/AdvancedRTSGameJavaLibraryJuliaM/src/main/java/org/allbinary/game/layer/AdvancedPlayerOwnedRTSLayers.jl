@@ -1,174 +1,213 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends PlayerOwnedRTSLayers: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct AdvancedPlayerOwnedRTSLayers <: JObject
+    unitsList::Any
+    waypointsList::Any
+    buildingList::Any
+    baseList::Any
+    garrisonList::Any
+    houseList::Any
+    labList::Any
+    factoryList::Any
+    AdvancedPlayerOwnedRTSLayers() = new()
+end
 
-from org.allbinary.game.layer.PlayerOwnedRTSLayers import PlayerOwnedRTSLayers
+
+function initFieldsAdvancedPlayerOwnedRTSLayers(this::AdvancedPlayerOwnedRTSLayers)
+    this.unitsList = nothing
+    this.waypointsList = nothing
+    this.buildingList = nothing
+    this.baseList = nothing
+    this.garrisonList = nothing
+    this.houseList = nothing
+    this.labList = nothing
+    this.factoryList = nothing
+    this.unitsList = newBasicArrayListD()
+    this.waypointsList = newBasicArrayListD()
+    this.buildingList = newBasicArrayListD()
+    this.baseList = newBasicArrayListD()
+    this.garrisonList = newBasicArrayListD()
+    this.houseList = newBasicArrayListD()
+    this.labList = newBasicArrayListD()
+    this.factoryList = newBasicArrayListD()
+    nothing
+end
+
+function initAdvancedPlayerOwnedRTSLayers(this::AdvancedPlayerOwnedRTSLayers)
+    initPlayerOwnedRTSLayers(this)
+    initFieldsAdvancedPlayerOwnedRTSLayers(this)
+end
+
+function newAdvancedPlayerOwnedRTSLayers()
+    this = AdvancedPlayerOwnedRTSLayers()
+    initAdvancedPlayerOwnedRTSLayers(this)
+    this
+end
 
 
-class AdvancedPlayerOwnedRTSLayers(PlayerOwnedRTSLayers):
+function addUnit(this::AdvancedPlayerOwnedRTSLayers, rtsLayer)
+        AllBinary.add(this.unitsList, rtsLayer)
+        AllBinary.add(this.rtsLayerList, rtsLayer)
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.unitsList: BasicArrayList = BasicArrayListD()
-        self.waypointsList: BasicArrayList = BasicArrayListD()
-        self.buildingList: BasicArrayList = BasicArrayListD()
-        self.baseList: BasicArrayList = BasicArrayListD()
-        self.garrisonList: BasicArrayList = BasicArrayListD()
-        self.houseList: BasicArrayList = BasicArrayListD()
-        self.labList: BasicArrayList = BasicArrayListD()
-        self.factoryList: BasicArrayList = BasicArrayListD()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+function addWaypoint(this::AdvancedPlayerOwnedRTSLayers, rtsLayer)
+        AllBinary.add(this.waypointsList, rtsLayer)
+        AllBinary.add(this.rtsLayerList, rtsLayer)
+        nothing
+end
 
-    def addUnit(self, rtsLayer: RTSLayer) -> None:
-        self.unitsList.add(rtsLayer)
-        self.rtsLayerList.add(rtsLayer)
-    
 
-    def addWaypoint(self, rtsLayer: RTSLayer) -> None:
-        self.waypointsList.add(rtsLayer)
-        self.rtsLayerList.add(rtsLayer)
-    
+function addBase(this::AdvancedPlayerOwnedRTSLayers, rtsLayer)
+        AllBinary.add(this.baseList, rtsLayer)
+        AllBinary.add(this.buildingList, rtsLayer)
+        AllBinary.add(this.rtsLayerList, rtsLayer)
+        nothing
+end
 
-    def addBase(self, rtsLayer: RTSLayer) -> None:
-        self.baseList.add(rtsLayer)
-        self.buildingList.add(rtsLayer)
-        self.rtsLayerList.add(rtsLayer)
-    
 
-    def addGarrison(self, rtsLayer: RTSLayer) -> None:
-        self.garrisonList.add(rtsLayer)
-        self.buildingList.add(rtsLayer)
-        self.rtsLayerList.add(rtsLayer)
-    
+function addGarrison(this::AdvancedPlayerOwnedRTSLayers, rtsLayer)
+        AllBinary.add(this.garrisonList, rtsLayer)
+        AllBinary.add(this.buildingList, rtsLayer)
+        AllBinary.add(this.rtsLayerList, rtsLayer)
+        nothing
+end
 
-    def addHouse(self, rtsLayer: RTSLayer) -> None:
-        self.houseList.add(rtsLayer)
-        self.buildingList.add(rtsLayer)
-        self.rtsLayerList.add(rtsLayer)
-    
 
-    def addLab(self, rtsLayer: RTSLayer) -> None:
-        self.labList.add(rtsLayer)
-        self.buildingList.add(rtsLayer)
-        self.rtsLayerList.add(rtsLayer)
-    
+function addHouse(this::AdvancedPlayerOwnedRTSLayers, rtsLayer)
+        AllBinary.add(this.houseList, rtsLayer)
+        AllBinary.add(this.buildingList, rtsLayer)
+        AllBinary.add(this.rtsLayerList, rtsLayer)
+        nothing
+end
 
-    def addFactory(self, rtsLayer: RTSLayer) -> None:
-        self.factoryList.add(rtsLayer)
-        self.buildingList.add(rtsLayer)
-        self.rtsLayerList.add(rtsLayer)
-    
 
-    def removeUnit(self, gameLayer: AllBinaryGameLayer) -> None:
-        self.unitsList.remove(gameLayer)
-        self.rtsLayerList.remove(gameLayer)
-    
+function addLab(this::AdvancedPlayerOwnedRTSLayers, rtsLayer)
+        AllBinary.add(this.labList, rtsLayer)
+        AllBinary.add(this.buildingList, rtsLayer)
+        AllBinary.add(this.rtsLayerList, rtsLayer)
+        nothing
+end
 
-    def removeWaypoint(self, gameLayer: AllBinaryGameLayer) -> None:
-        self.waypointsList.remove(gameLayer)
-        self.rtsLayerList.remove(gameLayer)
-    
 
-    def getUnitsList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.unitsList
-    
+function addFactory(this::AdvancedPlayerOwnedRTSLayers, rtsLayer)
+        AllBinary.add(this.factoryList, rtsLayer)
+        AllBinary.add(this.buildingList, rtsLayer)
+        AllBinary.add(this.rtsLayerList, rtsLayer)
+        nothing
+end
 
-    def getWaypointsList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.waypointsList
-    
 
-    def getBaseList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.baseList
-    
+function removeUnit(this::AdvancedPlayerOwnedRTSLayers, gameLayer)
+        AllBinary.remove(this.unitsList, gameLayer)
+        AllBinary.remove(this.rtsLayerList, gameLayer)
+        nothing
+end
 
-    def getGarrisonList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.garrisonList
-    
 
-    def getHouseList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.houseList
-    
+function removeWaypoint(this::AdvancedPlayerOwnedRTSLayers, gameLayer)
+        AllBinary.remove(this.waypointsList, gameLayer)
+        AllBinary.remove(this.rtsLayerList, gameLayer)
+        nothing
+end
 
-    def getLabList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.labList
-    
 
-    def getFactoryList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.factoryList
-    
+function getUnitsList(this::AdvancedPlayerOwnedRTSLayers)
+        return this.unitsList
+end
 
-    def getTotalBuildings(self) -> int:
-        return self.baseList.size() + self.garrisonList.size() + self.houseList.size() + self.labList.size() + self.factoryList.size()
-    
 
-    def removeBuilding(self, layerInterface: AllBinaryGameLayer) -> None:
-        self.buildingList.add(layerInterface)
-        if self.getBaseList().remove(layerInterface):
-            self.rtsLayerList.remove(layerInterface)
-        elif self.getFactoryList().remove(layerInterface):
-            self.rtsLayerList.remove(layerInterface)
-        elif self.getGarrisonList().remove(layerInterface):
-            self.rtsLayerList.remove(layerInterface)
-        elif self.getLabList().remove(layerInterface):
-            self.rtsLayerList.remove(layerInterface)
-        elif self.getHouseList().remove(layerInterface):
-            self.rtsLayerList.remove(layerInterface)
-    
+function getWaypointsList(this::AdvancedPlayerOwnedRTSLayers)
+        return this.waypointsList
+end
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(str(super()))
-        stringBuffer.append(" Bases: ")
-        stringBuffer.appendint(self.getBaseList().size())
-        stringBuffer.append(" Factory: ")
-        stringBuffer.appendint(self.getFactoryList().size())
-        stringBuffer.append(" Garrison: ")
-        stringBuffer.appendint(self.getGarrisonList().size())
-        stringBuffer.append(" Labs: ")
-        stringBuffer.appendint(self.getLabList().size())
-        stringBuffer.append(" Houses: ")
-        stringBuffer.appendint(self.getHouseList().size())
-        stringBuffer.append(" Waypoints: ")
-        stringBuffer.appendint(self.getWaypointsList().size())
-        stringBuffer.append(" Units: ")
-        stringBuffer.appendint(self.getUnitsList().size())
-        return str(stringBuffer)
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+function getBaseList(this::AdvancedPlayerOwnedRTSLayers)
+        return this.baseList
+end
 
-    def getBuildingList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.buildingList
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
 
+function getGarrisonList(this::AdvancedPlayerOwnedRTSLayers)
+        return this.garrisonList
+end
+
+
+function getHouseList(this::AdvancedPlayerOwnedRTSLayers)
+        return this.houseList
+end
+
+
+function getLabList(this::AdvancedPlayerOwnedRTSLayers)
+        return this.labList
+end
+
+
+function getFactoryList(this::AdvancedPlayerOwnedRTSLayers)
+        return this.factoryList
+end
+
+
+function getTotalBuildings(this::AdvancedPlayerOwnedRTSLayers)
+        return AllBinary.size(this.baseList) + AllBinary.size(this.garrisonList) + AllBinary.size(this.houseList) + AllBinary.size(this.labList) + AllBinary.size(this.factoryList)
+end
+
+
+function removeBuilding(this::AdvancedPlayerOwnedRTSLayers, layerInterface)
+        AllBinary.add(this.buildingList, layerInterface)
+        if AllBinary.remove(AllBinary.getBaseList(this), layerInterface)
+            AllBinary.remove(this.rtsLayerList, layerInterface)
+        elseif AllBinary.remove(AllBinary.getFactoryList(this), layerInterface)
+            AllBinary.remove(this.rtsLayerList, layerInterface)
+        elseif AllBinary.remove(AllBinary.getGarrisonList(this), layerInterface)
+            AllBinary.remove(this.rtsLayerList, layerInterface)
+        elseif AllBinary.remove(AllBinary.getLabList(this), layerInterface)
+            AllBinary.remove(this.rtsLayerList, layerInterface)
+        elseif AllBinary.remove(AllBinary.getHouseList(this), layerInterface)
+            AllBinary.remove(this.rtsLayerList, layerInterface)
+        end
+        nothing
+end
+
+
+function toString(this::AdvancedPlayerOwnedRTSLayers)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.toString(this))
+        AllBinary.append(stringBuffer, " Bases: ")
+        AllBinary.appendint(stringBuffer, AllBinary.size(AllBinary.getBaseList(this)))
+        AllBinary.append(stringBuffer, " Factory: ")
+        AllBinary.appendint(stringBuffer, AllBinary.size(AllBinary.getFactoryList(this)))
+        AllBinary.append(stringBuffer, " Garrison: ")
+        AllBinary.appendint(stringBuffer, AllBinary.size(AllBinary.getGarrisonList(this)))
+        AllBinary.append(stringBuffer, " Labs: ")
+        AllBinary.appendint(stringBuffer, AllBinary.size(AllBinary.getLabList(this)))
+        AllBinary.append(stringBuffer, " Houses: ")
+        AllBinary.appendint(stringBuffer, AllBinary.size(AllBinary.getHouseList(this)))
+        AllBinary.append(stringBuffer, " Waypoints: ")
+        AllBinary.appendint(stringBuffer, AllBinary.size(AllBinary.getWaypointsList(this)))
+        AllBinary.append(stringBuffer, " Units: ")
+        AllBinary.appendint(stringBuffer, AllBinary.size(AllBinary.getUnitsList(this)))
+        return AllBinary.toString(stringBuffer)
+end
+
+
+function getBuildingList(this::AdvancedPlayerOwnedRTSLayers)
+        return this.buildingList
+end
 

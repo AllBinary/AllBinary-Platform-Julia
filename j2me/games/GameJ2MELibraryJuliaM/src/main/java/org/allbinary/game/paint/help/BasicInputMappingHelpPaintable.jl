@@ -51,7 +51,7 @@ function update(this::BasicInputMappingHelpPaintable, selectedGameKey, selectedI
         local gameKeyMapping = AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))
         local EQUAL = " = "
         local stringMaker = newStringMaker()
-        local size::Int32 = Int32(Base.length(this.gameInputMappingArray))
+        local size::Int32 = jArrayLength(this.gameInputMappingArray)
         local keyInfo = jNewArray(Any, size, nothing)
         local gameInputMapping = nothing
         local gameKey = nothing

@@ -1,50 +1,61 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.capital.event
 
-from __future__ import annotations
+# extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct CapitalEvent <: JObject
+    value::Int32
+    CapitalEvent() = new()
+end
 
-from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+
+function initFieldsCapitalEvent(this::CapitalEvent)
+    this.value = Int32(0)
+    this.value = Int32(0)
+    nothing
+end
 
 
-class CapitalEvent(AllBinaryEventObject):
+function initCapitalEvent(this::CapitalEvent, anyType)
+        initAllBinaryEventObject(this, anyType)
+        initFieldsCapitalEvent(this)
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        self.value: int = 0
-    
+function newCapitalEvent(anyType)
+    this = CapitalEvent()
+    initCapitalEvent(this, anyType)
+    this
+end
 
-    def __init__(self, anyType: object) -> None:
-        super().__init__(anyType)
-        self._init_fields()
-    
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append("CapitalEvent: Value: \n")
-        stringBuffer.appendint(self.getValue())
-        return str(stringBuffer)
+function toString(this::CapitalEvent)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, "CapitalEvent: Value: \n")
+        AllBinary.appendint(stringBuffer, AllBinary.getValue(this))
+        return AllBinary.toString(stringBuffer)
+end
 
-    def __str__(self) -> str:
-        return self.toString()
-    
 
-    def getValue(self) -> int:
-        return self.value
-    
+function getValue(this::CapitalEvent)
+        return this.value
+end
 
-    def setValue(self, value: int) -> None:
-        self.value = value
-# from org.allbinary.logic.string.StringMaker import StringMaker
 
+function setValue(this::CapitalEvent, value)
+        this.value = value
+        nothing
+end
 

@@ -116,7 +116,7 @@ end
 
 function setImageArray(this::ImageArrayBaseRotationAnimation, imageArray)
         this.imageArray = imageArray
-        this.totalFrames = Int32(Base.length(imageArray))
+        this.totalFrames = jArrayLength(imageArray)
         this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, this.totalFrames)
         nothing
 end
@@ -130,7 +130,7 @@ end
 
 function close(this::ImageArrayBaseRotationAnimation)
         local disposalUtil = AllBinary.getInstance(DisposalUtil)
-        local size2::Int32 = Int32(Base.length(this.imageArray))
+        local size2::Int32 = jArrayLength(this.imageArray)
         let
             local index::Int32 = Int32(0)
             while index < size2
@@ -141,7 +141,7 @@ function close(this::ImageArrayBaseRotationAnimation)
             end
             end
         end
-        local size::Int32 = Int32(Base.length(this.originalImageArray))
+        local size::Int32 = jArrayLength(this.originalImageArray)
         let
             index = Int32(0)
             while index < size
@@ -159,7 +159,7 @@ end
 
 function finalize(this::ImageArrayBaseRotationAnimation)
         local disposalUtil = AllBinary.getInstance(DisposalUtil)
-        local size2::Int32 = Int32(Base.length(this.imageArray))
+        local size2::Int32 = jArrayLength(this.imageArray)
         let
             local index::Int32 = Int32(0)
             while index < size2
@@ -170,7 +170,7 @@ function finalize(this::ImageArrayBaseRotationAnimation)
             end
             end
         end
-        local size::Int32 = Int32(Base.length(this.originalImageArray))
+        local size::Int32 = jArrayLength(this.originalImageArray)
         let
             index = Int32(0)
             while index < size

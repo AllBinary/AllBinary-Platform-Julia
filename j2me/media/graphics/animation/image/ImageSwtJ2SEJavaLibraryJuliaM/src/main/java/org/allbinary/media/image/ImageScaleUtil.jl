@@ -1,94 +1,109 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+mutable struct ImageScaleUtil <: JObject
+    logUtil::Any
+    commonStrings::Any
+    imageCopyUtil::Any
+    gameFeatureFactory::Any
+    features::Any
+    NO_COPY::Any
+    ImageScaleUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const ImageScaleUtil_instanceValue = Ref{Any}(nothing)
+const ImageScaleUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{ImageScaleUtil})
+    if !ImageScaleUtil_instanceSet[]
+        ImageScaleUtil_instanceSet[] = true
+        ImageScaleUtil_instanceValue[] = newImageScaleUtil()
+    end
+    ImageScaleUtil_instanceValue[]
+end
+function staticSet_instance(::Type{ImageScaleUtil}, value)
+    ImageScaleUtil_instanceSet[] = true
+    ImageScaleUtil_instanceValue[] = value
+end
+
+function initFieldsImageScaleUtil(this::ImageScaleUtil)
+    this.logUtil = nothing
+    this.commonStrings = nothing
+    this.imageCopyUtil = nothing
+    this.gameFeatureFactory = nothing
+    this.features = nothing
+    this.NO_COPY = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.commonStrings = AllBinary.getInstance(CommonStrings)
+    this.imageCopyUtil = AllBinary.getInstance(ImageCopyUtil)
+    this.gameFeatureFactory = AllBinary.getInstance(GameFeatureFactory)
+    this.features = AllBinary.getInstance(Features)
+    this.NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored"
+    nothing
+end
 
 
-class ImageScaleUtil:
-    instance: ImageScaleUtil = None
+function getInstance(::Type{ImageScaleUtil})
+        return staticGet_instance(ImageScaleUtil)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.imageCopyUtil: ImageCopyUtil = ImageCopyUtil.getInstance()
-        self.gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()
-        self.features: Features = Features.getInstance()
-        self.NO_COPY: str = "SWT should not copy images after initial loading as the alpha is not honored"
-    
 
-    @staticmethod
-    def getInstance() -> ImageScaleUtil:
-        return ImageScaleUtil.instance
-    
+function initImageScaleUtil(this::ImageScaleUtil)
+        initFieldsImageScaleUtil(this)
+        nothing
+        nothing
+end
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+function newImageScaleUtil()
+    this = ImageScaleUtil()
+    initImageScaleUtil(this)
+    this
+end
 
-    # throws Exception
-    def createImage2(self, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float, scaleDenominatorX: float, scaleNominatorY: float, scaleDenominatorY: float, cached: bool) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.image.ImageCache import ImageCache
-        return self.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, True)
-    
 
-    # throws Exception
-    def createImage3(self, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float, scaleDenominatorX: float, scaleNominatorY: float, scaleDenominatorY: float, cached: bool, mutable: bool) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.image.ImageCache import ImageCache
-        if not self.features.isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION):
-            self.logUtil.putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
+function createImage2(this::ImageScaleUtil, imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached)
+        return AllBinary.createImage3(this, imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
+end
+
+
+function createImage3(this::ImageScaleUtil, imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable_)
+        if !AllBinary.isFeature(this.features, this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)
+            AllBinary.putF(this.logUtil, this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return originalImage
-        width: int = originalImage.getWidth()
-        height: int = originalImage.getHeight()
-        scaleX: float = scaleNominatorX / scaleDenominatorX
-        scaleY: float = scaleNominatorY / scaleDenominatorY
-        scaledImage: Image = self.imageCopyUtil.createImageWH(originalImage, int((scaleX * float(width))), int((scaleY * float(height))), mutable)
+        end
+        local width::Int32 = AllBinary.getWidth(originalImage)
+        local height::Int32 = AllBinary.getHeight(originalImage)
+        local scaleX::Float32 = scaleNominatorX / scaleDenominatorX
+        local scaleY::Float32 = scaleNominatorY / scaleDenominatorY
+        local scaledImage = AllBinary.createImageWH(this.imageCopyUtil, originalImage, (jToInt32((scaleX * Float32(width))) % Int32), (jToInt32((scaleY * Float32(height))) % Int32), mutable_)
         return scaledImage
-    
-
-    # throws Exception
-    def scale2(self, originalImage: Image, originalImageArray: list[Image], ximageToShowArray: list[Image], unused: int, scaleX: float, scaleY: float, maxScaleX: float, maxScaleY: float) -> None:
-        from javax.microedition.lcdui.Image import Image
-        self.scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, True)
-    
-
-    # throws Exception
-    def scale(self, originalImage: Image, originalImageArray: list[Image], ximageToShowArray: list[Image], unused: int, scaleX: float, scaleY: float, maxScaleX: float, maxScaleY: float, mutable: bool) -> None:
-        from javax.microedition.lcdui.Image import Image
-        width: int = originalImage.getWidth()
-        height: int = originalImage.getHeight()
-        scaledImage: Image = self.imageCopyUtil.createImageWH(originalImage, int((scaleX * float(width))), int((scaleY * float(height))), mutable)
-        originalImageArray[0] = scaledImage
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-# from org.allbinary.image.ImageCache import ImageCache
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
+end
 
 
-def _ImageScaleUtil_instance() -> object:
-    return ImageScaleUtil()
+function scale2(this::ImageScaleUtil, originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY)
+        AllBinary.scale(this, originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, true)
+        nothing
+end
 
-lazy_static(ImageScaleUtil, "instance", _ImageScaleUtil_instance)
+
+function scale(this::ImageScaleUtil, originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, mutable_)
+        local width::Int32 = AllBinary.getWidth(originalImage)
+        local height::Int32 = AllBinary.getHeight(originalImage)
+        local scaledImage = AllBinary.createImageWH(this.imageCopyUtil, originalImage, (jToInt32((scaleX * Float32(width))) % Int32), (jToInt32((scaleY * Float32(height))) % Int32), mutable_)
+        originalImageArray[Int32(0) + 1] = scaledImage
+        nothing
+end
 

@@ -1,206 +1,212 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.building
 
-from __future__ import annotations
+# extends SelectionHudPaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct BuildingInfoHudPaintable <: JObject
+    logUtil::Any
+    HEALTH::Any
+    productivityHud::Any
+    efficiencyHud::Any
+    healthHud::Any
+    maxHealthHud::Any
+    rtsLayer::Any
+    currentHealth::Int32
+    BuildingInfoHudPaintable() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.ag.layer.hud.basic.NumberStringHud import NumberStringHud
-from org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
+const BuildingInfoHudPaintable_instanceValue = Ref{Any}(nothing)
+const BuildingInfoHudPaintable_instanceSet = Ref(false)
+function staticGet_instance(::Type{BuildingInfoHudPaintable})
+    if !BuildingInfoHudPaintable_instanceSet[]
+        BuildingInfoHudPaintable_instanceSet[] = true
+        BuildingInfoHudPaintable_instanceValue[] = newBuildingInfoHudPaintable()
+    end
+    BuildingInfoHudPaintable_instanceValue[]
+end
+function staticSet_instance(::Type{BuildingInfoHudPaintable}, value)
+    BuildingInfoHudPaintable_instanceSet[] = true
+    BuildingInfoHudPaintable_instanceValue[] = value
+end
+
+function initFieldsBuildingInfoHudPaintable(this::BuildingInfoHudPaintable)
+    this.logUtil = nothing
+    this.HEALTH = nothing
+    this.productivityHud = nothing
+    this.efficiencyHud = nothing
+    this.healthHud = nothing
+    this.maxHealthHud = nothing
+    this.rtsLayer = nothing
+    this.currentHealth = Int32(0)
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.HEALTH = "Health:"
+    
+    
+    
+    
+    this.rtsLayer = staticGet_NULL_PATH_FINDING_LAYER(NullPathFindingLayer)
+    this.currentHealth = Int32(0)
+    nothing
+end
 
 
-class BuildingInfoHudPaintable(SelectionHudPaintable):
-    instance: BuildingInfoHudPaintable = None
+function getInstance(::Type{BuildingInfoHudPaintable})
+        return staticGet_instance(BuildingInfoHudPaintable)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.HEALTH: str = "Health:"
-        self.productivityHud: NumberStringHud = None
-        self.efficiencyHud: NumberStringHud = None
-        self.healthHud: NumberStringHud = None
-        self.maxHealthHud: NumberStringHud = None
-        self.rtsLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-        self.currentHealth: int = 0
+
+function initBuildingInfoHudPaintable(this::BuildingInfoHudPaintable)
+        initSelectionHudPaintable(this)
+        initFieldsBuildingInfoHudPaintable(this)
+        local numberStringHudFactory = AllBinary.getInstance(NumberStringHudFactory)
+        local productivityHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
+        local efficiencyHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
+        local healthHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
+        local maxHealthHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
+        try
+            local basicHudFactory = AllBinary.getInstance(BasicHudFactory)
+            local basicColor = AllBinary.getBasicColorP(this)
+            local textX::Int32 = this.textX
+            local y::Int32 = this.y
+            productivityHud = newBuildingNumberHud("Productivity:", Int32(999), basicHudFactory, basicColor, textX, y, Int32(1), Int32(0), true)
+            efficiencyHud = newBuildingNumberHud("Efficiency:", Int32(999), basicHudFactory, basicColor, textX, y, Int32(2), Int32(0), false)
+            healthHud = newBuildingNumberHud(this.HEALTH, Int32(99999), basicHudFactory, basicColor, textX, y, Int32(3), Int32(0), true)
+            maxHealthHud = newBuildingNumberHud("/ ", Int32(99999), basicHudFactory, basicColor, textX, y, Int32(3), jLength(this.HEALTH) + Int32(1), false)
+        catch e
+            local commonStrings = AllBinary.getInstance(CommonStrings)
+            AllBinary.put(this.logUtil, commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
+        end
+        this.productivityHud = productivityHud
+        this.efficiencyHud = efficiencyHud
+        this.healthHud = healthHud
+        this.maxHealthHud = maxHealthHud
+        nothing
+end
+
+function newBuildingInfoHudPaintable()
+    this = BuildingInfoHudPaintable()
+    initBuildingInfoHudPaintable(this)
+    this
+end
+
+
+function updateMeasurement(this::BuildingInfoHudPaintable, graphics)
+        local font = AllBinary.getFont(graphics)
+        local totalLength::Int32 = jLength(this.HEALTH) + AllBinary.getTotalDigits(AllBinary.getInstance(MathUtil), this.currentHealth)
+        AllBinary.setX(this.maxHealthHud, this.textX + AllBinary.defaultStringWidth(MyFontProcessor, font, totalLength))
+        this.myFontProcessor = AllBinary.getInstance(MyFontProcessor)
+        nothing
+end
+
+
+function setBasicColorP(this::BuildingInfoHudPaintable, basicColor)
+        AllBinary.setBasicColorP(this, basicColor)
+        AllBinary.setBasicColorP(this.productivityHud, basicColor)
+        AllBinary.setBasicColorP(this.efficiencyHud, basicColor)
+        AllBinary.setBasicColorP(this.healthHud, basicColor)
+        AllBinary.setBasicColorP(this.maxHealthHud, basicColor)
+        nothing
+end
+
+
+function paint(this::BuildingInfoHudPaintable, graphics)
+        AllBinary.paint(this, graphics)
+        AllBinary.process(this.myFontProcessor, graphics)
+        AllBinary.paint(this.productivityHud, graphics)
+        AllBinary.paint(this.efficiencyHud, graphics)
+        AllBinary.paint(this.healthHud, graphics)
+        AllBinary.paint(this.maxHealthHud, graphics)
+        AllBinary.paintXY(AllBinary.getAnimationInterface(this), graphics, this.imageX, this.y)
+        nothing
+end
+
+
+function updateSelectionInfo(this::BuildingInfoHudPaintable)
+        local buildingLayer = (this.rtsLayer)
+        AllBinary.setName(this, AllBinary.getName(buildingLayer))
+        AllBinary.setAnimationInterface(this, AllBinary.getVerticleBuildAnimationInterface(buildingLayer))
+        AllBinary.set(this.productivityHud, AllBinary.getProductivity(buildingLayer))
+        AllBinary.set(this.efficiencyHud, AllBinary.getEfficiency(buildingLayer) ÷ Int32(100))
+        this.currentHealth = AllBinary.getHealth(AllBinary.getHealthInterface(buildingLayer))
+        AllBinary.set(this.healthHud, this.currentHealth)
+        this.myFontProcessor = this.updateMyFontProcessor
+        AllBinary.set(this.maxHealthHud, AllBinary.getMaxHealth(AllBinary.getHealthInterface(buildingLayer)))
+        nothing
+end
+
+
+function setRtsLayer(this::BuildingInfoHudPaintable, rtsLayer)
+        this.rtsLayer = rtsLayer
+        nothing
+end
+
+# extends NumberStringHud: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct BuildingNumberHud <: JObject
+    baseTextX::Int32
+    baseY::Int32
+    row::Int32
+    prefixLength::Int32
+    positionBeforeMeasurement::Bool
+    BuildingNumberHud() = new()
+end
+
+
+function initFieldsBuildingNumberHud(this::BuildingNumberHud)
+    this.baseTextX = Int32(0)
+    this.baseY = Int32(0)
+    this.row = Int32(0)
+    this.prefixLength = Int32(0)
+    this.positionBeforeMeasurement = false
+        
+        
+        
+        
+        
+    nothing
+end
     
 
-    @staticmethod
-    def getInstance() -> BuildingInfoHudPaintable:
-        return BuildingInfoHudPaintable.instance
+function initBuildingNumberHud(this::BuildingNumberHud, label, maximum, basicHudFactory, basicColor, baseTextX, baseY, row, prefixLength, positionBeforeMeasurement)
+            initSelectionHudPaintable(this, label, maximum, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, Int32(0), basicColor)
+            initFieldsBuildingNumberHud(this)
+            this.baseTextX = baseTextX
+            this.baseY = baseY
+            this.row = row
+            this.prefixLength = prefixLength
+            this.positionBeforeMeasurement = positionBeforeMeasurement
+        nothing
+end
+
+function newBuildingNumberHud(label, maximum, basicHudFactory, basicColor, baseTextX, baseY, row, prefixLength, positionBeforeMeasurement)
+    this = BuildingNumberHud()
+    initBuildingNumberHud(this, label, maximum, basicHudFactory, basicColor, baseTextX, baseY, row, prefixLength, positionBeforeMeasurement)
+    this
+end
     
 
-    def __init__(self) -> None:
-        from org.allbinary.game.layer.building.HEALTH import HEALTH
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory import NumberStringHudFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.game.graphics.hud.BasicHudFactory import BasicHudFactory
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        super().__init__()
-        self._init_fields()
-        numberStringHudFactory: NumberStringHudFactory = NumberStringHudFactory.getInstance()
-        productivityHud: NumberStringHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
-        efficiencyHud: NumberStringHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
-        healthHud: NumberStringHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
-        maxHealthHud: NumberStringHud = numberStringHudFactory.NULL_NUMBER_STRING_HUD
-        try:
-            index: int = 0
-            basicHudFactory: BasicHudFactory = BasicHudFactory.getInstance()
-            basicColor: BasicColor = self.getBasicColorP()
-            textX: int = self.textX
-            y: int = self.y
-            firstIndex: int = index
-            class ProductivityNumberStringHud(NumberStringHud):
-                
-
-                def __init__(self) -> None:
-                    super().__init__("Productivity:", 999, self.basicHudFactory.ABSOLUTE, self.basicHudFactory.HORIZONTAL, 0, self.basicColor)
-                
-
-                def updateMeasurement(self, graphics: Graphics) -> None:
-                    from javax.microedition.lcdui.Font import Font
-                    from javax.microedition.lcdui.Graphics import Graphics
-                    font: Font = graphics.getFont()
-                    self.updateMaxWidth = self.textX
-                    self.updateMaxHeight = self.y + ((self.firstIndex + 1) * font.getHeight())
-                    super().updateMeasurement(graphics)
-            productivityHud = ProductivityNumberStringHud()
-            index += 1
-            secondIndex: int = index
-            class EfficiencyNumberStringHud(NumberStringHud):
-                
-
-                def __init__(self) -> None:
-                    super().__init__("Efficiency:", 999, self.basicHudFactory.ABSOLUTE, self.basicHudFactory.HORIZONTAL, 0, self.basicColor)
-                
-
-                def updateMeasurement(self, graphics: Graphics) -> None:
-                    from javax.microedition.lcdui.Font import Font
-                    from javax.microedition.lcdui.Graphics import Graphics
-                    super().updateMeasurement(graphics)
-                    font: Font = graphics.getFont()
-                    self.updateMaxWidth = self.textX
-                    self.updateMaxHeight = self.y + ((self.secondIndex + 1) * font.getHeight())
-            efficiencyHud = EfficiencyNumberStringHud()
-            index += 1
-            HEALTH: str = self.HEALTH
-            thirdIndex: int = index
-            class HealthNumberStringHud(NumberStringHud):
-                
-
-                def __init__(self) -> None:
-                    super().__init__(self.HEALTH, 99999, self.basicHudFactory.ABSOLUTE, self.basicHudFactory.HORIZONTAL, 0, self.basicColor)
-                
-
-                def updateMeasurement(self, graphics: Graphics) -> None:
-                    from javax.microedition.lcdui.Font import Font
-                    from javax.microedition.lcdui.Graphics import Graphics
-                    font: Font = graphics.getFont()
-                    self.updateMaxWidth = self.textX
-                    self.updateMaxHeight = self.y + ((self.thirdIndex + 1) * font.getHeight())
-                    super().updateMeasurement(graphics)
-            totalLength: int = len(HEALTH) + 1
-            healthHud = HealthNumberStringHud()
-            fourthIndex: int = index
-            class MaxHealthNumberStringHud(NumberStringHud):
-                
-
-                def __init__(self) -> None:
-                    super().__init__("/ ", 99999, self.basicHudFactory.ABSOLUTE, self.basicHudFactory.HORIZONTAL, 0, self.basicColor)
-                
-
-                def updateMeasurement(self, graphics: Graphics) -> None:
-                    from javax.microedition.lcdui.Font import Font
-                    from javax.microedition.lcdui.Graphics import Graphics
-                    super().updateMeasurement(graphics)
-                    font: Font = graphics.getFont()
-                    self.updateMaxWidth = self.textX + (self.totalLength * font.getHeight())
-                    self.updateMaxHeight = self.y + ((self.fourthIndex + 1) * font.getHeight())
-            maxHealthHud = MaxHealthNumberStringHud()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
-        self.productivityHud = productivityHud
-        self.efficiencyHud = efficiencyHud
-        self.healthHud = healthHud
-        self.maxHealthHud = maxHealthHud
-    
-
-    def updateMeasurement(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        from org.allbinary.logic.math.MathUtil import MathUtil
-        font: Font = graphics.getFont()
-        totalLength: int = len(self.HEALTH) + MathUtil.getInstance().getTotalDigits(self.currentHealth)
-        self.maxHealthHud.setX(self.textX + MyFontProcessor.defaultStringWidth(font, totalLength))
-        self.myFontProcessor = MyFontProcessor.getInstance()
-    
-
-    def setBasicColorP(self, basicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        super().setBasicColorP(basicColor)
-        self.productivityHud.setBasicColorP(basicColor)
-        self.efficiencyHud.setBasicColorP(basicColor)
-        self.healthHud.setBasicColorP(basicColor)
-        self.maxHealthHud.setBasicColorP(basicColor)
-    
-
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        super().paint(graphics)
-        self.myFontProcessor.process(graphics)
-        self.productivityHud.paint(graphics)
-        self.efficiencyHud.paint(graphics)
-        self.healthHud.paint(graphics)
-        self.maxHealthHud.paint(graphics)
-        self.getAnimationInterface().paintXY(graphics, self.imageX, self.y)
-    
-
-    def updateSelectionInfo(self) -> None:
-        buildingLayer: BuildingLayer = self.rtsLayer
-        self.setName(buildingLayer.getName())
-        self.setAnimationInterface(buildingLayer.getVerticleBuildAnimationInterface())
-        self.productivityHud.set(buildingLayer.getProductivity())
-        self.efficiencyHud.set(buildingLayer.getEfficiency() / 100)
-        self.currentHealth = buildingLayer.getHealthInterface().getHealth()
-        self.healthHud.set(self.currentHealth)
-        self.myFontProcessor = self.updateMyFontProcessor
-        self.maxHealthHud.set(buildingLayer.getHealthInterface().getMaxHealth())
-    
-
-    def setRtsLayer(self, rtsLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        self.rtsLayer = rtsLayer
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory import NumberStringHudFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.game.graphics.hud.BasicHudFactory import BasicHudFactory
-# from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-# from org.allbinary.logic.math.MathUtil import MathUtil
-
-
-def _BuildingInfoHudPaintable_instance() -> object:
-    return BuildingInfoHudPaintable()
-
-lazy_static(BuildingInfoHudPaintable, "instance", _BuildingInfoHudPaintable_instance)
+function updateMeasurement(this::BuildingNumberHud, graphics)
+            if !this.positionBeforeMeasurement
+                AllBinary.updateMeasurement(this, graphics)
+            end
+            local font = AllBinary.getFont(graphics)
+            this.updateMaxWidth = this.baseTextX + this.prefixLength * AllBinary.getHeight(font)
+            this.updateMaxHeight = this.baseY + this.row * AllBinary.getHeight(font)
+            if this.positionBeforeMeasurement
+                AllBinary.updateMeasurement(this, graphics)
+            end
+        nothing
+end
 

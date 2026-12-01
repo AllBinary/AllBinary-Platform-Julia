@@ -1,198 +1,233 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+mutable struct RTSLayerUtil <: JObject
+    logUtil::Any
+    groupCommonFactory::Any
+    MAX_RELOAD_TIME::Int64
+    RTSLayerUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const RTSLayerUtil_instanceValue = Ref{Any}(nothing)
+const RTSLayerUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{RTSLayerUtil})
+    if !RTSLayerUtil_instanceSet[]
+        RTSLayerUtil_instanceSet[] = true
+        RTSLayerUtil_instanceValue[] = newRTSLayerUtil()
+    end
+    RTSLayerUtil_instanceValue[]
+end
+function staticSet_instance(::Type{RTSLayerUtil}, value)
+    RTSLayerUtil_instanceSet[] = true
+    RTSLayerUtil_instanceValue[] = value
+end
+
+function initFieldsRTSLayerUtil(this::RTSLayerUtil)
+    this.logUtil = nothing
+    this.groupCommonFactory = nothing
+    this.MAX_RELOAD_TIME = Int64(0)
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.groupCommonFactory = AllBinary.getInstance(GroupCommonFactory)
+    this.MAX_RELOAD_TIME = ((staticGet_MAX_VALUE(Integer)) % Int64) ÷ Int64(100000)
+    nothing
+end
+
+function initRTSLayerUtil(this::RTSLayerUtil)
+    initFieldsRTSLayerUtil(this)
+end
+
+function newRTSLayerUtil()
+    this = RTSLayerUtil()
+    initRTSLayerUtil(this)
+    this
+end
 
 
-class RTSLayerUtil:
-    instance: RTSLayerUtil = None
+function getInstance(::Type{RTSLayerUtil})
+        return staticGet_instance(RTSLayerUtil)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.identification.GroupCommonFactory import GroupCommonFactory
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.groupCommonFactory: GroupCommonFactory = GroupCommonFactory.getInstance()
-        self.MAX_RELOAD_TIME: int = int(int(2147483647) / 100000)
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> RTSLayerUtil:
-        return RTSLayerUtil.instance
-    
-
-    def createWeaponProperties(self, weaponProperties: WeaponProperties, currentLevel: int, lastLevel: int) -> WeaponProperties:
-        from org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
-        reloadTime: int = weaponProperties.getReloadTime()
-        if lastLevel > currentLevel:
-            reloadTime = reloadTime + 50
-        elif lastLevel < currentLevel:
-            reloadTime = reloadTime - 50
-        newWeaponProperties: WeaponProperties = WeaponProperties(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), weaponProperties.getDamage() / lastLevel * currentLevel, weaponProperties.getDissipation())
+function createWeaponProperties(this::RTSLayerUtil, weaponProperties, currentLevel, lastLevel)
+        local reloadTime::Int64 = AllBinary.getReloadTime(weaponProperties)
+        if lastLevel > currentLevel
+            reloadTime = reloadTime + Int64(50)
+        elseif lastLevel < currentLevel
+            reloadTime = reloadTime - Int64(50)
+        end
+        local newWeaponProperties = newWeaponProperties(reloadTime, AllBinary.getTargetingTime(weaponProperties), AllBinary.getUnscaled(AllBinary.getSpeed(weaponProperties)), AllBinary.getDamage(weaponProperties) ÷ lastLevel * currentLevel, AllBinary.getDissipation(weaponProperties))
         return newWeaponProperties
-    
+end
 
-    def downgrade(self, rtsLayer: RTSLayer) -> None:
-        from org.allbinary.game.part.PartInterface import PartInterface
-        from org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
-        rtsLayer.setLevel(rtsLayer.getLevel() - 1)
-        partInterfaceArray: list[PartInterface] = rtsLayer.getPartInterfaceArray()
-        size: int = len(partInterfaceArray)
-        partInterface: BasicWeaponPart = None
-        index = size
-        while (index := index - 1) >= 0:
-            partInterface = partInterfaceArray[index]
-            partInterface.setWeaponProperties(self.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() + 1))
-        rtsLayer.select()
-    
 
-    def upgrade(self, rtsLayer: RTSLayer) -> None:
-        from org.allbinary.game.part.PartInterface import PartInterface
-        from org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
-        rtsLayer.setLevel(rtsLayer.getLevel() + 1)
-        partInterfaceArray: list[PartInterface] = rtsLayer.getPartInterfaceArray()
-        size: int = len(partInterfaceArray)
-        partInterface: BasicWeaponPart = None
-        index = size
-        while (index := index - 1) >= 0:
-            partInterface = partInterfaceArray[index]
-            partInterface.setWeaponProperties(self.createWeaponProperties(partInterface.getWeaponProperties(), rtsLayer.getLevel(), rtsLayer.getLevel() - 1))
-        rtsLayer.select()
-    
+function downgrade(this::RTSLayerUtil, rtsLayer)
+        AllBinary.setLevel(rtsLayer, AllBinary.getLevel(rtsLayer) - Int32(1))
+        local partInterfaceArray = AllBinary.getPartInterfaceArray(rtsLayer)
+        local size::Int32 = jArrayLength(partInterfaceArray)
+        local partInterface = nothing
+        let
+            local index::Int32 = size
+            while (index -= Int32(1)) >= Int32(0)
+            try
+            partInterface = (partInterfaceArray[index + 1])
+            AllBinary.setWeaponProperties(partInterface, AllBinary.createWeaponProperties(this, AllBinary.getWeaponProperties(partInterface), AllBinary.getLevel(rtsLayer), AllBinary.getLevel(rtsLayer) + Int32(1)))
+            finally
+            end
+            end
+        end
+        AllBinary.select(rtsLayer)
+        nothing
+end
 
-    def getCostExponential(self, cost: int) -> int:
-        return (int((cost * cost * cost) / (cost * 1000)))
-    
 
-    def getWeaponPropertiesCost(self, weaponProperties: WeaponProperties) -> int:
-        from org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
-        cost: int = (weaponProperties.getDamage() + weaponProperties.getRange() + ((self.MAX_RELOAD_TIME / weaponProperties.getReloadTime()) >> 1))
-        cost = self.getCostExponential(cost)
-        return cost
-    
+function upgrade(this::RTSLayerUtil, rtsLayer)
+        AllBinary.setLevel(rtsLayer, AllBinary.getLevel(rtsLayer) + Int32(1))
+        local partInterfaceArray = AllBinary.getPartInterfaceArray(rtsLayer)
+        local size::Int32 = jArrayLength(partInterfaceArray)
+        local partInterface = nothing
+        let
+            local index::Int32 = size
+            while (index -= Int32(1)) >= Int32(0)
+            try
+            partInterface = (partInterfaceArray[index + 1])
+            AllBinary.setWeaponProperties(partInterface, AllBinary.createWeaponProperties(this, AllBinary.getWeaponProperties(partInterface), AllBinary.getLevel(rtsLayer), AllBinary.getLevel(rtsLayer) - Int32(1)))
+            finally
+            end
+            end
+        end
+        AllBinary.select(rtsLayer)
+        nothing
+end
 
-    def getCost(self, rtsLayer: RTSLayer) -> int:
-        from org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
-        from org.allbinary.game.part.PartInterface import PartInterface
-        from org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
-        total: int = 0
-        partInterfaceArray: list[PartInterface] = rtsLayer.getPartInterfaceArray()
-        size: int = len(partInterfaceArray)
-        partInterface: BasicWeaponPart = None
-        weaponProperties: WeaponProperties = None
-        for index in range(size - 1, 0 - 1, -1):
-            partInterface = partInterfaceArray[index]
-            weaponProperties = partInterface.getWeaponProperties()
-            total += self.getWeaponPropertiesCost(weaponProperties)
+
+function getCostExponential(this::RTSLayerUtil, cost)
+        return ((cost * cost * cost) ÷ (cost * Int64(1000)))
+end
+
+
+function getWeaponPropertiesCost(this::RTSLayerUtil, weaponProperties)
+        local cost::Int64 = (AllBinary.getDamage(weaponProperties) + AllBinary.getRange(weaponProperties) + ((this.MAX_RELOAD_TIME ÷ AllBinary.getReloadTime(weaponProperties)) >> Int32(1)))
+        cost = AllBinary.getCostExponential(this, cost)
+        return ((cost) % Int32)
+end
+
+
+function getCost(this::RTSLayerUtil, rtsLayer)
+        local total::Int32 = Int32(0)
+        local partInterfaceArray = AllBinary.getPartInterfaceArray(rtsLayer)
+        local size::Int32 = jArrayLength(partInterfaceArray)
+        local partInterface = nothing
+        local weaponProperties = nothing
+        let
+            local index::Int32 = size - Int32(1)
+            while index >= Int32(0)
+            try
+            partInterface = (partInterfaceArray[index + 1])
+            weaponProperties = AllBinary.getWeaponProperties(partInterface)
+            total += AllBinary.getWeaponPropertiesCost(this, weaponProperties)
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
         return total
-    
+end
 
-    def getDowngradeCost(self, rtsLayer: RTSLayer) -> int:
-        from org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
-        from org.allbinary.game.part.PartInterface import PartInterface
-        from org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        partInterfaceArray: list[PartInterface] = rtsLayer.getPartInterfaceArray()
-        size: int = len(partInterfaceArray)
-        downgradeCost: int = 0
-        partInterface: BasicWeaponPart = None
-        weaponProperties: WeaponProperties = None
-        downgradeWeaponCost: int = 0
-        currentWeaponCost: int = 0
-        for index in range(size - 1, 0 - 1, -1):
-            partInterface = partInterfaceArray[index]
-            weaponProperties = partInterface.getWeaponProperties()
-            downgradeWeaponCost = self.getWeaponPropertiesCost(self.createWeaponProperties(weaponProperties, rtsLayer.getLevel() - 1, rtsLayer.getLevel()))
-            currentWeaponCost = self.getWeaponPropertiesCost(weaponProperties)
+
+function getDowngradeCost(this::RTSLayerUtil, rtsLayer)
+        local partInterfaceArray = AllBinary.getPartInterfaceArray(rtsLayer)
+        local size::Int32 = jArrayLength(partInterfaceArray)
+        local downgradeCost::Int32 = Int32(0)
+        local partInterface = nothing
+        local weaponProperties = nothing
+        local downgradeWeaponCost::Int32 = Int32(0)
+        local currentWeaponCost::Int32 = Int32(0)
+        let
+            local index::Int32 = size - Int32(1)
+            while index >= Int32(0)
+            try
+            partInterface = (partInterfaceArray[index + 1])
+            weaponProperties = AllBinary.getWeaponProperties(partInterface)
+            downgradeWeaponCost = AllBinary.getWeaponPropertiesCost(this, AllBinary.createWeaponProperties(this, weaponProperties, AllBinary.getLevel(rtsLayer) - Int32(1), AllBinary.getLevel(rtsLayer)))
+            currentWeaponCost = AllBinary.getWeaponPropertiesCost(this, weaponProperties)
             downgradeCost += (currentWeaponCost - downgradeWeaponCost)
-        downgradeCost = int(downgradeCost * 9 / 10)
-        self.logUtil.putF(str(StringMaker().append("Total Cost: ").appendint(downgradeCost)), self, "getDowngradeCost")
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        downgradeCost = downgradeCost * Int32(9) ÷ Int32(10)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Total Cost: "), downgradeCost)), this, "getDowngradeCost")
         return downgradeCost
-    
+end
 
-    def getUpgradeCost(self, rtsLayer: RTSLayer) -> int:
-        from org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
-        from org.allbinary.game.part.PartInterface import PartInterface
-        from org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        upgradeCost: int = 0
-        partInterfaceArray: list[PartInterface] = rtsLayer.getPartInterfaceArray()
-        size: int = len(partInterfaceArray)
-        partInterface: BasicWeaponPart = None
-        weaponProperties: WeaponProperties = None
-        upgradedWeaponCost: int = 0
-        currentWeaponCost: int = 0
-        for index in range(size - 1, 0 - 1, -1):
-            partInterface = partInterfaceArray[index]
-            weaponProperties = partInterface.getWeaponProperties()
-            upgradedWeaponCost = self.getWeaponPropertiesCost(self.createWeaponProperties(weaponProperties, rtsLayer.getLevel() + 1, rtsLayer.getLevel()))
-            currentWeaponCost = self.getWeaponPropertiesCost(weaponProperties)
+
+function getUpgradeCost(this::RTSLayerUtil, rtsLayer)
+        local upgradeCost::Int32 = Int32(0)
+        local partInterfaceArray = AllBinary.getPartInterfaceArray(rtsLayer)
+        local size::Int32 = jArrayLength(partInterfaceArray)
+        local partInterface = nothing
+        local weaponProperties = nothing
+        local upgradedWeaponCost::Int32 = Int32(0)
+        local currentWeaponCost::Int32 = Int32(0)
+        let
+            local index::Int32 = size - Int32(1)
+            while index >= Int32(0)
+            try
+            partInterface = (partInterfaceArray[index + 1])
+            weaponProperties = AllBinary.getWeaponProperties(partInterface)
+            upgradedWeaponCost = AllBinary.getWeaponPropertiesCost(this, AllBinary.createWeaponProperties(this, weaponProperties, AllBinary.getLevel(rtsLayer) + Int32(1), AllBinary.getLevel(rtsLayer)))
+            currentWeaponCost = AllBinary.getWeaponPropertiesCost(this, weaponProperties)
             upgradeCost += (upgradedWeaponCost - currentWeaponCost)
-        self.logUtil.putF(str(StringMaker().append("Total Cost: ").appendint(upgradeCost)), self, "getUpgradeCost")
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Total Cost: "), upgradeCost)), this, "getUpgradeCost")
         return upgradeCost
-    
+end
 
-    # throws Exception
-    def destroyAndClear(self, list_: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        rtsLayer: RTSLayer = None
-        for index in range(list_.size() - 1, 0 - 1, -1):
-            rtsLayer = list_.get(index)
-            rtsLayer.setDestroyed(True)
-        list_.clear()
-    
 
-    def createFakeRTSLayerHashtable(self, baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap) -> ABHashtable[object, object]:
-        from org.allbinary.game.layer.FakeLayerManager import FakeLayerManager
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.direction.DirectionFactory import DirectionFactory
-        from org.allbinary.game.GameInfo import GameInfo
-        from org.allbinary.game.identification.BasicGroupFactory import BasicGroupFactory
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap import BaseRaceTrackGeographicMap
-        from org.allbinary.util.ABHashtable import ABHashtable
-        hashtable: ABHashtable[object, object] = StdUtil.getInstance().createHashtable()
-        layerManager: FakeLayerManager = FakeLayerManager(GameInfo.NONE)
-        layerManager.setGeographicMapInterface([baseRaceTrackGeographicMap])
-        hashtable.put(AllBinaryGameLayerManager.ID, layerManager)
-        hashtable.put(DirectionFactory.getInstance().NAME, DirectionFactory.getInstance().LEFT)
-        hashtable.put(self.groupCommonFactory.ID, BasicGroupFactory.getInstance().NONE_ARRAY)
+function destroyAndClear(this::RTSLayerUtil, list)
+        local rtsLayer = nothing
+        let
+            local index::Int32 = AllBinary.size(list) - Int32(1)
+            while index >= Int32(0)
+            try
+            rtsLayer = (AllBinary.get(list, index))
+            AllBinary.setDestroyed(rtsLayer, true)
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        AllBinary.clear(list)
+        nothing
+end
+
+
+function createFakeRTSLayerHashtable(this::RTSLayerUtil, baseRaceTrackGeographicMap)
+        local hashtable = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
+        local layerManager = newFakeLayerManager(staticGet_NONE(GameInfo))
+        AllBinary.setGeographicMapInterface(layerManager, Any[baseRaceTrackGeographicMap])
+        AllBinary.put(hashtable, staticGet_ID(AllBinaryGameLayerManager), layerManager)
+        AllBinary.put(hashtable, AllBinary.getInstance(DirectionFactory).NAME, AllBinary.getInstance(DirectionFactory).LEFT)
+        AllBinary.put(hashtable, this.groupCommonFactory.ID, AllBinary.getInstance(BasicGroupFactory).NONE_ARRAY)
         return hashtable
-# from org.allbinary.game.identification.GroupCommonFactory import GroupCommonFactory
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.direction.DirectionFactory import DirectionFactory
-# from org.allbinary.game.GameInfo import GameInfo
-# from org.allbinary.game.combat.weapon.WeaponProperties import WeaponProperties
-# from org.allbinary.game.identification.BasicGroupFactory import BasicGroupFactory
-# from org.allbinary.game.part.PartInterface import PartInterface
-# from org.allbinary.game.part.weapon.BasicWeaponPart import BasicWeaponPart
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap import BaseRaceTrackGeographicMap
-# from org.allbinary.util.ABHashtable import ABHashtable
-
-
-def _RTSLayerUtil_instance() -> object:
-    return RTSLayerUtil()
-
-lazy_static(RTSLayerUtil, "instance", _RTSLayerUtil_instance)
+end
 

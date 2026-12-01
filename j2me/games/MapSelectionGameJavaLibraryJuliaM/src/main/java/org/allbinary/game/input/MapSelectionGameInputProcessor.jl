@@ -1,157 +1,180 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+# extends Processor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct MapSelectionGameInputProcessor <: JObject
+    logUtil::Any
+    gameCanvas::Any
+    raceTrackGeographicMapInterfaceFactoryInterface::Any
+    preGameSelectorPaintable::Any
+    inputTimeHelper::Any
+    playerGameInput::Any
+    lockedIndex::Int32
+    abRunnable::Any
+    MapSelectionGameInputProcessor() = new()
+end
 
-from org.allbinary.canvas.Processor import Processor
-from org.allbinary.thread.ABRunnable import ABRunnable
-from org.allbinary.game.input.GameInputProcessorInterface import GameInputProcessorInterface
-from org.allbinary.game.input.PlayerGameInputCompositeInterface import PlayerGameInputCompositeInterface
 
-
-class MapSelectionGameInputProcessor(Processor, GameInputProcessorInterface, PlayerGameInputCompositeInterface):
-    class MapSelectionRunnable(ABRunnable):
-
-        def _init_fields(self) -> None:
-            self.inputProcessor: MapSelectionGameInputProcessor = None
-        
-
-        def __init__(self, inputProcessor: MapSelectionGameInputProcessor) -> None:
-            super().__init__()
-            self._init_fields()
-            self.inputProcessor = inputProcessor
-        
-
-        def run(self) -> None:
-            from org.allbinary.game.input.event.GameKeyEventHandler import GameKeyEventHandler
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.string.CommonStrings import CommonStrings
-            from org.allbinary.media.audio.SecondaryPlayerQueueFactory import SecondaryPlayerQueueFactory
-            from org.allbinary.media.audio.SelectSound import SelectSound
-            try:
-                self.setRunning(True)
-                SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance())
-                track: int = self.inputProcessor.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex() + 1
-                wave: int = self.inputProcessor.raceTrackGeographicMapInterfaceFactoryInterface.getFirstWaveWithTrack(track)
-                self.inputProcessor.gameCanvas.getLayerManager().getGameInfo().setCurrentLevel(wave)
-                self.inputProcessor.gameCanvas.buildGameInit(False)
-                GameKeyEventHandler.getInstance().removeListener(self.inputProcessor.getPlayerGameInput())
-                self.setRunning(False)
-            except Exception as e:
-                self.setRunning(False)
-                logUtil: LogUtil = LogUtil.getInstance()
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-        from org.allbinary.game.displayable.canvas.PreGameSelectorPaintable import PreGameSelectorPaintable
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.media.graphics.geography.map.racetrack.MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface import MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.gameCanvas: AllBinaryGameCanvas = None
-        self.raceTrackGeographicMapInterfaceFactoryInterface: MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface = None
-        self.preGameSelectorPaintable: PreGameSelectorPaintable = None
-        self.inputTimeHelper: TimeDelayHelper = TimeDelayHelper(650)
-        self.playerGameInput: PlayerGameInput = None
-        self.lockedIndex: int = None
-        self.abRunnable: ABRunnable = MapSelectionRunnable(self)
+function initFieldsMapSelectionGameInputProcessor(this::MapSelectionGameInputProcessor)
+    this.logUtil = nothing
+    this.gameCanvas = nothing
+    this.raceTrackGeographicMapInterfaceFactoryInterface = nothing
+    this.preGameSelectorPaintable = nothing
+    this.inputTimeHelper = nothing
+    this.playerGameInput = nothing
+    this.lockedIndex = Int32(0)
+    this.abRunnable = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
     
-
-    def __init__(self, gameCanvas: AllBinaryGameCanvas, raceTrackGeographicMapInterfaceFactoryInterface: MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable: PreGameSelectorPaintable, lockedIndex: int) -> None:
-        from org.allbinary.game.input.GameInputProcessorComposite import GameInputProcessorComposite
-        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-        from org.allbinary.game.displayable.canvas.PreGameSelectorPaintable import PreGameSelectorPaintable
-        from org.allbinary.media.graphics.geography.map.racetrack.MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface import MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface
-        super().__init__()
-        self._init_fields()
-        self.gameCanvas = gameCanvas
-        self.raceTrackGeographicMapInterfaceFactoryInterface = raceTrackGeographicMapInterfaceFactoryInterface
-        self.preGameSelectorPaintable = mapSelectorPaintable
-        self.playerGameInput = GameInputProcessorComposite("Map Selection", self)
-        self.lockedIndex = lockedIndex
     
-
-    # throws Exception
-    def process(self) -> None:
-        self.getPlayerGameInput().update()
     
+    this.inputTimeHelper = newTimeDelayHelper(Int32(650))
+    
+    
+    this.abRunnable = newMapSelectionRunnable(this)
+    nothing
+end
 
-    # throws Exception
-    def onInput(self, list_: BasicArrayList) -> None:
-        from javax.microedition.lcdui.Canvas import Canvas
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil import LockedFeatureNotificationUtil
-        from org.allbinary.logic.system.security.licensing.LockedUtil import LockedUtil
-        from org.allbinary.game.input.event.GameKeyEventUtil import GameKeyEventUtil
-        from org.allbinary.media.audio.SecondaryPlayerQueueFactory import SecondaryPlayerQueueFactory
-        from org.allbinary.media.audio.SelectSound import SelectSound
-        from org.allbinary.thread.ThreadObjectUtil import ThreadObjectUtil
-        size: int = list_.size()
-        for index in range(0, size):
-            anyType: object = list_.get(index)
-            key: int = GameKeyEventUtil.getKey(anyType)
-            if key == Canvas.LEFT or key == Canvas.RIGHT or key == Canvas.UP or key == Canvas.DOWN:
-                if self.inputTimeHelper.isTimeTNT():
-                    SecondaryPlayerQueueFactory.getInstance().add(SelectSound.getInstance())
-                    self.preGameSelectorPaintable.getPreGameSelectionForm().processInputKey(key)
+
+function initMapSelectionGameInputProcessor(this::MapSelectionGameInputProcessor, gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex)
+        initProcessor(this)
+        initFieldsMapSelectionGameInputProcessor(this)
+        this.gameCanvas = gameCanvas
+        this.raceTrackGeographicMapInterfaceFactoryInterface = raceTrackGeographicMapInterfaceFactoryInterface
+        this.preGameSelectorPaintable = mapSelectorPaintable
+        this.playerGameInput = newGameInputProcessorComposite("Map Selection", this)
+        this.lockedIndex = lockedIndex
+        nothing
+end
+
+function newMapSelectionGameInputProcessor(gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex)
+    this = MapSelectionGameInputProcessor()
+    initMapSelectionGameInputProcessor(this, gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex)
+    this
+end
+
+
+function process(this::MapSelectionGameInputProcessor)
+        AllBinary.update(AllBinary.getPlayerGameInput(this))
+        nothing
+end
+
+
+function onInput(this::MapSelectionGameInputProcessor, list)
+        local size::Int32 = AllBinary.size(list)
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            local anyType = AllBinary.get(list, index)
+            local key::Int32 = AllBinary.getKey(GameKeyEventUtil, anyType)
+            if key == staticGet_LEFT(Canvas) || key == staticGet_RIGHT(Canvas) || key == staticGet_UP(Canvas) || key == staticGet_DOWN(Canvas)
+                if AllBinary.isTimeTNT(this.inputTimeHelper)
+                    AllBinary.add(AllBinary.getInstance(SecondaryPlayerQueueFactory), AllBinary.getInstance(SelectSound))
+                    AllBinary.processInputKey(AllBinary.getPreGameSelectionForm(this.preGameSelectorPaintable), key)
                     break
-            elif key == Canvas.KEY_NUM0:
-                selectedIndex: int = self.preGameSelectorPaintable.getPreGameSelectionForm().getSelectedIndex()
-                if selectedIndex < self.lockedIndex or not LockedUtil.getInstance().isLocked():
-                    if not self.abRunnable.isRunning():
-                        self.abRunnable.setRunning(True)
-                        ThreadObjectUtil.getInstance().processThread(self.abRunnable)
+                end
+            elseif key == staticGet_KEY_NUM0(Canvas)
+                local selectedIndex::Int32 = AllBinary.getSelectedIndex(AllBinary.getPreGameSelectionForm(this.preGameSelectorPaintable))
+                if selectedIndex < this.lockedIndex || !AllBinary.isLocked(AllBinary.getInstance(LockedUtil))
+                    if !AllBinary.isRunning(this.abRunnable)
+                        AllBinary.setRunning(this.abRunnable, true)
+                        AllBinary.processThread(AllBinary.getInstance(ThreadObjectUtil), this.abRunnable)
+                    end
                     break
-                else:
-                    LockedFeatureNotificationUtil.getInstance().fire()
-            list_.clear()
+                else
+                    AllBinary.fire(AllBinary.getInstance(LockedFeatureNotificationUtil))
+                end
+            end
+            AllBinary.clear(list)
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        nothing
+end
+
+
+function processInput(this::MapSelectionGameInputProcessor, layerManager)
+        nothing
+        nothing
+end
+
+
+function initInputProcessors(this::MapSelectionGameInputProcessor)
+        nothing
+        nothing
+end
+
+
+function getName(this::MapSelectionGameInputProcessor)
+        return AllBinary.toString(this)
+end
+
+
+function getPlayerGameInput(this::MapSelectionGameInputProcessor)
+        return this.playerGameInput
+end
+
+# extends ABRunnable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct MapSelectionRunnable <: JObject
+    inputProcessor::Any
+    MapSelectionRunnable() = new()
+end
+
+
+function initFieldsMapSelectionRunnable(this::MapSelectionRunnable)
+    this.inputProcessor = nothing
+        
+    nothing
+end
     
 
-    # throws Exception
-    def processInput(self, layerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        pass
+function initMapSelectionRunnable(this::MapSelectionRunnable, inputProcessor)
+        initABRunnable(this)
+        initFieldsMapSelectionRunnable(this)
+            this.inputProcessor = inputProcessor
+        nothing
+end
+
+function newMapSelectionRunnable(inputProcessor)
+    this = MapSelectionRunnable()
+    initMapSelectionRunnable(this, inputProcessor)
+    this
+end
     
 
-    def initInputProcessors(self) -> None:
-        pass
-    
-
-    def getName(self) -> str:
-        return str(self)
-    
-
-    def getPlayerGameInput(self) -> PlayerGameInput:
-        return self.playerGameInput
-# from javax.microedition.lcdui.Canvas import Canvas
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil import LockedFeatureNotificationUtil
-# from org.allbinary.logic.system.security.licensing.LockedUtil import LockedUtil
-# from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-# from org.allbinary.game.displayable.canvas.PreGameSelectorPaintable import PreGameSelectorPaintable
-# from org.allbinary.game.input.event.GameKeyEventHandler import GameKeyEventHandler
-# from org.allbinary.game.input.event.GameKeyEventUtil import GameKeyEventUtil
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.media.audio.SecondaryPlayerQueueFactory import SecondaryPlayerQueueFactory
-# from org.allbinary.media.audio.SelectSound import SelectSound
-# from org.allbinary.media.graphics.geography.map.racetrack.MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface import MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface
-# from org.allbinary.thread.ThreadObjectUtil import ThreadObjectUtil
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-
+function run(this::MapSelectionRunnable)
+            try
+                AllBinary.setRunning(this, true)
+                AllBinary.add(AllBinary.getInstance(SecondaryPlayerQueueFactory), AllBinary.getInstance(SelectSound))
+                local track::Int32 = AllBinary.getSelectedIndex(AllBinary.getPreGameSelectionForm(this.inputProcessor.preGameSelectorPaintable)) + Int32(1)
+                local wave::Int32 = AllBinary.getFirstWaveWithTrack(this.inputProcessor.raceTrackGeographicMapInterfaceFactoryInterface, track)
+                AllBinary.setCurrentLevel(AllBinary.getGameInfo(AllBinary.getLayerManager(this.inputProcessor.gameCanvas)), wave)
+                AllBinary.buildGameInit(this.inputProcessor.gameCanvas, false)
+                AllBinary.removeListener(AllBinary.getInstance(GameKeyEventHandler), AllBinary.getPlayerGameInput(this.inputProcessor))
+                AllBinary.setRunning(this, false)
+            catch e
+                AllBinary.setRunning(this, false)
+                local logUtil = AllBinary.getInstance(LogUtil)
+                local commonStrings = AllBinary.getInstance(CommonStrings)
+                AllBinary.put(logUtil, commonStrings.EXCEPTION, this, commonStrings.RUN, e)
+            end
+        nothing
+end
 

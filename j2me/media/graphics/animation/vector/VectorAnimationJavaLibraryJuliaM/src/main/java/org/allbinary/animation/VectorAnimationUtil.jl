@@ -69,7 +69,7 @@ function toAnimationArrayFromListOfPointListWithPointsPerFrame(this::VectorAnima
             framePoints = AllBinary.toFrameArrayFromPointBasicArrayList(this, nextBasicArrayList)
             let
                 local pointIndex::Int32 = Int32(0)
-                while pointIndex < Int32(Base.length(framePoints))
+                while pointIndex < jArrayLength(framePoints)
                 try
                 points[index + 1][pointIndex + 1][Int32(0) + 1] = framePoints[pointIndex + 1][Int32(0) + 1]
                 points[index + 1][pointIndex + 1][Int32(1) + 1] = framePoints[pointIndex + 1][Int32(1) + 1]
@@ -98,10 +98,10 @@ function toAnimationArrayFromListOfPointList(this::VectorAnimationUtil, vector)
             try
             nextBasicArrayList = (vector.objectArray[index + 1])
             framePoints = AllBinary.toFrameArrayFromPointBasicArrayList(this, nextBasicArrayList)
-            points[index + 1] = jNewArrayOf(Vector{Int32}, Int32(Base.length(framePoints)), () -> jNewArray(Int32, Int32(2), Int32(0)))
+            points[index + 1] = jNewArrayOf(Vector{Int32}, jArrayLength(framePoints), () -> jNewArray(Int32, Int32(2), Int32(0)))
             let
                 local pointIndex::Int32 = Int32(0)
-                while pointIndex < Int32(Base.length(framePoints))
+                while pointIndex < jArrayLength(framePoints)
                 try
                 points[index + 1][pointIndex + 1][Int32(0) + 1] = framePoints[pointIndex + 1][Int32(0) + 1]
                 points[index + 1][pointIndex + 1][Int32(1) + 1] = framePoints[pointIndex + 1][Int32(1) + 1]

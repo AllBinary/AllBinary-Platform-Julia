@@ -1,59 +1,84 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.geological.resources
 
-from __future__ import annotations
+mutable struct GeologicalResource <: JObject
+    total::Int32
+    initTotal::Int32
+    GeologicalResource() = new()
+end
 
 
-
-class GeologicalResource:
-
-    def _init_fields(self) -> None:
-        self.total: int = 0
-        self.initTotal: int = None
+function initFieldsGeologicalResource(this::GeologicalResource)
+    this.total = Int32(0)
+    this.initTotal = Int32(0)
+    this.total = Int32(0)
     
+    nothing
+end
 
-    def __init__(self, initTotal: int) -> None:
-        self._init_fields()
-        self.initTotal = initTotal
-        self.init()
-    
 
-    def init(self) -> None:
-        self.setTotal(self.initTotal)
-    
+function initGeologicalResource(this::GeologicalResource, initTotal)
+        initFieldsGeologicalResource(this)
+        this.initTotal = initTotal
+        AllBinary.init(this)
+        nothing
+end
 
-    def add(self, value: int) -> None:
-        max: int = 2147483647
-        if self.getTotal() + value > max:
-            self.setTotal(max)
-        else:
-            self.setTotal(self.getTotal() + value)
-    
+function newGeologicalResource(initTotal)
+    this = GeologicalResource()
+    initGeologicalResource(this, initTotal)
+    this
+end
 
-    def remove(self, value: int) -> None:
-        if self.getTotal() - value < 0:
-            self.setTotal(0)
-        else:
-            self.setTotal(self.getTotal() - value)
-    
 
-    def getTotal(self) -> int:
-        return self.total
-    
+function init(this::GeologicalResource)
+        AllBinary.setTotal(this, this.initTotal)
+        nothing
+end
 
-    def setTotal(self, total: int) -> None:
-        self.total = total
 
+function add(this::GeologicalResource, value)
+        local max::Int32 = staticGet_MAX_VALUE(Integer)
+        if AllBinary.getTotal(this) + value > max
+            AllBinary.setTotal(this, max)
+        else
+            AllBinary.setTotal(this, AllBinary.getTotal(this) + value)
+        end
+        nothing
+end
+
+
+function remove(this::GeologicalResource, value)
+        if AllBinary.getTotal(this) - value < Int32(0)
+            AllBinary.setTotal(this, Int32(0))
+        else
+            AllBinary.setTotal(this, AllBinary.getTotal(this) - value)
+        end
+        nothing
+end
+
+
+function getTotal(this::GeologicalResource)
+        return this.total
+end
+
+
+function setTotal(this::GeologicalResource, total)
+        this.total = total
+        nothing
+end
 

@@ -70,7 +70,7 @@ end
 function mutilate(this::SecretComposite, array)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(this.key))
+            while index < jArrayLength(this.key)
             try
             local value::Int8 = this.key[index + 1]
             if ((value) % Int32) < Int32(8) && ((value) % Int32) > Int32(0)

@@ -1,191 +1,204 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends RTSLayerLogHelper: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct RTSLayerSelectedLogHelper <: JObject
+    logUtil::Any
+    commonSeps::Any
+    positionStrings::Any
+    TRACKTO_TURNTO::Any
+    RTSLayerSelectedLogHelper() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.RTSLayerLogHelper import RTSLayerLogHelper
+const RTSLayerSelectedLogHelper_instanceCValue = Ref{Any}(nothing)
+const RTSLayerSelectedLogHelper_instanceCSet = Ref(false)
+function staticGet_instanceC(::Type{RTSLayerSelectedLogHelper})
+    if !RTSLayerSelectedLogHelper_instanceCSet[]
+        RTSLayerSelectedLogHelper_instanceCSet[] = true
+        RTSLayerSelectedLogHelper_instanceCValue[] = newRTSLayerSelectedLogHelper()
+    end
+    RTSLayerSelectedLogHelper_instanceCValue[]
+end
+function staticSet_instanceC(::Type{RTSLayerSelectedLogHelper}, value)
+    RTSLayerSelectedLogHelper_instanceCSet[] = true
+    RTSLayerSelectedLogHelper_instanceCValue[] = value
+end
 
+function initFieldsRTSLayerSelectedLogHelper(this::RTSLayerSelectedLogHelper)
+    this.logUtil = nothing
+    this.commonSeps = nothing
+    this.positionStrings = nothing
+    this.TRACKTO_TURNTO = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.commonSeps = AllBinary.getInstance(CommonSeps)
+    this.positionStrings = AllBinary.getInstance(PositionStrings)
+    this.TRACKTO_TURNTO = "trackTo:turnTo"
+    nothing
+end
 
-class RTSLayerSelectedLogHelper(RTSLayerLogHelper):
-    instanceC: RTSLayerSelectedLogHelper = None
+function initRTSLayerSelectedLogHelper(this::RTSLayerSelectedLogHelper)
+    initRTSLayerLogHelper(this)
+    initFieldsRTSLayerSelectedLogHelper(this)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.math.PositionStrings import PositionStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.positionStrings: PositionStrings = PositionStrings.getInstance()
-        self.TRACKTO_TURNTO: str = "trackTo:turnTo"
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> RTSLayerSelectedLogHelper:
-        return RTSLayerSelectedLogHelper.instanceC
-    
-
-    def setClosestGeographicMapCellHistory(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, pathsList: BasicArrayList) -> None:
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(CommonLabels.getInstance().START)
-        stringBuffer.appendint(pathsList.size())
-        stringBuffer.append(" -> ")
-        stringBuffer.append(StringUtil.getInstance().toString(pathsList))
-        self.logUtil.putF(str(stringBuffer), self, "selected: setClosestGeographicMapCellHistory")
-    
-
-    def trackTo(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, dx: int, dy: int, reason: str) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(StringUtil.getInstance().toString(nextUnvisitedPathGeographicMapCellPosition))
-        stringBuffer.append(self.positionStrings.DX_LABEL)
-        stringBuffer.appendint(dx)
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(self.positionStrings.DY_LABEL)
-        stringBuffer.appendint(dy)
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(reason)
-        self.logUtil.putF(str(stringBuffer), self, "selected: trackTo")
-    
-
-    def turnTo(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, dx: int, dy: int, angleInfo: AngleInfo, angle: int, movementAngle: NamedAngle, evading: bool, targetAngle: int) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.math.AngleInfo import AngleInfo
-        from org.allbinary.math.NamedAngle import NamedAngle
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(" steering - ")
-        stringBuffer.append(self.positionStrings.DX_LABEL)
-        stringBuffer.appendint(dx)
-        stringBuffer.append(self.commonSeps.SPACE)
-        stringBuffer.append(self.positionStrings.DY_LABEL)
-        stringBuffer.appendint(dy)
-        stringBuffer.append(" angle: ")
-        stringBuffer.appendint(angle)
-        stringBuffer.append(" movementAngle: ")
-        stringBuffer.append(movementAngle.name)
-        stringBuffer.append(self.commonSeps.FORWARD_SLASH)
-        stringBuffer.appendshort(((int(movementAngle.getValue()) + 32768) % 65536 - 32768))
-        if angleInfo is not None:
-            angleIncrement: int = angleInfo.getAngleIncrementInfo().getAngleIncrement()
-            stringBuffer.append(" angleIncrement: ")
-            stringBuffer.appendshort(angleIncrement)
-        stringBuffer.append(" Evading: ")
-        stringBuffer.appendboolean(evading)
-        self.logUtil.putF(str(stringBuffer), self, self.TRACKTO_TURNTO)
-    
-
-    def doneMoving(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - done moving 0,0")), self, self.TRACKTO_TURNTO)
-    
-
-    def closeEnough(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - close enough")), self, self.TRACKTO_TURNTO)
-    
-
-    def movingLeft(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingLeft")), self, self.TRACKTO_TURNTO)
-    
-
-    def movingRight(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingRight")), self, self.TRACKTO_TURNTO)
-    
-
-    def movingUp(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingUp")), self, self.TRACKTO_TURNTO)
-    
-
-    def movingDown(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - allow movingDown")), self, self.TRACKTO_TURNTO)
-    
-
-    def currentMoveEnded(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - correct angle, but movement not needed for current deltas so reseting movement angle")), self, self.TRACKTO_TURNTO)
-    
-
-    def evade(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - evade")), self, self.TRACKTO_TURNTO)
-    
-
-    def rotateLeft(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - rotating left")), self, self.TRACKTO_TURNTO)
-    
-
-    def rotateRight(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - rotating right")), self, self.TRACKTO_TURNTO)
-    
-
-    def handle(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, movementAngle: NamedAngle) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.math.NamedAngle import NamedAngle
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - movementAngle: ").append(movementAngle.name).append(self.commonSeps.FORWARD_SLASH).appendshort(((int(movementAngle.getValue()) + 32768) % 65536 - 32768))), self, self.TRACKTO_TURNTO)
-    
-
-    def noRotation(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - Do not rotate")), self, self.TRACKTO_TURNTO)
-    
-
-    def notOnPath(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, geographicMapCellHistory: GeographicMapCellHistory, currentGeographicMapCellPosition: GeographicMapCellPosition, pathList: BasicArrayList) -> None:
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        stringUtil: StringUtil = StringUtil.getInstance()
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(CommonSeps.getInstance().SPACE).appendint(int(geographicMapCellHistory.getTotalVisited())).append(CommonSeps.getInstance().SPACE).append(stringUtil.toString(currentGeographicMapCellPosition)).append(" - trying to move but not on path: ").append(stringUtil.toString(pathList))), self, "turnTo")
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.math.AngleInfo import AngleInfo
-# from org.allbinary.math.NamedAngle import NamedAngle
-# from org.allbinary.math.PositionStrings import PositionStrings
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+function newRTSLayerSelectedLogHelper()
+    this = RTSLayerSelectedLogHelper()
+    initRTSLayerSelectedLogHelper(this)
+    this
+end
 
 
-def _RTSLayerSelectedLogHelper_instanceC() -> object:
-    return RTSLayerSelectedLogHelper()
+function getInstance(::Type{RTSLayerSelectedLogHelper})
+        return staticGet_instanceC(RTSLayerSelectedLogHelper)
+end
 
-lazy_static(RTSLayerSelectedLogHelper, "instanceC", _RTSLayerSelectedLogHelper_instanceC)
+
+function setClosestGeographicMapCellHistory(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer, pathsList)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, AllBinary.getInstance(CommonLabels).START)
+        AllBinary.appendint(stringBuffer, AllBinary.size(pathsList))
+        AllBinary.append(stringBuffer, " -> ")
+        AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), pathsList))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: setClosestGeographicMapCellHistory")
+        nothing
+end
+
+
+function trackTo(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), nextUnvisitedPathGeographicMapCellPosition))
+        AllBinary.append(stringBuffer, this.positionStrings.DX_LABEL)
+        AllBinary.appendint(stringBuffer, dx)
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, this.positionStrings.DY_LABEL)
+        AllBinary.appendint(stringBuffer, dy)
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, reason)
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selected: trackTo")
+        nothing
+end
+
+
+function turnTo(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer, dx, dy, angleInfo, angle, movementAngle, evading, targetAngle)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, AllBinary.getName(associatedAdvancedRTSGameLayer))
+        AllBinary.append(stringBuffer, " steering - ")
+        AllBinary.append(stringBuffer, this.positionStrings.DX_LABEL)
+        AllBinary.appendint(stringBuffer, dx)
+        AllBinary.append(stringBuffer, this.commonSeps.SPACE)
+        AllBinary.append(stringBuffer, this.positionStrings.DY_LABEL)
+        AllBinary.appendint(stringBuffer, dy)
+        AllBinary.append(stringBuffer, " angle: ")
+        AllBinary.appendint(stringBuffer, angle)
+        AllBinary.append(stringBuffer, " movementAngle: ")
+        AllBinary.append(stringBuffer, movementAngle.name)
+        AllBinary.append(stringBuffer, this.commonSeps.FORWARD_SLASH)
+        AllBinary.appendshort(stringBuffer, ((AllBinary.getValue(movementAngle)) % Int16))
+        if angleInfo !== nothing
+            local angleIncrement::Int16 = AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(angleInfo))
+            AllBinary.append(stringBuffer, " angleIncrement: ")
+            AllBinary.appendshort(stringBuffer, angleIncrement)
+        end
+        AllBinary.append(stringBuffer, " Evading: ")
+        AllBinary.appendboolean(stringBuffer, evading)
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function doneMoving(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " steering - done moving 0,0")), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function closeEnough(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " steering - close enough")), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function movingLeft(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " steering - allow movingLeft")), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function movingRight(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " steering - allow movingRight")), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function movingUp(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " steering - allow movingUp")), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function movingDown(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " steering - allow movingDown")), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function currentMoveEnded(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " steering - correct angle, but movement not needed for current deltas so reseting movement angle")), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function evade(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " steering - evade")), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function rotateLeft(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " steering - rotating left")), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function rotateRight(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " steering - rotating right")), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function handle(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer, movementAngle)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendshort(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " steering - movementAngle: "), movementAngle.name), this.commonSeps.FORWARD_SLASH), ((AllBinary.getValue(movementAngle)) % Int16))), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function noRotation(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), " steering - Do not rotate")), this, this.TRACKTO_TURNTO)
+        nothing
+end
+
+
+function notOnPath(this::RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer, geographicMapCellHistory, currentGeographicMapCellPosition, pathList)
+        local stringUtil = AllBinary.getInstance(StringUtil)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(associatedAdvancedRTSGameLayer)), AllBinary.getInstance(CommonSeps).SPACE), ((AllBinary.getTotalVisited(geographicMapCellHistory)) % Int32)), AllBinary.getInstance(CommonSeps).SPACE), AllBinary.toString(stringUtil, currentGeographicMapCellPosition)), " - trying to move but not on path: "), AllBinary.toString(stringUtil, pathList))), this, "turnTo")
+        nothing
+end
 

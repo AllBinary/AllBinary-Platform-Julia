@@ -1,44 +1,57 @@
 # Generated Code Do Not Modify
 # package org.platform.opengl
 
-from __future__ import annotations
+mutable struct OpenGLGLUUtils <: JObject
+    OpenGLGLUUtils() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const OpenGLGLUUtils_instanceValue = Ref{Any}(nothing)
+const OpenGLGLUUtils_instanceSet = Ref(false)
+function staticGet_instance(::Type{OpenGLGLUUtils})
+    if !OpenGLGLUUtils_instanceSet[]
+        OpenGLGLUUtils_instanceSet[] = true
+        OpenGLGLUUtils_instanceValue[] = newOpenGLGLUUtils()
+    end
+    OpenGLGLUUtils_instanceValue[]
+end
+function staticSet_instance(::Type{OpenGLGLUUtils}, value)
+    OpenGLGLUUtils_instanceSet[] = true
+    OpenGLGLUUtils_instanceValue[] = value
+end
 
+function initFieldsOpenGLGLUUtils(this::OpenGLGLUUtils)
+    nothing
+end
 
-class OpenGLGLUUtils:
-    instance: OpenGLGLUUtils = None
-    
+function initOpenGLGLUUtils(this::OpenGLGLUUtils)
+    initFieldsOpenGLGLUUtils(this)
+end
 
-    @staticmethod
-    def getInstance() -> OpenGLGLUUtils:
-        return OpenGLGLUUtils.instance
-    
-
-    def makeByteBuffer(self, bmp: OpenGLBitmap, flip: bool) -> ByteBuffer:
-        from org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
-        raise RuntimeError()
-    
-
-    def texImage2D(self, gl: GL10, glVersion: str, target: int, level: int, generateMipMap: bool, openGLESImage: OpenGLESImage, border: int, flip: bool) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        raise RuntimeError()
-    
-
-    # Java overloaded method: Python keeps the last definition
-    def texImage2D(self, gl: GL10, glVersion: str, target: int, level: int, generateMipMap: bool, bitmap: OpenGLBitmap, border: int, flip: bool) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
-        raise RuntimeError()
-# from java.nio.ByteBuffer import ByteBuffer
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
-# from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
+function newOpenGLGLUUtils()
+    this = OpenGLGLUUtils()
+    initOpenGLGLUUtils(this)
+    this
+end
 
 
-def _OpenGLGLUUtils_instance() -> object:
-    return OpenGLGLUUtils()
+function getInstance(::Type{OpenGLGLUUtils})
+        return staticGet_instance(OpenGLGLUUtils)
+end
 
-lazy_static(OpenGLGLUUtils, "instance", _OpenGLGLUUtils_instance)
+
+function makeByteBuffer(this::OpenGLGLUUtils, bmp, flip)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function texImage2D(this::OpenGLGLUUtils, gl, glVersion, target, level, generateMipMap, openGLESImage, border, flip)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function texImage2D(this::OpenGLGLUUtils, gl, glVersion, target, level, generateMipMap, bitmap, border, flip)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
 

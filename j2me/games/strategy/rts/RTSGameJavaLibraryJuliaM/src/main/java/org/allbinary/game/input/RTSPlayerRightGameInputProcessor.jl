@@ -1,36 +1,45 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+# extends RTSPlayerGameInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct RTSPlayerRightGameInputProcessor <: JObject
+    RTSPlayerRightGameInputProcessor() = new()
+end
 
-from org.allbinary.game.input.RTSPlayerGameInputProcessor import RTSPlayerGameInputProcessor
+
+function initFieldsRTSPlayerRightGameInputProcessor(this::RTSPlayerRightGameInputProcessor)
+    nothing
+end
 
 
-class RTSPlayerRightGameInputProcessor(RTSPlayerGameInputProcessor):
-    
+function initRTSPlayerRightGameInputProcessor(this::RTSPlayerRightGameInputProcessor, rtsPlayerGameInput)
+        initRTSPlayerGameInputProcessor(this, rtsPlayerGameInput)
+        nothing
+end
 
-    def __init__(self, rtsPlayerGameInput: RTSPlayerGameInput) -> None:
-        super().__init__(rtsPlayerGameInput)
-    
+function newRTSPlayerRightGameInputProcessor(rtsPlayerGameInput)
+    this = RTSPlayerRightGameInputProcessor()
+    initRTSPlayerRightGameInputProcessor(this, rtsPlayerGameInput)
+    this
+end
 
-    # throws Exception
-    def processEvent(self, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) -> None:
-        from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        self.rtsPlayerGameInput.right()
-# from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
 
+function processEvent(this::RTSPlayerRightGameInputProcessor, allbinaryLayerManager, gameKeyEvent)
+        AllBinary.right(this.rtsPlayerGameInput)
+        nothing
+end
 

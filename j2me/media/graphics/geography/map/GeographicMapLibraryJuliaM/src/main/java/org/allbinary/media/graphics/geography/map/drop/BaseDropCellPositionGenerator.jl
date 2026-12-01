@@ -1,50 +1,58 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.drop
 
-from __future__ import annotations
+mutable struct BaseDropCellPositionGenerator <: JObject
+    BaseDropCellPositionGenerator() = new()
+end
 
-from org.allbinary.media.graphics.geography.map.drop.DropCellPositionGeneratorInterface import DropCellPositionGeneratorInterface
+
+function initFieldsBaseDropCellPositionGenerator(this::BaseDropCellPositionGenerator)
+    nothing
+end
+
+function initBaseDropCellPositionGenerator(this::BaseDropCellPositionGenerator)
+    initFieldsBaseDropCellPositionGenerator(this)
+end
+
+function newBaseDropCellPositionGenerator()
+    this = BaseDropCellPositionGenerator()
+    initBaseDropCellPositionGenerator(this)
+    this
+end
 
 
-class BaseDropCellPositionGenerator(DropCellPositionGeneratorInterface):
-    
+function getName(this::BaseDropCellPositionGenerator)
+        return jClassName(this)
+end
 
-    def getName(self) -> str:
-        return type(self).__module__ + "." + type(self).__qualname__
-    
 
-    # throws Exception
-    def update(self, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        pass
-    
+function update(this::BaseDropCellPositionGenerator, allBinaryGameLayerManager, geographicMapInterface)
+        nothing
+        nothing
+end
 
-    # throws Exception
-    def isDropAllowedAt(self, geographicMapCellPosition: GeographicMapCellPosition) -> bool:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return True
-    
 
-    # throws Exception
-    def processTick(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        pass
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+function isDropAllowedAt(this::BaseDropCellPositionGenerator, geographicMapCellPosition)
+        return true
+end
 
+
+function processTick(this::BaseDropCellPositionGenerator, allBinaryLayerManager)
+        nothing
+        nothing
+end
 

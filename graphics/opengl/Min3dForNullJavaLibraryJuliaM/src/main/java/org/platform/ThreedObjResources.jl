@@ -1,51 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.platform
 
-from __future__ import annotations
+mutable struct ThreedObjResources <: JObject
+    hashtable::Any
+    ThreedObjResources() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const ThreedObjResources_instanceValue = Ref{Any}(nothing)
+const ThreedObjResources_instanceSet = Ref(false)
+function staticGet_instance(::Type{ThreedObjResources})
+    if !ThreedObjResources_instanceSet[]
+        ThreedObjResources_instanceSet[] = true
+        ThreedObjResources_instanceValue[] = newThreedObjResources()
+    end
+    ThreedObjResources_instanceValue[]
+end
+function staticSet_instance(::Type{ThreedObjResources}, value)
+    ThreedObjResources_instanceSet[] = true
+    ThreedObjResources_instanceValue[] = value
+end
+
+function initFieldsThreedObjResources(this::ThreedObjResources)
+    this.hashtable = nothing
+    this.hashtable = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
+    nothing
+end
+
+function initThreedObjResources(this::ThreedObjResources)
+    initFieldsThreedObjResources(this)
+end
+
+function newThreedObjResources()
+    this = ThreedObjResources()
+    initThreedObjResources(this)
+    this
+end
 
 
-class ThreedObjResources:
-    instance: ThreedObjResources = None
+function getInstance(::Type{ThreedObjResources})
+        return staticGet_instance(ThreedObjResources)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.util.ABHashtable import ABHashtable
-        self.hashtable: ABHashtable[object, object] = StdUtil.getInstance().createHashtable()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> ThreedObjResources:
-        return ThreedObjResources.instance
-    
-
-    def get(self, resourceName: str) -> str:
-        resourceName2: str = self.hashtable.get(resourceName)
-        if resourceName2 is not None:
+function get(this::ThreedObjResources, resourceName)
+        local resourceName2 = (AllBinary.get(this.hashtable, resourceName))
+        if resourceName2 != nothing
             return resourceName2
+        end
         return resourceName
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.util.ABHashtable import ABHashtable
-
-
-def _ThreedObjResources_instance() -> object:
-    return ThreedObjResources()
-
-lazy_static(ThreedObjResources, "instance", _ThreedObjResources_instance)
+end
 

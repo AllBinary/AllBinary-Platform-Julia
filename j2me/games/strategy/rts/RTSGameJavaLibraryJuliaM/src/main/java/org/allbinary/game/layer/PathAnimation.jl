@@ -1,108 +1,123 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends Animation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PathAnimation <: JObject
+    logUtil::Any
+    linePathAnimation::Any
+    pathFindingLayer::Any
+    allBinaryGameLayerManagerP::Any
+    startColor::Any
+    middleColor::Any
+    endColor::Any
+    PathAnimation() = new()
+end
 
-from org.allbinary.animation.Animation import Animation
 
-
-class PathAnimation(Animation):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.linePathAnimation: LinePathAnimation = None
-        self.pathFindingLayer: PathFindingLayerInterface = None
-        self.allBinaryGameLayerManagerP: AllBinaryGameLayerManager = AllBinaryGameLayerManager.getNullInstance()
-        self.startColor: BasicColor = BasicColorFactory.getInstance().RED
-        self.middleColor: BasicColor = BasicColorFactory.getInstance().BLUE
-        self.endColor: BasicColor = BasicColorFactory.getInstance().GREEN
+function initFieldsPathAnimation(this::PathAnimation)
+    this.logUtil = nothing
+    this.linePathAnimation = nothing
+    this.pathFindingLayer = nothing
+    this.allBinaryGameLayerManagerP = nothing
+    this.startColor = nothing
+    this.middleColor = nothing
+    this.endColor = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
     
-
-    def __init__(self, pathFindingLayer: PathFindingLayerInterface, linePathAnimation: LinePathAnimation) -> None:
-        super().__init__()
-        self._init_fields()
-        self.pathFindingLayer = pathFindingLayer
-        self.linePathAnimation = linePathAnimation
     
+    this.allBinaryGameLayerManagerP = AllBinary.getNullInstance(AllBinaryGameLayerManager)
+    this.startColor = AllBinary.getInstance(BasicColorFactory).RED
+    this.middleColor = AllBinary.getInstance(BasicColorFactory).BLUE
+    this.endColor = AllBinary.getInstance(BasicColorFactory).GREEN
+    nothing
+end
 
-    # throws Exception
-    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager: AllBinaryGameLayerManager) -> None:
-        self.allBinaryGameLayerManagerP = allBinaryGameLayerManager
-    
 
-    # throws Exception
-    def nextFrame(self) -> None:
-        pass
-    
+function initPathAnimation(this::PathAnimation, pathFindingLayer, linePathAnimation)
+        initAnimation(this)
+        initFieldsPathAnimation(this)
+        this.pathFindingLayer = pathFindingLayer
+        this.linePathAnimation = linePathAnimation
+        nothing
+end
 
-    def paintXY(self, graphics: Graphics, x: int, y: int) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        try:
-            waypointBehaviorBase: WaypointBehaviorBase = self.pathFindingLayer.getWaypointBehavior()
-            if waypointBehaviorBase is not None:
-                geographicMapCellHistory: GeographicMapCellHistory = waypointBehaviorBase.getCurrentGeographicMapCellHistory()
-                list_: BasicArrayList = geographicMapCellHistory.getTracked()
-                size: int = list_.size()
-                if size > 0:
-                    geographicMapCompositeInterface: GeographicMapCompositeInterface = self.allBinaryGameLayerManagerP
-                    geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-                    tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-                    geographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-                    nextPoint: GPoint = None
-                    point: GPoint = None
-                    start: int = size - 2
-                    for index in range(0, size - 1):
-                        if index == start:
-                            self.setBasicColorP(self.startColor)
-                            self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
-                        elif geographicMapCellHistory.isVisited(geographicMapCellPosition):
-                            self.setBasicColorP(self.endColor)
-                            self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
-                        else:
-                            self.setBasicColorP(self.middleColor)
-                            self.basicSetColorUtil.setBasicColorP3(graphics, self.getBasicColorP(), self.getColor())
-                        geographicMapCellPosition = list_.get(index)
-                        point = geographicMapCellPosition.getMidPoint()
-                        geographicMapCellPosition = list_.get(index + 1)
-                        nextPoint = geographicMapCellPosition.getMidPoint()
-                        self.linePathAnimation.paint(graphics, point, nextPoint, tiledLayer)
-        except Exception as e:
-            self.logUtil.putF("Cleared Target", self, CanvasStrings.getInstance().PAINT)
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-# from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
+function newPathAnimation(pathFindingLayer, linePathAnimation)
+    this = PathAnimation()
+    initPathAnimation(this, pathFindingLayer, linePathAnimation)
+    this
+end
 
+
+function setAllBinaryGameLayerManager(this::PathAnimation, allBinaryGameLayerManager)
+        this.allBinaryGameLayerManagerP = allBinaryGameLayerManager
+        nothing
+end
+
+
+function nextFrame(this::PathAnimation)
+        nothing
+        nothing
+end
+
+
+function paintXY(this::PathAnimation, graphics, x, y)
+        try
+            local waypointBehaviorBase = AllBinary.getWaypointBehavior(this.pathFindingLayer)
+            if waypointBehaviorBase !== nothing
+                local geographicMapCellHistory = AllBinary.getCurrentGeographicMapCellHistory(waypointBehaviorBase)
+                local list = AllBinary.getTracked(geographicMapCellHistory)
+                local size::Int32 = AllBinary.size(list)
+                if size > Int32(0)
+                    local geographicMapCompositeInterface = (this.allBinaryGameLayerManagerP)
+                    local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+                    local tiledLayer = AllBinary.getAllBinaryTiledLayer(geographicMapInterface)
+                    local geographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+                    local nextPoint = nothing
+                    local point = nothing
+                    local start::Int32 = size - Int32(2)
+                    let
+                        local index::Int32 = Int32(0)
+                        while index < size - Int32(1)
+                        try
+                        if index == start
+                            AllBinary.setBasicColorP(this, this.startColor)
+                            AllBinary.setBasicColorP3(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this), AllBinary.getColor(this))
+                        elseif AllBinary.isVisited(geographicMapCellHistory, geographicMapCellPosition)
+                            AllBinary.setBasicColorP(this, this.endColor)
+                            AllBinary.setBasicColorP3(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this), AllBinary.getColor(this))
+                        else
+                            AllBinary.setBasicColorP(this, this.middleColor)
+                            AllBinary.setBasicColorP3(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this), AllBinary.getColor(this))
+                        end
+                        geographicMapCellPosition = (AllBinary.get(list, index))
+                        point = AllBinary.getMidPoint(geographicMapCellPosition)
+                        geographicMapCellPosition = (AllBinary.get(list, index + Int32(1)))
+                        nextPoint = AllBinary.getMidPoint(geographicMapCellPosition)
+                        AllBinary.paint(this.linePathAnimation, graphics, point, nextPoint, tiledLayer)
+                        finally
+                            index += Int32(1)
+                        end
+                        end
+                    end
+                end
+            end
+        catch e
+            AllBinary.putF(this.logUtil, "Cleared Target", this, AllBinary.getInstance(CanvasStrings).PAINT)
+        end
+        nothing
+end
 

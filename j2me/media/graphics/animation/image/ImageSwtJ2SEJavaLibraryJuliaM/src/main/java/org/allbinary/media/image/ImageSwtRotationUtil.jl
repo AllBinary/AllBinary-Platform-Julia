@@ -1,126 +1,164 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+mutable struct ImageSwtRotationUtil <: JObject
+    logUtil::Any
+    commonStrings::Any
+    imageUtil::Any
+    gameFeatureFactory::Any
+    features::Any
+    NO_COPY::Any
+    ImageSwtRotationUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const ImageSwtRotationUtil_instanceValue = Ref{Any}(nothing)
+const ImageSwtRotationUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{ImageSwtRotationUtil})
+    if !ImageSwtRotationUtil_instanceSet[]
+        ImageSwtRotationUtil_instanceSet[] = true
+        ImageSwtRotationUtil_instanceValue[] = newImageSwtRotationUtil()
+    end
+    ImageSwtRotationUtil_instanceValue[]
+end
+function staticSet_instance(::Type{ImageSwtRotationUtil}, value)
+    ImageSwtRotationUtil_instanceSet[] = true
+    ImageSwtRotationUtil_instanceValue[] = value
+end
+
+function initFieldsImageSwtRotationUtil(this::ImageSwtRotationUtil)
+    this.logUtil = nothing
+    this.commonStrings = nothing
+    this.imageUtil = nothing
+    this.gameFeatureFactory = nothing
+    this.features = nothing
+    this.NO_COPY = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.commonStrings = AllBinary.getInstance(CommonStrings)
+    this.imageUtil = AllBinary.getInstance(ImageUtil)
+    this.gameFeatureFactory = AllBinary.getInstance(GameFeatureFactory)
+    this.features = AllBinary.getInstance(Features)
+    this.NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored"
+    nothing
+end
 
 
-class ImageSwtRotationUtil:
-    instance: ImageSwtRotationUtil = None
+function getInstance(::Type{ImageSwtRotationUtil})
+        return staticGet_instance(ImageSwtRotationUtil)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.imageUtil: ImageUtil = ImageUtil.getInstance()
-        self.gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()
-        self.features: Features = Features.getInstance()
-        self.NO_COPY: str = "SWT should not copy images after initial loading as the alpha is not honored"
-    
 
-    @staticmethod
-    def getInstance() -> ImageSwtRotationUtil:
-        return ImageSwtRotationUtil.instance
-    
+function initImageSwtRotationUtil(this::ImageSwtRotationUtil)
+        initFieldsImageSwtRotationUtil(this)
+        nothing
+        nothing
+end
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+function newImageSwtRotationUtil()
+    this = ImageSwtRotationUtil()
+    initImageSwtRotationUtil(this)
+    this
+end
 
-    def getRotatedImage(self, bufferedImage: Image, totalAngle: int) -> Image:
-        if not self.features.isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION):
-            self.logUtil.putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
+
+function getRotatedImage(this::ImageSwtRotationUtil, bufferedImage, totalAngle)
+        if !AllBinary.isFeature(this.features, this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)
+            AllBinary.putF(this.logUtil, this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return bufferedImage
+        end
         return bufferedImage
-    
+end
 
-    def getRotatedImage2(self, bufferedImage: Image, newBufferedImage: Image, gc: GC, angle: float) -> Image:
-        from org.eclipse.swt.graphics.GC import GC
-        if not self.features.isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION):
-            self.logUtil.putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
+
+function getRotatedImage2(this::ImageSwtRotationUtil, bufferedImage, newBufferedImage, gc, angle)
+        if !AllBinary.isFeature(this.features, this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)
+            AllBinary.putF(this.logUtil, this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return bufferedImage
+        end
         return bufferedImage
-    
+end
 
-    def rotateImage(self, originalSwtImage: Image, newSwtImage: Image, gc: GC, totalAngle: int) -> Image:
-        from org.eclipse.swt.graphics.GC import GC
-        return self.getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle)
-    
 
-    def getRotatedImageSWT(self, bufferedImage: Image, newSwtImage: Image, gc: GC, totalAngle: int) -> Image:
-        from org.eclipse.swt.graphics.GC import GC
-        return self.getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle)
-    
+function rotateImage(this::ImageSwtRotationUtil, originalSwtImage, newSwtImage, gc, totalAngle)
+        return AllBinary.getRotatedImage2(this, originalSwtImage, newSwtImage, gc, totalAngle)
+end
 
-    def getRotatedImages(self, bufferedImage: Image, numberOfFrames: int, totalAngle: int) -> list[Image]:
-        bufferedImageArray: list[Image] = [None] * (numberOfFrames)
-        angle: int = 0
-        size: int = len(bufferedImageArray)
-        for index in range(0, size):
-            angle = (int(totalAngle / size)) * index
-            bufferedImageArray[index] = self.getRotatedImage(bufferedImage, angle)
+
+function getRotatedImageSWT(this::ImageSwtRotationUtil, bufferedImage, newSwtImage, gc, totalAngle)
+        return AllBinary.getRotatedImage2(this, bufferedImage, newSwtImage, gc, totalAngle)
+end
+
+
+function getRotatedImages(this::ImageSwtRotationUtil, bufferedImage, numberOfFrames, totalAngle)
+        local bufferedImageArray = jNewArray(Any, numberOfFrames, nothing)
+        local angle::Int32 = Int32(0)
+        local size::Int32 = jArrayLength(bufferedImageArray)
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            angle = (totalAngle ÷ size) * index
+            bufferedImageArray[index + 1] = AllBinary.getRotatedImage(this, bufferedImage, angle)
+            finally
+                index += Int32(1)
+            end
+            end
+        end
         return bufferedImageArray
-    
+end
 
-    def createSpriteImage(self, bufferedImageArray: list[Image]) -> Image:
-        from org.eclipse.swt.SWT import SWT
-        from org.eclipse.swt.graphics.GC import GC
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        columns: int = 9
-        rows: int = 0
-        size: int = len(bufferedImageArray)
-        if size < columns:
+
+function createSpriteImage(this::ImageSwtRotationUtil, bufferedImageArray)
+        local columns::Int32 = Int32(9)
+        local rows::Int32 = Int32(0)
+        local size::Int32 = jArrayLength(bufferedImageArray)
+        if size < columns
             columns = size
-        rows = (int(size / columns))
-        if size % columns != 0:
-            rows += 1
-        firstBufferedImage: Image = bufferedImageArray[0]
-        imageData: ImageData = firstBufferedImage.getImageData()
-        bufferedImage: Image = self.imageUtil.create(imageData.width * columns, imageData.height * rows)
-        gc: GC = GC(bufferedImage)
-        gc.setAntialias(SWT.ON)
-        gc.setInterpolation(SWT.HIGH)
-        columnIndex: int = 0
-        rowIndex: int = 0
-        nextBufferedImage: Image = None
-        for index in range(0, size):
-            if int(index / 9) != 0 and index % 9 == 0:
-                rowIndex += 1
-                columnIndex = 0
-            nextBufferedImage = bufferedImageArray[index]
-            imageData = nextBufferedImage.getImageData()
-            gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, imageData.width * columnIndex, imageData.height * rowIndex, imageData.width, imageData.height)
-            columnIndex += 1
-        gc.dispose()
+        end
+        rows = (size ÷ columns)
+        if size % columns != Int32(0)
+            rows += Int32(1)
+        end
+        local firstBufferedImage = bufferedImageArray[Int32(0) + 1]
+        local imageData = AllBinary.getImageData(firstBufferedImage)
+        local bufferedImage = AllBinary.create(this.imageUtil, imageData.width * columns, imageData.height * rows)
+        local gc = newGC(bufferedImage)
+        AllBinary.setAntialias(gc, staticGet_ON(SWT))
+        AllBinary.setInterpolation(gc, staticGet_HIGH(SWT))
+        local columnIndex::Int32 = Int32(0)
+        local rowIndex::Int32 = Int32(0)
+        local nextBufferedImage = nothing
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            if index ÷ Int32(9) != Int32(0) && index % Int32(9) == Int32(0)
+                rowIndex += Int32(1)
+                columnIndex = Int32(0)
+            end
+            nextBufferedImage = bufferedImageArray[index + 1]
+            imageData = AllBinary.getImageData(nextBufferedImage)
+            AllBinary.drawImage(gc, bufferedImage, Int32(0), Int32(0), AllBinary.getBounds(bufferedImage).width, AllBinary.getBounds(bufferedImage).height, imageData.width * columnIndex, imageData.height * rowIndex, imageData.width, imageData.height)
+            columnIndex += Int32(1)
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        AllBinary.dispose(gc)
         return bufferedImage
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.eclipse.swt.SWT import SWT
-# from org.eclipse.swt.graphics.GC import GC
-# from org.eclipse.swt.graphics.ImageData import ImageData
-from org.allbinary.media.image.ImageUtil import ImageUtil
-
-
-def _ImageSwtRotationUtil_instance() -> object:
-    return ImageSwtRotationUtil()
-
-lazy_static(ImageSwtRotationUtil, "instance", _ImageSwtRotationUtil_instance)
+end
 

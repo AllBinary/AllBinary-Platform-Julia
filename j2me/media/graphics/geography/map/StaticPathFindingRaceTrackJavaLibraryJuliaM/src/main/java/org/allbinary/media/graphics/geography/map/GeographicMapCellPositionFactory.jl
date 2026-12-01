@@ -1,71 +1,75 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+# extends GeographicMapCellPositionBaseFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct GeographicMapCellPositionFactory <: JObject
+    logUtil::Any
+    GeographicMapCellPositionFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory import GeographicMapCellPositionBaseFactory
+const GeographicMapCellPositionFactory_hashtableValue = Ref{Any}(nothing)
+const GeographicMapCellPositionFactory_hashtableSet = Ref(false)
+function staticGet_hashtable(::Type{GeographicMapCellPositionFactory})
+    if !GeographicMapCellPositionFactory_hashtableSet[]
+        GeographicMapCellPositionFactory_hashtableSet[] = true
+        GeographicMapCellPositionFactory_hashtableValue[] = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
+    end
+    GeographicMapCellPositionFactory_hashtableValue[]
+end
+function staticSet_hashtable(::Type{GeographicMapCellPositionFactory}, value)
+    GeographicMapCellPositionFactory_hashtableSet[] = true
+    GeographicMapCellPositionFactory_hashtableValue[] = value
+end
 
+function initFieldsGeographicMapCellPositionFactory(this::GeographicMapCellPositionFactory)
+    this.logUtil = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    nothing
+end
 
-class GeographicMapCellPositionFactory(GeographicMapCellPositionBaseFactory):
-    hashtable: ABHashtable[object, object] = None
+function initGeographicMapCellPositionFactory(this::GeographicMapCellPositionFactory)
+    initGeographicMapCellPositionBaseFactory(this)
+    initFieldsGeographicMapCellPositionFactory(this)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
-
-    # throws Exception
-    def getInstance(self, geographicMapInterface: BasicGeographicMap) -> BasicGeographicMapCellPositionFactory:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        allBinaryTiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        geographicMapCellPositionFactoryCanBeNull: object = GeographicMapCellPositionFactory.hashtable.get(allBinaryTiledLayer.getDataId())
-        if geographicMapCellPositionFactoryCanBeNull is None:
-            self.logUtil.putF(str(StringMaker().append("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint(int(int(allBinaryTiledLayer.getDataId())))), self, commonStrings.GET_INSTANCE)
-            geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory(geographicMapInterface)
-            GeographicMapCellPositionFactory.hashtable.put(allBinaryTiledLayer.getDataId(), geographicMapCellPositionFactoryCanBeNull)
-            return geographicMapCellPositionFactoryCanBeNull
-        else:
-            self.logUtil.putF(str(StringMaker().append("Reusing GeographicMapCellPositionFactory for TileLayer: ").appendint(int(int(allBinaryTiledLayer.getDataId())))), self, commonStrings.GET_INSTANCE)
-            return geographicMapCellPositionFactoryCanBeNull
-    
-
-    @staticmethod
-    def getHashtable() -> ABHashtable[object, object]:
-        from org.allbinary.util.ABHashtable import ABHashtable
-        return GeographicMapCellPositionFactory.hashtable
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.util.ABHashtable import ABHashtable
+function newGeographicMapCellPositionFactory()
+    this = GeographicMapCellPositionFactory()
+    initGeographicMapCellPositionFactory(this)
+    this
+end
 
 
-def _GeographicMapCellPositionFactory_hashtable() -> object:
-    from org.allbinary.logic.StdUtil import StdUtil
-    from org.allbinary.util.ABHashtable import ABHashtable
-    return StdUtil.getInstance().createHashtable()
+function getInstance(this::GeographicMapCellPositionFactory, geographicMapInterface)
+        local commonStrings = AllBinary.getInstance(CommonStrings)
+        local allBinaryTiledLayer = AllBinary.getAllBinaryTiledLayer(geographicMapInterface)
+        local geographicMapCellPositionFactoryCanBeNull = AllBinary.get(staticGet_hashtable(GeographicMapCellPositionFactory), AllBinary.getDataId(allBinaryTiledLayer))
+        if geographicMapCellPositionFactoryCanBeNull === nothing
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Creating GeographicMapCellPositionFactory for TileLayer: "), ((AllBinary.intValue(AllBinary.getDataId(allBinaryTiledLayer))) % Int32))), this, commonStrings.GET_INSTANCE)
+            geographicMapCellPositionFactoryCanBeNull = newBasicGeographicMapCellPositionFactory(geographicMapInterface)
+            AllBinary.put(staticGet_hashtable(GeographicMapCellPositionFactory), AllBinary.getDataId(allBinaryTiledLayer), geographicMapCellPositionFactoryCanBeNull)
+            return (geographicMapCellPositionFactoryCanBeNull)
+        else
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Reusing GeographicMapCellPositionFactory for TileLayer: "), ((AllBinary.intValue(AllBinary.getDataId(allBinaryTiledLayer))) % Int32))), this, commonStrings.GET_INSTANCE)
+            return (geographicMapCellPositionFactoryCanBeNull)
+        end
+end
 
-lazy_static(GeographicMapCellPositionFactory, "hashtable", _GeographicMapCellPositionFactory_hashtable)
+
+function getHashtable(::Type{GeographicMapCellPositionFactory})
+        return staticGet_hashtable(GeographicMapCellPositionFactory)
+end
 

@@ -45,7 +45,7 @@ end
 
 function paint(this::PaintableLayerComposite, graphics)
         let
-            local index::Int32 = Int32(Base.length(this.paintableArray))
+            local index::Int32 = jArrayLength(this.paintableArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.paint(this.paintableArray[index + 1], graphics)
@@ -60,7 +60,7 @@ end
 function paintThreed(this::PaintableLayerComposite, graphics)
         local paintableInterface = nothing
         let
-            local index::Int32 = Int32(Base.length(this.paintableArray))
+            local index::Int32 = jArrayLength(this.paintableArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             paintableInterface = (this.paintableArray[index + 1])

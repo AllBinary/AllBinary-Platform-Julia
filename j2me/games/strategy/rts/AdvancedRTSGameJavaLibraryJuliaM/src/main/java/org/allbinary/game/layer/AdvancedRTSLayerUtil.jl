@@ -1,48 +1,60 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+mutable struct AdvancedRTSLayerUtil <: JObject
+    AdvancedRTSLayerUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const AdvancedRTSLayerUtil_instanceValue = Ref{Any}(nothing)
+const AdvancedRTSLayerUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{AdvancedRTSLayerUtil})
+    if !AdvancedRTSLayerUtil_instanceSet[]
+        AdvancedRTSLayerUtil_instanceSet[] = true
+        AdvancedRTSLayerUtil_instanceValue[] = newAdvancedRTSLayerUtil()
+    end
+    AdvancedRTSLayerUtil_instanceValue[]
+end
+function staticSet_instance(::Type{AdvancedRTSLayerUtil}, value)
+    AdvancedRTSLayerUtil_instanceSet[] = true
+    AdvancedRTSLayerUtil_instanceValue[] = value
+end
+
+function initFieldsAdvancedRTSLayerUtil(this::AdvancedRTSLayerUtil)
+    nothing
+end
+
+function initAdvancedRTSLayerUtil(this::AdvancedRTSLayerUtil)
+    initFieldsAdvancedRTSLayerUtil(this)
+end
+
+function newAdvancedRTSLayerUtil()
+    this = AdvancedRTSLayerUtil()
+    initAdvancedRTSLayerUtil(this)
+    this
+end
 
 
-class AdvancedRTSLayerUtil:
-    instance: AdvancedRTSLayerUtil = None
-    
+function getInstance(::Type{AdvancedRTSLayerUtil})
+        return staticGet_instance(AdvancedRTSLayerUtil)
+end
 
-    @staticmethod
-    def getInstance() -> AdvancedRTSLayerUtil:
-        return AdvancedRTSLayerUtil.instance
-    
 
-    def createFakeRTSLayerHashtable(self, baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap) -> ABHashtable[object, object]:
-        from org.allbinary.game.layer.RTSLayerUtil import RTSLayerUtil
-        from org.allbinary.game.layer.waypoint.WorkWaypoint import WorkWaypoint
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        from org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap import BaseRaceTrackGeographicMap
-        from org.allbinary.util.ABHashtable import ABHashtable
-        hashtable: ABHashtable[object, object] = RTSLayerUtil.getInstance().createFakeRTSLayerHashtable(baseRaceTrackGeographicMap)
-        hashtable.put(WorkWaypoint.ID, SmallIntegerSingletonFactory.getInstance().getAt(50))
+function createFakeRTSLayerHashtable(this::AdvancedRTSLayerUtil, baseRaceTrackGeographicMap)
+        local hashtable = AllBinary.createFakeRTSLayerHashtable(AllBinary.getInstance(RTSLayerUtil), baseRaceTrackGeographicMap)
+        AllBinary.put(hashtable, staticGet_ID(WorkWaypoint), AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(50)))
         return hashtable
-# from org.allbinary.game.layer.waypoint.WorkWaypoint import WorkWaypoint
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap import BaseRaceTrackGeographicMap
-# from org.allbinary.util.ABHashtable import ABHashtable
-
-
-def _AdvancedRTSLayerUtil_instance() -> object:
-    return AdvancedRTSLayerUtil()
-
-lazy_static(AdvancedRTSLayerUtil, "instance", _AdvancedRTSLayerUtil_instance)
+end
 

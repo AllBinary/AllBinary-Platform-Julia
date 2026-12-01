@@ -1,98 +1,112 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.platform
 
-from __future__ import annotations
+# extends GeographicMapCellTypeFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct BasicPlatormGeographicMapCellTypeFactory <: JObject
+    enumerationUtil::Any
+    BLOCK_CELL_TYPE::Any
+    JUMP_THRU_CELL_TYPE::Any
+    LADDER_CELL_TYPE::Any
+    maxTileId::Int32
+    BasicPlatormGeographicMapCellTypeFactory() = new()
+end
 
-from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
 
-
-class BasicPlatormGeographicMapCellTypeFactory(GeographicMapCellTypeFactory):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.EnumerationUtil import EnumerationUtil
-        self.enumerationUtil: EnumerationUtil = EnumerationUtil.getInstance()
-        self.BLOCK_CELL_TYPE: BasicPlatormGeographicMapCellType = None
-        self.JUMP_THRU_CELL_TYPE: BasicPlatormGeographicMapCellType = None
-        self.LADDER_CELL_TYPE: BasicPlatormGeographicMapCellType = None
-        self.maxTileId: int = None
+function initFieldsBasicPlatormGeographicMapCellTypeFactory(this::BasicPlatormGeographicMapCellTypeFactory)
+    this.enumerationUtil = nothing
+    this.BLOCK_CELL_TYPE = nothing
+    this.JUMP_THRU_CELL_TYPE = nothing
+    this.LADDER_CELL_TYPE = nothing
+    this.maxTileId = Int32(0)
+    this.enumerationUtil = AllBinary.getInstance(EnumerationUtil)
     
+    
+    
+    
+    nothing
+end
 
-    def __init__(self, tileTypeToTileIdsMap: ABHashtable[object, object], maxTileId: int) -> None:
-        from org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellType import BasicPlatormGeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellType import BasicPlatormGeographicMapCellType
-        from java.util.Enumeration import Enumeration
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.util.ABHashtable import ABHashtable
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().__init__()
-        self._init_fields()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.logUtil.putF(commonStrings.START, self, commonStrings.INIT)
-        self.maxTileId = maxTileId
-        GeographicMapCellType(0, 0)
-        BLOCK_CELL_TYPE: BasicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType.createType(1)
-        JUMP_THRU_CELL_TYPE: BasicPlatormGeographicMapCellType = BLOCK_CELL_TYPE
-        LADDER_CELL_TYPE: BasicPlatormGeographicMapCellType = BLOCK_CELL_TYPE
-        PLATFORM: str = "Platform"
-        JUMP_TRHU: str = "JumpThru"
-        LADDER: str = "Ladder"
-        enumeration: Enumeration = tileTypeToTileIdsMap.keys()
-        idsWithTypeList: BasicArrayList = None
-        key: str = None
-        basicPlatormGeographicMapCellType: BasicPlatormGeographicMapCellType = None
-        while self.enumerationUtil.hasMoreElements(enumeration):
-            key = self.enumerationUtil.nextElement(enumeration)
-            self.logUtil.putF(key, self, commonStrings.INIT)
-            idsWithTypeList = tileTypeToTileIdsMap.get(key)
-            basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType(idsWithTypeList)
-            if (key == PLATFORM):
+
+function initBasicPlatormGeographicMapCellTypeFactory(this::BasicPlatormGeographicMapCellTypeFactory, tileTypeToTileIdsMap, maxTileId)
+        initGeographicMapCellTypeFactory(this)
+        initFieldsBasicPlatormGeographicMapCellTypeFactory(this)
+        local commonStrings = AllBinary.getInstance(CommonStrings)
+        AllBinary.putF(this.logUtil, commonStrings.START, this, commonStrings.INIT)
+        this.maxTileId = maxTileId
+        newGeographicMapCellType(Int32(0), Int32(0))
+        local BLOCK_CELL_TYPE = AllBinary.createType(BasicPlatormGeographicMapCellType, Int32(1))
+        local JUMP_THRU_CELL_TYPE = BLOCK_CELL_TYPE
+        local LADDER_CELL_TYPE = BLOCK_CELL_TYPE
+        local PLATFORM = "Platform"
+        local JUMP_TRHU = "JumpThru"
+        local LADDER = "Ladder"
+        local enumeration = AllBinary.keys(tileTypeToTileIdsMap)
+        local idsWithTypeList = nothing
+        local key = nothing
+        local basicPlatormGeographicMapCellType = nothing
+        while AllBinary.hasMoreElements(this.enumerationUtil, enumeration)
+            key = (AllBinary.nextElement(this.enumerationUtil, enumeration))
+            AllBinary.putF(this.logUtil, key, this, commonStrings.INIT)
+            idsWithTypeList = (AllBinary.get(tileTypeToTileIdsMap, key))
+            basicPlatormGeographicMapCellType = newBasicPlatormGeographicMapCellType(idsWithTypeList)
+            if (key == PLATFORM)
                 BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType
-            if (key == JUMP_TRHU):
+            end
+            if (key == JUMP_TRHU)
                 JUMP_THRU_CELL_TYPE = basicPlatormGeographicMapCellType
-            if (key == LADDER):
+            end
+            if (key == LADDER)
                 LADDER_CELL_TYPE = basicPlatormGeographicMapCellType
-        self.BLOCK_CELL_TYPE = BLOCK_CELL_TYPE
-        self.JUMP_THRU_CELL_TYPE = JUMP_THRU_CELL_TYPE
-        self.LADDER_CELL_TYPE = LADDER_CELL_TYPE
-        GeographicMapCellType(self.maxTileId - 1, 0)
-        GeographicMapCellType(self.maxTileId - 2, 0)
-    
+            end
+        end
+        this.BLOCK_CELL_TYPE = BLOCK_CELL_TYPE
+        this.JUMP_THRU_CELL_TYPE = JUMP_THRU_CELL_TYPE
+        this.LADDER_CELL_TYPE = LADDER_CELL_TYPE
+        newGeographicMapCellType(this.maxTileId - Int32(1), Int32(0))
+        newGeographicMapCellType(this.maxTileId - Int32(2), Int32(0))
+        nothing
+end
 
-    def getStartType(self) -> int:
-        return self.maxTileId - 1
-    
+function newBasicPlatormGeographicMapCellTypeFactory(tileTypeToTileIdsMap, maxTileId)
+    this = BasicPlatormGeographicMapCellTypeFactory()
+    initBasicPlatormGeographicMapCellTypeFactory(this, tileTypeToTileIdsMap, maxTileId)
+    this
+end
 
-    def getEndType(self) -> int:
-        return self.maxTileId - 2
-    
 
-    def getEmptyType(self) -> int:
-        return 0
-    
+function getStartType(this::BasicPlatormGeographicMapCellTypeFactory)
+        return this.maxTileId - Int32(1)
+end
 
-    def isPath(self, cellType: GeographicMapCellType) -> bool:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        if cellType.getType() == 0:
-            return True
-        return False
-# from java.util.Enumeration import Enumeration
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.EnumerationUtil import EnumerationUtil
 
+function getEndType(this::BasicPlatormGeographicMapCellTypeFactory)
+        return this.maxTileId - Int32(2)
+end
+
+
+function getEmptyType(this::BasicPlatormGeographicMapCellTypeFactory)
+        return Int32(0)
+end
+
+
+function isPath(this::BasicPlatormGeographicMapCellTypeFactory, cellType)
+        if AllBinary.getType(cellType) == Int32(0)
+            return true
+        end
+        return false
+end
 

@@ -1,304 +1,342 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+# extends PlayerGameInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct SelectedRTSLayersPlayerGameInput <: JObject
+    inputProcessorArray::Any
+    list::Any
+    isSingleKeyProcessing::Bool
+    selectedRTSLayersList::Any
+    preSelectedRTSLayersList::Any
+    paintSelectedRTSLayersList::Any
+    rtsPlayerLayerInterface::Any
+    selectRTSLayerVisitorInterface::Any
+    upgradeGameNotificationEvent::Any
+    noMoneyGameNotificationEvent::Any
+    downgradeGameNotificationEvent::Any
+    SelectedRTSLayersPlayerGameInput() = new()
+end
 
-from org.allbinary.game.input.PlayerGameInput import PlayerGameInput
 
-
-class SelectedRTSLayersPlayerGameInput(PlayerGameInput):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.game.configuration.feature.InputFeatureFactory import InputFeatureFactory
-        from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-        from org.allbinary.logic.util.visitor.Visitor import Visitor
-        self.inputProcessorArray: list[GameInputProcessor] = [None] * (InputFactory.getInstance().MAX)
-        self.list_: BasicArrayList = None
-        self.isSingleKeyProcessing: bool = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) or Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS)
-        self.selectedRTSLayersList: BasicArrayList = BasicArrayListD()
-        self.preSelectedRTSLayersList: BasicArrayList = BasicArrayListD()
-        self.paintSelectedRTSLayersList: BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance()
-        self.rtsPlayerLayerInterface: RTSPlayerLayerInterface = None
-        self.selectRTSLayerVisitorInterface: Visitor = None
-        self.upgradeGameNotificationEvent: GameNotificationEvent = None
-        self.noMoneyGameNotificationEvent: GameNotificationEvent = None
-        self.downgradeGameNotificationEvent: GameNotificationEvent = None
+function initFieldsSelectedRTSLayersPlayerGameInput(this::SelectedRTSLayersPlayerGameInput)
+    this.inputProcessorArray = nothing
+    this.list = nothing
+    this.isSingleKeyProcessing = false
+    this.selectedRTSLayersList = nothing
+    this.preSelectedRTSLayersList = nothing
+    this.paintSelectedRTSLayersList = nothing
+    this.rtsPlayerLayerInterface = nothing
+    this.selectRTSLayerVisitorInterface = nothing
+    this.upgradeGameNotificationEvent = nothing
+    this.noMoneyGameNotificationEvent = nothing
+    this.downgradeGameNotificationEvent = nothing
+    this.inputProcessorArray = jNewArray(Any, AllBinary.getInstance(InputFactory).MAX, nothing)
     
-
-    def __init__(self, towerInfoPaintable: RTSLayerInfoPaintable, rtsPlayerLayerInterface: RTSPlayerLayerInterface, list_: BasicArrayList, playerInputId: int, selectRTSLayerVisitorFactoryInterface: SelectRTSLayerVisitorFactoryInterface) -> None:
-        from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
-        from org.allbinary.game.layer.RTSLayerInfoPaintable import RTSLayerInfoPaintable
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        super().__init__(list_, BasicArrayListD(), playerInputId)
-        self._init_fields()
-        self.initInputProcessors()
-        self.rtsPlayerLayerInterface = rtsPlayerLayerInterface
-        self.list_ = list_
-        self.selectRTSLayerVisitorInterface = selectRTSLayerVisitorFactoryInterface.create(self)
-        smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()
-        self.upgradeGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().UPGRADE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.noMoneyGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.downgradeGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().DOWNGRADE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
+    this.isSingleKeyProcessing = AllBinary.isFeature(AllBinary.getInstance(Features), AllBinary.getInstance(InputFeatureFactory).SINGLE_KEY_REPEAT_PRESS) || AllBinary.isFeature(AllBinary.getInstance(Features), AllBinary.getInstance(InputFeatureFactory).SINGLE_KEY_PRESS)
+    this.selectedRTSLayersList = newBasicArrayListD()
+    this.preSelectedRTSLayersList = newBasicArrayListD()
+    this.paintSelectedRTSLayersList = AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
     
-
-    # throws Exception
-    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager: AllBinaryGameLayerManager) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        self.upgradeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        self.noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        self.downgradeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     
-
-    def isSelected(self, rtsLayer: RTSLayer) -> bool:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        if self.selectedRTSLayersList.contains(rtsLayer):
-            return True
-        else:
-            return False
     
-
-    # throws Exception
-    def upgrade(self) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.capital.Capital import Capital
-        from org.allbinary.media.audio.UpgradeSound import UpgradeSound
-        from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-        from org.allbinary.media.audio.ErrorSound import ErrorSound
-        anyChanged: bool = False
-        for index in range(self.selectedRTSLayersList.size() - 1, 0 - 1, -1):
-            rtsLayer: RTSLayer = self.selectedRTSLayersList.get(index)
-            if rtsLayer.isUpgradeable():
-                capital: Capital = self.rtsPlayerLayerInterface.getCapital()
-                upgradeCost: int = rtsLayer.getUpgradeCost()
-                if upgradeCost <= capital.getTotalMoney():
-                    anyChanged = True
-                    self.rtsPlayerLayerInterface.add(UpgradeSound.getInstance())
-                    rtsLayer.upgrade()
-                    capital.removeMoney(upgradeCost)
-                    if not self.rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                        GameNotificationEventHandler.getInstance().fireEvent(self.upgradeGameNotificationEvent)
-                else:
-                    self.rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-                    if not self.rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                        GameNotificationEventHandler.getInstance().fireEvent(self.noMoneyGameNotificationEvent)
-        if anyChanged:
-            rtsPlayerGameInput: RTSPlayerGameInput = (self.rtsPlayerLayerInterface.getPlayerGameInput())
-            rtsPlayerGameInput.updatePaintable()
     
-
-    # throws Exception
-    def downgrade(self) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.capital.Capital import Capital
-        from org.allbinary.media.audio.DowngradeSound import DowngradeSound
-        from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-        anyChanged: bool = False
-        index = self.selectedRTSLayersList.size()
-        while (index := index - 1) >= 0:
-            rtsLayer: RTSLayer = self.selectedRTSLayersList.get(index)
-            if rtsLayer.isDowngradeable():
-                anyChanged = True
-                self.rtsPlayerLayerInterface.add(DowngradeSound.getInstance())
-                downgradeCost: int = rtsLayer.getDowngradeCost()
-                rtsLayer.downgrade()
-                capital: Capital = self.rtsPlayerLayerInterface.getCapital()
-                capital.addMoney(downgradeCost)
-                if not self.rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                    GameNotificationEventHandler.getInstance().fireEvent(self.downgradeGameNotificationEvent)
-        if anyChanged:
-            rtsPlayerGameInput: RTSPlayerGameInput = (self.rtsPlayerLayerInterface.getPlayerGameInput())
-            rtsPlayerGameInput.updatePaintable()
     
+    nothing
+end
 
-    def initInputProcessors(self) -> None:
-        from org.allbinary.game.input.SelectedRTSLayersPlayerUpgradeGameInputProcessor import SelectedRTSLayersPlayerUpgradeGameInputProcessor
-        from org.allbinary.game.input.SelectedRTSLayersPlayerDowngradeGameInputProcessor import SelectedRTSLayersPlayerDowngradeGameInputProcessor
-        from org.allbinary.game.input.GameInputProcessorUtil import GameInputProcessorUtil
-        from javax.microedition.lcdui.Canvas import Canvas
-        self.inputProcessorArray[Canvas.KEY_NUM1] = SelectedRTSLayersPlayerUpgradeGameInputProcessor(self)
-        self.inputProcessorArray[Canvas.KEY_NUM3] = SelectedRTSLayersPlayerDowngradeGameInputProcessor(self)
-        GameInputProcessorUtil.init(self.inputProcessorArray)
-    
 
-    # throws Exception
-    def processInputKey(self, key: int) -> None:
-        from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        if self.selectedRTSLayersList is not None:
-            self.inputProcessorArray[key].processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE)
-    
+function initSelectedRTSLayersPlayerGameInput(this::SelectedRTSLayersPlayerGameInput, towerInfoPaintable, rtsPlayerLayerInterface, list, playerInputId, selectRTSLayerVisitorFactoryInterface)
+        initPlayerGameInput(this, list, newBasicArrayListD(), playerInputId)
+        initFieldsSelectedRTSLayersPlayerGameInput(this)
+        AllBinary.initInputProcessors(this)
+        this.rtsPlayerLayerInterface = rtsPlayerLayerInterface
+        this.list = list
+        this.selectRTSLayerVisitorInterface = AllBinary.create(selectRTSLayerVisitorFactoryInterface, this)
+        local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
+        local basicColorFactory = AllBinary.getInstance(BasicColorFactory)
+        this.upgradeGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).UPGRADE, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        this.noMoneyGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).NO_MONEY, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        this.downgradeGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).DOWNGRADE, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        nothing
+end
 
-    # throws Exception
-    def processInput(self, layerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        try:
-            size: int = self.list_.size()
-            key: int = 0
-            for index in range(0, size):
-                gameKeyEvent: GameKeyEvent = self.list_.get(index)
-                key = gameKeyEvent.getKey()
-                self.processInputKey(key)
-            if self.isSingleKeyProcessing:
-                self.clear()
-            else:
-                self.update()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
-    
+function newSelectedRTSLayersPlayerGameInput(towerInfoPaintable, rtsPlayerLayerInterface, list, playerInputId, selectRTSLayerVisitorFactoryInterface)
+    this = SelectedRTSLayersPlayerGameInput()
+    initSelectedRTSLayersPlayerGameInput(this, towerInfoPaintable, rtsPlayerLayerInterface, list, playerInputId, selectRTSLayerVisitorFactoryInterface)
+    this
+end
 
-    def getSelectedBasicArrayList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.selectedRTSLayersList
-    
 
-    def addSelectedRTSLayer(self, selectedLayer: RTSLayer) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance()
-        if selectedLayer == CollidableDestroyableDamageableLayer.getNullInstance():
-            self.deselectAll()
-            self.selectedRTSLayersList.clear()
-        else:
-            if not self.selectedRTSLayersList.contains(selectedLayer):
-                self.selectedRTSLayersList.add(selectedLayer)
-        self.paintSelectedRTSLayersList = self.selectedRTSLayersList
-    
+function setAllBinaryGameLayerManager(this::SelectedRTSLayersPlayerGameInput, allBinaryGameLayerManager)
+        local geographicMapCompositeInterface = (allBinaryGameLayerManager)
+        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+        AllBinary.setBasicColorP(this.upgradeGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        AllBinary.setBasicColorP(this.noMoneyGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        AllBinary.setBasicColorP(this.downgradeGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        nothing
+end
 
-    def setSelectedRTSLayer(self, selectedLayer: CollidableDestroyableDamageableLayer) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append("Selected Layer: ")
-        if selectedLayer is not None:
-            stringBuffer.append(selectedLayer.getName())
-        self.logUtil.putF(str(stringBuffer), self, "setSelectedRTSLayer")
-        self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance()
-        self.selectRTSLayerVisitorInterface.visit(selectedLayer)
-        self.deselectAll()
-        if self.selectedRTSLayersList.size() > 0:
-            self.getPreSelectedRTSLayersList().clear()
-            tempList: BasicArrayList = self.getPreSelectedRTSLayersList()
-            self.preSelectedRTSLayersList = self.selectedRTSLayersList
-            self.selectedRTSLayersList = tempList
-            self.logUtil.putF(str(StringMaker().append("Preselected: ").append(str(self.preSelectedRTSLayersList))), self, "setSelectedRTSLayer")
-        if selectedLayer != CollidableDestroyableDamageableLayer.getNullInstance():
-            self.selectedRTSLayersList.add(selectedLayer)
-        self.paintSelectedRTSLayersList = self.selectedRTSLayersList
-    
 
-    def getLastSelectedRtsLayer(self) -> CollidableDestroyableDamageableLayer:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        if self.isAnyRTSLayerSelected():
-            return self.selectedRTSLayersList.get(self.selectedRTSLayersList.size() - 1)
-        else:
-            return CollidableDestroyableDamageableLayer.getNullInstance()
-    
+function isSelected(this::SelectedRTSLayersPlayerGameInput, rtsLayer)
+        if AllBinary.contains(this.selectedRTSLayersList, rtsLayer)
+            return true
+        else
+            return false
+        end
+end
 
-    def selectAllPreselected(self) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append("Select all Preselected: ")
-        stringBuffer.append(str(self.preSelectedRTSLayersList))
-        self.logUtil.putF(str(stringBuffer), self, "selectAllPreselected")
-        for index in range(self.preSelectedRTSLayersList.size() - 1, 0 - 1, -1):
-            rtsLayer: RTSLayer = self.preSelectedRTSLayersList.get(index)
-            rtsLayer.select()
-    
 
-    def deselectAllPreselected(self) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append("Deselect all Preselected: ")
-        stringBuffer.append(str(self.preSelectedRTSLayersList))
-        self.logUtil.putF(str(stringBuffer), self, "deselectAllPreselected")
-        for index in range(self.preSelectedRTSLayersList.size() - 1, 0 - 1, -1):
-            rtsLayer: RTSLayer = self.preSelectedRTSLayersList.get(index)
-            rtsLayer.deselect()
-        self.preSelectedRTSLayersList.clear()
-    
+function upgrade(this::SelectedRTSLayersPlayerGameInput)
+        local anyChanged::Bool = false
+        let
+            local index::Int32 = AllBinary.size(this.selectedRTSLayersList) - Int32(1)
+            while index >= Int32(0)
+            try
+            local rtsLayer = (AllBinary.get(this.selectedRTSLayersList, index))
+            if AllBinary.isUpgradeable(rtsLayer)
+                local capital = AllBinary.getCapital(this.rtsPlayerLayerInterface)
+                local upgradeCost::Int32 = AllBinary.getUpgradeCost(rtsLayer)
+                if upgradeCost <= AllBinary.getTotalMoney(capital)
+                    anyChanged = true
+                    AllBinary.add(this.rtsPlayerLayerInterface, AllBinary.getInstance(UpgradeSound))
+                    AllBinary.upgrade(rtsLayer)
+                    AllBinary.removeMoney(capital, upgradeCost)
+                    if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(this.rtsPlayerLayerInterface)
+                        AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.upgradeGameNotificationEvent)
+                    end
+                else
+                    AllBinary.add(this.rtsPlayerLayerInterface, AllBinary.getInstance(ErrorSound))
+                    if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(this.rtsPlayerLayerInterface)
+                        AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.noMoneyGameNotificationEvent)
+                    end
+                end
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        if anyChanged
+            local rtsPlayerGameInput = ((AllBinary.getPlayerGameInput(this.rtsPlayerLayerInterface)))
+            AllBinary.updatePaintable(rtsPlayerGameInput)
+        end
+        nothing
+end
 
-    def deselectAll(self) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        for index in range(self.selectedRTSLayersList.size() - 1, 0 - 1, -1):
-            rtsLayer: RTSLayer = self.selectedRTSLayersList.get(index)
-            rtsLayer.deselect()
-    
 
-    def isAnyRTSLayerSelected(self) -> bool:
-        if self.selectedRTSLayersList.size() == 0:
-            return False
-        return True
-    
+function downgrade(this::SelectedRTSLayersPlayerGameInput)
+        local anyChanged::Bool = false
+        let
+            local index::Int32 = AllBinary.size(this.selectedRTSLayersList)
+            while (index -= Int32(1)) >= Int32(0)
+            try
+            local rtsLayer = (AllBinary.get(this.selectedRTSLayersList, index))
+            if AllBinary.isDowngradeable(rtsLayer)
+                anyChanged = true
+                AllBinary.add(this.rtsPlayerLayerInterface, AllBinary.getInstance(DowngradeSound))
+                local downgradeCost::Int32 = AllBinary.getDowngradeCost(rtsLayer)
+                AllBinary.downgrade(rtsLayer)
+                local capital = AllBinary.getCapital(this.rtsPlayerLayerInterface)
+                AllBinary.addMoney(capital, downgradeCost)
+                if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(this.rtsPlayerLayerInterface)
+                    AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.downgradeGameNotificationEvent)
+                end
+            end
+            finally
+            end
+            end
+        end
+        if anyChanged
+            local rtsPlayerGameInput = ((AllBinary.getPlayerGameInput(this.rtsPlayerLayerInterface)))
+            AllBinary.updatePaintable(rtsPlayerGameInput)
+        end
+        nothing
+end
 
-    def getPaintSelectedRTSLayersList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.paintSelectedRTSLayersList
-    
 
-    def getPreSelectedRTSLayersList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.preSelectedRTSLayersList
-# from javax.microedition.lcdui.Canvas import Canvas
-# from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.game.layer.RTSLayerInfoPaintable import RTSLayerInfoPaintable
-# from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-# from org.allbinary.game.layer.capital.Capital import Capital
-# from org.allbinary.media.audio.DowngradeSound import DowngradeSound
-# from org.allbinary.media.audio.UpgradeSound import UpgradeSound
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.game.configuration.feature.InputFeatureFactory import InputFeatureFactory
-# from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-# from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.logic.util.visitor.Visitor import Visitor
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.media.audio.ErrorSound import ErrorSound
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-from org.allbinary.game.input.InputFactory import InputFactory
+function initInputProcessors(this::SelectedRTSLayersPlayerGameInput)
+        this.inputProcessorArray[staticGet_KEY_NUM1(Canvas) + 1] = newSelectedRTSLayersPlayerUpgradeGameInputProcessor(this)
+        this.inputProcessorArray[staticGet_KEY_NUM3(Canvas) + 1] = newSelectedRTSLayersPlayerDowngradeGameInputProcessor(this)
+        AllBinary.init(GameInputProcessorUtil, this.inputProcessorArray)
+        nothing
+end
 
+
+function processInputKey(this::SelectedRTSLayersPlayerGameInput, key)
+        if this.selectedRTSLayersList !== nothing
+            AllBinary.processEvent(this.inputProcessorArray[key + 1], AllBinary.getNullInstance(AllBinaryGameLayerManager), staticGet_NONE(GameKeyEvent))
+        end
+        nothing
+end
+
+
+function processInput(this::SelectedRTSLayersPlayerGameInput, layerManager)
+        try
+            local size::Int32 = AllBinary.size(this.list)
+            local key::Int32 = Int32(0)
+            let
+                local index::Int32 = Int32(0)
+                while index < size
+                try
+                local gameKeyEvent = (AllBinary.get(this.list, index))
+                key = AllBinary.getKey(gameKeyEvent)
+                AllBinary.processInputKey(this, key)
+                finally
+                    index += Int32(1)
+                end
+                end
+            end
+            if this.isSingleKeyProcessing
+                AllBinary.clear(this)
+            else
+                AllBinary.update(this)
+            end
+        catch e
+            AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.gameInputStrings.PROCESS_INPUT, e)
+        end
+        nothing
+end
+
+
+function getSelectedBasicArrayList(this::SelectedRTSLayersPlayerGameInput)
+        return this.selectedRTSLayersList
+end
+
+
+function addSelectedRTSLayer(this::SelectedRTSLayersPlayerGameInput, selectedLayer)
+        this.paintSelectedRTSLayersList = AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
+        if selectedLayer === AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+            AllBinary.deselectAll(this)
+            AllBinary.clear(this.selectedRTSLayersList)
+        else
+            if !AllBinary.contains(this.selectedRTSLayersList, selectedLayer)
+                AllBinary.add(this.selectedRTSLayersList, selectedLayer)
+            end
+        end
+        this.paintSelectedRTSLayersList = this.selectedRTSLayersList
+        nothing
+end
+
+
+function setSelectedRTSLayer(this::SelectedRTSLayersPlayerGameInput, selectedLayer)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, "Selected Layer: ")
+        if selectedLayer !== nothing
+            AllBinary.append(stringBuffer, AllBinary.getName(selectedLayer))
+        end
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "setSelectedRTSLayer")
+        this.paintSelectedRTSLayersList = AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
+        AllBinary.visit(this.selectRTSLayerVisitorInterface, selectedLayer)
+        AllBinary.deselectAll(this)
+        if AllBinary.size(this.selectedRTSLayersList) > Int32(0)
+            AllBinary.clear(AllBinary.getPreSelectedRTSLayersList(this))
+            local tempList = AllBinary.getPreSelectedRTSLayersList(this)
+            this.preSelectedRTSLayersList = this.selectedRTSLayersList
+            this.selectedRTSLayersList = tempList
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Preselected: "), AllBinary.toString(this.preSelectedRTSLayersList))), this, "setSelectedRTSLayer")
+        end
+        if selectedLayer !== AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+            AllBinary.add(this.selectedRTSLayersList, selectedLayer)
+        end
+        this.paintSelectedRTSLayersList = this.selectedRTSLayersList
+        nothing
+end
+
+
+function getLastSelectedRtsLayer(this::SelectedRTSLayersPlayerGameInput)
+        if AllBinary.isAnyRTSLayerSelected(this)
+            return (AllBinary.get(this.selectedRTSLayersList, AllBinary.size(this.selectedRTSLayersList) - Int32(1)))
+        else
+            return AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+        end
+end
+
+
+function selectAllPreselected(this::SelectedRTSLayersPlayerGameInput)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, "Select all Preselected: ")
+        AllBinary.append(stringBuffer, AllBinary.toString(this.preSelectedRTSLayersList))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "selectAllPreselected")
+        let
+            local index::Int32 = AllBinary.size(this.preSelectedRTSLayersList) - Int32(1)
+            while index >= Int32(0)
+            try
+            local rtsLayer = (AllBinary.get(this.preSelectedRTSLayersList, index))
+            AllBinary.select(rtsLayer)
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
+
+
+function deselectAllPreselected(this::SelectedRTSLayersPlayerGameInput)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, "Deselect all Preselected: ")
+        AllBinary.append(stringBuffer, AllBinary.toString(this.preSelectedRTSLayersList))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "deselectAllPreselected")
+        let
+            local index::Int32 = AllBinary.size(this.preSelectedRTSLayersList) - Int32(1)
+            while index >= Int32(0)
+            try
+            local rtsLayer = (AllBinary.get(this.preSelectedRTSLayersList, index))
+            AllBinary.deselect(rtsLayer)
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        AllBinary.clear(this.preSelectedRTSLayersList)
+        nothing
+end
+
+
+function deselectAll(this::SelectedRTSLayersPlayerGameInput)
+        let
+            local index::Int32 = AllBinary.size(this.selectedRTSLayersList) - Int32(1)
+            while index >= Int32(0)
+            try
+            local rtsLayer = (AllBinary.get(this.selectedRTSLayersList, index))
+            AllBinary.deselect(rtsLayer)
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
+
+
+function isAnyRTSLayerSelected(this::SelectedRTSLayersPlayerGameInput)
+        if AllBinary.size(this.selectedRTSLayersList) == Int32(0)
+            return false
+        end
+        return true
+end
+
+
+function getPaintSelectedRTSLayersList(this::SelectedRTSLayersPlayerGameInput)
+        return this.paintSelectedRTSLayersList
+end
+
+
+function getPreSelectedRTSLayersList(this::SelectedRTSLayersPlayerGameInput)
+        return this.preSelectedRTSLayersList
+end
 

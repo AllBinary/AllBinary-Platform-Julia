@@ -1,140 +1,188 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+mutable struct RaceTrackData <: JObject
+    tileSetImage::Any
+    miniTileSetImage::Any
+    cellWidth::Int32
+    cellHeight::Int32
+    miniCellWidth::Int32
+    miniCellHeight::Int32
+    mapArray::Any
+    cellTypeIdToGeographicMapCellTypeArray::Any
+    NO_OVER_PASSES_ARRAY::Any
+    overPassGeographicMapCellPositionArray::Any
+    id::Any
+    RaceTrackData() = new()
+end
 
 
-
-class RaceTrackData:
-
-    def _init_fields(self) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.logic.NullUtil import NullUtil
-        self.tileSetImage: Image = NullImage.NULL_IMAGE
-        self.miniTileSetImage: Image = NullImage.NULL_IMAGE
-        self.cellWidth: int = 0
-        self.cellHeight: int = 0
-        self.miniCellWidth: int = 0
-        self.miniCellHeight: int = 0
-        self.mapArray: list[list[int]] = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY
-        self.cellTypeIdToGeographicMapCellTypeArray: list[int] = NullUtil.getInstance().NULL_INT_ARRAY
-        self.NO_OVER_PASSES_ARRAY: list[CellPosition] = [None] * (0)
-        self.overPassGeographicMapCellPositionArray: list[CellPosition] = self.NO_OVER_PASSES_ARRAY
-        self.id: int = None
+function initFieldsRaceTrackData(this::RaceTrackData)
+    this.tileSetImage = nothing
+    this.miniTileSetImage = nothing
+    this.cellWidth = Int32(0)
+    this.cellHeight = Int32(0)
+    this.miniCellWidth = Int32(0)
+    this.miniCellHeight = Int32(0)
+    this.mapArray = nothing
+    this.cellTypeIdToGeographicMapCellTypeArray = nothing
+    this.NO_OVER_PASSES_ARRAY = nothing
+    this.overPassGeographicMapCellPositionArray = nothing
+    this.id = nothing
+    this.tileSetImage = staticGet_NULL_IMAGE(NullImage)
+    this.miniTileSetImage = staticGet_NULL_IMAGE(NullImage)
+    this.cellWidth = Int32(0)
+    this.cellHeight = Int32(0)
+    this.miniCellWidth = Int32(0)
+    this.miniCellHeight = Int32(0)
+    this.mapArray = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY_ARRAY
+    this.cellTypeIdToGeographicMapCellTypeArray = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY
+    this.NO_OVER_PASSES_ARRAY = jNewArray(Any, Int32(0), nothing)
+    this.overPassGeographicMapCellPositionArray = this.NO_OVER_PASSES_ARRAY
     
+    nothing
+end
 
-    def __init__(self, id: int, cellWidth: int, cellHeight: int, miniCellWidth: int, miniCellHeight: int, cellTypeIdToGeographicMapCellTypeArray: list[int], mapArray: list[list[int]]) -> None:
-        self._init_fields()
-        self.id = id
-        self.cellWidth = cellWidth
-        self.cellHeight = cellHeight
-        self.miniCellWidth = miniCellWidth
-        self.miniCellHeight = miniCellHeight
-        self.mapArray = mapArray
-        self.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
-    
 
-    def setMapArray(self, mapArray: list[list[int]]) -> None:
-        self.mapArray = mapArray
-    
+function initRaceTrackData(this::RaceTrackData, id, cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray)
+        initFieldsRaceTrackData(this)
+        this.id = id
+        this.cellWidth = cellWidth
+        this.cellHeight = cellHeight
+        this.miniCellWidth = miniCellWidth
+        this.miniCellHeight = miniCellHeight
+        this.mapArray = mapArray
+        this.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
+        nothing
+end
 
-    def getMapArray(self) -> list[list[int]]:
-        return self.mapArray
-    
+function newRaceTrackData(id, cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray)
+    this = RaceTrackData()
+    initRaceTrackData(this, id, cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray)
+    this
+end
 
-    def setCellTypeIdToGeographicMapCellTypeArray(self, cellTypeIdToGeographicMapCellTypeArray: list[int]) -> None:
-        self.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
-    
 
-    def getCellTypeIdToGeographicMapCellTypeArray(self) -> list[int]:
-        return self.cellTypeIdToGeographicMapCellTypeArray
-    
+function setMapArray(this::RaceTrackData, mapArray)
+        this.mapArray = mapArray
+        nothing
+end
 
-    def setCellWidth(self, cellWidth: int) -> None:
-        self.cellWidth = cellWidth
-    
 
-    def getCellWidth(self) -> int:
-        return self.cellWidth
-    
+function getMapArray(this::RaceTrackData)
+        return this.mapArray
+end
 
-    def setCellHeight(self, cellHeight: int) -> None:
-        self.cellHeight = cellHeight
-    
 
-    def getCellHeight(self) -> int:
-        return self.cellHeight
-    
+function setCellTypeIdToGeographicMapCellTypeArray(this::RaceTrackData, cellTypeIdToGeographicMapCellTypeArray)
+        this.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
+        nothing
+end
 
-    def getOverPassGeographicMapCellPositionArray(self) -> list[CellPosition]:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        return self.overPassGeographicMapCellPositionArray
-    
 
-    def setOverPassGeographicMapCellPositionArray(self, overPassGeographicMapCellPositionArray: list[CellPosition]) -> None:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        self.overPassGeographicMapCellPositionArray = overPassGeographicMapCellPositionArray
-    
+function getCellTypeIdToGeographicMapCellTypeArray(this::RaceTrackData)
+        return this.cellTypeIdToGeographicMapCellTypeArray
+end
 
-    def getTileSetImage(self) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        return self.tileSetImage
-    
 
-    def setTileSetImage(self, tileSetImage: Image) -> None:
-        from javax.microedition.lcdui.Image import Image
-        self.tileSetImage = tileSetImage
-    
+function setCellWidth(this::RaceTrackData, cellWidth)
+        this.cellWidth = cellWidth
+        nothing
+end
 
-    def getMiniTileSetImage(self) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        return self.miniTileSetImage
-    
 
-    def setMiniTileSetImage(self, miniTileSetImage: Image) -> None:
-        from javax.microedition.lcdui.Image import Image
-        self.miniTileSetImage = miniTileSetImage
-    
+function getCellWidth(this::RaceTrackData)
+        return this.cellWidth
+end
 
-    def getMiniCellWidth(self) -> int:
-        return self.miniCellWidth
-    
 
-    def setMiniCellWidth(self, miniCellWidth: int) -> None:
-        self.miniCellWidth = miniCellWidth
-    
+function setCellHeight(this::RaceTrackData, cellHeight)
+        this.cellHeight = cellHeight
+        nothing
+end
 
-    def getMiniCellHeight(self) -> int:
-        return self.miniCellHeight
-    
 
-    def setMiniCellHeight(self, miniCellHeight: int) -> None:
-        self.miniCellHeight = miniCellHeight
-    
+function getCellHeight(this::RaceTrackData)
+        return this.cellHeight
+end
 
-    def setId(self, id: int) -> None:
-        self.id = id
-    
 
-    def getId(self) -> int:
-        return self.id
-# from javax.microedition.lcdui.Image import Image
-# from javax.microedition.lcdui.NullImage import NullImage
-# from org.allbinary.graphics.CellPosition import CellPosition
-# from org.allbinary.logic.NullUtil import NullUtil
+function getOverPassGeographicMapCellPositionArray(this::RaceTrackData)
+        return this.overPassGeographicMapCellPositionArray
+end
 
+
+function setOverPassGeographicMapCellPositionArray(this::RaceTrackData, overPassGeographicMapCellPositionArray)
+        this.overPassGeographicMapCellPositionArray = overPassGeographicMapCellPositionArray
+        nothing
+end
+
+
+function getTileSetImage(this::RaceTrackData)
+        return this.tileSetImage
+end
+
+
+function setTileSetImage(this::RaceTrackData, tileSetImage)
+        this.tileSetImage = tileSetImage
+        nothing
+end
+
+
+function getMiniTileSetImage(this::RaceTrackData)
+        return this.miniTileSetImage
+end
+
+
+function setMiniTileSetImage(this::RaceTrackData, miniTileSetImage)
+        this.miniTileSetImage = miniTileSetImage
+        nothing
+end
+
+
+function getMiniCellWidth(this::RaceTrackData)
+        return this.miniCellWidth
+end
+
+
+function setMiniCellWidth(this::RaceTrackData, miniCellWidth)
+        this.miniCellWidth = miniCellWidth
+        nothing
+end
+
+
+function getMiniCellHeight(this::RaceTrackData)
+        return this.miniCellHeight
+end
+
+
+function setMiniCellHeight(this::RaceTrackData, miniCellHeight)
+        this.miniCellHeight = miniCellHeight
+        nothing
+end
+
+
+function setId(this::RaceTrackData, id)
+        this.id = id
+        nothing
+end
+
+
+function getId(this::RaceTrackData)
+        return this.id
+end
 

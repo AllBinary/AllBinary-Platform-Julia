@@ -1,50 +1,65 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.building.event
 
-from __future__ import annotations
+# extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct LocalPlayerBuildingEventHandler <: JObject
+    LocalPlayerBuildingEventHandler() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
+const LocalPlayerBuildingEventHandler_eventHandlerValue = Ref{Any}(nothing)
+const LocalPlayerBuildingEventHandler_eventHandlerSet = Ref(false)
+function staticGet_eventHandler(::Type{LocalPlayerBuildingEventHandler})
+    if !LocalPlayerBuildingEventHandler_eventHandlerSet[]
+        LocalPlayerBuildingEventHandler_eventHandlerSet[] = true
+        LocalPlayerBuildingEventHandler_eventHandlerValue[] = newLocalPlayerBuildingEventHandler()
+    end
+    LocalPlayerBuildingEventHandler_eventHandlerValue[]
+end
+function staticSet_eventHandler(::Type{LocalPlayerBuildingEventHandler}, value)
+    LocalPlayerBuildingEventHandler_eventHandlerSet[] = true
+    LocalPlayerBuildingEventHandler_eventHandlerValue[] = value
+end
 
-
-class LocalPlayerBuildingEventHandler(BasicEventHandler):
-    eventHandler: LocalPlayerBuildingEventHandler = None
-    
-
-    def __init__(self) -> None:
-        super().__init__()
-    
-
-    @staticmethod
-    def getInstance() -> LocalPlayerBuildingEventHandler:
-        return LocalPlayerBuildingEventHandler.eventHandler
-    
-
-    # throws Exception
-    def process(self, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) -> None:
-        from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-        buildingEventListenerInterface: BuildingEventListenerInterface = (eventListenerInterface)
-        buildingEventListenerInterface.onBuildingEvent(eventObject)
-# from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+function initFieldsLocalPlayerBuildingEventHandler(this::LocalPlayerBuildingEventHandler)
+    nothing
+end
 
 
-def _LocalPlayerBuildingEventHandler_eventHandler() -> object:
-    return LocalPlayerBuildingEventHandler()
+function initLocalPlayerBuildingEventHandler(this::LocalPlayerBuildingEventHandler)
+        initBasicEventHandler(this)
+        initFieldsLocalPlayerBuildingEventHandler(this)
+        nothing
+        nothing
+end
 
-lazy_static(LocalPlayerBuildingEventHandler, "eventHandler", _LocalPlayerBuildingEventHandler_eventHandler)
+function newLocalPlayerBuildingEventHandler()
+    this = LocalPlayerBuildingEventHandler()
+    initLocalPlayerBuildingEventHandler(this)
+    this
+end
+
+
+function getInstance(::Type{LocalPlayerBuildingEventHandler})
+        return staticGet_eventHandler(LocalPlayerBuildingEventHandler)
+end
+
+
+function process(this::LocalPlayerBuildingEventHandler, eventObject, eventListenerInterface)
+        local buildingEventListenerInterface = ((eventListenerInterface))
+        AllBinary.onBuildingEvent(buildingEventListenerInterface, (eventObject))
+        nothing
+end
 

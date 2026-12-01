@@ -1,86 +1,113 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.rts.technology
 
-from __future__ import annotations
+mutable struct RepairTechnology <: JObject
+    level::Int32
+    maxLevel::Int32
+    RepairTechnology() = new()
+end
 
-from org.allbinary.game.layer.RTSInterface import RTSInterface
 
-
-class RepairTechnology(RTSInterface):
-
-    def _init_fields(self) -> None:
-        self.level: int = 0
-        self.maxLevel: int = None
+function initFieldsRepairTechnology(this::RepairTechnology)
+    this.level = Int32(0)
+    this.maxLevel = Int32(0)
+    this.level = Int32(0)
     
+    nothing
+end
 
-    def __init__(self, maxLevel: int) -> None:
-        self._init_fields()
-        self.maxLevel = maxLevel
-    
 
-    def isCompleted(self) -> bool:
-        return False
-    
+function initRepairTechnology(this::RepairTechnology, maxLevel)
+        initFieldsRepairTechnology(this)
+        this.maxLevel = maxLevel
+        nothing
+end
 
-    def getPercentComplete(self) -> int:
-        return 0
-    
+function newRepairTechnology(maxLevel)
+    this = RepairTechnology()
+    initRepairTechnology(this, maxLevel)
+    this
+end
 
-    def getLevel(self) -> int:
-        return self.level
-    
 
-    def getMaxLevel(self) -> int:
-        return self.maxLevel
-    
+function isCompleted(this::RepairTechnology)
+        return false
+end
 
-    def getCost(self) -> int:
-        return 0
-    
 
-    def downgrade(self) -> None:
-        pass
-    
+function getPercentComplete(this::RepairTechnology)
+        return Int32(0)
+end
 
-    def getDowngradeCost(self) -> int:
-        return 0
-    
 
-    def isDowngradeable(self) -> bool:
-        return False
-    
+function getLevel(this::RepairTechnology)
+        return this.level
+end
 
-    def getUpgradeCost(self) -> int:
-        return (self.getLevel() * self.getLevel()) * 1000
-    
 
-    def isUpgradeable(self) -> bool:
-        if self.getLevel() < self.getMaxLevel():
-            return True
-        else:
-            return False
-    
+function getMaxLevel(this::RepairTechnology)
+        return this.maxLevel
+end
 
-    def upgrade(self) -> None:
-        from org.allbinary.game.rts.technology.UnitTechnologySingletonFactory import UnitTechnologySingletonFactory
-        self.level += 1
-        unitTechnologySingletonFactory: UnitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
-        unitTechnologySingletonFactory.setRepair(unitTechnologySingletonFactory.getRepair() + (self.getLevel() * 10))
-    
 
-    def isSelfUpgradeable(self) -> bool:
-        return False
+function getCost(this::RepairTechnology)
+        return Int32(0)
+end
 
+
+function downgrade(this::RepairTechnology)
+        nothing
+        nothing
+end
+
+
+function getDowngradeCost(this::RepairTechnology)
+        return Int32(0)
+end
+
+
+function isDowngradeable(this::RepairTechnology)
+        return false
+end
+
+
+function getUpgradeCost(this::RepairTechnology)
+        return (AllBinary.getLevel(this) * AllBinary.getLevel(this)) * Int32(1000)
+end
+
+
+function isUpgradeable(this::RepairTechnology)
+        if AllBinary.getLevel(this) < AllBinary.getMaxLevel(this)
+            return true
+        else
+            return false
+        end
+end
+
+
+function upgrade(this::RepairTechnology)
+        this.level += Int32(1)
+        local unitTechnologySingletonFactory = AllBinary.getInstance(UnitTechnologySingletonFactory)
+        AllBinary.setRepair(unitTechnologySingletonFactory, AllBinary.getRepair(unitTechnologySingletonFactory) + (AllBinary.getLevel(this) * Int32(10)))
+        nothing
+end
+
+
+function isSelfUpgradeable(this::RepairTechnology)
+        return false
+end
 

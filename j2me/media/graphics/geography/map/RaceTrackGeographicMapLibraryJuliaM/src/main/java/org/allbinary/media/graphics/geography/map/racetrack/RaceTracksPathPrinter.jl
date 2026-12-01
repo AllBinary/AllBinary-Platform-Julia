@@ -1,46 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+mutable struct RaceTracksPathPrinter <: JObject
+    RaceTracksPathPrinter() = new()
+end
 
 
+function initFieldsRaceTracksPathPrinter(this::RaceTracksPathPrinter)
+    nothing
+end
 
-class RaceTracksPathPrinter:
-    
+function initRaceTracksPathPrinter(this::RaceTracksPathPrinter)
+    initFieldsRaceTracksPathPrinter(this)
+end
 
-    def printPath(self, list_: BasicArrayList) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        size: int = list_.size()
-        for index in range(0, size):
-            anyType: object = list_.get(index)
-            PreLogUtil.put(str(StringMaker().append("pathList.add(cellPositionFactory.getInstance").append(str(anyType)).append(");")), self, "printPath")
-    
+function newRaceTracksPathPrinter()
+    this = RaceTracksPathPrinter()
+    initRaceTracksPathPrinter(this)
+    this
+end
 
-    def printPaths(self, list_: BasicArrayList) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.string.CommonLabels import CommonLabels
-        size: int = list_.size()
-        for index in range(0, size):
-            print(str(StringMaker().append(" Path ").appendint(index).append(CommonLabels.getInstance().COLON_SEP)))
-            self.printPath(list_.get(index))
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
 
+function printPath(this::RaceTracksPathPrinter, list)
+        local size::Int32 = AllBinary.size(list)
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            local anyType = AllBinary.get(list, index)
+            AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), "pathList.add(cellPositionFactory.getInstance"), AllBinary.toString(anyType)), ");")), this, "printPath")
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        nothing
+end
+
+
+function printPaths(this::RaceTracksPathPrinter, list)
+        local size::Int32 = AllBinary.size(list)
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            Base.println(jstr(AllBinary.toString(AllBinary.append(AllBinary.appendint(AllBinary.append(newStringMaker(), " Path "), index), AllBinary.getInstance(CommonLabels).COLON_SEP))))
+            AllBinary.printPath(this, (AllBinary.get(list, index)))
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        nothing
+end
 

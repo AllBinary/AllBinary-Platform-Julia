@@ -1,108 +1,160 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+mutable struct BasicGeographicMapCellPositionFactory <: JObject
+    logUtil::Any
+    geographicMapCellPositionArray::Any
+    geographicMapInterface::Any
+    geographicMapCellPositionFactoryInterface::Any
+    columns::Int32
+    rows::Int32
+    tiledLayer::Any
+    BasicGeographicMapCellPositionFactory() = new()
+end
 
 
-
-class BasicGeographicMapCellPositionFactory:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.geographicMapCellPositionArray: list[list[GeographicMapCellPosition]] = None
-        self.geographicMapInterface: BasicGeographicMap = None
-        self.geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface = None
-        self.columns: int = None
-        self.rows: int = None
-        self.tiledLayer: AllBinaryTiledLayer = None
+function initFieldsBasicGeographicMapCellPositionFactory(this::BasicGeographicMapCellPositionFactory)
+    this.logUtil = nothing
+    this.geographicMapCellPositionArray = nothing
+    this.geographicMapInterface = nothing
+    this.geographicMapCellPositionFactoryInterface = nothing
+    this.columns = Int32(0)
+    this.rows = Int32(0)
+    this.tiledLayer = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
     
-
-    def __init__(self, geographicMapInterface: BasicGeographicMap) -> None:
-        self._init_fields()
-        self.geographicMapInterface = geographicMapInterface
-        self.geographicMapCellPositionFactoryInterface = self.geographicMapInterface.getGeographicMapCellPositionFactoryInterface()
-        self.tiledLayer = self.geographicMapInterface.getAllBinaryTiledLayer()
-        self.columns = self.tiledLayer.getColumns()
-        self.rows = self.tiledLayer.getRows()
-        self.geographicMapCellPositionArray = [[None] * (self.columns) for _ in range(self.rows)]
-        self.init()
     
-
-    # throws Exception
-    def init(self) -> None:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        tiledLayer: AllBinaryTiledLayer = self.tiledLayer
-        columns: int = self.getColumns()
-        rows: int = self.getRows()
-        width: int = tiledLayer.getCellWidth()
-        height: int = tiledLayer.getCellHeight()
-        for column in range(0, columns):
-            for row in range(0, rows):
-                self.createInstance(column, row, width, height)
     
-
-    # throws Exception
-    def visit(self, geographicMapCelPositionFactoryInitVisitorInterface: GeographicMapCellPositionFactoryInitVisitorInterface) -> None:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        tiledLayer: AllBinaryTiledLayer = self.tiledLayer
-        columns: int = self.getColumns()
-        rows: int = self.getRows()
-        try:
-            cellPosition: GeographicMapCellPosition = None
-            for column in range(0, columns):
-                for row in range(0, rows):
-                    cellPosition = self.getAt(column, row)
-                    geographicMapCelPositionFactoryInitVisitorInterface.visit(tiledLayer, cellPosition)
-        except Exception as e:
-            commonSeps: CommonSeps = CommonSeps.getInstance()
-            self.logUtil.put(str(StringMaker().append(commonSeps.BRACKET_OPEN).appendint(rows).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(columns).append(commonSeps.BRACKET_CLOSE)), self, "visit", e)
-            raise e
     
-
-    # throws Exception
-    def getAt(self, i_column: int, i_row: int) -> GeographicMapCellPosition:
-        return self.geographicMapCellPositionArray[i_row][i_column]
     
-
-    # throws Exception
-    def getInstance(self, anotherMapGeographicMapCellPosition: GeographicMapCellPosition) -> GeographicMapCellPosition:
-        return self.getAt(anotherMapGeographicMapCellPosition.getColumn(), anotherMapGeographicMapCellPosition.getRow())
     
+    nothing
+end
 
-    # throws Exception
-    def createInstance(self, i_column: int, i_row: int, width: int, height: int) -> GeographicMapCellPosition:
-        cellPositionCanBeNull: object = self.geographicMapCellPositionArray[i_row][i_column]
-        if cellPositionCanBeNull is None:
-            cellPositionCanBeNull = self.geographicMapCellPositionFactoryInterface.getInstance(self.geographicMapInterface, i_column, i_row, self.columns, self.rows, width, height)
-            self.geographicMapCellPositionArray[i_row][i_column] = cellPositionCanBeNull
-        return cellPositionCanBeNull
-    
 
-    def getColumns(self) -> int:
-        return self.columns
-    
+function initBasicGeographicMapCellPositionFactory(this::BasicGeographicMapCellPositionFactory, geographicMapInterface)
+        initFieldsBasicGeographicMapCellPositionFactory(this)
+        this.geographicMapInterface = geographicMapInterface
+        this.geographicMapCellPositionFactoryInterface = AllBinary.getGeographicMapCellPositionFactoryInterface(this.geographicMapInterface)
+        this.tiledLayer = AllBinary.getAllBinaryTiledLayer(this.geographicMapInterface)
+        this.columns = AllBinary.getColumns(this.tiledLayer)
+        this.rows = AllBinary.getRows(this.tiledLayer)
+        this.geographicMapCellPositionArray = jNewArrayOf(Vector{Any}, this.rows, () -> jNewArray(Any, this.columns, nothing))
+        AllBinary.init(this)
+        nothing
+end
 
-    def getRows(self) -> int:
-        return self.rows
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
+function newBasicGeographicMapCellPositionFactory(geographicMapInterface)
+    this = BasicGeographicMapCellPositionFactory()
+    initBasicGeographicMapCellPositionFactory(this, geographicMapInterface)
+    this
+end
 
+
+function init(this::BasicGeographicMapCellPositionFactory)
+        local tiledLayer = this.tiledLayer
+        local columns::Int32 = AllBinary.getColumns(this)
+        local rows::Int32 = AllBinary.getRows(this)
+        local width::Int32 = AllBinary.getCellWidth(tiledLayer)
+        local height::Int32 = AllBinary.getCellHeight(tiledLayer)
+        let
+            local column::Int32 = Int32(0)
+            while column < columns
+            try
+            let
+                local row::Int32 = Int32(0)
+                while row < rows
+                try
+                AllBinary.createInstance(this, column, row, width, height)
+                finally
+                    row += Int32(1)
+                end
+                end
+            end
+            finally
+                column += Int32(1)
+            end
+            end
+        end
+        nothing
+end
+
+
+function visit(this::BasicGeographicMapCellPositionFactory, geographicMapCelPositionFactoryInitVisitorInterface)
+        local tiledLayer = this.tiledLayer
+        local columns::Int32 = AllBinary.getColumns(this)
+        local rows::Int32 = AllBinary.getRows(this)
+        try
+            local cellPosition = nothing
+            let
+                local column::Int32 = Int32(0)
+                while column < columns
+                try
+                let
+                    local row::Int32 = Int32(0)
+                    while row < rows
+                    try
+                    cellPosition = AllBinary.getAt(this, column, row)
+                    AllBinary.visit(geographicMapCelPositionFactoryInitVisitorInterface, tiledLayer, cellPosition)
+                    finally
+                        row += Int32(1)
+                    end
+                    end
+                end
+                finally
+                    column += Int32(1)
+                end
+                end
+            end
+        catch e
+            local commonSeps = AllBinary.getInstance(CommonSeps)
+            AllBinary.put(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.appendint(AllBinary.append(newStringMaker(), commonSeps.BRACKET_OPEN), rows), commonSeps.BRACKET_CLOSE), commonSeps.BRACKET_OPEN), columns), commonSeps.BRACKET_CLOSE)), this, "visit", e)
+            throw(e)
+        end
+        nothing
+end
+
+
+function getAt(this::BasicGeographicMapCellPositionFactory, i_column, i_row)
+        return this.geographicMapCellPositionArray[i_row + 1][i_column + 1]
+end
+
+
+function getInstance(this::BasicGeographicMapCellPositionFactory, anotherMapGeographicMapCellPosition)
+        return AllBinary.getAt(this, AllBinary.getColumn(anotherMapGeographicMapCellPosition), AllBinary.getRow(anotherMapGeographicMapCellPosition))
+end
+
+
+function createInstance(this::BasicGeographicMapCellPositionFactory, i_column, i_row, width, height)
+        local cellPositionCanBeNull = this.geographicMapCellPositionArray[i_row + 1][i_column + 1]
+        if cellPositionCanBeNull === nothing
+            cellPositionCanBeNull = AllBinary.getInstance(this.geographicMapCellPositionFactoryInterface, this.geographicMapInterface, i_column, i_row, this.columns, this.rows, width, height)
+            this.geographicMapCellPositionArray[i_row + 1][i_column + 1] = (cellPositionCanBeNull)
+        end
+        return (cellPositionCanBeNull)
+end
+
+
+function getColumns(this::BasicGeographicMapCellPositionFactory)
+        return this.columns
+end
+
+
+function getRows(this::BasicGeographicMapCellPositionFactory)
+        return this.rows
+end
 

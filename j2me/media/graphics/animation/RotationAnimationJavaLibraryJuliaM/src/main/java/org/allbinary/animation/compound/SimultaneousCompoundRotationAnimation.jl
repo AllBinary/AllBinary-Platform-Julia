@@ -45,7 +45,7 @@ end
 
 function setFrame(this::SimultaneousCompoundRotationAnimation, frameIndex)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.setFrame(this.animationInterfaceArray[index + 1], frameIndex)
@@ -74,7 +74,7 @@ end
 
 function previousFrame(this::SimultaneousCompoundRotationAnimation)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.previousFrame(this.animationInterfaceArray[index + 1])
@@ -88,7 +88,7 @@ end
 
 function nextFrame(this::SimultaneousCompoundRotationAnimation)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.nextFrame(this.animationInterfaceArray[index + 1])
@@ -102,7 +102,7 @@ end
 
 function previousRotation(this::SimultaneousCompoundRotationAnimation)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.previousRotation(this.animationInterfaceArray[index + 1])
@@ -116,7 +116,7 @@ end
 
 function nextRotation(this::SimultaneousCompoundRotationAnimation)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.nextRotation(this.animationInterfaceArray[index + 1])
@@ -141,7 +141,7 @@ end
 
 function paintXY(this::SimultaneousCompoundRotationAnimation, graphics, x, y)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.paintXY(this.animationInterfaceArray[index + 1], graphics, x, y)
@@ -155,7 +155,7 @@ end
 
 function paintThreedXYZ(this::SimultaneousCompoundRotationAnimation, graphics, x, y, z)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.paintThreedXYZ(this.animationInterfaceArray[index + 1], graphics, x, y, z)
@@ -169,7 +169,7 @@ end
 
 function setFrameByDirection(this::SimultaneousCompoundRotationAnimation, direction)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.setFrameByDirection(this.animationInterfaceArray[index + 1], direction)
@@ -183,7 +183,7 @@ end
 
 function setFrameToAngle(this::SimultaneousCompoundRotationAnimation, angle)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.setFrameToAngle(this.animationInterfaceArray[index + 1], angle)
@@ -203,7 +203,7 @@ end
 
 function adjustFrame(this::SimultaneousCompoundRotationAnimation, angle)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.adjustFrame(this.animationInterfaceArray[index + 1], angle)
@@ -233,7 +233,7 @@ end
 
 function set(this::SimultaneousCompoundRotationAnimation, gl)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.set(this.animationInterfaceArray[index + 1], gl)

@@ -123,12 +123,12 @@ function createListFromPoints(this::VectorExplosionGenerator, tempBasicArrayList
         local index::Int32 = Int32(0)
         local pointBasicArrayList = newBasicArrayListD()
         local sectionBasicArrayList = nothing
-        while index < Int32(Base.length(points))
+        while index < jArrayLength(points)
             sectionBasicArrayList = newBasicArrayListD()
             while points[index + 1][Int32(0) + 1] != Int32(1000)
                 AllBinary.add(sectionBasicArrayList, tempBasicArrayList.objectArray[index + 1])
                 index += Int32(1)
-                if index >= Int32(Base.length(points))
+                if index >= jArrayLength(points)
                     break
                 end
             end
@@ -147,7 +147,7 @@ function createListFromPoints(this::VectorExplosionGenerator, tempBasicArrayList
                 end
                 end
             end
-            if index >= Int32(Base.length(points))
+            if index >= jArrayLength(points)
                 break
             elseif points[index + 1][Int32(0) + 1] == Int32(1000)
                 AllBinary.add(pointBasicArrayList, tempBasicArrayList.objectArray[index + 1])
@@ -159,14 +159,14 @@ end
 
 
 function createPointsBasicArrayList(this::VectorExplosionGenerator, points)
-        if Int32(Base.length(points)) == Int32(0)
+        if jArrayLength(points) == Int32(0)
             throw(jNewException("Exception", "Not Points Provided"))
         end
-        local firstPointBasicArrayList = newBasicArrayListS(Int32(Base.length(points)))
+        local firstPointBasicArrayList = newBasicArrayListS(jArrayLength(points))
         local pointFactory = AllBinary.getInstance(PointFactory)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(points))
+            while index < jArrayLength(points)
             try
             AllBinary.add(firstPointBasicArrayList, AllBinary.createXY(pointFactory, points[index + 1][Int32(0) + 1], points[index + 1][Int32(1) + 1]))
             finally

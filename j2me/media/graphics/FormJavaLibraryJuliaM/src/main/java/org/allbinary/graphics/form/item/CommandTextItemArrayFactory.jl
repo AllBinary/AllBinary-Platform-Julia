@@ -74,7 +74,7 @@ function getInstance(this::CommandTextItemArrayFactory, vector, backgroundBasicC
             end
         end
         local textItemArray = jNewArray(Any, AllBinary.size(this.list), nothing)
-        local size2::Int32 = Int32(Base.length(textItemArray))
+        local size2::Int32 = jArrayLength(textItemArray)
         let
             index = Int32(0)
             while index < size2

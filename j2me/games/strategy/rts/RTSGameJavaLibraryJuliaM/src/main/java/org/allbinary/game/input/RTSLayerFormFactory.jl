@@ -1,31 +1,41 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+mutable struct RTSLayerFormFactory <: JObject
+    RTSLayerFormFactory() = new()
+end
 
-from org.allbinary.game.input.RTSLayerFormFactoryInterface import RTSLayerFormFactoryInterface
+
+function initFieldsRTSLayerFormFactory(this::RTSLayerFormFactory)
+    nothing
+end
+
+function initRTSLayerFormFactory(this::RTSLayerFormFactory)
+    initFieldsRTSLayerFormFactory(this)
+end
+
+function newRTSLayerFormFactory()
+    this = RTSLayerFormFactory()
+    initRTSLayerFormFactory(this)
+    this
+end
 
 
-class RTSLayerFormFactory(RTSLayerFormFactoryInterface):
-    
-
-    def getInstance(self, rtsLayer: RTSLayer) -> ScrollSelectionForm:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        raise RuntimeError()
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-
+function getInstance(this::RTSLayerFormFactory, rtsLayer)
+        throw(jNewException("RuntimeException", ""))
+end
 

@@ -39,7 +39,7 @@ function toString(::Type{PrimitiveArrayToString}, floats)
         local stringBuffer = newStringMaker()
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(floats))
+            while index < jArrayLength(floats)
             try
             AllBinary.appendfloat(stringBuffer, floats[index + 1])
             finally

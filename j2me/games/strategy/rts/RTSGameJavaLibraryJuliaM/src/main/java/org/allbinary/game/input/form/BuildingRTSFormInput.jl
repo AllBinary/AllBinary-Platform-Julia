@@ -1,335 +1,302 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
 
-from __future__ import annotations
+# extends RTSFormInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct BuildingRTSFormInput <: JObject
+    isUnitProducer::Bool
+    buildOnPathGameNotificationEvent::Any
+    spotTakenGameNotificationEvent::Any
+    selectBuildSpotGameNotificationEvent::Any
+    roadCollisionGameNotificationEvent::Any
+    noMoneyGameNotificationEvent::Any
+    buildingCollisionGameNotificationEvent::Any
+    structureToCloseCollisionGameNotificationEvent::Any
+    buildingGameNotificationEvent::Any
+    mapEdgeGameNotificationEvent::Any
+    dropCellPositionHistory::Any
+    BuildingRTSFormInput() = new()
+end
 
-from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
 
-
-class BuildingRTSFormInput(RTSFormInput):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-        from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-        self.isUnitProducer: bool = None
-        self.buildOnPathGameNotificationEvent: GameNotificationEvent = None
-        self.spotTakenGameNotificationEvent: GameNotificationEvent = None
-        self.selectBuildSpotGameNotificationEvent: GameNotificationEvent = None
-        self.roadCollisionGameNotificationEvent: GameNotificationEvent = None
-        self.noMoneyGameNotificationEvent: GameNotificationEvent = None
-        self.buildingCollisionGameNotificationEvent: GameNotificationEvent = None
-        self.structureToCloseCollisionGameNotificationEvent: GameNotificationEvent = None
-        self.buildingGameNotificationEvent: GameNotificationEvent = None
-        self.mapEdgeGameNotificationEvent: GameNotificationEvent = None
-        self.dropCellPositionHistory: DropCellPositionHistory = DropCellPositionHistory.getInstance()
+function initFieldsBuildingRTSFormInput(this::BuildingRTSFormInput)
+    this.isUnitProducer = false
+    this.buildOnPathGameNotificationEvent = nothing
+    this.spotTakenGameNotificationEvent = nothing
+    this.selectBuildSpotGameNotificationEvent = nothing
+    this.roadCollisionGameNotificationEvent = nothing
+    this.noMoneyGameNotificationEvent = nothing
+    this.buildingCollisionGameNotificationEvent = nothing
+    this.structureToCloseCollisionGameNotificationEvent = nothing
+    this.buildingGameNotificationEvent = nothing
+    this.mapEdgeGameNotificationEvent = nothing
+    this.dropCellPositionHistory = nothing
     
-
-    def __init__(self, groupInterface: list[Group], isUnitProducer: bool) -> None:
-        from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        from org.allbinary.game.identification.Group import Group
-        from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        super().__init__(groupInterface)
-        self._init_fields()
-        self.isUnitProducer = isUnitProducer
-        smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()
-        self.buildOnPathGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().BUILD_ON_PATH, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.spotTakenGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().SPOT_TAKEN, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.selectBuildSpotGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().SELECT_BUILD_SPOT, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.roadCollisionGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().ROAD_COLLISION, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.noMoneyGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.buildingCollisionGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().BUILDING_COLLISION, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.structureToCloseCollisionGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().STRUCTURE_TO_CLOSE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.buildingGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().BUILDING, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.mapEdgeGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().MAP_EDGE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
     
-
-    # throws Exception
-    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager: AllBinaryGameLayerManager) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        super().setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        self.buildOnPathGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        self.spotTakenGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        self.selectBuildSpotGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        self.roadCollisionGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        self.noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        self.buildingCollisionGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        self.structureToCloseCollisionGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        self.buildingGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-        self.mapEdgeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     
-
-    # throws Exception
-    def processGameSpecific(self, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, item: ABCustomItem, itemIndex: int) -> None:
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        super().process(layerManager)
-        self.buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemIndex)
     
-
-    def isPositionBlocked(self) -> bool:
-        return self.dropCellPositionHistory.isCellPositionWithDrop(self.getSelectedGeographicCellPosition())
     
-
-    def isDemoLocked(self, item: ABCustomItem) -> bool:
-        from org.allbinary.game.layer.DemoLockedWithCostLayerInterfaceFactoryInterface import DemoLockedWithCostLayerInterfaceFactoryInterface
-        from org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem import LayerInterfaceFactoryImageItem
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.logic.system.security.licensing.LockedUtil import LockedUtil
-        factoryItem: LayerInterfaceFactoryImageItem = item
-        layerInterfaceFactoryInterface: DemoLockedWithCostLayerInterfaceFactoryInterface = factoryItem.getLayerInterfaceFactoryInterface()
-        if LockedUtil.getInstance().isLocked() and layerInterfaceFactoryInterface.isDemoLocked():
-            return True
-        else:
-            return False
     
+    
+    
+    
+    
+    this.dropCellPositionHistory = AllBinary.getInstance(DropCellPositionHistory)
+    nothing
+end
 
-    # throws Exception
-    def buildFromMotionInput(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, item: ABCustomItem, itemIndex: int) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil import LockedFeatureNotificationUtil
-        from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        from org.allbinary.media.audio.ErrorSound import ErrorSound
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.logUtil.putF(commonStrings.START, self, "buildFromMotionInput")
-        if layerManager is None:
-            raise RuntimeError()
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        if self.isDemoLocked(item):
-            rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            LockedFeatureNotificationUtil.getInstance().fireWithColor(geographicMapInterface.getForegroundBasicColor())
+
+function initBuildingRTSFormInput(this::BuildingRTSFormInput, groupInterface, isUnitProducer)
+        initRTSFormInput(this, groupInterface)
+        initFieldsBuildingRTSFormInput(this)
+        this.isUnitProducer = isUnitProducer
+        local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
+        local basicColorFactory = AllBinary.getInstance(BasicColorFactory)
+        this.buildOnPathGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).BUILD_ON_PATH, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        this.spotTakenGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).SPOT_TAKEN, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        this.selectBuildSpotGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).SELECT_BUILD_SPOT, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        this.roadCollisionGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).ROAD_COLLISION, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        this.noMoneyGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).NO_MONEY, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        this.buildingCollisionGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).BUILDING_COLLISION, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        this.structureToCloseCollisionGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).STRUCTURE_TO_CLOSE, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        this.buildingGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).BUILDING, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        this.mapEdgeGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).MAP_EDGE, AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        nothing
+end
+
+function newBuildingRTSFormInput(groupInterface, isUnitProducer)
+    this = BuildingRTSFormInput()
+    initBuildingRTSFormInput(this, groupInterface, isUnitProducer)
+    this
+end
+
+
+function setAllBinaryGameLayerManager(this::BuildingRTSFormInput, allBinaryGameLayerManager)
+        AllBinary.setAllBinaryGameLayerManager(this, allBinaryGameLayerManager)
+        local geographicMapCompositeInterface = (allBinaryGameLayerManager)
+        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+        AllBinary.setBasicColorP(this.buildOnPathGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        AllBinary.setBasicColorP(this.spotTakenGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        AllBinary.setBasicColorP(this.selectBuildSpotGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        AllBinary.setBasicColorP(this.roadCollisionGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        AllBinary.setBasicColorP(this.noMoneyGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        AllBinary.setBasicColorP(this.buildingCollisionGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        AllBinary.setBasicColorP(this.structureToCloseCollisionGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        AllBinary.setBasicColorP(this.buildingGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        AllBinary.setBasicColorP(this.mapEdgeGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        nothing
+end
+
+
+function processGameSpecific(this::BuildingRTSFormInput, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex)
+        AllBinary.process(this, layerManager)
+        AllBinary.buildFromMotionInput(this, rtsPlayerLayerInterface, layerManager, item, itemIndex)
+        nothing
+end
+
+
+function isPositionBlocked(this::BuildingRTSFormInput)
+        return AllBinary.isCellPositionWithDrop(this.dropCellPositionHistory, AllBinary.getSelectedGeographicCellPosition(this))
+end
+
+
+function isDemoLocked(this::BuildingRTSFormInput, item)
+        local factoryItem = (item)
+        local layerInterfaceFactoryInterface = (AllBinary.getLayerInterfaceFactoryInterface(factoryItem))
+        if AllBinary.isLocked(AllBinary.getInstance(LockedUtil)) && AllBinary.isDemoLocked(layerInterfaceFactoryInterface)
+            return true
+        else
+            return false
+        end
+end
+
+
+function buildFromMotionInput(this::BuildingRTSFormInput, rtsPlayerLayerInterface, layerManager, item, itemIndex)
+        local commonStrings = AllBinary.getInstance(CommonStrings)
+        AllBinary.putF(this.logUtil, commonStrings.START, this, "buildFromMotionInput")
+        if layerManager === nothing
+            throw(jNewException("RuntimeException", ""))
+        end
+        local geographicMapCompositeInterface = (layerManager)
+        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+        if AllBinary.isDemoLocked(this, item)
+            AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(ErrorSound))
+            AllBinary.fireWithColor(AllBinary.getInstance(LockedFeatureNotificationUtil), AllBinary.getForegroundBasicColor(geographicMapInterface))
             return
-        geographicMapCellPosition: GeographicMapCellPosition = self.getSelectedGeographicCellPosition()
-        if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-            if not self.isPositionBlocked():
-                geographicMapCellType: GeographicMapCellType = geographicMapInterface.getCellTypeAt(geographicMapCellPosition)
-                raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory()
-                if not raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType):
-                    if self.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance():
-                        self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = self.getInstance(layerManager, item, geographicMapCellPosition)
-                    else:
-                        rtsLayer: RTSLayer = self.newUnconstructedRTSLayerInterfaceArray[itemIndex]
-                        cellPoint: GPoint = geographicMapCellPosition.getPoint()
-                        rtsLayer.setPosition(cellPoint.getX(), cellPoint.getY(), cellPoint.getZ())
-                        rtsLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface)
-                    rtsLayer: RTSLayer = self.newUnconstructedRTSLayerInterfaceArray[itemIndex]
-                    self.attemptBuild(rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex)
-                else:
-                    rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-                    if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                        GameNotificationEventHandler.getInstance().fireEvent(self.buildOnPathGameNotificationEvent)
-            else:
-                rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-                if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                    GameNotificationEventHandler.getInstance().fireEvent(self.spotTakenGameNotificationEvent)
-        else:
-            rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                GameNotificationEventHandler.getInstance().fireEvent(self.selectBuildSpotGameNotificationEvent)
-    
+        end
+        local geographicMapCellPosition = AllBinary.getSelectedGeographicCellPosition(this)
+        if geographicMapCellPosition !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+            if !AllBinary.isPositionBlocked(this)
+                local geographicMapCellType = AllBinary.getCellTypeAt(geographicMapInterface, geographicMapCellPosition)
+                local raceTrackGeographicMapCellTypeFactory = (AllBinary.getGeographicMapCellTypeFactory(geographicMapInterface))
+                if !AllBinary.isPath(raceTrackGeographicMapCellTypeFactory, geographicMapCellType)
+                    if this.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] == AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+                        this.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] = AllBinary.getInstance(this, layerManager, item, geographicMapCellPosition)
+                    else
+                        local positionedLayer = (this.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1])
+                        local cellPoint = AllBinary.getPoint(geographicMapCellPosition)
+                        AllBinary.setPosition(positionedLayer, AllBinary.getX(cellPoint), AllBinary.getY(cellPoint), AllBinary.getZ(cellPoint))
+                        AllBinary.update(positionedLayer.geographicMapCellPositionAreaBase, geographicMapInterface)
+                    end
+                    local rtsLayer = (this.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1])
+                    AllBinary.attemptBuild(this, rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex)
+                else
+                    AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(ErrorSound))
+                    if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)
+                        AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.buildOnPathGameNotificationEvent)
+                    end
+                end
+            else
+                AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(ErrorSound))
+                if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)
+                    AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.spotTakenGameNotificationEvent)
+                end
+            end
+        else
+            AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(ErrorSound))
+            if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)
+                AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.selectBuildSpotGameNotificationEvent)
+            end
+        end
+        nothing
+end
 
-    # throws Exception
-    def attemptBuild(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, layerInterface: RTSLayer, itemIndex: int) -> bool:
-        from org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.game.layer.capital.Capital import Capital
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.media.audio.ErrorSound import ErrorSound
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
-        self.logUtil.putF(str(StringMaker().append("Layer: ").append(StringUtil.getInstance().toString(layerInterface))), self, "attemptBuild")
-        geographicMapCellPositionArea: GeographicMapCellPositionAreaBase = layerInterface.geographicMapCellPositionAreaBase
-        occupyList: BasicArrayList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
-        if not self.isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface):
-            return False
-        geographicMapCellType: GeographicMapCellType = None
-        for index in range(occupyList.size() - 1, 0 - 1, -1):
-            geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager
-            geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-            geographicMapCellType = geographicMapInterface.getCellTypeAt(occupyList.get(index))
-            raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory()
-            if raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType):
-                rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-                if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                    GameNotificationEventHandler.getInstance().fireEvent(self.roadCollisionGameNotificationEvent)
-                return False
-        cost: int = layerInterface.getCost()
-        capital: Capital = rtsPlayerLayerInterface.getCapital()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append("Trying to Build: ")
-        stringBuffer.append(layerInterface.getName())
-        stringBuffer.append(" for: $")
-        stringBuffer.appendint(cost)
-        stringBuffer.append(" with ")
-        stringBuffer.appendint(int(capital.getTotalMoney()))
-        self.logUtil.putF(str(stringBuffer), self, "attemptBuild")
-        if cost <= capital.getTotalMoney():
-            layerInterface.construct(rtsPlayerLayerInterface)
-            self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer.getNullInstance()
-            capital.removeMoney(cost)
-            self.add(rtsPlayerLayerInterface, layerManager, layerInterface)
-            return True
-        else:
-            rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                GameNotificationEventHandler.getInstance().fireEvent(self.noMoneyGameNotificationEvent)
-            return False
-    
 
-    # throws Exception
-    def isBuildAttemptValid(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerInterface: RTSLayer) -> bool:
-        from org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-        from org.allbinary.media.audio.ErrorSound import ErrorSound
-        geographicMapCellPositionArea: GeographicMapCellPositionAreaBase = layerInterface.geographicMapCellPositionAreaBase
-        occupyList: BasicArrayList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
-        if self.dropCellPositionHistory.anyCellPositionWithDrop(occupyList):
-            rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                GameNotificationEventHandler.getInstance().fireEvent(self.buildingCollisionGameNotificationEvent)
-            return False
-        if self.isUnitProducer and self.dropCellPositionHistory.anyCellPositionWithDrop(geographicMapCellPositionArea.getSurroundingGeographicMapCellPositionList()):
-            rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                GameNotificationEventHandler.getInstance().fireEvent(self.structureToCloseCollisionGameNotificationEvent)
-            return False
-        else:
-            if self.isSurroundingCellsOffMap(layerInterface):
-                rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-                if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                    GameNotificationEventHandler.getInstance().fireEvent(self.mapEdgeGameNotificationEvent)
-                return False
-        return True
-    
+function attemptBuild(this::BuildingRTSFormInput, rtsPlayerLayerInterface, layerManager, layerInterface, itemIndex)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Layer: "), AllBinary.toString(AllBinary.getInstance(StringUtil), layerInterface))), this, "attemptBuild")
+        local geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
+        local occupyList = AllBinary.getOccupyingGeographicMapCellPositionList(geographicMapCellPositionArea)
+        if !AllBinary.isBuildAttemptValid(this, rtsPlayerLayerInterface, layerInterface)
+            return false
+        end
+        local geographicMapCellType = nothing
+        let
+            local index::Int32 = AllBinary.size(occupyList) - Int32(1)
+            while index >= Int32(0)
+            try
+            local geographicMapCompositeInterface = (layerManager)
+            local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+            geographicMapCellType = AllBinary.getCellTypeAt(geographicMapInterface, (AllBinary.get(occupyList, index)))
+            local raceTrackGeographicMapCellTypeFactory = (AllBinary.getGeographicMapCellTypeFactory(geographicMapInterface))
+            if AllBinary.isPath(raceTrackGeographicMapCellTypeFactory, geographicMapCellType)
+                AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(ErrorSound))
+                if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)
+                    AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.roadCollisionGameNotificationEvent)
+                end
+                return false
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        local cost::Int32 = AllBinary.getCost(layerInterface)
+        local capital = AllBinary.getCapital(rtsPlayerLayerInterface)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, "Trying to Build: ")
+        AllBinary.append(stringBuffer, AllBinary.getName(layerInterface))
+        AllBinary.append(stringBuffer, " for: \$")
+        AllBinary.appendint(stringBuffer, cost)
+        AllBinary.append(stringBuffer, " with ")
+        AllBinary.appendint(stringBuffer, ((AllBinary.getTotalMoney(capital)) % Int32))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "attemptBuild")
+        if cost <= AllBinary.getTotalMoney(capital)
+            AllBinary.construct(layerInterface, rtsPlayerLayerInterface)
+            this.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] = AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+            AllBinary.removeMoney(capital, cost)
+            AllBinary.add(this, rtsPlayerLayerInterface, layerManager, layerInterface)
+            return true
+        else
+            AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(ErrorSound))
+            if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)
+                AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.noMoneyGameNotificationEvent)
+            end
+            return false
+        end
+end
 
-    # throws Exception
-    def add(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, layerInterface: RTSLayer) -> None:
-        from org.allbinary.game.input.RTSPlayerGameInput import RTSPlayerGameInput
-        from org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.media.audio.BuildingSound import BuildingSound
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        geographicMapCellPositionArea: GeographicMapCellPositionAreaBase = layerInterface.geographicMapCellPositionAreaBase
-        occupyList: BasicArrayList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
-        self.dropCellPositionHistory.addAll(occupyList, layerInterface)
-        rtsPlayerGameInput: RTSPlayerGameInput = rtsPlayerLayerInterface.getPlayerGameInput()
-        rtsPlayerGameInput.setSelectedRTSLayer(layerInterface, self.getSelectedGeographicCellPosition())
-        layerManager.append(layerInterface)
-        rtsPlayerLayerInterface.add(BuildingSound.getInstance())
-        if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-            GameNotificationEventHandler.getInstance().fireEvent(self.buildingGameNotificationEvent)
-    
 
-    def isSurroundingCellsOffMap(self, layerInterface: RTSLayer) -> bool:
-        from org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        geographicMapCellPositionArea: GeographicMapCellPositionAreaBase = layerInterface.geographicMapCellPositionAreaBase
-        occupyList: BasicArrayList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
-        surroundList: BasicArrayList = geographicMapCellPositionArea.getSurroundingGeographicMapCellPositionList()
-        occupySize: int = occupyList.size()
-        surroundSize: int = surroundList.size()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append("occupySize: ")
-        stringBuffer.appendint(occupySize)
-        stringBuffer.append(" surroundSize: ")
-        stringBuffer.appendint(surroundSize)
-        stringBuffer.append(" surroundList: ")
-        stringBuffer.append(StringUtil.getInstance().toString(surroundList))
-        self.logUtil.putF(str(stringBuffer), self, "isSurroundingCellsOffMap")
-        isSurroundOffMap: bool = False
-        if occupySize == 1 and surroundSize != 8:
-            isSurroundOffMap = True
-        elif occupySize == 4 and surroundSize != 12:
-            isSurroundOffMap = True
-        if occupySize == 0 or isSurroundOffMap:
-            return True
-        else:
-            return False
-# from org.allbinary.game.input.RTSPlayerGameInput import RTSPlayerGameInput
-# from org.allbinary.game.layer.DemoLockedWithCostLayerInterfaceFactoryInterface import DemoLockedWithCostLayerInterfaceFactoryInterface
-# from org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
-# from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-# from org.allbinary.game.layer.capital.Capital import Capital
-# from org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem import LayerInterfaceFactoryImageItem
-# from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-# from org.allbinary.media.audio.BuildingSound import BuildingSound
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-# from org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil import LockedFeatureNotificationUtil
-# from org.allbinary.logic.system.security.licensing.LockedUtil import LockedUtil
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-# from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.media.audio.ErrorSound import ErrorSound
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-# from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-# from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
+function isBuildAttemptValid(this::BuildingRTSFormInput, rtsPlayerLayerInterface, layerInterface)
+        local geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
+        local occupyList = AllBinary.getOccupyingGeographicMapCellPositionList(geographicMapCellPositionArea)
+        if AllBinary.anyCellPositionWithDrop(this.dropCellPositionHistory, occupyList)
+            AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(ErrorSound))
+            if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)
+                AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.buildingCollisionGameNotificationEvent)
+            end
+            return false
+        end
+        if this.isUnitProducer && AllBinary.anyCellPositionWithDrop(this.dropCellPositionHistory, AllBinary.getSurroundingGeographicMapCellPositionList(geographicMapCellPositionArea))
+            AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(ErrorSound))
+            if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)
+                AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.structureToCloseCollisionGameNotificationEvent)
+            end
+            return false
+        else
+            if AllBinary.isSurroundingCellsOffMap(this, layerInterface)
+                AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(ErrorSound))
+                if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)
+                    AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.mapEdgeGameNotificationEvent)
+                end
+                return false
+            end
+        end
+        return true
+end
 
+
+function add(this::BuildingRTSFormInput, rtsPlayerLayerInterface, layerManager, layerInterface)
+        local geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
+        local occupyList = AllBinary.getOccupyingGeographicMapCellPositionList(geographicMapCellPositionArea)
+        AllBinary.addAll(this.dropCellPositionHistory, occupyList, layerInterface)
+        local rtsPlayerGameInput = (AllBinary.getPlayerGameInput(rtsPlayerLayerInterface))
+        AllBinary.setSelectedRTSLayer(rtsPlayerGameInput, layerInterface, AllBinary.getSelectedGeographicCellPosition(this))
+        AllBinary.append(layerManager, layerInterface)
+        AllBinary.add(rtsPlayerLayerInterface, AllBinary.getInstance(BuildingSound))
+        if !AllBinary.implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)
+            AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.buildingGameNotificationEvent)
+        end
+        nothing
+end
+
+
+function isSurroundingCellsOffMap(this::BuildingRTSFormInput, layerInterface)
+        local geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
+        local occupyList = AllBinary.getOccupyingGeographicMapCellPositionList(geographicMapCellPositionArea)
+        local surroundList = AllBinary.getSurroundingGeographicMapCellPositionList(geographicMapCellPositionArea)
+        local occupySize::Int32 = AllBinary.size(occupyList)
+        local surroundSize::Int32 = AllBinary.size(surroundList)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, "occupySize: ")
+        AllBinary.appendint(stringBuffer, occupySize)
+        AllBinary.append(stringBuffer, " surroundSize: ")
+        AllBinary.appendint(stringBuffer, surroundSize)
+        AllBinary.append(stringBuffer, " surroundList: ")
+        AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), surroundList))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "isSurroundingCellsOffMap")
+        local isSurroundOffMap::Bool = false
+        if occupySize == Int32(1) && surroundSize != Int32(8)
+            isSurroundOffMap = true
+        elseif occupySize == Int32(4) && surroundSize != Int32(12)
+            isSurroundOffMap = true
+        end
+        if occupySize == Int32(0) || isSurroundOffMap
+            return true
+        else
+            return false
+        end
+end
 

@@ -46,9 +46,9 @@ function initFieldsWeaponLayerArrayLayerCircularStaticPool(this::WeaponLayerArra
     this.THREE_WEAPONLAYER_ARRAY = nothing
     this.MAX = Int32(5)
     this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, this.MAX)
-    this.WEAPONLAYER_ARRAY = nothing
-    this.TWO_WEAPONLAYER_ARRAY = nothing
-    this.THREE_WEAPONLAYER_ARRAY = nothing
+    this.WEAPONLAYER_ARRAY = jNewArray(Any, this.MAX * Int32(2), nothing)
+    this.TWO_WEAPONLAYER_ARRAY = jNewArray(Any, this.MAX, nothing)
+    this.THREE_WEAPONLAYER_ARRAY = jNewArray(Any, this.MAX, nothing)
     nothing
 end
 
@@ -69,24 +69,21 @@ end
 
 
 function init(this::WeaponLayerArrayLayerCircularStaticPool)
-        local WEAPONLAYER_ARRAY = jNewArray(Any, this.MAX * Int32(2), nothing)
-        local TWO_WEAPONLAYER_ARRAY = jNewArray(Any, this.MAX, nothing)
-        local THREE_WEAPONLAYER_ARRAY = jNewArray(Any, this.MAX, nothing)
         let
             local index::Int32 = Int32(0)
             while index < this.MAX
             try
-            WEAPONLAYER_ARRAY[index + 1] = jNewArray(Any, Int32(1), nothing)
-            TWO_WEAPONLAYER_ARRAY[index + 1] = jNewArray(Any, Int32(2), nothing)
-            THREE_WEAPONLAYER_ARRAY[index + 1] = jNewArray(Any, Int32(3), nothing)
+            this.WEAPONLAYER_ARRAY[index + 1] = jNewArray(Any, Int32(1), nothing)
+            this.TWO_WEAPONLAYER_ARRAY[index + 1] = jNewArray(Any, Int32(2), nothing)
+            this.THREE_WEAPONLAYER_ARRAY[index + 1] = jNewArray(Any, Int32(3), nothing)
             finally
                 index += Int32(1)
             end
             end
         end
-        this.WEAPONLAYER_ARRAY = WEAPONLAYER_ARRAY
-        this.TWO_WEAPONLAYER_ARRAY = TWO_WEAPONLAYER_ARRAY
-        this.THREE_WEAPONLAYER_ARRAY = THREE_WEAPONLAYER_ARRAY
+        this.WEAPONLAYER_ARRAY = this.WEAPONLAYER_ARRAY
+        this.TWO_WEAPONLAYER_ARRAY = this.TWO_WEAPONLAYER_ARRAY
+        this.THREE_WEAPONLAYER_ARRAY = this.THREE_WEAPONLAYER_ARRAY
         nothing
 end
 

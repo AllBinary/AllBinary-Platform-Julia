@@ -75,7 +75,7 @@ end
 function updateMeasurement(this::LevelHudWidget, graphics)
         local font = AllBinary.getFont(graphics)
         this.updateMaxWidth = AllBinary.getSize(font) * Int32(4)
-        this.offset = AllBinary.charsWidth(font, this.levelString, Int32(0), Int32(Base.length(this.levelString))) + AllBinary.getSize(font)
+        this.offset = AllBinary.charsWidth(font, this.levelString, Int32(0), jArrayLength(this.levelString)) + AllBinary.getSize(font)
         AllBinary.updateMeasurement(this, graphics)
         nothing
 end
@@ -122,7 +122,7 @@ end
 
 
 function paint(this::LevelHudWidget, graphics)
-        AllBinary.paintDX(this, graphics, this.levelString, Int32(0), Int32(Base.length(this.levelString)), this.levelNumberCharArray, Int32(0), this.levelNumberTotalDigits, this.offset)
+        AllBinary.paintDX(this, graphics, this.levelString, Int32(0), jArrayLength(this.levelString), this.levelNumberCharArray, Int32(0), this.levelNumberTotalDigits, this.offset)
         nothing
 end
 

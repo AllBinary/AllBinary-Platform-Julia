@@ -34,7 +34,7 @@ end
 function initBasicColorArrayIndexer(this::BasicColorArrayIndexer, basicColorArray)
         initFieldsBasicColorArrayIndexer(this)
         this.basicColorArray = basicColorArray
-        this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, Int32(Base.length(this.basicColorArray)))
+        this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, jArrayLength(this.basicColorArray))
         nothing
 end
 

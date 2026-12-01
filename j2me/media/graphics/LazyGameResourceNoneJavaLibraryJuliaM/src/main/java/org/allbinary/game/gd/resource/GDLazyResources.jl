@@ -1,42 +1,63 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.gd.resource
 
-from __future__ import annotations
+mutable struct GDLazyResources <: JObject
+    imageResourceWidthArray::Any
+    imageResourceHeightArray::Any
+    requiredResourcesBeforeLoadingArray::Any
+    GDLazyResources() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const GDLazyResources_instanceValue = Ref{Any}(nothing)
+const GDLazyResources_instanceSet = Ref(false)
+function staticGet_instance(::Type{GDLazyResources})
+    if !GDLazyResources_instanceSet[]
+        GDLazyResources_instanceSet[] = true
+        GDLazyResources_instanceValue[] = newGDLazyResources()
+    end
+    GDLazyResources_instanceValue[]
+end
+function staticSet_instance(::Type{GDLazyResources}, value)
+    GDLazyResources_instanceSet[] = true
+    GDLazyResources_instanceValue[] = value
+end
+
+function initFieldsGDLazyResources(this::GDLazyResources)
+    this.imageResourceWidthArray = nothing
+    this.imageResourceHeightArray = nothing
+    this.requiredResourcesBeforeLoadingArray = nothing
+    this.imageResourceWidthArray = Int32[]
+    this.imageResourceHeightArray = Int32[]
+    this.requiredResourcesBeforeLoadingArray = Any[]
+    nothing
+end
+
+function initGDLazyResources(this::GDLazyResources)
+    initFieldsGDLazyResources(this)
+end
+
+function newGDLazyResources()
+    this = GDLazyResources()
+    initGDLazyResources(this)
+    this
+end
 
 
-class GDLazyResources:
-    instance: GDLazyResources = None
-
-    def _init_fields(self) -> None:
-        self.imageResourceWidthArray: list[int] = []
-        self.imageResourceHeightArray: list[int] = []
-        self.requiredResourcesBeforeLoadingArray: list[str] = []
-
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> GDLazyResources:
-        return GDLazyResources.instance
-
-
-def _GDLazyResources_instance() -> object:
-    return GDLazyResources()
-
-lazy_static(GDLazyResources, "instance", _GDLazyResources_instance)
+function getInstance(::Type{GDLazyResources})
+        return staticGet_instance(GDLazyResources)
+end
 

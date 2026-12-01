@@ -1,163 +1,238 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends Layer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct AllBinaryTiledLayer <: JObject
+    cellWidth::Int32
+    cellHeight::Int32
+    halfWidth::Int32
+    halfHeight::Int32
+    halfCellWidth::Int32
+    halfCellHeight::Int32
+    dataId::Any
+    AllBinaryTiledLayer() = new()
+end
 
-from org.allbinary.graphics.paint.PaintableInterface import PaintableInterface
-from org.allbinary.layer.Layer import Layer
-from org.allbinary.layer.NamedInterface import NamedInterface
 
-
-class AllBinaryTiledLayer(Layer, NamedInterface, PaintableInterface):
-
-    def _init_fields(self) -> None:
-        self.cellWidth: int = None
-        self.cellHeight: int = None
-        self.halfWidth: int = None
-        self.halfHeight: int = None
-        self.halfCellWidth: int = None
-        self.halfCellHeight: int = None
-        self.dataId: int = None
+function initFieldsAllBinaryTiledLayer(this::AllBinaryTiledLayer)
+    this.cellWidth = Int32(0)
+    this.cellHeight = Int32(0)
+    this.halfWidth = Int32(0)
+    this.halfHeight = Int32(0)
+    this.halfCellWidth = Int32(0)
+    this.halfCellHeight = Int32(0)
+    this.dataId = nothing
     
-
-    def __init__(self, dataId: int, width: int, height: int, cellWidth: int, cellHeight: int) -> None:
-        super().__init__(0, 0)
-        self._init_fields()
-        self.dataId = dataId
-        self.setLayerWidth(width)
-        self.setLayerHeight(height)
-        super().setPosition(0, 0, 0)
-        self.cellWidth = cellWidth
-        self.cellHeight = cellHeight
-        self.halfWidth = (self.getWidth() >> 1)
-        self.halfHeight = (self.getHeight() >> 1)
-        self.halfCellWidth = (cellWidth >> 1)
-        self.halfCellHeight = (cellHeight >> 1)
     
-
-    def setCells(self, mapTwoDArray: list[list[int]]) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append("Start: r: ")
-        stringBuffer.appendint(len(mapTwoDArray))
-        stringBuffer.append(" c: ")
-        stringBuffer.appendint(len(mapTwoDArray[0]))
-        stringBuffer.append(" rows: ")
-        stringBuffer.appendint(self.getRows())
-        stringBuffer.append(" columns: ")
-        stringBuffer.appendint(self.getColumns())
-        self.logUtil.putF(str(stringBuffer), self, "setCells")
-        rows: int = self.getRows()
-        columns: int = self.getColumns()
-        for col in range(0, columns):
-            for row in range(0, rows):
-                self.setCell(col, row, mapTwoDArray[row][col])
     
-
-    def updateCells(self, mapTwoDArray: list[list[int]], fromTileId: int, toTileId: int) -> None:
-        rows: int = self.getRows()
-        columns: int = self.getColumns()
-        for col in range(0, columns):
-            for row in range(0, rows):
-                if fromTileId == mapTwoDArray[row][col]:
-                    mapTwoDArray[row][col] = toTileId
-                    self.setCell(col, row, mapTwoDArray[row][col])
     
-
-    def getName(self) -> str:
-        return type(self).__module__ + "." + type(self).__qualname__
     
-
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        pass
     
-
-    def paintThreed(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        pass
     
+    nothing
+end
 
-    def getX2(self) -> int:
-        return self.x + self.getWidth()
-    
 
-    def getY2(self) -> int:
-        return self.y + self.getHeight()
-    
+function initAllBinaryTiledLayer(this::AllBinaryTiledLayer, dataId, width, height, cellWidth, cellHeight)
+        initLayer(this, Int32(0), Int32(0))
+        initFieldsAllBinaryTiledLayer(this)
+        this.dataId = dataId
+        AllBinary.setLayerWidth(this, width)
+        AllBinary.setLayerHeight(this, height)
+        AllBinary.setPosition(this, Int32(0), Int32(0), Int32(0))
+        this.cellWidth = cellWidth
+        this.cellHeight = cellHeight
+        this.halfWidth = (AllBinary.getWidth(this) >> Int32(1))
+        this.halfHeight = (AllBinary.getHeight(this) >> Int32(1))
+        this.halfCellWidth = (cellWidth >> Int32(1))
+        this.halfCellHeight = (cellHeight >> Int32(1))
+        nothing
+end
 
-    def getZ2(self) -> int:
-        return int((self.z + self.getDepth()))
-    
+function newAllBinaryTiledLayer(dataId, width, height, cellWidth, cellHeight)
+    this = AllBinaryTiledLayer()
+    initAllBinaryTiledLayer(this, dataId, width, height, cellWidth, cellHeight)
+    this
+end
 
-    def getCellWidth(self) -> int:
-        return self.cellWidth
-    
 
-    def getCellHeight(self) -> int:
-        return self.cellHeight
-    
+function setCells(this::AllBinaryTiledLayer, mapTwoDArray)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, "Start: r: ")
+        AllBinary.appendint(stringBuffer, jArrayLength(mapTwoDArray))
+        AllBinary.append(stringBuffer, " c: ")
+        AllBinary.appendint(stringBuffer, jArrayLength(mapTwoDArray[Int32(0) + 1]))
+        AllBinary.append(stringBuffer, " rows: ")
+        AllBinary.appendint(stringBuffer, AllBinary.getRows(this))
+        AllBinary.append(stringBuffer, " columns: ")
+        AllBinary.appendint(stringBuffer, AllBinary.getColumns(this))
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "setCells")
+        local rows::Int32 = AllBinary.getRows(this)
+        local columns::Int32 = AllBinary.getColumns(this)
+        let
+            local col::Int32 = Int32(0)
+            while col < columns
+            try
+            let
+                local row::Int32 = Int32(0)
+                while row < rows
+                try
+                AllBinary.setCell(this, col, row, mapTwoDArray[row + 1][col + 1])
+                finally
+                    row += Int32(1)
+                end
+                end
+            end
+            finally
+                col += Int32(1)
+            end
+            end
+        end
+        nothing
+end
 
-    def getCell(self, col: int, row: int) -> int:
-        return -1
-    
 
-    def getColumns(self) -> int:
-        return -1
-    
+function updateCells(this::AllBinaryTiledLayer, mapTwoDArray, fromTileId, toTileId)
+        local rows::Int32 = AllBinary.getRows(this)
+        local columns::Int32 = AllBinary.getColumns(this)
+        let
+            local col::Int32 = Int32(0)
+            while col < columns
+            try
+            let
+                local row::Int32 = Int32(0)
+                while row < rows
+                try
+                if fromTileId == mapTwoDArray[row + 1][col + 1]
+                    mapTwoDArray[row + 1][col + 1] = toTileId
+                    AllBinary.setCell(this, col, row, mapTwoDArray[row + 1][col + 1])
+                end
+                finally
+                    row += Int32(1)
+                end
+                end
+            end
+            finally
+                col += Int32(1)
+            end
+            end
+        end
+        nothing
+end
 
-    def getRows(self) -> int:
-        return -1
-    
 
-    def setCell(self, col: int, row: int, tileIndex: int) -> None:
-        pass
-    
+function getName(this::AllBinaryTiledLayer)
+        return jClassName(this)
+end
 
-    def getHalfWidth(self) -> int:
-        return self.halfWidth
-    
 
-    def getHalfHeight(self) -> int:
-        return self.halfHeight
-    
+function paint(this::AllBinaryTiledLayer, graphics)
+        nothing
+        nothing
+end
 
-    def getDataId(self) -> int:
-        return self.dataId
-    
 
-    def getHalfCellWidth(self) -> int:
-        return self.halfCellWidth
-    
+function paintThreed(this::AllBinaryTiledLayer, graphics)
+        nothing
+        nothing
+end
 
-    def getHalfCellHeight(self) -> int:
-        return self.halfCellHeight
-    
 
-    def isOnTileLayer(self, column: int, row: int) -> bool:
-        if self.getColumns() > column and self.getRows() > row and row >= 0 and column >= 0:
-            return True
-        else:
-            return False
-    
+function getX2(this::AllBinaryTiledLayer)
+        return this.x + AllBinary.getWidth(this)
+end
 
-    def getAnimatedTile(self, animationTileIndex: int) -> int:
+
+function getY2(this::AllBinaryTiledLayer)
+        return this.y + AllBinary.getHeight(this)
+end
+
+
+function getZ2(this::AllBinaryTiledLayer)
+        return (((this.z + AllBinary.getDepth(this))) % Int32)
+end
+
+
+function getCellWidth(this::AllBinaryTiledLayer)
+        return this.cellWidth
+end
+
+
+function getCellHeight(this::AllBinaryTiledLayer)
+        return this.cellHeight
+end
+
+
+function getCell(this::AllBinaryTiledLayer, col, row)
+        return -Int32(1)
+end
+
+
+function getColumns(this::AllBinaryTiledLayer)
+        return -Int32(1)
+end
+
+
+function getRows(this::AllBinaryTiledLayer)
+        return -Int32(1)
+end
+
+
+function setCell(this::AllBinaryTiledLayer, col, row, tileIndex)
+        nothing
+        nothing
+end
+
+
+function getHalfWidth(this::AllBinaryTiledLayer)
+        return this.halfWidth
+end
+
+
+function getHalfHeight(this::AllBinaryTiledLayer)
+        return this.halfHeight
+end
+
+
+function getDataId(this::AllBinaryTiledLayer)
+        return this.dataId
+end
+
+
+function getHalfCellWidth(this::AllBinaryTiledLayer)
+        return this.halfCellWidth
+end
+
+
+function getHalfCellHeight(this::AllBinaryTiledLayer)
+        return this.halfCellHeight
+end
+
+
+function isOnTileLayer(this::AllBinaryTiledLayer, column, row)
+        if AllBinary.getColumns(this) > column && AllBinary.getRows(this) > row && row >= Int32(0) && column >= Int32(0)
+            return true
+        else
+            return false
+        end
+end
+
+
+function getAnimatedTile(this::AllBinaryTiledLayer, animationTileIndex)
         return animationTileIndex
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+end
 

@@ -46,7 +46,7 @@ end
 
 function isHighScoreCommand(this::HighScoreCommandsBaseFactory, command)
         let
-            local index::Int32 = Int32(Base.length(this.HIGH_SCORE_COMMANDS)) - Int32(1)
+            local index::Int32 = jArrayLength(this.HIGH_SCORE_COMMANDS) - Int32(1)
             while index >= Int32(0)
             try
             if command === this.HIGH_SCORE_COMMANDS[index + 1]
@@ -63,7 +63,7 @@ end
 
 function getIndex(this::HighScoreCommandsBaseFactory, command)
         let
-            local index::Int32 = Int32(Base.length(this.HIGH_SCORE_COMMANDS)) - Int32(1)
+            local index::Int32 = jArrayLength(this.HIGH_SCORE_COMMANDS) - Int32(1)
             while index >= Int32(0)
             try
             if command === this.HIGH_SCORE_COMMANDS[index + 1]

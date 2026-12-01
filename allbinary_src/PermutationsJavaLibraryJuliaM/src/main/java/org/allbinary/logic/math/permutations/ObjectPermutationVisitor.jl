@@ -48,7 +48,7 @@ end
 
 function print(this::ObjectPermutationVisitor, data, stringBuilder)
         local tsUtil = AllBinary.getInstance(TsUtil)
-        local size::Int32 = Int32(Base.length(data))
+        local size::Int32 = jArrayLength(data)
         let
             local i::Int32 = Int32(0)
             while i < size

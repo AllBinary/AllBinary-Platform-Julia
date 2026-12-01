@@ -46,7 +46,7 @@ end
 function processAI(this::NumberOnOwnGroupSequenceAI, allBinaryLayerManager)
         local layerInterface = AllBinary.getOwnerLayerInterface(this)
         local index::Int32 = AllBinary.getIndex(this)
-        if Int32(Base.length(this.numberOnSameTeam)) > index
+        if jArrayLength(this.numberOnSameTeam) > index
             local size::Int32 = AllBinary.getGroupSizeFromInterface(AllBinary.getInstance(GroupLayerManagerListener), layerInterface)
             if AllBinary.intValue(this.numberOnSameTeam[index + 1]) > size
                 AllBinary.next(this)

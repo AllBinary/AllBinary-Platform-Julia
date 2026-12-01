@@ -108,7 +108,7 @@ function loadFileAsListReturnLine(this::SimpleFileUtil, inputStream, max, byteAr
         if byteArray === nothing
             return stringList
         end
-        local size::Int32 = Int32(Base.length(byteArray))
+        local size::Int32 = jArrayLength(byteArray)
         local index::Int32 = Int32(0)
         local startIndex::Int32 = Int32(0)
         local returnLine::Int32 = Int32(0)
@@ -134,7 +134,7 @@ end
 
 function createStringFromArrayOfStrings(this::SimpleFileUtil, stringArray)
         local stringMaker = newStringMaker()
-        local size::Int32 = Int32(Base.length(stringArray))
+        local size::Int32 = jArrayLength(stringArray)
         let
             local index::Int32 = Int32(0)
             while index < size

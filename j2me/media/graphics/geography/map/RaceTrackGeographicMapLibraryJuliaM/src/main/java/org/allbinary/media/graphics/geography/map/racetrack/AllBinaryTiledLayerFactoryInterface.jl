@@ -1,24 +1,7 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
-
-
-
-# Java interface
-class AllBinaryTiledLayerFactoryInterface:
-    
-
-    # throws Exception
-    def getInstance(self, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData) -> AllBinaryTiledLayer:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def getMiniInstance(self, raceTrackData: RaceTrackData) -> AllBinaryTiledLayer:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        raise NotImplementedError()
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
+# Java interface AllBinaryTiledLayerFactoryInterface: Julia dispatches on the class so an interface is an abstract type
+abstract type AllBinaryTiledLayerFactoryInterface <: JObject end
 
 

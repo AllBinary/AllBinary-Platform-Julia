@@ -1,41 +1,56 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+# extends CompositeSound: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct BuildingSound <: JObject
+    BuildingSound() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.audio.CompositeSound import CompositeSound
+const BuildingSound_soundInterfaceValue = Ref{Any}(nothing)
+const BuildingSound_soundInterfaceSet = Ref(false)
+function staticGet_soundInterface(::Type{BuildingSound})
+    if !BuildingSound_soundInterfaceSet[]
+        BuildingSound_soundInterfaceSet[] = true
+        BuildingSound_soundInterfaceValue[] = newBuildingSound()
+    end
+    BuildingSound_soundInterfaceValue[]
+end
+function staticSet_soundInterface(::Type{BuildingSound}, value)
+    BuildingSound_soundInterfaceSet[] = true
+    BuildingSound_soundInterfaceValue[] = value
+end
+
+function initFieldsBuildingSound(this::BuildingSound)
+    nothing
+end
 
 
-class BuildingSound(CompositeSound):
-    soundInterface: Sound = None
-    
+function initBuildingSound(this::BuildingSound)
+        initCompositeSound(this, "resource:/wav/building.wav")
+        nothing
+end
 
-    def __init__(self) -> None:
-        super().__init__("resource:/wav/building.wav")
-    
-
-    @staticmethod
-    def getInstance() -> Sound:
-        from org.allbinary.media.audio.Sound import Sound
-        return BuildingSound.soundInterface
-# from org.allbinary.media.audio.Sound import Sound
+function newBuildingSound()
+    this = BuildingSound()
+    initBuildingSound(this)
+    this
+end
 
 
-def _BuildingSound_soundInterface() -> object:
-    from org.allbinary.media.audio.Sound import Sound
-    return BuildingSound()
-
-lazy_static(BuildingSound, "soundInterface", _BuildingSound_soundInterface)
+function getInstance(::Type{BuildingSound})
+        return staticGet_soundInterface(BuildingSound)
+end
 

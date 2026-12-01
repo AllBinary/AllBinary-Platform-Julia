@@ -55,7 +55,7 @@ end
 function update(this::MultiKeyPressesAI)
         local gameInput = AllBinary.getGameInput(this)
         local keys = this.keys
-        local size::Int32 = Int32(Base.length(keys))
+        local size::Int32 = jArrayLength(keys)
         if AllBinary.isOn(this)
             let
                 index = Int32(0)

@@ -57,9 +57,9 @@ end
 
 
 function scaleArray(this::ImageJ2MEScaleUtil, images, width, height)
-        local scaledImages = jNewArray(Any, Int32(Base.length(images)), nothing)
+        local scaledImages = jNewArray(Any, jArrayLength(images), nothing)
         let
-            local index::Int32 = Int32(Base.length(images))
+            local index::Int32 = jArrayLength(images)
             while (index -= Int32(1)) >= Int32(0)
             try
             scaledImages[index + 1] = AllBinary.scale(this, images[index + 1], width, height)
@@ -79,7 +79,7 @@ function scale(this::ImageJ2MEScaleUtil, image, width, height)
         local scaledData = jNewArray(Int32, width * height, Int32(0))
         local heightRatioFactor::Int32 = (Int32(8) * sourceHeight) ÷ height
         local widthRatioFactor::Int32 = (Int32(8) * sourceWidth) ÷ width
-        local scaledIndex::Int32 = Int32(Base.length(scaledData)) - Int32(1)
+        local scaledIndex::Int32 = jArrayLength(scaledData) - Int32(1)
         local dx::Int32 = Int32(0)
         local dy::Int32 = Int32(0)
         let

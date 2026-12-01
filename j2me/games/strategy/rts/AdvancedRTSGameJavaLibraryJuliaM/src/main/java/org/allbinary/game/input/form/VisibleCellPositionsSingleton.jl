@@ -1,169 +1,232 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
 
-from __future__ import annotations
+mutable struct VisibleCellPositionsSingleton <: JObject
+    stationaryVisibleCellPositions::Any
+    visibleCellPositions::Any
+    currentlyVisibleCellPositions::Any
+    ALL_VISIBLE_TILEDLAYER::Any
+    simpleTiledLayer::Any
+    paintSimpleTiledLayer::Any
+    currentIndex::Int32
+    VisibleCellPositionsSingleton() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.building.event.BuildingEventListenerInterface import BuildingEventListenerInterface
-from org.allbinary.layer.event.ScrollMapEventListenerInterface import ScrollMapEventListenerInterface
+const VisibleCellPositionsSingleton_instanceValue = Ref{Any}(nothing)
+const VisibleCellPositionsSingleton_instanceSet = Ref(false)
+function staticGet_instance(::Type{VisibleCellPositionsSingleton})
+    if !VisibleCellPositionsSingleton_instanceSet[]
+        VisibleCellPositionsSingleton_instanceSet[] = true
+        VisibleCellPositionsSingleton_instanceValue[] = newVisibleCellPositionsSingleton()
+    end
+    VisibleCellPositionsSingleton_instanceValue[]
+end
+function staticSet_instance(::Type{VisibleCellPositionsSingleton}, value)
+    VisibleCellPositionsSingleton_instanceSet[] = true
+    VisibleCellPositionsSingleton_instanceValue[] = value
+end
 
-
-class VisibleCellPositionsSingleton(BuildingEventListenerInterface, ScrollMapEventListenerInterface):
-    instance: VisibleCellPositionsSingleton = None
-
-    def _init_fields(self) -> None:
-        from javax.microedition.lcdui.game.SimpleTiledLayer import SimpleTiledLayer
-        from org.allbinary.logic.NullUtil import NullUtil
-        self.stationaryVisibleCellPositions: list[list[int]] = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY
-        self.visibleCellPositions: list[list[int]] = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY
-        self.currentlyVisibleCellPositions: list[list[int]] = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY
-        self.ALL_VISIBLE_TILEDLAYER: SimpleTiledLayer = SimpleTiledLayer(0, 0, 0, 0)
-        self.simpleTiledLayer: SimpleTiledLayer = self.ALL_VISIBLE_TILEDLAYER
-        self.paintSimpleTiledLayer: SimpleTiledLayer = self.ALL_VISIBLE_TILEDLAYER
-        self.currentIndex: int = 0
-    
-
-    @staticmethod
-    def getInstance() -> VisibleCellPositionsSingleton:
-        return VisibleCellPositionsSingleton.instance
-    
-
-    def __init__(self) -> None:
-        from org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler import LocalPlayerBuildingEventHandler
-        from org.allbinary.layer.event.ScrollMapEventHandler import ScrollMapEventHandler
-        self._init_fields()
-        LocalPlayerBuildingEventHandler.getInstance().addListenerInterface(self)
-        ScrollMapEventHandler.getInstance().addListenerInterface(self)
-    
-
-    def init(self, simpleTiledLayer: SimpleTiledLayer) -> None:
-        from javax.microedition.lcdui.game.SimpleTiledLayer import SimpleTiledLayer
-        self.paintSimpleTiledLayer = self.ALL_VISIBLE_TILEDLAYER
-        self.currentIndex = 0
-        rows: int = simpleTiledLayer.getRows()
-        columns: int = simpleTiledLayer.getColumns()
-        self.stationaryVisibleCellPositions = [[0] * (columns) for _ in range(rows)]
-        self.visibleCellPositions = [[0] * (columns) for _ in range(rows)]
-        self.currentlyVisibleCellPositions = [[0] * (columns) for _ in range(rows)]
-        self.setSimpleTiledLayer(simpleTiledLayer)
-    
-
-    def onEvent(self, eventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventStrings import EventStrings
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
-    
-
-    # throws Exception
-    def onBuildingEvent(self, event: RTSLayerEvent) -> None:
-        from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-        self.paintSimpleTiledLayer = self.simpleTiledLayer
-    
-
-    # throws Exception
-    def onMoveEvent(self, scrollMapEvent: ScrollMapEvent) -> None:
-        from org.allbinary.layer.event.ScrollMapEvent import ScrollMapEvent
-        self.move(scrollMapEvent.getDx(), scrollMapEvent.getDy())
-    
-
-    def addStationaryCellPositions(self, list_: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.CellPosition import CellPosition
-        for index in range(list_.size() - 1, 0 - 1, -1):
-            cellPosition: CellPosition = list_.get(index)
-            self.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] += 1
-    
-
-    def removeStationaryCellPositions(self, list_: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.CellPosition import CellPosition
-        for index in range(list_.size() - 1, 0 - 1, -1):
-            cellPosition: CellPosition = list_.get(index)
-            self.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] -= 1
-    
-
-    def update(self) -> None:
-        if self.currentIndex == 0:
-            temp: list[list[int]] = self.currentlyVisibleCellPositions
-            self.currentlyVisibleCellPositions = self.visibleCellPositions
-            self.visibleCellPositions = temp
-            for index in range(len(self.visibleCellPositions) - 1, 0 - 1, -1):
-                for index2 in range(len(self.visibleCellPositions[0]) - 1, 0 - 1, -1):
-                    self.visibleCellPositions[index][index2] = self.stationaryVisibleCellPositions[index][index2]
-        self.currentIndex += 1
-        if self.currentIndex > 10:
-            self.currentIndex = 0
-    
-
-    def shouldProcess(self) -> bool:
-        if self.currentIndex == 0:
-            return True
-        else:
-            return False
-    
-
-    def addCellPositions(self, list_: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.CellPosition import CellPosition
-        for index in range(list_.size() - 1, 0 - 1, -1):
-            cellPosition: CellPosition = list_.get(index)
-            self.visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] += 1
-    
-
-    def isVisible(self, cellPosition: CellPosition) -> bool:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        if self.visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] > 0:
-            return True
-        else:
-            return False
-    
-
-    def move(self, dx: int, dy: int) -> None:
-        self.getSimpleTiledLayer().moveDXY(dx, dy)
-    
-
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        self.paintSimpleTiledLayer.paint(graphics, self.currentlyVisibleCellPositions)
-    
-
-    def setSimpleTiledLayer(self, simpleTiledLayer: SimpleTiledLayer) -> None:
-        from javax.microedition.lcdui.game.SimpleTiledLayer import SimpleTiledLayer
-        self.simpleTiledLayer = simpleTiledLayer
-    
-
-    def getSimpleTiledLayer(self) -> SimpleTiledLayer:
-        from javax.microedition.lcdui.game.SimpleTiledLayer import SimpleTiledLayer
-        return self.simpleTiledLayer
-# from javax.microedition.lcdui.game.SimpleTiledLayer import SimpleTiledLayer
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-# from org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler import LocalPlayerBuildingEventHandler
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.graphics.CellPosition import CellPosition
-# from org.allbinary.layer.event.ScrollMapEvent import ScrollMapEvent
-# from org.allbinary.layer.event.ScrollMapEventHandler import ScrollMapEventHandler
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.util.event.EventStrings import EventStrings
+function initFieldsVisibleCellPositionsSingleton(this::VisibleCellPositionsSingleton)
+    this.stationaryVisibleCellPositions = nothing
+    this.visibleCellPositions = nothing
+    this.currentlyVisibleCellPositions = nothing
+    this.ALL_VISIBLE_TILEDLAYER = nothing
+    this.simpleTiledLayer = nothing
+    this.paintSimpleTiledLayer = nothing
+    this.currentIndex = Int32(0)
+    this.stationaryVisibleCellPositions = AllBinary.getInstance(NullUtil).NULL_SHORT_ARRAY_ARRAY
+    this.visibleCellPositions = AllBinary.getInstance(NullUtil).NULL_SHORT_ARRAY_ARRAY
+    this.currentlyVisibleCellPositions = AllBinary.getInstance(NullUtil).NULL_SHORT_ARRAY_ARRAY
+    this.ALL_VISIBLE_TILEDLAYER = newSimpleTiledLayer(Int32(0), Int32(0), Int32(0), Int32(0))
+    this.simpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER
+    this.paintSimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER
+    this.currentIndex = Int32(0)
+    nothing
+end
 
 
-def _VisibleCellPositionsSingleton_instance() -> object:
-    return VisibleCellPositionsSingleton()
+function getInstance(::Type{VisibleCellPositionsSingleton})
+        return staticGet_instance(VisibleCellPositionsSingleton)
+end
 
-lazy_static(VisibleCellPositionsSingleton, "instance", _VisibleCellPositionsSingleton_instance)
+
+function initVisibleCellPositionsSingleton(this::VisibleCellPositionsSingleton)
+        initFieldsVisibleCellPositionsSingleton(this)
+        AllBinary.addListenerInterface(AllBinary.getInstance(LocalPlayerBuildingEventHandler), this)
+        AllBinary.addListenerInterface(AllBinary.getInstance(ScrollMapEventHandler), this)
+        nothing
+end
+
+function newVisibleCellPositionsSingleton()
+    this = VisibleCellPositionsSingleton()
+    initVisibleCellPositionsSingleton(this)
+    this
+end
+
+
+function init(this::VisibleCellPositionsSingleton, simpleTiledLayer)
+        this.paintSimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER
+        this.currentIndex = Int32(0)
+        local rows::Int32 = AllBinary.getRows(simpleTiledLayer)
+        local columns::Int32 = AllBinary.getColumns(simpleTiledLayer)
+        this.stationaryVisibleCellPositions = jNewArrayOf(Vector{Int16}, rows, () -> jNewArray(Int16, columns, Int16(0)))
+        this.visibleCellPositions = jNewArrayOf(Vector{Int16}, rows, () -> jNewArray(Int16, columns, Int16(0)))
+        this.currentlyVisibleCellPositions = jNewArrayOf(Vector{Int16}, rows, () -> jNewArray(Int16, columns, Int16(0)))
+        AllBinary.setSimpleTiledLayer(this, simpleTiledLayer)
+        nothing
+end
+
+
+function onEvent(this::VisibleCellPositionsSingleton, eventObject)
+        AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
+        nothing
+end
+
+
+function onBuildingEvent(this::VisibleCellPositionsSingleton, event)
+        this.paintSimpleTiledLayer = this.simpleTiledLayer
+        nothing
+end
+
+
+function onMoveEvent(this::VisibleCellPositionsSingleton, scrollMapEvent)
+        AllBinary.move(this, AllBinary.getDx(scrollMapEvent), AllBinary.getDy(scrollMapEvent))
+        nothing
+end
+
+
+function addStationaryCellPositions(this::VisibleCellPositionsSingleton, list)
+        let
+            local index::Int32 = AllBinary.size(list) - Int32(1)
+            while index >= Int32(0)
+            try
+            local cellPosition = (AllBinary.get(list, index))
+            this.stationaryVisibleCellPositions[AllBinary.getRow(cellPosition) + 1][AllBinary.getColumn(cellPosition) + 1] += 1
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
+
+
+function removeStationaryCellPositions(this::VisibleCellPositionsSingleton, list)
+        let
+            local index::Int32 = AllBinary.size(list) - Int32(1)
+            while index >= Int32(0)
+            try
+            local cellPosition = (AllBinary.get(list, index))
+            this.stationaryVisibleCellPositions[AllBinary.getRow(cellPosition) + 1][AllBinary.getColumn(cellPosition) + 1] -= 1
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
+
+
+function update(this::VisibleCellPositionsSingleton)
+        if this.currentIndex == Int32(0)
+            local temp = this.currentlyVisibleCellPositions
+            this.currentlyVisibleCellPositions = this.visibleCellPositions
+            this.visibleCellPositions = temp
+            let
+                local index::Int32 = jArrayLength(this.visibleCellPositions) - Int32(1)
+                while index >= Int32(0)
+                try
+                let
+                    local index2::Int32 = jArrayLength(this.visibleCellPositions[Int32(0) + 1]) - Int32(1)
+                    while index2 >= Int32(0)
+                    try
+                    this.visibleCellPositions[index + 1][index2 + 1] = this.stationaryVisibleCellPositions[index + 1][index2 + 1]
+                    finally
+                        index2 -= Int32(1)
+                    end
+                    end
+                end
+                finally
+                    index -= Int32(1)
+                end
+                end
+            end
+        end
+        this.currentIndex += Int32(1)
+        if this.currentIndex > Int32(10)
+            this.currentIndex = Int32(0)
+        end
+        nothing
+end
+
+
+function shouldProcess(this::VisibleCellPositionsSingleton)
+        if this.currentIndex == Int32(0)
+            return true
+        else
+            return false
+        end
+end
+
+
+function addCellPositions(this::VisibleCellPositionsSingleton, list)
+        let
+            local index::Int32 = AllBinary.size(list) - Int32(1)
+            while index >= Int32(0)
+            try
+            local cellPosition = (AllBinary.get(list, index))
+            this.visibleCellPositions[AllBinary.getRow(cellPosition) + 1][AllBinary.getColumn(cellPosition) + 1] += 1
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
+
+
+function isVisible(this::VisibleCellPositionsSingleton, cellPosition)
+        if this.visibleCellPositions[AllBinary.getRow(cellPosition) + 1][AllBinary.getColumn(cellPosition) + 1] > Int32(0)
+            return true
+        else
+            return false
+        end
+end
+
+
+function move(this::VisibleCellPositionsSingleton, dx, dy)
+        AllBinary.moveDXY(AllBinary.getSimpleTiledLayer(this), dx, dy)
+        nothing
+end
+
+
+function paint(this::VisibleCellPositionsSingleton, graphics)
+        AllBinary.paint(this.paintSimpleTiledLayer, graphics, this.currentlyVisibleCellPositions)
+        nothing
+end
+
+
+function setSimpleTiledLayer(this::VisibleCellPositionsSingleton, simpleTiledLayer)
+        this.simpleTiledLayer = simpleTiledLayer
+        nothing
+end
+
+
+function getSimpleTiledLayer(this::VisibleCellPositionsSingleton)
+        return this.simpleTiledLayer
+end
 

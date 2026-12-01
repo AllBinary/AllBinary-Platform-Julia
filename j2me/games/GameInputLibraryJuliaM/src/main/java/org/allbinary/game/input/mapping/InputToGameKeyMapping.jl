@@ -76,7 +76,7 @@ end
 
 function clear(this::InputToGameKeyMapping)
         let
-            local index::Int32 = Int32(Base.length(this.platformToGameKeyMapping)) - Int32(1)
+            local index::Int32 = jArrayLength(this.platformToGameKeyMapping) - Int32(1)
             while index >= Int32(0)
             try
             this.platformToGameKeyMapping[index + 1] = this.gameKeyFactory.NONE
@@ -147,7 +147,7 @@ end
 
 function set(this::InputToGameKeyMapping, input, mappedToInput)
         local id::Int32 = AllBinary.getId(mappedToInput)
-        if id >= Int32(0) && id < Int32(Base.length(this.platformToGameKeyMapping))
+        if id >= Int32(0) && id < jArrayLength(this.platformToGameKeyMapping)
             this.platformToGameKeyMapping[id + 1] = (input)
         end
         nothing
@@ -155,7 +155,7 @@ end
 
 
 function getMaxMappable(this::InputToGameKeyMapping)
-        return Int32(Base.length(this.platformToGameKeyMapping))
+        return jArrayLength(this.platformToGameKeyMapping)
 end
 
 
@@ -164,7 +164,7 @@ function getReverseInstance(this::InputToGameKeyMapping, id)
         local inputFactory = AllBinary.getInstance(InputFactory)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(this.platformToGameKeyMapping))
+            while index < jArrayLength(this.platformToGameKeyMapping)
             try
             if AllBinary.getId(this.platformToGameKeyMapping[index + 1]) == id
                 local input = AllBinary.getInstanceById(inputFactory, index)
@@ -183,7 +183,7 @@ end
 
 function initGameKey(this::InputToGameKeyMapping, canvas, gameKey)
         local key::Int32 = AllBinary.getKeyCode(canvas, AllBinary.getId(gameKey))
-        if key < Int32(0) && -key < Int32(Base.length(this.negativePlatformToGameKeyMapping))
+        if key < Int32(0) && -key < jArrayLength(this.negativePlatformToGameKeyMapping)
             this.negativePlatformToGameKeyMapping[-key + 1] = gameKey
         elseif key > Int32(0)
             if this.platformToGameKeyMapping[key + 1] === this.gameKeyFactory.NONE
@@ -200,7 +200,7 @@ function getSmallestCanvasGameKeyCode(this::InputToGameKeyMapping, canvas)
         local nextKey::Int32 = Int32(0)
         local smallestKey::Int32 = Int32(0)
         let
-            local index::Int32 = Int32(Base.length(this.mappedGameKeys))
+            local index::Int32 = jArrayLength(this.mappedGameKeys)
             while (index -= Int32(1)) >= Int32(0)
             try
             nextKey = AllBinary.getKeyCode(canvas, AllBinary.getId(this.mappedGameKeys[index + 1]))
@@ -226,7 +226,7 @@ function init(this::InputToGameKeyMapping, canvas)
                 end
                 negativePlatformToGameKeyMapping = jNewArray(Any, -smallestKey, nothing)
                 let
-                    local index::Int32 = Int32(Base.length(negativePlatformToGameKeyMapping))
+                    local index::Int32 = jArrayLength(negativePlatformToGameKeyMapping)
                     while (index -= Int32(1)) >= Int32(0)
                     try
                     negativePlatformToGameKeyMapping[index + 1] = this.gameKeyFactory.NONE
@@ -237,7 +237,7 @@ function init(this::InputToGameKeyMapping, canvas)
                 this.negativePlatformToGameKeyMapping = negativePlatformToGameKeyMapping
             end
             let
-                index = Int32(Base.length(this.mappedGameKeys))
+                index = jArrayLength(this.mappedGameKeys)
                 while (index -= Int32(1)) >= Int32(0)
                 try
                 AllBinary.initGameKey(this, canvas, this.mappedGameKeys[index + 1])
@@ -253,9 +253,9 @@ end
 
 
 function getInstanceForCanvas(this::InputToGameKeyMapping, canvas, id)
-        if id >= Int32(0) && id < Int32(Base.length(this.platformToGameKeyMapping))
+        if id >= Int32(0) && id < jArrayLength(this.platformToGameKeyMapping)
             return this.platformToGameKeyMapping[id + 1]
-        elseif id < Int32(0) && -id < Int32(Base.length(this.negativePlatformToGameKeyMapping))
+        elseif id < Int32(0) && -id < jArrayLength(this.negativePlatformToGameKeyMapping)
             return this.negativePlatformToGameKeyMapping[-id + 1]
         else
             return this.gameKeyFactory.NONE
@@ -264,9 +264,9 @@ end
 
 
 function getInstance(this::InputToGameKeyMapping, id)
-        if id >= Int32(0) && id < Int32(Base.length(this.platformToGameKeyMapping))
+        if id >= Int32(0) && id < jArrayLength(this.platformToGameKeyMapping)
             return this.platformToGameKeyMapping[id + 1]
-        elseif id < Int32(0) && -id < Int32(Base.length(this.negativePlatformToGameKeyMapping))
+        elseif id < Int32(0) && -id < jArrayLength(this.negativePlatformToGameKeyMapping)
             return this.negativePlatformToGameKeyMapping[-id + 1]
         else
             return this.gameKeyFactory.NONE

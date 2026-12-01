@@ -1,32 +1,43 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+# extends CustomMapGeneratorBaseFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct CustomMapGeneratorFactory <: JObject
+    CustomMapGeneratorFactory() = new()
+end
 
-from org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBaseFactory import CustomMapGeneratorBaseFactory
+
+function initFieldsCustomMapGeneratorFactory(this::CustomMapGeneratorFactory)
+    nothing
+end
+
+function initCustomMapGeneratorFactory(this::CustomMapGeneratorFactory)
+    initCustomMapGeneratorBaseFactory(this)
+    initFieldsCustomMapGeneratorFactory(this)
+end
+
+function newCustomMapGeneratorFactory()
+    this = CustomMapGeneratorFactory()
+    initCustomMapGeneratorFactory(this)
+    this
+end
 
 
-class CustomMapGeneratorFactory(CustomMapGeneratorBaseFactory):
-
-    def __init__(self) -> None:
-        super().__init__()
-    
-
-    # throws Exception
-    def create(self, raceTrackGeographicMap: RaceTrackGeographicMap) -> CustomMapGeneratorBase:
-        from org.allbinary.media.graphics.geography.map.racetrack.CustomMapGenerator import CustomMapGenerator
-        return CustomMapGenerator(raceTrackGeographicMap)
-
+function create(this::CustomMapGeneratorFactory, raceTrackGeographicMap)
+        return newCustomMapGenerator(raceTrackGeographicMap)
+end
 

@@ -1,175 +1,182 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.unit
 
-from __future__ import annotations
+# extends CollidableRTSBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct CollidableUnitBehavior <: JObject
+    layerPartialCellPositionsUtil::Any
+    simpleSteeringVisitor::Any
+    CollidableUnitBehavior() = new()
+end
 
-from org.allbinary.game.layer.SteeringVisitor import SteeringVisitor
-from org.allbinary.game.layer.CollidableRTSBehavior import CollidableRTSBehavior
+
+function initFieldsCollidableUnitBehavior(this::CollidableUnitBehavior)
+    this.layerPartialCellPositionsUtil = nothing
+    this.simpleSteeringVisitor = nothing
+    this.layerPartialCellPositionsUtil = AllBinary.getInstance(LayerPartialCellPositionsUtil)
+    this.simpleSteeringVisitor = newSimpleSteeringVisitor()
+    nothing
+end
 
 
-class CollidableUnitBehavior(CollidableRTSBehavior):
-    class SimpleSteeringVisitor(SteeringVisitor):
+function initCollidableUnitBehavior(this::CollidableUnitBehavior, collidable)
+        initCollidableRTSBehavior(this, collidable)
+        initFieldsCollidableUnitBehavior(this)
+        nothing
+end
 
-        def __init__(self) -> None:
-            super().__init__()
-        
+function newCollidableUnitBehavior(collidable)
+    this = CollidableUnitBehavior()
+    initCollidableUnitBehavior(this, collidable)
+    this
+end
 
-        def visit(self, anyType: object) -> object:
-            from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-            from org.allbinary.logic.NullUtil import NullUtil
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-            from org.allbinary.string.CommonStrings import CommonStrings
-            logUtil: LogUtil = LogUtil.getInstance()
-            try:
-                ownerLayer: CollidableCompositeLayer = anyType
-                if self.getList().size() > 0:
-                    allbinaryLayer: CollidableCompositeLayer = self.getList().get(0)
-                    clear: bool = self.steer(ownerLayer, allbinaryLayer)
-                    if clear:
-                        self.getList().clear()
-                        return NullUtil.getInstance().NULL_OBJECT
-                    return BooleanFactory.getInstance().TRUE
-                return NullUtil.getInstance().NULL_OBJECT
-            except Exception as e:
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, self, "visit", e)
-                return NullUtil.getInstance().NULL_OBJECT
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil import LayerPartialCellPositionsUtil
-        self.layerPartialCellPositionsUtil: LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()
-        self.simpleSteeringVisitor: SimpleSteeringVisitor = SimpleSteeringVisitor()
+function collideNone(this::CollidableUnitBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+        AllBinary.chase(this, ownerLayer, collidableInterfaceCompositeInterface)
+        local rtsLayer = (collidableInterfaceCompositeInterface)
+        if AllBinary.getType(rtsLayer) == AllBinary.getStaticType(UnitLayer)
+            AllBinary.collideUnit(this, ownerLayer, (rtsLayer))
+        end
+        nothing
+end
+
+
+function steer(this::CollidableUnitBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+        local ownerUnitLayer = (ownerLayer)
+        local unitLayer = (collidableInterfaceCompositeInterface)
+        local angleInfo2 = AllBinary.getAngleInfoP(AllBinary.getRotationAnimationInterface(unitLayer))
+        local angleInfo = AllBinary.getAngleInfoP(AllBinary.getRotationAnimationInterface(ownerUnitLayer))
+        local angle::Int32 = AllBinary.getAngle(angleInfo) - AllBinary.getAngle(angleInfo2)
+        if angle < Int32(90) || angle > Int32(270)
+            return true
+        elseif angle >= Int32(90) || angle <= Int32(270)
+            AllBinary.add(AllBinary.getGameKeyEventList(ownerUnitLayer), AllBinary.getInstanceForKey(AllBinary.getInstance(GameKeyEventFactory), ownerUnitLayer, staticGet_RIGHT(Canvas)))
+            return false
+        end
+        throw(jNewException("Exception", "Error"))
+end
+
+
+function chase(this::CollidableUnitBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+        local rtsLayer = (collidableInterfaceCompositeInterface)
+        if AllBinary.getType(rtsLayer) == AllBinary.getStaticType(UnitLayer)
+            if !AllBinary.contains(AllBinary.getList(this.simpleSteeringVisitor), collidableInterfaceCompositeInterface)
+                AllBinary.add(AllBinary.getList(this.simpleSteeringVisitor), collidableInterfaceCompositeInterface)
+            end
+            local ownerUnitLayer = (ownerLayer)
+            local list = AllBinary.getSteeringVisitorList(AllBinary.getUnitWaypointBehavior(ownerUnitLayer))
+            if !AllBinary.contains(list, this.simpleSteeringVisitor)
+                AllBinary.add(list, this.simpleSteeringVisitor)
+            end
+        end
+        nothing
+end
+
+
+function collideUnit(this::CollidableUnitBehavior, ownerLayer, unitLayer)
+        local ownerUnitLayer = (ownerLayer)
+        local partialPositionList = AllBinary.getPartialpositionlist(UnitLayer)
+        local geographicMapCompositeInterface = (ownerUnitLayer.allBinaryGameLayerManagerP)
+        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+        local basicGeographicMap = geographicMapInterface
+        local dropCellPositionHistory = AllBinary.getInstance(DropCellPositionHistory)
+        local tiledLayerUtil = AllBinary.getInstance(TiledLayerUtil)
+        local tiledLayer = AllBinary.getAllBinaryTiledLayer(basicGeographicMap)
+        if AllBinary.getXP(ownerLayer) < AllBinary.getXP(unitLayer) && AllBinary.getX2(ownerLayer) > AllBinary.getXP(unitLayer)
+            local diff::Int32 = AllBinary.getWidth(ownerLayer) + Int32(1)
+            AllBinary.getAllDXY(this.layerPartialCellPositionsUtil, basicGeographicMap, ownerLayer, -diff, Int32(0), partialPositionList)
+            if !AllBinary.anyCellPositionWithDrop(dropCellPositionHistory, partialPositionList)
+                local x::Int32 = AllBinary.getXP(unitLayer) - diff
+                local y::Int32 = AllBinary.getYP(ownerLayer)
+                x = AllBinary.keepOnMapX(tiledLayerUtil, tiledLayer, x, AllBinary.getWidth(ownerLayer))
+                y = AllBinary.keepOnMapY(tiledLayerUtil, tiledLayer, y, AllBinary.getHeight(ownerLayer))
+                AllBinary.setPosition(ownerLayer, x, y, AllBinary.getZP(ownerLayer))
+            end
+            AllBinary.getAllDXY(this.layerPartialCellPositionsUtil, basicGeographicMap, unitLayer, diff, Int32(0), partialPositionList)
+            if !AllBinary.anyCellPositionWithDrop(dropCellPositionHistory, partialPositionList)
+                x = AllBinary.getXP(unitLayer) + diff
+                y = AllBinary.getYP(unitLayer)
+                x = AllBinary.keepOnMapX(tiledLayerUtil, tiledLayer, x, AllBinary.getWidth(unitLayer))
+                y = AllBinary.keepOnMapY(tiledLayerUtil, tiledLayer, y, AllBinary.getHeight(unitLayer))
+                AllBinary.setPosition(unitLayer, x, y, AllBinary.getZP(unitLayer))
+            end
+        end
+        if AllBinary.getYP(ownerLayer) < AllBinary.getYP(unitLayer) && AllBinary.getY2(ownerLayer) > AllBinary.getYP(unitLayer)
+            diff = AllBinary.getHeight(ownerLayer) + Int32(1)
+            AllBinary.getAllDXY(this.layerPartialCellPositionsUtil, basicGeographicMap, ownerLayer, Int32(0), -diff, partialPositionList)
+            if !AllBinary.anyCellPositionWithDrop(dropCellPositionHistory, partialPositionList)
+                x = AllBinary.getXP(ownerLayer)
+                y = AllBinary.getYP(unitLayer) - diff
+                x = AllBinary.keepOnMapX(tiledLayerUtil, tiledLayer, x, AllBinary.getWidth(ownerLayer))
+                y = AllBinary.keepOnMapY(tiledLayerUtil, tiledLayer, y, AllBinary.getHeight(ownerLayer))
+                AllBinary.setPosition(ownerLayer, x, y, AllBinary.getZP(ownerLayer))
+            end
+            AllBinary.getAllDXY(this.layerPartialCellPositionsUtil, basicGeographicMap, unitLayer, Int32(0), diff, partialPositionList)
+            if !AllBinary.anyCellPositionWithDrop(dropCellPositionHistory, partialPositionList)
+                x = AllBinary.getXP(unitLayer)
+                y = AllBinary.getYP(unitLayer) + diff
+                x = AllBinary.keepOnMapX(tiledLayerUtil, tiledLayer, x, AllBinary.getWidth(unitLayer))
+                y = AllBinary.keepOnMapY(tiledLayerUtil, tiledLayer, y, AllBinary.getHeight(unitLayer))
+                AllBinary.setPosition(unitLayer, x, y, AllBinary.getZP(unitLayer))
+            end
+        end
+        nothing
+end
+
+# extends SteeringVisitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct SimpleSteeringVisitor <: JObject
+    SimpleSteeringVisitor() = new()
+end
+
+
+function initFieldsSimpleSteeringVisitor(this::SimpleSteeringVisitor)
+    nothing
+end
+
+function initSimpleSteeringVisitor(this::SimpleSteeringVisitor)
+    initSteeringVisitor(this)
+    initFieldsSimpleSteeringVisitor(this)
+end
+
+function newSimpleSteeringVisitor()
+    this = SimpleSteeringVisitor()
+    initSimpleSteeringVisitor(this)
+    this
+end
     
 
-    def __init__(self, collidable: bool) -> None:
-        super().__init__(collidable)
-        self._init_fields()
-    
-
-    # throws Exception
-    def collideNone(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) -> None:
-        from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-        from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-        from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-        self.chase(ownerLayer, collidableInterfaceCompositeInterface)
-        rtsLayer: AdvancedRTSGameLayer = collidableInterfaceCompositeInterface
-        if rtsLayer.getType() == UnitLayer.getStaticType():
-            self.collideUnit(ownerLayer, rtsLayer)
-    
-
-    # throws Exception
-    def steer(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) -> bool:
-        from javax.microedition.lcdui.Canvas import Canvas
-        from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-        from org.allbinary.game.input.event.GameKeyEventFactory import GameKeyEventFactory
-        from org.allbinary.math.AngleInfo import AngleInfo
-        ownerUnitLayer: UnitLayer = ownerLayer
-        unitLayer: UnitLayer = collidableInterfaceCompositeInterface
-        angleInfo2: AngleInfo = unitLayer.getRotationAnimationInterface().getAngleInfoP()
-        angleInfo: AngleInfo = ownerUnitLayer.getRotationAnimationInterface().getAngleInfoP()
-        angle: int = angleInfo.getAngle() - angleInfo2.getAngle()
-        if angle < 90 or angle > 270:
-            return True
-        elif angle >= 90 or angle <= 270:
-            ownerUnitLayer.getGameKeyEventList().add(GameKeyEventFactory.getInstance().getInstanceForKey(ownerUnitLayer, Canvas.RIGHT))
-            return False
-        raise Exception("Error")
-    
-
-    # throws Exception
-    def chase(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) -> None:
-        from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-        from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-        from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        rtsLayer: AdvancedRTSGameLayer = collidableInterfaceCompositeInterface
-        if rtsLayer.getType() == UnitLayer.getStaticType():
-            if not self.simpleSteeringVisitor.getList().contains(collidableInterfaceCompositeInterface):
-                self.simpleSteeringVisitor.getList().add(collidableInterfaceCompositeInterface)
-            ownerUnitLayer: UnitLayer = ownerLayer
-            list_: BasicArrayList = ownerUnitLayer.getUnitWaypointBehavior().getSteeringVisitorList()
-            if not list_.contains(self.simpleSteeringVisitor):
-                list_.add(self.simpleSteeringVisitor)
-    
-
-    # throws Exception
-    def collideUnit(self, ownerLayer: CollidableCompositeLayer, unitLayer: UnitLayer) -> None:
-        from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-        from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.game.layer.TiledLayerUtil import TiledLayerUtil
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-        ownerUnitLayer: UnitLayer = ownerLayer
-        partialPositionList: BasicArrayList = UnitLayer.getPartialpositionlist()
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = ownerUnitLayer.allBinaryGameLayerManagerP
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        basicGeographicMap: BasicGeographicMap = geographicMapInterface
-        dropCellPositionHistory: DropCellPositionHistory = DropCellPositionHistory.getInstance()
-        tiledLayerUtil: TiledLayerUtil = TiledLayerUtil.getInstance()
-        tiledLayer: AllBinaryTiledLayer = basicGeographicMap.getAllBinaryTiledLayer()
-        if ownerLayer.getXP() < unitLayer.getXP() and ownerLayer.getX2() > unitLayer.getXP():
-            diff: int = ownerLayer.getWidth() + 1
-            self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, -diff, 0, partialPositionList)
-            if not dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList):
-                x: int = unitLayer.getXP() - diff
-                y: int = ownerLayer.getYP()
-                x = tiledLayerUtil.keepOnMapX(tiledLayer, x, ownerLayer.getWidth())
-                y = tiledLayerUtil.keepOnMapY(tiledLayer, y, ownerLayer.getHeight())
-                ownerLayer.setPosition(x, y, ownerLayer.getZP())
-            self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, diff, 0, partialPositionList)
-            if not dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList):
-                x: int = unitLayer.getXP() + diff
-                y: int = unitLayer.getYP()
-                x = tiledLayerUtil.keepOnMapX(tiledLayer, x, unitLayer.getWidth())
-                y = tiledLayerUtil.keepOnMapY(tiledLayer, y, unitLayer.getHeight())
-                unitLayer.setPosition(x, y, unitLayer.getZP())
-        if ownerLayer.getYP() < unitLayer.getYP() and ownerLayer.getY2() > unitLayer.getYP():
-            diff: int = ownerLayer.getHeight() + 1
-            self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, 0, -diff, partialPositionList)
-            if not dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList):
-                x: int = ownerLayer.getXP()
-                y: int = unitLayer.getYP() - diff
-                x = tiledLayerUtil.keepOnMapX(tiledLayer, x, ownerLayer.getWidth())
-                y = tiledLayerUtil.keepOnMapY(tiledLayer, y, ownerLayer.getHeight())
-                ownerLayer.setPosition(x, y, ownerLayer.getZP())
-            self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, 0, diff, partialPositionList)
-            if not dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList):
-                x: int = unitLayer.getXP()
-                y: int = unitLayer.getYP() + diff
-                x = tiledLayerUtil.keepOnMapX(tiledLayer, x, unitLayer.getWidth())
-                y = tiledLayerUtil.keepOnMapY(tiledLayer, y, unitLayer.getHeight())
-                unitLayer.setPosition(x, y, unitLayer.getZP())
-# from javax.microedition.lcdui.Canvas import Canvas
-# from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-# from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.game.input.event.GameKeyEventFactory import GameKeyEventFactory
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.game.layer.TiledLayerUtil import TiledLayerUtil
-# from org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil import LayerPartialCellPositionsUtil
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-# from org.allbinary.math.AngleInfo import AngleInfo
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-# from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-# from org.allbinary.string.CommonStrings import CommonStrings
-
+function visit(this::SimpleSteeringVisitor, anyType)
+            local logUtil = AllBinary.getInstance(LogUtil)
+            try
+                local ownerLayer = (anyType)
+                if AllBinary.size(AllBinary.getList(this)) > Int32(0)
+                    local allbinaryLayer = (AllBinary.get(AllBinary.getList(this), Int32(0)))
+                    local clear::Bool = AllBinary.steer(this, ownerLayer, allbinaryLayer)
+                    if clear
+                        AllBinary.clear(AllBinary.getList(this))
+                        return AllBinary.getInstance(NullUtil).NULL_OBJECT
+                    end
+                    return AllBinary.getInstance(BooleanFactory).TRUE
+                end
+                return AllBinary.getInstance(NullUtil).NULL_OBJECT
+            catch e
+                local commonStrings = AllBinary.getInstance(CommonStrings)
+                AllBinary.put(logUtil, commonStrings.EXCEPTION, this, "visit", e)
+                return AllBinary.getInstance(NullUtil).NULL_OBJECT
+            end
+end
 

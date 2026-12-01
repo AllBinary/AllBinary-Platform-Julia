@@ -1,125 +1,120 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+mutable struct WaypointBase <: JObject
+    connectedWaypointList::Any
+    sound::Any
+    allBinaryGameLayerManagerP::Any
+    WaypointBase() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+const WaypointBase_NULL_WAYPOINT_BASEValue = Ref{Any}(nothing)
+const WaypointBase_NULL_WAYPOINT_BASESet = Ref(false)
+function staticGet_NULL_WAYPOINT_BASE(::Type{WaypointBase})
+    if !WaypointBase_NULL_WAYPOINT_BASESet[]
+        WaypointBase_NULL_WAYPOINT_BASESet[] = true
+        WaypointBase_NULL_WAYPOINT_BASEValue[] = newWaypointBase(AllBinary.getInstance(NoSound))
+    end
+    WaypointBase_NULL_WAYPOINT_BASEValue[]
+end
+function staticSet_NULL_WAYPOINT_BASE(::Type{WaypointBase}, value)
+    WaypointBase_NULL_WAYPOINT_BASESet[] = true
+    WaypointBase_NULL_WAYPOINT_BASEValue[] = value
+end
 
-
-class WaypointBase(EventListenerInterface):
-    NULL_WAYPOINT_BASE: WaypointBase = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.media.audio.Sound import Sound
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.connectedWaypointList: BasicArrayList = BasicArrayListD()
-        self.sound: Sound = None
-        self.allBinaryGameLayerManagerP: AllBinaryGameLayerManager = AllBinaryGameLayerManager.getNullInstance()
+function initFieldsWaypointBase(this::WaypointBase)
+    this.connectedWaypointList = nothing
+    this.sound = nothing
+    this.allBinaryGameLayerManagerP = nothing
+    this.connectedWaypointList = newBasicArrayListD()
     
-
-    def __init__(self, sound: Sound) -> None:
-        from org.allbinary.media.audio.Sound import Sound
-        self._init_fields()
-        self.sound = sound
-    
-
-    def getSound(self) -> Sound:
-        from org.allbinary.media.audio.Sound import Sound
-        return self.sound
-    
-
-    # throws Exception
-    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager: AllBinaryGameLayerManager) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        self.allBinaryGameLayerManagerP = allBinaryGameLayerManager
-    
-
-    def getConnectedWaypointList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.connectedWaypointList
-    
-
-    def onEvent(self, eventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventStrings import EventStrings
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
-    
-
-    # throws Exception
-    def getPathFindingInfo(self, geographicMapCellPosition: GeographicMapCellPosition) -> PathFindingInfo:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def getPathsList(self, geographicMapCellPosition: GeographicMapCellPosition, pathFindingInfo: PathFindingInfo, multipassState: MultipassState) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.pathfinding.MultipassState import MultipassState
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def getPathsListRunnable(self, geographicMapCellPosition: GeographicMapCellPosition) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def getPathsListFromCacheOnly(self, geographicMapCellPosition: GeographicMapCellPosition) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def visit(self, unitLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
-
-    def reset(self) -> None:
-        pass
-    
-
-    def getType(self) -> int:
-        return 0
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.util.event.EventStrings import EventStrings
-# from org.allbinary.media.audio.NoSound import NoSound
-# from org.allbinary.media.audio.Sound import Sound
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.pathfinding.MultipassState import MultipassState
-# from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+    this.allBinaryGameLayerManagerP = AllBinary.getNullInstance(AllBinaryGameLayerManager)
+    nothing
+end
 
 
-def _WaypointBase_NULL_WAYPOINT_BASE() -> object:
-    from org.allbinary.media.audio.NoSound import NoSound
-    return WaypointBase(NoSound.getInstance())
+function initWaypointBase(this::WaypointBase, sound)
+        initFieldsWaypointBase(this)
+        this.sound = sound
+        nothing
+end
 
-lazy_static(WaypointBase, "NULL_WAYPOINT_BASE", _WaypointBase_NULL_WAYPOINT_BASE)
+function newWaypointBase(sound)
+    this = WaypointBase()
+    initWaypointBase(this, sound)
+    this
+end
+
+
+function getSound(this::WaypointBase)
+        return this.sound
+end
+
+
+function setAllBinaryGameLayerManager(this::WaypointBase, allBinaryGameLayerManager)
+        this.allBinaryGameLayerManagerP = allBinaryGameLayerManager
+        nothing
+end
+
+
+function getConnectedWaypointList(this::WaypointBase)
+        return this.connectedWaypointList
+end
+
+
+function onEvent(this::WaypointBase, eventObject)
+        AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
+        nothing
+end
+
+
+function getPathFindingInfo(this::WaypointBase, geographicMapCellPosition)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getPathsList(this::WaypointBase, geographicMapCellPosition, pathFindingInfo, multipassState)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getPathsListRunnable(this::WaypointBase, geographicMapCellPosition)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getPathsListFromCacheOnly(this::WaypointBase, geographicMapCellPosition)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function visit(this::WaypointBase, unitLayer)
+        nothing
+        nothing
+end
+
+
+function reset(this::WaypointBase)
+        nothing
+        nothing
+end
+
+
+function getType(this::WaypointBase)
+        return Int32(0)
+end
 

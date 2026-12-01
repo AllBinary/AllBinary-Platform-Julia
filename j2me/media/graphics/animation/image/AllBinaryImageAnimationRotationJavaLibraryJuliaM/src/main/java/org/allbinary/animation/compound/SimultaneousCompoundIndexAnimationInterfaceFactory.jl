@@ -46,7 +46,7 @@ end
 
 
 function getInstance(this::SimultaneousCompoundIndexAnimationInterfaceFactory, instanceId)
-        local size::Int32 = Int32(Base.length(this.basicAnimationInterfaceFactoryInterfaceArray))
+        local size::Int32 = jArrayLength(this.basicAnimationInterfaceFactoryInterfaceArray)
         local animationInterfaceArray = jNewArray(Any, size, nothing)
         let
             local index::Int32 = Int32(0)

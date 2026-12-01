@@ -69,9 +69,9 @@ function initAboutPaintable(this::AboutPaintable, info, developers)
         initPaintable(this)
         initFieldsAboutPaintable(this)
         this.info = info
-        this.infoBeginWidth = jNewArray(Int32, Int32(Base.length(this.info)), Int32(0))
+        this.infoBeginWidth = jNewArray(Int32, jArrayLength(this.info), Int32(0))
         this.developers = developers
-        this.developersBeginWidth = jNewArray(Int32, Int32(Base.length(this.developers)), Int32(0))
+        this.developersBeginWidth = jNewArray(Int32, jArrayLength(this.developers), Int32(0))
         nothing
 end
 
@@ -86,7 +86,7 @@ function updateMeasurement(this::AboutPaintable, graphics)
         local font = AllBinary.getFont(graphics)
         this.charHeight = AllBinary.getHeight(font)
         this.aboutBeginWidth = (AllBinary.stringWidth(font, this.ABOUT) >> Int32(1))
-        local infoSize::Int32 = Int32(Base.length(this.info))
+        local infoSize::Int32 = jArrayLength(this.info)
         let
             local index::Int32 = Int32(0)
             while index < infoSize
@@ -97,7 +97,7 @@ function updateMeasurement(this::AboutPaintable, graphics)
             end
             end
         end
-        local size::Int32 = Int32(Base.length(this.developers))
+        local size::Int32 = jArrayLength(this.developers)
         let
             index = Int32(0)
             while index < size
@@ -122,7 +122,7 @@ function paint(this::AboutPaintable, graphics)
         AllBinary.process(this.myFontProcessor, graphics)
         local halfWidth::Int32 = AllBinary.getLastHalfWidth(this.displayInfoSingleton)
         AllBinary.drawString(graphics, this.ABOUT, halfWidth - this.aboutBeginWidth, Int32(2) * this.charHeight, this.anchor)
-        local infoSize::Int32 = Int32(Base.length(this.info))
+        local infoSize::Int32 = jArrayLength(this.info)
         let
             local index::Int32 = Int32(0)
             while index < infoSize
@@ -133,7 +133,7 @@ function paint(this::AboutPaintable, graphics)
             end
             end
         end
-        local size::Int32 = Int32(Base.length(this.developers))
+        local size::Int32 = jArrayLength(this.developers)
         let
             index = Int32(0)
             while index < size

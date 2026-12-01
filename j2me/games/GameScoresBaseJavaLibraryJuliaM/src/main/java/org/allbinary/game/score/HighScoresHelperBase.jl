@@ -44,7 +44,7 @@ end
 function setHighScoresArray(this::HighScoresHelperBase, highScoresArrayP)
         if highScoresArrayP !== nothing
             commonStrings = AllBinary.getInstance(CommonStrings)
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), commonStrings.START), Int32(Base.length(highScoresArrayP)))), this, "setHighScoresArray")
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), commonStrings.START), jArrayLength(highScoresArrayP))), this, "setHighScoresArray")
         else
             local commonStrings = AllBinary.getInstance(CommonStrings)
             AllBinary.putF(this.logUtil, commonStrings.START, this, "setHighScoresArray")

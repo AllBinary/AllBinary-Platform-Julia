@@ -126,7 +126,7 @@ end
 function getFirstAvailableCountedLayerInterfaceFactory(this::PickupBehavior, pickedUpLayerTypeArray)
         local collidableDestroyableDamageableLayer = (this.ownerLayerInterface)
         local partInterfaceArray = AllBinary.getPartInterfaceArray(collidableDestroyableDamageableLayer)
-        local size::Int32 = Int32(Base.length(partInterfaceArray))
+        local size::Int32 = jArrayLength(partInterfaceArray)
         local nextCountedLayerInterfaceFactory = nothing
         local countedPickedUpLayerInterfaceFactory = nothing
         let
@@ -136,7 +136,7 @@ function getFirstAvailableCountedLayerInterfaceFactory(this::PickupBehavior, pic
             nextCountedLayerInterfaceFactory = (AllBinary.getPartInterfaceArray(collidableDestroyableDamageableLayer)[index + 1])
             countedPickedUpLayerInterfaceFactory = AllBinary.getCountedPickedUpLayerInterfaceFactory(nextCountedLayerInterfaceFactory)
             let
-                local index2::Int32 = Int32(Base.length(pickedUpLayerTypeArray))
+                local index2::Int32 = jArrayLength(pickedUpLayerTypeArray)
                 while (index2 -= Int32(1)) >= Int32(0)
                 try
                 if AllBinary.getPickedUpLayerType(countedPickedUpLayerInterfaceFactory) == pickedUpLayerTypeArray[index2 + 1]
@@ -161,7 +161,7 @@ function getCountedLayerInterfaceFactoryForSlot(this::PickupBehavior, slotIndex)
         local currentSlot::Int32 = Int32(0)
         local collidableDestroyableDamageableLayer = (this.ownerLayerInterface)
         local partInterfaceArray = AllBinary.getPartInterfaceArray(collidableDestroyableDamageableLayer)
-        local size::Int32 = Int32(Base.length(partInterfaceArray))
+        local size::Int32 = jArrayLength(partInterfaceArray)
         local nextCountedLayerInterfaceFactory = nothing
         let
             local index::Int32 = this.countedIndex

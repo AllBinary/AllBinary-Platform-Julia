@@ -1,47 +1,80 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2026 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2026 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
-from __future__ import annotations
+mutable struct ShapeTypeFactory <: JObject
+    KEY_LINE::Any
+    KEY_CIRCLE::Any
+    KEY_RECTANGLE::Any
+    KEY_RECT::Any
+    LINE::Any
+    CIRCLE::Any
+    RECTANGLE::Any
+    ShapeTypeFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const ShapeTypeFactory_instanceValue = Ref{Any}(nothing)
+const ShapeTypeFactory_instanceSet = Ref(false)
+function staticGet_instance(::Type{ShapeTypeFactory})
+    if !ShapeTypeFactory_instanceSet[]
+        ShapeTypeFactory_instanceSet[] = true
+        ShapeTypeFactory_instanceValue[] = newShapeTypeFactory()
+    end
+    ShapeTypeFactory_instanceValue[]
+end
+function staticSet_instance(::Type{ShapeTypeFactory}, value)
+    ShapeTypeFactory_instanceSet[] = true
+    ShapeTypeFactory_instanceValue[] = value
+end
 
-
-class ShapeTypeFactory:
-    instance: ShapeTypeFactory = None
-
-    def _init_fields(self) -> None:
-        self.KEY_LINE: str = "line"
-        self.KEY_CIRCLE: str = "circle"
-        self.KEY_RECTANGLE: str = "rectangle"
-        self.KEY_RECT: str = "rect"
-        self.LINE: ShapeType = ShapeType(self.KEY_LINE)
-        self.CIRCLE: ShapeType = ShapeType(self.KEY_CIRCLE)
-        self.RECTANGLE: ShapeType = ShapeType(self.KEY_RECTANGLE)
-
-    def __init__(self) -> None:
-        self._init_fields()
+function initFieldsShapeTypeFactory(this::ShapeTypeFactory)
+    this.KEY_LINE = nothing
+    this.KEY_CIRCLE = nothing
+    this.KEY_RECTANGLE = nothing
+    this.KEY_RECT = nothing
+    this.LINE = nothing
+    this.CIRCLE = nothing
+    this.RECTANGLE = nothing
+    this.KEY_LINE = "line"
+    this.KEY_CIRCLE = "circle"
+    this.KEY_RECTANGLE = "rectangle"
+    this.KEY_RECT = "rect"
     
+    
+    
+    nothing
+end
 
-    @staticmethod
-    def getInstance() -> ShapeTypeFactory:
-        return ShapeTypeFactory.instance
-from org.allbinary.animation.ShapeType import ShapeType
+
+function getInstance(::Type{ShapeTypeFactory})
+        return staticGet_instance(ShapeTypeFactory)
+end
 
 
-def _ShapeTypeFactory_instance() -> object:
-    return ShapeTypeFactory()
+function initShapeTypeFactory(this::ShapeTypeFactory)
+        initFieldsShapeTypeFactory(this)
+        this.LINE = newShapeType(this.KEY_LINE)
+        this.CIRCLE = newShapeType(this.KEY_CIRCLE)
+        this.RECTANGLE = newShapeType(this.KEY_RECTANGLE)
+        nothing
+end
 
-lazy_static(ShapeTypeFactory, "instance", _ShapeTypeFactory_instance)
+function newShapeTypeFactory()
+    this = ShapeTypeFactory()
+    initShapeTypeFactory(this)
+    this
+end
 

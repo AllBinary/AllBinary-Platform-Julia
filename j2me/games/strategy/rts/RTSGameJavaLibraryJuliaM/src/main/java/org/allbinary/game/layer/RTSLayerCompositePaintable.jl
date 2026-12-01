@@ -1,75 +1,100 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct RTSLayerCompositePaintable <: JObject
+    upgradeCost::Any
+    downGradeCost::Any
+    UPGRADE::Any
+    DOWNGRADE::Any
+    upgradableRTSLayerHudPaintable::Any
+    RTSLayerCompositePaintable() = new()
+end
 
-from org.allbinary.graphics.paint.Paintable import Paintable
 
-
-class RTSLayerCompositePaintable(Paintable):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.upgradeCost: str = StringUtil.getInstance().EMPTY_STRING
-        self.downGradeCost: str = StringUtil.getInstance().EMPTY_STRING
-        self.UPGRADE: str = "Up: $"
-        self.DOWNGRADE: str = "Down: $-"
-        self.upgradableRTSLayerHudPaintable: UpgradableRTSLayerHudPaintable = None
+function initFieldsRTSLayerCompositePaintable(this::RTSLayerCompositePaintable)
+    this.upgradeCost = nothing
+    this.downGradeCost = nothing
+    this.UPGRADE = nothing
+    this.DOWNGRADE = nothing
+    this.upgradableRTSLayerHudPaintable = nothing
+    this.upgradeCost = AllBinary.getInstance(StringUtil).EMPTY_STRING
+    this.downGradeCost = AllBinary.getInstance(StringUtil).EMPTY_STRING
+    this.UPGRADE = "Up: \$"
+    this.DOWNGRADE = "Down: \$-"
     
+    nothing
+end
 
-    def __init__(self, upgradableRTSLayerHudPaintable: UpgradableRTSLayerHudPaintable) -> None:
-        super().__init__()
-        self._init_fields()
-        self.upgradableRTSLayerHudPaintable = upgradableRTSLayerHudPaintable
-    
 
-    def update(self, rtsLayer: RTSLayer) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        if rtsLayer.isUpgradeable():
-            self.setUpgradeCost(str(StringMaker().append(self.UPGRADE).appendint(int(rtsLayer.getUpgradeCost()))))
-        else:
-            self.setUpgradeCost(StringUtil.getInstance().EMPTY_STRING)
-        if rtsLayer.isDowngradeable():
-            self.setDownGradeCost(str(StringMaker().append(self.DOWNGRADE).appendint(int(rtsLayer.getDowngradeCost()))))
-        else:
-            self.setDownGradeCost(StringUtil.getInstance().EMPTY_STRING)
-    
+function initRTSLayerCompositePaintable(this::RTSLayerCompositePaintable, upgradableRTSLayerHudPaintable)
+        initPaintable(this)
+        initFieldsRTSLayerCompositePaintable(this)
+        this.upgradableRTSLayerHudPaintable = upgradableRTSLayerHudPaintable
+        nothing
+end
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        graphics.drawString(self.getDownGradeCost(), self.upgradableRTSLayerHudPaintable.textX, self.upgradableRTSLayerHudPaintable.costY1, 0)
-        graphics.drawString(self.getUpgradeCost(), self.upgradableRTSLayerHudPaintable.textX, self.upgradableRTSLayerHudPaintable.costY, 0)
-    
+function newRTSLayerCompositePaintable(upgradableRTSLayerHudPaintable)
+    this = RTSLayerCompositePaintable()
+    initRTSLayerCompositePaintable(this, upgradableRTSLayerHudPaintable)
+    this
+end
 
-    def setUpgradeCost(self, upgradeCost: str) -> None:
-        self.upgradeCost = upgradeCost
-    
 
-    def getUpgradeCost(self) -> str:
-        return self.upgradeCost
-    
+function update(this::RTSLayerCompositePaintable, rtsLayer)
+        if AllBinary.isUpgradeable(rtsLayer)
+            AllBinary.setUpgradeCost(this, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), this.UPGRADE), ((AllBinary.getUpgradeCost(rtsLayer)) % Int32))))
+        else
+            AllBinary.setUpgradeCost(this, AllBinary.getInstance(StringUtil).EMPTY_STRING)
+        end
+        if AllBinary.isDowngradeable(rtsLayer)
+            AllBinary.setDownGradeCost(this, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), this.DOWNGRADE), ((AllBinary.getDowngradeCost(rtsLayer)) % Int32))))
+        else
+            AllBinary.setDownGradeCost(this, AllBinary.getInstance(StringUtil).EMPTY_STRING)
+        end
+        nothing
+end
 
-    def setDownGradeCost(self, downGradeCost: str) -> None:
-        self.downGradeCost = downGradeCost
-    
 
-    def getDownGradeCost(self) -> str:
-        return self.downGradeCost
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
+function paint(this::RTSLayerCompositePaintable, graphics)
+        AllBinary.drawString(graphics, AllBinary.getDownGradeCost(this), this.upgradableRTSLayerHudPaintable.textX, this.upgradableRTSLayerHudPaintable.costY1, Int32(0))
+        AllBinary.drawString(graphics, AllBinary.getUpgradeCost(this), this.upgradableRTSLayerHudPaintable.textX, this.upgradableRTSLayerHudPaintable.costY, Int32(0))
+        nothing
+end
 
+
+function setUpgradeCost(this::RTSLayerCompositePaintable, upgradeCost)
+        this.upgradeCost = upgradeCost
+        nothing
+end
+
+
+function getUpgradeCost(this::RTSLayerCompositePaintable)
+        return this.upgradeCost
+end
+
+
+function setDownGradeCost(this::RTSLayerCompositePaintable, downGradeCost)
+        this.downGradeCost = downGradeCost
+        nothing
+end
+
+
+function getDownGradeCost(this::RTSLayerCompositePaintable)
+        return this.downGradeCost
+end
 

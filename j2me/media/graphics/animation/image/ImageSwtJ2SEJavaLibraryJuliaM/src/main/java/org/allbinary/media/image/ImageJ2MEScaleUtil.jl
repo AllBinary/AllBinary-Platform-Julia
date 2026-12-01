@@ -1,57 +1,78 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+mutable struct ImageJ2MEScaleUtil <: JObject
+    ImageJ2MEScaleUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const ImageJ2MEScaleUtil_instanceValue = Ref{Any}(nothing)
+const ImageJ2MEScaleUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{ImageJ2MEScaleUtil})
+    if !ImageJ2MEScaleUtil_instanceSet[]
+        ImageJ2MEScaleUtil_instanceSet[] = true
+        ImageJ2MEScaleUtil_instanceValue[] = newImageJ2MEScaleUtil()
+    end
+    ImageJ2MEScaleUtil_instanceValue[]
+end
+function staticSet_instance(::Type{ImageJ2MEScaleUtil}, value)
+    ImageJ2MEScaleUtil_instanceSet[] = true
+    ImageJ2MEScaleUtil_instanceValue[] = value
+end
+
+function initFieldsImageJ2MEScaleUtil(this::ImageJ2MEScaleUtil)
+    nothing
+end
 
 
-class ImageJ2MEScaleUtil:
-    instance: ImageJ2MEScaleUtil = None
-    
+function getInstance(::Type{ImageJ2MEScaleUtil})
+        return staticGet_instance(ImageJ2MEScaleUtil)
+end
 
-    @staticmethod
-    def getInstance() -> ImageJ2MEScaleUtil:
-        return ImageJ2MEScaleUtil.instance
-    
 
-    def __init__(self) -> None:
-        pass
-    
+function initImageJ2MEScaleUtil(this::ImageJ2MEScaleUtil)
+        initFieldsImageJ2MEScaleUtil(this)
+        nothing
+        nothing
+end
 
-    # throws Exception
-    def scaleArray(self, images: list[Image], width: int, height: int) -> list[Image]:
-        from javax.microedition.lcdui.Image import Image
-        scaledImages: list[Image] = [None] * (len(images))
-        index = len(images)
-        while (index := index - 1) >= 0:
-            scaledImages[index] = self.scale(images[index], width, height)
+function newImageJ2MEScaleUtil()
+    this = ImageJ2MEScaleUtil()
+    initImageJ2MEScaleUtil(this)
+    this
+end
+
+
+function scaleArray(this::ImageJ2MEScaleUtil, images, width, height)
+        local scaledImages = jNewArray(Any, jArrayLength(images), nothing)
+        let
+            local index::Int32 = jArrayLength(images)
+            while (index -= Int32(1)) >= Int32(0)
+            try
+            scaledImages[index + 1] = AllBinary.scale(this, images[index + 1], width, height)
+            finally
+            end
+            end
+        end
         return scaledImages
-    
+end
 
-    # throws Exception
-    def scale(self, image: Image, width: int, height: int) -> Image:
-        from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
-        from javax.microedition.lcdui.Image import Image
-        scaledImage: Image = ImageCopyUtil.getInstance().createImageWH(image, width, height, True)
+
+function scale(this::ImageJ2MEScaleUtil, image, width, height)
+        local scaledImage = AllBinary.createImageWH(AllBinary.getInstance(ImageCopyUtil), image, width, height, true)
         return scaledImage
-# from javax.microedition.lcdui.Image import Image
-
-
-def _ImageJ2MEScaleUtil_instance() -> object:
-    return ImageJ2MEScaleUtil()
-
-lazy_static(ImageJ2MEScaleUtil, "instance", _ImageJ2MEScaleUtil_instance)
+end
 

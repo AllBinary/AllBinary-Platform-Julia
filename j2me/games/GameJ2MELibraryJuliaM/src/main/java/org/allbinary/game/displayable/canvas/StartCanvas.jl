@@ -242,7 +242,7 @@ end
 function initCommands(this::StartCanvas, cmdListener)
         AllBinary.removeAllCommands(this)
         local commandArray = AllBinary.getCustomCommands(this)
-        local size::Int32 = Int32(Base.length(commandArray))
+        local size::Int32 = jArrayLength(commandArray)
         let
             local index::Int32 = Int32(0)
             while index < size

@@ -82,7 +82,7 @@ function initStartIntermissionPaintable(this::StartIntermissionPaintable, gameCa
         initFieldsStartIntermissionPaintable(this)
         this.gameCanvas = gameCanvas
         this.stringArray = stringArray
-        this.lastWidth = jNewArray(Int32, Int32(Base.length(this.stringArray)), Int32(0))
+        this.lastWidth = jNewArray(Int32, jArrayLength(this.stringArray), Int32(0))
         AllBinary.setBasicColorP(this, basicColor)
         this.color = AllBinary.intValue(basicColor)
         this.fontSize = AllBinary.getSize(font)
@@ -113,7 +113,7 @@ function paint(this::StartIntermissionPaintable, graphics)
         AllBinary.setBasicColorP3(this.basicSetColorUtil, graphics, this.basicColor, this.color)
         local beginWidth::Int32 = Int32(0)
         let
-            local index::Int32 = Int32(Base.length(this.lineYOffsetArray)) - Int32(1)
+            local index::Int32 = jArrayLength(this.lineYOffsetArray) - Int32(1)
             while index >= Int32(0)
             try
             if this.hasChanged
@@ -136,7 +136,7 @@ function update(this::StartIntermissionPaintable)
         local level::Int32 = AllBinary.getCurrentLevel(AllBinary.getGameInfo(AllBinary.getLayerManager(this.gameCanvas)))
         this.stringArray[Int32(0) + 1] = AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), this.BEGIN_LEVEL), level))
         let
-            local index::Int32 = Int32(Base.length(this.stringArray)) - Int32(1)
+            local index::Int32 = jArrayLength(this.stringArray) - Int32(1)
             while index >= Int32(1)
             try
             this.stringArray[index + 1] = this.EMPTY_STRING

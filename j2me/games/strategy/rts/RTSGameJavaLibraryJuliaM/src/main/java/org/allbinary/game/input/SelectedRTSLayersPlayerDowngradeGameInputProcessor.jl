@@ -1,36 +1,45 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+# extends SelectedRTSLayersPlayerGameInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct SelectedRTSLayersPlayerDowngradeGameInputProcessor <: JObject
+    SelectedRTSLayersPlayerDowngradeGameInputProcessor() = new()
+end
 
-from org.allbinary.game.input.SelectedRTSLayersPlayerGameInputProcessor import SelectedRTSLayersPlayerGameInputProcessor
+
+function initFieldsSelectedRTSLayersPlayerDowngradeGameInputProcessor(this::SelectedRTSLayersPlayerDowngradeGameInputProcessor)
+    nothing
+end
 
 
-class SelectedRTSLayersPlayerDowngradeGameInputProcessor(SelectedRTSLayersPlayerGameInputProcessor):
-    
+function initSelectedRTSLayersPlayerDowngradeGameInputProcessor(this::SelectedRTSLayersPlayerDowngradeGameInputProcessor, selectedRTSLayersPlayerGameInput)
+        initSelectedRTSLayersPlayerGameInputProcessor(this, selectedRTSLayersPlayerGameInput)
+        nothing
+end
 
-    def __init__(self, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput) -> None:
-        super().__init__(selectedRTSLayersPlayerGameInput)
-    
+function newSelectedRTSLayersPlayerDowngradeGameInputProcessor(selectedRTSLayersPlayerGameInput)
+    this = SelectedRTSLayersPlayerDowngradeGameInputProcessor()
+    initSelectedRTSLayersPlayerDowngradeGameInputProcessor(this, selectedRTSLayersPlayerGameInput)
+    this
+end
 
-    # throws Exception
-    def processEvent(self, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) -> None:
-        from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        self.selectedRTSLayersPlayerGameInput.downgrade()
-# from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
 
+function processEvent(this::SelectedRTSLayersPlayerDowngradeGameInputProcessor, allbinaryLayerManager, gameKeyEvent)
+        AllBinary.downgrade(this.selectedRTSLayersPlayerGameInput)
+        nothing
+end
 

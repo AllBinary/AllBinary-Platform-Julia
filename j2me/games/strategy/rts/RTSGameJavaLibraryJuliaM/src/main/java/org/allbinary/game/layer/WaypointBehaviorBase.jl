@@ -1,159 +1,178 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+mutable struct WaypointBehaviorBase <: JObject
+    ownedWaypointList::Any
+    waypointOverridesAttacking::Bool
+    waypoint::Any
+    steeringVisitorList::Any
+    WaypointBehaviorBase() = new()
+end
 
-from org.allbinary.game.tick.TickableInterface import TickableInterface
 
-
-class WaypointBehaviorBase(TickableInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.ownedWaypointList: BasicArrayList = None
-        self.waypointOverridesAttacking: bool = True
-        self.waypoint: WaypointBase = WaypointBase.NULL_WAYPOINT_BASE
-        self.steeringVisitorList: BasicArrayList = BasicArrayListD()
+function initFieldsWaypointBehaviorBase(this::WaypointBehaviorBase)
+    this.ownedWaypointList = nothing
+    this.waypointOverridesAttacking = false
+    this.waypoint = nothing
+    this.steeringVisitorList = nothing
     
+    this.waypointOverridesAttacking = true
+    this.waypoint = staticGet_NULL_WAYPOINT_BASE(WaypointBase)
+    this.steeringVisitorList = newBasicArrayListD()
+    nothing
+end
 
-    def __init__(self) -> None:
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        self._init_fields()
-        self.ownedWaypointList = BasicArrayListS(1)
-    
 
-    def getName(self) -> str:
-        return type(self).__module__ + "." + type(self).__qualname__
-    
+function initWaypointBehaviorBase(this::WaypointBehaviorBase)
+        initFieldsWaypointBehaviorBase(this)
+        this.ownedWaypointList = newBasicArrayListS(Int32(1))
+        nothing
+end
 
-    def isRunning(self) -> bool:
-        return False
-    
+function newWaypointBehaviorBase()
+    this = WaypointBehaviorBase()
+    initWaypointBehaviorBase(this)
+    this
+end
 
-    # throws Exception
-    def processTick(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        pass
-    
 
-    def getOwnedWaypointList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.ownedWaypointList
-    
+function getName(this::WaypointBehaviorBase)
+        return jClassName(this)
+end
 
-    def getWaypoint(self) -> WaypointBase:
-        from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
-        return self.waypoint
-    
 
-    def setWaypoint(self, waypoint: WaypointBase) -> None:
-        from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
-        self.waypoint = waypoint
-    
+function isRunning(this::WaypointBehaviorBase)
+        return false
+end
 
-    def getSteeringVisitorList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.steeringVisitorList
-    
 
-    def getMovementLogicAsString(self) -> str:
-        raise RuntimeError()
-    
+function processTick(this::WaypointBehaviorBase, allBinaryLayerManager)
+        nothing
+        nothing
+end
 
-    def isWaypointListEmptyOrOnlyTargets(self) -> bool:
-        raise RuntimeError()
-    
 
-    def isInSensorRange(self, layerInterface: CollidableDestroyableDamageableLayer, targetDistance: int) -> bool:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        raise RuntimeError()
-    
+function getOwnedWaypointList(this::WaypointBehaviorBase)
+        return this.ownedWaypointList
+end
 
-    def getCurrentTargetLayerInterface(self) -> CollidableDestroyableDamageableLayer:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        raise RuntimeError()
-    
 
-    def getCurrentTargetingStateString(self) -> str:
-        raise RuntimeError()
-    
+function getWaypoint(this::WaypointBehaviorBase)
+        return this.waypoint
+end
 
-    def isTrackingWaypoint(self) -> bool:
-        raise RuntimeError()
-    
 
-    def getCurrentPathGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
+function setWaypoint(this::WaypointBehaviorBase, waypoint)
+        this.waypoint = waypoint
+        nothing
+end
 
-    def getCurrentGeographicMapCellHistory(self) -> GeographicMapCellHistory:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        raise RuntimeError()
-    
 
-    def isWaypointOverridesAttacking(self) -> bool:
-        return self.waypointOverridesAttacking
-    
+function getSteeringVisitorList(this::WaypointBehaviorBase)
+        return this.steeringVisitorList
+end
 
-    def getNextUnvisitedPathGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
 
-    def needToMove(self) -> bool:
-        raise RuntimeError()
-    
+function getMovementLogicAsString(this::WaypointBehaviorBase)
+        throw(jNewException("RuntimeException", ""))
+end
 
-    def setWaypointPathsList(self, waypointPathsList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
 
-    def getWaypointPathsList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+function isWaypointListEmptyOrOnlyTargets(this::WaypointBehaviorBase)
+        throw(jNewException("RuntimeException", ""))
+end
 
-    # throws Exception
-    def setTarget(self, layerInterface: PathFindingLayerInterface) -> None:
-        raise RuntimeError()
-    
 
-    # throws Exception
-    def setTargetWithDistance(self, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int) -> None:
-        raise RuntimeError()
-    
+function isInSensorRange(this::WaypointBehaviorBase, layerInterface, targetDistance)
+        throw(jNewException("RuntimeException", ""))
+end
 
-    # throws Exception
-    def clearTarget(self) -> None:
-        raise RuntimeError()
-    
 
-    # throws Exception
-    def updatePathOnTargetMove(self, reason: str) -> None:
-        pass
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayListS import BasicArrayListS
+function getCurrentTargetLayerInterface(this::WaypointBehaviorBase)
+        throw(jNewException("RuntimeException", ""))
+end
 
+
+function getCurrentTargetingStateString(this::WaypointBehaviorBase)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function isTrackingWaypoint(this::WaypointBehaviorBase)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getCurrentPathGeographicMapCellPosition(this::WaypointBehaviorBase)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getCurrentGeographicMapCellHistory(this::WaypointBehaviorBase)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function isWaypointOverridesAttacking(this::WaypointBehaviorBase)
+        return this.waypointOverridesAttacking
+end
+
+
+function getNextUnvisitedPathGeographicMapCellPosition(this::WaypointBehaviorBase)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function needToMove(this::WaypointBehaviorBase)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function setWaypointPathsList(this::WaypointBehaviorBase, waypointPathsList)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function getWaypointPathsList(this::WaypointBehaviorBase)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function setTarget(this::WaypointBehaviorBase, layerInterface)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function setTargetWithDistance(this::WaypointBehaviorBase, layerInterface, anotherTargetDistance)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function clearTarget(this::WaypointBehaviorBase)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function updatePathOnTargetMove(this::WaypointBehaviorBase, reason)
+        nothing
+        nothing
+end
 

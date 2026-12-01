@@ -1,84 +1,123 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+# extends GeographicMapCellTypeFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct RaceTrackGeographicMapCellTypeFactory <: JObject
+    EMPTY_CELL_TYPE::Any
+    EASY_CELL_TYPE::Any
+    BOTTOM_LEFT_TURN_ROAD_CELL_TYPE::Any
+    BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE::Any
+    TOP_LEFT_TURN_ROAD_CELL_TYPE::Any
+    TOP_RIGHT_TURN_ROAD_CELL_TYPE::Any
+    HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE::Any
+    VERTICAL_STRAIGHT_ROAD_CELL_TYPE::Any
+    START_LINE_ROAD_CELL_TYPE::Any
+    DEFAULT_FINISH_LINE_ROAD_CELL_TYPE::Any
+    FINISH_LINE_ROAD_CELL_TYPE::Any
+    RaceTrackGeographicMapCellTypeFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
+const RaceTrackGeographicMapCellTypeFactory_instanceCValue = Ref{Any}(nothing)
+const RaceTrackGeographicMapCellTypeFactory_instanceCSet = Ref(false)
+function staticGet_instanceC(::Type{RaceTrackGeographicMapCellTypeFactory})
+    if !RaceTrackGeographicMapCellTypeFactory_instanceCSet[]
+        RaceTrackGeographicMapCellTypeFactory_instanceCSet[] = true
+        RaceTrackGeographicMapCellTypeFactory_instanceCValue[] = newRaceTrackGeographicMapCellTypeFactory()
+    end
+    RaceTrackGeographicMapCellTypeFactory_instanceCValue[]
+end
+function staticSet_instanceC(::Type{RaceTrackGeographicMapCellTypeFactory}, value)
+    RaceTrackGeographicMapCellTypeFactory_instanceCSet[] = true
+    RaceTrackGeographicMapCellTypeFactory_instanceCValue[] = value
+end
 
-
-class RaceTrackGeographicMapCellTypeFactory(GeographicMapCellTypeFactory):
-    instanceC: RaceTrackGeographicMapCellTypeFactory = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        self.EMPTY_CELL_TYPE: GeographicMapCellType = GeographicMapCellType(0, -1)
-        self.EASY_CELL_TYPE: GeographicMapCellType = self.EMPTY_CELL_TYPE
-        self.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.TOP_LEFT_TURN_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.TOP_RIGHT_TURN_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.VERTICAL_STRAIGHT_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.START_LINE_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.FINISH_LINE_ROAD_CELL_TYPE: GeographicMapCellType = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
+function initFieldsRaceTrackGeographicMapCellTypeFactory(this::RaceTrackGeographicMapCellTypeFactory)
+    this.EMPTY_CELL_TYPE = nothing
+    this.EASY_CELL_TYPE = nothing
+    this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = nothing
+    this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = nothing
+    this.TOP_LEFT_TURN_ROAD_CELL_TYPE = nothing
+    this.TOP_RIGHT_TURN_ROAD_CELL_TYPE = nothing
+    this.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = nothing
+    this.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = nothing
+    this.START_LINE_ROAD_CELL_TYPE = nothing
+    this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = nothing
+    this.FINISH_LINE_ROAD_CELL_TYPE = nothing
+    this.EMPTY_CELL_TYPE = newGeographicMapCellType(Int32(0), -Int32(1))
+    this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE
     
-
-    @staticmethod
-    def getInstance() -> RaceTrackGeographicMapCellTypeFactory:
-        return RaceTrackGeographicMapCellTypeFactory.instanceC
     
-
-    def __init__(self) -> None:
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypes import RaceTrackGeographicMapCellTypes
-        super().__init__()
-        self._init_fields()
-        raceTrackGeographicMapCellTypes: RaceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes.getInstance()
-        self.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE
-        self.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE
-        self.TOP_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.TOP_LEFT_TURN_ROAD_CELL_TYPE
-        self.TOP_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.TOP_RIGHT_TURN_ROAD_CELL_TYPE
-        self.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE
-        self.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.VERTICAL_STRAIGHT_ROAD_CELL_TYPE
-        self.START_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.START_LINE_ROAD_CELL_TYPE
-        self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
     
-
-    def getStartType(self) -> int:
-        return self.START_LINE_ROAD_CELL_TYPE.getType()
     
-
-    def getEndType(self) -> int:
-        return self.FINISH_LINE_ROAD_CELL_TYPE.getType()
     
-
-    def getEmptyType(self) -> int:
-        return self.EMPTY_CELL_TYPE.getType()
     
-
-    def isPath(self, cellType: GeographicMapCellType) -> bool:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        if cellType != self.EMPTY_CELL_TYPE and cellType != self.EASY_CELL_TYPE:
-            return True
-        return False
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
+    
+    
+    this.FINISH_LINE_ROAD_CELL_TYPE = staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE(GeographicMapCellType)
+    nothing
+end
 
 
-def _RaceTrackGeographicMapCellTypeFactory_instanceC() -> object:
-    return RaceTrackGeographicMapCellTypeFactory()
+function getInstance(::Type{RaceTrackGeographicMapCellTypeFactory})
+        return staticGet_instanceC(RaceTrackGeographicMapCellTypeFactory)
+end
 
-lazy_static(RaceTrackGeographicMapCellTypeFactory, "instanceC", _RaceTrackGeographicMapCellTypeFactory_instanceC)
+
+function initRaceTrackGeographicMapCellTypeFactory(this::RaceTrackGeographicMapCellTypeFactory)
+        initGeographicMapCellTypeFactory(this)
+        initFieldsRaceTrackGeographicMapCellTypeFactory(this)
+        local raceTrackGeographicMapCellTypes = AllBinary.getInstance(RaceTrackGeographicMapCellTypes)
+        this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE
+        this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE
+        this.TOP_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.TOP_LEFT_TURN_ROAD_CELL_TYPE
+        this.TOP_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.TOP_RIGHT_TURN_ROAD_CELL_TYPE
+        this.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE
+        this.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.VERTICAL_STRAIGHT_ROAD_CELL_TYPE
+        this.START_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.START_LINE_ROAD_CELL_TYPE
+        this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
+        nothing
+end
+
+function newRaceTrackGeographicMapCellTypeFactory()
+    this = RaceTrackGeographicMapCellTypeFactory()
+    initRaceTrackGeographicMapCellTypeFactory(this)
+    this
+end
+
+
+function getStartType(this::RaceTrackGeographicMapCellTypeFactory)
+        return AllBinary.getType(this.START_LINE_ROAD_CELL_TYPE)
+end
+
+
+function getEndType(this::RaceTrackGeographicMapCellTypeFactory)
+        return AllBinary.getType(this.FINISH_LINE_ROAD_CELL_TYPE)
+end
+
+
+function getEmptyType(this::RaceTrackGeographicMapCellTypeFactory)
+        return AllBinary.getType(this.EMPTY_CELL_TYPE)
+end
+
+
+function isPath(this::RaceTrackGeographicMapCellTypeFactory, cellType)
+        if cellType !== this.EMPTY_CELL_TYPE && cellType !== this.EASY_CELL_TYPE
+            return true
+        end
+        return false
+end
 

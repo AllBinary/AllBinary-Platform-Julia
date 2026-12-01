@@ -1,396 +1,381 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+# extends RTSPlayerGameInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct HumanRTSPlayerGameInput <: JObject
+    isDragging::Bool
+    gameStateFactory::Any
+    rectangleCollisionUtil::Any
+    touchMotionGestureFactory::Any
+    PRESSED::Any
+    RELEASED::Any
+    touchButtonsBuilderFactory::Any
+    notYoursGameNotificationEvent::Any
+    selectedRtsLayer::Any
+    startPoint::Any
+    endPoint::Any
+    POSSIBLE::Any
+    AT::Any
+    METHOD::Any
+    ADDING::Any
+    SPACE::Any
+    multiSelectPaintable::Any
+    HumanRTSPlayerGameInput() = new()
+end
 
-from org.allbinary.input.motion.gesture.observer.BaseMotionGestureEventListener import BaseMotionGestureEventListener
-from org.allbinary.game.input.RTSPlayerGameInput import RTSPlayerGameInput
 
-
-class HumanRTSPlayerGameInput(RTSPlayerGameInput, BaseMotionGestureEventListener):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.MultiSelectPaintable import MultiSelectPaintable
-        from org.allbinary.game.state.GameStateFactory import GameStateFactory
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.input.motion.button.TouchButtonsBuilderFactory import TouchButtonsBuilderFactory
-        from org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
-        from org.allbinary.input.motion.gesture.TouchMotionGestureFactory import TouchMotionGestureFactory
-        from org.allbinary.math.RectangleCollisionUtil import RectangleCollisionUtil
-        self.isDragging: bool = False
-        self.gameStateFactory: GameStateFactory = GameStateFactory.getInstance()
-        self.rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()
-        self.touchMotionGestureFactory: TouchMotionGestureFactory = TouchMotionGestureFactory.getInstance()
-        self.PRESSED: MotionGestureInput = self.touchMotionGestureFactory.PRESSED
-        self.RELEASED: MotionGestureInput = self.touchMotionGestureFactory.RELEASED
-        self.touchButtonsBuilderFactory: TouchButtonsBuilderFactory = None
-        self.notYoursGameNotificationEvent: GameNotificationEvent = None
-        self.selectedRtsLayer: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()
-        self.startPoint: GPoint = PointFactory.getInstance().ZERO_ZERO
-        self.endPoint: GPoint = PointFactory.getInstance().ZERO_ZERO
-        self.POSSIBLE: str = "Possible: "
-        self.AT: str = "At: "
-        self.METHOD: str = "makeSelection"
-        self.ADDING: str = "Adding: "
-        self.SPACE: str = CommonSeps.getInstance().SPACE
-        self.multiSelectPaintable: MultiSelectPaintable = MultiSelectPaintable()
+function initFieldsHumanRTSPlayerGameInput(this::HumanRTSPlayerGameInput)
+    this.isDragging = false
+    this.gameStateFactory = nothing
+    this.rectangleCollisionUtil = nothing
+    this.touchMotionGestureFactory = nothing
+    this.PRESSED = nothing
+    this.RELEASED = nothing
+    this.touchButtonsBuilderFactory = nothing
+    this.notYoursGameNotificationEvent = nothing
+    this.selectedRtsLayer = nothing
+    this.startPoint = nothing
+    this.endPoint = nothing
+    this.POSSIBLE = nothing
+    this.AT = nothing
+    this.METHOD = nothing
+    this.ADDING = nothing
+    this.SPACE = nothing
+    this.multiSelectPaintable = nothing
+    this.isDragging = false
+    this.gameStateFactory = AllBinary.getInstance(GameStateFactory)
+    this.rectangleCollisionUtil = AllBinary.getInstance(RectangleCollisionUtil)
+    this.touchMotionGestureFactory = AllBinary.getInstance(TouchMotionGestureFactory)
+    this.PRESSED = this.touchMotionGestureFactory.PRESSED
+    this.RELEASED = this.touchMotionGestureFactory.RELEASED
     
-
-    def __init__(self, gameCanvas: AllBinaryGameCanvas, inputList: BasicArrayList, playerInputId: int, towerInfoPaintable: RTSLayerInfoPaintable, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerPositionFinderInterface: LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface: SelectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory: TouchButtonsBuilderFactory) -> None:
-        from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
-        from org.allbinary.game.layer.RTSLayerInfoPaintable import RTSLayerInfoPaintable
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-        from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.input.motion.button.TouchButtonsBuilderFactory import TouchButtonsBuilderFactory
-        from org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler import BasicMotionGesturesHandler
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        super().__init__(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface)
-        self._init_fields()
-        self.touchButtonsBuilderFactory = touchButtonsBuilderFactory
-        basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()
-        self.notYoursGameNotificationEvent = GameNotificationEvent(self, RTSGameStrings.getInstance().NOT_YOURS, SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        BasicMotionGesturesHandler.getInstance().addListenerInterface(self)
     
+    this.selectedRtsLayer = AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+    this.startPoint = AllBinary.getInstance(PointFactory).ZERO_ZERO
+    this.endPoint = AllBinary.getInstance(PointFactory).ZERO_ZERO
+    this.POSSIBLE = "Possible: "
+    this.AT = "At: "
+    this.METHOD = "makeSelection"
+    this.ADDING = "Adding: "
+    this.SPACE = AllBinary.getInstance(CommonSeps).SPACE
+    this.multiSelectPaintable = newMultiSelectPaintable()
+    nothing
+end
 
-    # throws Exception
-    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager: AllBinaryGameLayerManager) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        self.notYoursGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-    
 
-    # throws Exception
-    def processDraggingMotionInput(self, layerManager: AllBinaryLayerManager) -> bool:
-        from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
-        from org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        motionGestureEvent: MotionGestureEvent = self.getMotionGestureInputList().get(self.getMotionGestureInputList().size() - 1)
-        motionGestureInput: MotionGestureInput = motionGestureEvent.getMotionGesture()
-        rtsFormInput: RTSFormInput = self.getSelectedRtsFormInput()
-        if motionGestureInput == self.PRESSED:
-            point: GPoint = motionGestureEvent.getCurrentPoint()
-            if self.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point):
-                self.isDragging = rtsFormInput.processSticky(self.getSelectedRtsLayer(), self.getRtsPlayerLayerInterface(), layerManager, point)
-        elif motionGestureInput == self.RELEASED:
-            point: GPoint = motionGestureEvent.getCurrentPoint()
-            if self.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point):
-                rtsFormInput.processAtPoint(self.getSelectedRtsLayer(), self.getRtsPlayerLayerInterface(), layerManager, point)
-            elif rtsFormInput.isStickyItemSelected():
-                previousRtsFormInput: RTSFormInput = rtsFormInput
-                self.select(motionGestureEvent)
-                self.getSelectedBuildingPlayerGameInput().selectAllPreselected()
-                previousRtsFormInput.processAtPoint(self.getSelectedRtsLayer(), self.getRtsPlayerLayerInterface(), layerManager, point)
-                self.getSelectedBuildingPlayerGameInput().deselectAllPreselected()
-            else:
-                self.select(motionGestureEvent)
-            rtsFormInput.setStickyItemSelected(False)
-            rtsFormInput.setSelectedStickyItem(ABCustomItem.getNullInstance())
-            rtsFormInput.setSelectedStickyItemIndex(-1)
-            return True
-        return False
-    
+function initHumanRTSPlayerGameInput(this::HumanRTSPlayerGameInput, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory)
+        initRTSPlayerGameInput(this, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface)
+        initFieldsHumanRTSPlayerGameInput(this)
+        this.touchButtonsBuilderFactory = touchButtonsBuilderFactory
+        local basicColorFactory = AllBinary.getInstance(BasicColorFactory)
+        this.notYoursGameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(RTSGameStrings).NOT_YOURS, AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(2)), basicColorFactory.PINK, AllBinary.getInstance(BooleanFactory).FALSE)
+        AllBinary.addListenerInterface(AllBinary.getInstance(BasicMotionGesturesHandler), this)
+        nothing
+end
 
-    def makeSelection(self) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        from org.allbinary.view.ViewPositionBase import ViewPositionBase
-        rtsLayerList: BasicArrayList = self.getRtsPlayerLayerInterface().getPlayerOwnedRTSLayers().rtsLayerList
-        rectX1: int = self.startPoint.getX()
-        rectY1: int = self.startPoint.getY()
-        rectX2: int = self.endPoint.getX()
-        rectY2: int = self.endPoint.getY()
-        if rectX1 > rectX2:
+function newHumanRTSPlayerGameInput(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory)
+    this = HumanRTSPlayerGameInput()
+    initHumanRTSPlayerGameInput(this, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory)
+    this
+end
+
+
+function setAllBinaryGameLayerManager(this::HumanRTSPlayerGameInput, allBinaryGameLayerManager)
+        local geographicMapCompositeInterface = (allBinaryGameLayerManager)
+        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+        AllBinary.setBasicColorP(this.notYoursGameNotificationEvent, AllBinary.getForegroundBasicColor(geographicMapInterface))
+        nothing
+end
+
+
+function processDraggingMotionInput(this::HumanRTSPlayerGameInput, layerManager)
+        local motionGestureEvent = (AllBinary.get(AllBinary.getMotionGestureInputList(this), AllBinary.size(AllBinary.getMotionGestureInputList(this)) - Int32(1)))
+        local motionGestureInput = AllBinary.getMotionGesture(motionGestureEvent)
+        local rtsFormInput = AllBinary.getSelectedRtsFormInput(this)
+        if motionGestureInput === this.PRESSED
+            point = AllBinary.getCurrentPoint(motionGestureEvent)
+            if AllBinary.isInForm(AllBinary.getCurrentScrollSelectionForm(AllBinary.getRtsPlayerLayerInterface(this)), point)
+                this.isDragging = AllBinary.processSticky(rtsFormInput, AllBinary.getSelectedRtsLayer(this), AllBinary.getRtsPlayerLayerInterface(this), layerManager, point)
+            end
+        elseif motionGestureInput === this.RELEASED
+            local point = AllBinary.getCurrentPoint(motionGestureEvent)
+            if AllBinary.isInForm(AllBinary.getCurrentScrollSelectionForm(AllBinary.getRtsPlayerLayerInterface(this)), point)
+                AllBinary.processAtPoint(rtsFormInput, AllBinary.getSelectedRtsLayer(this), AllBinary.getRtsPlayerLayerInterface(this), layerManager, point)
+            elseif AllBinary.isStickyItemSelected(rtsFormInput)
+                local previousRtsFormInput = rtsFormInput
+                AllBinary.select(this, motionGestureEvent)
+                AllBinary.selectAllPreselected(AllBinary.getSelectedBuildingPlayerGameInput(this))
+                AllBinary.processAtPoint(previousRtsFormInput, AllBinary.getSelectedRtsLayer(this), AllBinary.getRtsPlayerLayerInterface(this), layerManager, point)
+                AllBinary.deselectAllPreselected(AllBinary.getSelectedBuildingPlayerGameInput(this))
+            else
+                AllBinary.select(this, motionGestureEvent)
+            end
+            AllBinary.setStickyItemSelected(rtsFormInput, false)
+            AllBinary.setSelectedStickyItem(rtsFormInput, AllBinary.getNullInstance(ABCustomItem))
+            AllBinary.setSelectedStickyItemIndex(rtsFormInput, -Int32(1))
+            return true
+        end
+        return false
+end
+
+
+function makeSelection(this::HumanRTSPlayerGameInput)
+        local rtsLayerList = AllBinary.getPlayerOwnedRTSLayers(AllBinary.getRtsPlayerLayerInterface(this)).rtsLayerList
+        local rectX1::Int32 = AllBinary.getX(this.startPoint)
+        local rectY1::Int32 = AllBinary.getY(this.startPoint)
+        local rectX2::Int32 = AllBinary.getX(this.endPoint)
+        local rectY2::Int32 = AllBinary.getY(this.endPoint)
+        if rectX1 > rectX2
             rectX2 = rectX1
-            rectX1 = self.endPoint.getX()
-        if rectY1 > rectY2:
+            rectX1 = AllBinary.getX(this.endPoint)
+        end
+        if rectY1 > rectY2
             rectY2 = rectY1
-            rectY1 = self.endPoint.getY()
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.AT)
-        stringBuffer.appendint(rectX1)
-        stringBuffer.append(self.SPACE)
-        stringBuffer.appendint(rectY1)
-        stringBuffer.append(self.SPACE)
-        stringBuffer.appendint(rectX2)
-        stringBuffer.append(self.SPACE)
-        stringBuffer.appendint(rectY2)
-        self.logUtil.putF(str(stringBuffer), self, self.METHOD)
-        rtsLayer: RTSLayer = None
-        for index in range(rtsLayerList.size() - 1, 0 - 1, -1):
-            rtsLayer = rtsLayerList.get(index)
-            stringBuffer.delete(0, stringBuffer.length())
-            viewPosition: ViewPositionBase = rtsLayer.getViewPosition()
-            stringBuffer.append(self.POSSIBLE)
-            stringBuffer.append(rtsLayer.getName())
-            stringBuffer.append(self.SPACE)
-            stringBuffer.append(self.AT)
-            stringBuffer.appendint(int((viewPosition.getX() + rtsLayer.getHalfWidth())))
-            stringBuffer.append(self.SPACE)
-            stringBuffer.appendint(int((viewPosition.getY() + rtsLayer.getHalfHeight())))
-            self.logUtil.putF(str(stringBuffer), self, self.METHOD)
-            if self.rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, viewPosition.getX() + rtsLayer.getHalfWidth(), viewPosition.getY() + rtsLayer.getHalfHeight()):
-                self.logUtil.putF(str(StringMaker().append(self.ADDING).append(rtsLayer.getName())), self, self.METHOD)
-                rtsLayer.select()
-                self.getSelectedBuildingPlayerGameInput().addSelectedRTSLayer(rtsLayer)
-        gameLayer: CollidableDestroyableDamageableLayer = self.getSelectedBuildingPlayerGameInput().getLastSelectedRtsLayer()
-        if gameLayer != CollidableDestroyableDamageableLayer.getNullInstance():
-            lastRTSLayer: RTSLayer = gameLayer
-            if lastRTSLayer.getScrollSelectionForm() != ScrollSelectionForm.getNullScrollSelectionForm():
-                self.updateForm(lastRTSLayer.getScrollSelectionForm(), lastRTSLayer.getRTSFormInput())
-                self.setSelectedRtsLayer(lastRTSLayer)
-        self.updatePaintable()
-    
+            rectY1 = AllBinary.getY(this.endPoint)
+        end
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, this.AT)
+        AllBinary.appendint(stringBuffer, rectX1)
+        AllBinary.append(stringBuffer, this.SPACE)
+        AllBinary.appendint(stringBuffer, rectY1)
+        AllBinary.append(stringBuffer, this.SPACE)
+        AllBinary.appendint(stringBuffer, rectX2)
+        AllBinary.append(stringBuffer, this.SPACE)
+        AllBinary.appendint(stringBuffer, rectY2)
+        AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, this.METHOD)
+        local rtsLayer = nothing
+        let
+            local index::Int32 = AllBinary.size(rtsLayerList) - Int32(1)
+            while index >= Int32(0)
+            try
+            rtsLayer = (AllBinary.get(rtsLayerList, index))
+            AllBinary.delete(stringBuffer, Int32(0), AllBinary.length(stringBuffer))
+            local viewPosition = AllBinary.getViewPosition(rtsLayer)
+            AllBinary.append(stringBuffer, this.POSSIBLE)
+            AllBinary.append(stringBuffer, AllBinary.getName(rtsLayer))
+            AllBinary.append(stringBuffer, this.SPACE)
+            AllBinary.append(stringBuffer, this.AT)
+            AllBinary.appendint(stringBuffer, (((AllBinary.getX(viewPosition) + AllBinary.getHalfWidth(rtsLayer))) % Int32))
+            AllBinary.append(stringBuffer, this.SPACE)
+            AllBinary.appendint(stringBuffer, (((AllBinary.getY(viewPosition) + AllBinary.getHalfHeight(rtsLayer))) % Int32))
+            AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, this.METHOD)
+            if AllBinary.isInside(this.rectangleCollisionUtil, rectX1, rectY1, rectX2, rectY2, AllBinary.getX(viewPosition) + AllBinary.getHalfWidth(rtsLayer), AllBinary.getY(viewPosition) + AllBinary.getHalfHeight(rtsLayer))
+                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.ADDING), AllBinary.getName(rtsLayer))), this, this.METHOD)
+                AllBinary.select(rtsLayer)
+                AllBinary.addSelectedRTSLayer(AllBinary.getSelectedBuildingPlayerGameInput(this), rtsLayer)
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        local gameLayer = AllBinary.getLastSelectedRtsLayer(AllBinary.getSelectedBuildingPlayerGameInput(this))
+        if gameLayer !== AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+            local lastRTSLayer = (gameLayer)
+            if AllBinary.getScrollSelectionForm(lastRTSLayer) != AllBinary.getNullScrollSelectionForm(ScrollSelectionForm)
+                AllBinary.updateForm(this, AllBinary.getScrollSelectionForm(lastRTSLayer), AllBinary.getRTSFormInput(lastRTSLayer))
+                AllBinary.setSelectedRtsLayer(this, lastRTSLayer)
+            end
+        end
+        AllBinary.updatePaintable(this)
+        nothing
+end
 
-    # throws Exception
-    def processSelectionBoxMotionInput(self, layerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
-        from org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        for index in range(self.getMotionGestureInputList().size() - 1, 0 - 1, -1):
-            motionGestureEvent: MotionGestureEvent = self.getMotionGestureInputList().get(index)
-            motionGestureInput: MotionGestureInput = motionGestureEvent.getMotionGesture()
-            point: GPoint = motionGestureEvent.getCurrentPoint()
-            if motionGestureInput == self.touchMotionGestureFactory.PRESSED:
-                self.startPoint = point
-                self.endPoint = point
-            elif motionGestureInput == self.touchMotionGestureFactory.RELEASED:
-                self.endPoint = point
-                self.makeSelection()
-                self.startPoint = PointFactory.getInstance().ZERO_ZERO
-                self.endPoint = PointFactory.getInstance().ZERO_ZERO
-            else:
-                self.endPoint = point
-    
 
-    # throws Exception
-    def processMotionInput(self, layerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        if self.getMotionGestureInputList().size() > 0:
-            endDrag: bool = self.processDraggingMotionInput(layerManager)
-            if not self.isDragging:
-                self.processSelectionBoxMotionInput(layerManager)
-            if endDrag:
-                self.isDragging = False
-        self.getMotionGestureInputList().clear()
-    
+function processSelectionBoxMotionInput(this::HumanRTSPlayerGameInput, layerManager)
+        let
+            local index::Int32 = AllBinary.size(AllBinary.getMotionGestureInputList(this)) - Int32(1)
+            while index >= Int32(0)
+            try
+            local motionGestureEvent = (AllBinary.get(AllBinary.getMotionGestureInputList(this), index))
+            local motionGestureInput = AllBinary.getMotionGesture(motionGestureEvent)
+            local point = AllBinary.getCurrentPoint(motionGestureEvent)
+            if motionGestureInput === this.touchMotionGestureFactory.PRESSED
+                this.startPoint = point
+                this.endPoint = point
+            elseif motionGestureInput === this.touchMotionGestureFactory.RELEASED
+                this.endPoint = point
+                AllBinary.makeSelection(this)
+                this.startPoint = AllBinary.getInstance(PointFactory).ZERO_ZERO
+                this.endPoint = AllBinary.getInstance(PointFactory).ZERO_ZERO
+            else
+                this.endPoint = point
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
 
-    def setSelectedRtsFormInput(self, selectedRtsFormInput: RTSFormInput) -> None:
-        from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        logUtil: LogUtil = LogUtil.getInstance()
-        self.logUtil.putF(str(StringMaker().append(CommonLabels.getInstance().START).append(StringUtil.getInstance().toString(selectedRtsFormInput))), self, "setSelectedRtsFormInput")
-        super().setSelectedRtsFormInput(selectedRtsFormInput)
-        self.setSelectedRtsLayer(CollidableDestroyableDamageableLayer.getNullInstance())
-    
 
-    def updateFormForLayer(self, rtsLayer: RTSLayer) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        scrollSelectionForm: ScrollSelectionForm = rtsLayer.getScrollSelectionForm()
-        if scrollSelectionForm != ScrollSelectionForm.getNullScrollSelectionForm() and self.getRtsPlayerLayerInterface().getGroupInterface()[0] == rtsLayer.getGroupInterface()[0]:
-            self.updateForm(scrollSelectionForm, rtsLayer.getRTSFormInput())
-            self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer.getNullInstance())
-            self.setSelectedRtsLayer(rtsLayer)
-        else:
-            self.getRtsPlayerLayerInterface().setCurrentScrollSelectionForm(self.getRtsPlayerLayerInterface().getBuildingScrollSelectionForm())
-            self.setSelectedRtsFormInput(self.getRtsPlayerLayerInterface().getRTSFormInput())
-            self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer.getNullInstance())
-    
+function processMotionInput(this::HumanRTSPlayerGameInput, layerManager)
+        if AllBinary.size(AllBinary.getMotionGestureInputList(this)) > Int32(0)
+            local endDrag::Bool = AllBinary.processDraggingMotionInput(this, layerManager)
+            if !this.isDragging
+                AllBinary.processSelectionBoxMotionInput(this, layerManager)
+            end
+            if endDrag
+                this.isDragging = false
+            end
+        end
+        AllBinary.clear(AllBinary.getMotionGestureInputList(this))
+        nothing
+end
 
-    def updateForm(self, scrollSelectionForm: ScrollSelectionForm, rtfFormInput: RTSFormInput) -> None:
-        from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        self.getRtsPlayerLayerInterface().setCurrentScrollSelectionForm(scrollSelectionForm)
-        self.setSelectedRtsFormInput(rtfFormInput)
-    
 
-    # throws Exception
-    def setSelectedRTSLayer(self, rtSLayer: CollidableDestroyableDamageableLayer, geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.input.motion.button.EndLevelNoBuildingSelectedTouchButtonsBuilder import EndLevelNoBuildingSelectedTouchButtonsBuilder
-        from org.allbinary.input.motion.button.EndLevelTouchButtonsBuilder import EndLevelTouchButtonsBuilder
-        from org.allbinary.input.motion.button.NoBuildingSelectedTouchButtonsBuilder import NoBuildingSelectedTouchButtonsBuilder
-        from org.allbinary.input.motion.button.RTSTouchButtonsBuilder import RTSTouchButtonsBuilder
-        from org.allbinary.media.audio.SelectBuildingSound import SelectBuildingSound
-        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-        from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.media.audio.ErrorSound import ErrorSound
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        if rtSLayer != CollidableDestroyableDamageableLayer.getNullInstance() and self.getRtsPlayerLayerInterface().getGroupInterface()[0] != rtSLayer.getGroupInterface()[0]:
-            self.getRtsPlayerLayerInterface().add(ErrorSound.getInstance())
-            GameNotificationEventHandler.getInstance().fireEvent(self.notYoursGameNotificationEvent)
+function setSelectedRtsFormInput(this::HumanRTSPlayerGameInput, selectedRtsFormInput)
+        local logUtil = AllBinary.getInstance(LogUtil)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonLabels).START), AllBinary.toString(AllBinary.getInstance(StringUtil), selectedRtsFormInput))), this, "setSelectedRtsFormInput")
+        AllBinary.setSelectedRtsFormInput(this, selectedRtsFormInput)
+        AllBinary.setSelectedRtsLayer(this, AllBinary.getNullInstance(CollidableDestroyableDamageableLayer))
+        nothing
+end
+
+
+function updateFormForLayer(this::HumanRTSPlayerGameInput, rtsLayer)
+        local scrollSelectionForm = AllBinary.getScrollSelectionForm(rtsLayer)
+        if scrollSelectionForm !== AllBinary.getNullScrollSelectionForm(ScrollSelectionForm) && AllBinary.getGroupInterface(AllBinary.getRtsPlayerLayerInterface(this))[Int32(0) + 1] == AllBinary.getGroupInterface(rtsLayer)[Int32(0) + 1]
+            AllBinary.updateForm(this, scrollSelectionForm, AllBinary.getRTSFormInput(rtsLayer))
+            AllBinary.setSelectedRTSLayer(AllBinary.getSelectedBuildingPlayerGameInput(this), AllBinary.getNullInstance(CollidableDestroyableDamageableLayer))
+            AllBinary.setSelectedRtsLayer(this, rtsLayer)
+        else
+            AllBinary.setCurrentScrollSelectionForm(AllBinary.getRtsPlayerLayerInterface(this), AllBinary.getBuildingScrollSelectionForm(AllBinary.getRtsPlayerLayerInterface(this)))
+            AllBinary.setSelectedRtsFormInput(this, AllBinary.getRTSFormInput(AllBinary.getRtsPlayerLayerInterface(this)))
+            AllBinary.setSelectedRTSLayer(AllBinary.getSelectedBuildingPlayerGameInput(this), AllBinary.getNullInstance(CollidableDestroyableDamageableLayer))
+        end
+        nothing
+end
+
+
+function updateForm(this::HumanRTSPlayerGameInput, scrollSelectionForm, rtfFormInput)
+        AllBinary.setCurrentScrollSelectionForm(AllBinary.getRtsPlayerLayerInterface(this), scrollSelectionForm)
+        AllBinary.setSelectedRtsFormInput(this, rtfFormInput)
+        nothing
+end
+
+
+function setSelectedRTSLayer(this::HumanRTSPlayerGameInput, rtSLayer, geographicMapCellPosition)
+        if rtSLayer !== AllBinary.getNullInstance(CollidableDestroyableDamageableLayer) && AllBinary.getGroupInterface(AllBinary.getRtsPlayerLayerInterface(this))[Int32(0) + 1] != AllBinary.getGroupInterface(rtSLayer)[Int32(0) + 1]
+            AllBinary.add(AllBinary.getRtsPlayerLayerInterface(this), AllBinary.getInstance(ErrorSound))
+            AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.notYoursGameNotificationEvent)
             return
-        gameCanvas: AllBinaryGameCanvas = self.getGameCanvas()
-        if rtSLayer != CollidableDestroyableDamageableLayer.getNullInstance():
-            self.getRtsPlayerLayerInterface().add(SelectBuildingSound.getInstance())
-            rtsLayer: RTSLayer = rtSLayer
-            rtsLayer.select()
-            self.updateFormForLayer(rtsLayer)
-            if gameCanvas.getGameState() == self.gameStateFactory.PLAYING_GAME_STATE:
-                if rtsLayer.isSelfUpgradeable():
-                    gameCanvas.updateCurrentTouchInputFactory(RTSTouchButtonsBuilder())
-                else:
-                    gameCanvas.updateCurrentTouchInputFactory(NoBuildingSelectedTouchButtonsBuilder())
-            else:
-                endLevelTouchButtonsBuilder: EndLevelTouchButtonsBuilder = EndLevelTouchButtonsBuilder()
-                if self.touchButtonsBuilderFactory is not None:
-                    endLevelTouchButtonsBuilder.add(self.touchButtonsBuilderFactory.getInstance())
-                gameCanvas.updateCurrentTouchInputFactory(endLevelTouchButtonsBuilder)
-        else:
-            self.logUtil.putF("Set Player Default Form", self, "setSelectedRTSLayer")
-            self.getRtsPlayerLayerInterface().setCurrentScrollSelectionForm(self.getRtsPlayerLayerInterface().getBuildingScrollSelectionForm())
-            self.setSelectedRtsFormInput(self.getRtsPlayerLayerInterface().getRTSFormInput())
-            self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer.getNullInstance())
-            if gameCanvas.getGameState() == self.gameStateFactory.PLAYING_GAME_STATE:
-                gameCanvas.updateCurrentTouchInputFactory(NoBuildingSelectedTouchButtonsBuilder())
-            else:
-                endLevelNoBuildingSelectedTouchButtonsBuilder: EndLevelNoBuildingSelectedTouchButtonsBuilder = EndLevelNoBuildingSelectedTouchButtonsBuilder()
-                if self.touchButtonsBuilderFactory is not None:
-                    endLevelNoBuildingSelectedTouchButtonsBuilder.add(self.touchButtonsBuilderFactory.getInstance())
-                gameCanvas.updateCurrentTouchInputFactory(endLevelNoBuildingSelectedTouchButtonsBuilder)
-        self.getSelectedRtsFormInput().setSelectedGeographicCellPosition(geographicMapCellPosition)
-        self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(rtSLayer)
-        self.updatePaintable()
-    
+        end
+        local gameCanvas = AllBinary.getGameCanvas(this)
+        if rtSLayer !== AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+            AllBinary.add(AllBinary.getRtsPlayerLayerInterface(this), AllBinary.getInstance(SelectBuildingSound))
+            local rtsLayer = (rtSLayer)
+            AllBinary.select(rtsLayer)
+            AllBinary.updateFormForLayer(this, rtsLayer)
+            if AllBinary.getGameState(gameCanvas) == this.gameStateFactory.PLAYING_GAME_STATE
+                if AllBinary.isSelfUpgradeable(rtsLayer)
+                    AllBinary.updateCurrentTouchInputFactory(gameCanvas, newRTSTouchButtonsBuilder())
+                else
+                    AllBinary.updateCurrentTouchInputFactory(gameCanvas, newNoBuildingSelectedTouchButtonsBuilder())
+                end
+            else
+                local endLevelTouchButtonsBuilder = newEndLevelTouchButtonsBuilder()
+                if this.touchButtonsBuilderFactory !== nothing
+                    AllBinary.add(endLevelTouchButtonsBuilder, AllBinary.getInstance(this.touchButtonsBuilderFactory))
+                end
+                AllBinary.updateCurrentTouchInputFactory(gameCanvas, endLevelTouchButtonsBuilder)
+            end
+        else
+            AllBinary.putF(this.logUtil, "Set Player Default Form", this, "setSelectedRTSLayer")
+            AllBinary.setCurrentScrollSelectionForm(AllBinary.getRtsPlayerLayerInterface(this), AllBinary.getBuildingScrollSelectionForm(AllBinary.getRtsPlayerLayerInterface(this)))
+            AllBinary.setSelectedRtsFormInput(this, AllBinary.getRTSFormInput(AllBinary.getRtsPlayerLayerInterface(this)))
+            AllBinary.setSelectedRTSLayer(AllBinary.getSelectedBuildingPlayerGameInput(this), AllBinary.getNullInstance(CollidableDestroyableDamageableLayer))
+            if AllBinary.getGameState(gameCanvas) == this.gameStateFactory.PLAYING_GAME_STATE
+                AllBinary.updateCurrentTouchInputFactory(gameCanvas, newNoBuildingSelectedTouchButtonsBuilder())
+            else
+                local endLevelNoBuildingSelectedTouchButtonsBuilder = newEndLevelNoBuildingSelectedTouchButtonsBuilder()
+                if this.touchButtonsBuilderFactory !== nothing
+                    AllBinary.add(endLevelNoBuildingSelectedTouchButtonsBuilder, AllBinary.getInstance(this.touchButtonsBuilderFactory))
+                end
+                AllBinary.updateCurrentTouchInputFactory(gameCanvas, endLevelNoBuildingSelectedTouchButtonsBuilder)
+            end
+        end
+        AllBinary.setSelectedGeographicCellPosition(AllBinary.getSelectedRtsFormInput(this), geographicMapCellPosition)
+        AllBinary.setSelectedRTSLayer(AllBinary.getSelectedBuildingPlayerGameInput(this), rtSLayer)
+        AllBinary.updatePaintable(this)
+        nothing
+end
 
-    def updatePaintable(self) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.paint.NullInitUpdatePaintable import NullInitUpdatePaintable
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        list_: BasicArrayList = self.getSelectedBuildingPlayerGameInput().getSelectedBasicArrayList()
-        if list_.size() > 1:
-            geographicMapCompositeInterface: GeographicMapCompositeInterface = self.getGameCanvas()
-            geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-            self.multiSelectPaintable.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-            self.multiSelectPaintable.update(list_)
-            self.getRTSLayerInfoPaintable().updateRTSLayerInfoSelection(self.multiSelectPaintable)
-        elif list_.size() == 1:
-            rtsLayer: RTSLayer = list_.get(0)
-            self.getRTSLayerInfoPaintable().updateRTSLayerInfoSelection(rtsLayer.createHudPaintable())
-        else:
-            self.getRTSLayerInfoPaintable().updateRTSLayerInfoInit(NullInitUpdatePaintable.getInstance())
-    
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        super().paint(graphics)
-        if self.startPoint != PointFactory.getInstance().ZERO_ZERO and self.endPoint != PointFactory.getInstance().ZERO_ZERO:
-            graphics.setColor(int(BasicColorFactory.getInstance().RED))
-            rectX1: int = self.startPoint.getX()
-            rectY1: int = self.startPoint.getY()
-            rectX2: int = self.endPoint.getX()
-            rectY2: int = self.endPoint.getY()
-            if rectX1 > rectX2:
+function updatePaintable(this::HumanRTSPlayerGameInput)
+        local list = AllBinary.getSelectedBasicArrayList(AllBinary.getSelectedBuildingPlayerGameInput(this))
+        if AllBinary.size(list) > Int32(1)
+            local geographicMapCompositeInterface = (AllBinary.getGameCanvas(this))
+            local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+            AllBinary.setBasicColorP(this.multiSelectPaintable, AllBinary.getForegroundBasicColor(geographicMapInterface))
+            AllBinary.update(this.multiSelectPaintable, list)
+            AllBinary.updateRTSLayerInfoSelection(AllBinary.getRTSLayerInfoPaintable(this), this.multiSelectPaintable)
+        elseif AllBinary.size(list) == Int32(1)
+            local rtsLayer = (AllBinary.get(list, Int32(0)))
+            AllBinary.updateRTSLayerInfoSelection(AllBinary.getRTSLayerInfoPaintable(this), AllBinary.createHudPaintable(rtsLayer))
+        else
+            AllBinary.updateRTSLayerInfoInit(AllBinary.getRTSLayerInfoPaintable(this), AllBinary.getInstance(NullInitUpdatePaintable))
+        end
+        nothing
+end
+
+
+function paint(this::HumanRTSPlayerGameInput, graphics)
+        AllBinary.paint(this, graphics)
+        if this.startPoint !== AllBinary.getInstance(PointFactory).ZERO_ZERO && this.endPoint !== AllBinary.getInstance(PointFactory).ZERO_ZERO
+            AllBinary.setColor(graphics, AllBinary.intValue(AllBinary.getInstance(BasicColorFactory).RED))
+            local rectX1::Int32 = AllBinary.getX(this.startPoint)
+            local rectY1::Int32 = AllBinary.getY(this.startPoint)
+            local rectX2::Int32 = AllBinary.getX(this.endPoint)
+            local rectY2::Int32 = AllBinary.getY(this.endPoint)
+            if rectX1 > rectX2
                 rectX2 = rectX1
-                rectX1 = self.endPoint.getX()
-            if rectY1 > rectY2:
+                rectX1 = AllBinary.getX(this.endPoint)
+            end
+            if rectY1 > rectY2
                 rectY2 = rectY1
-                rectY1 = self.endPoint.getY()
-            graphics.drawRect(rectX1, rectY1, rectX2 - rectX1, rectY2 - rectY1)
-    
+                rectY1 = AllBinary.getY(this.endPoint)
+            end
+            AllBinary.drawRect(graphics, rectX1, rectY1, rectX2 - rectX1, rectY2 - rectY1)
+        end
+        nothing
+end
 
-    def onMotionGestureEvent(self, motionGestureEvent: MotionGestureEvent) -> None:
-        from org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
-        self.getMotionGestureInputList().add(motionGestureEvent)
-    
 
-    def onScrolledMotionGestureEvent(self, motionGestureEvent: MotionGestureEvent) -> None:
-        from org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
-        pass
-    
+function onMotionGestureEvent(this::HumanRTSPlayerGameInput, motionGestureEvent)
+        AllBinary.add(AllBinary.getMotionGestureInputList(this), motionGestureEvent)
+        nothing
+end
 
-    def getSelectedRtsLayer(self) -> CollidableDestroyableDamageableLayer:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        return self.selectedRtsLayer
-    
 
-    def setSelectedRtsLayer(self, selectedRtsLayer: CollidableDestroyableDamageableLayer) -> None:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        self.selectedRtsLayer = selectedRtsLayer
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-# from org.allbinary.game.layer.MultiSelectPaintable import MultiSelectPaintable
-# from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.game.layer.RTSLayerInfoPaintable import RTSLayerInfoPaintable
-# from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-# from org.allbinary.game.state.GameStateFactory import GameStateFactory
-# from org.allbinary.input.motion.button.EndLevelNoBuildingSelectedTouchButtonsBuilder import EndLevelNoBuildingSelectedTouchButtonsBuilder
-# from org.allbinary.input.motion.button.EndLevelTouchButtonsBuilder import EndLevelTouchButtonsBuilder
-# from org.allbinary.input.motion.button.NoBuildingSelectedTouchButtonsBuilder import NoBuildingSelectedTouchButtonsBuilder
-# from org.allbinary.input.motion.button.RTSTouchButtonsBuilder import RTSTouchButtonsBuilder
-# from org.allbinary.media.audio.SelectBuildingSound import SelectBuildingSound
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-# from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-# from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.PointFactory import PointFactory
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-# from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-# from org.allbinary.graphics.paint.NullInitUpdatePaintable import NullInitUpdatePaintable
-# from org.allbinary.input.motion.button.TouchButtonsBuilderFactory import TouchButtonsBuilderFactory
-# from org.allbinary.input.motion.gesture.MotionGestureInput import MotionGestureInput
-# from org.allbinary.input.motion.gesture.TouchMotionGestureFactory import TouchMotionGestureFactory
-# from org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler import BasicMotionGesturesHandler
-# from org.allbinary.input.motion.gesture.observer.MotionGestureEvent import MotionGestureEvent
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.math.RectangleCollisionUtil import RectangleCollisionUtil
-# from org.allbinary.media.audio.ErrorSound import ErrorSound
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-# from org.allbinary.view.ViewPositionBase import ViewPositionBase
+function onScrolledMotionGestureEvent(this::HumanRTSPlayerGameInput, motionGestureEvent)
+        nothing
+        nothing
+end
 
+
+function getSelectedRtsLayer(this::HumanRTSPlayerGameInput)
+        return this.selectedRtsLayer
+end
+
+
+function setSelectedRtsLayer(this::HumanRTSPlayerGameInput, selectedRtsLayer)
+        this.selectedRtsLayer = selectedRtsLayer
+        nothing
+end
 

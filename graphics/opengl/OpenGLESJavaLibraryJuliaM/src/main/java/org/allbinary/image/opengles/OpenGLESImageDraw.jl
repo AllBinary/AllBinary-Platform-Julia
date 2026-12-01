@@ -1,45 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
+mutable struct OpenGLESImageDraw <: JObject
+    OpenGLESImageDraw() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const OpenGLESImageDraw_instanceValue = Ref{Any}(nothing)
+const OpenGLESImageDraw_instanceSet = Ref(false)
+function staticGet_instance(::Type{OpenGLESImageDraw})
+    if !OpenGLESImageDraw_instanceSet[]
+        OpenGLESImageDraw_instanceSet[] = true
+        OpenGLESImageDraw_instanceValue[] = newOpenGLESImageDraw()
+    end
+    OpenGLESImageDraw_instanceValue[]
+end
+function staticSet_instance(::Type{OpenGLESImageDraw}, value)
+    OpenGLESImageDraw_instanceSet[] = true
+    OpenGLESImageDraw_instanceValue[] = value
+end
+
+function initFieldsOpenGLESImageDraw(this::OpenGLESImageDraw)
+    nothing
+end
+
+function initOpenGLESImageDraw(this::OpenGLESImageDraw)
+    initFieldsOpenGLESImageDraw(this)
+end
+
+function newOpenGLESImageDraw()
+    this = OpenGLESImageDraw()
+    initOpenGLESImageDraw(this)
+    this
+end
 
 
-class OpenGLESImageDraw:
-    instance: OpenGLESImageDraw = None
-    
-
-    @staticmethod
-    def getInstance() -> OpenGLESImageDraw:
-        return OpenGLESImageDraw.instance
-    
-
-    def drawRegion(self, gl: GL10, viewHeight: int, x_src: float, y_src: float, width: float, height: float, x: int, y: int, z: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        pass
-    
-
-    def draw(self, gl: GL10, x: int, y: int, z: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        pass
-# from javax.microedition.khronos.opengles.GL10 import GL10
+function getInstance(::Type{OpenGLESImageDraw})
+        return staticGet_instance(OpenGLESImageDraw)
+end
 
 
-def _OpenGLESImageDraw_instance() -> object:
-    return OpenGLESImageDraw()
+function drawRegion(this::OpenGLESImageDraw, gl, viewHeight, x_src, y_src, width, height, x, y, z)
+        nothing
+        nothing
+end
 
-lazy_static(OpenGLESImageDraw, "instance", _OpenGLESImageDraw_instance)
+
+function draw(this::OpenGLESImageDraw, gl, x, y, z)
+        nothing
+        nothing
+end
 

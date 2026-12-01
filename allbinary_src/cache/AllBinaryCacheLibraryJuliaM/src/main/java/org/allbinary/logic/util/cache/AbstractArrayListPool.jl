@@ -67,7 +67,7 @@ end
 function addArray(this::AbstractArrayListPool, cacheableInterfaces)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(cacheableInterfaces))
+            while index < jArrayLength(cacheableInterfaces)
             try
             AllBinary.add(this.buffers, cacheableInterfaces[index + 1])
             finally

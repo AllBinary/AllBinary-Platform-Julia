@@ -1,67 +1,70 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.event
 
-from __future__ import annotations
+# extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct GeographicMapCellPositionEvent <: JObject
+    geographicMapCellPosition::Any
+    GeographicMapCellPositionEvent() = new()
+end
 
-from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+
+function initFieldsGeographicMapCellPositionEvent(this::GeographicMapCellPositionEvent)
+    this.geographicMapCellPosition = nothing
+    this.geographicMapCellPosition = AllBinary.getInstance(CellPositionFactory).NONE
+    nothing
+end
 
 
-class GeographicMapCellPositionEvent(AllBinaryEventObject):
+function initGeographicMapCellPositionEvent(this::GeographicMapCellPositionEvent, anyType, geographicMapCellPosition)
+        initAllBinaryEventObject(this, anyType)
+        initFieldsGeographicMapCellPositionEvent(this)
+        this.geographicMapCellPosition = geographicMapCellPosition
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
-        self.geographicMapCellPosition: CellPosition = CellPositionFactory.getInstance().NONE
-    
+function newGeographicMapCellPositionEvent(anyType, geographicMapCellPosition)
+    this = GeographicMapCellPositionEvent()
+    initGeographicMapCellPositionEvent(this, anyType, geographicMapCellPosition)
+    this
+end
 
-    def __init__(self, anyType: object, geographicMapCellPosition: CellPosition) -> None:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        super().__init__(anyType)
-        self._init_fields()
-        self.geographicMapCellPosition = geographicMapCellPosition
-    
 
-    def init(self, anyType: object) -> None:
-        self.setSource(anyType)
-    
+function init(this::GeographicMapCellPositionEvent, anyType)
+        AllBinary.setSource(this, anyType)
+        nothing
+end
 
-    def setGeographicMapCellPosition(self, geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.geographicMapCellPosition = geographicMapCellPosition
-    
 
-    def getGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return self.geographicMapCellPosition
-    
+function setGeographicMapCellPosition(this::GeographicMapCellPositionEvent, geographicMapCellPosition)
+        this.geographicMapCellPosition = geographicMapCellPosition
+        nothing
+end
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append("CellPositionEvent: ")
-        stringBuffer.append("\nGeographicMapCellPosition: ")
-        stringBuffer.append(StringUtil.getInstance().toString(self.getGeographicMapCellPosition()))
-        return str(stringBuffer)
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.graphics.CellPosition import CellPosition
-# from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+function getGeographicMapCellPosition(this::GeographicMapCellPositionEvent)
+        return (this.geographicMapCellPosition)
+end
 
+
+function toString(this::GeographicMapCellPositionEvent)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, "CellPositionEvent: ")
+        AllBinary.append(stringBuffer, "\nGeographicMapCellPosition: ")
+        AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), AllBinary.getGeographicMapCellPosition(this)))
+        return AllBinary.toString(stringBuffer)
+end
 

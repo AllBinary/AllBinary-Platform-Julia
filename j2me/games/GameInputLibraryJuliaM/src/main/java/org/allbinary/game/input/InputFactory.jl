@@ -69,7 +69,7 @@ end
 
 function initInputFactory(this::InputFactory)
         initFieldsInputFactory(this)
-        local size::Int32 = Int32(Base.length(this.inputIntegerArray))
+        local size::Int32 = jArrayLength(this.inputIntegerArray)
         let
             local index::Int32 = Int32(0)
             while index < size
@@ -100,7 +100,7 @@ function getInstanceById(this::InputFactory, id)
         if id < Int32(0)
             id = -id
         end
-        if id > Int32(Base.length(this.inputIntegerArray))
+        if id > jArrayLength(this.inputIntegerArray)
             AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Warning id: "), id)), this, this.commonStrings.GET_INSTANCE)
             return this.NO_INPUT
         end

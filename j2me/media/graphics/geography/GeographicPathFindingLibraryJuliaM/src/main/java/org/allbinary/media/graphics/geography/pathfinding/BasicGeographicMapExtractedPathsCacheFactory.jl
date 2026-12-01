@@ -1,61 +1,96 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+# extends BaseBasicArrayListCache: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct BasicGeographicMapExtractedPathsCacheFactory <: JObject
+    maxConcurrentPaths::Int32
+    maxPaths::Int32
+    BasicGeographicMapExtractedPathsCacheFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.util.cache.BaseBasicArrayListCache import BaseBasicArrayListCache
+const BasicGeographicMapExtractedPathsCacheFactory_instanceValue = Ref{Any}(nothing)
+const BasicGeographicMapExtractedPathsCacheFactory_instanceSet = Ref(false)
+function staticGet_instance(::Type{BasicGeographicMapExtractedPathsCacheFactory})
+    if !BasicGeographicMapExtractedPathsCacheFactory_instanceSet[]
+        BasicGeographicMapExtractedPathsCacheFactory_instanceSet[] = true
+        BasicGeographicMapExtractedPathsCacheFactory_instanceValue[] = newBasicGeographicMapExtractedPathsCacheFactory()
+    end
+    BasicGeographicMapExtractedPathsCacheFactory_instanceValue[]
+end
+function staticSet_instance(::Type{BasicGeographicMapExtractedPathsCacheFactory}, value)
+    BasicGeographicMapExtractedPathsCacheFactory_instanceSet[] = true
+    BasicGeographicMapExtractedPathsCacheFactory_instanceValue[] = value
+end
 
-
-class BasicGeographicMapExtractedPathsCacheFactory(BaseBasicArrayListCache):
-    instance: BasicGeographicMapExtractedPathsCacheFactory = None
-
-    def _init_fields(self) -> None:
-        self.maxConcurrentPaths: int = 0
-        self.maxPaths: int = 0
-    
-
-    @staticmethod
-    def getInstance() -> BasicGeographicMapExtractedPathsCacheFactory:
-        return BasicGeographicMapExtractedPathsCacheFactory.instance
-    
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
-
-    def init(self, maxConcurrentPaths: int, maxPaths: int) -> None:
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        if maxConcurrentPaths != self.maxConcurrentPaths:
-            for index in range(maxConcurrentPaths, self.maxConcurrentPaths - 1, -1):
-                self.list_.add(BasicArrayListS(maxPaths))
-            self.maxConcurrentPaths = maxConcurrentPaths
-        self.maxPaths = maxPaths
-    
-
-    def getPaths(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        if self.list_.size() > 0:
-            return self.list_.removeAt(0)
-        else:
-            return BasicArrayListS(self.maxPaths)
-    
-
-    def release(self, list_: BasicArrayList) -> None:
-        from org.allbinary.media.graphics.geography.pathfinding.BasicGeographicMapExtractedPathCacheFactory import BasicGeographicMapExtractedPathCacheFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        for index in range(list_.size() - 1, 0 - 1, -1):
-            BasicGeographicMapExtractedPathCacheFactory.getInstance().release(list_.get(index))
-        list_.clear()
-        self.list_.add(list_)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListS import BasicArrayListS
+function initFieldsBasicGeographicMapExtractedPathsCacheFactory(this::BasicGeographicMapExtractedPathsCacheFactory)
+    this.maxConcurrentPaths = Int32(0)
+    this.maxPaths = Int32(0)
+    this.maxConcurrentPaths = Int32(0)
+    this.maxPaths = Int32(0)
+    nothing
+end
 
 
-def _BasicGeographicMapExtractedPathsCacheFactory_instance() -> object:
-    return BasicGeographicMapExtractedPathsCacheFactory()
+function getInstance(::Type{BasicGeographicMapExtractedPathsCacheFactory})
+        return staticGet_instance(BasicGeographicMapExtractedPathsCacheFactory)
+end
 
-lazy_static(BasicGeographicMapExtractedPathsCacheFactory, "instance", _BasicGeographicMapExtractedPathsCacheFactory_instance)
+
+function initBasicGeographicMapExtractedPathsCacheFactory(this::BasicGeographicMapExtractedPathsCacheFactory)
+        initBaseBasicArrayListCache(this)
+        initFieldsBasicGeographicMapExtractedPathsCacheFactory(this)
+        nothing
+        nothing
+end
+
+function newBasicGeographicMapExtractedPathsCacheFactory()
+    this = BasicGeographicMapExtractedPathsCacheFactory()
+    initBasicGeographicMapExtractedPathsCacheFactory(this)
+    this
+end
+
+
+function init(this::BasicGeographicMapExtractedPathsCacheFactory, maxConcurrentPaths, maxPaths)
+        if maxConcurrentPaths != this.maxConcurrentPaths
+            let
+                local index::Int32 = maxConcurrentPaths
+                while index >= this.maxConcurrentPaths
+                try
+                AllBinary.add(this.list, newBasicArrayListS(maxPaths))
+                finally
+                    index -= Int32(1)
+                end
+                end
+            end
+            this.maxConcurrentPaths = maxConcurrentPaths
+        end
+        this.maxPaths = maxPaths
+        nothing
+end
+
+
+function getPaths(this::BasicGeographicMapExtractedPathsCacheFactory)
+        if AllBinary.size(this.list) > Int32(0)
+            return (AllBinary.removeAt(this.list, Int32(0)))
+        else
+            return newBasicArrayListS(this.maxPaths)
+        end
+end
+
+
+function release(this::BasicGeographicMapExtractedPathsCacheFactory, list)
+        let
+            local index::Int32 = AllBinary.size(list) - Int32(1)
+            while index >= Int32(0)
+            try
+            AllBinary.release(AllBinary.getInstance(BasicGeographicMapExtractedPathCacheFactory), (AllBinary.get(list, index)))
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        AllBinary.clear(list)
+        AllBinary.add(this.list, list)
+        nothing
+end
 

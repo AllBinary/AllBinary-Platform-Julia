@@ -82,15 +82,15 @@ function paint(this::GamePerformanceInitUpdatePaintable, graphics)
         local charArray2 = nothing
         local size2::Int32 = Int32(0)
         local size3::Int32 = Int32(0)
-        local size::Int32 = Int32(Base.length(this.baseRefreshHelperCharArray)) - Int32(2)
+        local size::Int32 = jArrayLength(this.baseRefreshHelperCharArray) - Int32(2)
         let
             local index::Int32 = size
             while index >= Int32(0)
             try
             charArray = this.baseRefreshHelperCharArray[index + 1]
             charArray2 = this.baseRefreshHelperCharArray[index + Int32(1) + 1]
-            size2 = Int32(Base.length(charArray))
-            size3 = Int32(Base.length(charArray2))
+            size2 = jArrayLength(charArray)
+            size3 = jArrayLength(charArray2)
             AllBinary.drawChars(graphics, charArray, Int32(0), size2, Int32(0), this.yArray[index + 1], Int32(0))
             AllBinary.drawChars(graphics, charArray2, Int32(0), size3, size2 * this.defaultStringWidth, this.yArray[index + Int32(1) + 1], Int32(0))
             finally

@@ -46,7 +46,7 @@ end
 function setFrame(this::SimultaneousCompoundIndexedAnimation, frameIndex)
         local indexedAnimation = nothing
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             indexedAnimation = (this.animationInterfaceArray[index + 1])
@@ -74,7 +74,7 @@ end
 function previousFrame(this::SimultaneousCompoundIndexedAnimation)
         local indexedAnimation = nothing
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             indexedAnimation = (this.animationInterfaceArray[index + 1])
@@ -100,7 +100,7 @@ end
 
 function nextFrame(this::SimultaneousCompoundIndexedAnimation)
         let
-            local index::Int32 = Int32(Base.length(this.animationInterfaceArray))
+            local index::Int32 = jArrayLength(this.animationInterfaceArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.nextFrame(this.animationInterfaceArray[index + 1])
@@ -113,7 +113,7 @@ end
 
 
 function paintXY(this::SimultaneousCompoundIndexedAnimation, graphics, x, y)
-        local size::Int32 = Int32(Base.length(this.animationInterfaceArray))
+        local size::Int32 = jArrayLength(this.animationInterfaceArray)
         let
             local index::Int32 = Int32(0)
             while index < size
@@ -129,7 +129,7 @@ end
 
 
 function paintThreedXYZ(this::SimultaneousCompoundIndexedAnimation, graphics, x, y, z)
-        local size::Int32 = Int32(Base.length(this.animationInterfaceArray))
+        local size::Int32 = jArrayLength(this.animationInterfaceArray)
         let
             local index::Int32 = Int32(0)
             while index < size

@@ -1,77 +1,86 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+# extends SelectionHudPaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct WaypointInfoHudPaintable <: JObject
+    keyvalueDrawString::Any
+    rtsLayerP::Any
+    textLine2Y::Int32
+    WaypointInfoHudPaintable() = new()
+end
 
-from org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
 
-
-class WaypointInfoHudPaintable(SelectionHudPaintable):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.graphics.draw.KeyValueDrawString import KeyValueDrawString
-        self.keyvalueDrawString: KeyValueDrawString = None
-        self.rtsLayerP: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-        self.textLine2Y: int = 0
+function initFieldsWaypointInfoHudPaintable(this::WaypointInfoHudPaintable)
+    this.keyvalueDrawString = nothing
+    this.rtsLayerP = nothing
+    this.textLine2Y = Int32(0)
     
+    this.rtsLayerP = staticGet_NULL_PATH_FINDING_LAYER(NullPathFindingLayer)
+    this.textLine2Y = Int32(0)
+    nothing
+end
 
-    def __init__(self) -> None:
-        from org.allbinary.graphics.draw.KeyValueDrawString import KeyValueDrawString
-        super().__init__()
-        self._init_fields()
-        self.keyvalueDrawString = KeyValueDrawString("Owner: ", self.textX)
-    
 
-    def updateMeasurement(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        super().updateMeasurement(graphics)
-        font: Font = graphics.getFont()
-        self.textLine2Y = (self.y + font.getHeight())
-    
+function initWaypointInfoHudPaintable(this::WaypointInfoHudPaintable)
+        initSelectionHudPaintable(this)
+        initFieldsWaypointInfoHudPaintable(this)
+        this.keyvalueDrawString = newKeyValueDrawString("Owner: ", this.textX)
+        nothing
+end
 
-    def updateSelectionInfo(self) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        rtsLayer: RTSLayer = self.rtsLayerP
-        self.setName(rtsLayer.getName())
-        self.setAnimationInterface(rtsLayer.getVerticleBuildAnimationInterface())
-        self.keyvalueDrawString.update(rtsLayer.getParentLayer().getName())
-    
+function newWaypointInfoHudPaintable()
+    this = WaypointInfoHudPaintable()
+    initWaypointInfoHudPaintable(this)
+    this
+end
 
-    def setRtsLayer(self, rtsLayer: RTSLayer) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        self.rtsLayerP = rtsLayer
-    
 
-    def getRtsLayer(self) -> PathFindingLayerInterface:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        return self.rtsLayerP
-    
+function updateMeasurement(this::WaypointInfoHudPaintable, graphics)
+        AllBinary.updateMeasurement(this, graphics)
+        local font = AllBinary.getFont(graphics)
+        this.textLine2Y = (this.y + AllBinary.getHeight(font))
+        nothing
+end
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        super().paint(graphics)
-        self.keyvalueDrawString.paint(graphics, self.textLine2Y)
-        self.getAnimationInterface().paintXY(graphics, self.imageX, self.y)
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.graphics.draw.KeyValueDrawString import KeyValueDrawString
 
+function updateSelectionInfo(this::WaypointInfoHudPaintable)
+        local rtsLayer = (this.rtsLayerP)
+        AllBinary.setName(this, AllBinary.getName(rtsLayer))
+        AllBinary.setAnimationInterface(this, AllBinary.getVerticleBuildAnimationInterface(rtsLayer))
+        AllBinary.update(this.keyvalueDrawString, AllBinary.getName(AllBinary.getParentLayer(rtsLayer)))
+        nothing
+end
+
+
+function setRtsLayer(this::WaypointInfoHudPaintable, rtsLayer)
+        this.rtsLayerP = rtsLayer
+        nothing
+end
+
+
+function getRtsLayer(this::WaypointInfoHudPaintable)
+        return this.rtsLayerP
+end
+
+
+function paint(this::WaypointInfoHudPaintable, graphics)
+        AllBinary.paint(this, graphics)
+        AllBinary.paint(this.keyvalueDrawString, graphics, this.textLine2Y)
+        AllBinary.paintXY(AllBinary.getAnimationInterface(this), graphics, this.imageX, this.y)
+        nothing
+end
 

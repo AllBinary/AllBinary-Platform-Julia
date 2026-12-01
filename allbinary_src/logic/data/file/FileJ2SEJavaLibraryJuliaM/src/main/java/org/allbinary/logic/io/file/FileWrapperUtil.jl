@@ -37,9 +37,9 @@ end
 
 function wrapFiles(::Type{FileWrapperUtil}, files)
         try
-            local abFileArray = jNewArray(Any, Int32(Base.length(files)), nothing)
+            local abFileArray = jNewArray(Any, jArrayLength(files), nothing)
             let
-                local index::Int32 = Int32(Base.length(files)) - Int32(1)
+                local index::Int32 = jArrayLength(files) - Int32(1)
                 while index >= Int32(0)
                 try
                 abFileArray[index + 1] = newAbFile((files[index + 1]))

@@ -1,52 +1,62 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct RTSLayerEvent <: JObject
+    rtsLayer::Any
+    RTSLayerEvent() = new()
+end
 
-from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+
+function initFieldsRTSLayerEvent(this::RTSLayerEvent)
+    this.rtsLayer = nothing
+    this.rtsLayer = staticGet_NULL_PATH_FINDING_LAYER(NullPathFindingLayer)
+    nothing
+end
 
 
-class RTSLayerEvent(AllBinaryEventObject):
+function initRTSLayerEvent(this::RTSLayerEvent, rtsLayer)
+        initAllBinaryEventObject(this, rtsLayer)
+        initFieldsRTSLayerEvent(this)
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        self.rtsLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    
+function newRTSLayerEvent(rtsLayer)
+    this = RTSLayerEvent()
+    initRTSLayerEvent(this, rtsLayer)
+    this
+end
 
-    def __init__(self, rtsLayer: PathFindingLayerInterface) -> None:
-        super().__init__(rtsLayer)
-        self._init_fields()
-    
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append("RTSLayerEvent: \n")
-        stringBuffer.append("RTSLayer: ")
-        stringBuffer.append(str(self.getRtsLayer()))
-        return str(stringBuffer)
+function toString(this::RTSLayerEvent)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, "RTSLayerEvent: \n")
+        AllBinary.append(stringBuffer, "RTSLayer: ")
+        AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getRtsLayer(this)))
+        return AllBinary.toString(stringBuffer)
+end
 
-    def __str__(self) -> str:
-        return self.toString()
-    
 
-    def getRtsLayer(self) -> PathFindingLayerInterface:
-        return self.rtsLayer
-    
+function getRtsLayer(this::RTSLayerEvent)
+        return this.rtsLayer
+end
 
-    def setRtsLayer(self, rtsLayer: PathFindingLayerInterface) -> None:
-        self.rtsLayer = rtsLayer
-# from org.allbinary.logic.string.StringMaker import StringMaker
-from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
 
+function setRtsLayer(this::RTSLayerEvent, rtsLayer)
+        this.rtsLayer = rtsLayer
+        nothing
+end
 

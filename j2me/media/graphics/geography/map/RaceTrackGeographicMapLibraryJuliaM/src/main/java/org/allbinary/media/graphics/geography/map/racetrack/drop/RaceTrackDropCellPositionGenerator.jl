@@ -1,132 +1,139 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
-from __future__ import annotations
+# extends BaseDropCellPositionGenerator: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct RaceTrackDropCellPositionGenerator <: JObject
+    list::Any
+    timeDelayHelper::Any
+    STRAIGHTAWAY::Int32
+    raceTrackGeographicMap::Any
+    raceTrackGeographicMapCellTypeFactory::Any
+    basicArrayListUtil::Any
+    RaceTrackDropCellPositionGenerator() = new()
+end
 
-from org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator import BaseDropCellPositionGenerator
 
-
-class RaceTrackDropCellPositionGenerator(BaseDropCellPositionGenerator):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-        from org.allbinary.media.graphics.geography.map.racetrack.NullRaceTrackGeographicMap import NullRaceTrackGeographicMap
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface import RaceTrackGeographicMapInterface
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        self.list_: BasicArrayList = BasicArrayListD()
-        self.timeDelayHelper: TimeDelayHelper = None
-        self.STRAIGHTAWAY: int = 4
-        self.raceTrackGeographicMap: RaceTrackGeographicMapInterface = NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP
-        self.raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
-        self.basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()
+function initFieldsRaceTrackDropCellPositionGenerator(this::RaceTrackDropCellPositionGenerator)
+    this.list = nothing
+    this.timeDelayHelper = nothing
+    this.STRAIGHTAWAY = Int32(0)
+    this.raceTrackGeographicMap = nothing
+    this.raceTrackGeographicMapCellTypeFactory = nothing
+    this.basicArrayListUtil = nothing
+    this.list = newBasicArrayListD()
     
+    this.STRAIGHTAWAY = Int32(4)
+    this.raceTrackGeographicMap = staticGet_NULL_RACE_TRACK_GEOGRAPHIC_MAP(NullRaceTrackGeographicMap)
+    this.raceTrackGeographicMapCellTypeFactory = AllBinary.getInstance(GeographicMapCellTypeFactory)
+    this.basicArrayListUtil = AllBinary.getInstance(BasicArrayListUtil)
+    nothing
+end
 
-    def __init__(self) -> None:
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        super().__init__()
-        self._init_fields()
-        self.timeDelayHelper = TimeDelayHelper(10000)
-    
 
-    def init(self) -> None:
-        self.list_.clear()
-    
+function initRaceTrackDropCellPositionGenerator(this::RaceTrackDropCellPositionGenerator)
+        initBaseDropCellPositionGenerator(this)
+        initFieldsRaceTrackDropCellPositionGenerator(this)
+        this.timeDelayHelper = newTimeDelayHelper(Int32(10000))
+        nothing
+end
 
-    # throws Exception
-    def isDropAllowedAt(self, geographicMapCellPosition: GeographicMapCellPosition) -> bool:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
-        raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType = self.raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition)
-        raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory = self.raceTrackGeographicMapCellTypeFactory
-        if raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE or raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory.VERTICAL_STRAIGHT_ROAD_CELL_TYPE:
-            return True
-        return False
-    
+function newRaceTrackDropCellPositionGenerator()
+    this = RaceTrackDropCellPositionGenerator()
+    initRaceTrackDropCellPositionGenerator(this)
+    this
+end
 
-    # throws Exception
-    def update(self, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap import BaseRaceTrackGeographicMap
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
-        self.init()
-        baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap = geographicMapInterface
-        self.raceTrackGeographicMap = baseRaceTrackGeographicMap
-        self.raceTrackGeographicMapCellTypeFactory = baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory()
-        roadGeographicMapCellHistory: GeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()
-        trackedList: BasicArrayList = roadGeographicMapCellHistory.getTracked()
-        geographicMapCellPosition: GeographicMapCellPosition = None
-        lastIndex: int = trackedList.size() - 1
-        total: int = 0
-        ahead: int = 0
-        for index in range(lastIndex, 0, -1):
-            geographicMapCellPosition = trackedList.get(index)
-            total = 0
+
+function init(this::RaceTrackDropCellPositionGenerator)
+        AllBinary.clear(this.list)
+        nothing
+end
+
+
+function isDropAllowedAt(this::RaceTrackDropCellPositionGenerator, geographicMapCellPosition)
+        local raceTrackGeographicMapCellType = (AllBinary.getCellTypeAt(this.raceTrackGeographicMap, geographicMapCellPosition))
+        local raceTrackGeographicMapCellTypeFactory = (this.raceTrackGeographicMapCellTypeFactory)
+        if raceTrackGeographicMapCellType === raceTrackGeographicMapCellTypeFactory.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE || raceTrackGeographicMapCellType === raceTrackGeographicMapCellTypeFactory.VERTICAL_STRAIGHT_ROAD_CELL_TYPE
+            return true
+        end
+        return false
+end
+
+
+function update(this::RaceTrackDropCellPositionGenerator, allBinaryGameLayerManager, geographicMapInterface)
+        AllBinary.init(this)
+        local baseRaceTrackGeographicMap = (geographicMapInterface)
+        this.raceTrackGeographicMap = baseRaceTrackGeographicMap
+        this.raceTrackGeographicMapCellTypeFactory = (AllBinary.getGeographicMapCellTypeFactory(baseRaceTrackGeographicMap))
+        local roadGeographicMapCellHistory = AllBinary.getInstance(RaceTrackRoadsGeographicMapCellHistoryFactory)
+        local trackedList = AllBinary.getTracked(roadGeographicMapCellHistory)
+        local geographicMapCellPosition = nothing
+        local lastIndex::Int32 = AllBinary.size(trackedList) - Int32(1)
+        local total::Int32 = Int32(0)
+        local ahead::Int32 = Int32(0)
+        let
+            local index::Int32 = lastIndex
+            while index > Int32(0)
+            try
+            geographicMapCellPosition = (AllBinary.get(trackedList, index))
+            total = Int32(0)
             ahead = index
-            while self.isDropAllowedAt(trackedList.get(ahead)):
-                total += 1
-                if total > self.STRAIGHTAWAY:
-                    self.list_.add(geographicMapCellPosition)
+            while AllBinary.isDropAllowedAt(this, (AllBinary.get(trackedList, ahead)))
+                total += Int32(1)
+                if total > this.STRAIGHTAWAY
+                    AllBinary.add(this.list, geographicMapCellPosition)
                     break
-                ahead += 1
-                if ahead > lastIndex:
+                end
+                ahead += Int32(1)
+                if ahead > lastIndex
                     break
-        size: int = self.list_.size()
-        for index in range(size - 1, 0 - 1, -1):
-            self.drop(allBinaryGameLayerManager, index)
-    
+                end
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        local size::Int32 = AllBinary.size(this.list)
+        let
+            index = size - Int32(1)
+            while index >= Int32(0)
+            try
+            AllBinary.drop(this, allBinaryGameLayerManager, index)
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
 
-    # throws Exception
-    def processTick(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        from org.allbinary.time.GameTickTimeDelayHelperFactory import GameTickTimeDelayHelperFactory
-        if self.timeDelayHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().startTime):
-            index: int = self.basicArrayListUtil.getRandomIndex(self.list_)
-            self.drop(allBinaryLayerManager, index)
-    
 
-    # throws Exception
-    def drop(self, allBinaryLayerManager: AllBinaryLayerManager, index: int) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        raise Exception(CommonStrings.getInstance().NOT_IMPLEMENTED)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-# from org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap import BaseRaceTrackGeographicMap
-# from org.allbinary.media.graphics.geography.map.racetrack.NullRaceTrackGeographicMap import NullRaceTrackGeographicMap
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface import RaceTrackGeographicMapInterface
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
-# from org.allbinary.time.GameTickTimeDelayHelperFactory import GameTickTimeDelayHelperFactory
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
+function processTick(this::RaceTrackDropCellPositionGenerator, allBinaryLayerManager)
+        if AllBinary.isTime(this.timeDelayHelper, AllBinary.getInstance(GameTickTimeDelayHelperFactory).startTime)
+            local index::Int32 = AllBinary.getRandomIndex(this.basicArrayListUtil, this.list)
+            AllBinary.drop(this, allBinaryLayerManager, index)
+        end
+        nothing
+end
 
+
+function drop(this::RaceTrackDropCellPositionGenerator, allBinaryLayerManager, index)
+        throw(jNewException("Exception", AllBinary.getInstance(CommonStrings).NOT_IMPLEMENTED))
+        nothing
+end
 

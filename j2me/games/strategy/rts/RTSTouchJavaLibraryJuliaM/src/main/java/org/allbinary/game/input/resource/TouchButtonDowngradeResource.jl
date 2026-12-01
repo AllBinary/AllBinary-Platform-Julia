@@ -1,40 +1,57 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2007 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2007 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.resource
 
-from __future__ import annotations
+# extends TouchButtonResource: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct TouchButtonDowngradeResource <: JObject
+    TouchButtonDowngradeResource() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.input.motion.button.TouchButtonResource import TouchButtonResource
+const TouchButtonDowngradeResource_instanceValue = Ref{Any}(nothing)
+const TouchButtonDowngradeResource_instanceSet = Ref(false)
+function staticGet_instance(::Type{TouchButtonDowngradeResource})
+    if !TouchButtonDowngradeResource_instanceSet[]
+        TouchButtonDowngradeResource_instanceSet[] = true
+        TouchButtonDowngradeResource_instanceValue[] = newTouchButtonDowngradeResource()
+    end
+    TouchButtonDowngradeResource_instanceValue[]
+end
+function staticSet_instance(::Type{TouchButtonDowngradeResource}, value)
+    TouchButtonDowngradeResource_instanceSet[] = true
+    TouchButtonDowngradeResource_instanceValue[] = value
+end
+
+function initFieldsTouchButtonDowngradeResource(this::TouchButtonDowngradeResource)
+    nothing
+end
 
 
-class TouchButtonDowngradeResource(TouchButtonResource):
-    instance: TouchButtonResource = None
-    
-
-    @staticmethod
-    def getInstance() -> TouchButtonResource:
-        return TouchButtonDowngradeResource.instance
-    
-
-    def __init__(self) -> None:
-        super().__init__("/touch_button_downgrade_64_by_64.png", "/touch_button_downgrade_hint_64_by_64.png")
-# from org.allbinary.input.motion.button.TouchButtonBlankResource import TouchButtonBlankResource
+function getInstance(::Type{TouchButtonDowngradeResource})
+        return staticGet_instance(TouchButtonDowngradeResource)
+end
 
 
-def _TouchButtonDowngradeResource_instance() -> object:
-    return TouchButtonDowngradeResource()
+function initTouchButtonDowngradeResource(this::TouchButtonDowngradeResource)
+        initTouchButtonResource(this, "/touch_button_downgrade_64_by_64.png", "/touch_button_downgrade_hint_64_by_64.png")
+        nothing
+end
 
-lazy_static(TouchButtonDowngradeResource, "instance", _TouchButtonDowngradeResource_instance)
+function newTouchButtonDowngradeResource()
+    this = TouchButtonDowngradeResource()
+    initTouchButtonDowngradeResource(this)
+    this
+end
 

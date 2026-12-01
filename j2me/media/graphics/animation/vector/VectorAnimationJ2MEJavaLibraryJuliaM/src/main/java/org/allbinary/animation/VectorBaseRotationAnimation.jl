@@ -73,7 +73,7 @@ end
 
 
 function getSize(this::VectorBaseRotationAnimation)
-        return Int32(Base.length(this.currentPoints))
+        return jArrayLength(this.currentPoints)
 end
 
 
@@ -96,7 +96,7 @@ function paintXY(this::VectorBaseRotationAnimation, graphics, x, y)
             local nextPoint = nothing
             local point = nothing
             local currentPointsFrame = this.currentPoints[AllBinary.getIndex(this.circularIndexUtil) + 1]
-            local size::Int32 = Int32(Base.length(currentPointsFrame))
+            local size::Int32 = jArrayLength(currentPointsFrame)
             local index::Int32 = size - Int32(2)
             while (index -= Int32(1)) >= Int32(0)
                 nextPoint = currentPointsFrame[index + 1]
@@ -123,7 +123,7 @@ end
 
 function setPoints(this::VectorBaseRotationAnimation, currentPoints)
         this.currentPoints = currentPoints
-        this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, Int32(Base.length(this.currentPoints)))
+        this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, jArrayLength(this.currentPoints))
         nothing
 end
 

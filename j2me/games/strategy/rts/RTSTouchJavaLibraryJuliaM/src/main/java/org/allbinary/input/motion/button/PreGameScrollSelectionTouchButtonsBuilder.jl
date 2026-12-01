@@ -1,69 +1,62 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2007 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2007 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
 
-from __future__ import annotations
+# extends BaseTouchInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PreGameScrollSelectionTouchButtonsBuilder <: JObject
+    logUtil::Any
+    PreGameScrollSelectionTouchButtonsBuilder() = new()
+end
 
-from org.allbinary.input.motion.button.BaseTouchInput import BaseTouchInput
+
+function initFieldsPreGameScrollSelectionTouchButtonsBuilder(this::PreGameScrollSelectionTouchButtonsBuilder)
+    this.logUtil = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    nothing
+end
+
+function initPreGameScrollSelectionTouchButtonsBuilder(this::PreGameScrollSelectionTouchButtonsBuilder)
+    initBaseTouchInput(this)
+    initFieldsPreGameScrollSelectionTouchButtonsBuilder(this)
+end
+
+function newPreGameScrollSelectionTouchButtonsBuilder()
+    this = PreGameScrollSelectionTouchButtonsBuilder()
+    initPreGameScrollSelectionTouchButtonsBuilder(this)
+    this
+end
 
 
-class PreGameScrollSelectionTouchButtonsBuilder(BaseTouchInput):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
-
-    def getList(self) -> BasicArrayList:
-        from org.allbinary.input.motion.button.TouchButtonLocationHelper import TouchButtonLocationHelper
-        from org.allbinary.input.motion.button.CommonButtons import CommonButtons
-        from org.allbinary.input.motion.button.BasicTouchButtonCellPositionFactory import BasicTouchButtonCellPositionFactory
-        from org.allbinary.input.motion.button.TouchButton import TouchButton
-        from org.allbinary.input.motion.button.BasicTouchInputFactory import BasicTouchInputFactory
-        from org.allbinary.input.motion.button.TouchButtonStrafeLeftResource import TouchButtonStrafeLeftResource
-        from org.allbinary.input.motion.button.TouchButton import TouchButton
-        from org.allbinary.input.motion.button.BasicTouchInputFactory import BasicTouchInputFactory
-        from org.allbinary.input.motion.button.TouchButtonStrafeRightResource import TouchButtonStrafeRightResource
-        from org.allbinary.input.motion.button.TouchButton import TouchButton
-        from org.allbinary.input.motion.button.BasicTouchInputFactory import BasicTouchInputFactory
-        from org.allbinary.input.motion.button.TouchButtonStartResource import TouchButtonStartResource
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.GET_LIST)
-            list_: BasicArrayList = BasicArrayListD()
-            touchButtonLocationHelper: TouchButtonLocationHelper = TouchButtonLocationHelper()
-            commonButtons: CommonButtons = CommonButtons.getInstance()
-            basicTouchButtonCellPositionFactory: BasicTouchButtonCellPositionFactory = BasicTouchButtonCellPositionFactory()
-            LEFT: TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().LEFT, TouchButtonStrafeLeftResource.getInstance(), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.TOP_LEFT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf())
-            RIGHT: TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().RIGHT, TouchButtonStrafeRightResource.getInstance(), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.TOP_RIGHT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf())
-            START: TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().SPECIAL_BUTTON_FIVE, TouchButtonStartResource.getInstance(), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.BOTTOM_RIGHT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf())
-            list_.add(LEFT)
-            list_.add(RIGHT)
-            list_.add(START)
-            return list_
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_LIST, e)
-            return BasicArrayListUtil.getInstance().getImmutableInstance()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-
+function getList(this::PreGameScrollSelectionTouchButtonsBuilder)
+        try
+            AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.GET_LIST)
+            local list = newBasicArrayListD()
+            local touchButtonLocationHelper = newTouchButtonLocationHelper()
+            local commonButtons = AllBinary.getInstance(CommonButtons)
+            local basicTouchButtonCellPositionFactory = newBasicTouchButtonCellPositionFactory()
+            local LEFT = AllBinary.createButton(TouchButton, AllBinary.getInstance(BasicTouchInputFactory).LEFT, AllBinary.getInstance(TouchButtonStrafeLeftResource), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.TOP_LEFT, AllBinary.getColumnsRemainderHalf(touchButtonLocationHelper), AllBinary.getRowsRemainderHalf(touchButtonLocationHelper))
+            local RIGHT = AllBinary.createButton(TouchButton, AllBinary.getInstance(BasicTouchInputFactory).RIGHT, AllBinary.getInstance(TouchButtonStrafeRightResource), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.TOP_RIGHT, AllBinary.getColumnsRemainderHalf(touchButtonLocationHelper), AllBinary.getRowsRemainderHalf(touchButtonLocationHelper))
+            local START = AllBinary.createButton(TouchButton, AllBinary.getInstance(BasicTouchInputFactory).SPECIAL_BUTTON_FIVE, AllBinary.getInstance(TouchButtonStartResource), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.BOTTOM_RIGHT, AllBinary.getColumnsRemainderHalf(touchButtonLocationHelper), AllBinary.getRowsRemainderHalf(touchButtonLocationHelper))
+            AllBinary.add(list, LEFT)
+            AllBinary.add(list, RIGHT)
+            AllBinary.add(list, START)
+            return list
+        catch e
+            AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.GET_LIST, e)
+            return AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
+        end
+end
 

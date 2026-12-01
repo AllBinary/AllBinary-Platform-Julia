@@ -74,7 +74,7 @@ function drawCenterStrings(this::DrawStringUtil, graphics, stringArray, maxWidth
         local extraLines::Int32 = Int32(0)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(stringArray))
+            while index < jArrayLength(stringArray)
             try
             local string = stringArray[index + 1]
             if string != this.EMPTY_STRING

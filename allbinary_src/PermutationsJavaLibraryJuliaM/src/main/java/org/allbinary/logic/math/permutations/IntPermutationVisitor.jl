@@ -48,7 +48,7 @@ end
 
 function print(this::IntPermutationVisitor, data, stringBuilder)
         local commonSeps = AllBinary.getInstance(CommonSeps)
-        local size::Int32 = Int32(Base.length(data))
+        local size::Int32 = jArrayLength(data)
         let
             local i::Int32 = Int32(0)
             while i < size

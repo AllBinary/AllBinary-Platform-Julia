@@ -464,7 +464,7 @@ function updateMenu2(this::AllBinaryGameCanvas)
         local gameLimitedCommandTextItemArrayFactory = AllBinary.getInstance(GameLimitedCommandTextItemArrayFactory)
         local commandTextItemArrayFactory = AllBinary.getCommandTextItemArrayFactory(gameLimitedCommandTextItemArrayFactory)
         local items = AllBinary.getInstance(commandTextItemArrayFactory, AllBinary.getCommandStack(this), AllBinary.getBackgroundBasicColor(this.gameLayerManager), AllBinary.getForegroundBasicColor(this.gameLayerManager))
-        local size::Int32 = Int32(Base.length(items))
+        local size::Int32 = jArrayLength(items)
         let
             local index::Int32 = Int32(0)
             while index < size

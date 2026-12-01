@@ -1,44 +1,59 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
-
-
-
 #1.4.2
-class PathFinderGraphVisitorBase:
-    
+mutable struct PathFinderGraphVisitorBase <: JObject
+    PathFinderGraphVisitorBase() = new()
+end
 
-    # throws Exception
-    def visit(self, graph: object, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
 
-    # throws Exception
-    def fixPath(self, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, pathList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+function initFieldsPathFinderGraphVisitorBase(this::PathFinderGraphVisitorBase)
+    nothing
+end
 
-    def isValid(self, graphPath: object) -> bool:
-        raise RuntimeError()
-    
+function initPathFinderGraphVisitorBase(this::PathFinderGraphVisitorBase)
+    initFieldsPathFinderGraphVisitorBase(this)
+end
 
-    def getInvalidReason(self, graphPath: object) -> str:
-        raise RuntimeError()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+function newPathFinderGraphVisitorBase()
+    this = PathFinderGraphVisitorBase()
+    initPathFinderGraphVisitorBase(this)
+    this
+end
 
+
+function visit(this::PathFinderGraphVisitorBase, graph, startPathFindingNodeList, endPathFindingNodeList)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function fixPath(this::PathFinderGraphVisitorBase, startPathFindingNodeList, endPathFindingNodeList, pathList)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function isValid(this::PathFinderGraphVisitorBase, graphPath)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getInvalidReason(this::PathFinderGraphVisitorBase, graphPath)
+        throw(jNewException("RuntimeException", ""))
+end
 

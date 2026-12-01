@@ -1,86 +1,113 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.rts.technology
 
-from __future__ import annotations
+mutable struct SpeedTechnology <: JObject
+    level::Int32
+    maxLevel::Int32
+    SpeedTechnology() = new()
+end
 
-from org.allbinary.game.layer.RTSInterface import RTSInterface
 
-
-class SpeedTechnology(RTSInterface):
-
-    def _init_fields(self) -> None:
-        self.level: int = 0
-        self.maxLevel: int = None
+function initFieldsSpeedTechnology(this::SpeedTechnology)
+    this.level = Int32(0)
+    this.maxLevel = Int32(0)
+    this.level = Int32(0)
     
+    nothing
+end
 
-    def __init__(self, maxLevel: int) -> None:
-        self._init_fields()
-        self.maxLevel = maxLevel
-    
 
-    def isCompleted(self) -> bool:
-        return False
-    
+function initSpeedTechnology(this::SpeedTechnology, maxLevel)
+        initFieldsSpeedTechnology(this)
+        this.maxLevel = maxLevel
+        nothing
+end
 
-    def getPercentComplete(self) -> int:
-        return 0
-    
+function newSpeedTechnology(maxLevel)
+    this = SpeedTechnology()
+    initSpeedTechnology(this, maxLevel)
+    this
+end
 
-    def getLevel(self) -> int:
-        return self.level
-    
 
-    def getMaxLevel(self) -> int:
-        return self.maxLevel
-    
+function isCompleted(this::SpeedTechnology)
+        return false
+end
 
-    def getCost(self) -> int:
-        return 0
-    
 
-    def downgrade(self) -> None:
-        pass
-    
+function getPercentComplete(this::SpeedTechnology)
+        return Int32(0)
+end
 
-    def getDowngradeCost(self) -> int:
-        return 0
-    
 
-    def isDowngradeable(self) -> bool:
-        return False
-    
+function getLevel(this::SpeedTechnology)
+        return this.level
+end
 
-    def getUpgradeCost(self) -> int:
-        return (self.getLevel() * self.getLevel()) * 1000
-    
 
-    def isUpgradeable(self) -> bool:
-        if self.getLevel() < self.getMaxLevel():
-            return True
-        else:
-            return False
-    
+function getMaxLevel(this::SpeedTechnology)
+        return this.maxLevel
+end
 
-    def upgrade(self) -> None:
-        from org.allbinary.game.rts.technology.UnitTechnologySingletonFactory import UnitTechnologySingletonFactory
-        self.level += 1
-        unitTechnologySingletonFactory: UnitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
-        unitTechnologySingletonFactory.setSpeed(unitTechnologySingletonFactory.getSpeed() + (self.getLevel() * 100))
-    
 
-    def isSelfUpgradeable(self) -> bool:
-        return False
+function getCost(this::SpeedTechnology)
+        return Int32(0)
+end
 
+
+function downgrade(this::SpeedTechnology)
+        nothing
+        nothing
+end
+
+
+function getDowngradeCost(this::SpeedTechnology)
+        return Int32(0)
+end
+
+
+function isDowngradeable(this::SpeedTechnology)
+        return false
+end
+
+
+function getUpgradeCost(this::SpeedTechnology)
+        return (AllBinary.getLevel(this) * AllBinary.getLevel(this)) * Int32(1000)
+end
+
+
+function isUpgradeable(this::SpeedTechnology)
+        if AllBinary.getLevel(this) < AllBinary.getMaxLevel(this)
+            return true
+        else
+            return false
+        end
+end
+
+
+function upgrade(this::SpeedTechnology)
+        this.level += Int32(1)
+        local unitTechnologySingletonFactory = AllBinary.getInstance(UnitTechnologySingletonFactory)
+        AllBinary.setSpeed(unitTechnologySingletonFactory, AllBinary.getSpeed(unitTechnologySingletonFactory) + (AllBinary.getLevel(this) * Int32(100)))
+        nothing
+end
+
+
+function isSelfUpgradeable(this::SpeedTechnology)
+        return false
+end
 

@@ -46,7 +46,7 @@ end
 
 
 function getInstance(this::CompoundAnimationInterfaceFactory, instanceId)
-        local size::Int32 = Int32(Base.length(this.basicAnimationInterfaceFactoryInterfaceArrayP))
+        local size::Int32 = jArrayLength(this.basicAnimationInterfaceFactoryInterfaceArrayP)
         local animationInterfaceArray = AllBinary.createArray(this, size)
         let
             local index::Int32 = Int32(0)
@@ -78,7 +78,7 @@ end
 
 
 function setInitialScale(this::CompoundAnimationInterfaceFactory, scaleProperties)
-        local size::Int32 = Int32(Base.length(this.basicAnimationInterfaceFactoryInterfaceArrayP))
+        local size::Int32 = jArrayLength(this.basicAnimationInterfaceFactoryInterfaceArrayP)
         let
             local index::Int32 = Int32(0)
             while index < size

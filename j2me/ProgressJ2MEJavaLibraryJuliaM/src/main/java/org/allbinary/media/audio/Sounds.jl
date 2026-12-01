@@ -62,7 +62,7 @@ function init(this::Sounds)
         local stringBuffer = newStringMaker()
         let
             local i::Int32 = Int32(0)
-            while i < Int32(Base.length(soundInterfaceArray))
+            while i < jArrayLength(soundInterfaceArray)
             try
             local soundInterface = soundInterfaceArray[i + 1]
             if soundInterface !== nothing
@@ -95,7 +95,7 @@ function stopAll(this::Sounds)
         local player = nothing
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(soundInterfaceArray))
+            while index < jArrayLength(soundInterfaceArray)
             try
             if soundInterfaceArray[index + 1] !== nothing
                 player = AllBinary.getPlayerP(soundInterfaceArray[index + 1])
@@ -120,7 +120,7 @@ function closeAll(this::Sounds)
         local player = nothing
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(soundInterfaceArray))
+            while index < jArrayLength(soundInterfaceArray)
             try
             if soundInterfaceArray[index + 1] !== nothing
                 player = AllBinary.getPlayerP(soundInterfaceArray[index + 1])

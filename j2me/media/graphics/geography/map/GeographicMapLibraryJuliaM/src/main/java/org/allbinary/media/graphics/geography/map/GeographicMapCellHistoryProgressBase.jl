@@ -1,46 +1,68 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+mutable struct GeographicMapCellHistoryProgressBase <: JObject
+    GeographicMapCellHistoryProgressBase() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const GeographicMapCellHistoryProgressBase_instanceValue = Ref{Any}(nothing)
+const GeographicMapCellHistoryProgressBase_instanceSet = Ref(false)
+function staticGet_instance(::Type{GeographicMapCellHistoryProgressBase})
+    if !GeographicMapCellHistoryProgressBase_instanceSet[]
+        GeographicMapCellHistoryProgressBase_instanceSet[] = true
+        GeographicMapCellHistoryProgressBase_instanceValue[] = newGeographicMapCellHistoryProgressBase()
+    end
+    GeographicMapCellHistoryProgressBase_instanceValue[]
+end
+function staticSet_instance(::Type{GeographicMapCellHistoryProgressBase}, value)
+    GeographicMapCellHistoryProgressBase_instanceSet[] = true
+    GeographicMapCellHistoryProgressBase_instanceValue[] = value
+end
 
-
-class GeographicMapCellHistoryProgressBase:
-    instance: GeographicMapCellHistoryProgressBase = None
-    
-
-    @staticmethod
-    def getInstance() -> GeographicMapCellHistoryProgressBase:
-        return GeographicMapCellHistoryProgressBase.instance
-    
-
-    def __init__(self) -> None:
-        pass
-    
-
-    def init(self) -> None:
-        raise RuntimeError()
-    
-
-    def isAnyProgress(self) -> bool:
-        raise RuntimeError()
+function initFieldsGeographicMapCellHistoryProgressBase(this::GeographicMapCellHistoryProgressBase)
+    nothing
+end
 
 
-def _GeographicMapCellHistoryProgressBase_instance() -> object:
-    return GeographicMapCellHistoryProgressBase()
+function getInstance(::Type{GeographicMapCellHistoryProgressBase})
+        return staticGet_instance(GeographicMapCellHistoryProgressBase)
+end
 
-lazy_static(GeographicMapCellHistoryProgressBase, "instance", _GeographicMapCellHistoryProgressBase_instance)
+
+function initGeographicMapCellHistoryProgressBase(this::GeographicMapCellHistoryProgressBase)
+        initFieldsGeographicMapCellHistoryProgressBase(this)
+        nothing
+        nothing
+end
+
+function newGeographicMapCellHistoryProgressBase()
+    this = GeographicMapCellHistoryProgressBase()
+    initGeographicMapCellHistoryProgressBase(this)
+    this
+end
+
+
+function init(this::GeographicMapCellHistoryProgressBase)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function isAnyProgress(this::GeographicMapCellHistoryProgressBase)
+        throw(jNewException("RuntimeException", ""))
+end
 

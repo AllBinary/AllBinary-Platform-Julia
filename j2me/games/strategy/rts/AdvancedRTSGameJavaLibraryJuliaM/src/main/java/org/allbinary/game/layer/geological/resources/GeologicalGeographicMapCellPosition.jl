@@ -1,36 +1,49 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.geological.resources
 
-from __future__ import annotations
+# extends GeographicMapCellPosition: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct GeologicalGeographicMapCellPosition <: JObject
+    geologicalResource::Any
+    GeologicalGeographicMapCellPosition() = new()
+end
 
-from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
 
-
-class GeologicalGeographicMapCellPosition(GeographicMapCellPosition):
-
-    def _init_fields(self) -> None:
-        self.geologicalResource: GeologicalResource = None
+function initFieldsGeologicalGeographicMapCellPosition(this::GeologicalGeographicMapCellPosition)
+    this.geologicalResource = nothing
     
+    nothing
+end
 
-    def __init__(self, column: int, row: int, columns: int, rows: int, width: int, height: int, geologicalResource: GeologicalResource) -> None:
-        super().__init__(column, row, columns, rows, width, height)
-        self._init_fields()
-        self.geologicalResource = geologicalResource
-    
 
-    def getGeologicalResource(self) -> GeologicalResource:
-        return self.geologicalResource
+function initGeologicalGeographicMapCellPosition(this::GeologicalGeographicMapCellPosition, column, row, columns, rows, width, height, geologicalResource)
+        initGeographicMapCellPosition(this, column, row, columns, rows, width, height)
+        initFieldsGeologicalGeographicMapCellPosition(this)
+        this.geologicalResource = geologicalResource
+        nothing
+end
 
+function newGeologicalGeographicMapCellPosition(column, row, columns, rows, width, height, geologicalResource)
+    this = GeologicalGeographicMapCellPosition()
+    initGeologicalGeographicMapCellPosition(this, column, row, columns, rows, width, height, geologicalResource)
+    this
+end
+
+
+function getGeologicalResource(this::GeologicalGeographicMapCellPosition)
+        return this.geologicalResource
+end
 

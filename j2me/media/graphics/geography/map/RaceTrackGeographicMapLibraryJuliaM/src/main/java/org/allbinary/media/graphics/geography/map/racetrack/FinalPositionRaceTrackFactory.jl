@@ -1,56 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+mutable struct FinalPositionRaceTrackFactory <: JObject
+    FinalPositionRaceTrackFactory() = new()
+end
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+const FinalPositionRaceTrackFactory_FIRST_POSITIONValue = Ref{Any}(nothing)
+const FinalPositionRaceTrackFactory_FIRST_POSITIONSet = Ref(false)
+function staticGet_FIRST_POSITION(::Type{FinalPositionRaceTrackFactory})
+    if !FinalPositionRaceTrackFactory_FIRST_POSITIONSet[]
+        FinalPositionRaceTrackFactory_FIRST_POSITIONSet[] = true
+        FinalPositionRaceTrackFactory_FIRST_POSITIONValue[] = Int32(1)
+    end
+    FinalPositionRaceTrackFactory_FIRST_POSITIONValue[]
+end
+function staticSet_FIRST_POSITION(::Type{FinalPositionRaceTrackFactory}, value)
+    FinalPositionRaceTrackFactory_FIRST_POSITIONSet[] = true
+    FinalPositionRaceTrackFactory_FIRST_POSITIONValue[] = value
+end
+const FinalPositionRaceTrackFactory_indexValue = Ref{Any}(nothing)
+const FinalPositionRaceTrackFactory_indexSet = Ref(false)
+function staticGet_index(::Type{FinalPositionRaceTrackFactory})
+    if !FinalPositionRaceTrackFactory_indexSet[]
+        FinalPositionRaceTrackFactory_indexSet[] = true
+        FinalPositionRaceTrackFactory_indexValue[] = staticGet_FIRST_POSITION(FinalPositionRaceTrackFactory)
+    end
+    FinalPositionRaceTrackFactory_indexValue[]
+end
+function staticSet_index(::Type{FinalPositionRaceTrackFactory}, value)
+    FinalPositionRaceTrackFactory_indexSet[] = true
+    FinalPositionRaceTrackFactory_indexValue[] = value
+end
+
+function initFieldsFinalPositionRaceTrackFactory(this::FinalPositionRaceTrackFactory)
+    nothing
+end
 
 
-class FinalPositionRaceTrackFactory:
-    FIRST_POSITION: int = 1
-    index: int = None
-    _lock = threading.RLock()
-    
+function initFinalPositionRaceTrackFactory(this::FinalPositionRaceTrackFactory)
+        initFieldsFinalPositionRaceTrackFactory(this)
+        nothing
+        nothing
+end
 
-    def __init__(self) -> None:
-        pass
-    
-
-    @staticmethod
-    def getInstance() -> int:
-        with FinalPositionRaceTrackFactory._lock:
-            return FinalPositionRaceTrackFactory._getInstance_unlocked()
-
-    @staticmethod
-    def _getInstance_unlocked() -> int:
-        return ((setattr(FinalPositionRaceTrackFactory, "index", FinalPositionRaceTrackFactory.index + 1) or FinalPositionRaceTrackFactory.index) - 1)
-    
-
-    @staticmethod
-    def reset() -> None:
-        with FinalPositionRaceTrackFactory._lock:
-            return FinalPositionRaceTrackFactory._reset_unlocked()
-
-    @staticmethod
-    def _reset_unlocked() -> None:
-        FinalPositionRaceTrackFactory.index = FinalPositionRaceTrackFactory.FIRST_POSITION
+function newFinalPositionRaceTrackFactory()
+    this = FinalPositionRaceTrackFactory()
+    initFinalPositionRaceTrackFactory(this)
+    this
+end
 
 
-def _FinalPositionRaceTrackFactory_index() -> object:
-    return FinalPositionRaceTrackFactory.FIRST_POSITION
+function getInstance(::Type{FinalPositionRaceTrackFactory})
+        return (let old = staticGet_index(FinalPositionRaceTrackFactory); staticSet_index(FinalPositionRaceTrackFactory, old + Int32(1)); old end)
+end
 
-lazy_static(FinalPositionRaceTrackFactory, "index", _FinalPositionRaceTrackFactory_index)
+
+function reset(::Type{FinalPositionRaceTrackFactory})
+        staticSet_index(FinalPositionRaceTrackFactory, staticGet_FIRST_POSITION(FinalPositionRaceTrackFactory))
+        nothing
+end
 

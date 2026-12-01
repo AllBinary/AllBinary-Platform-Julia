@@ -174,7 +174,7 @@ end
 
 function createForm(this::GameCommandCanvas)
         local items = AllBinary.getInstance(newCommandTextItemArrayFactory(newAllCommandsVisitor()), AllBinary.getCommandStack(this), this.backgroundBasicColor, this.foregroundBasicColor)
-        local rectangle = AllBinary.createRectangle(this, Int32(Base.length(items)))
+        local rectangle = AllBinary.createRectangle(this, jArrayLength(items))
         return AllBinary.getInstance(CommandCurrentSelectionFormFactory, AllBinary.getInstance(StringUtil).EMPTY_STRING, items, rectangle, AllBinary.getInstance(FormTypeFactory).VERTICAL_CENTER_FORM, Int32(15), false, this.backgroundBasicColor, this.foregroundBasicColor)
 end
 

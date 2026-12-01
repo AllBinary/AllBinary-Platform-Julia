@@ -1,93 +1,137 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.rts.technology
 
-from __future__ import annotations
+mutable struct UnitTechnologySingletonFactory <: JObject
+    damage::Int32
+    health::Int32
+    reload::Int32
+    repair::Int32
+    speed::Int32
+    UnitTechnologySingletonFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const UnitTechnologySingletonFactory_instanceValue = Ref{Any}(nothing)
+const UnitTechnologySingletonFactory_instanceSet = Ref(false)
+function staticGet_instance(::Type{UnitTechnologySingletonFactory})
+    if !UnitTechnologySingletonFactory_instanceSet[]
+        UnitTechnologySingletonFactory_instanceSet[] = true
+        UnitTechnologySingletonFactory_instanceValue[] = newUnitTechnologySingletonFactory()
+    end
+    UnitTechnologySingletonFactory_instanceValue[]
+end
+function staticSet_instance(::Type{UnitTechnologySingletonFactory}, value)
+    UnitTechnologySingletonFactory_instanceSet[] = true
+    UnitTechnologySingletonFactory_instanceValue[] = value
+end
 
-
-class UnitTechnologySingletonFactory:
-    instance: UnitTechnologySingletonFactory = None
-
-    def _init_fields(self) -> None:
-        self.damage: int = 0
-        self.health: int = 0
-        self.reload: int = 0
-        self.repair: int = 0
-        self.speed: int = 0
-    
-
-    @staticmethod
-    def getInstance() -> UnitTechnologySingletonFactory:
-        return UnitTechnologySingletonFactory.instance
-    
-
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    def init(self) -> None:
-        self.setDamage(0)
-        self.setHealth(0)
-        self.setReload(0)
-        self.setRepair(0)
-        self.setSpeed(0)
-    
-
-    def getDamage(self) -> int:
-        return self.damage
-    
-
-    def setDamage(self, damage: int) -> None:
-        self.damage = damage
-    
-
-    def getHealth(self) -> int:
-        return self.health
-    
-
-    def setHealth(self, health: int) -> None:
-        self.health = health
-    
-
-    def getReload(self) -> int:
-        return self.reload
-    
-
-    def setReload(self, reload: int) -> None:
-        self.reload = reload
-    
-
-    def getRepair(self) -> int:
-        return self.repair
-    
-
-    def setRepair(self, repair: int) -> None:
-        self.repair = repair
-    
-
-    def getSpeed(self) -> int:
-        return self.speed
-    
-
-    def setSpeed(self, speed: int) -> None:
-        self.speed = speed
+function initFieldsUnitTechnologySingletonFactory(this::UnitTechnologySingletonFactory)
+    this.damage = Int32(0)
+    this.health = Int32(0)
+    this.reload = Int32(0)
+    this.repair = Int32(0)
+    this.speed = Int32(0)
+    this.damage = Int32(0)
+    this.health = Int32(0)
+    this.reload = Int32(0)
+    this.repair = Int32(0)
+    this.speed = Int32(0)
+    nothing
+end
 
 
-def _UnitTechnologySingletonFactory_instance() -> object:
-    return UnitTechnologySingletonFactory()
+function getInstance(::Type{UnitTechnologySingletonFactory})
+        return staticGet_instance(UnitTechnologySingletonFactory)
+end
 
-lazy_static(UnitTechnologySingletonFactory, "instance", _UnitTechnologySingletonFactory_instance)
+
+function initUnitTechnologySingletonFactory(this::UnitTechnologySingletonFactory)
+        initFieldsUnitTechnologySingletonFactory(this)
+        nothing
+        nothing
+end
+
+function newUnitTechnologySingletonFactory()
+    this = UnitTechnologySingletonFactory()
+    initUnitTechnologySingletonFactory(this)
+    this
+end
+
+
+function init(this::UnitTechnologySingletonFactory)
+        AllBinary.setDamage(this, Int32(0))
+        AllBinary.setHealth(this, Int32(0))
+        AllBinary.setReload(this, Int32(0))
+        AllBinary.setRepair(this, Int32(0))
+        AllBinary.setSpeed(this, Int32(0))
+        nothing
+end
+
+
+function getDamage(this::UnitTechnologySingletonFactory)
+        return this.damage
+end
+
+
+function setDamage(this::UnitTechnologySingletonFactory, damage)
+        this.damage = damage
+        nothing
+end
+
+
+function getHealth(this::UnitTechnologySingletonFactory)
+        return this.health
+end
+
+
+function setHealth(this::UnitTechnologySingletonFactory, health)
+        this.health = health
+        nothing
+end
+
+
+function getReload(this::UnitTechnologySingletonFactory)
+        return this.reload
+end
+
+
+function setReload(this::UnitTechnologySingletonFactory, reload)
+        this.reload = reload
+        nothing
+end
+
+
+function getRepair(this::UnitTechnologySingletonFactory)
+        return this.repair
+end
+
+
+function setRepair(this::UnitTechnologySingletonFactory, repair)
+        this.repair = repair
+        nothing
+end
+
+
+function getSpeed(this::UnitTechnologySingletonFactory)
+        return this.speed
+end
+
+
+function setSpeed(this::UnitTechnologySingletonFactory, speed)
+        this.speed = speed
+        nothing
+end
 

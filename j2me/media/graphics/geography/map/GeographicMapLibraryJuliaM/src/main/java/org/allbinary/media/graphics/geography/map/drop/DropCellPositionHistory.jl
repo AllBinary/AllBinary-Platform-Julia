@@ -1,123 +1,166 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.drop
 
-from __future__ import annotations
+mutable struct DropCellPositionHistory <: JObject
+    cellPositionFactory::Any
+    positionList::Any
+    layerList::Any
+    DropCellPositionHistory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const DropCellPositionHistory_SINGLETONValue = Ref{Any}(nothing)
+const DropCellPositionHistory_SINGLETONSet = Ref(false)
+function staticGet_SINGLETON(::Type{DropCellPositionHistory})
+    if !DropCellPositionHistory_SINGLETONSet[]
+        DropCellPositionHistory_SINGLETONSet[] = true
+        DropCellPositionHistory_SINGLETONValue[] = newDropCellPositionHistory()
+    end
+    DropCellPositionHistory_SINGLETONValue[]
+end
+function staticSet_SINGLETON(::Type{DropCellPositionHistory}, value)
+    DropCellPositionHistory_SINGLETONSet[] = true
+    DropCellPositionHistory_SINGLETONValue[] = value
+end
+
+function initFieldsDropCellPositionHistory(this::DropCellPositionHistory)
+    this.cellPositionFactory = nothing
+    this.positionList = nothing
+    this.layerList = nothing
+    this.cellPositionFactory = AllBinary.getInstance(CellPositionFactory)
+    this.positionList = newBasicArrayListD()
+    this.layerList = newBasicArrayListD()
+    nothing
+end
+
+function initDropCellPositionHistory(this::DropCellPositionHistory)
+    initFieldsDropCellPositionHistory(this)
+end
+
+function newDropCellPositionHistory()
+    this = DropCellPositionHistory()
+    initDropCellPositionHistory(this)
+    this
+end
 
 
-class DropCellPositionHistory:
-    SINGLETON: DropCellPositionHistory = None
+function getInstance(::Type{DropCellPositionHistory})
+        return staticGet_SINGLETON(DropCellPositionHistory)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
-        self.cellPositionFactory: CellPositionFactory = CellPositionFactory.getInstance()
-        self.positionList: BasicArrayList = BasicArrayListD()
-        self.layerList: BasicArrayList = BasicArrayListD()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+function add(this::DropCellPositionHistory, cellPosition, layerInterface)
+        AllBinary.add(this.positionList, cellPosition)
+        AllBinary.add(this.layerList, layerInterface)
+        nothing
+end
 
-    @staticmethod
-    def getInstance() -> DropCellPositionHistory:
-        return DropCellPositionHistory.SINGLETON
-    
 
-    def add(self, cellPosition: CellPosition, layerInterface: AllBinaryLayer) -> None:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        self.positionList.add(cellPosition)
-        self.layerList.add(layerInterface)
-    
+function addAll(this::DropCellPositionHistory, list, layerInterface)
+        let
+            local index::Int32 = AllBinary.size(list) - Int32(1)
+            while index >= Int32(0)
+            try
+            AllBinary.add(this, (AllBinary.get(list, index)), layerInterface)
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
 
-    def addAll(self, list_: BasicArrayList, layerInterface: AllBinaryLayer) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        for index in range(list_.size() - 1, 0 - 1, -1):
-            self.add(list_.get(index), layerInterface)
-    
 
-    def remove(self, cellPosition: CellPosition) -> None:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        index: int = self.positionList.indexOf(cellPosition)
-        if index >= 0:
-            self.positionList.removeAt(index)
-            self.layerList.removeAt(index)
-    
+function remove(this::DropCellPositionHistory, cellPosition)
+        local index::Int32 = AllBinary.indexOf(this.positionList, cellPosition)
+        if index >= Int32(0)
+            AllBinary.removeAt(this.positionList, index)
+            AllBinary.removeAt(this.layerList, index)
+        end
+        nothing
+end
 
-    def removeAll(self, layerInterface: AllBinaryLayer) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        index: int = 0
-        while index != -1:
-            index = self.layerList.indexOf(layerInterface)
-            if index >= 0:
-                self.positionList.removeAt(index)
-                self.layerList.removeAt(index)
-    
 
-    def clear(self) -> None:
-        self.positionList.clear()
-        self.layerList.clear()
-    
+function removeAll(this::DropCellPositionHistory, layerInterface)
+        local index::Int32 = Int32(0)
+        while index != -Int32(1)
+            index = AllBinary.indexOf(this.layerList, layerInterface)
+            if index >= Int32(0)
+                AllBinary.removeAt(this.positionList, index)
+                AllBinary.removeAt(this.layerList, index)
+            end
+        end
+        nothing
+end
 
-    def isCellPositionWithDrop(self, cellPosition: CellPosition) -> bool:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        return self.positionList.contains(cellPosition)
-    
 
-    def anyCellPositionWithDrop(self, list_: BasicArrayList) -> bool:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.CellPosition import CellPosition
-        for index in range(list_.size() - 1, 0 - 1, -1):
-            if self.isCellPositionWithDrop(list_.get(index)):
-                return True
-        return False
-    
+function clear(this::DropCellPositionHistory)
+        AllBinary.clear(this.positionList)
+        AllBinary.clear(this.layerList)
+        nothing
+end
 
-    def getCellPositionWithDrop(self, list_: BasicArrayList) -> CellPosition:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.CellPosition import CellPosition
-        cellPosition: CellPosition = None
-        for index in range(list_.size() - 1, 0 - 1, -1):
-            cellPosition = list_.get(index)
-            if self.isCellPositionWithDrop(cellPosition):
+
+function isCellPositionWithDrop(this::DropCellPositionHistory, cellPosition)
+        return AllBinary.contains(this.positionList, cellPosition)
+end
+
+
+function anyCellPositionWithDrop(this::DropCellPositionHistory, list)
+        let
+            local index::Int32 = AllBinary.size(list) - Int32(1)
+            while index >= Int32(0)
+            try
+            if AllBinary.isCellPositionWithDrop(this, (AllBinary.get(list, index)))
+                return true
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        return false
+end
+
+
+function getCellPositionWithDrop(this::DropCellPositionHistory, list)
+        local cellPosition = nothing
+        let
+            local index::Int32 = AllBinary.size(list) - Int32(1)
+            while index >= Int32(0)
+            try
+            cellPosition = (AllBinary.get(list, index))
+            if AllBinary.isCellPositionWithDrop(this, cellPosition)
                 return cellPosition
-        return self.cellPositionFactory.NONE
-    
-
-    def getLayerInterface(self, cellPosition: CellPosition) -> AllBinaryLayer:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        index: int = self.positionList.indexOf(cellPosition)
-        if index >= 0:
-            return self.layerList.get(index)
-        else:
-            return AllBinaryLayer.NULL_ALLBINARY_LAYER
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.graphics.CellPosition import CellPosition
-# from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        return this.cellPositionFactory.NONE
+end
 
 
-def _DropCellPositionHistory_SINGLETON() -> object:
-    return DropCellPositionHistory()
-
-lazy_static(DropCellPositionHistory, "SINGLETON", _DropCellPositionHistory_SINGLETON)
+function getLayerInterface(this::DropCellPositionHistory, cellPosition)
+        local index::Int32 = AllBinary.indexOf(this.positionList, cellPosition)
+        if index >= Int32(0)
+            return (AllBinary.get(this.layerList, index))
+        else
+            return staticGet_NULL_ALLBINARY_LAYER(AllBinaryLayer)
+        end
+end
 

@@ -1,58 +1,72 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+mutable struct ColorFromEventUtil <: JObject
+    YELLOW::Any
+    COLOR_INT::Int32
+    ColorFromEventUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const ColorFromEventUtil_instanceValue = Ref{Any}(nothing)
+const ColorFromEventUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{ColorFromEventUtil})
+    if !ColorFromEventUtil_instanceSet[]
+        ColorFromEventUtil_instanceSet[] = true
+        ColorFromEventUtil_instanceValue[] = newColorFromEventUtil()
+    end
+    ColorFromEventUtil_instanceValue[]
+end
+function staticSet_instance(::Type{ColorFromEventUtil}, value)
+    ColorFromEventUtil_instanceSet[] = true
+    ColorFromEventUtil_instanceValue[] = value
+end
+
+function initFieldsColorFromEventUtil(this::ColorFromEventUtil)
+    this.YELLOW = nothing
+    this.COLOR_INT = Int32(0)
+    this.YELLOW = AllBinary.getInstance(BasicColorFactory).YELLOW
+    this.COLOR_INT = AllBinary.intValue(this.YELLOW)
+    nothing
+end
+
+function initColorFromEventUtil(this::ColorFromEventUtil)
+    initFieldsColorFromEventUtil(this)
+end
+
+function newColorFromEventUtil()
+    this = ColorFromEventUtil()
+    initColorFromEventUtil(this)
+    this
+end
 
 
-class ColorFromEventUtil:
-    instance: ColorFromEventUtil = None
+function getInstance(::Type{ColorFromEventUtil})
+        return staticGet_instance(ColorFromEventUtil)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        self.YELLOW: BasicColor = BasicColorFactory.getInstance().YELLOW
-        self.COLOR_INT: int = int(self.YELLOW)
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> ColorFromEventUtil:
-        return ColorFromEventUtil.instance
-    
-
-    def getForegroundColor(self, gameCanvasInterface: AllBinaryGameCanvas) -> BasicColor:
-        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        color: BasicColor = self.YELLOW
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = gameCanvasInterface.getLayerManager()
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        if geographicMapInterface is not None:
-            foregroundBasicColor: BasicColor = geographicMapInterface.getForegroundBasicColor()
+function getForegroundColor(this::ColorFromEventUtil, gameCanvasInterface)
+        local color = this.YELLOW
+        local geographicMapCompositeInterface = (AllBinary.getLayerManager(gameCanvasInterface))
+        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+        if geographicMapInterface !== nothing
+            local foregroundBasicColor = AllBinary.getForegroundBasicColor(geographicMapInterface)
             color = foregroundBasicColor
+        end
         return color
-# from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-
-
-def _ColorFromEventUtil_instance() -> object:
-    return ColorFromEventUtil()
-
-lazy_static(ColorFromEventUtil, "instance", _ColorFromEventUtil_instance)
+end
 

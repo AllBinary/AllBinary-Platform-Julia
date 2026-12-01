@@ -63,7 +63,7 @@ end
 
 
 function getNext(this::OrderedIntArrayPermutationUtil, data)
-        local length::Int32 = Int32(Base.length(data))
+        local length::Int32 = jArrayLength(data)
         local i::Int32 = length - Int32(1)
         while data[i - Int32(1) + 1] >= data[i + 1]
             i = i - Int32(1)
@@ -111,7 +111,7 @@ end
 
 
 function generate(this::OrderedIntArrayPermutationUtil, data, visitor)
-        local iterations::Int64 = AllBinary.factorial(this, Int32(Base.length(data)))
+        local iterations::Int64 = AllBinary.factorial(this, jArrayLength(data))
         Base.println(jstr(this.TOTAL_ITERATIONS_TABLE))
         Base.println(jstr(iterations))
         let

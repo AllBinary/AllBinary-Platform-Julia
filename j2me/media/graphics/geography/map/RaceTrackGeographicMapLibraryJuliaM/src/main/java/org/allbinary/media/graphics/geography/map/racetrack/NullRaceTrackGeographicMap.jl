@@ -1,126 +1,142 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+mutable struct NullRaceTrackGeographicMap <: JObject
+    NullRaceTrackGeographicMap() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface import RaceTrackGeographicMapInterface
+const NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPValue = Ref{Any}(nothing)
+const NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPSet = Ref(false)
+function staticGet_NULL_RACE_TRACK_GEOGRAPHIC_MAP(::Type{NullRaceTrackGeographicMap})
+    if !NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPSet[]
+        NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPSet[] = true
+        NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPValue[] = newNullRaceTrackGeographicMap()
+    end
+    NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPValue[]
+end
+function staticSet_NULL_RACE_TRACK_GEOGRAPHIC_MAP(::Type{NullRaceTrackGeographicMap}, value)
+    NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPSet[] = true
+    NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPValue[] = value
+end
 
+function initFieldsNullRaceTrackGeographicMap(this::NullRaceTrackGeographicMap)
+    nothing
+end
 
-class NullRaceTrackGeographicMap(RaceTrackGeographicMapInterface):
-    NULL_RACE_TRACK_GEOGRAPHIC_MAP: NullRaceTrackGeographicMap = None
-    
+function initNullRaceTrackGeographicMap(this::NullRaceTrackGeographicMap)
+    initFieldsNullRaceTrackGeographicMap(this)
+end
 
-    def getId(self) -> int:
-        raise RuntimeError()
-    
-
-    def getName(self) -> str:
-        raise RuntimeError()
-    
-
-    def reset(self) -> None:
-        raise RuntimeError()
-    
-
-    def getAllBinaryTiledLayer(self) -> AllBinaryTiledLayer:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def getCellPositionsAt(self, layer: Layer, currentCellPositionArray: list[list[GeographicMapCellPosition]], cellPositionArray: list[list[GeographicMapCellPosition]]) -> bool:
-        from org.allbinary.layer.Layer import Layer
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def getCellPositionAtXY(self, x: int, y: int) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def getCellPositionAtXYNoThrow(self, x: int, y: int) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
-
-    def getCellTypeFromMapCellTypeInt(self, cellTypeId: int) -> int:
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def getCellTypeAtXY(self, x: int, y: int) -> GeographicMapCellType:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def getCellTypeAt(self, geographicMapCellPosition: GeographicMapCellPosition) -> GeographicMapCellType:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        raise RuntimeError()
-    
-
-    def getGeographicMapCellPositionFactory(self) -> BasicGeographicMapCellPositionFactory:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        raise RuntimeError()
-    
-
-    def getGeographicMapCellPositionFactoryInterface(self) -> GeographicMapCellPositionFactoryInterface:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface import GeographicMapCellPositionFactoryInterface
-        raise RuntimeError()
-    
-
-    def getForegroundBasicColor(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        raise RuntimeError()
-    
-
-    def getBackgroundBasicColor(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        raise RuntimeError()
-    
-
-    def getRaceTrackInfo(self) -> RaceTrackInfo:
-        raise RuntimeError()
-    
-
-    def setRaceTrackInfo(self, aRaceTrackInfo: RaceTrackInfo) -> None:
-        raise RuntimeError()
-    
-
-    def getRaceTrackData(self) -> RaceTrackData:
-        raise RuntimeError()
-    
-
-    def setRaceTrackData(self, raceTrackData: RaceTrackData) -> None:
-        raise RuntimeError()
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.layer.Layer import Layer
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface import GeographicMapCellPositionFactoryInterface
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
+function newNullRaceTrackGeographicMap()
+    this = NullRaceTrackGeographicMap()
+    initNullRaceTrackGeographicMap(this)
+    this
+end
 
 
-def _NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP() -> object:
-    return NullRaceTrackGeographicMap()
+function getId(this::NullRaceTrackGeographicMap)
+        throw(jNewException("RuntimeException", ""))
+end
 
-lazy_static(NullRaceTrackGeographicMap, "NULL_RACE_TRACK_GEOGRAPHIC_MAP", _NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP)
+
+function getName(this::NullRaceTrackGeographicMap)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function reset(this::NullRaceTrackGeographicMap)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function getAllBinaryTiledLayer(this::NullRaceTrackGeographicMap)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getCellPositionsAt(this::NullRaceTrackGeographicMap, layer, currentCellPositionArray, cellPositionArray)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getCellPositionAtXY(this::NullRaceTrackGeographicMap, x, y)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getCellPositionAtXYNoThrow(this::NullRaceTrackGeographicMap, x, y)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getCellTypeFromMapCellTypeInt(this::NullRaceTrackGeographicMap, cellTypeId)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getCellTypeAtXY(this::NullRaceTrackGeographicMap, x, y)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getCellTypeAt(this::NullRaceTrackGeographicMap, geographicMapCellPosition)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getGeographicMapCellPositionFactory(this::NullRaceTrackGeographicMap)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getGeographicMapCellPositionFactoryInterface(this::NullRaceTrackGeographicMap)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getForegroundBasicColor(this::NullRaceTrackGeographicMap)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getBackgroundBasicColor(this::NullRaceTrackGeographicMap)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getRaceTrackInfo(this::NullRaceTrackGeographicMap)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function setRaceTrackInfo(this::NullRaceTrackGeographicMap, aRaceTrackInfo)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function getRaceTrackData(this::NullRaceTrackGeographicMap)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function setRaceTrackData(this::NullRaceTrackGeographicMap, raceTrackData)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
 

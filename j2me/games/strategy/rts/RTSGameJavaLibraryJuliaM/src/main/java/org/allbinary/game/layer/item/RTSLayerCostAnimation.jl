@@ -1,111 +1,118 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.item
 
-from __future__ import annotations
+# extends Animation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct RTSLayerCostAnimation <: JObject
+    logUtil::Any
+    primitiveLongUtil::Any
+    DOLLAR::Any
+    image::Any
+    layerInterfaceFactoryInterface::Any
+    myFontProcessor::Any
+    costString::Any
+    len::Int32
+    adjustedCostX::Int32
+    fontHeight::Int32
+    RTSLayerCostAnimation() = new()
+end
 
-from org.allbinary.game.rts.technology.event.TechEventListenerInterface import TechEventListenerInterface
-from org.allbinary.animation.Animation import Animation
-from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 
-
-class RTSLayerCostAnimation(Animation, TechEventListenerInterface, UpdateMyFontInterface):
-
-    def _init_fields(self) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.game.layer.CostLayerInterfaceFactoryInterface import CostLayerInterfaceFactoryInterface
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
-        from org.allbinary.logic.NullUtil import NullUtil
-        from org.allbinary.logic.math.PrimitiveLongUtil import PrimitiveLongUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.primitiveLongUtil: PrimitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)
-        self.DOLLAR: str = "$"
-        self.image: Image = None
-        self.layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface = None
-        self.myFontProcessor: MyFontProcessor = UpdateMyFontProcessor(self)
-        self.costString: list[str] = NullUtil.getInstance().NULL_CHAR_ARRAY
-        self.len_: int = 0
-        self.adjustedCostX: int = 0
-        self.fontHeight: int = 0
+function initFieldsRTSLayerCostAnimation(this::RTSLayerCostAnimation)
+    this.logUtil = nothing
+    this.primitiveLongUtil = nothing
+    this.DOLLAR = nothing
+    this.image = nothing
+    this.layerInterfaceFactoryInterface = nothing
+    this.myFontProcessor = nothing
+    this.costString = nothing
+    this.len = Int32(0)
+    this.adjustedCostX = Int32(0)
+    this.fontHeight = Int32(0)
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.primitiveLongUtil = AllBinary.createPowerOfTen(PrimitiveLongUtil, Int32(10000))
+    this.DOLLAR = "\$"
     
-
-    def __init__(self, image: Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.game.layer.CostLayerInterfaceFactoryInterface import CostLayerInterfaceFactoryInterface
-        super().__init__()
-        self._init_fields()
-        self.image = image
-        self.layerInterfaceFactoryInterface = layerInterfaceFactoryInterface
-        self.update()
     
+    this.myFontProcessor = newUpdateMyFontProcessor(this)
+    this.costString = AllBinary.getInstance(NullUtil).NULL_CHAR_ARRAY
+    this.len = Int32(0)
+    this.adjustedCostX = Int32(0)
+    this.fontHeight = Int32(0)
+    nothing
+end
 
-    def updateMeasurement(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        font: Font = graphics.getFont()
-        self.fontHeight = font.getHeight()
-        self.adjustedCostX = font.stringWidth(self.DOLLAR)
-        self.myFontProcessor = MyFontProcessor.getInstance()
-    
 
-    def onEvent(self, event: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventStrings import EventStrings
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
-    
+function initRTSLayerCostAnimation(this::RTSLayerCostAnimation, image, layerInterfaceFactoryInterface)
+        initAnimation(this)
+        initFieldsRTSLayerCostAnimation(this)
+        this.image = image
+        this.layerInterfaceFactoryInterface = layerInterfaceFactoryInterface
+        AllBinary.update(this)
+        nothing
+end
 
-    def onTechEvent(self, event: AllBinaryEventObject) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        try:
-            self.update()
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, "onTechEvent", e)
-    
+function newRTSLayerCostAnimation(image, layerInterfaceFactoryInterface)
+    this = RTSLayerCostAnimation()
+    initRTSLayerCostAnimation(this, image, layerInterfaceFactoryInterface)
+    this
+end
 
-    # throws Exception
-    def update(self) -> None:
-        self.len_ = 0
-        self.costString = self.primitiveLongUtil.getCharArray(self.layerInterfaceFactoryInterface.getCost())
-        self.len_ = self.primitiveLongUtil.getCurrentTotalDigits()
-    
 
-    def paintXY(self, graphics: Graphics, x: int, y: int) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        self.myFontProcessor.process(graphics)
-        super().paintXY(graphics, x, y)
-        adjustedCostY: int = self.image.getHeight() - self.fontHeight
-        xa: int = x + 2
-        graphics.drawString(self.DOLLAR, xa, y + adjustedCostY, 0)
-        graphics.drawChars(self.costString, 0, self.len_, x + self.adjustedCostX, y + adjustedCostY, 0)
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.game.layer.CostLayerInterfaceFactoryInterface import CostLayerInterfaceFactoryInterface
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-# from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.math.PrimitiveLongUtil import PrimitiveLongUtil
-# from org.allbinary.logic.util.event.EventStrings import EventStrings
+function updateMeasurement(this::RTSLayerCostAnimation, graphics)
+        local font = AllBinary.getFont(graphics)
+        this.fontHeight = AllBinary.getHeight(font)
+        this.adjustedCostX = AllBinary.stringWidth(font, this.DOLLAR)
+        this.myFontProcessor = AllBinary.getInstance(MyFontProcessor)
+        nothing
+end
 
+
+function onEvent(this::RTSLayerCostAnimation, event)
+        AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
+        nothing
+end
+
+
+function onTechEvent(this::RTSLayerCostAnimation, event)
+        try
+            AllBinary.update(this)
+        catch e
+            local commonStrings = AllBinary.getInstance(CommonStrings)
+            AllBinary.put(this.logUtil, commonStrings.EXCEPTION, this, "onTechEvent", e)
+        end
+        nothing
+end
+
+
+function update(this::RTSLayerCostAnimation)
+        this.len = Int32(0)
+        this.costString = AllBinary.getCharArray(this.primitiveLongUtil, AllBinary.getCost(this.layerInterfaceFactoryInterface))
+        this.len = AllBinary.getCurrentTotalDigits(this.primitiveLongUtil)
+        nothing
+end
+
+
+function paintXY(this::RTSLayerCostAnimation, graphics, x, y)
+        AllBinary.process(this.myFontProcessor, graphics)
+        AllBinary.paintXY(this, graphics, x, y)
+        local adjustedCostY::Int32 = AllBinary.getHeight(this.image) - this.fontHeight
+        local xa::Int32 = x + Int32(2)
+        AllBinary.drawString(graphics, this.DOLLAR, xa, y + adjustedCostY, Int32(0))
+        AllBinary.drawChars(graphics, this.costString, Int32(0), this.len, x + this.adjustedCostX, y + adjustedCostY, Int32(0))
+        nothing
+end
 

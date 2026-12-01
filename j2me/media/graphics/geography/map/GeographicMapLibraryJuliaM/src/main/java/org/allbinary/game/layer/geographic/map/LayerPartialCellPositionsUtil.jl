@@ -1,85 +1,98 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.geographic.map
 
-from __future__ import annotations
+mutable struct LayerPartialCellPositionsUtil <: JObject
+    LayerPartialCellPositionsUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const LayerPartialCellPositionsUtil_instanceValue = Ref{Any}(nothing)
+const LayerPartialCellPositionsUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{LayerPartialCellPositionsUtil})
+    if !LayerPartialCellPositionsUtil_instanceSet[]
+        LayerPartialCellPositionsUtil_instanceSet[] = true
+        LayerPartialCellPositionsUtil_instanceValue[] = newLayerPartialCellPositionsUtil()
+    end
+    LayerPartialCellPositionsUtil_instanceValue[]
+end
+function staticSet_instance(::Type{LayerPartialCellPositionsUtil}, value)
+    LayerPartialCellPositionsUtil_instanceSet[] = true
+    LayerPartialCellPositionsUtil_instanceValue[] = value
+end
+
+function initFieldsLayerPartialCellPositionsUtil(this::LayerPartialCellPositionsUtil)
+    nothing
+end
+
+function initLayerPartialCellPositionsUtil(this::LayerPartialCellPositionsUtil)
+    initFieldsLayerPartialCellPositionsUtil(this)
+end
+
+function newLayerPartialCellPositionsUtil()
+    this = LayerPartialCellPositionsUtil()
+    initLayerPartialCellPositionsUtil(this)
+    this
+end
 
 
-class LayerPartialCellPositionsUtil:
-    instance: LayerPartialCellPositionsUtil = None
-    
-
-    # throws Exception
-    def getAll(self, geographicMapInterface: BasicGeographicMap, layerInterface: AllBinaryLayer, reusableList: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        reusableList.clear()
-        topLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP(), layerInterface.getYP())
-        topRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + layerInterface.getWidth(), layerInterface.getYP())
-        bottomLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP(), layerInterface.getYP() + layerInterface.getHeight())
-        bottomRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + layerInterface.getWidth(), layerInterface.getYP() + layerInterface.getHeight())
-        if topLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-            reusableList.add(topLeftGeographicMapCellPosition)
-        if topRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and topLeftGeographicMapCellPosition != topRightGeographicMapCellPosition:
-            reusableList.add(topRightGeographicMapCellPosition)
-        if bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and not reusableList.contains(bottomLeftGeographicMapCellPosition):
-            reusableList.add(bottomLeftGeographicMapCellPosition)
-        if bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and not reusableList.contains(bottomRightGeographicMapCellPosition):
-            reusableList.add(bottomRightGeographicMapCellPosition)
+function getAll(this::LayerPartialCellPositionsUtil, geographicMapInterface, layerInterface, reusableList)
+        AllBinary.clear(reusableList)
+        local topLeftGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface), AllBinary.getYP(layerInterface))
+        local topRightGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface) + AllBinary.getWidth(layerInterface), AllBinary.getYP(layerInterface))
+        local bottomLeftGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface), AllBinary.getYP(layerInterface) + AllBinary.getHeight(layerInterface))
+        local bottomRightGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface) + AllBinary.getWidth(layerInterface), AllBinary.getYP(layerInterface) + AllBinary.getHeight(layerInterface))
+        if topLeftGeographicMapCellPosition !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+            AllBinary.add(reusableList, topLeftGeographicMapCellPosition)
+        end
+        if topRightGeographicMapCellPosition !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory) && topLeftGeographicMapCellPosition !== topRightGeographicMapCellPosition
+            AllBinary.add(reusableList, topRightGeographicMapCellPosition)
+        end
+        if bottomLeftGeographicMapCellPosition !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory) && !AllBinary.contains(reusableList, bottomLeftGeographicMapCellPosition)
+            AllBinary.add(reusableList, bottomLeftGeographicMapCellPosition)
+        end
+        if bottomRightGeographicMapCellPosition !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory) && !AllBinary.contains(reusableList, bottomRightGeographicMapCellPosition)
+            AllBinary.add(reusableList, bottomRightGeographicMapCellPosition)
+        end
         return reusableList
-    
+end
 
-    # throws Exception
-    def getAllDXY(self, geographicMapInterface: BasicGeographicMap, layerInterface: AllBinaryLayer, dx: int, dy: int, reusableList: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        reusableList.clear()
-        topLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + dx, layerInterface.getYP() + dy)
-        topRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + layerInterface.getWidth() + dx, layerInterface.getYP() + dy)
-        bottomLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + dx, layerInterface.getYP() + layerInterface.getHeight() + dy)
-        bottomRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + layerInterface.getWidth() + dx, layerInterface.getYP() + layerInterface.getHeight() + dy)
-        if topLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-            reusableList.add(topLeftGeographicMapCellPosition)
-        if topRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and topLeftGeographicMapCellPosition != topRightGeographicMapCellPosition:
-            reusableList.add(topRightGeographicMapCellPosition)
-        if bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and not reusableList.contains(bottomLeftGeographicMapCellPosition):
-            reusableList.add(bottomLeftGeographicMapCellPosition)
-        if bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION and not reusableList.contains(bottomRightGeographicMapCellPosition):
-            reusableList.add(bottomRightGeographicMapCellPosition)
+
+function getAllDXY(this::LayerPartialCellPositionsUtil, geographicMapInterface, layerInterface, dx, dy, reusableList)
+        AllBinary.clear(reusableList)
+        local topLeftGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface) + dx, AllBinary.getYP(layerInterface) + dy)
+        local topRightGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface) + AllBinary.getWidth(layerInterface) + dx, AllBinary.getYP(layerInterface) + dy)
+        local bottomLeftGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface) + dx, AllBinary.getYP(layerInterface) + AllBinary.getHeight(layerInterface) + dy)
+        local bottomRightGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface) + AllBinary.getWidth(layerInterface) + dx, AllBinary.getYP(layerInterface) + AllBinary.getHeight(layerInterface) + dy)
+        if topLeftGeographicMapCellPosition !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+            AllBinary.add(reusableList, topLeftGeographicMapCellPosition)
+        end
+        if topRightGeographicMapCellPosition !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory) && topLeftGeographicMapCellPosition !== topRightGeographicMapCellPosition
+            AllBinary.add(reusableList, topRightGeographicMapCellPosition)
+        end
+        if bottomLeftGeographicMapCellPosition !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory) && !AllBinary.contains(reusableList, bottomLeftGeographicMapCellPosition)
+            AllBinary.add(reusableList, bottomLeftGeographicMapCellPosition)
+        end
+        if bottomRightGeographicMapCellPosition !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory) && !AllBinary.contains(reusableList, bottomRightGeographicMapCellPosition)
+            AllBinary.add(reusableList, bottomRightGeographicMapCellPosition)
+        end
         return reusableList
-    
-
-    @staticmethod
-    def getInstance() -> LayerPartialCellPositionsUtil:
-        return LayerPartialCellPositionsUtil.instance
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
+end
 
 
-def _LayerPartialCellPositionsUtil_instance() -> object:
-    return LayerPartialCellPositionsUtil()
-
-lazy_static(LayerPartialCellPositionsUtil, "instance", _LayerPartialCellPositionsUtil_instance)
+function getInstance(::Type{LayerPartialCellPositionsUtil})
+        return staticGet_instance(LayerPartialCellPositionsUtil)
+end
 

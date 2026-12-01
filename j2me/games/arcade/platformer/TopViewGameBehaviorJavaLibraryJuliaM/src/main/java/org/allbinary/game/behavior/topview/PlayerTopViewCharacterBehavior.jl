@@ -1,71 +1,65 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.behavior.topview
 
-from __future__ import annotations
+# extends TopViewCharacterBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PlayerTopViewCharacterBehavior <: JObject
+    logUtil::Any
+    PlayerTopViewCharacterBehavior() = new()
+end
 
-from org.allbinary.game.behavior.topview.TopViewCharacterBehavior import TopViewCharacterBehavior
+
+function initFieldsPlayerTopViewCharacterBehavior(this::PlayerTopViewCharacterBehavior)
+    this.logUtil = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    nothing
+end
+
+function initPlayerTopViewCharacterBehavior(this::PlayerTopViewCharacterBehavior)
+    initTopViewCharacterBehavior(this)
+    initFieldsPlayerTopViewCharacterBehavior(this)
+end
+
+function newPlayerTopViewCharacterBehavior()
+    this = PlayerTopViewCharacterBehavior()
+    initPlayerTopViewCharacterBehavior(this)
+    this
+end
 
 
-class PlayerTopViewCharacterBehavior(TopViewCharacterBehavior):
+function terrainEvent(this::PlayerTopViewCharacterBehavior, layer, direction, x, y, geographicMapInterfaceArray, geographicMapCellPosition)
+        AllBinary.fireEvent(AllBinary.getInstance(TrackingEventHandler), AllBinary.getNextInstance(AllBinary.getInstance(TrackingEventCircularStaticPool), layer))
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+function terrainMove(this::PlayerTopViewCharacterBehavior, layer, geographicMapInterfaceArray, x, y)
+        local basicGeographicMapUtil = AllBinary.getInstance(BasicGeographicMapUtil)
+        AllBinary.setPosition(basicGeographicMapUtil, geographicMapInterfaceArray, x, y)
+        nothing
+end
 
-    # throws Exception
-    def terrainEvent(self, layer: AllBinaryLayer, direction: Direction, x: int, y: int, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.game.tracking.TrackingEventCircularStaticPool import TrackingEventCircularStaticPool
-        from org.allbinary.game.tracking.TrackingEventHandler import TrackingEventHandler
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        TrackingEventHandler.getInstance().fireEvent(TrackingEventCircularStaticPool.getInstance().getNextInstance(layer))
-    
 
-    def terrainMove(self, layer: AllBinaryLayer, geographicMapInterfaceArray: list[BasicGeographicMap], x: int, y: int) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil import BasicGeographicMapUtil
-        basicGeographicMapUtil: BasicGeographicMapUtil = BasicGeographicMapUtil.getInstance()
-        basicGeographicMapUtil.setPosition(geographicMapInterfaceArray, x, y)
-    
+function moveIfOnScreen(this::PlayerTopViewCharacterBehavior, layer, ax, ay)
+        nothing
+        nothing
+end
 
-    def moveIfOnScreen(self, layer: AllBinaryLayer, ax: int, ay: int) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        pass
-    
 
-    def isTiledLayerMoveable(self, terrainTiledLayer: AllBinaryTiledLayer, x: int, y: int) -> bool:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        return (terrainTiledLayer.getXP() + DisplayInfoSingleton.getInstance().getLastWidth() < terrainTiledLayer.getWidth() or x < 0) and (terrainTiledLayer.getXP() > 0 or x > 0)
-# from org.allbinary.direction.Direction import Direction
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.game.tracking.TrackingEventCircularStaticPool import TrackingEventCircularStaticPool
-# from org.allbinary.game.tracking.TrackingEventHandler import TrackingEventHandler
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil import BasicGeographicMapUtil
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-
+function isTiledLayerMoveable(this::PlayerTopViewCharacterBehavior, terrainTiledLayer, x, y)
+        return (AllBinary.getXP(terrainTiledLayer) + AllBinary.getLastWidth(AllBinary.getInstance(DisplayInfoSingleton)) < AllBinary.getWidth(terrainTiledLayer) || x < Int32(0)) && (AllBinary.getXP(terrainTiledLayer) > Int32(0) || x > Int32(0))
+end
 

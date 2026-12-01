@@ -70,7 +70,7 @@ function save(this::InputPersistance, abeClientInformation, hashtable)
         local list = nothing
         local input = nothing
         local inputObjectArray = AllBinary.getKeysAsArray(this.hashtableUtil, hashtable)
-        local size::Int32 = Int32(Base.length(inputObjectArray))
+        local size::Int32 = jArrayLength(inputObjectArray)
         let
             local index::Int32 = Int32(0)
             while index < size

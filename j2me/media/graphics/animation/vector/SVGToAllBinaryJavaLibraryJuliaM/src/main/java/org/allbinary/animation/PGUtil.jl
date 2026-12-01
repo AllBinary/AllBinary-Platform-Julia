@@ -1,41 +1,69 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
-from __future__ import annotations
+mutable struct PGUtil <: JObject
+    PGUtil() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const PGUtil_instanceValue = Ref{Any}(nothing)
+const PGUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{PGUtil})
+    if !PGUtil_instanceSet[]
+        PGUtil_instanceSet[] = true
+        PGUtil_instanceValue[] = newPGUtil()
+    end
+    PGUtil_instanceValue[]
+end
+function staticSet_instance(::Type{PGUtil}, value)
+    PGUtil_instanceSet[] = true
+    PGUtil_instanceValue[] = value
+end
+
+function initFieldsPGUtil(this::PGUtil)
+    nothing
+end
+
+function initPGUtil(this::PGUtil)
+    initFieldsPGUtil(this)
+end
+
+function newPGUtil()
+    this = PGUtil()
+    initPGUtil(this)
+    this
+end
 
 
-class PGUtil:
-    instance: PGUtil = None
-    
-
-    @staticmethod
-    def getInstance() -> PGUtil:
-        return PGUtil.instance
-    
-
-    def flattenCubicBezier(self, x0: int, y0: int, x1: int, y1: int, x2: int, y2: int, x3: int, y3: int, outX: list[int], outY: list[int], count: list[int], maxPoints: int) -> None:
-        from org.allbinary.animation.FixedPoint import FixedPoint
-        fixedPoint: FixedPoint = FixedPoint.getInstance()
-        steps: int = 10
-        for i in range(1, steps + 1):
-            t: int = fixedPoint.div(fixedPoint.toFixed(float(i)), fixedPoint.toFixed(steps))
-            mt: int = fixedPoint.ONE - t
-            mt3: int = fixedPoint.mul(fixedPoint.mul(mt, mt), mt)
-            mt2t3: int = 3 * fixedPoint.mul(fixedPoint.mul(mt, mt), t)
-            mtt23: int = 3 * fixedPoint.mul(fixedPoint.mul(mt, t), t)
-            t3: int = fixedPoint.mul(fixedPoint.mul(t, t), t)
-            x: int = fixedPoint.mul(mt3, x0) + fixedPoint.mul(mt2t3, x1) + fixedPoint.mul(mtt23, x2) + fixedPoint.mul(t3, x3)
-            y: int = fixedPoint.mul(mt3, y0) + fixedPoint.mul(mt2t3, y1) + fixedPoint.mul(mtt23, y2) + fixedPoint.mul(t3, y3)
-            if count[0] < maxPoints:
-                outX[count[0]] = x
-                outY[count[0]] = y
-                count[0] += 1
+function getInstance(::Type{PGUtil})
+        return staticGet_instance(PGUtil)
+end
 
 
-def _PGUtil_instance() -> object:
-    return PGUtil()
-
-lazy_static(PGUtil, "instance", _PGUtil_instance)
+function flattenCubicBezier(this::PGUtil, x0, y0, x1, y1, x2, y2, x3, y3, outX, outY, count, maxPoints)
+        local fixedPoint = AllBinary.getInstance(FixedPoint)
+        local steps::Int32 = Int32(10)
+        let
+            local i::Int32 = Int32(1)
+            while i <= steps
+            try
+            local t::Int32 = AllBinary.div(fixedPoint, AllBinary.toFixed(fixedPoint, Float64(i)), AllBinary.toFixed(fixedPoint, steps))
+            local mt::Int32 = fixedPoint.ONE - t
+            local mt3::Int32 = AllBinary.mul(fixedPoint, AllBinary.mul(fixedPoint, mt, mt), mt)
+            local mt2t3::Int32 = Int32(3) * AllBinary.mul(fixedPoint, AllBinary.mul(fixedPoint, mt, mt), t)
+            local mtt23::Int32 = Int32(3) * AllBinary.mul(fixedPoint, AllBinary.mul(fixedPoint, mt, t), t)
+            local t3::Int32 = AllBinary.mul(fixedPoint, AllBinary.mul(fixedPoint, t, t), t)
+            local x::Int32 = AllBinary.mul(fixedPoint, mt3, x0) + AllBinary.mul(fixedPoint, mt2t3, x1) + AllBinary.mul(fixedPoint, mtt23, x2) + AllBinary.mul(fixedPoint, t3, x3)
+            local y::Int32 = AllBinary.mul(fixedPoint, mt3, y0) + AllBinary.mul(fixedPoint, mt2t3, y1) + AllBinary.mul(fixedPoint, mtt23, y2) + AllBinary.mul(fixedPoint, t3, y3)
+            if count[Int32(0) + 1] < maxPoints
+                outX[count[Int32(0) + 1] + 1] = x
+                outY[count[Int32(0) + 1] + 1] = y
+                count[Int32(0) + 1] += Int32(1)
+            end
+            finally
+                i += Int32(1)
+            end
+            end
+        end
+        nothing
+end
 

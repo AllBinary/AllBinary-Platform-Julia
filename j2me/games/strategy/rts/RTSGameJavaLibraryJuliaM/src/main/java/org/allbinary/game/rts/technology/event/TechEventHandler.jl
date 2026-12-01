@@ -1,48 +1,65 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.rts.technology.event
 
-from __future__ import annotations
+# extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct TechEventHandler <: JObject
+    TechEventHandler() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
+const TechEventHandler_eventHandlerValue = Ref{Any}(nothing)
+const TechEventHandler_eventHandlerSet = Ref(false)
+function staticGet_eventHandler(::Type{TechEventHandler})
+    if !TechEventHandler_eventHandlerSet[]
+        TechEventHandler_eventHandlerSet[] = true
+        TechEventHandler_eventHandlerValue[] = newTechEventHandler()
+    end
+    TechEventHandler_eventHandlerValue[]
+end
+function staticSet_eventHandler(::Type{TechEventHandler}, value)
+    TechEventHandler_eventHandlerSet[] = true
+    TechEventHandler_eventHandlerValue[] = value
+end
 
-
-class TechEventHandler(BasicEventHandler):
-    eventHandler: TechEventHandler = None
-    
-
-    def __init__(self) -> None:
-        super().__init__()
-    
-
-    @staticmethod
-    def getInstance() -> TechEventHandler:
-        return TechEventHandler.eventHandler
-    
-
-    # throws Exception
-    def process(self, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) -> None:
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-        techEventListenerInterface: TechEventListenerInterface = (eventListenerInterface)
-        techEventListenerInterface.onTechEvent(eventObject)
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+function initFieldsTechEventHandler(this::TechEventHandler)
+    nothing
+end
 
 
-def _TechEventHandler_eventHandler() -> object:
-    return TechEventHandler()
+function initTechEventHandler(this::TechEventHandler)
+        initBasicEventHandler(this)
+        initFieldsTechEventHandler(this)
+        nothing
+        nothing
+end
 
-lazy_static(TechEventHandler, "eventHandler", _TechEventHandler_eventHandler)
+function newTechEventHandler()
+    this = TechEventHandler()
+    initTechEventHandler(this)
+    this
+end
+
+
+function getInstance(::Type{TechEventHandler})
+        return staticGet_eventHandler(TechEventHandler)
+end
+
+
+function process(this::TechEventHandler, eventObject, eventListenerInterface)
+        local techEventListenerInterface = ((eventListenerInterface))
+        AllBinary.onTechEvent(techEventListenerInterface, eventObject)
+        nothing
+end
 

@@ -1,182 +1,185 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
+# extends OpenGLESImage: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct OpenGLESGL10Image <: JObject
+    textureVertexFloatBuffer::Any
+    realOpenGLESImageDraw::Any
+    openGLESImageDraw::Any
+    OpenGLESGL10Image() = new()
+end
 
-from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
+
+function initFieldsOpenGLESGL10Image(this::OpenGLESGL10Image)
+    this.textureVertexFloatBuffer = nothing
+    this.realOpenGLESImageDraw = nothing
+    this.openGLESImageDraw = nothing
+    this.textureVertexFloatBuffer = AllBinary.asFloatBuffer(AllBinary.order(AllBinary.allocateDirect(ByteBuffer, Int32(4) * Int32(4) * Int32(2)), AllBinary.nativeOrder(ByteOrder)))
+    this.realOpenGLESImageDraw = newOpenGLESImageDraw() #= Java anonymous class body: implement it as a named type
+        this.glUtil = AllBinary.getInstance(GLUtil)
+        this.displayInfoSingleton = AllBinary.getInstance(DisplayInfoSingleton)
+        this.textureVertexFloatBuffer = this.textureVertexFloatBuffer
+        this.regionTextureRectangleFloatArray = jNewArray(Float32, Int32(8), 0.0f0)
+        this.regionTextureVertexFloatBuffer = AllBinary.asFloatBuffer(AllBinary.order(AllBinary.allocateDirect(ByteBuffer, Int32(4) * Int32(4) * Int32(2)), AllBinary.nativeOrder(ByteOrder)))
+        this.regionRectangleFloatArray = Float32[0.0f0, 0.0f0, 0.0f0, 0.0f0, 0.0f0, 0.0f0, 0.0f0, 0.0f0, 0.0f0, 0.0f0, 0.0f0, 0.0f0]
+        this.regionRectangleVertexFloatBuffer = AllBinary.asFloatBuffer(AllBinary.order(AllBinary.allocateDirect(ByteBuffer, Int32(4) * Int32(4) * Int32(3)), AllBinary.nativeOrder(ByteOrder)))
+        this.openGLESImageProperties = this.openGLESImageProperties
+        
+
+function drawRegion(this::OpenGLESGL10Image, gl, viewHeight, x_src, y_src, width, height, x, y, z)
+            local imageWidth::Int32 = AllBinary.getWidth(this)
+            local imageHeight::Int32 = AllBinary.getHeight(this)
+            this.regionRectangleFloatArray[Int32(7) + 1] = Float32(viewHeight)
+            this.regionRectangleFloatArray[Int32(1) + 1] = this.regionRectangleFloatArray[Int32(7) + 1] - height
+            this.regionRectangleFloatArray[Int32(3) + 1] = width
+            this.regionRectangleFloatArray[Int32(4) + 1] = this.regionRectangleFloatArray[Int32(1) + 1]
+            this.regionRectangleFloatArray[Int32(9) + 1] = this.regionRectangleFloatArray[Int32(3) + 1]
+            this.regionRectangleFloatArray[Int32(10) + 1] = this.regionRectangleFloatArray[Int32(7) + 1]
+            this.regionTextureRectangleFloatArray[Int32(0) + 1] = x_src ÷ imageWidth
+            this.regionTextureRectangleFloatArray[Int32(1) + 1] = (y_src + height) ÷ imageHeight
+            this.regionTextureRectangleFloatArray[Int32(2) + 1] = (x_src + width) ÷ imageWidth
+            this.regionTextureRectangleFloatArray[Int32(3) + 1] = this.regionTextureRectangleFloatArray[Int32(1) + 1]
+            this.regionTextureRectangleFloatArray[Int32(4) + 1] = this.regionTextureRectangleFloatArray[Int32(0) + 1]
+            this.regionTextureRectangleFloatArray[Int32(5) + 1] = y_src ÷ imageHeight
+            this.regionTextureRectangleFloatArray[Int32(6) + 1] = this.regionTextureRectangleFloatArray[Int32(2) + 1]
+            this.regionTextureRectangleFloatArray[Int32(7) + 1] = this.regionTextureRectangleFloatArray[Int32(5) + 1]
+            local u_center::Float32 = (this.regionTextureRectangleFloatArray[Int32(0) + 1] + this.regionTextureRectangleFloatArray[Int32(2) + 1]) / 2.0f0
+            local v_center::Float32 = (this.regionTextureRectangleFloatArray[Int32(5) + 1] + this.regionTextureRectangleFloatArray[Int32(1) + 1]) / 2.0f0
+            AllBinary.rotateUVs(this.glUtil, this.regionTextureRectangleFloatArray, Float32(-this.openGLESImageProperties.angle), u_center, v_center)
+            AllBinary.glPushMatrix(gl)
+            local imageProcessor = this.imageProcessor
+            AllBinary.translate(this.openGLESImageTranslate, gl, this, Float32(x), Float32(-y))
+            AllBinary.scale(imageProcessor, gl, this.openGLESImageProperties.scaleX, this.openGLESImageProperties.scaleY)
+            AllBinary.colorMask(imageProcessor, gl, this.openGLESImageProperties.redf, this.openGLESImageProperties.greenf, this.openGLESImageProperties.bluef, this.openGLESImageProperties.alphaf)
+            AllBinary.translate2(this.openGLESImageTranslate, gl, this)
+            AllBinary.put(this.regionRectangleVertexFloatBuffer, this.regionRectangleFloatArray)
+            AllBinary.position(this.glUtil, this.regionRectangleVertexFloatBuffer, Int32(0))
+            AllBinary.glVertexPointer(gl, Int32(3), staticGet_GL_FLOAT(GL10), Int32(0), this.regionRectangleVertexFloatBuffer)
+            AllBinary.glEnableClientState(gl, staticGet_GL_VERTEX_ARRAY(GL10))
+            AllBinary.glEnable(gl, staticGet_GL_TEXTURE_2D(GL10))
+            AllBinary.glBindTexture(gl, staticGet_GL_TEXTURE_2D(GL10), this.openGLESImageProperties.textureID)
+            AllBinary.glEnableClientState(gl, staticGet_GL_TEXTURE_COORD_ARRAY(GL10))
+            AllBinary.put(this.regionTextureVertexFloatBuffer, this.regionTextureRectangleFloatArray)
+            AllBinary.position(this.glUtil, this.regionTextureVertexFloatBuffer, Int32(0))
+            AllBinary.glTexCoordPointer(gl, Int32(2), staticGet_GL_FLOAT(GL10), Int32(0), this.regionTextureVertexFloatBuffer)
+            AllBinary.glDrawArrays(gl, staticGet_GL_TRIANGLE_STRIP(GL10), Int32(0), Int32(4))
+            AllBinary.glDisableClientState(gl, staticGet_GL_VERTEX_ARRAY(GL10))
+            AllBinary.glDisableClientState(gl, staticGet_GL_TEXTURE_COORD_ARRAY(GL10))
+            AllBinary.glDisable(gl, staticGet_GL_TEXTURE_2D(GL10))
+            AllBinary.glPopMatrix(gl)
+        nothing
+end
+        
+
+function draw(this::OpenGLESGL10Image, gl, x, y, z)
+            local width::Int32 = AllBinary.getWidth(this)
+            local height::Int32 = AllBinary.getHeight(this)
+            this.regionRectangleFloatArray[Int32(7) + 1] = Float32(AllBinary.getLastHeight(this.displayInfoSingleton))
+            this.regionRectangleFloatArray[Int32(1) + 1] = this.regionRectangleFloatArray[Int32(7) + 1] - height
+            this.regionRectangleFloatArray[Int32(3) + 1] = Float32(width)
+            this.regionRectangleFloatArray[Int32(4) + 1] = this.regionRectangleFloatArray[Int32(1) + 1]
+            this.regionRectangleFloatArray[Int32(9) + 1] = this.regionRectangleFloatArray[Int32(3) + 1]
+            this.regionRectangleFloatArray[Int32(10) + 1] = this.regionRectangleFloatArray[Int32(7) + 1]
+            this.regionTextureRectangleFloatArray[Int32(0) + 1] = 0.0f0
+            this.regionTextureRectangleFloatArray[Int32(1) + 1] = 1.0f0
+            this.regionTextureRectangleFloatArray[Int32(2) + 1] = 1.0f0
+            this.regionTextureRectangleFloatArray[Int32(3) + 1] = 1.0f0
+            this.regionTextureRectangleFloatArray[Int32(4) + 1] = 0.0f0
+            this.regionTextureRectangleFloatArray[Int32(5) + 1] = 0.0f0
+            this.regionTextureRectangleFloatArray[Int32(6) + 1] = 1.0f0
+            this.regionTextureRectangleFloatArray[Int32(7) + 1] = 0.0f0
+            AllBinary.glPushMatrix(gl)
+            AllBinary.translate(this.openGLESImageTranslate, gl, this, Float32(x), Float32(-y))
+            imageProcessor = this.imageProcessor
+            AllBinary.scale(imageProcessor, gl, this.openGLESImageProperties.scaleX, this.openGLESImageProperties.scaleY)
+            AllBinary.colorMask(imageProcessor, gl, this.openGLESImageProperties.redf, this.openGLESImageProperties.greenf, this.openGLESImageProperties.bluef, this.openGLESImageProperties.alphaf)
+            AllBinary.translate2(this.openGLESImageTranslate, gl, this)
+            AllBinary.put(this.regionRectangleVertexFloatBuffer, this.regionRectangleFloatArray)
+            AllBinary.position(this.glUtil, this.regionRectangleVertexFloatBuffer, Int32(0))
+            AllBinary.glVertexPointer(gl, Int32(3), staticGet_GL_FLOAT(GL10), Int32(0), this.regionRectangleVertexFloatBuffer)
+            AllBinary.glEnableClientState(gl, staticGet_GL_VERTEX_ARRAY(GL10))
+            AllBinary.glEnable(gl, staticGet_GL_TEXTURE_2D(GL10))
+            AllBinary.glBindTexture(gl, staticGet_GL_TEXTURE_2D(GL10), this.openGLESImageProperties.textureID)
+            AllBinary.glEnableClientState(gl, staticGet_GL_TEXTURE_COORD_ARRAY(GL10))
+            AllBinary.rotateUVs(this.glUtil, this.regionTextureRectangleFloatArray, Float32(-this.openGLESImageProperties.angle), 0.5f0, 0.5f0)
+            AllBinary.position(this.glUtil, this.textureVertexFloatBuffer, Int32(0))
+            AllBinary.put(this.textureVertexFloatBuffer, this.regionTextureRectangleFloatArray)
+            AllBinary.position(this.glUtil, this.textureVertexFloatBuffer, Int32(0))
+            AllBinary.glTexCoordPointer(gl, Int32(2), staticGet_GL_FLOAT(GL10), Int32(0), this.textureVertexFloatBuffer)
+            AllBinary.glDrawArrays(gl, staticGet_GL_TRIANGLE_STRIP(GL10), Int32(0), Int32(4))
+            AllBinary.glDisableClientState(gl, staticGet_GL_VERTEX_ARRAY(GL10))
+            AllBinary.glDisableClientState(gl, staticGet_GL_TEXTURE_COORD_ARRAY(GL10))
+            AllBinary.glDisable(gl, staticGet_GL_TEXTURE_2D(GL10))
+            AllBinary.glPopMatrix(gl)
+        nothing
+end =#
+    this.openGLESImageDraw = AllBinary.getInstance(OpenGLESImageDraw)
+    nothing
+end
 
 
-class OpenGLESGL10Image(OpenGLESImage):
+function initOpenGLESGL10Image(this::OpenGLESGL10Image, image, bitmapFactory, textureFactory)
+        initOpenGLESImage(this, image, bitmapFactory, textureFactory)
+        initFieldsOpenGLESGL10Image(this)
+        AllBinary.initVertices(this)
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.opengles.GLUtil import GLUtil
-        self.textureVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
-        self.realOpenGLESImageDraw: OpenGLESImageDraw = (OpenGLESImageDraw()  # Java anonymous class body:
-#         self.glUtil: GLUtil = GLUtil.getInstance()
-#         self.displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-#         self.textureVertexFloatBuffer: FloatBuffer = self.textureVertexFloatBuffer
-#         self.regionTextureRectangleFloatArray: list[float] = [0.0] * (8)
-#         self.regionTextureVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
-#         self.regionRectangleFloatArray: list[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-#         self.regionRectangleVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3).order(ByteOrder.nativeOrder()).asFloatBuffer()
-#         self.openGLESImageProperties: OpenGLESImageProperties = self.openGLESImageProperties
-#         
-# 
-#         def drawRegion(self, gl: GL10, viewHeight: int, x_src: float, y_src: float, width: float, height: float, x: int, y: int, z: int) -> None:
-#             from javax.microedition.khronos.opengles.GL10 import GL10
-#             imageWidth: int = self.getWidth()
-#             imageHeight: int = self.getHeight()
-#             self.regionRectangleFloatArray[7] = float(viewHeight)
-#             self.regionRectangleFloatArray[1] = self.regionRectangleFloatArray[7] - height
-#             self.regionRectangleFloatArray[3] = width
-#             self.regionRectangleFloatArray[4] = self.regionRectangleFloatArray[1]
-#             self.regionRectangleFloatArray[9] = self.regionRectangleFloatArray[3]
-#             self.regionRectangleFloatArray[10] = self.regionRectangleFloatArray[7]
-#             self.regionTextureRectangleFloatArray[0] = x_src / imageWidth
-#             self.regionTextureRectangleFloatArray[1] = (y_src + height) / imageHeight
-#             self.regionTextureRectangleFloatArray[2] = (x_src + width) / imageWidth
-#             self.regionTextureRectangleFloatArray[3] = self.regionTextureRectangleFloatArray[1]
-#             self.regionTextureRectangleFloatArray[4] = self.regionTextureRectangleFloatArray[0]
-#             self.regionTextureRectangleFloatArray[5] = y_src / imageHeight
-#             self.regionTextureRectangleFloatArray[6] = self.regionTextureRectangleFloatArray[2]
-#             self.regionTextureRectangleFloatArray[7] = self.regionTextureRectangleFloatArray[5]
-#             u_center: float = (self.regionTextureRectangleFloatArray[0] + self.regionTextureRectangleFloatArray[2]) / 2.0
-#             v_center: float = (self.regionTextureRectangleFloatArray[5] + self.regionTextureRectangleFloatArray[1]) / 2.0
-#             self.glUtil.rotateUVs(self.regionTextureRectangleFloatArray, float(-self.openGLESImageProperties.angle), u_center, v_center)
-#             gl.glPushMatrix()
-#             imageProcessor: OpenGLESImageProcessor = self.imageProcessor
-#             self.openGLESImageTranslate.translate(gl, self, float(x), float(-y))
-#             imageProcessor.scale(gl, self.openGLESImageProperties.scaleX, self.openGLESImageProperties.scaleY)
-#             imageProcessor.colorMask(gl, self.openGLESImageProperties.redf, self.openGLESImageProperties.greenf, self.openGLESImageProperties.bluef, self.openGLESImageProperties.alphaf)
-#             self.openGLESImageTranslate.translate2(gl, self)
-#             self.regionRectangleVertexFloatBuffer.put(self.regionRectangleFloatArray)
-#             self.glUtil.position(self.regionRectangleVertexFloatBuffer, 0)
-#             gl.glVertexPointer(3, self.GL10.GL_FLOAT, 0, self.regionRectangleVertexFloatBuffer)
-#             gl.glEnableClientState(self.GL10.GL_VERTEX_ARRAY)
-#             gl.glEnable(self.GL10.GL_TEXTURE_2D)
-#             gl.glBindTexture(self.GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
-#             gl.glEnableClientState(self.GL10.GL_TEXTURE_COORD_ARRAY)
-#             self.regionTextureVertexFloatBuffer.put(self.regionTextureRectangleFloatArray)
-#             self.glUtil.position(self.regionTextureVertexFloatBuffer, 0)
-#             gl.glTexCoordPointer(2, self.GL10.GL_FLOAT, 0, self.regionTextureVertexFloatBuffer)
-#             gl.glDrawArrays(self.GL10.GL_TRIANGLE_STRIP, 0, 4)
-#             gl.glDisableClientState(self.GL10.GL_VERTEX_ARRAY)
-#             gl.glDisableClientState(self.GL10.GL_TEXTURE_COORD_ARRAY)
-#             gl.glDisable(self.GL10.GL_TEXTURE_2D)
-#             gl.glPopMatrix()
-#         
-# 
-#         def draw(self, gl: GL10, x: int, y: int, z: int) -> None:
-#             from javax.microedition.khronos.opengles.GL10 import GL10
-#             width: int = self.getWidth()
-#             height: int = self.getHeight()
-#             self.regionRectangleFloatArray[7] = float(self.displayInfoSingleton.getLastHeight())
-#             self.regionRectangleFloatArray[1] = self.regionRectangleFloatArray[7] - height
-#             self.regionRectangleFloatArray[3] = float(width)
-#             self.regionRectangleFloatArray[4] = self.regionRectangleFloatArray[1]
-#             self.regionRectangleFloatArray[9] = self.regionRectangleFloatArray[3]
-#             self.regionRectangleFloatArray[10] = self.regionRectangleFloatArray[7]
-#             self.regionTextureRectangleFloatArray[0] = 0.0
-#             self.regionTextureRectangleFloatArray[1] = 1.0
-#             self.regionTextureRectangleFloatArray[2] = 1.0
-#             self.regionTextureRectangleFloatArray[3] = 1.0
-#             self.regionTextureRectangleFloatArray[4] = 0.0
-#             self.regionTextureRectangleFloatArray[5] = 0.0
-#             self.regionTextureRectangleFloatArray[6] = 1.0
-#             self.regionTextureRectangleFloatArray[7] = 0.0
-#             gl.glPushMatrix()
-#             self.openGLESImageTranslate.translate(gl, self, float(x), float(-y))
-#             imageProcessor: OpenGLESImageProcessor = self.imageProcessor
-#             imageProcessor.scale(gl, self.openGLESImageProperties.scaleX, self.openGLESImageProperties.scaleY)
-#             imageProcessor.colorMask(gl, self.openGLESImageProperties.redf, self.openGLESImageProperties.greenf, self.openGLESImageProperties.bluef, self.openGLESImageProperties.alphaf)
-#             self.openGLESImageTranslate.translate2(gl, self)
-#             self.regionRectangleVertexFloatBuffer.put(self.regionRectangleFloatArray)
-#             self.glUtil.position(self.regionRectangleVertexFloatBuffer, 0)
-#             gl.glVertexPointer(3, self.GL10.GL_FLOAT, 0, self.regionRectangleVertexFloatBuffer)
-#             gl.glEnableClientState(self.GL10.GL_VERTEX_ARRAY)
-#             gl.glEnable(self.GL10.GL_TEXTURE_2D)
-#             gl.glBindTexture(self.GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
-#             gl.glEnableClientState(self.GL10.GL_TEXTURE_COORD_ARRAY)
-#             self.glUtil.rotateUVs(self.regionTextureRectangleFloatArray, float(-self.openGLESImageProperties.angle), 0.5, 0.5)
-#             self.glUtil.position(self.textureVertexFloatBuffer, 0)
-#             self.textureVertexFloatBuffer.put(self.regionTextureRectangleFloatArray)
-#             self.glUtil.position(self.textureVertexFloatBuffer, 0)
-#             gl.glTexCoordPointer(2, self.GL10.GL_FLOAT, 0, self.textureVertexFloatBuffer)
-#             gl.glDrawArrays(self.GL10.GL_TRIANGLE_STRIP, 0, 4)
-#             gl.glDisableClientState(self.GL10.GL_VERTEX_ARRAY)
-#             gl.glDisableClientState(self.GL10.GL_TEXTURE_COORD_ARRAY)
-#             gl.glDisable(self.GL10.GL_TEXTURE_2D)
-#             gl.glPopMatrix()
-)
-        self.openGLESImageDraw: OpenGLESImageDraw = OpenGLESImageDraw.getInstance()
-    
+function newOpenGLESGL10Image(image, bitmapFactory, textureFactory)
+    this = OpenGLESGL10Image()
+    initOpenGLESGL10Image(this, image, bitmapFactory, textureFactory)
+    this
+end
 
-    def __init__(self, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-        from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
-        super().__init__(image, bitmapFactory, textureFactory)
-        self._init_fields()
-        self.initVertices()
-    
 
-    def initVertices(self) -> None:
-        self.textureVertexFloatBuffer.put(0.0)
-        self.textureVertexFloatBuffer.put(1.0)
-        self.textureVertexFloatBuffer.put(1.0)
-        self.textureVertexFloatBuffer.put(1.0)
-        self.textureVertexFloatBuffer.put(0.0)
-        self.textureVertexFloatBuffer.put(0.0)
-        self.textureVertexFloatBuffer.put(1.0)
-        self.textureVertexFloatBuffer.put(0.0)
-        self.textureVertexFloatBuffer.rewind()
-    
+function initVertices(this::OpenGLESGL10Image)
+        AllBinary.put(this.textureVertexFloatBuffer, 0.0f0)
+        AllBinary.put(this.textureVertexFloatBuffer, 1.0f0)
+        AllBinary.put(this.textureVertexFloatBuffer, 1.0f0)
+        AllBinary.put(this.textureVertexFloatBuffer, 1.0f0)
+        AllBinary.put(this.textureVertexFloatBuffer, 0.0f0)
+        AllBinary.put(this.textureVertexFloatBuffer, 0.0f0)
+        AllBinary.put(this.textureVertexFloatBuffer, 1.0f0)
+        AllBinary.put(this.textureVertexFloatBuffer, 0.0f0)
+        AllBinary.rewind(this.textureVertexFloatBuffer)
+        nothing
+end
 
-    def set(self, gl: GL) -> None:
-        from javax.microedition.khronos.opengles.GL import GL
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.graphics.opengles.OpenGLLogUtil import OpenGLLogUtil
-        gl10: GL10 = gl
-        if super().initTexture(gl10):
-            self.textureFactory.load(gl10, self.GL10.GL_TEXTURE_2D, 0, self, 0, True)
-            gl10.glDisable(self.GL10.GL_TEXTURE_2D)
-            self.openGLESImageDraw = self.realOpenGLESImageDraw
-            OpenGLLogUtil.getInstance().logError(gl10, self)
-    
 
-    def drawRegion(self, gl: GL10, viewHeight: int, x_src: float, y_src: float, width: float, height: float, x: int, y: int, z: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        self.openGLESImageDraw.drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
-    
+function set(this::OpenGLESGL10Image, gl)
+        local gl10 = (gl)
+        if AllBinary.initTexture(this, gl10)
+            AllBinary.load(this.textureFactory, gl10, staticGet_GL_TEXTURE_2D(GL10), Int32(0), this, Int32(0), true)
+            AllBinary.glDisable(gl10, staticGet_GL_TEXTURE_2D(GL10))
+            this.openGLESImageDraw = this.realOpenGLESImageDraw
+            AllBinary.logError(AllBinary.getInstance(OpenGLLogUtil), gl10, this)
+        end
+        nothing
+end
 
-    def draw(self, gl: GL10, x: int, y: int, z: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        self.openGLESImageDraw.draw(gl, x, y, z)
-# from java.nio.ByteBuffer import ByteBuffer
-# from java.nio.ByteOrder import ByteOrder
-# from java.nio.FloatBuffer import FloatBuffer
-# from javax.microedition.khronos.opengles.GL import GL
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.opengles.OpenGLLogUtil import OpenGLLogUtil
-# from org.allbinary.opengles.GLUtil import GLUtil
-# from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-# from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
-from org.allbinary.image.opengles.OpenGLESImageDraw import OpenGLESImageDraw
 
+function drawRegion(this::OpenGLESGL10Image, gl, viewHeight, x_src, y_src, width, height, x, y, z)
+        AllBinary.drawRegion(this.openGLESImageDraw, gl, viewHeight, x_src, y_src, width, height, x, y, z)
+        nothing
+end
+
+
+function draw(this::OpenGLESGL10Image, gl, x, y, z)
+        AllBinary.draw(this.openGLESImageDraw, gl, x, y, z)
+        nothing
+end
 

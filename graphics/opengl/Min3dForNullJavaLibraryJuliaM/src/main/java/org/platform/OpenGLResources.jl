@@ -1,57 +1,76 @@
 # Generated Code Do Not Modify
 # package org.platform
 
-from __future__ import annotations
+mutable struct OpenGLResources <: JObject
+    OpenGLResources() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const OpenGLResources_instanceValue = Ref{Any}(nothing)
+const OpenGLResources_instanceSet = Ref(false)
+function staticGet_instance(::Type{OpenGLResources})
+    if !OpenGLResources_instanceSet[]
+        OpenGLResources_instanceSet[] = true
+        OpenGLResources_instanceValue[] = newOpenGLResources()
+    end
+    OpenGLResources_instanceValue[]
+end
+function staticSet_instance(::Type{OpenGLResources}, value)
+    OpenGLResources_instanceSet[] = true
+    OpenGLResources_instanceValue[] = value
+end
 
+function initFieldsOpenGLResources(this::OpenGLResources)
+    nothing
+end
 
-class OpenGLResources:
-    instance: OpenGLResources = None
-    
+function initOpenGLResources(this::OpenGLResources)
+    initFieldsOpenGLResources(this)
+end
 
-    @staticmethod
-    def getInstance() -> OpenGLResources:
-        return OpenGLResources.instance
-    
-
-    def init(self) -> None:
-        pass
-    
-
-    def isExcluded(self, name: str) -> bool:
-        raise RuntimeError()
-    
-
-    def getIdentifier(self, name: str, defType: str, defPackage: str) -> int:
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def openRawResource(self, id: int) -> InputStream:
-        from java.io.InputStream import InputStream
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def openRawResourceFromName(self, resourceName: str) -> InputStream:
-        from java.io.InputStream import InputStream
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def getResourceAsStream(self, resourceName: str) -> InputStream:
-        from java.io.InputStream import InputStream
-        raise RuntimeError()
-    
-
-    def getPackageName(self) -> str:
-        raise RuntimeError()
-# from java.io.InputStream import InputStream
+function newOpenGLResources()
+    this = OpenGLResources()
+    initOpenGLResources(this)
+    this
+end
 
 
-def _OpenGLResources_instance() -> object:
-    return OpenGLResources()
+function getInstance(::Type{OpenGLResources})
+        return staticGet_instance(OpenGLResources)
+end
 
-lazy_static(OpenGLResources, "instance", _OpenGLResources_instance)
+
+function init(this::OpenGLResources)
+        nothing
+        nothing
+end
+
+
+function isExcluded(this::OpenGLResources, name)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getIdentifier(this::OpenGLResources, name, defType, defPackage)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function openRawResource(this::OpenGLResources, id)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function openRawResourceFromName(this::OpenGLResources, resourceName)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getResourceAsStream(this::OpenGLResources, resourceName)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getPackageName(this::OpenGLResources)
+        throw(jNewException("RuntimeException", ""))
+end
 

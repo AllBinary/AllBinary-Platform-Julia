@@ -1,192 +1,237 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+mutable struct NullVehicleLayer <: JObject
+    NullVehicleLayer() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.VehicleLayerInterface import VehicleLayerInterface
+const NullVehicleLayer_NULL_VEHICLE_LAYERValue = Ref{Any}(nothing)
+const NullVehicleLayer_NULL_VEHICLE_LAYERSet = Ref(false)
+function staticGet_NULL_VEHICLE_LAYER(::Type{NullVehicleLayer})
+    if !NullVehicleLayer_NULL_VEHICLE_LAYERSet[]
+        NullVehicleLayer_NULL_VEHICLE_LAYERSet[] = true
+        NullVehicleLayer_NULL_VEHICLE_LAYERValue[] = newNullVehicleLayer()
+    end
+    NullVehicleLayer_NULL_VEHICLE_LAYERValue[]
+end
+function staticSet_NULL_VEHICLE_LAYER(::Type{NullVehicleLayer}, value)
+    NullVehicleLayer_NULL_VEHICLE_LAYERSet[] = true
+    NullVehicleLayer_NULL_VEHICLE_LAYERValue[] = value
+end
 
+function initFieldsNullVehicleLayer(this::NullVehicleLayer)
+    nothing
+end
 
-class NullVehicleLayer(VehicleLayerInterface):
-    NULL_VEHICLE_LAYER: NullVehicleLayer = None
-    
+function initNullVehicleLayer(this::NullVehicleLayer)
+    initFieldsNullVehicleLayer(this)
+end
 
-    def getName(self) -> str:
-        raise RuntimeError()
-    
-
-    def getGroupInterface(self) -> list[Group]:
-        from org.allbinary.game.identification.Group import Group
-        raise RuntimeError()
-    
-
-    def setPosition(self, x: int, y: int, z: int) -> None:
-        raise RuntimeError()
-    
-
-    def getHeight(self) -> int:
-        raise RuntimeError()
-    
-
-    def getWidth(self) -> int:
-        raise RuntimeError()
-    
-
-    def getHalfHeight(self) -> int:
-        raise RuntimeError()
-    
-
-    def getHalfWidth(self) -> int:
-        raise RuntimeError()
-    
-
-    def getXP(self) -> int:
-        raise RuntimeError()
-    
-
-    def getYP(self) -> int:
-        raise RuntimeError()
-    
-
-    def getZP(self) -> int:
-        raise RuntimeError()
-    
-
-    def getX2(self) -> int:
-        raise RuntimeError()
-    
-
-    def getY2(self) -> int:
-        raise RuntimeError()
-    
-
-    def getZ2(self) -> int:
-        raise RuntimeError()
-    
-
-    def isVisible(self) -> bool:
-        raise RuntimeError()
-    
-
-    def moveDXYZ(self, dx: int, dy: int, dz: int) -> None:
-        raise RuntimeError()
-    
-
-    def setVisible(self, visible: bool) -> None:
-        raise RuntimeError()
-    
-
-    def implmentsTickableInterface(self) -> bool:
-        raise RuntimeError()
-    
-
-    def implmentsCollidableInterface(self) -> bool:
-        raise RuntimeError()
-    
-
-    def implmentsGameInputInterface(self) -> bool:
-        raise RuntimeError()
-    
-
-    def implmentsArtificialIntelligenceCompositeInterface(self) -> bool:
-        raise RuntimeError()
-    
-
-    def getType(self) -> int:
-        raise RuntimeError()
-    
-
-    def getVehicleProperties(self) -> VehicleProperties:
-        raise RuntimeError()
-    
-
-    def getGameKeyEventList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
-
-    def getSpeedBasicDecimal(self) -> BasicDecimal:
-        from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-        raise RuntimeError()
-    
-
-    def isReadyForExplosion(self) -> bool:
-        raise RuntimeError()
-    
-
-    def getRotationAnimationInterface(self) -> RotationAnimation:
-        from org.allbinary.animation.RotationAnimation import RotationAnimation
-        raise RuntimeError()
-    
-
-    def setRotationAnimationInterface(self, animationInterface: RotationAnimation) -> None:
-        from org.allbinary.animation.RotationAnimation import RotationAnimation
-        raise RuntimeError()
-    
-
-    def isDestroyed(self) -> bool:
-        raise RuntimeError()
-    
-
-    def isFinish(self) -> bool:
-        raise RuntimeError()
-    
-
-    def getFinalPosition(self) -> int:
-        raise RuntimeError()
-    
-
-    # throws Exception
-    def handleFinish(self) -> None:
-        raise RuntimeError()
-    
-
-    def getGeographicMapCellPositionTracking(self) -> GeographicMapCellPositionTracking:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
-        raise RuntimeError()
-    
-
-    def getGeographicMapCellHistoryArray(self) -> list[GeographicMapCellHistory]:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        raise RuntimeError()
-    
-
-    def setGeographicMapCellHistoryArray(self, geographicMapCellHistory: list[GeographicMapCellHistory]) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        raise RuntimeError()
-    
-
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        pass
-    
-
-    def paintThreed(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        pass
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.animation.RotationAnimation import RotationAnimation
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+function newNullVehicleLayer()
+    this = NullVehicleLayer()
+    initNullVehicleLayer(this)
+    this
+end
 
 
-def _NullVehicleLayer_NULL_VEHICLE_LAYER() -> object:
-    return NullVehicleLayer()
+function getName(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
 
-lazy_static(NullVehicleLayer, "NULL_VEHICLE_LAYER", _NullVehicleLayer_NULL_VEHICLE_LAYER)
+
+function getGroupInterface(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function setPosition(this::NullVehicleLayer, x, y, z)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function getHeight(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getWidth(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getHalfHeight(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getHalfWidth(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getXP(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getYP(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getZP(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getX2(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getY2(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getZ2(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function isVisible(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function moveDXYZ(this::NullVehicleLayer, dx, dy, dz)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function setVisible(this::NullVehicleLayer, visible)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function implmentsTickableInterface(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function implmentsCollidableInterface(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function implmentsGameInputInterface(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function implmentsArtificialIntelligenceCompositeInterface(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getType(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getVehicleProperties(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getGameKeyEventList(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getSpeedBasicDecimal(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function isReadyForExplosion(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getRotationAnimationInterface(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function setRotationAnimationInterface(this::NullVehicleLayer, animationInterface)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function isDestroyed(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function isFinish(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getFinalPosition(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function handleFinish(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function getGeographicMapCellPositionTracking(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getGeographicMapCellHistoryArray(this::NullVehicleLayer)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function setGeographicMapCellHistoryArray(this::NullVehicleLayer, geographicMapCellHistory)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
+
+
+function paint(this::NullVehicleLayer, graphics)
+        nothing
+        nothing
+end
+
+
+function paintThreed(this::NullVehicleLayer, graphics)
+        nothing
+        nothing
+end
 

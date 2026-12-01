@@ -51,7 +51,7 @@ function paint(this::BasicPaintablesCanvas, graphics)
         AllBinary.paint(this.colorFillPaintable, graphics)
         AllBinary.setColor(graphics, this.foregroundColor)
         let
-            local index::Int32 = Int32(Base.length(this.paintableArray)) - Int32(1)
+            local index::Int32 = jArrayLength(this.paintableArray) - Int32(1)
             while index >= Int32(0)
             try
             AllBinary.paint(this.paintableArray[index + 1], graphics)

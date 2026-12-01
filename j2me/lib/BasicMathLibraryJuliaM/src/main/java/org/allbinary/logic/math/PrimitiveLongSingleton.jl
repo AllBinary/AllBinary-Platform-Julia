@@ -69,7 +69,7 @@ end
 
 
 function getNumberFromChar(this::PrimitiveLongSingleton, numberAsChar)
-        local size::Int32 = Int32(Base.length(this.NUMBER_CHAR_ARRAY))
+        local size::Int32 = jArrayLength(this.NUMBER_CHAR_ARRAY)
         let
             local index::Int32 = Int32(0)
             while index < size

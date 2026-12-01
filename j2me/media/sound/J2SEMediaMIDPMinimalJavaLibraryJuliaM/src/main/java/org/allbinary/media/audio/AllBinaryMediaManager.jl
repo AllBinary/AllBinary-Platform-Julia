@@ -1,145 +1,136 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
-
-import threading
-
-
 #J2SEMediaMIDPMinimalJavaLibrary
-class AllBinaryMediaManager:
-    THIS: str = "AllBinaryMediaManagerPC"
-    CREATE_PLAYER: str = "createPlayer"
-    _lock = threading.RLock()
-    
+mutable struct AllBinaryMediaManager <: JObject
+    AllBinaryMediaManager() = new()
+end
 
-    def __init__(self) -> None:
-        pass
-    
+const AllBinaryMediaManager_THISValue = Ref{Any}(nothing)
+const AllBinaryMediaManager_THISSet = Ref(false)
+function staticGet_THIS(::Type{AllBinaryMediaManager})
+    if !AllBinaryMediaManager_THISSet[]
+        AllBinaryMediaManager_THISSet[] = true
+        AllBinaryMediaManager_THISValue[] = "AllBinaryMediaManagerPC"
+    end
+    AllBinaryMediaManager_THISValue[]
+end
+function staticSet_THIS(::Type{AllBinaryMediaManager}, value)
+    AllBinaryMediaManager_THISSet[] = true
+    AllBinaryMediaManager_THISValue[] = value
+end
+const AllBinaryMediaManager_CREATE_PLAYERValue = Ref{Any}(nothing)
+const AllBinaryMediaManager_CREATE_PLAYERSet = Ref(false)
+function staticGet_CREATE_PLAYER(::Type{AllBinaryMediaManager})
+    if !AllBinaryMediaManager_CREATE_PLAYERSet[]
+        AllBinaryMediaManager_CREATE_PLAYERSet[] = true
+        AllBinaryMediaManager_CREATE_PLAYERValue[] = "createPlayer"
+    end
+    AllBinaryMediaManager_CREATE_PLAYERValue[]
+end
+function staticSet_CREATE_PLAYER(::Type{AllBinaryMediaManager}, value)
+    AllBinaryMediaManager_CREATE_PLAYERSet[] = true
+    AllBinaryMediaManager_CREATE_PLAYERValue[] = value
+end
 
-    @staticmethod
-    def isMuted() -> bool:
-        return False
-    
+function initFieldsAllBinaryMediaManager(this::AllBinaryMediaManager)
+    nothing
+end
 
-    @staticmethod
-    def setMuted(aMuted: bool) -> None:
-        pass
-    
 
-    @staticmethod
-    def update() -> bool:
-        return True
-    
+function initAllBinaryMediaManager(this::AllBinaryMediaManager)
+        initFieldsAllBinaryMediaManager(this)
+        nothing
+        nothing
+end
 
-    # throws Exception
-    @staticmethod
-    def init(soundsFactoryInterface: SoundsFactoryInterface) -> None:
-        from org.allbinary.media.audio.Sounds import Sounds
-        from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        logUtil: LogUtil = LogUtil.getInstance()
-        commonString: CommonStrings = CommonStrings.getInstance()
-        logUtil.putF(commonString.START, AllBinaryMediaManager.THIS, commonString.INIT)
-        ProgressCanvasFactory.getInstance().addNormalPortion(50, "Media Manager")
-        Sounds(soundsFactoryInterface).init()
-    
+function newAllBinaryMediaManager()
+    this = AllBinaryMediaManager()
+    initAllBinaryMediaManager(this)
+    this
+end
 
-    # throws Exception
-    @staticmethod
-    def shutdown(soundsFactoryInterface: SoundsFactoryInterface) -> None:
-        from org.allbinary.media.audio.Sounds import Sounds
-        from org.allbinary.media.audio.Sounds import Sounds
-        from org.allbinary.TsUtil import TsUtil
-        Sounds(soundsFactoryInterface).stopAll()
-        Sounds(soundsFactoryInterface).closeAll()
-        TsUtil.getInstance().gc()
-    
 
-    # throws Exception
-    @staticmethod
-    def createPlayer(resource: str) -> Player:
-        from org.allbinary.media.audio.NoPlayer import NoPlayer
-        from org.allbinary.media.audio.PCClipWavPlayer import PCClipWavPlayer
-        from org.allbinary.media.audio.NoPlayer import NoPlayer
-        from java.io.InputStream import InputStream
-        from javax.microedition.media.Manager import Manager
-        from javax.microedition.media.Player import Player
-        from org.allbinary.audio.AudioContentTypeDataFactory import AudioContentTypeDataFactory
-        from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-        from org.allbinary.logic.NullUtil import NullUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        if resource.startswith(Manager.TONE_DEVICE_LOCATOR):
-            return AllBinaryMediaManager.createPlayerFromInputStream(ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance().MIME_AUDIO_TONE.getName())
-        elif Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
-            try:
-                inputStream: InputStream = ResourceUtil.getInstance().getResourceAsStream(resource)
-                bufferedInputStream: BufferedInputStream = BufferedInputStream(inputStream)
-                return PCClipWavPlayer(bufferedInputStream)
-            except Exception as e:
-                logUtil: LogUtil = LogUtil.getInstance()
-                commonString: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonString.EXCEPTION, AllBinaryMediaManager.THIS, AllBinaryMediaManager.CREATE_PLAYER, e)
-                return NoPlayer.NO_PLAYER
-        else:
-            return NoPlayer.NO_PLAYER
-    
+function isMuted(::Type{AllBinaryMediaManager})
+        return false
+end
 
-    # throws IOException, MediaException
-    @staticmethod
-    def createPlayerFromInputStream(stream: InputStream, type_: str) -> Player:
-        from java.io.InputStream import InputStream
-        from javax.microedition.media.MediaException import MediaException
-        from javax.microedition.media.Player import Player
-        raise MediaException("No Impl")
-    
 
-    # throws MediaException
-    @staticmethod
-    def playTone(frequency: int, time: int, volume: int) -> None:
-        with AllBinaryMediaManager._lock:
-            return AllBinaryMediaManager._playTone_unlocked(frequency, time, volume)
+function setMuted(::Type{AllBinaryMediaManager}, aMuted)
+        nothing
+        nothing
+end
 
-    @staticmethod
-    def _playTone_unlocked(frequency: int, time: int, volume: int) -> None:
-        from javax.microedition.media.MediaException import MediaException
-        raise MediaException("No Impl")
-    
 
-    @staticmethod
-    def isInitialized() -> bool:
-        return True
-# from java.io.BufferedInputStream import BufferedInputStream
-# from java.io.ByteArrayInputStream import ByteArrayInputStream
-# from java.io.IOException import IOException
-# from java.io.InputStream import InputStream
-# from javax.microedition.media.Manager import Manager
-# from javax.microedition.media.MediaException import MediaException
-# from javax.microedition.media.Player import Player
-# from org.allbinary.TsUtil import TsUtil
-# from org.allbinary.audio.AudioContentTypeDataFactory import AudioContentTypeDataFactory
-# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-# from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+function update(::Type{AllBinaryMediaManager})
+        return true
+end
 
+
+function init(::Type{AllBinaryMediaManager}, soundsFactoryInterface)
+        local logUtil = AllBinary.getInstance(LogUtil)
+        local commonString = AllBinary.getInstance(CommonStrings)
+        AllBinary.putF(logUtil, commonString.START, staticGet_THIS(AllBinaryMediaManager), commonString.INIT)
+        AllBinary.addNormalPortion(AllBinary.getInstance(ProgressCanvasFactory), Int32(50), "Media Manager")
+        AllBinary.init(newSounds(soundsFactoryInterface))
+        nothing
+end
+
+
+function shutdown(::Type{AllBinaryMediaManager}, soundsFactoryInterface)
+        AllBinary.stopAll(newSounds(soundsFactoryInterface))
+        AllBinary.closeAll(newSounds(soundsFactoryInterface))
+        AllBinary.gc(AllBinary.getInstance(TsUtil))
+        nothing
+end
+
+
+function createPlayer(::Type{AllBinaryMediaManager}, resource)
+        if jStartsWith(resource, staticGet_TONE_DEVICE_LOCATOR(Manager))
+            return AllBinary.createPlayerFromInputStream(AllBinaryMediaManager, newByteArrayInputStream(AllBinary.getInstance(NullUtil).NULL_BYTE_ARRAY), AllBinary.getName(AllBinary.getInstance(AudioContentTypeDataFactory).MIME_AUDIO_TONE))
+        elseif AllBinary.isFeature(AllBinary.getInstance(Features), AllBinary.getInstance(GameFeatureFactory).SOUND)
+            try
+                local inputStream = AllBinary.getResourceAsStream(AllBinary.getInstance(ResourceUtil), resource)
+                local bufferedInputStream = newBufferedInputStream(inputStream)
+                return newPCClipWavPlayer(bufferedInputStream)
+            catch e
+                local logUtil = AllBinary.getInstance(LogUtil)
+                local commonString = AllBinary.getInstance(CommonStrings)
+                AllBinary.put(logUtil, commonString.EXCEPTION, staticGet_THIS(AllBinaryMediaManager), staticGet_CREATE_PLAYER(AllBinaryMediaManager), e)
+                return staticGet_NO_PLAYER(NoPlayer)
+            end
+        else
+            return staticGet_NO_PLAYER(NoPlayer)
+        end
+end
+
+
+function createPlayerFromInputStream(::Type{AllBinaryMediaManager}, stream, type_)
+        throw(newMediaException("No Impl"))
+end
+
+
+function playTone(::Type{AllBinaryMediaManager}, frequency, time, volume)
+        throw(newMediaException("No Impl"))
+        nothing
+end
+
+
+function isInitialized(::Type{AllBinaryMediaManager})
+        return true
+end
 

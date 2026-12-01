@@ -77,8 +77,8 @@ end
 
 
 function getInstance(this::AllBinaryArrayImageRotationAnimationFactory, instanceId)
-        local scaledImageArray = jNewArray(Any, Int32(Base.length(this.imageArray)), nothing)
-        local size::Int32 = Int32(Base.length(scaledImageArray))
+        local scaledImageArray = jNewArray(Any, jArrayLength(this.imageArray), nothing)
+        local size::Int32 = jArrayLength(scaledImageArray)
         local image = AllBinary.getImage(this)
         let
             local index::Int32 = Int32(0)

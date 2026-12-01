@@ -1,42 +1,70 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.behavior.topview.placement
 
-from __future__ import annotations
+# extends TileMapPlacementVisitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct AllAnimationsEverywhereTileMapPlacementVisitor <: JObject
+    AllAnimationsEverywhereTileMapPlacementVisitor() = new()
+end
 
-from org.allbinary.game.behavior.topview.placement.TileMapPlacementVisitor import TileMapPlacementVisitor
+
+function initFieldsAllAnimationsEverywhereTileMapPlacementVisitor(this::AllAnimationsEverywhereTileMapPlacementVisitor)
+    nothing
+end
+
+function initAllAnimationsEverywhereTileMapPlacementVisitor(this::AllAnimationsEverywhereTileMapPlacementVisitor)
+    initTileMapPlacementVisitor(this)
+    initFieldsAllAnimationsEverywhereTileMapPlacementVisitor(this)
+end
+
+function newAllAnimationsEverywhereTileMapPlacementVisitor()
+    this = AllAnimationsEverywhereTileMapPlacementVisitor()
+    initAllAnimationsEverywhereTileMapPlacementVisitor(this)
+    this
+end
 
 
-class AllAnimationsEverywhereTileMapPlacementVisitor(TileMapPlacementVisitor):
-
-    def __init__(self) -> None:
-        super().__init__()
-    
-
-    def visit(self, lastMap: TiledMap, mapData: list[list[int]]) -> None:
-        from org.mapeditor.core.TiledMap import TiledMap
-        size: int = len(mapData)
-        size2: int = len(mapData[0]) - 7
-        for index in range(0, size):
-            for index2 in range(0, size2, 7):
-                mapData[index][index2] = 1
-                mapData[index][index2 + 1] = 17
-                mapData[index][index2 + 2] = 33
-                mapData[index][index2 + 3] = 49
-                mapData[index][index2 + 4] = 65
-                mapData[index][index2 + 5] = 81
-                mapData[index][index2 + 6] = 97
-# from org.mapeditor.core.TiledMap import TiledMap
-
+function visit(this::AllAnimationsEverywhereTileMapPlacementVisitor, lastMap, mapData)
+        local size::Int32 = jArrayLength(mapData)
+        local size2::Int32 = jArrayLength(mapData[Int32(0) + 1]) - Int32(7)
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            let
+                local index2::Int32 = Int32(0)
+                while index2 < size2
+                try
+                mapData[index + 1][index2 + 1] = Int32(1)
+                mapData[index + 1][index2 + Int32(1) + 1] = Int32(17)
+                mapData[index + 1][index2 + Int32(2) + 1] = Int32(33)
+                mapData[index + 1][index2 + Int32(3) + 1] = Int32(49)
+                mapData[index + 1][index2 + Int32(4) + 1] = Int32(65)
+                mapData[index + 1][index2 + Int32(5) + 1] = Int32(81)
+                mapData[index + 1][index2 + Int32(6) + 1] = Int32(97)
+                finally
+                    index2 += Int32(7)
+                end
+                end
+            end
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        nothing
+end
 

@@ -63,7 +63,7 @@ end
 
 
 function log(this::AllBinaryLayerManager)
-        local size::Int32 = Int32(Base.length(this.basicLayerProcessorArray))
+        local size::Int32 = jArrayLength(this.basicLayerProcessorArray)
         let
             local index::Int32 = Int32(0)
             while index < size
@@ -101,7 +101,7 @@ function appendProcessors(this::AllBinaryLayerManager, layerInterface)
         AllBinary.fireEvent(this.layerManagerEventHandler, this.createLayerManagerEvent)
         local layerProcessorInterface = nothing
         let
-            local index::Int32 = Int32(Base.length(this.basicLayerProcessorArray))
+            local index::Int32 = jArrayLength(this.basicLayerProcessorArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             layerProcessorInterface = this.basicLayerProcessorArray[index + 1]
@@ -121,7 +121,7 @@ function remove(this::AllBinaryLayerManager, layerInterface)
         AllBinary.fireDeleteEvent(this.layerManagerEventHandler, this.deleteLayerManagerEvent)
         local layerProcessorInterface = nothing
         let
-            local index::Int32 = Int32(Base.length(this.basicLayerProcessorArray))
+            local index::Int32 = jArrayLength(this.basicLayerProcessorArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             layerProcessorInterface = this.basicLayerProcessorArray[index + 1]
@@ -137,7 +137,7 @@ end
 
 function process(this::AllBinaryLayerManager)
         local layerProcessorInterface = nothing
-        local size::Int32 = Int32(Base.length(this.basicLayerProcessorArray))
+        local size::Int32 = jArrayLength(this.basicLayerProcessorArray)
         let
             local index::Int32 = Int32(0)
             while index < size
@@ -155,7 +155,7 @@ end
 
 function cleanup(this::AllBinaryLayerManager)
         local layerProcessorInterface = nothing
-        local size::Int32 = Int32(Base.length(this.basicLayerProcessorArray))
+        local size::Int32 = jArrayLength(this.basicLayerProcessorArray)
         let
             local index::Int32 = Int32(0)
             while index < size

@@ -40,7 +40,7 @@ end
 
 function processAI(this::ComboSequenceAI, allBinaryLayerManager)
         local artificialIntelligenceInterfaceArray = AllBinary.getArtificialIntelligenceInterface(this)
-        local size::Int32 = Int32(Base.length(artificialIntelligenceInterfaceArray))
+        local size::Int32 = jArrayLength(artificialIntelligenceInterfaceArray)
         let
             local index::Int32 = Int32(0)
             while index < size

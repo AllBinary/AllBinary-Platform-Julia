@@ -1,86 +1,113 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.rts.technology
 
-from __future__ import annotations
+mutable struct ReloadTechnology <: JObject
+    level::Int32
+    maxLevel::Int32
+    ReloadTechnology() = new()
+end
 
-from org.allbinary.game.layer.RTSInterface import RTSInterface
 
-
-class ReloadTechnology(RTSInterface):
-
-    def _init_fields(self) -> None:
-        self.level: int = 0
-        self.maxLevel: int = None
+function initFieldsReloadTechnology(this::ReloadTechnology)
+    this.level = Int32(0)
+    this.maxLevel = Int32(0)
+    this.level = Int32(0)
     
+    nothing
+end
 
-    def __init__(self, maxLevel: int) -> None:
-        self._init_fields()
-        self.maxLevel = maxLevel
-    
 
-    def isCompleted(self) -> bool:
-        return False
-    
+function initReloadTechnology(this::ReloadTechnology, maxLevel)
+        initFieldsReloadTechnology(this)
+        this.maxLevel = maxLevel
+        nothing
+end
 
-    def getPercentComplete(self) -> int:
-        return 0
-    
+function newReloadTechnology(maxLevel)
+    this = ReloadTechnology()
+    initReloadTechnology(this, maxLevel)
+    this
+end
 
-    def getLevel(self) -> int:
-        return self.level
-    
 
-    def getMaxLevel(self) -> int:
-        return self.maxLevel
-    
+function isCompleted(this::ReloadTechnology)
+        return false
+end
 
-    def getCost(self) -> int:
-        return 0
-    
 
-    def downgrade(self) -> None:
-        pass
-    
+function getPercentComplete(this::ReloadTechnology)
+        return Int32(0)
+end
 
-    def getDowngradeCost(self) -> int:
-        return 0
-    
 
-    def isDowngradeable(self) -> bool:
-        return False
-    
+function getLevel(this::ReloadTechnology)
+        return this.level
+end
 
-    def getUpgradeCost(self) -> int:
-        return (self.getLevel() * self.getLevel()) * 1000
-    
 
-    def isUpgradeable(self) -> bool:
-        if self.getLevel() < self.getMaxLevel():
-            return True
-        else:
-            return False
-    
+function getMaxLevel(this::ReloadTechnology)
+        return this.maxLevel
+end
 
-    def upgrade(self) -> None:
-        from org.allbinary.game.rts.technology.UnitTechnologySingletonFactory import UnitTechnologySingletonFactory
-        self.level += 1
-        unitTechnologySingletonFactory: UnitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
-        unitTechnologySingletonFactory.setReload(unitTechnologySingletonFactory.getReload() + (self.getLevel() * 10))
-    
 
-    def isSelfUpgradeable(self) -> bool:
-        return False
+function getCost(this::ReloadTechnology)
+        return Int32(0)
+end
 
+
+function downgrade(this::ReloadTechnology)
+        nothing
+        nothing
+end
+
+
+function getDowngradeCost(this::ReloadTechnology)
+        return Int32(0)
+end
+
+
+function isDowngradeable(this::ReloadTechnology)
+        return false
+end
+
+
+function getUpgradeCost(this::ReloadTechnology)
+        return (AllBinary.getLevel(this) * AllBinary.getLevel(this)) * Int32(1000)
+end
+
+
+function isUpgradeable(this::ReloadTechnology)
+        if AllBinary.getLevel(this) < AllBinary.getMaxLevel(this)
+            return true
+        else
+            return false
+        end
+end
+
+
+function upgrade(this::ReloadTechnology)
+        this.level += Int32(1)
+        local unitTechnologySingletonFactory = AllBinary.getInstance(UnitTechnologySingletonFactory)
+        AllBinary.setReload(unitTechnologySingletonFactory, AllBinary.getReload(unitTechnologySingletonFactory) + (AllBinary.getLevel(this) * Int32(10)))
+        nothing
+end
+
+
+function isSelfUpgradeable(this::ReloadTechnology)
+        return false
+end
 

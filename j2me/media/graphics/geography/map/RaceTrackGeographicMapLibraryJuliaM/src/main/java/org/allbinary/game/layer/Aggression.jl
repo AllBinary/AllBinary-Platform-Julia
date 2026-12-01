@@ -1,60 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+mutable struct Aggression <: JObject
+    ram::Any
+    projectile::Any
+    drops::Any
+    Aggression() = new()
+end
 
 
+function initFieldsAggression(this::Aggression)
+    this.ram = nothing
+    this.projectile = nothing
+    this.drops = nothing
+    this.ram = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0))
+    this.projectile = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0))
+    this.drops = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0))
+    nothing
+end
 
-class Aggression:
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        self.ram: int = SmallIntegerSingletonFactory.getInstance().getAt(0)
-        self.projectile: int = SmallIntegerSingletonFactory.getInstance().getAt(0)
-        self.drops: int = SmallIntegerSingletonFactory.getInstance().getAt(0)
-    
+function initAggression(this::Aggression, ram, projectile, drops)
+        initFieldsAggression(this)
+        AllBinary.setRam(this, ram)
+        AllBinary.setProjectile(this, projectile)
+        AllBinary.setDrops(this, drops)
+        nothing
+end
 
-    def __init__(self, ram: int, projectile: int, drops: int) -> None:
-        self._init_fields()
-        self.setRam(ram)
-        self.setProjectile(projectile)
-        self.setDrops(drops)
-    
+function newAggression(ram, projectile, drops)
+    this = Aggression()
+    initAggression(this, ram, projectile, drops)
+    this
+end
 
-    def getRam(self) -> int:
-        return self.ram
-    
 
-    def setRam(self, ram: int) -> None:
-        self.ram = ram
-    
+function getRam(this::Aggression)
+        return this.ram
+end
 
-    def getProjectile(self) -> int:
-        return self.projectile
-    
 
-    def setProjectile(self, projectile: int) -> None:
-        self.projectile = projectile
-    
+function setRam(this::Aggression, ram)
+        this.ram = ram
+        nothing
+end
 
-    def getDrops(self) -> int:
-        return self.drops
-    
 
-    def setDrops(self, drops: int) -> None:
-        self.drops = drops
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
+function getProjectile(this::Aggression)
+        return this.projectile
+end
 
+
+function setProjectile(this::Aggression, projectile)
+        this.projectile = projectile
+        nothing
+end
+
+
+function getDrops(this::Aggression)
+        return this.drops
+end
+
+
+function setDrops(this::Aggression, drops)
+        this.drops = drops
+        nothing
+end
 

@@ -1,56 +1,65 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.unit
 
-from __future__ import annotations
+mutable struct DecalAnimationInterfaceFactory <: JObject
+    DecalAnimationInterfaceFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const DecalAnimationInterfaceFactory_instanceValue = Ref{Any}(nothing)
+const DecalAnimationInterfaceFactory_instanceSet = Ref(false)
+function staticGet_instance(::Type{DecalAnimationInterfaceFactory})
+    if !DecalAnimationInterfaceFactory_instanceSet[]
+        DecalAnimationInterfaceFactory_instanceSet[] = true
+        DecalAnimationInterfaceFactory_instanceValue[] = newDecalAnimationInterfaceFactory()
+    end
+    DecalAnimationInterfaceFactory_instanceValue[]
+end
+function staticSet_instance(::Type{DecalAnimationInterfaceFactory}, value)
+    DecalAnimationInterfaceFactory_instanceSet[] = true
+    DecalAnimationInterfaceFactory_instanceValue[] = value
+end
+
+function initFieldsDecalAnimationInterfaceFactory(this::DecalAnimationInterfaceFactory)
+    nothing
+end
+
+function initDecalAnimationInterfaceFactory(this::DecalAnimationInterfaceFactory)
+    initFieldsDecalAnimationInterfaceFactory(this)
+end
+
+function newDecalAnimationInterfaceFactory()
+    this = DecalAnimationInterfaceFactory()
+    initDecalAnimationInterfaceFactory(this)
+    this
+end
 
 
-class DecalAnimationInterfaceFactory:
-    instance: DecalAnimationInterfaceFactory = None
-    
+function getInstance(::Type{DecalAnimationInterfaceFactory})
+        return staticGet_instance(DecalAnimationInterfaceFactory)
+end
 
-    @staticmethod
-    def getInstance() -> DecalAnimationInterfaceFactory:
-        return DecalAnimationInterfaceFactory.instance
-    
 
-    # throws Exception
-    def getAnimationFactory(self, basicGameResources: BasicGameResources, basicColor: BasicColor) -> AnimationInterfaceFactoryInterface:
-        from org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
-        from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-        from org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory import FeaturedAnimationInterfaceFactoryInterfaceFactory
-        from org.allbinary.animation.NullRotationAnimationFactory import NullRotationAnimationFactory
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = None
-        if basicColor == BasicColorFactory.getInstance().RED:
-            animationInterfaceFactoryInterface = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(basicGameResources.RESOURCE)
-        else:
-            animationInterfaceFactoryInterface = NullRotationAnimationFactory.getFactoryInstance()
+function getAnimationFactory(this::DecalAnimationInterfaceFactory, basicGameResources, basicColor)
+        local animationInterfaceFactoryInterface = nothing
+        if basicColor === AllBinary.getInstance(BasicColorFactory).RED
+            animationInterfaceFactoryInterface = AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), basicGameResources.RESOURCE)
+        else
+            animationInterfaceFactoryInterface = AllBinary.getFactoryInstance(NullRotationAnimationFactory)
+        end
         return animationInterfaceFactoryInterface
-# from org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
-# from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-# from org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory import FeaturedAnimationInterfaceFactoryInterfaceFactory
-# from org.allbinary.animation.NullRotationAnimationFactory import NullRotationAnimationFactory
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-
-
-def _DecalAnimationInterfaceFactory_instance() -> object:
-    return DecalAnimationInterfaceFactory()
-
-lazy_static(DecalAnimationInterfaceFactory, "instance", _DecalAnimationInterfaceFactory_instance)
+end
 

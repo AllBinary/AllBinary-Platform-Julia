@@ -1,73 +1,95 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.hud
 
-from __future__ import annotations
+mutable struct LapInfo <: JObject
+    numberOfLaps::Int32
+    totalLaps::Int32
+    LapInfo() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const LapInfo_NULL_LAP_INFOValue = Ref{Any}(nothing)
+const LapInfo_NULL_LAP_INFOSet = Ref(false)
+function staticGet_NULL_LAP_INFO(::Type{LapInfo})
+    if !LapInfo_NULL_LAP_INFOSet[]
+        LapInfo_NULL_LAP_INFOSet[] = true
+        LapInfo_NULL_LAP_INFOValue[] = newLapInfo(-Int32(1))
+    end
+    LapInfo_NULL_LAP_INFOValue[]
+end
+function staticSet_NULL_LAP_INFO(::Type{LapInfo}, value)
+    LapInfo_NULL_LAP_INFOSet[] = true
+    LapInfo_NULL_LAP_INFOValue[] = value
+end
 
-
-class LapInfo:
-    NULL_LAP_INFO: LapInfo = None
-
-    def _init_fields(self) -> None:
-        self.numberOfLaps: int = None
-        self.totalLaps: int = None
+function initFieldsLapInfo(this::LapInfo)
+    this.numberOfLaps = Int32(0)
+    this.totalLaps = Int32(0)
     
-
-    def __init__(self, totalLaps: int) -> None:
-        self._init_fields()
-        self.totalLaps = totalLaps
-        self.numberOfLaps = 1
     
-
-    def add(self) -> None:
-        self.numberOfLaps += 1
-    
-
-    def getCurrentLap(self) -> int:
-        return self.numberOfLaps
-    
-
-    def getTotalLaps(self) -> int:
-        return self.totalLaps
-    
-
-    def isDone(self) -> bool:
-        if self.numberOfLaps >= self.totalLaps:
-            return True
-        return False
-    
-
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append("isDone: ")
-        stringBuffer.appendboolean(self.isDone())
-        stringBuffer.append(" CurrentLap: ")
-        stringBuffer.appendint(self.getCurrentLap())
-        stringBuffer.append(" Total Laps: ")
-        stringBuffer.appendint(self.getTotalLaps())
-        return str(stringBuffer)
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.string.StringMaker import StringMaker
+    nothing
+end
 
 
-def _LapInfo_NULL_LAP_INFO() -> object:
-    return LapInfo(-1)
+function initLapInfo(this::LapInfo, totalLaps)
+        initFieldsLapInfo(this)
+        this.totalLaps = totalLaps
+        this.numberOfLaps = Int32(1)
+        nothing
+end
 
-lazy_static(LapInfo, "NULL_LAP_INFO", _LapInfo_NULL_LAP_INFO)
+function newLapInfo(totalLaps)
+    this = LapInfo()
+    initLapInfo(this, totalLaps)
+    this
+end
+
+
+function add(this::LapInfo)
+        this.numberOfLaps += Int32(1)
+        nothing
+end
+
+
+function getCurrentLap(this::LapInfo)
+        return this.numberOfLaps
+end
+
+
+function getTotalLaps(this::LapInfo)
+        return this.totalLaps
+end
+
+
+function isDone(this::LapInfo)
+        if this.numberOfLaps >= this.totalLaps
+            return true
+        end
+        return false
+end
+
+
+function toString(this::LapInfo)
+        local stringBuffer = newStringMaker()
+        AllBinary.append(stringBuffer, "isDone: ")
+        AllBinary.appendboolean(stringBuffer, AllBinary.isDone(this))
+        AllBinary.append(stringBuffer, " CurrentLap: ")
+        AllBinary.appendint(stringBuffer, AllBinary.getCurrentLap(this))
+        AllBinary.append(stringBuffer, " Total Laps: ")
+        AllBinary.appendint(stringBuffer, AllBinary.getTotalLaps(this))
+        return AllBinary.toString(stringBuffer)
+end
 

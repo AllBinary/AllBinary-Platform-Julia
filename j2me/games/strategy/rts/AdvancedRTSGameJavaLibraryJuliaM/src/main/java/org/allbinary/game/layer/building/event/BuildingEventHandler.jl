@@ -1,51 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.building.event
 
-from __future__ import annotations
+# extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct BuildingEventHandler <: JObject
+    BuildingEventHandler() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
+const BuildingEventHandler_eventHandlerValue = Ref{Any}(nothing)
+const BuildingEventHandler_eventHandlerSet = Ref(false)
+function staticGet_eventHandler(::Type{BuildingEventHandler})
+    if !BuildingEventHandler_eventHandlerSet[]
+        BuildingEventHandler_eventHandlerSet[] = true
+        BuildingEventHandler_eventHandlerValue[] = newBuildingEventHandler()
+    end
+    BuildingEventHandler_eventHandlerValue[]
+end
+function staticSet_eventHandler(::Type{BuildingEventHandler}, value)
+    BuildingEventHandler_eventHandlerSet[] = true
+    BuildingEventHandler_eventHandlerValue[] = value
+end
 
-
-class BuildingEventHandler(BasicEventHandler):
-    eventHandler: BuildingEventHandler = None
-    
-
-    def __init__(self) -> None:
-        super().__init__()
-    
-
-    @staticmethod
-    def getInstance() -> BuildingEventHandler:
-        return BuildingEventHandler.eventHandler
-    
-
-    # throws Exception
-    def process(self, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) -> None:
-        from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-        buildingEventListenerInterface: BuildingEventListenerInterface = (eventListenerInterface)
-        buildingEventListenerInterface.onBuildingEvent(eventObject)
-# from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+function initFieldsBuildingEventHandler(this::BuildingEventHandler)
+    nothing
+end
 
 
-def _BuildingEventHandler_eventHandler() -> object:
-    return BuildingEventHandler()
+function initBuildingEventHandler(this::BuildingEventHandler)
+        initBasicEventHandler(this)
+        initFieldsBuildingEventHandler(this)
+        nothing
+        nothing
+end
 
-lazy_static(BuildingEventHandler, "eventHandler", _BuildingEventHandler_eventHandler)
+function newBuildingEventHandler()
+    this = BuildingEventHandler()
+    initBuildingEventHandler(this)
+    this
+end
+
+
+function getInstance(::Type{BuildingEventHandler})
+        return staticGet_eventHandler(BuildingEventHandler)
+end
+
+
+function process(this::BuildingEventHandler, eventObject, eventListenerInterface)
+        local buildingEventListenerInterface = ((eventListenerInterface))
+        AllBinary.onBuildingEvent(buildingEventListenerInterface, (eventObject))
+        nothing
+end
 

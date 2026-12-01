@@ -1,67 +1,90 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+mutable struct GeographicMapCellTypeFactory <: JObject
+    logUtil::Any
+    geographicMapCellTypeArray::Any
+    GeographicMapCellTypeFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const GeographicMapCellTypeFactory_instanceValue = Ref{Any}(nothing)
+const GeographicMapCellTypeFactory_instanceSet = Ref(false)
+function staticGet_instance(::Type{GeographicMapCellTypeFactory})
+    if !GeographicMapCellTypeFactory_instanceSet[]
+        GeographicMapCellTypeFactory_instanceSet[] = true
+        GeographicMapCellTypeFactory_instanceValue[] = newGeographicMapCellTypeFactory()
+    end
+    GeographicMapCellTypeFactory_instanceValue[]
+end
+function staticSet_instance(::Type{GeographicMapCellTypeFactory}, value)
+    GeographicMapCellTypeFactory_instanceSet[] = true
+    GeographicMapCellTypeFactory_instanceValue[] = value
+end
 
+function initFieldsGeographicMapCellTypeFactory(this::GeographicMapCellTypeFactory)
+    this.logUtil = nothing
+    this.geographicMapCellTypeArray = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.geographicMapCellTypeArray = jNewArray(Any, Int32(512), nothing)
+    nothing
+end
 
-class GeographicMapCellTypeFactory:
-    instance: GeographicMapCellTypeFactory = None
+function initGeographicMapCellTypeFactory(this::GeographicMapCellTypeFactory)
+    initFieldsGeographicMapCellTypeFactory(this)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.geographicMapCellTypeArray: list[GeographicMapCellType] = [None] * (512)
-
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> GeographicMapCellTypeFactory:
-        return GeographicMapCellTypeFactory.instance
-    
-
-    def get(self, type_: int) -> GeographicMapCellType:
-        return self.geographicMapCellTypeArray[type_]
-    
-
-    def getGeographicMapCellTypeArray(self) -> list[GeographicMapCellType]:
-        return self.geographicMapCellTypeArray
-    
-
-    def getStartType(self) -> int:
-        raise RuntimeError()
-    
-
-    def getEndType(self) -> int:
-        raise RuntimeError()
-    
-
-    def getEmptyType(self) -> int:
-        raise RuntimeError()
-    
-
-    def isPath(self, cellType: GeographicMapCellType) -> bool:
-        raise RuntimeError()
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+function newGeographicMapCellTypeFactory()
+    this = GeographicMapCellTypeFactory()
+    initGeographicMapCellTypeFactory(this)
+    this
+end
 
 
-def _GeographicMapCellTypeFactory_instance() -> object:
-    return GeographicMapCellTypeFactory()
+function getInstance(::Type{GeographicMapCellTypeFactory})
+        return staticGet_instance(GeographicMapCellTypeFactory)
+end
 
-lazy_static(GeographicMapCellTypeFactory, "instance", _GeographicMapCellTypeFactory_instance)
+
+function get(this::GeographicMapCellTypeFactory, type_)
+        return this.geographicMapCellTypeArray[type_ + 1]
+end
+
+
+function getGeographicMapCellTypeArray(this::GeographicMapCellTypeFactory)
+        return this.geographicMapCellTypeArray
+end
+
+
+function getStartType(this::GeographicMapCellTypeFactory)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getEndType(this::GeographicMapCellTypeFactory)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function getEmptyType(this::GeographicMapCellTypeFactory)
+        throw(jNewException("RuntimeException", ""))
+end
+
+
+function isPath(this::GeographicMapCellTypeFactory, cellType)
+        throw(jNewException("RuntimeException", ""))
+end
 

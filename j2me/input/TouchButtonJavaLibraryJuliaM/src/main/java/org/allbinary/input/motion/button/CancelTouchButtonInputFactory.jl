@@ -53,7 +53,7 @@ function initCancelTouchButtonInputFactory(this::CancelTouchButtonInputFactory)
         initFieldsCancelTouchButtonInputFactory(this)
         local basicTouchInputFactory = AllBinary.getInstance(BasicTouchInputFactory)
         let
-            local index::Int32 = Int32(Base.length(this.cancelInputArray)) - Int32(1)
+            local index::Int32 = jArrayLength(this.cancelInputArray) - Int32(1)
             while index >= Int32(0)
             try
             this.cancelInputArray[index + 1] = basicTouchInputFactory.NONE

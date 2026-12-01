@@ -90,13 +90,13 @@ end
 
 
 function shuffle(this::MyRandomFactory, intArray)
-        AllBinary.shuffleTotal(this, intArray, Int32(Base.length(intArray)) * Int32(7))
+        AllBinary.shuffleTotal(this, intArray, jArrayLength(intArray) * Int32(7))
         nothing
 end
 
 
 function shuffleTotal(this::MyRandomFactory, intArray, shuffleTotal)
-        local size::Int32 = Int32(Base.length(intArray))
+        local size::Int32 = jArrayLength(intArray)
         local randomIndex::Int32 = Int32(0)
         local randomIndex2::Int32 = Int32(0)
         local value::Int32 = Int32(0)
@@ -119,13 +119,13 @@ end
 
 
 function shuffle2(this::MyRandomFactory, intArray, intArray2)
-        AllBinary.shuffle2Total(this, intArray, intArray2, Int32(Base.length(intArray)) * Int32(7))
+        AllBinary.shuffle2Total(this, intArray, intArray2, jArrayLength(intArray) * Int32(7))
         nothing
 end
 
 
 function shuffle2Total(this::MyRandomFactory, intArray, intArray2, shuffleTotal)
-        local size::Int32 = Int32(Base.length(intArray))
+        local size::Int32 = jArrayLength(intArray)
         local randomIndex::Int32 = Int32(0)
         local randomIndex2::Int32 = Int32(0)
         local value::Int32 = Int32(0)
@@ -170,7 +170,7 @@ function main(::Type{MyRandomFactory}, args)
         AllBinary.delete(stringBuilder, Int32(0), AllBinary.length(stringBuilder))
         local intArray = jNewArray(Int32, Int32(52), Int32(0))
         local intArray2 = jNewArray(Int32, Int32(52), Int32(0))
-        local size::Int32 = Int32(Base.length(intArray))
+        local size::Int32 = jArrayLength(intArray)
         let
             index = Int32(0)
             while index < size

@@ -139,7 +139,7 @@ end
 
 function setLayerProcessorList(this::AllBinaryGameLayerManager, list)
         local layerProcessorInterfaceArray = jNewArray(Any, AllBinary.size(list), nothing)
-        local size::Int32 = Int32(Base.length(layerProcessorInterfaceArray))
+        local size::Int32 = jArrayLength(layerProcessorInterfaceArray)
         let
             local index::Int32 = Int32(0)
             while index < size

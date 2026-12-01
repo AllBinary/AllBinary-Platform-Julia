@@ -1,58 +1,63 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.renderer
 
-from __future__ import annotations
+mutable struct EmulatorCustomRenderer <: JObject
+    logUtil::Any
+    commonStrings::Any
+    renderStrings::Any
+    EmulatorCustomRenderer() = new()
+end
 
-import time
-import threading
+
+function initFieldsEmulatorCustomRenderer(this::EmulatorCustomRenderer)
+    this.logUtil = nothing
+    this.commonStrings = nothing
+    this.renderStrings = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.commonStrings = AllBinary.getInstance(CommonStrings)
+    this.renderStrings = AllBinary.getInstance(RendererStrings)
+    nothing
+end
+
+function initEmulatorCustomRenderer(this::EmulatorCustomRenderer)
+    initFieldsEmulatorCustomRenderer(this)
+end
+
+function newEmulatorCustomRenderer()
+    this = EmulatorCustomRenderer()
+    initEmulatorCustomRenderer(this)
+    this
+end
 
 
-class EmulatorCustomRenderer:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.renderStrings: RendererStrings = RendererStrings.getInstance()
-
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    def onSurfaceCreated(self, gl: GL10, eglConfig: EGLConfig) -> None:
-        from javax.microedition.khronos.egl.EGLConfig import EGLConfig
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.emulator.InitEmulatorFactory import InitEmulatorFactory
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        self.logUtil.putF(self.commonStrings.START, self, self.renderStrings.ON_SURFACE_CREATED)
-        initEmulatorFactory: InitEmulatorFactory = InitEmulatorFactory.getInstance()
-        if not initEmulatorFactory.isInitEmulator():
-            try:
-                WAIT_FOR_EMULATOR: str = "Waiting on Emulator Initialization"
-                while not initEmulatorFactory.isInitEmulator():
-                    PreLogUtil.put(WAIT_FOR_EMULATOR, self, self.renderStrings.ON_SURFACE_CREATED)
-                    time.sleep((180) / 1000)
-            except Exception as e:
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
-# from javax.microedition.khronos.egl.EGLConfig import EGLConfig
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from org.allbinary.emulator.InitEmulatorFactory import InitEmulatorFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-from org.allbinary.graphics.opengles.renderer.RendererStrings import RendererStrings
-
+function onSurfaceCreated(this::EmulatorCustomRenderer, gl, eglConfig)
+        AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.renderStrings.ON_SURFACE_CREATED)
+        local initEmulatorFactory = AllBinary.getInstance(InitEmulatorFactory)
+        if !AllBinary.isInitEmulator(initEmulatorFactory)
+            try
+                local WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization"
+                while !AllBinary.isInitEmulator(initEmulatorFactory)
+                    AllBinary.put(PreLogUtil, WAIT_FOR_EMULATOR, this, this.renderStrings.ON_SURFACE_CREATED)
+                    AllBinary.sleep(Thread, Int32(180))
+                end
+            catch e
+                AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.renderStrings.ON_SURFACE_CREATED, e)
+            end
+        end
+        nothing
+end
 

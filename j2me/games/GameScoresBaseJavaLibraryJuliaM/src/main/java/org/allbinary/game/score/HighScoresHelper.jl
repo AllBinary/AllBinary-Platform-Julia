@@ -45,7 +45,7 @@ end
 
 function setHighScoresArray(this::HighScoresHelper, highScoresArrayP)
         AllBinary.setHighScoresArray(this, highScoresArrayP)
-        AllBinary.setSize(this.circularIndexUtil, Int32(Base.length(this.highScoresArrayP)))
+        AllBinary.setSize(this.circularIndexUtil, jArrayLength(this.highScoresArrayP))
         nothing
 end
 
@@ -53,7 +53,7 @@ end
 function getNextHighScores(this::HighScoresHelper)
         local highScores = this.highScoresArrayP[AllBinary.getIndex(this.circularIndexUtil) + 1]
         local index::Int32 = Int32(0)
-        while (AllBinary.getTotal(highScores) < Int32(1) || this.lastIndex == AllBinary.getIndex(this.circularIndexUtil)) && index < Int32(Base.length(this.highScoresArrayP))
+        while (AllBinary.getTotal(highScores) < Int32(1) || this.lastIndex == AllBinary.getIndex(this.circularIndexUtil)) && index < jArrayLength(this.highScoresArrayP)
             AllBinary.next(this.circularIndexUtil)
             highScores = this.highScoresArrayP[AllBinary.getIndex(this.circularIndexUtil) + 1]
             index += Int32(1)
@@ -64,13 +64,13 @@ end
 
 
 function isAnyHighScores(this::HighScoresHelper)
-        if Int32(Base.length(this.highScoresArrayP)) < Int32(1)
+        if jArrayLength(this.highScoresArrayP) < Int32(1)
             return false
         end
         local anyScores::Bool = false
         local highScores = nothing
         let
-            local index::Int32 = Int32(Base.length(this.highScoresArrayP)) - Int32(1)
+            local index::Int32 = jArrayLength(this.highScoresArrayP) - Int32(1)
             while index >= Int32(0)
             try
             highScores = this.highScoresArrayP[index + 1]

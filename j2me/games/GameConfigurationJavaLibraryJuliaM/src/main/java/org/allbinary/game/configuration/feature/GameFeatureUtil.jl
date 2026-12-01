@@ -81,7 +81,7 @@ function setDefault(this::GameFeatureUtil, choiceGroup)
         local features = AllBinary.getInstance(Features)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(selectedArray_return))
+            while index < jArrayLength(selectedArray_return)
             try
             local isSelected::Bool = selectedArray_return[index + 1]
             AllBinary.delete(stringBuffer, Int32(0), AllBinary.length(stringBuffer))
@@ -121,7 +121,7 @@ function updateMultiple(this::GameFeatureUtil, choiceGroup)
         local features = AllBinary.getInstance(Features)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(selectedArray_return))
+            while index < jArrayLength(selectedArray_return)
             try
             local isSelected::Bool = selectedArray_return[index + 1]
             AllBinary.delete(stringBuffer, Int32(0), AllBinary.length(stringBuffer))
@@ -158,7 +158,7 @@ function updateExclusiveForChoiceGroup(this::GameFeatureUtil, choiceGroup)
         AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, METHOD_NAME)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(selectedArray_return))
+            while index < jArrayLength(selectedArray_return)
             try
             local isSelected::Bool = selectedArray_return[index + 1]
             AllBinary.delete(stringBuffer, Int32(0), AllBinary.length(stringBuffer))
@@ -200,7 +200,7 @@ function updateExclusive(this::GameFeatureUtil, selectedChoiceLabel)
         local objectArray = AllBinary.getKeysAsArray(AllBinary.getInstance(HashtableUtil), hashtable)
         local basicArrayList = nothing
         local anyType = nothing
-        local size::Int32 = Int32(Base.length(objectArray))
+        local size::Int32 = jArrayLength(objectArray)
         let
             local index::Int32 = Int32(0)
             while index < size

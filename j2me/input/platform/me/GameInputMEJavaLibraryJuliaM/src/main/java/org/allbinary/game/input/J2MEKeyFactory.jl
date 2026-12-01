@@ -63,7 +63,7 @@ function init(this::J2MEKeyFactory)
         local gameKeyArray = Any[this.gameKeyFactory.DOWN, this.gameKeyFactory.FIRE, this.gameKeyFactory.GAME_A, this.gameKeyFactory.GAME_B, this.gameKeyFactory.GAME_C, this.gameKeyFactory.GAME_D, this.gameKeyFactory.KEY_NUM0, this.gameKeyFactory.KEY_NUM1, this.gameKeyFactory.KEY_NUM2, this.gameKeyFactory.KEY_NUM3, this.gameKeyFactory.KEY_NUM4, this.gameKeyFactory.KEY_NUM5, this.gameKeyFactory.KEY_NUM6, this.gameKeyFactory.KEY_NUM7, this.gameKeyFactory.KEY_NUM8, this.gameKeyFactory.KEY_NUM9, this.gameKeyFactory.KEY_POUND, this.gameKeyFactory.KEY_STAR, this.gameKeyFactory.LEFT, this.gameKeyFactory.LEVEL_DOWN, this.gameKeyFactory.LEVEL_UP, this.gameKeyFactory.NONE, this.gameKeyFactory.RIGHT, this.gameKeyFactory.UP]
         local inputFactory = AllBinary.getInstance(InputFactory)
         let
-            local index::Int32 = Int32(Base.length(gameKeyArray))
+            local index::Int32 = jArrayLength(gameKeyArray)
             while (index -= Int32(1)) >= Int32(0)
             try
             AllBinary.add(inputFactory, AllBinary.getId(gameKeyArray[index + 1]), gameKeyArray[index + 1])

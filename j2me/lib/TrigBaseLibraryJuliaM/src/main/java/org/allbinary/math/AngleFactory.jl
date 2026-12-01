@@ -79,7 +79,7 @@ end
 function initAngleFactory(this::AngleFactory)
         initFieldsAngleFactory(this)
         local commonPhoneStrings = AllBinary.getInstance(CommonPhoneStrings)
-        local total::Int16 = ((Int32(Base.length(this.angleArray))) % Int16)
+        local total::Int16 = ((jArrayLength(this.angleArray)) % Int16)
         this.UP = newNamedAngle(((Int32(0)) % Int16), commonPhoneStrings.UP)
         this.angleArray[Int32(0) + 1] = this.UP
         let

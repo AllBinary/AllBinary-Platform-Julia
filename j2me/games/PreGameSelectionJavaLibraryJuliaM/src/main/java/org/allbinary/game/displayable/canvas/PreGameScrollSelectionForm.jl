@@ -1,42 +1,45 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
-from __future__ import annotations
+# extends ScrollCurrentSelectionForm: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PreGameScrollSelectionForm <: JObject
+    PreGameScrollSelectionForm() = new()
+end
 
-from org.allbinary.graphics.form.ScrollCurrentSelectionForm import ScrollCurrentSelectionForm
+
+function initFieldsPreGameScrollSelectionForm(this::PreGameScrollSelectionForm)
+    nothing
+end
 
 
-class PreGameScrollSelectionForm(ScrollCurrentSelectionForm):
-    
+function initPreGameScrollSelectionForm(this::PreGameScrollSelectionForm, title, items, formPaintableFactory, backgroundBasicColor, foregroundBasicColor)
+        initScrollCurrentSelectionForm(this, title, items, formPaintableFactory, Int32(0), Int32(3), false, backgroundBasicColor, foregroundBasicColor)
+        nothing
+end
 
-    def __init__(self, title: str, items: list[ABCustomItem], formPaintableFactory: ItemPaintableFactory, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) -> None:
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.form.ItemPaintableFactory import ItemPaintableFactory
-        super().__init__(title, items, formPaintableFactory, 0, 3, False, backgroundBasicColor, foregroundBasicColor)
-    
+function newPreGameScrollSelectionForm(title, items, formPaintableFactory, backgroundBasicColor, foregroundBasicColor)
+    this = PreGameScrollSelectionForm()
+    initPreGameScrollSelectionForm(this, title, items, formPaintableFactory, backgroundBasicColor, foregroundBasicColor)
+    this
+end
 
-    # throws Exception
-    def init(self, rectangle: Rectangle) -> None:
-        from org.allbinary.graphics.Rectangle import Rectangle
-        from org.allbinary.graphics.form.FormTypeFactory import FormTypeFactory
-        super().init(rectangle, FormTypeFactory.getInstance().TEMP_HORIZONTAL_FORM)
-# from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-# from org.allbinary.graphics.Rectangle import Rectangle
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.form.FormTypeFactory import FormTypeFactory
-# from org.allbinary.graphics.form.ItemPaintableFactory import ItemPaintableFactory
 
+function init(this::PreGameScrollSelectionForm, rectangle)
+        AllBinary.init(this, rectangle, AllBinary.getInstance(FormTypeFactory).TEMP_HORIZONTAL_FORM)
+        nothing
+end
 

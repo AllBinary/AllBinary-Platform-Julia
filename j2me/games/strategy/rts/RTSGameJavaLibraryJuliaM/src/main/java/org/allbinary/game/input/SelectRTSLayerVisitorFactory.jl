@@ -1,46 +1,62 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+mutable struct SelectRTSLayerVisitorFactory <: JObject
+    SelectRTSLayerVisitorFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.input.SelectRTSLayerVisitorFactoryInterface import SelectRTSLayerVisitorFactoryInterface
+const SelectRTSLayerVisitorFactory_instanceValue = Ref{Any}(nothing)
+const SelectRTSLayerVisitorFactory_instanceSet = Ref(false)
+function staticGet_instance(::Type{SelectRTSLayerVisitorFactory})
+    if !SelectRTSLayerVisitorFactory_instanceSet[]
+        SelectRTSLayerVisitorFactory_instanceSet[] = true
+        SelectRTSLayerVisitorFactory_instanceValue[] = newSelectRTSLayerVisitorFactory()
+    end
+    SelectRTSLayerVisitorFactory_instanceValue[]
+end
+function staticSet_instance(::Type{SelectRTSLayerVisitorFactory}, value)
+    SelectRTSLayerVisitorFactory_instanceSet[] = true
+    SelectRTSLayerVisitorFactory_instanceValue[] = value
+end
 
-
-class SelectRTSLayerVisitorFactory(SelectRTSLayerVisitorFactoryInterface):
-    instance: SelectRTSLayerVisitorFactory = None
-    
-
-    @staticmethod
-    def getInstance() -> SelectRTSLayerVisitorFactory:
-        return SelectRTSLayerVisitorFactory.instance
-    
-
-    def __init__(self) -> None:
-        pass
-    
-
-    def create(self, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput) -> Visitor:
-        from org.allbinary.game.input.SelectRTSLayerVisitor import SelectRTSLayerVisitor
-        from org.allbinary.logic.util.visitor.Visitor import Visitor
-        return SelectRTSLayerVisitor()
-# from org.allbinary.logic.util.visitor.Visitor import Visitor
+function initFieldsSelectRTSLayerVisitorFactory(this::SelectRTSLayerVisitorFactory)
+    nothing
+end
 
 
-def _SelectRTSLayerVisitorFactory_instance() -> object:
-    return SelectRTSLayerVisitorFactory()
+function getInstance(::Type{SelectRTSLayerVisitorFactory})
+        return staticGet_instance(SelectRTSLayerVisitorFactory)
+end
 
-lazy_static(SelectRTSLayerVisitorFactory, "instance", _SelectRTSLayerVisitorFactory_instance)
+
+function initSelectRTSLayerVisitorFactory(this::SelectRTSLayerVisitorFactory)
+        initFieldsSelectRTSLayerVisitorFactory(this)
+        nothing
+        nothing
+end
+
+function newSelectRTSLayerVisitorFactory()
+    this = SelectRTSLayerVisitorFactory()
+    initSelectRTSLayerVisitorFactory(this)
+    this
+end
+
+
+function create(this::SelectRTSLayerVisitorFactory, selectedRTSLayersPlayerGameInput)
+        return newSelectRTSLayerVisitor()
+end
 

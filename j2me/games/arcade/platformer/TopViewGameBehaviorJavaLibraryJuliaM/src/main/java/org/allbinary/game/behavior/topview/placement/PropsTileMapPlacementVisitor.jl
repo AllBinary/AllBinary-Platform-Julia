@@ -1,107 +1,167 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.behavior.topview.placement
 
-from __future__ import annotations
+# extends TileMapPlacementVisitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PropsTileMapPlacementVisitor <: JObject
+    logUtil::Any
+    randomFactory::Any
+    PropsTileMapPlacementVisitor() = new()
+end
 
-from org.allbinary.game.behavior.topview.placement.TileMapPlacementVisitor import TileMapPlacementVisitor
+
+function initFieldsPropsTileMapPlacementVisitor(this::PropsTileMapPlacementVisitor)
+    this.logUtil = nothing
+    this.randomFactory = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.randomFactory = AllBinary.getInstance(MyRandomFactory)
+    nothing
+end
+
+function initPropsTileMapPlacementVisitor(this::PropsTileMapPlacementVisitor)
+    initTileMapPlacementVisitor(this)
+    initFieldsPropsTileMapPlacementVisitor(this)
+end
+
+function newPropsTileMapPlacementVisitor()
+    this = PropsTileMapPlacementVisitor()
+    initPropsTileMapPlacementVisitor(this)
+    this
+end
 
 
-class PropsTileMapPlacementVisitor(TileMapPlacementVisitor):
+function visit(this::PropsTileMapPlacementVisitor, lastMap, mapData)
+        local layerIndex::Int32 = Int32(0)
+        local tileLayer = ((AllBinary.getLayer(lastMap, layerIndex)))
+        local mapArray = AllBinary.getMapArray(tileLayer)
+        local size::Int32 = jArrayLength(mapData)
+        local size2::Int32 = jArrayLength(mapData[Int32(0) + 1])
+        let
+            local index::Int32 = Int32(0)
+            while index < size
+            try
+            let
+                local index2::Int32 = Int32(0)
+                while index2 < size2
+                try
+                if mapArray[index + 1][index2 + 1] == Int32(14)
+                    nothing
+                else
+                    AllBinary.visit2(this, mapArray, mapData, index, index2)
+                end
+                if index % Int32(7) == Int32(0)
+                    if mapArray[index + 1][index2 + 1] == Int32(19)
+                        randomInt = AllBinary.getAbsoluteNextIntAllowZero(this.randomFactory, Int32(3))
+                        if randomInt == Int32(0)
+                            mapData[index + 1][index2 + 1] = Int32(1)
+                        elseif randomInt == Int32(1)
+                            mapData[index + 1][index2 + 1] = Int32(81)
+                        elseif randomInt == Int32(2)
+                            mapData[index + 1][index2 + 1] = Int32(97)
+                        end
+                    elseif mapArray[index + 1][index2 + 1] == Int32(17)
+                        local randomInt::Int32 = AllBinary.getAbsoluteNextIntAllowZero(this.randomFactory, Int32(3))
+                        if randomInt == Int32(0)
+                            mapData[index + 1][index2 + 1] = Int32(17)
+                        elseif randomInt == Int32(1)
+                            mapData[index + 1][index2 + 1] = Int32(81)
+                        elseif randomInt == Int32(2)
+                            mapData[index + 1][index2 + 1] = Int32(97)
+                        end
+                    end
+                end
+                if index2 % Int32(7) == Int32(0)
+                    if mapArray[index + 1][index2 + 1] == Int32(34)
+                        randomInt = AllBinary.getAbsoluteNextIntAllowZero(this.randomFactory, Int32(4))
+                        if randomInt == Int32(0)
+                            mapData[index + 1][index2 + 1] = Int32(33)
+                        elseif randomInt == Int32(1)
+                            mapData[index + 1][index2 + 1] = Int32(65)
+                        elseif randomInt == Int32(2)
+                            mapData[index + 1][index2 + 1] = Int32(81)
+                        elseif randomInt == Int32(3)
+                            mapData[index + 1][index2 + 1] = Int32(97)
+                        end
+                    end
+                end
+                finally
+                    index2 += Int32(1)
+                end
+                end
+            end
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.randomFactory: MyRandomFactory = MyRandomFactory.getInstance()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
-
-    def visit(self, lastMap: TiledMap, mapData: list[list[int]]) -> None:
-        from org.mapeditor.core.TileLayer import TileLayer
-        from org.mapeditor.core.TiledMap import TiledMap
-        layerIndex: int = 0
-        tileLayer: TileLayer = (lastMap.getLayer(layerIndex))
-        mapArray: list[list[int]] = tileLayer.getMapArray()
-        size: int = len(mapData)
-        size2: int = len(mapData[0])
-        for index in range(0, size):
-            for index2 in range(0, size2):
-                if mapArray[index][index2] == 14:
-                    pass
-                else:
-                    self.visit2(mapArray, mapData, index, index2)
-                if index % 7 == 0:
-                    if mapArray[index][index2] == 19:
-                        randomInt: int = self.randomFactory.getAbsoluteNextIntAllowZero(3)
-                        if randomInt == 0:
-                            mapData[index][index2] = 1
-                        elif randomInt == 1:
-                            mapData[index][index2] = 81
-                        elif randomInt == 2:
-                            mapData[index][index2] = 97
-                    elif mapArray[index][index2] == 17:
-                        randomInt: int = self.randomFactory.getAbsoluteNextIntAllowZero(3)
-                        if randomInt == 0:
-                            mapData[index][index2] = 17
-                        elif randomInt == 1:
-                            mapData[index][index2] = 81
-                        elif randomInt == 2:
-                            mapData[index][index2] = 97
-                if index2 % 7 == 0:
-                    if mapArray[index][index2] == 34:
-                        randomInt: int = self.randomFactory.getAbsoluteNextIntAllowZero(4)
-                        if randomInt == 0:
-                            mapData[index][index2] = 33
-                        elif randomInt == 1:
-                            mapData[index][index2] = 65
-                        elif randomInt == 2:
-                            mapData[index][index2] = 81
-                        elif randomInt == 3:
-                            mapData[index][index2] = 97
-    
-
-    def visit2(self, mapArray: list[list[int]], mapData: list[list[int]], index: int, index2: int) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        countX: int = 0
-        countY: int = 0
-        index3: int = index - 1
-        for index4 in range(index2 - 1, 0, -1):
-            index3 -= 1
-            if index3 < 0 or index4 < 0:
+function visit2(this::PropsTileMapPlacementVisitor, mapArray, mapData, index, index2)
+        local commonStrings = AllBinary.getInstance(CommonStrings)
+        local countX::Int32 = Int32(0)
+        local countY::Int32 = Int32(0)
+        local index3::Int32 = index - Int32(1)
+        let
+            local index4::Int32 = index2 - Int32(1)
+            while index4 > Int32(0)
+            try
+            index3 -= Int32(1)
+            if index3 < Int32(0) || index4 < Int32(0)
                 return
-            if mapArray[index3][index4] != 14 or mapData[index3][index4] != 0:
-                if countX > 10 and countY > 10:
-                    for index5 in range(index3 + 1, index - 1):
-                        for index6 in range(index4 + 1, index2 - 1):
-                            if mapArray[index5][index6] != 14 or mapData[index5][index6] != 0:
+            end
+            if mapArray[index3 + 1][index4 + 1] != Int32(14) || mapData[index3 + 1][index4 + 1] != Int32(0)
+                if countX > Int32(10) && countY > Int32(10)
+                    let
+                        local index5::Int32 = index3 + Int32(1)
+                        while index5 < index - Int32(1)
+                        try
+                        let
+                            local index6::Int32 = index4 + Int32(1)
+                            while index6 < index2 - Int32(1)
+                            try
+                            if mapArray[index5 + 1][index6 + 1] != Int32(14) || mapData[index5 + 1][index6 + 1] != Int32(0)
                                 return
-                    x: int = index - (int(countX / 2))
-                    y: int = index2 - (int(countY / 2))
-                    if x >= 0 and y >= 0 and x < len(mapData) and y < len(mapData[0]):
-                        pass
+                            end
+                            finally
+                                index6 += Int32(1)
+                            end
+                            end
+                        end
+                        finally
+                            index5 += Int32(1)
+                        end
+                        end
+                    end
+                    local x::Int32 = index - (countX ÷ Int32(2))
+                    local y::Int32 = index2 - (countY ÷ Int32(2))
+                    if x >= Int32(0) && y >= Int32(0) && x < jArrayLength(mapData) && y < jArrayLength(mapData[Int32(0) + 1])
+                        nothing
+                    end
+                end
                 return
-            countY += 1
-            countX += 1
-# from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.mapeditor.core.TileLayer import TileLayer
-# from org.mapeditor.core.TiledMap import TiledMap
-
+            end
+            countY += Int32(1)
+            countX += Int32(1)
+            finally
+                index4 -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
 

@@ -1,40 +1,54 @@
 # Generated Code Do Not Modify
 # package org.platform.opengl
 
-from __future__ import annotations
+# extends PlatformTextureBaseFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct OpenGLTextureFactory <: JObject
+    gluUtils::Any
+    OpenGLTextureFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
+const OpenGLTextureFactory_instanceValue = Ref{Any}(nothing)
+const OpenGLTextureFactory_instanceSet = Ref(false)
+function staticGet_instance(::Type{OpenGLTextureFactory})
+    if !OpenGLTextureFactory_instanceSet[]
+        OpenGLTextureFactory_instanceSet[] = true
+        OpenGLTextureFactory_instanceValue[] = newOpenGLTextureFactory()
+    end
+    OpenGLTextureFactory_instanceValue[]
+end
+function staticSet_instance(::Type{OpenGLTextureFactory}, value)
+    OpenGLTextureFactory_instanceSet[] = true
+    OpenGLTextureFactory_instanceValue[] = value
+end
 
-
-class OpenGLTextureFactory(PlatformTextureBaseFactory):
-    instance: OpenGLTextureFactory = None
-
-    def _init_fields(self) -> None:
-        self.gluUtils: OpenGLGLUUtils = OpenGLGLUUtils.getInstance()
-    
-
-    @staticmethod
-    def getInstance() -> OpenGLTextureFactory:
-        return OpenGLTextureFactory.instance
-    
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
-
-    def load(self, gl: GL10, target: int, level: int, image: Image, border: int, flip: bool) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.lcdui.Image import Image
-        raise RuntimeError()
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from javax.microedition.lcdui.Image import Image
-from org.platform.opengl.OpenGLGLUUtils import OpenGLGLUUtils
+function initFieldsOpenGLTextureFactory(this::OpenGLTextureFactory)
+    this.gluUtils = nothing
+    this.gluUtils = AllBinary.getInstance(OpenGLGLUUtils)
+    nothing
+end
 
 
-def _OpenGLTextureFactory_instance() -> object:
-    return OpenGLTextureFactory()
+function getInstance(::Type{OpenGLTextureFactory})
+        return staticGet_instance(OpenGLTextureFactory)
+end
 
-lazy_static(OpenGLTextureFactory, "instance", _OpenGLTextureFactory_instance)
+
+function initOpenGLTextureFactory(this::OpenGLTextureFactory)
+        initPlatformTextureBaseFactory(this)
+        initFieldsOpenGLTextureFactory(this)
+        nothing
+        nothing
+end
+
+function newOpenGLTextureFactory()
+    this = OpenGLTextureFactory()
+    initOpenGLTextureFactory(this)
+    this
+end
+
+
+function load(this::OpenGLTextureFactory, gl, target, level, image, border, flip)
+        throw(jNewException("RuntimeException", ""))
+        nothing
+end
 

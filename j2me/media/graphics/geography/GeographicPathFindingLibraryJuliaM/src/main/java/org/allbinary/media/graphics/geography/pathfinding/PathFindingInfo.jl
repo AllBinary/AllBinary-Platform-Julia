@@ -1,80 +1,104 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+mutable struct PathFindingInfo <: JObject
+    pathFinder::Any
+    startPathFindingNodeList::Any
+    endPathFindingNodeList::Any
+    pathFindingNodeCostInfoFactoryInterface::Any
+    PathFindingInfo() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfoInterface import PathFindingInfoInterface
+const PathFindingInfo_NULL_PATH_FINDING_INFOValue = Ref{Any}(nothing)
+const PathFindingInfo_NULL_PATH_FINDING_INFOSet = Ref(false)
+function staticGet_NULL_PATH_FINDING_INFO(::Type{PathFindingInfo})
+    if !PathFindingInfo_NULL_PATH_FINDING_INFOSet[]
+        PathFindingInfo_NULL_PATH_FINDING_INFOSet[] = true
+        PathFindingInfo_NULL_PATH_FINDING_INFOValue[] = newPathFindingInfo(staticGet_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(PathFindingNodeCostInfoFactoryBase), AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil)), AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil)))
+    end
+    PathFindingInfo_NULL_PATH_FINDING_INFOValue[]
+end
+function staticSet_NULL_PATH_FINDING_INFO(::Type{PathFindingInfo}, value)
+    PathFindingInfo_NULL_PATH_FINDING_INFOSet[] = true
+    PathFindingInfo_NULL_PATH_FINDING_INFOValue[] = value
+end
 
-
-class PathFindingInfo(PathFindingInfoInterface):
-    NULL_PATH_FINDING_INFO: PathFindingInfo = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.pathFinder: GeographicPathFinderBase = GeographicPathFinderBase.NULL_GEOGRAPHIC_PATH_FINDER_BASE
-        self.startPathFindingNodeList: BasicArrayList = None
-        self.endPathFindingNodeList: BasicArrayList = None
-        self.pathFindingNodeCostInfoFactoryInterface: PathFindingNodeCostInfoFactoryBase = None
+function initFieldsPathFindingInfo(this::PathFindingInfo)
+    this.pathFinder = nothing
+    this.startPathFindingNodeList = nothing
+    this.endPathFindingNodeList = nothing
+    this.pathFindingNodeCostInfoFactoryInterface = nothing
+    this.pathFinder = staticGet_NULL_GEOGRAPHIC_PATH_FINDER_BASE(GeographicPathFinderBase)
     
-
-    def __init__(self, pathFindingNodeCostInfoFactoryInterface: PathFindingNodeCostInfoFactoryBase, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self._init_fields()
-        self.pathFindingNodeCostInfoFactoryInterface = pathFindingNodeCostInfoFactoryInterface
-        self.startPathFindingNodeList = startPathFindingNodeList
-        self.endPathFindingNodeList = endPathFindingNodeList
     
-
-    def getStartPathFindingNodeList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.startPathFindingNodeList
     
-
-    def getEndPathFindingNodeList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.endPathFindingNodeList
-    
-
-    def getPathFinder(self) -> GeographicPathFinderBase:
-        return self.pathFinder
-    
-
-    def addStartPathFindingNode(self, startPathFindingNode: PathFindingNode) -> None:
-        self.startPathFindingNodeList.add(startPathFindingNode)
-    
-
-    def addEndPathFindingNode(self, endPathFindingNode: PathFindingNode) -> None:
-        self.endPathFindingNodeList.add(endPathFindingNode)
-    
-
-    def setPathFinder(self, pathFinder: GeographicPathFinderBase) -> None:
-        self.pathFinder = pathFinder
-    
-
-    def getPathFindingNodeCostInfoFactoryInterface(self) -> PathFindingNodeCostInfoFactoryBase:
-        return self.pathFindingNodeCostInfoFactoryInterface
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-from org.allbinary.media.graphics.geography.pathfinding.GeographicPathFinderBase import GeographicPathFinderBase
+    nothing
+end
 
 
-def _PathFindingInfo_NULL_PATH_FINDING_INFO() -> object:
-    from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase import PathFindingNodeCostInfoFactoryBase
-    from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-    return PathFindingInfo(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil.getInstance().getImmutableInstance(), BasicArrayListUtil.getInstance().getImmutableInstance())
+function initPathFindingInfo(this::PathFindingInfo, pathFindingNodeCostInfoFactoryInterface, startPathFindingNodeList, endPathFindingNodeList)
+        initFieldsPathFindingInfo(this)
+        this.pathFindingNodeCostInfoFactoryInterface = pathFindingNodeCostInfoFactoryInterface
+        this.startPathFindingNodeList = startPathFindingNodeList
+        this.endPathFindingNodeList = endPathFindingNodeList
+        nothing
+end
 
-lazy_static(PathFindingInfo, "NULL_PATH_FINDING_INFO", _PathFindingInfo_NULL_PATH_FINDING_INFO)
+function newPathFindingInfo(pathFindingNodeCostInfoFactoryInterface, startPathFindingNodeList, endPathFindingNodeList)
+    this = PathFindingInfo()
+    initPathFindingInfo(this, pathFindingNodeCostInfoFactoryInterface, startPathFindingNodeList, endPathFindingNodeList)
+    this
+end
+
+
+function getStartPathFindingNodeList(this::PathFindingInfo)
+        return this.startPathFindingNodeList
+end
+
+
+function getEndPathFindingNodeList(this::PathFindingInfo)
+        return this.endPathFindingNodeList
+end
+
+
+function getPathFinder(this::PathFindingInfo)
+        return this.pathFinder
+end
+
+
+function addStartPathFindingNode(this::PathFindingInfo, startPathFindingNode)
+        AllBinary.add(this.startPathFindingNodeList, startPathFindingNode)
+        nothing
+end
+
+
+function addEndPathFindingNode(this::PathFindingInfo, endPathFindingNode)
+        AllBinary.add(this.endPathFindingNodeList, endPathFindingNode)
+        nothing
+end
+
+
+function setPathFinder(this::PathFindingInfo, pathFinder)
+        this.pathFinder = pathFinder
+        nothing
+end
+
+
+function getPathFindingNodeCostInfoFactoryInterface(this::PathFindingInfo)
+        return this.pathFindingNodeCostInfoFactoryInterface
+end
 

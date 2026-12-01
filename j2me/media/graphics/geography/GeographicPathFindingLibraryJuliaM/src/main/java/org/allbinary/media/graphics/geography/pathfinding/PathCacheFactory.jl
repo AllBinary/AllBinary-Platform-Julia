@@ -1,78 +1,98 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+mutable struct PathCacheFactory <: JObject
+    basicArrayListUtil::Any
+    hashtable::Any
+    PathCacheFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const PathCacheFactory_pathFactoryValue = Ref{Any}(nothing)
+const PathCacheFactory_pathFactorySet = Ref(false)
+function staticGet_pathFactory(::Type{PathCacheFactory})
+    if !PathCacheFactory_pathFactorySet[]
+        PathCacheFactory_pathFactorySet[] = true
+        PathCacheFactory_pathFactoryValue[] = newPathCacheFactory()
+    end
+    PathCacheFactory_pathFactoryValue[]
+end
+function staticSet_pathFactory(::Type{PathCacheFactory}, value)
+    PathCacheFactory_pathFactorySet[] = true
+    PathCacheFactory_pathFactoryValue[] = value
+end
 
-
-class PathCacheFactory:
-    pathFactory: PathCacheFactory = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.util.ABHashtable import ABHashtable
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        self.basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()
-        self.hashtable: ABHashtable[object, object] = StdUtil.getInstance().createHashtable()
-    
-
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> PathCacheFactory:
-        return PathCacheFactory.pathFactory
-    
-
-    def getSize(self) -> int:
-        return self.hashtable.size()
-    
-
-    def add(self, pathId: int, list_: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.hashtable.put(pathId, list_)
-    
-
-    def remove(self, pathId: int) -> None:
-        self.hashtable.remove(pathId)
-    
-
-    # throws Exception
-    def removeAll(self) -> None:
-        self.hashtable.clear()
-        if self.hashtable.size() > 0:
-            raise Exception("Did not clear")
-    
-
-    # throws Exception
-    def getOrCreate(self, pathIdInteger: int) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        listCanBeNull: object = self.hashtable.get(pathIdInteger)
-        if listCanBeNull is None:
-            listCanBeNull = self.basicArrayListUtil.getImmutableInstance()
-        return listCanBeNull
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+function initFieldsPathCacheFactory(this::PathCacheFactory)
+    this.basicArrayListUtil = nothing
+    this.hashtable = nothing
+    this.basicArrayListUtil = AllBinary.getInstance(BasicArrayListUtil)
+    this.hashtable = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
+    nothing
+end
 
 
-def _PathCacheFactory_pathFactory() -> object:
-    return PathCacheFactory()
+function initPathCacheFactory(this::PathCacheFactory)
+        initFieldsPathCacheFactory(this)
+        nothing
+        nothing
+end
 
-lazy_static(PathCacheFactory, "pathFactory", _PathCacheFactory_pathFactory)
+function newPathCacheFactory()
+    this = PathCacheFactory()
+    initPathCacheFactory(this)
+    this
+end
+
+
+function getInstance(::Type{PathCacheFactory})
+        return staticGet_pathFactory(PathCacheFactory)
+end
+
+
+function getSize(this::PathCacheFactory)
+        return AllBinary.size(this.hashtable)
+end
+
+
+function add(this::PathCacheFactory, pathId, list)
+        AllBinary.put(this.hashtable, pathId, list)
+        nothing
+end
+
+
+function remove(this::PathCacheFactory, pathId)
+        AllBinary.remove(this.hashtable, pathId)
+        nothing
+end
+
+
+function removeAll(this::PathCacheFactory)
+        AllBinary.clear(this.hashtable)
+        if AllBinary.size(this.hashtable) > Int32(0)
+            throw(jNewException("Exception", "Did not clear"))
+        end
+        nothing
+end
+
+
+function getOrCreate(this::PathCacheFactory, pathIdInteger)
+        local listCanBeNull = AllBinary.get(this.hashtable, pathIdInteger)
+        if listCanBeNull === nothing
+            listCanBeNull = AllBinary.getImmutableInstance(this.basicArrayListUtil)
+        end
+        return (listCanBeNull)
+end
 

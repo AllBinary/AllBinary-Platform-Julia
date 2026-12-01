@@ -37,7 +37,7 @@ function initKeyPressesAI(this::KeyPressesAI, hashtable, ownerLayerInterface, ga
         initFieldsKeyPressesAI(this)
         this.keys = jNewArray(Int32, AllBinary.size(hashtable), nothing)
         local objectArray = AllBinary.getKeysAsArray(AllBinary.getInstance(HashtableUtil), hashtable)
-        local size::Int32 = Int32(Base.length(objectArray))
+        local size::Int32 = jArrayLength(objectArray)
         let
             local index::Int32 = Int32(0)
             while index < size
@@ -62,7 +62,7 @@ function processAI(this::KeyPressesAI, allBinaryLayerManager)
         if this.on
             let
                 local index::Int32 = Int32(0)
-                while index < Int32(Base.length(this.keys))
+                while index < jArrayLength(this.keys)
                 try
                 AllBinary.processKeyAI(this, AllBinary.intValue(this.keys[index + 1]))
                 finally

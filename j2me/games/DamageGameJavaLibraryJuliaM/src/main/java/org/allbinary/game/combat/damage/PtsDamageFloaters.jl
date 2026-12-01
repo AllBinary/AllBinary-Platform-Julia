@@ -70,7 +70,7 @@ function initPtsDamageFloaters(this::PtsDamageFloaters, layerInterface)
         this.layerInterface = layerInterface
         local CHAR_ARRAY = AllBinary.getZeroCharArray(AllBinary.getInstance(CharArrayFactory))
         let
-            local index::Int32 = Int32(Base.length(this.lastDamageString)) - Int32(1)
+            local index::Int32 = jArrayLength(this.lastDamageString) - Int32(1)
             while index >= Int32(0)
             try
             this.lastDamageString[index + 1] = CHAR_ARRAY
@@ -104,7 +104,7 @@ function paint(this::PtsDamageFloaters, graphics)
         local x::Int32 = AllBinary.getX(viewPosition)
         local y::Int32 = AllBinary.getY(viewPosition)
         let
-            local index::Int32 = Int32(Base.length(this.lastDamage)) - Int32(1)
+            local index::Int32 = jArrayLength(this.lastDamage) - Int32(1)
             while index >= Int32(0)
             try
             if this.lastDamage[index + 1] != Int32(0)

@@ -62,7 +62,7 @@ end
 function get(this::StreamUtil, inputStream, outputStream, buffer)
         local len::Int32 = Int32(0)
         while true
-            len = AllBinary.read(inputStream, buffer, Int32(0), Int32(Base.length(buffer)))
+            len = AllBinary.read(inputStream, buffer, Int32(0), jArrayLength(buffer))
             if len != -Int32(1)
                 nothing
             else

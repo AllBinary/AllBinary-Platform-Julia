@@ -43,7 +43,7 @@ function getInstance(this::NumberOnOwnGroupSequenceAIFactory, hashtable, artific
         local list = newBasicArrayListD()
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(integerArray))
+            while index < jArrayLength(integerArray)
             try
             local integerCanBeNull = AllBinary.get(hashtable, (integerArray[index + 1]))
             if integerCanBeNull === nothing
@@ -59,20 +59,20 @@ function getInstance(this::NumberOnOwnGroupSequenceAIFactory, hashtable, artific
         AllBinary.append(stringBuffer, "Total AI Properties: ")
         AllBinary.appendint(stringBuffer, AllBinary.size(list))
         AllBinary.append(stringBuffer, " == Total AI: ")
-        AllBinary.appendint(stringBuffer, Int32(Base.length(artificialIntelligenceInterface)))
+        AllBinary.appendint(stringBuffer, jArrayLength(artificialIntelligenceInterface))
         AllBinary.append(stringBuffer, " + 1")
         local commonStrings = AllBinary.getInstance(CommonStrings)
         AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, commonStrings.GET_INSTANCE)
-        if Int32(Base.length(artificialIntelligenceInterface)) - Int32(1) > AllBinary.size(list)
+        if jArrayLength(artificialIntelligenceInterface) - Int32(1) > AllBinary.size(list)
             throw(jNewException("Exception", "Not enough AI properties."))
         end
-        if Int32(Base.length(artificialIntelligenceInterface)) - Int32(1) < AllBinary.size(list)
+        if jArrayLength(artificialIntelligenceInterface) - Int32(1) < AllBinary.size(list)
             throw(jNewException("Exception", "Too Many AI properties."))
         end
         local numberOnSameTeam = jNewArray(Int32, AllBinary.size(list), nothing)
         let
             index = Int32(0)
-            while index < Int32(Base.length(numberOnSameTeam))
+            while index < jArrayLength(numberOnSameTeam)
             try
             numberOnSameTeam[index + 1] = (list.objectArray[index + 1])
             finally

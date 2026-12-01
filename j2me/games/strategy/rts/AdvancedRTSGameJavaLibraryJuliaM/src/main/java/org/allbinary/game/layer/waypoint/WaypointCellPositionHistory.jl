@@ -1,109 +1,144 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+mutable struct WaypointCellPositionHistory <: JObject
+    positionList::Any
+    layerList::Any
+    WaypointCellPositionHistory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const WaypointCellPositionHistory_SINGLETONValue = Ref{Any}(nothing)
+const WaypointCellPositionHistory_SINGLETONSet = Ref(false)
+function staticGet_SINGLETON(::Type{WaypointCellPositionHistory})
+    if !WaypointCellPositionHistory_SINGLETONSet[]
+        WaypointCellPositionHistory_SINGLETONSet[] = true
+        WaypointCellPositionHistory_SINGLETONValue[] = newWaypointCellPositionHistory()
+    end
+    WaypointCellPositionHistory_SINGLETONValue[]
+end
+function staticSet_SINGLETON(::Type{WaypointCellPositionHistory}, value)
+    WaypointCellPositionHistory_SINGLETONSet[] = true
+    WaypointCellPositionHistory_SINGLETONValue[] = value
+end
 
+function initFieldsWaypointCellPositionHistory(this::WaypointCellPositionHistory)
+    this.positionList = nothing
+    this.layerList = nothing
+    this.positionList = newBasicArrayListD()
+    this.layerList = newBasicArrayListD()
+    nothing
+end
 
-class WaypointCellPositionHistory:
-    SINGLETON: WaypointCellPositionHistory = None
+function initWaypointCellPositionHistory(this::WaypointCellPositionHistory)
+    initFieldsWaypointCellPositionHistory(this)
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.positionList: BasicArrayList = BasicArrayListD()
-        self.layerList: BasicArrayList = BasicArrayListD()
-
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> WaypointCellPositionHistory:
-        return WaypointCellPositionHistory.SINGLETON
-    
-
-    def add(self, cellPosition: CellPosition, layerInterface: AllBinaryLayer) -> None:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        self.positionList.add(cellPosition)
-        self.layerList.add(layerInterface)
-    
-
-    def addList(self, list_: BasicArrayList, layerInterface: AllBinaryLayer) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        for index in range(list_.size() - 1, 0 - 1, -1):
-            self.add(list_.get(index), layerInterface)
-    
-
-    def remove(self, cellPosition: CellPosition) -> None:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        index: int = self.positionList.indexOf(cellPosition)
-        if index >= 0:
-            self.positionList.removeAt(index)
-            self.layerList.removeAt(index)
-    
-
-    def removeLayer(self, layerInterface: AllBinaryLayer) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        index: int = 0
-        while index != -1:
-            index = self.layerList.indexOf(layerInterface)
-            if index >= 0:
-                self.positionList.removeAt(index)
-                self.layerList.removeAt(index)
-    
-
-    def clear(self) -> None:
-        self.positionList.clear()
-        self.layerList.clear()
-    
-
-    def isCellPositionWithDrop(self, cellPosition: CellPosition) -> bool:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        return self.positionList.contains(cellPosition)
-    
-
-    def anyCellPositionWithDrop(self, list_: BasicArrayList) -> bool:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.CellPosition import CellPosition
-        for index in range(list_.size() - 1, 0 - 1, -1):
-            if self.isCellPositionWithDrop(list_.get(index)):
-                return True
-        return False
-    
-
-    def getLayerInterface(self, cellPosition: CellPosition) -> AllBinaryLayer:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        index: int = self.positionList.indexOf(cellPosition)
-        if index >= 0:
-            return self.layerList.get(index)
-        else:
-            return AllBinaryLayer.NULL_ALLBINARY_LAYER
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.graphics.CellPosition import CellPosition
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+function newWaypointCellPositionHistory()
+    this = WaypointCellPositionHistory()
+    initWaypointCellPositionHistory(this)
+    this
+end
 
 
-def _WaypointCellPositionHistory_SINGLETON() -> object:
-    return WaypointCellPositionHistory()
+function getInstance(::Type{WaypointCellPositionHistory})
+        return staticGet_SINGLETON(WaypointCellPositionHistory)
+end
 
-lazy_static(WaypointCellPositionHistory, "SINGLETON", _WaypointCellPositionHistory_SINGLETON)
+
+function add(this::WaypointCellPositionHistory, cellPosition, layerInterface)
+        AllBinary.add(this.positionList, cellPosition)
+        AllBinary.add(this.layerList, layerInterface)
+        nothing
+end
+
+
+function addList(this::WaypointCellPositionHistory, list, layerInterface)
+        let
+            local index::Int32 = AllBinary.size(list) - Int32(1)
+            while index >= Int32(0)
+            try
+            AllBinary.add(this, (AllBinary.get(list, index)), layerInterface)
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
+
+
+function remove(this::WaypointCellPositionHistory, cellPosition)
+        local index::Int32 = AllBinary.indexOf(this.positionList, cellPosition)
+        if index >= Int32(0)
+            AllBinary.removeAt(this.positionList, index)
+            AllBinary.removeAt(this.layerList, index)
+        end
+        nothing
+end
+
+
+function removeLayer(this::WaypointCellPositionHistory, layerInterface)
+        local index::Int32 = Int32(0)
+        while index != -Int32(1)
+            index = AllBinary.indexOf(this.layerList, layerInterface)
+            if index >= Int32(0)
+                AllBinary.removeAt(this.positionList, index)
+                AllBinary.removeAt(this.layerList, index)
+            end
+        end
+        nothing
+end
+
+
+function clear(this::WaypointCellPositionHistory)
+        AllBinary.clear(this.positionList)
+        AllBinary.clear(this.layerList)
+        nothing
+end
+
+
+function isCellPositionWithDrop(this::WaypointCellPositionHistory, cellPosition)
+        return AllBinary.contains(this.positionList, cellPosition)
+end
+
+
+function anyCellPositionWithDrop(this::WaypointCellPositionHistory, list)
+        let
+            local index::Int32 = AllBinary.size(list) - Int32(1)
+            while index >= Int32(0)
+            try
+            if AllBinary.isCellPositionWithDrop(this, (AllBinary.get(list, index)))
+                return true
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        return false
+end
+
+
+function getLayerInterface(this::WaypointCellPositionHistory, cellPosition)
+        local index::Int32 = AllBinary.indexOf(this.positionList, cellPosition)
+        if index >= Int32(0)
+            return (AllBinary.get(this.layerList, index))
+        else
+            return staticGet_NULL_ALLBINARY_LAYER(AllBinaryLayer)
+        end
+end
 

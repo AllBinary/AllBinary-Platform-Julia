@@ -68,14 +68,14 @@ function getInstance(this::VectorMirrorGenerator, points, width)
             local pointBasicArrayList = nothing
             local nextPoints = nothing
             local size2::Int32 = Int32(0)
-            local size::Int32 = Int32(Base.length(points))
+            local size::Int32 = jArrayLength(points)
             local pointsBasicArrayList = newBasicArrayListS(size)
             let
                 local frame::Int32 = Int32(0)
                 while frame < size
                 try
                 nextPoints = points[frame + 1]
-                size2 = Int32(Base.length(nextPoints))
+                size2 = jArrayLength(nextPoints)
                 pointBasicArrayList = newBasicArrayListS(size2)
                 let
                     local index::Int32 = Int32(0)
@@ -95,7 +95,7 @@ function getInstance(this::VectorMirrorGenerator, points, width)
             end
             let
                 index = Int32(0)
-                while index < Int32(Base.length(points))
+                while index < jArrayLength(points)
                 try
                 AllBinary.add(pointsBasicArrayList, AllBinary.getInstance(this, (pointsBasicArrayList.objectArray[index + 1]), width))
                 finally

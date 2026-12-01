@@ -1,38 +1,56 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+# extends CompositeSound: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct WorkSound <: JObject
+    WorkSound() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.audio.CompositeSound import CompositeSound
+const WorkSound_soundInterfaceValue = Ref{Any}(nothing)
+const WorkSound_soundInterfaceSet = Ref(false)
+function staticGet_soundInterface(::Type{WorkSound})
+    if !WorkSound_soundInterfaceSet[]
+        WorkSound_soundInterfaceSet[] = true
+        WorkSound_soundInterfaceValue[] = newWorkSound()
+    end
+    WorkSound_soundInterfaceValue[]
+end
+function staticSet_soundInterface(::Type{WorkSound}, value)
+    WorkSound_soundInterfaceSet[] = true
+    WorkSound_soundInterfaceValue[] = value
+end
+
+function initFieldsWorkSound(this::WorkSound)
+    nothing
+end
 
 
-class WorkSound(CompositeSound):
-    soundInterface: Sound = None
-    
+function initWorkSound(this::WorkSound)
+        initCompositeSound(this, "resource:/wav/work.wav")
+        nothing
+end
 
-    def __init__(self) -> None:
-        super().__init__("resource:/wav/work.wav")
-    
-
-    @staticmethod
-    def getInstance() -> Sound:
-        return WorkSound.soundInterface
+function newWorkSound()
+    this = WorkSound()
+    initWorkSound(this)
+    this
+end
 
 
-def _WorkSound_soundInterface() -> object:
-    return WorkSound()
-
-lazy_static(WorkSound, "soundInterface", _WorkSound_soundInterface)
+function getInstance(::Type{WorkSound})
+        return staticGet_soundInterface(WorkSound)
+end
 

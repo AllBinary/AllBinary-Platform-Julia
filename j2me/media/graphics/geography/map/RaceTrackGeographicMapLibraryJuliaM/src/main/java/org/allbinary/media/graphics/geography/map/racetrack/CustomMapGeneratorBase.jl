@@ -1,38 +1,52 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+mutable struct CustomMapGeneratorBase <: JObject
+    CustomMapGeneratorBase() = new()
+end
 
 
+function initFieldsCustomMapGeneratorBase(this::CustomMapGeneratorBase)
+    nothing
+end
 
-class CustomMapGeneratorBase:
-    
+function initCustomMapGeneratorBase(this::CustomMapGeneratorBase)
+    initFieldsCustomMapGeneratorBase(this)
+end
 
-    # throws Exception
-    def copyMapIntoCustomMap(self) -> None:
-        pass
-    
+function newCustomMapGeneratorBase()
+    this = CustomMapGeneratorBase()
+    initCustomMapGeneratorBase(this)
+    this
+end
 
-    def getCustomMapArray(self) -> list[list[int]]:
-        from org.allbinary.logic.NullUtil import NullUtil
-        return NullUtil.getInstance().NULL_INT_ARRAY_ARRAY
-    
 
-    # throws Exception
-    def getCustomType(self, column: int, row: int, currentType: int) -> int:
-        return -1
-# from org.allbinary.logic.NullUtil import NullUtil
+function copyMapIntoCustomMap(this::CustomMapGeneratorBase)
+        nothing
+        nothing
+end
 
+
+function getCustomMapArray(this::CustomMapGeneratorBase)
+        return AllBinary.getInstance(NullUtil).NULL_INT_ARRAY_ARRAY
+end
+
+
+function getCustomType(this::CustomMapGeneratorBase, column, row, currentType)
+        return -Int32(1)
+end
 

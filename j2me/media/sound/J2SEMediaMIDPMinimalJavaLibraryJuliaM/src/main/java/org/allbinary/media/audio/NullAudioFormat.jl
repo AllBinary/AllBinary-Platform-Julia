@@ -1,30 +1,49 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+mutable struct NullAudioFormat <: JObject
+    NullAudioFormat() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const NullAudioFormat_NULL_AUDIO_FORMATValue = Ref{Any}(nothing)
+const NullAudioFormat_NULL_AUDIO_FORMATSet = Ref(false)
+function staticGet_NULL_AUDIO_FORMAT(::Type{NullAudioFormat})
+    if !NullAudioFormat_NULL_AUDIO_FORMATSet[]
+        NullAudioFormat_NULL_AUDIO_FORMATSet[] = true
+        NullAudioFormat_NULL_AUDIO_FORMATValue[] = newAudioFormat(staticGet_Encoding(AudioFormat).PCM_UNSIGNED, 0.0f0, Int32(0), Int32(0), Int32(0), 0.0f0, false)
+    end
+    NullAudioFormat_NULL_AUDIO_FORMATValue[]
+end
+function staticSet_NULL_AUDIO_FORMAT(::Type{NullAudioFormat}, value)
+    NullAudioFormat_NULL_AUDIO_FORMATSet[] = true
+    NullAudioFormat_NULL_AUDIO_FORMATValue[] = value
+end
 
+function initFieldsNullAudioFormat(this::NullAudioFormat)
+    nothing
+end
 
-class NullAudioFormat:
-    NULL_AUDIO_FORMAT: AudioFormat = None
-# from javax.sound.sampled.AudioFormat import AudioFormat
+function initNullAudioFormat(this::NullAudioFormat)
+    initFieldsNullAudioFormat(this)
+end
 
-
-def _NullAudioFormat_NULL_AUDIO_FORMAT() -> object:
-    return AudioFormat(AudioFormat.Encoding.PCM_UNSIGNED, 0.0, 0, 0, 0, 0.0, False)
-
-lazy_static(NullAudioFormat, "NULL_AUDIO_FORMAT", _NullAudioFormat_NULL_AUDIO_FORMAT)
+function newNullAudioFormat()
+    this = NullAudioFormat()
+    initNullAudioFormat(this)
+    this
+end
 

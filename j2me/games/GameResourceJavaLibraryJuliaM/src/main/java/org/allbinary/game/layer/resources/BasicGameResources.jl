@@ -63,7 +63,7 @@ end
 function init(this::BasicGameResources, ROOT, SIZE)
         try
             local scale::Int32 = AllBinary.intValue(AllBinary.getValue(AllBinary.getInstance(GameConfigurationCentral).SCALE))
-            if scale > Int32(1) && scale - Int32(1) < Int32(Base.length(SIZE))
+            if scale > Int32(1) && scale - Int32(1) < jArrayLength(SIZE)
                 AllBinary.append(this, ROOT, SIZE[scale - Int32(1) + 1])
             else
                 throw(jNewException("Exception", AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Invalid Value: "), scale))))

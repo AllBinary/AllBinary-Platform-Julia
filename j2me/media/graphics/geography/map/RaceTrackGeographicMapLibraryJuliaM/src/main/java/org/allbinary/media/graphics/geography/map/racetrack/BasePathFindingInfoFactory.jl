@@ -1,125 +1,141 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+mutable struct BasePathFindingInfoFactory <: JObject
+    logUtil::Any
+    BasePathFindingInfoFactory() = new()
+end
 
-from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface import GeographicMapCellPositionFactoryInitVisitorInterface
+
+function initFieldsBasePathFindingInfoFactory(this::BasePathFindingInfoFactory)
+    this.logUtil = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    nothing
+end
+
+function initBasePathFindingInfoFactory(this::BasePathFindingInfoFactory)
+    initFieldsBasePathFindingInfoFactory(this)
+end
+
+function newBasePathFindingInfoFactory()
+    this = BasePathFindingInfoFactory()
+    initBasePathFindingInfoFactory(this)
+    this
+end
 
 
-class BasePathFindingInfoFactory:
+function init(this::BasePathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray)
+        #= Java local class: move it to the top level
+mutable struct RaceTrackGeographicMapCellPositionFactoryInitVisitor <: JObject
+    startLineId::Int32
+    finishLineId::Int32
+    pathFindingInfoFactory::Any
+    geographicMapInterface::Any
+    pathFindingInfo::Any
+    mapArray::Any
+    RaceTrackGeographicMapCellPositionFactoryInitVisitor() = new()
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    # throws Exception
-    def init(self, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: list[list[int]]) -> None:
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-        from org.allbinary.string.CommonSeps import CommonSeps
-        class RaceTrackGeographicMapCellPositionFactoryInitVisitor(GeographicMapCellPositionFactoryInitVisitorInterface):
-
-            def _init_fields(self) -> None:
-                self.startLineId: int = None
-                self.finishLineId: int = None
-                self.pathFindingInfoFactory: BasePathFindingInfoFactory = None
+function initFieldsRaceTrackGeographicMapCellPositionFactoryInitVisitor(this::RaceTrackGeographicMapCellPositionFactoryInitVisitor)
+    this.startLineId = Int32(0)
+    this.finishLineId = Int32(0)
+    this.pathFindingInfoFactory = nothing
+    this.geographicMapInterface = nothing
+    this.pathFindingInfo = nothing
+    this.mapArray = nothing
             
-
-            def __init__(self, pathFindingInfoFactory: BasePathFindingInfoFactory) -> None:
-                from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-                self._init_fields()
-                self.pathFindingInfoFactory = pathFindingInfoFactory
-                raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory = self.geographicMapInterface.getGeographicMapCellTypeFactory()
-                self.startLineId = raceTrackGeographicMapCellTypeFactory.getStartType()
-                self.finishLineId = raceTrackGeographicMapCellTypeFactory.getEndType()
             
+            
+            
+            
+            
+    nothing
+end
+        
 
-            # throws Exception
-            def visit(self, tiledLayer: AllBinaryTiledLayer, cellPosition: GeographicMapCellPosition) -> None:
-                from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory import RaceTrackRoadsGeographicMapCellHistoryFactory
-                from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-                from org.allbinary.logic.string.StringMaker import StringMaker
-                from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-                from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-                from org.allbinary.string.CommonSeps import CommonSeps
-                row: int = cellPosition.getRow()
-                column: int = cellPosition.getColumn()
-                try:
-                    cellTypeId: int = self.mapArray[row][column]
-                    geographicCellType: int = self.geographicMapInterface.getCellTypeFromMapCellTypeInt(cellTypeId)
-                    if geographicCellType == self.startLineId:
-                        self.pathFindingInfoFactory.addStartPathFindingNode(self.pathFindingInfo, cellPosition)
-                    if geographicCellType == self.finishLineId:
-                        if geographicCellType == self.startLineId:
-                            self.pathFindingInfoFactory.addEndPathFindingNode(self.pathFindingInfo, self.geographicMapInterface.getGeographicMapCellPositionFactoryInterface().getInstance(self.geographicMapInterface, cellPosition.getColumn(), cellPosition.getRow(), tiledLayer.getColumns(), tiledLayer.getRows(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight()))
-                        else:
-                            self.pathFindingInfoFactory.addEndPathFindingNode(self.pathFindingInfo, cellPosition)
-                    raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory = self.geographicMapInterface.getGeographicMapCellTypeFactory()
-                    geographicMapCellTypeFactory: GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
-                    if raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellTypeFactory.get(geographicCellType)):
-                        RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance().track(cellPosition)
-                    else:
-                        pass
-                except Exception as e:
-                    commonSeps: CommonSeps = CommonSeps.getInstance()
-                    self.pathFindingInfoFactory.logUtil.put(str(StringMaker().append(commonSeps.BRACKET_OPEN).appendint(row).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(column).append("] in [").appendint(len(self.mapArray)).append(commonSeps.BRACKET_CLOSE).append(commonSeps.BRACKET_OPEN).appendint(len(self.mapArray[0])).append(commonSeps.BRACKET_CLOSE)), self, "visit", e)
-                    raise e
-        geographicMapInterface.getGeographicMapCellPositionFactory().visit(RaceTrackGeographicMapCellPositionFactoryInitVisitor(self))
-    
+function initRaceTrackGeographicMapCellPositionFactoryInitVisitor(this::RaceTrackGeographicMapCellPositionFactoryInitVisitor, pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray)
+        initFieldsRaceTrackGeographicMapCellPositionFactoryInitVisitor(this)
+                this.pathFindingInfoFactory = pathFindingInfoFactory
+                this.geographicMapInterface = geographicMapInterface
+                this.pathFindingInfo = pathFindingInfo
+                this.mapArray = mapArray
+                local raceTrackGeographicMapCellTypeFactory = AllBinary.getGeographicMapCellTypeFactory(geographicMapInterface)
+                this.startLineId = AllBinary.getStartType(raceTrackGeographicMapCellTypeFactory)
+                this.finishLineId = AllBinary.getEndType(raceTrackGeographicMapCellTypeFactory)
+        nothing
+end
 
-    # throws Exception
-    def addStartPathFindingNode(self, pathFindingInfo: PathFindingInfo, startGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.logic.NullUtil import NullUtil
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
-        pathFindingInfo.addStartPathFindingNode(PathFindingNode(NullUtil.getInstance().NULL_OBJECT, startGeographicMapCellPosition))
-    
+function newRaceTrackGeographicMapCellPositionFactoryInitVisitor(pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray)
+    this = RaceTrackGeographicMapCellPositionFactoryInitVisitor()
+    initRaceTrackGeographicMapCellPositionFactoryInitVisitor(this, pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray)
+    this
+end
+        
 
-    # throws Exception
-    def addEndPathFindingNode(self, pathFindingInfo: PathFindingInfo, endGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.logic.NullUtil import NullUtil
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
-        pathFindingInfo.addEndPathFindingNode(PathFindingNode(NullUtil.getInstance().NULL_OBJECT, endGeographicMapCellPosition))
-    
+function visit(this::RaceTrackGeographicMapCellPositionFactoryInitVisitor, tiledLayer, cellPosition)
+                local row::Int32 = AllBinary.getRow(cellPosition)
+                local column::Int32 = AllBinary.getColumn(cellPosition)
+                try
+                    local cellTypeId::Int32 = this.mapArray[row + 1][column + 1]
+                    local geographicCellType::Int32 = AllBinary.getCellTypeFromMapCellTypeInt(this.geographicMapInterface, cellTypeId)
+                    if geographicCellType == this.startLineId
+                        AllBinary.addStartPathFindingNode(this.pathFindingInfoFactory, this.pathFindingInfo, cellPosition)
+                    end
+                    if geographicCellType == this.finishLineId
+                        if geographicCellType == this.startLineId
+                            AllBinary.addEndPathFindingNode(this.pathFindingInfoFactory, this.pathFindingInfo, AllBinary.getInstance(AllBinary.getGeographicMapCellPositionFactoryInterface(this.geographicMapInterface), this.geographicMapInterface, AllBinary.getColumn(cellPosition), AllBinary.getRow(cellPosition), AllBinary.getColumns(tiledLayer), AllBinary.getRows(tiledLayer), AllBinary.getCellWidth(tiledLayer), AllBinary.getCellHeight(tiledLayer)))
+                        else
+                            AllBinary.addEndPathFindingNode(this.pathFindingInfoFactory, this.pathFindingInfo, cellPosition)
+                        end
+                    end
+                    local raceTrackGeographicMapCellTypeFactory = AllBinary.getGeographicMapCellTypeFactory(this.geographicMapInterface)
+                    local geographicMapCellTypeFactory = AllBinary.getInstance(GeographicMapCellTypeFactory)
+                    if AllBinary.isPath(raceTrackGeographicMapCellTypeFactory, AllBinary.get(geographicMapCellTypeFactory, geographicCellType))
+                        AllBinary.track(AllBinary.getInstance(RaceTrackRoadsGeographicMapCellHistoryFactory), cellPosition)
+                    else
+                        nothing
+                    end
+                catch e
+                    local commonSeps = AllBinary.getInstance(CommonSeps)
+                    AllBinary.put(this.pathFindingInfoFactory.logUtil, AllBinary.toString(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.appendint(AllBinary.append(newStringMaker(), commonSeps.BRACKET_OPEN), row), commonSeps.BRACKET_CLOSE), commonSeps.BRACKET_OPEN), column), "] in ["), jArrayLength(this.mapArray)), commonSeps.BRACKET_CLOSE), commonSeps.BRACKET_OPEN), jArrayLength(this.mapArray[Int32(0) + 1])), commonSeps.BRACKET_CLOSE)), this, "visit", e)
+                    throw(e)
+                end
+        nothing
+end
+=#
+        AllBinary.visit(AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface), newRaceTrackGeographicMapCellPositionFactoryInitVisitor(this, geographicMapInterface, pathFindingInfo, mapArray))
+        nothing
+end
 
-    # throws Exception
-    def getInstancePathFindingInfo(self, geographicMapInterface: BasicGeographicMap, graphArray: list[list[int]]) -> PathFindingInfo:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-        raise RuntimeError()
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-# from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-# from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
-# from org.allbinary.string.CommonSeps import CommonSeps
 
+function addStartPathFindingNode(this::BasePathFindingInfoFactory, pathFindingInfo, startGeographicMapCellPosition)
+        AllBinary.addStartPathFindingNode(pathFindingInfo, newPathFindingNode(AllBinary.getInstance(NullUtil).NULL_OBJECT, startGeographicMapCellPosition))
+        nothing
+end
+
+
+function addEndPathFindingNode(this::BasePathFindingInfoFactory, pathFindingInfo, endGeographicMapCellPosition)
+        AllBinary.addEndPathFindingNode(pathFindingInfo, newPathFindingNode(AllBinary.getInstance(NullUtil).NULL_OBJECT, endGeographicMapCellPosition))
+        nothing
+end
+
+
+function getInstancePathFindingInfo(this::BasePathFindingInfoFactory, geographicMapInterface, graphArray)
+        throw(jNewException("RuntimeException", ""))
+end
 

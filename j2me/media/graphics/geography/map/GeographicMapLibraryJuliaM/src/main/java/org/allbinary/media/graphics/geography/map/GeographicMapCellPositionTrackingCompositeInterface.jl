@@ -1,15 +1,7 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
-
-
-
-# Java interface
-class GeographicMapCellPositionTrackingCompositeInterface:
-    
-
-    def getGeographicMapCellPositionTracking(self) -> GeographicMapCellPositionTracking:
-        raise NotImplementedError()
+# Java interface GeographicMapCellPositionTrackingCompositeInterface: Julia dispatches on the class so an interface is an abstract type
+abstract type GeographicMapCellPositionTrackingCompositeInterface <: JObject end
 
 

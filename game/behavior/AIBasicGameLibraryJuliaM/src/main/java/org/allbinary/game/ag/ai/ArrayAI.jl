@@ -44,7 +44,7 @@ end
 
 
 function processAI(this::ArrayAI, allBinaryLayerManager)
-        local size::Int32 = Int32(Base.length(this.artificialIntelligenceInterfaceArray))
+        local size::Int32 = jArrayLength(this.artificialIntelligenceInterfaceArray)
         let
             local index::Int32 = Int32(0)
             while index < size

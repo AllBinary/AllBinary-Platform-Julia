@@ -1,44 +1,60 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+mutable struct LinePathAnimation <: JObject
+    LinePathAnimation() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const LinePathAnimation_instanceValue = Ref{Any}(nothing)
+const LinePathAnimation_instanceSet = Ref(false)
+function staticGet_instance(::Type{LinePathAnimation})
+    if !LinePathAnimation_instanceSet[]
+        LinePathAnimation_instanceSet[] = true
+        LinePathAnimation_instanceValue[] = newLinePathAnimation()
+    end
+    LinePathAnimation_instanceValue[]
+end
+function staticSet_instance(::Type{LinePathAnimation}, value)
+    LinePathAnimation_instanceSet[] = true
+    LinePathAnimation_instanceValue[] = value
+end
+
+function initFieldsLinePathAnimation(this::LinePathAnimation)
+    nothing
+end
+
+function initLinePathAnimation(this::LinePathAnimation)
+    initFieldsLinePathAnimation(this)
+end
+
+function newLinePathAnimation()
+    this = LinePathAnimation()
+    initLinePathAnimation(this)
+    this
+end
 
 
-class LinePathAnimation:
-    instance: LinePathAnimation = None
-    
-
-    @staticmethod
-    def getInstance() -> LinePathAnimation:
-        return LinePathAnimation.instance
-    
-
-    def paint(self, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.layer.Layer import Layer
-        graphics.drawLine(nextPoint.getX(), nextPoint.getY(), point.getX(), point.getY())
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.layer.Layer import Layer
+function getInstance(::Type{LinePathAnimation})
+        return staticGet_instance(LinePathAnimation)
+end
 
 
-def _LinePathAnimation_instance() -> object:
-    return LinePathAnimation()
-
-lazy_static(LinePathAnimation, "instance", _LinePathAnimation_instance)
+function paint(this::LinePathAnimation, graphics, point, nextPoint, tiledLayer)
+        AllBinary.drawLine(graphics, AllBinary.getX(nextPoint), AllBinary.getY(nextPoint), AllBinary.getX(point), AllBinary.getY(point))
+        nothing
+end
 

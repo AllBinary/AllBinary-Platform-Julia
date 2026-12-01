@@ -177,7 +177,7 @@ end
 
 
 function addAll(this::BasicArrayList, newObjectArray)
-        local numSize::Int32 = Int32(Base.length(newObjectArray))
+        local numSize::Int32 = jArrayLength(newObjectArray)
         AllBinary.ensureCapacity(this, this.currentIndex + numSize)
         jArraycopy(newObjectArray, Int32(0), this.objectArray, this.currentIndex, numSize)
         this.currentIndex += numSize
@@ -186,7 +186,7 @@ end
 
 
 function ensureCapacity(this::BasicArrayList, minSize)
-        local oldCapacity::Int32 = Int32(Base.length(this.objectArray))
+        local oldCapacity::Int32 = jArrayLength(this.objectArray)
         if minSize > oldCapacity
             local newCapacity::Int32 = ((oldCapacity * Int32(3)) >> Int32(1)) + Int32(1)
             if newCapacity < minSize
@@ -199,7 +199,7 @@ end
 
 
 function trimToSize(this::BasicArrayList)
-        local oldCapacity::Int32 = Int32(Base.length(this.objectArray))
+        local oldCapacity::Int32 = jArrayLength(this.objectArray)
         if this.currentIndex < oldCapacity
             this.objectArray = AllBinary.copyOf(this.arrayUtil, this.objectArray, this.currentIndex)
         end
@@ -336,11 +336,11 @@ end
 
 
 function toArrayType(this::BasicArrayList, objectArray)
-        if Int32(Base.length(objectArray)) < this.currentIndex
+        if jArrayLength(objectArray) < this.currentIndex
             return AllBinary.copyOfType(this.arrayUtil, this.objectArray, this.currentIndex, jClassName(objectArray))
         end
         jArraycopy(this.objectArray, Int32(0), objectArray, Int32(0), this.currentIndex)
-        if Int32(Base.length(objectArray)) > this.currentIndex
+        if jArrayLength(objectArray) > this.currentIndex
             objectArray[this.currentIndex + 1] = nothing
         end
         return objectArray

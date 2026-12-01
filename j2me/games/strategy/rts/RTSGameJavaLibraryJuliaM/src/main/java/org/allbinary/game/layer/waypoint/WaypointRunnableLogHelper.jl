@@ -1,45 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+mutable struct WaypointRunnableLogHelper <: JObject
+    WaypointRunnableLogHelper() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const WaypointRunnableLogHelper_instanceValue = Ref{Any}(nothing)
+const WaypointRunnableLogHelper_instanceSet = Ref(false)
+function staticGet_instance(::Type{WaypointRunnableLogHelper})
+    if !WaypointRunnableLogHelper_instanceSet[]
+        WaypointRunnableLogHelper_instanceSet[] = true
+        WaypointRunnableLogHelper_instanceValue[] = newWaypointRunnableLogHelper()
+    end
+    WaypointRunnableLogHelper_instanceValue[]
+end
+function staticSet_instance(::Type{WaypointRunnableLogHelper}, value)
+    WaypointRunnableLogHelper_instanceSet[] = true
+    WaypointRunnableLogHelper_instanceValue[] = value
+end
+
+function initFieldsWaypointRunnableLogHelper(this::WaypointRunnableLogHelper)
+    nothing
+end
+
+function initWaypointRunnableLogHelper(this::WaypointRunnableLogHelper)
+    initFieldsWaypointRunnableLogHelper(this)
+end
+
+function newWaypointRunnableLogHelper()
+    this = WaypointRunnableLogHelper()
+    initWaypointRunnableLogHelper(this)
+    this
+end
 
 
-class WaypointRunnableLogHelper:
-    instance: WaypointRunnableLogHelper = None
-    
-
-    @staticmethod
-    def getInstance() -> WaypointRunnableLogHelper:
-        return WaypointRunnableLogHelper.instance
-    
-
-    def start(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
-
-    def end(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
+function getInstance(::Type{WaypointRunnableLogHelper})
+        return staticGet_instance(WaypointRunnableLogHelper)
+end
 
 
-def _WaypointRunnableLogHelper_instance() -> object:
-    return WaypointRunnableLogHelper()
+function start(this::WaypointRunnableLogHelper, pathFindingLayerInterface)
+        nothing
+        nothing
+end
 
-lazy_static(WaypointRunnableLogHelper, "instance", _WaypointRunnableLogHelper_instance)
+
+function end_(this::WaypointRunnableLogHelper, pathFindingLayerInterface)
+        nothing
+        nothing
+end
 

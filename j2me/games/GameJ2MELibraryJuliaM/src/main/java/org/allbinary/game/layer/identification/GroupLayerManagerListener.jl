@@ -146,7 +146,7 @@ function isIdInList(this::GroupLayerManagerListener, id, excludeGroupList)
             while index >= Int32(0)
             try
             groupInterfaceArray = (excludeGroupList.objectArray[index + 1])
-            local size2::Int32 = Int32(Base.length(groupInterfaceArray))
+            local size2::Int32 = jArrayLength(groupInterfaceArray)
             let
                 local index2::Int32 = Int32(0)
                 while index2 < size2
@@ -208,7 +208,7 @@ end
 function onCreateLayerManagerEvent(this::GroupLayerManagerListener, layerManagerEvent)
         local layerInterface = AllBinary.getLayerInterface(layerManagerEvent)
         local groupInterfaceArray = AllBinary.getGroupInterface(layerInterface)
-        local size::Int32 = Int32(Base.length(groupInterfaceArray))
+        local size::Int32 = jArrayLength(groupInterfaceArray)
         local id::Int32 = Int32(0)
         local groupList = nothing
         let
@@ -237,7 +237,7 @@ end
 function onDeleteLayerManagerEvent(this::GroupLayerManagerListener, layerManagerEvent)
         local layerInterface = AllBinary.getLayerInterface(layerManagerEvent)
         local groupInterfaceArray = AllBinary.getGroupInterface(layerInterface)
-        local size::Int32 = Int32(Base.length(groupInterfaceArray))
+        local size::Int32 = jArrayLength(groupInterfaceArray)
         local id::Int32 = Int32(0)
         local groupList = nothing
         let

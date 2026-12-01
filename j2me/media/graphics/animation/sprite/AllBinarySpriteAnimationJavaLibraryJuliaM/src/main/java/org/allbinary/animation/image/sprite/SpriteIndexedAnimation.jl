@@ -41,8 +41,8 @@ function initSpriteIndexedAnimation(this::SpriteIndexedAnimation, sprite, image,
         this.sprite = sprite
         this.image = image
         this.basicColorArray = basicColorArray
-        if Int32(Base.length(this.basicColorArray)) != Int32(0) && AllBinary.getSize(this) != Int32(Base.length(this.basicColorArray))
-            throw(jNewException("Exception", AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonLabels).TOTAL_LABEL), AllBinary.getSize(this)), "!="), Int32(Base.length(this.basicColorArray))))))
+        if jArrayLength(this.basicColorArray) != Int32(0) && AllBinary.getSize(this) != jArrayLength(this.basicColorArray)
+            throw(jNewException("Exception", AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonLabels).TOTAL_LABEL), AllBinary.getSize(this)), "!="), jArrayLength(this.basicColorArray)))))
         end
         nothing
 end
@@ -62,7 +62,7 @@ end
 function setBasicColorP(this::SpriteIndexedAnimation, basicColor)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(this.basicColorArray))
+            while index < jArrayLength(this.basicColorArray)
             try
             if basicColor === this.basicColorArray[index + 1]
                 AllBinary.setFrame(this, index)
@@ -78,7 +78,7 @@ end
 
 
 function getBasicColorP(this::SpriteIndexedAnimation)
-        if Int32(Base.length(this.basicColorArray)) < AllBinary.getFrame(this)
+        if jArrayLength(this.basicColorArray) < AllBinary.getFrame(this)
             return this.basicColorArray[AllBinary.getFrame(this) + 1]
         else
             return AllBinary.getInstance(BasicColorFactory).WHITE

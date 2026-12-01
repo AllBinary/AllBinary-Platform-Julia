@@ -1,45 +1,57 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+# extends PathFinderGraphVisitorFactoryBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PathFinderGraphHackVisitorFactory <: JObject
+    edgeMinimum::Int32
+    minPathWeight::Int32
+    maxPathWeight::Int32
+    PathFinderGraphHackVisitorFactory() = new()
+end
 
-from org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorFactoryBase import PathFinderGraphVisitorFactoryBase
 
-
-class PathFinderGraphHackVisitorFactory(PathFinderGraphVisitorFactoryBase):
-
-    def _init_fields(self) -> None:
-        self.edgeMinimum: int = None
-        self.minPathWeight: int = None
-        self.maxPathWeight: int = None
+function initFieldsPathFinderGraphHackVisitorFactory(this::PathFinderGraphHackVisitorFactory)
+    this.edgeMinimum = Int32(0)
+    this.minPathWeight = Int32(0)
+    this.maxPathWeight = Int32(0)
     
-
-    def __init__(self, edgeMinimum: int, minPathWeight: int, maxPathWeight: int) -> None:
-        super().__init__()
-        self._init_fields()
-        self.edgeMinimum = edgeMinimum
-        self.minPathWeight = minPathWeight
-        self.maxPathWeight = maxPathWeight
     
+    
+    nothing
+end
 
-    def getInstance(self, geographicMapInterface: BasicGeographicMap) -> PathFinderGraphVisitorBase:
-        from org.allbinary.game.media.graphics.geography.map.racetrack.PathFinderGraphHackVisitor import PathFinderGraphHackVisitor
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase import PathFinderGraphVisitorBase
-        return PathFinderGraphHackVisitor(geographicMapInterface, self.edgeMinimum, self.minPathWeight, self.maxPathWeight)
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase import PathFinderGraphVisitorBase
 
+function initPathFinderGraphHackVisitorFactory(this::PathFinderGraphHackVisitorFactory, edgeMinimum, minPathWeight, maxPathWeight)
+        initPathFinderGraphVisitorFactoryBase(this)
+        initFieldsPathFinderGraphHackVisitorFactory(this)
+        this.edgeMinimum = edgeMinimum
+        this.minPathWeight = minPathWeight
+        this.maxPathWeight = maxPathWeight
+        nothing
+end
+
+function newPathFinderGraphHackVisitorFactory(edgeMinimum, minPathWeight, maxPathWeight)
+    this = PathFinderGraphHackVisitorFactory()
+    initPathFinderGraphHackVisitorFactory(this, edgeMinimum, minPathWeight, maxPathWeight)
+    this
+end
+
+
+function getInstance(this::PathFinderGraphHackVisitorFactory, geographicMapInterface)
+        return newPathFinderGraphHackVisitor(geographicMapInterface, this.edgeMinimum, this.minPathWeight, this.maxPathWeight)
+end
 

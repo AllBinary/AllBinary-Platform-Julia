@@ -1,114 +1,106 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.unit
 
-from __future__ import annotations
+mutable struct UnitItemArrayFactory <: JObject
+    commonSeps::Any
+    basicColor::Any
+    resources::Any
+    UnitItemArrayFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface import ItemArraySingletonFactoryInterface
+const UnitItemArrayFactory_ITEMSValue = Ref{Any}(nothing)
+const UnitItemArrayFactory_ITEMSSet = Ref(false)
+function staticGet_ITEMS(::Type{UnitItemArrayFactory})
+    if !UnitItemArrayFactory_ITEMSSet[]
+        UnitItemArrayFactory_ITEMSSet[] = true
+        UnitItemArrayFactory_ITEMSValue[] = AllBinary.getInstance(CustomItemUtil).CUSTOM_ITEM_ARRAY
+    end
+    UnitItemArrayFactory_ITEMSValue[]
+end
+function staticSet_ITEMS(::Type{UnitItemArrayFactory}, value)
+    UnitItemArrayFactory_ITEMSSet[] = true
+    UnitItemArrayFactory_ITEMSValue[] = value
+end
 
-
-class UnitItemArrayFactory(ItemArraySingletonFactoryInterface):
-    ITEMS: list[ABCustomItem] = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.basicColor: BasicColor = BasicColorFactory.getInstance().WHITE
-        self.resources: list[BasicGameResources] = None
+function initFieldsUnitItemArrayFactory(this::UnitItemArrayFactory)
+    this.commonSeps = nothing
+    this.basicColor = nothing
+    this.resources = nothing
+    this.commonSeps = AllBinary.getInstance(CommonSeps)
+    this.basicColor = AllBinary.getInstance(BasicColorFactory).WHITE
     
+    nothing
+end
 
-    def __init__(self, resources: list[BasicGameResources]) -> None:
-        from org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
-        self._init_fields()
-        self.resources = resources
-    
 
-    # throws Exception
-    def createFlagItem(self, flagResources: FlagGameResources, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface) -> ABCustomItem:
-        from org.allbinary.game.layer.waypoint.FlagGameResources import FlagGameResources
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.layer.LayerInterfaceFactoryInterface import LayerInterfaceFactoryInterface
-        name: str = flagResources.NAME
-        index: int = name.find(self.commonSeps.SPACE)
-        if index >= 0:
-            name = name[index:]
-        return self.createNamedFlagItem(flagResources, name, layerInterfaceFactoryInterface)
-    
+function initUnitItemArrayFactory(this::UnitItemArrayFactory, resources)
+        initFieldsUnitItemArrayFactory(this)
+        this.resources = resources
+        nothing
+end
 
-    # throws Exception
-    def createNamedFlagItem(self, flagResources: FlagGameResources, name: str, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface) -> ABCustomItem:
-        from org.allbinary.game.layer.unit.IMAGE_CACHE import IMAGE_CACHE
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.ImageItem import ImageItem
-        from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
-        from org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem import LayerInterfaceFactoryImageItem
-        from org.allbinary.game.layer.item.RTSLayerTextAnimation import RTSLayerTextAnimation
-        from org.allbinary.game.layer.waypoint.FlagGameResources import FlagGameResources
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.image.GameFeatureImageCacheFactory import GameFeatureImageCacheFactory
-        from org.allbinary.animation.Animation import Animation
-        from org.allbinary.image.ImageCache import ImageCache
-        from org.allbinary.layer.LayerInterfaceFactoryInterface import LayerInterfaceFactoryInterface
-        IMAGE_CACHE: ImageCache = GameFeatureImageCacheFactory.getInstance()
-        image: Image = IMAGE_CACHE.getWithKey(flagResources.RESOURCE_ICON)
-        item: ABCustomItem = LayerInterfaceFactoryImageItem(name, image, ImageItem.LAYOUT_DEFAULT, flagResources.NAME, self.basicColor, [RTSLayerTextAnimation(RTSGameStrings.getInstance().DRAGGABLE, image)], layerInterfaceFactoryInterface)
+function newUnitItemArrayFactory(resources)
+    this = UnitItemArrayFactory()
+    initUnitItemArrayFactory(this, resources)
+    this
+end
+
+
+function createFlagItem(this::UnitItemArrayFactory, flagResources, layerInterfaceFactoryInterface)
+        local name = flagResources.NAME
+        local index::Int32 = jIndexOf(name, this.commonSeps.SPACE)
+        if index >= Int32(0)
+            name = jSubstring(name, index)
+        end
+        return AllBinary.createNamedFlagItem(this, flagResources, name, layerInterfaceFactoryInterface)
+end
+
+
+function createNamedFlagItem(this::UnitItemArrayFactory, flagResources, name, layerInterfaceFactoryInterface)
+        local IMAGE_CACHE = AllBinary.getInstance(GameFeatureImageCacheFactory)
+        local image = AllBinary.getWithKey(IMAGE_CACHE, flagResources.RESOURCE_ICON)
+        local item = newLayerInterfaceFactoryImageItem(name, image, staticGet_LAYOUT_DEFAULT(ImageItem), flagResources.NAME, this.basicColor, Any[newRTSLayerTextAnimation(AllBinary.getInstance(RTSGameStrings).DRAGGABLE, image)], layerInterfaceFactoryInterface)
         return item
-    
+end
 
-    # throws Exception
-    def getItems(self) -> list[ABCustomItem]:
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        return UnitItemArrayFactory.ITEMS
-    
 
-    def getResources(self) -> list[BasicGameResources]:
-        from org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
-        return self.resources
-    
+function getItems(this::UnitItemArrayFactory)
+        return staticGet_ITEMS(UnitItemArrayFactory)
+end
 
-    def indexOf(self, basicGameResources: BasicGameResources) -> int:
-        from org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
-        for index in range(len(self.resources) - 1, 0 - 1, -1):
-            if self.resources[index] == basicGameResources:
+
+function getResources(this::UnitItemArrayFactory)
+        return this.resources
+end
+
+
+function indexOf(this::UnitItemArrayFactory, basicGameResources)
+        let
+            local index::Int32 = jArrayLength(this.resources) - Int32(1)
+            while index >= Int32(0)
+            try
+            if this.resources[index + 1] === basicGameResources
                 return index
-        return -1
-# from javax.microedition.lcdui.Image import Image
-# from javax.microedition.lcdui.ImageItem import ImageItem
-# from org.allbinary.game.layer.RTSGameStrings import RTSGameStrings
-# from org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem import LayerInterfaceFactoryImageItem
-# from org.allbinary.game.layer.item.RTSLayerTextAnimation import RTSLayerTextAnimation
-# from org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
-# from org.allbinary.game.layer.waypoint.FlagGameResources import FlagGameResources
-# from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-# from org.allbinary.image.GameFeatureImageCacheFactory import GameFeatureImageCacheFactory
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.animation.Animation import Animation
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.graphics.form.item.CustomItemUtil import CustomItemUtil
-# from org.allbinary.image.ImageCache import ImageCache
-# from org.allbinary.layer.LayerInterfaceFactoryInterface import LayerInterfaceFactoryInterface
-
-
-def _UnitItemArrayFactory_ITEMS() -> object:
-    from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-    from org.allbinary.graphics.form.item.CustomItemUtil import CustomItemUtil
-    return CustomItemUtil.getInstance().CUSTOM_ITEM_ARRAY
-
-lazy_static(UnitItemArrayFactory, "ITEMS", _UnitItemArrayFactory_ITEMS)
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        return -Int32(1)
+end
 

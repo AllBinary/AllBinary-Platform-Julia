@@ -98,7 +98,7 @@ function paint(this::CountedLayersHudPaintable, graphics)
         AllBinary.process(this.myFontProcessor, graphics)
         local lastWidth::Int32 = AllBinary.getLastWidth(this.displayInfoSingleton)
         local widthEdge::Int32 = lastWidth - this.dropSize
-        local size::Int32 = Int32(Base.length(this.partInterfaceArray))
+        local size::Int32 = jArrayLength(this.partInterfaceArray)
         local count::Int32 = Int32(0)
         local y::Int32 = Int32(0)
         local countedLayerInterfaceFactory = nothing
@@ -119,7 +119,7 @@ function paint(this::CountedLayersHudPaintable, graphics)
                 AllBinary.setColor(graphics, this.countedTotalStringColor)
                 AllBinary.paint(countedLayerInterfaceFactory, graphics)
                 charArray = AllBinary.getTotalString(countedLayerInterfaceFactory)
-                AllBinary.drawChars(graphics, charArray, Int32(0), Int32(Base.length(charArray)), widthEdge - AllBinary.getXOffset(countedLayerInterfaceFactory), y, Int32(0))
+                AllBinary.drawChars(graphics, charArray, Int32(0), jArrayLength(charArray), widthEdge - AllBinary.getXOffset(countedLayerInterfaceFactory), y, Int32(0))
                 count += Int32(1)
             end
             finally

@@ -75,7 +75,7 @@ function mutilate(this::BasicCrypt, array)
         local value::Int8 = Int8(0)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(this.key))
+            while index < jArrayLength(this.key)
             try
             value = this.key[index + 1]
             array = AllBinary.xor(this.byteUtil, array, value)

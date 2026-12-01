@@ -27,7 +27,7 @@ end
 
 
 function initVectorRotationAnimation(this::VectorRotationAnimation, currentPoints, basicColor, animationBehavior)
-        initVectorBaseRotationAnimation(this, AllBinary.getInstance(AngleInfo, (((AllBinary.getInstance(AngleFactory).TOTAL_ANGLE ÷ Int32(Base.length(currentPoints)))) % Int16)), currentPoints, basicColor, animationBehavior)
+        initVectorBaseRotationAnimation(this, AllBinary.getInstance(AngleInfo, (((AllBinary.getInstance(AngleFactory).TOTAL_ANGLE ÷ jArrayLength(currentPoints))) % Int16)), currentPoints, basicColor, animationBehavior)
         AllBinary.adjustAngle(this.angleInfo, AllBinary.getFrame(this))
         nothing
 end

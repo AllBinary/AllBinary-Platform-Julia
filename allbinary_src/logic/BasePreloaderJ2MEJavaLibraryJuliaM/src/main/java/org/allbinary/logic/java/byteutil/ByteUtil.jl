@@ -57,8 +57,8 @@ end
 
 
 function xor(this::ByteUtil, array, mask)
-        local bytes = jNewArray(Int8, Int32(Base.length(array)), Int8(0))
-        local size::Int32 = Int32(Base.length(array))
+        local bytes = jNewArray(Int8, jArrayLength(array), Int8(0))
+        local size::Int32 = jArrayLength(array)
         local index::Int32 = Int32(0)
         local currentByte::Int8 = Int8(0)
         while index < size
@@ -71,8 +71,8 @@ end
 
 
 function not(this::ByteUtil, array)
-        local bytes = jNewArray(Int8, Int32(Base.length(array)), Int8(0))
-        local size::Int32 = Int32(Base.length(array))
+        local bytes = jNewArray(Int8, jArrayLength(array), Int8(0))
+        local size::Int32 = jArrayLength(array)
         local index::Int32 = Int32(0)
         while index < size
             bytes[index + 1] = ((~array[index + 1]) % Int8)
@@ -113,12 +113,12 @@ end
 
 
 function compare(this::ByteUtil, newByteArray, oldByteArray)
-        if Int32(Base.length(newByteArray)) != Int32(Base.length(oldByteArray))
+        if jArrayLength(newByteArray) != jArrayLength(oldByteArray)
             return false
         else
             nothing
         end
-        local size::Int32 = Int32(Base.length(newByteArray))
+        local size::Int32 = jArrayLength(newByteArray)
         let
             local index::Int32 = Int32(0)
             while index < size
@@ -136,10 +136,10 @@ end
 
 
 function compareWithStats(this::ByteUtil, newByteArray, newSize, oldByteArray, stats)
-        if newSize != Int32(Base.length(oldByteArray))
+        if newSize != jArrayLength(oldByteArray)
             stats[Int32(0) + 1] = -Int32(1)
             stats[Int32(2) + 1] = newSize
-            stats[Int32(3) + 1] = Int32(Base.length(oldByteArray))
+            stats[Int32(3) + 1] = jArrayLength(oldByteArray)
             return false
         else
             stats[Int32(0) + 1] = newSize

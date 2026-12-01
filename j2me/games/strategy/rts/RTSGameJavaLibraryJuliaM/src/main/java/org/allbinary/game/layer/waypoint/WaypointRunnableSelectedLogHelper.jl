@@ -1,61 +1,74 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-# 
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-# 
-# Created By: Travis Berthelot 
-#  
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+  
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+  
+  Created By: Travis Berthelot 
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+# extends WaypointRunnableLogHelper: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct WaypointRunnableSelectedLogHelper <: JObject
+    logUtil::Any
+    commonStrings::Any
+    WaypointRunnableSelectedLogHelper() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper import WaypointRunnableLogHelper
+const WaypointRunnableSelectedLogHelper_instanceCValue = Ref{Any}(nothing)
+const WaypointRunnableSelectedLogHelper_instanceCSet = Ref(false)
+function staticGet_instanceC(::Type{WaypointRunnableSelectedLogHelper})
+    if !WaypointRunnableSelectedLogHelper_instanceCSet[]
+        WaypointRunnableSelectedLogHelper_instanceCSet[] = true
+        WaypointRunnableSelectedLogHelper_instanceCValue[] = newWaypointRunnableSelectedLogHelper()
+    end
+    WaypointRunnableSelectedLogHelper_instanceCValue[]
+end
+function staticSet_instanceC(::Type{WaypointRunnableSelectedLogHelper}, value)
+    WaypointRunnableSelectedLogHelper_instanceCSet[] = true
+    WaypointRunnableSelectedLogHelper_instanceCValue[] = value
+end
+
+function initFieldsWaypointRunnableSelectedLogHelper(this::WaypointRunnableSelectedLogHelper)
+    this.logUtil = nothing
+    this.commonStrings = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    this.commonStrings = AllBinary.getInstance(CommonStrings)
+    nothing
+end
+
+function initWaypointRunnableSelectedLogHelper(this::WaypointRunnableSelectedLogHelper)
+    initWaypointRunnableLogHelper(this)
+    initFieldsWaypointRunnableSelectedLogHelper(this)
+end
+
+function newWaypointRunnableSelectedLogHelper()
+    this = WaypointRunnableSelectedLogHelper()
+    initWaypointRunnableSelectedLogHelper(this)
+    this
+end
 
 
-class WaypointRunnableSelectedLogHelper(WaypointRunnableLogHelper):
-    instanceC: WaypointRunnableSelectedLogHelper = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> WaypointRunnableSelectedLogHelper:
-        return WaypointRunnableSelectedLogHelper.instanceC
-    
-
-    def start(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(self.commonStrings.START_RUNNABLE)), self, self.commonStrings.RUN)
-    
-
-    def end(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(self.commonStrings.END_RUNNABLE)), self, self.commonStrings.RUN)
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.string.StringMaker import StringMaker
+function getInstance(::Type{WaypointRunnableSelectedLogHelper})
+        return staticGet_instanceC(WaypointRunnableSelectedLogHelper)
+end
 
 
-def _WaypointRunnableSelectedLogHelper_instanceC() -> object:
-    return WaypointRunnableSelectedLogHelper()
+function start(this::WaypointRunnableSelectedLogHelper, pathFindingLayerInterface)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(pathFindingLayerInterface)), this.commonStrings.START_RUNNABLE)), this, this.commonStrings.RUN)
+        nothing
+end
 
-lazy_static(WaypointRunnableSelectedLogHelper, "instanceC", _WaypointRunnableSelectedLogHelper_instanceC)
+
+function end_(this::WaypointRunnableSelectedLogHelper, pathFindingLayerInterface)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getName(pathFindingLayerInterface)), this.commonStrings.END_RUNNABLE)), this, this.commonStrings.RUN)
+        nothing
+end
 

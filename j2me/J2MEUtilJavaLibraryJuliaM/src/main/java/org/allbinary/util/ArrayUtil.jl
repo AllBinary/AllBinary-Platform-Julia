@@ -49,69 +49,69 @@ end
 
 function copyOfType(this::ArrayUtil, original, newLength, newType)
         local copy = jNewArray(Any, newLength, nothing)
-        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, Int32(Base.length(original)), newLength))
+        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, jArrayLength(original), newLength))
         return copy
 end
 
 
 function copyOfbyte(this::ArrayUtil, original, newLength)
         local copy = jNewArray(Int8, newLength, Int8(0))
-        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, Int32(Base.length(original)), newLength))
+        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, jArrayLength(original), newLength))
         return copy
 end
 
 
 function copyOfshort(this::ArrayUtil, original, newLength)
         local copy = jNewArray(Int16, newLength, Int16(0))
-        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, Int32(Base.length(original)), newLength))
+        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, jArrayLength(original), newLength))
         return copy
 end
 
 
 function copyOfint(this::ArrayUtil, original, newLength)
         local copy = jNewArray(Int32, newLength, Int32(0))
-        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, Int32(Base.length(original)), newLength))
+        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, jArrayLength(original), newLength))
         return copy
 end
 
 
 function copyOflong(this::ArrayUtil, original, newLength)
         local copy = jNewArray(Int64, newLength, Int64(0))
-        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, Int32(Base.length(original)), newLength))
+        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, jArrayLength(original), newLength))
         return copy
 end
 
 
 function copyOfchar(this::ArrayUtil, original, newLength)
         local copy = jNewArray(UInt16, newLength, UInt16(0))
-        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, Int32(Base.length(original)), newLength))
+        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, jArrayLength(original), newLength))
         return copy
 end
 
 
 function copyOffloat(this::ArrayUtil, original, newLength)
         local copy = jNewArray(Float32, newLength, 0.0f0)
-        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, Int32(Base.length(original)), newLength))
+        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, jArrayLength(original), newLength))
         return copy
 end
 
 
 function copyOfdouble(this::ArrayUtil, original, newLength)
         local copy = jNewArray(Float64, newLength, 0.0)
-        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, Int32(Base.length(original)), newLength))
+        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, jArrayLength(original), newLength))
         return copy
 end
 
 
 function copyOfboolean(this::ArrayUtil, original, newLength)
         local copy = jNewArray(Bool, newLength, false)
-        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, Int32(Base.length(original)), newLength))
+        jArraycopy(original, Int32(0), copy, Int32(0), AllBinary.min(this.mathUtil, jArrayLength(original), newLength))
         return copy
 end
 
 
 function reverse(this::ArrayUtil, intArray)
-        local length::Int32 = Int32(Base.length(intArray)) - Int32(1)
+        local length::Int32 = jArrayLength(intArray) - Int32(1)
         local temp::Int32 = Int32(0)
         local size::Int32 = length ÷ Int32(2)
         let
@@ -165,8 +165,8 @@ end
 function toStringFromTwoDimensionaArray(this::ArrayUtil, twoDimensionalIntArray)
         local stringBuffer = newStringMaker()
         local commonSeps = AllBinary.getInstance(CommonSeps)
-        local endIndex::Int32 = Int32(Base.length(twoDimensionalIntArray))
-        local endIndex2::Int32 = Int32(Base.length(twoDimensionalIntArray[Int32(0) + 1]))
+        local endIndex::Int32 = jArrayLength(twoDimensionalIntArray)
+        local endIndex2::Int32 = jArrayLength(twoDimensionalIntArray[Int32(0) + 1])
         let
             local index::Int32 = Int32(0)
             while index < endIndex
@@ -199,7 +199,7 @@ function toStringFromObjectArray(this::ArrayUtil, objectArray)
         local commonSeps = AllBinary.getInstance(CommonSeps)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(objectArray))
+            while index < jArrayLength(objectArray)
             try
             AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), objectArray[index + 1]))
             AllBinary.append(stringBuffer, commonSeps.COMMA_SEP)
@@ -217,7 +217,7 @@ function toStringFromByteArray(this::ArrayUtil, byteArray)
         local commonSeps = AllBinary.getInstance(CommonSeps)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(byteArray))
+            while index < jArrayLength(byteArray)
             try
             AllBinary.appendbyte(stringBuffer, byteArray[index + 1])
             AllBinary.append(stringBuffer, commonSeps.COMMA_SEP)

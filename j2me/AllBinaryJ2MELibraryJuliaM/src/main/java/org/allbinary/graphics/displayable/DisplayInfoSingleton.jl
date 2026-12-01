@@ -159,7 +159,7 @@ end
 
 function initDisplayInfoSingleton(this::DisplayInfoSingleton)
         initFieldsDisplayInfoSingleton(this)
-        local size::Int32 = Int32(Base.length(this.last))
+        local size::Int32 = jArrayLength(this.last)
         let
             local index::Int32 = Int32(0)
             while index < size

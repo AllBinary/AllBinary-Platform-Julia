@@ -1,204 +1,204 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+# extends BasicPlayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PCClipWavPlayer <: JObject
+    logUtil::Any
+    audioInputStream::Any
+    clip::Any
+    PCClipWavPlayer() = new()
+end
 
-import math
-import threading
-# from javax.sound.sampled.LineListener import LineListener
-from org.allbinary.media.audio.BasicPlayer import BasicPlayer
 
-
-class PCClipWavPlayer(BasicPlayer, LineListener):
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.audioInputStream: AudioInputStream = None
-        self.clip: Clip = None
+function initFieldsPCClipWavPlayer(this::PCClipWavPlayer)
+    this.logUtil = nothing
+    this.audioInputStream = nothing
+    this.clip = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
     
-
-    def __init__(self, inputStream: InputStream) -> None:
-        from org.allbinary.media.audio.NullAudioFormat import NullAudioFormat
-        from org.allbinary.media.audio.NullClip import NullClip
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.NullUtil import NullUtil
-        super().__init__()
-        self._init_fields()
-        audioInputStream: AudioInputStream = AudioInputStream(ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), NullAudioFormat.NULL_AUDIO_FORMAT, 0)
-        clip: Clip = NullClip()
-        try:
-            audioInputStream = AudioSystem.getAudioInputStream(inputStream)
-            clip = self.create(audioInputStream)
-            if clip is None:
-                self.logUtil.put("Clip was null", self, self.commonStrings.CONSTRUCTOR, Exception())
-                raise RuntimeError()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        self.audioInputStream = audioInputStream
-        self.clip = clip
     
+    nothing
+end
 
-    def close(self) -> None:
-        from org.allbinary.thread.ARunnable import ARunnable
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.thread.MusicThreadPool import MusicThreadPool
-        MusicThreadPool.getInstance().runTask((ARunnable()  # Java anonymous class body:
-#             
-# 
-#             def run(self) -> None:
-#                 from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-#                 try:
-#                     self.close2()
-#                 except Exception as e:
-#                     PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-))
-    
 
-    # throws Exception
-    def close2(self) -> None:
-        self.clip.drain()
-        self.clip.flush()
-        self.clip.close()
-    
+function initPCClipWavPlayer(this::PCClipWavPlayer, inputStream)
+        initBasicPlayer(this)
+        initFieldsPCClipWavPlayer(this)
+        local audioInputStream = newAudioInputStream(newByteArrayInputStream(AllBinary.getInstance(NullUtil).NULL_BYTE_ARRAY), staticGet_NULL_AUDIO_FORMAT(NullAudioFormat), Int32(0))
+        local clip = newNullClip()
+        try
+            audioInputStream = AllBinary.getAudioInputStream(AudioSystem, inputStream)
+            clip = AllBinary.create(this, audioInputStream)
+            if clip === nothing
+                AllBinary.put(this.logUtil, "Clip was null", this, this.commonStrings.CONSTRUCTOR, jNewException("Exception", ""))
+                throw(jNewException("RuntimeException", ""))
+            end
+        catch e
+            AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
+        end
+        this.audioInputStream = audioInputStream
+        this.clip = clip
+        nothing
+end
 
-    def getContentType(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        return StringUtil.getInstance().EMPTY_STRING
-    
+function newPCClipWavPlayer(inputStream)
+    this = PCClipWavPlayer()
+    initPCClipWavPlayer(this, inputStream)
+    this
+end
 
-    # throws MediaException
-    def start(self) -> None:
-        with self._lock:
-            return self._start_unlocked()
 
-    def _start_unlocked(self) -> None:
-        from org.allbinary.thread.ARunnable import ARunnable
-        from javax.microedition.media.MediaException import MediaException
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.thread.MusicThreadPool import MusicThreadPool
-        MusicThreadPool.getInstance().runTask((ARunnable()  # Java anonymous class body:
-#             
-# 
-#             def run(self) -> None:
-#                 from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-#                 try:
-#                     self.start2()
-#                 except Exception as e:
-#                     PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-))
-    
+function close(this::PCClipWavPlayer)
+        AllBinary.runTask(AllBinary.getInstance(MusicThreadPool), newARunnable() #= Java anonymous class body: implement it as a named type
+            
 
-    # throws Exception
-    def start2(self) -> None:
-        self.clip.setFramePosition(0)
-        self.clip.loop(self.getLoopCount())
-        self.clip.start()
-        super().start()
-    
+function run(this::PCClipWavPlayer)
+                try
+                    AllBinary.close2(this)
+                catch e
+                    AllBinary.putOE(PreLogUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+                end
+        nothing
+end =#)
+        nothing
+end
 
-    # throws Exception
-    def create(self, audioInputStream: AudioInputStream) -> Clip:
-        clip: Clip = AudioSystem.getClip()
-        clip.addLineListener(self)
-        clip.open(audioInputStream)
+
+function close2(this::PCClipWavPlayer)
+        AllBinary.drain(this.clip)
+        AllBinary.flush(this.clip)
+        AllBinary.close(this.clip)
+        nothing
+end
+
+
+function getContentType(this::PCClipWavPlayer)
+        return AllBinary.getInstance(StringUtil).EMPTY_STRING
+end
+
+
+function start(this::PCClipWavPlayer)
+        AllBinary.runTask(AllBinary.getInstance(MusicThreadPool), newARunnable() #= Java anonymous class body: implement it as a named type
+            
+
+function run(this::PCClipWavPlayer)
+                try
+                    AllBinary.start2(this)
+                catch e
+                    AllBinary.putOE(PreLogUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+                end
+        nothing
+end =#)
+        nothing
+end
+
+
+function start2(this::PCClipWavPlayer)
+        AllBinary.setFramePosition(this.clip, Int32(0))
+        AllBinary.loop(this.clip, AllBinary.getLoopCount(this))
+        AllBinary.start(this.clip)
+        AllBinary.start(this)
+        nothing
+end
+
+
+function create(this::PCClipWavPlayer, audioInputStream)
+        local clip = AllBinary.getClip(AudioSystem)
+        AllBinary.addLineListener(clip, this)
+        AllBinary.open(clip, audioInputStream)
         return clip
-    
+end
 
-    # throws MediaException
-    def stop(self) -> None:
-        with self._lock:
-            return self._stop_unlocked()
 
-    def _stop_unlocked(self) -> None:
-        from org.allbinary.thread.ARunnable import ARunnable
-        from javax.microedition.media.MediaException import MediaException
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.thread.MusicThreadPool import MusicThreadPool
-        MusicThreadPool.getInstance().runTask((ARunnable()  # Java anonymous class body:
-#             
-# 
-#             def run(self) -> None:
-#                 from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-#                 try:
-#                     self.stop2()
-#                 except Exception as e:
-#                     PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-))
-    
+function stop(this::PCClipWavPlayer)
+        AllBinary.runTask(AllBinary.getInstance(MusicThreadPool), newARunnable() #= Java anonymous class body: implement it as a named type
+            
 
-    # throws Exception
-    def stop2(self) -> None:
-        self.clip.stop()
-        super().stop()
-    
+function run(this::PCClipWavPlayer)
+                try
+                    AllBinary.stop2(this)
+                catch e
+                    AllBinary.putOE(PreLogUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+                end
+        nothing
+end =#)
+        nothing
+end
 
-    def getControl(self, controlType: str) -> Control:
-        from org.allbinary.media.audio.NullControl import NullControl
-        from javax.microedition.media.Control import Control
-        return NullControl()
-    
 
-    def getControls(self) -> list[Control]:
-        from javax.microedition.media.Control import Control
-        return [None] * (0)
-    
+function stop2(this::PCClipWavPlayer)
+        AllBinary.stop(this.clip)
+        AllBinary.stop(this)
+        nothing
+end
 
-    def setVolume(self, leftVolume: int, rightVolume: int) -> None:
-        self.setVolumeF((float(leftVolume)) / 100.0)
-    
 
-    def getVolume(self) -> float:
-        masterGainFloatControl: FloatControl = self.clip.getControl(FloatControl.Type.MASTER_GAIN)
-        return float(math.pow(10.0, masterGainFloatControl.getValue() / 20.0))
-    
+function getControl(this::PCClipWavPlayer, controlType)
+        return newNullControl()
+end
 
-    def setVolumeF(self, volume: float) -> None:
-        if volume < 0.0 or volume > 1.0:
-            raise ValueError("Volume: " + str(volume))
-        masterGainFloatControl: FloatControl = self.clip.getControl(FloatControl.Type.MASTER_GAIN)
-        masterGainFloatControl.setValue(20.0 * float(math.log10(volume)))
-    
 
-    def getDuration(self) -> int:
-        return self.clip.getMicrosecondLength() / 1000
-    
+function getControls(this::PCClipWavPlayer)
+        return jNewArray(Any, Int32(0), nothing)
+end
 
-    def update(self, event: LineEvent) -> None:
-        from javax.microedition.media.PlayerListener import PlayerListener
-        if event.getType().equals(LineEvent.Type.STOP):
-            size: int = self.listenersList.size()
-            for index in range(0, size):
-                listener: PlayerListener = self.listenersList.get(size)
-                listener.playerUpdate(self, PlayerListener.END_OF_MEDIA, None)
-# from org.allbinary.thread.ARunnable import ARunnable
-# from java.io.ByteArrayInputStream import ByteArrayInputStream
-# from java.io.InputStream import InputStream
-# from javax.microedition.media.Control import Control
-# from javax.microedition.media.MediaException import MediaException
-# from javax.microedition.media.PlayerListener import PlayerListener
-# from javax.sound.sampled.AudioInputStream import AudioInputStream
-# from javax.sound.sampled.AudioSystem import AudioSystem
-# from javax.sound.sampled.Clip import Clip
-# from javax.sound.sampled.FloatControl import FloatControl
-# from javax.sound.sampled.LineEvent import LineEvent
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.thread.MusicThreadPool import MusicThreadPool
 
+function setVolume(this::PCClipWavPlayer, leftVolume, rightVolume)
+        AllBinary.setVolumeF(this, (Float32(leftVolume)) / 100.0f0)
+        nothing
+end
+
+
+function getVolume(this::PCClipWavPlayer)
+        local masterGainFloatControl = (AllBinary.getControl(this.clip, staticGet_Type(FloatControl).MASTER_GAIN))
+        return Float32(Base.pow(10.0f0, AllBinary.getValue(masterGainFloatControl) / 20.0f0))
+end
+
+
+function setVolumeF(this::PCClipWavPlayer, volume)
+        if volume < 0.0f0 || volume > 1.0f0
+            throw(jNewException("IllegalArgumentException", jstr("Volume: ") * jstr(volume)))
+        end
+        local masterGainFloatControl = (AllBinary.getControl(this.clip, staticGet_Type(FloatControl).MASTER_GAIN))
+        AllBinary.setValue(masterGainFloatControl, 20.0f0 * Float32(Base.log10(volume)))
+        nothing
+end
+
+
+function getDuration(this::PCClipWavPlayer)
+        return AllBinary.getMicrosecondLength(this.clip) ÷ Int32(1000)
+end
+
+
+function update(this::PCClipWavPlayer, event)
+        if AllBinary.equals(AllBinary.getType(event), staticGet_Type(LineEvent).STOP)
+            local size::Int32 = AllBinary.size(this.listenersList)
+            let
+                local index::Int32 = Int32(0)
+                while index < size
+                try
+                local listener = (AllBinary.get(this.listenersList, size))
+                AllBinary.playerUpdate(listener, this, staticGet_END_OF_MEDIA(PlayerListener), nothing)
+                finally
+                    index += Int32(1)
+                end
+                end
+            end
+        end
+        nothing
+end
 

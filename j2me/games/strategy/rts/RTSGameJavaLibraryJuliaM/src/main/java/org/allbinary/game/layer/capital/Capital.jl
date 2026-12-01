@@ -1,41 +1,59 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.capital
 
-from __future__ import annotations
+mutable struct Capital <: JObject
+    value::Int32
+    Capital() = new()
+end
 
 
+function initFieldsCapital(this::Capital)
+    this.value = Int32(0)
+    this.value = Int32(0)
+    nothing
+end
 
-class Capital:
 
-    def _init_fields(self) -> None:
-        self.value: int = 0
-    
+function initCapital(this::Capital)
+        initFieldsCapital(this)
+        nothing
+        nothing
+end
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+function newCapital()
+    this = Capital()
+    initCapital(this)
+    this
+end
 
-    def getTotalMoney(self) -> int:
-        return self.value
-    
 
-    def removeMoney(self, points: int) -> None:
-        self.value -= points
-    
+function getTotalMoney(this::Capital)
+        return this.value
+end
 
-    def addMoney(self, points: int) -> None:
-        self.value += points
 
+function removeMoney(this::Capital, points)
+        this.value -= points
+        nothing
+end
+
+
+function addMoney(this::Capital, points)
+        this.value += points
+        nothing
+end
 

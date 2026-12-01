@@ -1,48 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.state
 
-from __future__ import annotations
+mutable struct RaceGameStateFactory <: JObject
+    START_GAME_STATE::Any
+    YELLOW_LIGHT_GAME_STATE::Any
+    RED_LIGHT_GAME_STATE::Any
+    RaceGameStateFactory() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const RaceGameStateFactory_instanceValue = Ref{Any}(nothing)
+const RaceGameStateFactory_instanceSet = Ref(false)
+function staticGet_instance(::Type{RaceGameStateFactory})
+    if !RaceGameStateFactory_instanceSet[]
+        RaceGameStateFactory_instanceSet[] = true
+        RaceGameStateFactory_instanceValue[] = AllBinary.getInstance(NullUtil).NULL_OBJECT
+    end
+    RaceGameStateFactory_instanceValue[]
+end
+function staticSet_instance(::Type{RaceGameStateFactory}, value)
+    RaceGameStateFactory_instanceSet[] = true
+    RaceGameStateFactory_instanceValue[] = value
+end
+
+function initFieldsRaceGameStateFactory(this::RaceGameStateFactory)
+    this.START_GAME_STATE = nothing
+    this.YELLOW_LIGHT_GAME_STATE = nothing
+    this.RED_LIGHT_GAME_STATE = nothing
+    this.START_GAME_STATE = AllBinary.createGameState(AllBinary.getInstance(GameStateFactory), "START_GAME_STATE")
+    this.YELLOW_LIGHT_GAME_STATE = AllBinary.createGameState(AllBinary.getInstance(GameStateFactory), "YELLOW_LIGHT_GAME_STATE")
+    this.RED_LIGHT_GAME_STATE = AllBinary.createGameState(AllBinary.getInstance(GameStateFactory), "RED_LIGHT_GAME_STATE")
+    nothing
+end
+
+function initRaceGameStateFactory(this::RaceGameStateFactory)
+    initFieldsRaceGameStateFactory(this)
+end
+
+function newRaceGameStateFactory()
+    this = RaceGameStateFactory()
+    initRaceGameStateFactory(this)
+    this
+end
 
 
-class RaceGameStateFactory:
-    instance: object = None
-
-    def _init_fields(self) -> None:
-        self.START_GAME_STATE: GameState = GameStateFactory.getInstance().createGameState("START_GAME_STATE")
-        self.YELLOW_LIGHT_GAME_STATE: GameState = GameStateFactory.getInstance().createGameState("YELLOW_LIGHT_GAME_STATE")
-        self.RED_LIGHT_GAME_STATE: GameState = GameStateFactory.getInstance().createGameState("RED_LIGHT_GAME_STATE")
-
-    def __init__(self) -> None:
-        self._init_fields()
-    
-
-    @staticmethod
-    def getInstance() -> RaceGameStateFactory:
-        from org.allbinary.logic.NullUtil import NullUtil
-        if RaceGameStateFactory.instance == NullUtil.getInstance().NULL_OBJECT:
-            RaceGameStateFactory.instance = RaceGameStateFactory()
-        return RaceGameStateFactory.instance
-# from org.allbinary.logic.NullUtil import NullUtil
-from org.allbinary.game.state.GameStateFactory import GameStateFactory
-
-
-def _RaceGameStateFactory_instance() -> object:
-    from org.allbinary.logic.NullUtil import NullUtil
-    return NullUtil.getInstance().NULL_OBJECT
-
-lazy_static(RaceGameStateFactory, "instance", _RaceGameStateFactory_instance)
+function getInstance(::Type{RaceGameStateFactory})
+        if staticGet_instance(RaceGameStateFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
+            staticSet_instance(RaceGameStateFactory, newRaceGameStateFactory())
+        end
+        return (staticGet_instance(RaceGameStateFactory))
+end
 

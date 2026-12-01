@@ -1,170 +1,199 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends InitUpdatePaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct SelectionHudPaintable <: JObject
+    y::Int32
+    primitiveLongUtil::Any
+    updateMyFontProcessor::Any
+    myFontProcessor::Any
+    x::Int32
+    textX::Int32
+    imageX::Int32
+    basicColor::Any
+    color::Int32
+    width::Int32
+    height::Int32
+    name::Any
+    animationInterface::Any
+    backgroundColor::Int32
+    SelectionHudPaintable() = new()
+end
 
-from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
-from org.allbinary.graphics.paint.InitUpdatePaintable import InitUpdatePaintable
 
-
-class SelectionHudPaintable(InitUpdatePaintable, UpdateMyFontInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.animation.Animation import Animation
-        from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
-        from org.allbinary.input.motion.button.CommonButtons import CommonButtons
-        from org.allbinary.logic.math.PrimitiveLongUtil import PrimitiveLongUtil
-        self.y: int = CommonButtons.getInstance().STANDARD_BUTTON_SIZE + 17
-        self.primitiveLongUtil: PrimitiveLongUtil = None
-        self.updateMyFontProcessor: MyFontProcessor = UpdateMyFontProcessor(self)
-        self.myFontProcessor: MyFontProcessor = self.updateMyFontProcessor
-        self.x: int = 0
-        self.textX: int = 0
-        self.imageX: int = 0
-        self.basicColor: BasicColor = BasicColorFactory.getInstance().BLACK
-        self.color: int = 0
-        self.width: int = 0
-        self.height: int = 0
-        self.name: str = StringUtil.getInstance().EMPTY_STRING
-        self.animationInterface: Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
-        self.backgroundColor: int = int(BasicColorFactory.getInstance().GREY)
+function initFieldsSelectionHudPaintable(this::SelectionHudPaintable)
+    this.y = Int32(0)
+    this.primitiveLongUtil = nothing
+    this.updateMyFontProcessor = nothing
+    this.myFontProcessor = nothing
+    this.x = Int32(0)
+    this.textX = Int32(0)
+    this.imageX = Int32(0)
+    this.basicColor = nothing
+    this.color = Int32(0)
+    this.width = Int32(0)
+    this.height = Int32(0)
+    this.name = nothing
+    this.animationInterface = nothing
+    this.backgroundColor = Int32(0)
+    this.y = AllBinary.getInstance(CommonButtons).STANDARD_BUTTON_SIZE + Int32(17)
     
+    this.updateMyFontProcessor = newUpdateMyFontProcessor(this)
+    this.myFontProcessor = this.updateMyFontProcessor
+    this.x = Int32(0)
+    this.textX = Int32(0)
+    this.imageX = Int32(0)
+    this.basicColor = AllBinary.getInstance(BasicColorFactory).BLACK
+    this.color = Int32(0)
+    this.width = Int32(0)
+    this.height = Int32(0)
+    this.name = AllBinary.getInstance(StringUtil).EMPTY_STRING
+    this.animationInterface = AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), Int32(0))
+    this.backgroundColor = AllBinary.intValue(AllBinary.getInstance(BasicColorFactory).GREY)
+    nothing
+end
 
-    def __init__(self) -> None:
-        from org.allbinary.logic.math.PrimitiveLongUtil import PrimitiveLongUtil
-        super().__init__()
-        self._init_fields()
-        self.update()
-        self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)
-    
 
-    def updateMeasurement(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        from org.allbinary.input.motion.button.CommonButtons import CommonButtons
-        commonButtons: CommonButtons = CommonButtons.getInstance()
-        font: Font = graphics.getFont()
-        self.setHeight(commonButtons.STANDARD_BUTTON_SIZE + font.getHeight())
-        self.myFontProcessor = MyFontProcessor.getInstance()
-    
+function initSelectionHudPaintable(this::SelectionHudPaintable)
+        initInitUpdatePaintable(this)
+        initFieldsSelectionHudPaintable(this)
+        AllBinary.update(this)
+        this.primitiveLongUtil = AllBinary.createPowerOfTen(PrimitiveLongUtil, Int32(10000))
+        nothing
+end
 
-    def update(self) -> None:
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.input.motion.button.CommonButtons import CommonButtons
-        from org.allbinary.input.motion.button.TouchButtonLocationHelper import TouchButtonLocationHelper
-        commonButtons: CommonButtons = CommonButtons.getInstance()
-        touchButtonLocationHelper: TouchButtonLocationHelper = TouchButtonLocationHelper()
-        displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.x = commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf()
-        self.textX = self.getX() + 4
-        self.width = displayInfoSingleton.getLastWidth() - self.getX() * 2
-        self.imageX = self.getWidth() + touchButtonLocationHelper.getColumnsRemainderHalf() - 10
-        self.myFontProcessor = self.updateMyFontProcessor
-    
+function newSelectionHudPaintable()
+    this = SelectionHudPaintable()
+    initSelectionHudPaintable(this)
+    this
+end
 
-    def updateSelectionInfo(self) -> None:
-        pass
-    
 
-    def updateInfo(self) -> None:
-        pass
-    
+function updateMeasurement(this::SelectionHudPaintable, graphics)
+        local commonButtons = AllBinary.getInstance(CommonButtons)
+        local font = AllBinary.getFont(graphics)
+        AllBinary.setHeight(this, commonButtons.STANDARD_BUTTON_SIZE + AllBinary.getHeight(font))
+        this.myFontProcessor = AllBinary.getInstance(MyFontProcessor)
+        nothing
+end
 
-    def getPrimitiveLongUtil(self) -> PrimitiveLongUtil:
-        from org.allbinary.logic.math.PrimitiveLongUtil import PrimitiveLongUtil
-        return self.primitiveLongUtil
-    
 
-    def setAnimationInterface(self, animationInterface: Animation) -> None:
-        from org.allbinary.animation.Animation import Animation
-        self.animationInterface = animationInterface
-    
+function update(this::SelectionHudPaintable)
+        local commonButtons = AllBinary.getInstance(CommonButtons)
+        local touchButtonLocationHelper = newTouchButtonLocationHelper()
+        local displayInfoSingleton = AllBinary.getInstance(DisplayInfoSingleton)
+        this.x = commonButtons.STANDARD_BUTTON_SIZE + AllBinary.getColumnsRemainderHalf(touchButtonLocationHelper)
+        this.textX = AllBinary.getX(this) + Int32(4)
+        this.width = AllBinary.getLastWidth(displayInfoSingleton) - AllBinary.getX(this) * Int32(2)
+        this.imageX = AllBinary.getWidth(this) + AllBinary.getColumnsRemainderHalf(touchButtonLocationHelper) - Int32(10)
+        this.myFontProcessor = this.updateMyFontProcessor
+        nothing
+end
 
-    def getAnimationInterface(self) -> Animation:
-        from org.allbinary.animation.Animation import Animation
-        return self.animationInterface
-    
 
-    def setName(self, name: str) -> None:
-        self.name = name
-    
+function updateSelectionInfo(this::SelectionHudPaintable)
+        nothing
+        nothing
+end
 
-    def getName(self) -> str:
-        return self.name
-    
 
-    def setBasicColorP(self, basicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        self.basicColor = basicColor
-        self.setColor(int(basicColor))
-    
+function updateInfo(this::SelectionHudPaintable)
+        nothing
+        nothing
+end
 
-    def getBasicColorP(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        return self.basicColor
-    
 
-    def setColor(self, color: int) -> None:
-        self.color = color
-    
+function getPrimitiveLongUtil(this::SelectionHudPaintable)
+        return this.primitiveLongUtil
+end
 
-    def getColor(self) -> int:
-        return self.color
-    
 
-    def getWidth(self) -> int:
-        return self.width
-    
+function setAnimationInterface(this::SelectionHudPaintable, animationInterface)
+        this.animationInterface = animationInterface
+        nothing
+end
 
-    def setHeight(self, height: int) -> None:
-        self.height = height
-    
 
-    def getHeight(self) -> int:
-        return self.height
-    
+function getAnimationInterface(this::SelectionHudPaintable)
+        return this.animationInterface
+end
 
-    def getX(self) -> int:
-        return self.x
-    
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        self.myFontProcessor.process(graphics)
-        graphics.setColor(self.backgroundColor)
-        graphics.drawRect(self.getX(), self.y, self.getWidth(), self.getHeight())
-        graphics.setColor(self.getColor())
-        graphics.drawString(self.getName(), self.textX, self.y, 0)
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.animation.Animation import Animation
-# from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-# from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
-# from org.allbinary.input.motion.button.CommonButtons import CommonButtons
-# from org.allbinary.input.motion.button.TouchButtonLocationHelper import TouchButtonLocationHelper
-# from org.allbinary.logic.math.PrimitiveLongUtil import PrimitiveLongUtil
+function setName(this::SelectionHudPaintable, name)
+        this.name = name
+        nothing
+end
 
+
+function getName(this::SelectionHudPaintable)
+        return this.name
+end
+
+
+function setBasicColorP(this::SelectionHudPaintable, basicColor)
+        this.basicColor = basicColor
+        AllBinary.setColor(this, AllBinary.intValue(basicColor))
+        nothing
+end
+
+
+function getBasicColorP(this::SelectionHudPaintable)
+        return this.basicColor
+end
+
+
+function setColor(this::SelectionHudPaintable, color)
+        this.color = color
+        nothing
+end
+
+
+function getColor(this::SelectionHudPaintable)
+        return this.color
+end
+
+
+function getWidth(this::SelectionHudPaintable)
+        return this.width
+end
+
+
+function setHeight(this::SelectionHudPaintable, height)
+        this.height = height
+        nothing
+end
+
+
+function getHeight(this::SelectionHudPaintable)
+        return this.height
+end
+
+
+function getX(this::SelectionHudPaintable)
+        return this.x
+end
+
+
+function paint(this::SelectionHudPaintable, graphics)
+        AllBinary.process(this.myFontProcessor, graphics)
+        AllBinary.setColor(graphics, this.backgroundColor)
+        AllBinary.drawRect(graphics, AllBinary.getX(this), this.y, AllBinary.getWidth(this), AllBinary.getHeight(this))
+        AllBinary.setColor(graphics, AllBinary.getColor(this))
+        AllBinary.drawString(graphics, AllBinary.getName(this), this.textX, this.y, Int32(0))
+        nothing
+end
 

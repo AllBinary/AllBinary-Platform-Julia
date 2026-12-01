@@ -1,169 +1,184 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+# extends BasePathFinderGraphVisitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct PathFinderGraphHackVisitor <: JObject
+    logUtil::Any
+    PathFinderGraphHackVisitor() = new()
+end
 
-from org.allbinary.game.media.graphics.geography.map.racetrack.BasePathFinderGraphVisitor import BasePathFinderGraphVisitor
+
+function initFieldsPathFinderGraphHackVisitor(this::PathFinderGraphHackVisitor)
+    this.logUtil = nothing
+    this.logUtil = AllBinary.getInstance(LogUtil)
+    nothing
+end
 
 
-class PathFinderGraphHackVisitor(BasePathFinderGraphVisitor):
+function initPathFinderGraphHackVisitor(this::PathFinderGraphHackVisitor, geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
+        initBasePathFinderGraphVisitor(this, geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
+        initFieldsPathFinderGraphHackVisitor(this)
+        nothing
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+function newPathFinderGraphHackVisitor(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
+    this = PathFinderGraphHackVisitor()
+    initPathFinderGraphHackVisitor(this, geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
+    this
+end
 
-    def __init__(self, geographicMapInterface: BasicGeographicMap, edgeMinimum: int, minPathWeight: int, maxPathWeight: int) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        super().__init__(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
-        self._init_fields()
-    
 
-    # throws Exception
-    def visit(self, graph: SimpleWeightedGraph, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList) -> None:
-        from org.jgrapht.graph.SimpleWeightedGraph import SimpleWeightedGraph
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.fixStart(graph, startPathFindingNodeList)
-        self.fixEnd(graph, endPathFindingNodeList)
-        self.fixOverPassEdges(graph)
-    
+function visit(this::PathFinderGraphHackVisitor, graph, startPathFindingNodeList, endPathFindingNodeList)
+        AllBinary.fixStart(this, graph, startPathFindingNodeList)
+        AllBinary.fixEnd(this, graph, endPathFindingNodeList)
+        AllBinary.fixOverPassEdges(this, graph)
+        nothing
+end
 
-    # throws Exception
-    def fixStart(self, graph: SimpleWeightedGraph[CellPosition, DefaultWeightedEdge], startPathFindingNodeList: BasicArrayList) -> None:
-        from org.jgrapht.graph.DefaultWeightedEdge import DefaultWeightedEdge
-        from org.jgrapht.graph.SimpleWeightedGraph import SimpleWeightedGraph
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
-        geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = self.geographicMapInterface.getGeographicMapCellPositionFactory()
-        tiledLayer: AllBinaryTiledLayer = self.geographicMapInterface.getAllBinaryTiledLayer()
-        for index in range(startPathFindingNodeList.size() - 1, 0 - 1, -1):
-            startPathFindingNode: PathFindingNode = startPathFindingNodeList.get(index)
-            geographicMapCellPosition: GeographicMapCellPosition = startPathFindingNode.geographicMapCellPosition
-            column: int = geographicMapCellPosition.getColumn()
-            row: int = geographicMapCellPosition.getRow()
-            nextRow: int = row + 1
-            if tiledLayer.isOnTileLayer(column, nextRow):
-                geographicMapCellPositionNeighbor: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, nextRow)
-                graph.removeEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor)
-    
 
-    # throws Exception
-    def fixEnd(self, graph: SimpleWeightedGraph[CellPosition, DefaultWeightedEdge], endPathFindingNodeList: BasicArrayList) -> None:
-        from org.jgrapht.graph.DefaultWeightedEdge import DefaultWeightedEdge
-        from org.jgrapht.graph.SimpleWeightedGraph import SimpleWeightedGraph
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
-        geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = self.geographicMapInterface.getGeographicMapCellPositionFactory()
-        tiledLayer: AllBinaryTiledLayer = self.geographicMapInterface.getAllBinaryTiledLayer()
-        for index in range(endPathFindingNodeList.size() - 1, 0 - 1, -1):
-            endPathFindingNode: PathFindingNode = endPathFindingNodeList.get(index)
-            geographicMapCellPosition: GeographicMapCellPosition = endPathFindingNode.geographicMapCellPosition
-            graph.addVertex(geographicMapCellPosition)
-            column: int = geographicMapCellPosition.getColumn()
-            row: int = geographicMapCellPosition.getRow()
-            nextRow: int = row + 1
-            if tiledLayer.isOnTileLayer(column, nextRow):
-                geographicMapCellPositionNeighbor: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, nextRow)
-                graph.addEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor)
-    
+function fixStart(this::PathFinderGraphHackVisitor, graph, startPathFindingNodeList)
+        local geographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(this.geographicMapInterface)
+        local tiledLayer = AllBinary.getAllBinaryTiledLayer(this.geographicMapInterface)
+        let
+            local index::Int32 = AllBinary.size(startPathFindingNodeList) - Int32(1)
+            while index >= Int32(0)
+            try
+            local startPathFindingNode = (AllBinary.get(startPathFindingNodeList, index))
+            local geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition
+            local column::Int32 = AllBinary.getColumn(geographicMapCellPosition)
+            local row::Int32 = AllBinary.getRow(geographicMapCellPosition)
+            local nextRow::Int32 = row + Int32(1)
+            if AllBinary.isOnTileLayer(tiledLayer, column, nextRow)
+                local geographicMapCellPositionNeighbor = AllBinary.getAt(geographicMapCellPositionFactory, column, nextRow)
+                AllBinary.removeEdge(graph, geographicMapCellPosition, geographicMapCellPositionNeighbor)
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
 
-    # throws Exception
-    def fixOverPassEdges(self, graph: SimpleWeightedGraph[CellPosition, DefaultWeightedEdge]) -> None:
-        from org.allbinary.game.media.graphics.geography.map.racetrack.CellPositionArray import CellPositionArray
-        from org.jgrapht.graph.DefaultWeightedEdge import DefaultWeightedEdge
-        from org.jgrapht.graph.SimpleWeightedGraph import SimpleWeightedGraph
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap import RaceTrackGeographicMap
-        geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = self.geographicMapInterface.getGeographicMapCellPositionFactory()
-        raceTrackGeographicMap: RaceTrackGeographicMap = self.geographicMapInterface
-        CellPositionArray: list[CellPosition] = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray()
-        for index in range(len(CellPositionArray) - 1, 0 - 1, -1):
-            overPassGeographicMapCellPosition: CellPosition = CellPositionArray[index]
-            self.logUtil.putF("Fixing Over Pass: " + str(overPassGeographicMapCellPosition.getColumn()) + ", " + str(overPassGeographicMapCellPosition.getRow()), self, "fixOverPassEdges")
-            underPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn(), overPassGeographicMapCellPosition.getRow())
-            rightUnderPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn() + 1, overPassGeographicMapCellPosition.getRow())
-            leftUnderPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn() - 1, overPassGeographicMapCellPosition.getRow())
-            graph.removeEdge(underPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition)
-            graph.removeEdge(underPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition)
-            graph.addVertex(overPassGeographicMapCellPosition)
-            graph.addEdge(overPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition)
-            graph.addEdge(overPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition)
-    
 
-    # throws Exception
-    def fixPath(self, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, pathList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil import BasicGeographicMapUtil
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
-        for index in range(startPathFindingNodeList.size() - 1, 0 - 1, -1):
-            endPathFindingNode: PathFindingNode = endPathFindingNodeList.get(index)
-            startPathFindingNode: PathFindingNode = startPathFindingNodeList.get(index)
-            if BasicGeographicMapUtil.getInstance().isSameCellPosition(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition):
-                if pathList.remove(endPathFindingNode.geographicMapCellPosition):
-                    pathList.remove(startPathFindingNode.geographicMapCellPosition)
-                    pathList.addAt(0, startPathFindingNode.geographicMapCellPosition)
-        self.removeOverPassEdges(pathList)
-    
+function fixEnd(this::PathFinderGraphHackVisitor, graph, endPathFindingNodeList)
+        local geographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(this.geographicMapInterface)
+        local tiledLayer = AllBinary.getAllBinaryTiledLayer(this.geographicMapInterface)
+        let
+            local index::Int32 = AllBinary.size(endPathFindingNodeList) - Int32(1)
+            while index >= Int32(0)
+            try
+            local endPathFindingNode = (AllBinary.get(endPathFindingNodeList, index))
+            local geographicMapCellPosition = endPathFindingNode.geographicMapCellPosition
+            AllBinary.addVertex(graph, geographicMapCellPosition)
+            local column::Int32 = AllBinary.getColumn(geographicMapCellPosition)
+            local row::Int32 = AllBinary.getRow(geographicMapCellPosition)
+            local nextRow::Int32 = row + Int32(1)
+            if AllBinary.isOnTileLayer(tiledLayer, column, nextRow)
+                local geographicMapCellPositionNeighbor = AllBinary.getAt(geographicMapCellPositionFactory, column, nextRow)
+                AllBinary.addEdge(graph, geographicMapCellPosition, geographicMapCellPositionNeighbor)
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
 
-    # throws Exception
-    def removeOverPassEdges(self, pathList: BasicArrayList) -> None:
-        from org.allbinary.game.media.graphics.geography.map.racetrack.CellPositionArray import CellPositionArray
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap import RaceTrackGeographicMap
-        geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = self.geographicMapInterface.getGeographicMapCellPositionFactory()
-        raceTrackGeographicMap: RaceTrackGeographicMap = self.geographicMapInterface
-        CellPositionArray: list[CellPosition] = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray()
-        for index in range(len(CellPositionArray) - 1, 0 - 1, -1):
-            overPassGeographicMapCellPosition: CellPosition = CellPositionArray[index]
-            underPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(overPassGeographicMapCellPosition.getColumn(), overPassGeographicMapCellPosition.getRow())
-            indexOf: int = pathList.indexOf(overPassGeographicMapCellPosition)
-            if indexOf != -1:
-                pathList.set(indexOf, underPassGeographicMapCellPosition)
-    
 
-    def isValid(self, graphPath: GraphPath) -> bool:
-        from org.jgrapht.GraphPath import GraphPath
-        if graphPath.getEdgeList().size() > self.edgeMinimum and graphPath.getWeight() < self.maxPathWeight and graphPath.getWeight() > self.minPathWeight:
-            return True
-        else:
-            return False
-# from org.jgrapht.GraphPath import GraphPath
-# from org.jgrapht.graph.DefaultWeightedEdge import DefaultWeightedEdge
-# from org.jgrapht.graph.SimpleWeightedGraph import SimpleWeightedGraph
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.graphics.CellPosition import CellPosition
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil import BasicGeographicMapUtil
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap import RaceTrackGeographicMap
-# from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
+function fixOverPassEdges(this::PathFinderGraphHackVisitor, graph)
+        local geographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(this.geographicMapInterface)
+        local raceTrackGeographicMap = (this.geographicMapInterface)
+        local CellPositionArray = AllBinary.getOverPassGeographicMapCellPositionArray(AllBinary.getRaceTrackData(raceTrackGeographicMap))
+        let
+            local index::Int32 = jArrayLength(CellPositionArray) - Int32(1)
+            while index >= Int32(0)
+            try
+            local overPassGeographicMapCellPosition = CellPositionArray[index + 1]
+            AllBinary.putF(this.logUtil, jstr(jstr(jstr("Fixing Over Pass: ") * jstr(AllBinary.getColumn(overPassGeographicMapCellPosition))) * jstr(", ")) * jstr(AllBinary.getRow(overPassGeographicMapCellPosition)), this, "fixOverPassEdges")
+            local underPassGeographicMapCellPosition = AllBinary.getAt(geographicMapCellPositionFactory, AllBinary.getColumn(overPassGeographicMapCellPosition), AllBinary.getRow(overPassGeographicMapCellPosition))
+            local rightUnderPassGeographicMapCellPosition = AllBinary.getAt(geographicMapCellPositionFactory, AllBinary.getColumn(overPassGeographicMapCellPosition) + Int32(1), AllBinary.getRow(overPassGeographicMapCellPosition))
+            local leftUnderPassGeographicMapCellPosition = AllBinary.getAt(geographicMapCellPositionFactory, AllBinary.getColumn(overPassGeographicMapCellPosition) - Int32(1), AllBinary.getRow(overPassGeographicMapCellPosition))
+            AllBinary.removeEdge(graph, underPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition)
+            AllBinary.removeEdge(graph, underPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition)
+            AllBinary.addVertex(graph, overPassGeographicMapCellPosition)
+            AllBinary.addEdge(graph, overPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition)
+            AllBinary.addEdge(graph, overPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition)
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
 
+
+function fixPath(this::PathFinderGraphHackVisitor, startPathFindingNodeList, endPathFindingNodeList, pathList)
+        let
+            local index::Int32 = AllBinary.size(startPathFindingNodeList) - Int32(1)
+            while index >= Int32(0)
+            try
+            local endPathFindingNode = (AllBinary.get(endPathFindingNodeList, index))
+            local startPathFindingNode = (AllBinary.get(startPathFindingNodeList, index))
+            if AllBinary.isSameCellPosition(AllBinary.getInstance(BasicGeographicMapUtil), startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition)
+                if AllBinary.remove(pathList, endPathFindingNode.geographicMapCellPosition)
+                    AllBinary.remove(pathList, startPathFindingNode.geographicMapCellPosition)
+                    AllBinary.addAt(pathList, Int32(0), startPathFindingNode.geographicMapCellPosition)
+                end
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        AllBinary.removeOverPassEdges(this, pathList)
+        nothing
+end
+
+
+function removeOverPassEdges(this::PathFinderGraphHackVisitor, pathList)
+        local geographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(this.geographicMapInterface)
+        local raceTrackGeographicMap = (this.geographicMapInterface)
+        local CellPositionArray = AllBinary.getOverPassGeographicMapCellPositionArray(AllBinary.getRaceTrackData(raceTrackGeographicMap))
+        let
+            local index::Int32 = jArrayLength(CellPositionArray) - Int32(1)
+            while index >= Int32(0)
+            try
+            local overPassGeographicMapCellPosition = CellPositionArray[index + 1]
+            local underPassGeographicMapCellPosition = AllBinary.getAt(geographicMapCellPositionFactory, AllBinary.getColumn(overPassGeographicMapCellPosition), AllBinary.getRow(overPassGeographicMapCellPosition))
+            local indexOf::Int32 = AllBinary.indexOf(pathList, overPassGeographicMapCellPosition)
+            if indexOf != -Int32(1)
+                AllBinary.set(pathList, indexOf, underPassGeographicMapCellPosition)
+            end
+            finally
+                index -= Int32(1)
+            end
+            end
+        end
+        nothing
+end
+
+
+function isValid(this::PathFinderGraphHackVisitor, graphPath)
+        if AllBinary.size(AllBinary.getEdgeList(graphPath)) > this.edgeMinimum && AllBinary.getWeight(graphPath) < this.maxPathWeight && AllBinary.getWeight(graphPath) > this.minPathWeight
+            return true
+        else
+            return false
+        end
+end
 

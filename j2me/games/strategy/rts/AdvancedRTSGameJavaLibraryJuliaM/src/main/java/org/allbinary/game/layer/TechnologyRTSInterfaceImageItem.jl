@@ -1,104 +1,130 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+# extends ABCustomImageItem: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct TechnologyRTSInterfaceImageItem <: JObject
+    rtsInterface::Any
+    primitiveLongUtil::Any
+    LEVEL::Any
+    COST::Any
+    DOLLAR::Any
+    myFontProcessor::Any
+    costString::Any
+    costLength::Int32
+    levelString::Any
+    levelLength::Int32
+    adjustedCostLabelY::Int32
+    adjustedCostX::Int32
+    adjustedCostY::Int32
+    adjustedLevelX::Int32
+    adjustedLevelY::Int32
+    TechnologyRTSInterfaceImageItem() = new()
+end
 
-from org.allbinary.graphics.form.item.ABCustomImageItem import ABCustomImageItem
-from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
 
-
-class TechnologyRTSInterfaceImageItem(ABCustomImageItem, UpdateMyFontInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.java.character.CharArrayFactory import CharArrayFactory
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
-        from org.allbinary.logic.math.PrimitiveLongUtil import PrimitiveLongUtil
-        self.rtsInterface: RTSInterface = None
-        self.primitiveLongUtil: PrimitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)
-        self.LEVEL: str = "Level"
-        self.COST: str = "Cost"
-        self.DOLLAR: str = "$"
-        self.myFontProcessor: MyFontProcessor = UpdateMyFontProcessor(self)
-        self.costString: list[str] = CharArrayFactory.getInstance().getZeroCharArray()
-        self.costLength: int = 0
-        self.levelString: list[str] = CharArrayFactory.getInstance().getZeroCharArray()
-        self.levelLength: int = 0
-        self.adjustedCostLabelY: int = 0
-        self.adjustedCostX: int = 0
-        self.adjustedCostY: int = 0
-        self.adjustedLevelX: int = 0
-        self.adjustedLevelY: int = 0
+function initFieldsTechnologyRTSInterfaceImageItem(this::TechnologyRTSInterfaceImageItem)
+    this.rtsInterface = nothing
+    this.primitiveLongUtil = nothing
+    this.LEVEL = nothing
+    this.COST = nothing
+    this.DOLLAR = nothing
+    this.myFontProcessor = nothing
+    this.costString = nothing
+    this.costLength = Int32(0)
+    this.levelString = nothing
+    this.levelLength = Int32(0)
+    this.adjustedCostLabelY = Int32(0)
+    this.adjustedCostX = Int32(0)
+    this.adjustedCostY = Int32(0)
+    this.adjustedLevelX = Int32(0)
+    this.adjustedLevelY = Int32(0)
     
+    this.primitiveLongUtil = AllBinary.createPowerOfTen(PrimitiveLongUtil, Int32(10000))
+    this.LEVEL = "Level"
+    this.COST = "Cost"
+    this.DOLLAR = "\$"
+    this.myFontProcessor = newUpdateMyFontProcessor(this)
+    this.costString = AllBinary.getZeroCharArray(AllBinary.getInstance(CharArrayFactory))
+    this.costLength = Int32(0)
+    this.levelString = AllBinary.getZeroCharArray(AllBinary.getInstance(CharArrayFactory))
+    this.levelLength = Int32(0)
+    this.adjustedCostLabelY = Int32(0)
+    this.adjustedCostX = Int32(0)
+    this.adjustedCostY = Int32(0)
+    this.adjustedLevelX = Int32(0)
+    this.adjustedLevelY = Int32(0)
+    nothing
+end
 
-    def __init__(self, label: str, img: Image, layout: int, altText: str, basicColor: BasicColor, rtsInterface: RTSInterface) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        super().__init__(label, img, layout, altText, basicColor, 0)
-        self._init_fields()
-        self.rtsInterface = rtsInterface
-        self.update()
-    
 
-    def updateMeasurement(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        font: Font = graphics.getFont()
-        fontHeight: int = font.getHeight()
-        imageHeight: int = 0
-        image: Image = self.getImage()
-        if image != NullImage.NULL_IMAGE:
-            imageHeight = image.getHeight()
-        self.adjustedCostLabelY = -self.yOffset + imageHeight - (3 * fontHeight)
-        self.adjustedCostY = -self.yOffset + imageHeight - (2 * fontHeight)
-        self.adjustedCostX = 2 + (len(self.DOLLAR) * (fontHeight - 1))
-        self.adjustedLevelY = -self.yOffset + imageHeight - fontHeight
-        self.adjustedLevelX = 2 + (len(self.LEVEL) * (fontHeight - 1))
-        self.myFontProcessor = MyFontProcessor.getInstance()
-    
+function initTechnologyRTSInterfaceImageItem(this::TechnologyRTSInterfaceImageItem, label, img, layout, altText, basicColor, rtsInterface)
+        initABCustomImageItem(this, label, img, layout, altText, basicColor, Int32(0))
+        initFieldsTechnologyRTSInterfaceImageItem(this)
+        this.rtsInterface = rtsInterface
+        AllBinary.update(this)
+        nothing
+end
 
-    def getRtsInterface(self) -> RTSInterface:
-        return self.rtsInterface
-    
+function newTechnologyRTSInterfaceImageItem(label, img, layout, altText, basicColor, rtsInterface)
+    this = TechnologyRTSInterfaceImageItem()
+    initTechnologyRTSInterfaceImageItem(this, label, img, layout, altText, basicColor, rtsInterface)
+    this
+end
 
-    def update(self) -> None:
-        self.costString = self.primitiveLongUtil.getCharArray(self.getRtsInterface().getUpgradeCost())
-        self.levelString = self.primitiveLongUtil.getCharArray(self.getRtsInterface().getLevel())
-    
 
-    def paintXY(self, graphics: Graphics, x: int, y: int) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        self.myFontProcessor.process(graphics)
-        super().paintXY(graphics, x, y)
-        xa: int = x + 2
-        graphics.drawString(self.COST, xa, y + self.adjustedCostLabelY, 0)
-        graphics.drawString(self.DOLLAR, xa, y + self.adjustedCostY, 0)
-        graphics.drawChars(self.costString, 0, self.costLength, x + self.adjustedCostX, y + self.adjustedCostY, 0)
-        graphics.drawString(self.LEVEL, xa, y + self.adjustedLevelY, 0)
-        graphics.drawChars(self.levelString, 0, self.levelLength, x + self.adjustedLevelX, y + self.adjustedLevelY, 0)
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from javax.microedition.lcdui.Image import Image
-# from javax.microedition.lcdui.NullImage import NullImage
-# from org.allbinary.logic.java.character.CharArrayFactory import CharArrayFactory
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-# from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
-# from org.allbinary.logic.math.PrimitiveLongUtil import PrimitiveLongUtil
+function updateMeasurement(this::TechnologyRTSInterfaceImageItem, graphics)
+        local font = AllBinary.getFont(graphics)
+        local fontHeight::Int32 = AllBinary.getHeight(font)
+        local imageHeight::Int32 = Int32(0)
+        local image = AllBinary.getImage(this)
+        if image !== staticGet_NULL_IMAGE(NullImage)
+            imageHeight = AllBinary.getHeight(image)
+        end
+        this.adjustedCostLabelY = -this.yOffset + imageHeight - (Int32(3) * fontHeight)
+        this.adjustedCostY = -this.yOffset + imageHeight - (Int32(2) * fontHeight)
+        this.adjustedCostX = Int32(2) + (jLength(this.DOLLAR) * (fontHeight - Int32(1)))
+        this.adjustedLevelY = -this.yOffset + imageHeight - fontHeight
+        this.adjustedLevelX = Int32(2) + (jLength(this.LEVEL) * (fontHeight - Int32(1)))
+        this.myFontProcessor = AllBinary.getInstance(MyFontProcessor)
+        nothing
+end
 
+
+function getRtsInterface(this::TechnologyRTSInterfaceImageItem)
+        return this.rtsInterface
+end
+
+
+function update(this::TechnologyRTSInterfaceImageItem)
+        this.costString = AllBinary.getCharArray(this.primitiveLongUtil, AllBinary.getUpgradeCost(AllBinary.getRtsInterface(this)))
+        this.levelString = AllBinary.getCharArray(this.primitiveLongUtil, AllBinary.getLevel(AllBinary.getRtsInterface(this)))
+        nothing
+end
+
+
+function paintXY(this::TechnologyRTSInterfaceImageItem, graphics, x, y)
+        AllBinary.process(this.myFontProcessor, graphics)
+        AllBinary.paintXY(this, graphics, x, y)
+        local xa::Int32 = x + Int32(2)
+        AllBinary.drawString(graphics, this.COST, xa, y + this.adjustedCostLabelY, Int32(0))
+        AllBinary.drawString(graphics, this.DOLLAR, xa, y + this.adjustedCostY, Int32(0))
+        AllBinary.drawChars(graphics, this.costString, Int32(0), this.costLength, x + this.adjustedCostX, y + this.adjustedCostY, Int32(0))
+        AllBinary.drawString(graphics, this.LEVEL, xa, y + this.adjustedLevelY, Int32(0))
+        AllBinary.drawChars(graphics, this.levelString, Int32(0), this.levelLength, x + this.adjustedLevelX, y + this.adjustedLevelY, Int32(0))
+        nothing
+end
 

@@ -77,7 +77,7 @@ end
 function getLevelString(this::ResourceLoadingLevelFactory, level)
         let
             local index::Int32 = Int32(0)
-            while index < Int32(Base.length(this.RESOURCE_LOADING_LEVEL_ARRAY))
+            while index < jArrayLength(this.RESOURCE_LOADING_LEVEL_ARRAY)
             try
             if level == AllBinary.getLevel(this.RESOURCE_LOADING_LEVEL_ARRAY[index + 1])
                 return AllBinary.getName(this.RESOURCE_LOADING_LEVEL_ARRAY[index + 1])

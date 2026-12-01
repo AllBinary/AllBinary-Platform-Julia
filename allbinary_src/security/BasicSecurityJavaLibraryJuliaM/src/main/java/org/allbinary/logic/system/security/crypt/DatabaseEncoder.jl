@@ -44,10 +44,10 @@ function encode(::Type{DatabaseEncoder}, value)
             local stringBuffer = newStringMaker()
             let
                 local index::Int32 = Int32(0)
-                while index < Int32(Base.length(array))
+                while index < jArrayLength(array)
                 try
                 AllBinary.append(stringBuffer, AllBinary.toString(array[index + 1]))
-                if index < Int32(Base.length(array)) - Int32(1)
+                if index < jArrayLength(array) - Int32(1)
                     AllBinary.append(stringBuffer, AllBinary.getInstance(CommonSeps).SPACE)
                 end
                 finally

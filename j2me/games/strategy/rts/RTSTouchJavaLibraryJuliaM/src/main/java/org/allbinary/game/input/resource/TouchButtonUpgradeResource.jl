@@ -1,39 +1,57 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2007 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2007 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.resource
 
-from __future__ import annotations
+# extends TouchButtonResource: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct TouchButtonUpgradeResource <: JObject
+    TouchButtonUpgradeResource() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.input.motion.button.TouchButtonResource import TouchButtonResource
+const TouchButtonUpgradeResource_instanceValue = Ref{Any}(nothing)
+const TouchButtonUpgradeResource_instanceSet = Ref(false)
+function staticGet_instance(::Type{TouchButtonUpgradeResource})
+    if !TouchButtonUpgradeResource_instanceSet[]
+        TouchButtonUpgradeResource_instanceSet[] = true
+        TouchButtonUpgradeResource_instanceValue[] = newTouchButtonUpgradeResource()
+    end
+    TouchButtonUpgradeResource_instanceValue[]
+end
+function staticSet_instance(::Type{TouchButtonUpgradeResource}, value)
+    TouchButtonUpgradeResource_instanceSet[] = true
+    TouchButtonUpgradeResource_instanceValue[] = value
+end
+
+function initFieldsTouchButtonUpgradeResource(this::TouchButtonUpgradeResource)
+    nothing
+end
 
 
-class TouchButtonUpgradeResource(TouchButtonResource):
-    instance: TouchButtonResource = None
-    
-
-    @staticmethod
-    def getInstance() -> TouchButtonResource:
-        return TouchButtonUpgradeResource.instance
-    
-
-    def __init__(self) -> None:
-        super().__init__("/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png")
+function getInstance(::Type{TouchButtonUpgradeResource})
+        return staticGet_instance(TouchButtonUpgradeResource)
+end
 
 
-def _TouchButtonUpgradeResource_instance() -> object:
-    return TouchButtonUpgradeResource()
+function initTouchButtonUpgradeResource(this::TouchButtonUpgradeResource)
+        initTouchButtonResource(this, "/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png")
+        nothing
+end
 
-lazy_static(TouchButtonUpgradeResource, "instance", _TouchButtonUpgradeResource_instance)
+function newTouchButtonUpgradeResource()
+    this = TouchButtonUpgradeResource()
+    initTouchButtonUpgradeResource(this)
+    this
+end
 

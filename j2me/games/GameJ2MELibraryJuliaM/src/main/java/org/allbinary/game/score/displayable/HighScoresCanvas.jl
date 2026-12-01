@@ -83,7 +83,7 @@ function initHighScoresCanvas(this::HighScoresCanvas, commandListener, allBinary
         AllBinary.setBasicColorP(this.waitPaintable, AllBinary.getForegroundBasicColor(allBinaryGameLayerManager))
         AllBinary.setBasicColorP(AllBinary.getHighScoresPaintable(this), AllBinary.getForegroundBasicColor(allBinaryGameLayerManager))
         this.colorFillPaintable = AllBinary.getInstance(AllBinary.getInstance(ColorFillPaintableFactory), AllBinary.getBackgroundBasicColor(allBinaryGameLayerManager), false)
-        if Int32(Base.length(AllBinary.getHighScoresArray(this.highScoresHelper))) == Int32(Base.length(AllBinary.getInstance(NoHighScoresFactory).NO_HIGH_SCORES))
+        if jArrayLength(AllBinary.getHighScoresArray(this.highScoresHelper)) == jArrayLength(AllBinary.getInstance(NoHighScoresFactory).NO_HIGH_SCORES)
             AllBinary.setPaintable(this, this.waitPaintable)
         else
             AllBinary.putF(this.logUtil, "Show HighScores that are already loaded", this, this.commonStrings.CONSTRUCTOR)
@@ -153,7 +153,7 @@ end
 function setHighScoresArray(this::HighScoresCanvas, highScoresArray)
         try
             if highScoresArray !== nothing
-                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), this.commonStrings.START), Int32(Base.length(highScoresArray)))), this, "setHighScoresArray")
+                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), this.commonStrings.START), jArrayLength(highScoresArray))), this, "setHighScoresArray")
             else
                 AllBinary.putF(this.logUtil, this.commonStrings.START, this, "setHighScoresArray")
             end
@@ -174,10 +174,10 @@ function updateCommand(this::HighScoresCanvas, command)
             local index::Int32 = AllBinary.getIndex(this.highScoreCommandsFactory, command)
             local nextIndex::Int32 = index + Int32(1)
             local highScoresArray = AllBinary.getHighScoresArray(this.highScoresHelper)
-            if nextIndex >= Int32(Base.length(highScoresArray))
+            if nextIndex >= jArrayLength(highScoresArray)
                 nextIndex = Int32(0)
             end
-            if Int32(Base.length(highScoresArray)) > Int32(0)
+            if jArrayLength(highScoresArray) > Int32(0)
                 AllBinary.setHighScores(AllBinary.getHighScoresPaintable(this), highScoresArray[index + 1])
             else
                 AllBinary.setHighScores(AllBinary.getHighScoresPaintable(this), AllBinary.getInstance(NullHighScoresSingletonFactory))

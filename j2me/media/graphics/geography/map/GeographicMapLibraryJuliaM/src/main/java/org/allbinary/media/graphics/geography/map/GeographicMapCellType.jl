@@ -1,63 +1,92 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+mutable struct GeographicMapCellType <: JObject
+    logUtil::Any
+    type_::Int32
+    GeographicMapCellType() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue = Ref{Any}(nothing)
+const GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet = Ref(false)
+function staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(::Type{GeographicMapCellType})
+    if !GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet[]
+        GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet[] = true
+        GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue[] = jNewArray(Any, Int32(0), nothing)
+    end
+    GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue[]
+end
+function staticSet_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(::Type{GeographicMapCellType}, value)
+    GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet[] = true
+    GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue[] = value
+end
+const GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue = Ref{Any}(nothing)
+const GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPESet = Ref(false)
+function staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE(::Type{GeographicMapCellType})
+    if !GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPESet[]
+        GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPESet[] = true
+        GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue[] = newGeographicMapCellType(staticGet_MIN_VALUE(Integer), Int32(0))
+    end
+    GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue[]
+end
+function staticSet_NULL_GEOGRAPHIC_MAP_CELL_TYPE(::Type{GeographicMapCellType}, value)
+    GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPESet[] = true
+    GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue[] = value
+end
 
-
-class GeographicMapCellType:
-    NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY: list[GeographicMapCellType] = [None] * (0)
-    NULL_GEOGRAPHIC_MAP_CELL_TYPE: GeographicMapCellType = None
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.type_: int = None
+function initFieldsGeographicMapCellType(this::GeographicMapCellType)
+    this.logUtil = nothing
+    this.type_ = Int32(0)
+    this.logUtil = AllBinary.getInstance(LogUtil)
     
-
-    def __init__(self, type_: int, reset: int) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-        self._init_fields()
-        self.type_ = type_
-        if type_ != -2147483648:
-            geographicMapCellTypeFactory: GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
-            geographicMapCellTypeArray: list[GeographicMapCellType] = geographicMapCellTypeFactory.getGeographicMapCellTypeArray()
-            if geographicMapCellTypeArray[type_] is None or reset == 1:
-                geographicMapCellTypeArray[type_] = self
-            else:
-                if reset != -1:
-                    raise RuntimeError()
-    
-
-    def getType(self) -> int:
-        return self.type_
-    
-
-    def toString(self) -> str:
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        return str(SmallIntegerSingletonFactory.getInstance().getAt(self.type_))
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
+    nothing
+end
 
 
-def _GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE() -> object:
-    return GeographicMapCellType(-2147483648, 0)
+function initGeographicMapCellType(this::GeographicMapCellType, type_, reset)
+        initFieldsGeographicMapCellType(this)
+        this.type_ = type_
+        if type_ != staticGet_MIN_VALUE(Integer)
+            local geographicMapCellTypeFactory = AllBinary.getInstance(GeographicMapCellTypeFactory)
+            local geographicMapCellTypeArray = AllBinary.getGeographicMapCellTypeArray(geographicMapCellTypeFactory)
+            if geographicMapCellTypeArray[type_ + 1] === nothing || reset == Int32(1)
+                geographicMapCellTypeArray[type_ + 1] = this
+            else
+                if reset != -Int32(1)
+                    throw(jNewException("RuntimeException", ""))
+                end
+            end
+        end
+        nothing
+end
 
-lazy_static(GeographicMapCellType, "NULL_GEOGRAPHIC_MAP_CELL_TYPE", _GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE)
+function newGeographicMapCellType(type_, reset)
+    this = GeographicMapCellType()
+    initGeographicMapCellType(this, type_, reset)
+    this
+end
+
+
+function getType(this::GeographicMapCellType)
+        return this.type_
+end
+
+
+function toString(this::GeographicMapCellType)
+        return AllBinary.toString(AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), this.type_))
+end
 

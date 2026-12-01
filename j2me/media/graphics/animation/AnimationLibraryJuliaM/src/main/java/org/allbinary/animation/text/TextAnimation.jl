@@ -88,7 +88,7 @@ end
 
 function paintXYNoUpdate(this::TextAnimation, graphics, x, y)
         AllBinary.setBasicColorP3(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this), AllBinary.getColor(this))
-        local size::Int32 = Int32(Base.length(this.textArrayP))
+        local size::Int32 = jArrayLength(this.textArrayP)
         let
             local index::Int32 = Int32(0)
             while index < size

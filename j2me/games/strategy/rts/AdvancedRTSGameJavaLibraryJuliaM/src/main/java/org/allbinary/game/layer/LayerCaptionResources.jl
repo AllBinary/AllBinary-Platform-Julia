@@ -1,41 +1,60 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#=
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+mutable struct LayerCaptionResources <: JObject
+    RESOURCE::Any
+    LayerCaptionResources() = new()
+end
 
-from java.lang.JavaRuntimeStatic import lazy_static
+const LayerCaptionResources_instanceValue = Ref{Any}(nothing)
+const LayerCaptionResources_instanceSet = Ref(false)
+function staticGet_instance(::Type{LayerCaptionResources})
+    if !LayerCaptionResources_instanceSet[]
+        LayerCaptionResources_instanceSet[] = true
+        LayerCaptionResources_instanceValue[] = newLayerCaptionResources()
+    end
+    LayerCaptionResources_instanceValue[]
+end
+function staticSet_instance(::Type{LayerCaptionResources}, value)
+    LayerCaptionResources_instanceSet[] = true
+    LayerCaptionResources_instanceValue[] = value
+end
+
+function initFieldsLayerCaptionResources(this::LayerCaptionResources)
+    this.RESOURCE = nothing
+    this.RESOURCE = "/unit_message_bubbled_box.png"
+    nothing
+end
 
 
-class LayerCaptionResources:
-    instance: LayerCaptionResources = None
-
-    def _init_fields(self) -> None:
-        self.RESOURCE: str = "/unit_message_bubbled_box.png"
-    
-
-    @staticmethod
-    def getInstance() -> LayerCaptionResources:
-        return LayerCaptionResources.instance
-    
-
-    def __init__(self) -> None:
-        self._init_fields()
+function getInstance(::Type{LayerCaptionResources})
+        return staticGet_instance(LayerCaptionResources)
+end
 
 
-def _LayerCaptionResources_instance() -> object:
-    return LayerCaptionResources()
+function initLayerCaptionResources(this::LayerCaptionResources)
+        initFieldsLayerCaptionResources(this)
+        nothing
+        nothing
+end
 
-lazy_static(LayerCaptionResources, "instance", _LayerCaptionResources_instance)
+function newLayerCaptionResources()
+    this = LayerCaptionResources()
+    initLayerCaptionResources(this)
+    this
+end
 

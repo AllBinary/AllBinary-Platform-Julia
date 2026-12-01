@@ -1,31 +1,41 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
 
-from __future__ import annotations
+mutable struct RaceTrackPickupLayerFactory <: JObject
+    RaceTrackPickupLayerFactory() = new()
+end
 
-from org.allbinary.layer.AllBinaryLayerFactoryInterface import AllBinaryLayerFactoryInterface
+
+function initFieldsRaceTrackPickupLayerFactory(this::RaceTrackPickupLayerFactory)
+    nothing
+end
+
+function initRaceTrackPickupLayerFactory(this::RaceTrackPickupLayerFactory)
+    initFieldsRaceTrackPickupLayerFactory(this)
+end
+
+function newRaceTrackPickupLayerFactory()
+    this = RaceTrackPickupLayerFactory()
+    initRaceTrackPickupLayerFactory(this)
+    this
+end
 
 
-class RaceTrackPickupLayerFactory(AllBinaryLayerFactoryInterface):
-    
-
-    # throws Exception
-    def getInstance(self) -> AllBinaryLayer:
-        from org.allbinary.game.layer.pickup.RaceTrackPickupLayer import RaceTrackPickupLayer
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        return RaceTrackPickupLayer()
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-
+function getInstance(this::RaceTrackPickupLayerFactory)
+        return newRaceTrackPickupLayer()
+end
 

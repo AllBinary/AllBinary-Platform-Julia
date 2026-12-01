@@ -1,205 +1,247 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.emulator.device
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.emulator.device.TrueTypeFontUtilBase import TrueTypeFontUtilBase
-
-
 #TTF
-class TrueTypeFontUtil(TrueTypeFontUtilBase):
-    instance: TrueTypeFontUtil = None
+# extends TrueTypeFontUtilBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
+mutable struct TrueTypeFontUtil <: JObject
+    preResourceImageUtil::Any
+    widthFloatArray::Any
+    fontImage::Any
+    widthScale::Float32
+    TrueTypeFontUtil() = new()
+end
 
-    def _init_fields(self) -> None:
-        from org.allbinary.image.PreResourceImageUtil import PreResourceImageUtil
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        self.preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
-        self.widthFloatArray: list[float] = None
-        self.fontImage: OpenGLESImage = OpenGLESImage.NULL_OPENGL_IMAGE
-        self.widthScale: float = None
+const TrueTypeFontUtil_instanceValue = Ref{Any}(nothing)
+const TrueTypeFontUtil_instanceSet = Ref(false)
+function staticGet_instance(::Type{TrueTypeFontUtil})
+    if !TrueTypeFontUtil_instanceSet[]
+        TrueTypeFontUtil_instanceSet[] = true
+        TrueTypeFontUtil_instanceValue[] = newTrueTypeFontUtil()
+    end
+    TrueTypeFontUtil_instanceValue[]
+end
+function staticSet_instance(::Type{TrueTypeFontUtil}, value)
+    TrueTypeFontUtil_instanceSet[] = true
+    TrueTypeFontUtil_instanceValue[] = value
+end
+
+function initFieldsTrueTypeFontUtil(this::TrueTypeFontUtil)
+    this.preResourceImageUtil = nothing
+    this.widthFloatArray = nothing
+    this.fontImage = nothing
+    this.widthScale = 0.0f0
+    this.preResourceImageUtil = AllBinary.getInstance(PreResourceImageUtil)
+    this.widthFloatArray = nothing
+    this.fontImage = staticGet_NULL_OPENGL_IMAGE(OpenGLESImage)
     
+    nothing
+end
 
-    @staticmethod
-    def getInstance() -> TrueTypeFontUtil:
-        return TrueTypeFontUtil.instance
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.AvianUtil import AvianUtil
-        super().__init__(2)
-        self._init_fields()
-        if AvianUtil.isAvian():
-            self.widthFloatArray = [1504.0, 967.0, 527.0, 961.0, 957.0, 1087.0, 920.0, 954.0, 973.0, 961.0, 955.0, 1296.0, 1013.0, 1106.0, 1167.0, 815.0, 815.0, 1216.0, 1110.0, 170.0, 520.0, 1056.0, 815.0, 1448.0, 1142.0, 1345.0, 927.0, 1345.0, 1030.0, 920.0, 1096.0, 1119.0, 1219.0, 1841.0, 1166.0, 1147.0, 1005.0, 879.0, 965.0, 792.0, 964.0, 927.0, 753.0, 1034.0, 916.0, 196.0, 469.0, 877.0, 166.0, 1563.0, 916.0, 1007.0, 965.0, 964.0, 631.0, 777.0, 649.0, 917.0, 1026.0, 1548.0, 993.0, 1028.0, 795.0, 241.0, 798.0, 241.0, 905.0, 1477.0, 393.0, 961.0, 961.0, 961.0, 961.0, 555.0, 1029.0, 1010.0, 1378.0, 952.0, 952.0, 952.0, 952.0, 463.0, 463.0, 926.0, 961.0, 491.0, 930.0, 457.0, 457.0, 644.0, 643.0, 326.0, 186.0, 1219.0, 241.0, 1599.0, 961.0, 302.0, 711.0, 961.0, 961.0, 710.0, 141.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0]
-        else:
-            self.widthFloatArray = [1504.0, 967.0, 527.0, 961.0, 957.0, 1087.0, 920.0, 954.0, 973.0, 961.0, 955.0, 1296.0, 1013.0, 1106.0, 1167.0, 815.0, 815.0, 1216.0, 1110.0, 170.0, 520.0, 1056.0, 815.0, 1448.0, 1142.0, 1345.0, 927.0, 1345.0, 1030.0, 920.0, 1096.0, 1119.0, 1219.0, 1841.0, 1166.0, 1147.0, 1005.0, 879.0, 965.0, 792.0, 964.0, 927.0, 753.0, 1034.0, 916.0, 196.0, 469.0, 877.0, 166.0, 1563.0, 916.0, 1007.0, 965.0, 964.0, 631.0, 777.0, 649.0, 917.0, 1026.0, 1548.0, 993.0, 1028.0, 795.0, 241.0, 798.0, 241.0, 905.0, 1477.0, 393.0, 961.0, 555.0, 1029.0, 1010.0, 1378.0, 952.0, 463.0, 463.0, 926.0, 961.0, 491.0, 930.0, 457.0, 457.0, 644.0, 643.0, 326.0, 186.0, 1219.0, 241.0, 1599.0, 961.0, 302.0, 711.0, 961.0, 961.0, 710.0, 141.0, 1504.0, 1504.0]
-        self.widthScale = (1.2 if (self.scale == 2) else 1.0)
-    
+function getInstance(::Type{TrueTypeFontUtil})
+        return staticGet_instance(TrueTypeFontUtil)
+end
 
-    def getFontBitmapGL(self, gl: GL10, filename: str, cellSize: int, basicColor: BasicColor) -> Image:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
-        from org.allbinary.graphics.opengles.OpenGLCapabilities import OpenGLCapabilities
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        try:
-            if self.fontImage == OpenGLESImage.NULL_OPENGL_IMAGE:
-                canvasStrings: CanvasStrings = CanvasStrings.getInstance()
-                openGLCapabilities: OpenGLCapabilities = OpenGLCapabilities.getInstance()
-                if openGLCapabilities.isTextureSizeValid(1024) and self.scale == 2:
-                    FONT_ATLAS_1024: str = "/font_1024.png"
-                    image: Image = Image.createImage(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_1024))
-                    image.setName(canvasStrings.FONT_ATLAS)
-                    self.fontImage = self.preResourceImageUtil.encapsulate(image)
-                elif openGLCapabilities.isTextureSizeValid(512):
-                    FONT_ATLAS_512: str = "/font_512.png"
-                    image: Image = Image.createImage(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
-                    image.setName(canvasStrings.FONT_ATLAS)
-                    self.fontImage = self.preResourceImageUtil.encapsulate(image)
-                else:
-                    FONT_ATLAS_512: str = "/font_512.png"
-                    image: Image = Image.createImage(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
-                    image.setName(canvasStrings.FONT_ATLAS)
-                    self.fontImage = self.preResourceImageUtil.encapsulate(image)
-                return self.fontImage
-            else:
-                return self.fontImage
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.EXCEPTION, self, commonStrings.EXCEPTION, e)
-            raise RuntimeError()
-    
 
-    def saveFontAtlasAsFile(self) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.eclipse.swt.SWT import SWT
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        from org.eclipse.swt.graphics.ImageLoader import ImageLoader
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
-        from org.allbinary.string.CommonSeps import CommonSeps
-        image: Image = self.getFontBitmap(None, self.cellSize, BasicColorFactory.getInstance().WHITE)
-        imageLoader: ImageLoader = ImageLoader()
-        imageData: ImageData = (image).image.getImageData()
-        imageData.transparentPixel = imageData.getPixel(0, 0)
-        imageLoader.data = [imageData]
-        imageLoader.save(CommonSeps.getInstance().PERIOD + CanvasStrings.getInstance().FONT_ATLAS, SWT.IMAGE_PNG)
-    
+function initTrueTypeFontUtil(this::TrueTypeFontUtil)
+        initTrueTypeFontUtilBase(this, Int32(2))
+        initFieldsTrueTypeFontUtil(this)
+        if AllBinary.isAvian(AvianUtil)
+            this.widthFloatArray = Float32[1504.0f0, 967.0f0, 527.0f0, 961.0f0, 957.0f0, 1087.0f0, 920.0f0, 954.0f0, 973.0f0, 961.0f0, 955.0f0, 1296.0f0, 1013.0f0, 1106.0f0, 1167.0f0, 815.0f0, 815.0f0, 1216.0f0, 1110.0f0, 170.0f0, 520.0f0, 1056.0f0, 815.0f0, 1448.0f0, 1142.0f0, 1345.0f0, 927.0f0, 1345.0f0, 1030.0f0, 920.0f0, 1096.0f0, 1119.0f0, 1219.0f0, 1841.0f0, 1166.0f0, 1147.0f0, 1005.0f0, 879.0f0, 965.0f0, 792.0f0, 964.0f0, 927.0f0, 753.0f0, 1034.0f0, 916.0f0, 196.0f0, 469.0f0, 877.0f0, 166.0f0, 1563.0f0, 916.0f0, 1007.0f0, 965.0f0, 964.0f0, 631.0f0, 777.0f0, 649.0f0, 917.0f0, 1026.0f0, 1548.0f0, 993.0f0, 1028.0f0, 795.0f0, 241.0f0, 798.0f0, 241.0f0, 905.0f0, 1477.0f0, 393.0f0, 961.0f0, 961.0f0, 961.0f0, 961.0f0, 555.0f0, 1029.0f0, 1010.0f0, 1378.0f0, 952.0f0, 952.0f0, 952.0f0, 952.0f0, 463.0f0, 463.0f0, 926.0f0, 961.0f0, 491.0f0, 930.0f0, 457.0f0, 457.0f0, 644.0f0, 643.0f0, 326.0f0, 186.0f0, 1219.0f0, 241.0f0, 1599.0f0, 961.0f0, 302.0f0, 711.0f0, 961.0f0, 961.0f0, 710.0f0, 141.0f0, 1504.0f0, 1504.0f0, 1504.0f0, 1504.0f0, 1504.0f0, 1504.0f0, 1504.0f0, 1504.0f0]
+        else
+            this.widthFloatArray = Float32[1504.0f0, 967.0f0, 527.0f0, 961.0f0, 957.0f0, 1087.0f0, 920.0f0, 954.0f0, 973.0f0, 961.0f0, 955.0f0, 1296.0f0, 1013.0f0, 1106.0f0, 1167.0f0, 815.0f0, 815.0f0, 1216.0f0, 1110.0f0, 170.0f0, 520.0f0, 1056.0f0, 815.0f0, 1448.0f0, 1142.0f0, 1345.0f0, 927.0f0, 1345.0f0, 1030.0f0, 920.0f0, 1096.0f0, 1119.0f0, 1219.0f0, 1841.0f0, 1166.0f0, 1147.0f0, 1005.0f0, 879.0f0, 965.0f0, 792.0f0, 964.0f0, 927.0f0, 753.0f0, 1034.0f0, 916.0f0, 196.0f0, 469.0f0, 877.0f0, 166.0f0, 1563.0f0, 916.0f0, 1007.0f0, 965.0f0, 964.0f0, 631.0f0, 777.0f0, 649.0f0, 917.0f0, 1026.0f0, 1548.0f0, 993.0f0, 1028.0f0, 795.0f0, 241.0f0, 798.0f0, 241.0f0, 905.0f0, 1477.0f0, 393.0f0, 961.0f0, 555.0f0, 1029.0f0, 1010.0f0, 1378.0f0, 952.0f0, 463.0f0, 463.0f0, 926.0f0, 961.0f0, 491.0f0, 930.0f0, 457.0f0, 457.0f0, 644.0f0, 643.0f0, 326.0f0, 186.0f0, 1219.0f0, 241.0f0, 1599.0f0, 961.0f0, 302.0f0, 711.0f0, 961.0f0, 961.0f0, 710.0f0, 141.0f0, 1504.0f0, 1504.0f0]
+        end
+        this.widthScale = ((this.scale == Int32(2)) ? 1.2f0 : 1.0f0)
+        nothing
+end
 
-    def getFontBitmap(self, filename: str, cellSize: int, basicColor: BasicColor) -> Image:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.graphics.Rectangle import Rectangle
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        cellsPerRow2: int = self.CELLS_PER_ROW * 2
-        cellsPerRow3: int = self.CELLS_PER_ROW * 3
-        cellsPerRow4: int = self.CELLS_PER_ROW * 4
-        cellsPerRow5: int = self.CELLS_PER_ROW * 5
-        cellsPerRow6: int = self.CELLS_PER_ROW * 6
-        cellsPerRow7: int = self.CELLS_PER_ROW * 7
-        image: Image = Image.createImage(self.textureSize, self.textureSize)
-        graphics: Graphics = image.getGraphics()
-        graphics.setColor(int(basicColor))
-        biggestHeight: int = 0
-        bounds: Rectangle = Rectangle(PointFactory.getInstance().createXY(0, 0), cellSize, cellSize)
-        x: int = 0
-        y: int = 0
-        for index in range(0, self.size):
-            self.characterArray[0] = self.pattern.charAt(index)
-            self._characterWidth[index] = bounds.getMaxX()
-            if bounds.getMaxY() - bounds.getPoint().getX() > biggestHeight:
-                biggestHeight = bounds.getMaxY() - bounds.getPoint().getX()
-            x = (index % self.CELLS_PER_ROW) * cellSize
-            x += (cellSize >> 1)
-            x -= (self._characterWidth[index] >> 1)
-            y = -(cellSize >> 1)
-            if index >= self.CELLS_PER_ROW:
+function newTrueTypeFontUtil()
+    this = TrueTypeFontUtil()
+    initTrueTypeFontUtil(this)
+    this
+end
+
+
+function getFontBitmapGL(this::TrueTypeFontUtil, gl, filename, cellSize, basicColor)
+        try
+            if this.fontImage === staticGet_NULL_OPENGL_IMAGE(OpenGLESImage)
+                local canvasStrings = AllBinary.getInstance(CanvasStrings)
+                local openGLCapabilities = AllBinary.getInstance(OpenGLCapabilities)
+                if AllBinary.isTextureSizeValid(openGLCapabilities, Int32(1024)) && this.scale == Int32(2)
+                    local FONT_ATLAS_1024 = "/font_1024.png"
+                    image = AllBinary.createImageFromInputStream(Image, AllBinary.getResourceAsStream(AllBinary.getInstance(ResourceUtil), FONT_ATLAS_1024))
+                    AllBinary.setName(image, canvasStrings.FONT_ATLAS)
+                    this.fontImage = (AllBinary.encapsulate(this.preResourceImageUtil, image))
+                elseif AllBinary.isTextureSizeValid(openGLCapabilities, Int32(512))
+                    FONT_ATLAS_512 = "/font_512.png"
+                    image = AllBinary.createImageFromInputStream(Image, AllBinary.getResourceAsStream(AllBinary.getInstance(ResourceUtil), FONT_ATLAS_512))
+                    AllBinary.setName(image, canvasStrings.FONT_ATLAS)
+                    this.fontImage = (AllBinary.encapsulate(this.preResourceImageUtil, image))
+                else
+                    local FONT_ATLAS_512 = "/font_512.png"
+                    local image = AllBinary.createImageFromInputStream(Image, AllBinary.getResourceAsStream(AllBinary.getInstance(ResourceUtil), FONT_ATLAS_512))
+                    AllBinary.setName(image, canvasStrings.FONT_ATLAS)
+                    this.fontImage = (AllBinary.encapsulate(this.preResourceImageUtil, image))
+                end
+                return this.fontImage
+            else
+                return this.fontImage
+            end
+        catch e
+            local commonStrings = AllBinary.getInstance(CommonStrings)
+            AllBinary.putOE(PreLogUtil, commonStrings.EXCEPTION, this, commonStrings.EXCEPTION, e)
+            throw(jNewException("RuntimeException", ""))
+        end
+end
+
+
+function saveFontAtlasAsFile(this::TrueTypeFontUtil)
+        local image = AllBinary.getFontBitmap(this, nothing, this.cellSize, AllBinary.getInstance(BasicColorFactory).WHITE)
+        local imageLoader = newImageLoader()
+        local width::Int32 = AllBinary.getWidth(image)
+        local height::Int32 = AllBinary.getHeight(image)
+        local pixels = jNewArray(Int32, width * height, Int32(0))
+        AllBinary.getRGB(image, pixels, Int32(0), width, Int32(0), Int32(0), width, height)
+        local imageData = newImageData(width, height, Int32(32), newPaletteData(Int32(0xFF0000), Int32(0xFF00), Int32(0xFF)))
+        let
+            local index::Int32 = Int32(0)
+            while index < jArrayLength(pixels)
+            try
+            pixels[index + 1] &= Int32(0xFFFFFF)
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        let
+            local row::Int32 = Int32(0)
+            while row < height
+            try
+            AllBinary.setPixels(imageData, Int32(0), row, width, pixels, row * width)
+            finally
+                row += Int32(1)
+            end
+            end
+        end
+        imageData.transparentPixel = AllBinary.getPixel(imageData, Int32(0), Int32(0))
+        imageLoader.data = Any[imageData]
+        AllBinary.save(imageLoader, AllBinary.getInstance(CommonSeps).PERIOD + AllBinary.getInstance(CanvasStrings).FONT_ATLAS, staticGet_IMAGE_PNG(SWT))
+        nothing
+end
+
+
+function getFontBitmap(this::TrueTypeFontUtil, filename, cellSize, basicColor)
+        local cellsPerRow2::Int32 = this.CELLS_PER_ROW * Int32(2)
+        local cellsPerRow3::Int32 = this.CELLS_PER_ROW * Int32(3)
+        local cellsPerRow4::Int32 = this.CELLS_PER_ROW * Int32(4)
+        local cellsPerRow5::Int32 = this.CELLS_PER_ROW * Int32(5)
+        local cellsPerRow6::Int32 = this.CELLS_PER_ROW * Int32(6)
+        local cellsPerRow7::Int32 = this.CELLS_PER_ROW * Int32(7)
+        local image = AllBinary.createImage(Image, this.textureSize, this.textureSize)
+        local graphics = AllBinary.getGraphics(image)
+        AllBinary.setColor(graphics, AllBinary.intValue(basicColor))
+        local biggestHeight::Int32 = Int32(0)
+        local bounds = newRectangle(AllBinary.createXY(AllBinary.getInstance(PointFactory), Int32(0), Int32(0)), cellSize, cellSize)
+        local x::Int32 = Int32(0)
+        local y::Int32 = Int32(0)
+        let
+            local index::Int32 = Int32(0)
+            while index < this.size
+            try
+            this.characterArray[Int32(0) + 1] = AllBinary.charAt(this.pattern, index)
+            this._characterWidth[index + 1] = AllBinary.getMaxX(bounds)
+            if AllBinary.getMaxY(bounds) - AllBinary.getX(AllBinary.getPoint(bounds)) > biggestHeight
+                biggestHeight = AllBinary.getMaxY(bounds) - AllBinary.getX(AllBinary.getPoint(bounds))
+            end
+            x = (index % this.CELLS_PER_ROW) * cellSize
+            x += (cellSize >> Int32(1))
+            x -= (this._characterWidth[index + 1] >> Int32(1))
+            y = -(cellSize >> Int32(1))
+            if index >= this.CELLS_PER_ROW
                 y += cellSize
-            if index >= cellsPerRow2:
+            end
+            if index >= cellsPerRow2
                 y += cellSize
-            if index >= cellsPerRow3:
+            end
+            if index >= cellsPerRow3
                 y += cellSize
-            if index >= cellsPerRow4:
+            end
+            if index >= cellsPerRow4
                 y += cellSize
-            if index >= cellsPerRow5:
+            end
+            if index >= cellsPerRow5
                 y += cellSize
-            if index >= cellsPerRow6:
+            end
+            if index >= cellsPerRow6
                 y += cellSize
-            if index >= cellsPerRow7:
+            end
+            if index >= cellsPerRow7
                 y += cellSize
+            end
             y += cellSize
-            y -= (cellSize >> 2)
-            graphics.drawChar(self.characterArray[0], x, y, 0)
+            y -= (cellSize >> Int32(2))
+            AllBinary.drawChar(graphics, this.characterArray[Int32(0) + 1], x, y, Int32(0))
+            finally
+                index += Int32(1)
+            end
+            end
+        end
         return image
-    
-
-    def getFontWidths(self, filename: str, fontSize: int) -> list[int]:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        for index in range(0, self.size):
-            self.characterArray[0] = self.pattern.charAt(index)
-            if self.characterArray[0] == ' ':
-                self._characterWidth[index] = (int(fontSize / 4))
-            else:
-                shortPatternIndex: int = self.shortPattern.indexOf(self.characterArray[0])
-                w: int = int((self.widthFloatArray[shortPatternIndex] / 75.0)) + 19
-                self._characterWidth[index] = w
-                if self.characterArray[0] == '.' or self.characterArray[0] == '1':
-                    self._characterWidth[index] += 4
-                if self.characterArray[0] >= 'a' and self.characterArray[0] < 'k':
-                    self._characterWidth[index] -= 2
-                if self.characterArray[0] >= 'k' and self.characterArray[0] < 'v':
-                    self._characterWidth[index] -= 4
-                if self.characterArray[0] >= 'v' and self.characterArray[0] < 'z':
-                    self._characterWidth[index] -= 8
-                if self.characterArray[0] == 'D':
-                    self._characterWidth[index] -= 4
-                if self.characterArray[0] >= 'A' and self.characterArray[0] <= 'Z':
-                    self._characterWidth[index] -= 2
-            self._characterWidth[index] *= self.widthScale
-        return self._characterWidth
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from javax.microedition.lcdui.Graphics import Graphics
-# from javax.microedition.lcdui.Image import Image
-# from org.eclipse.swt.SWT import SWT
-# from org.eclipse.swt.graphics.ImageData import ImageData
-# from org.eclipse.swt.graphics.ImageLoader import ImageLoader
-# from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-# from org.allbinary.AvianUtil import AvianUtil
-# from org.allbinary.data.resource.ResourceUtil import ResourceUtil
-# from org.allbinary.graphics.PointFactory import PointFactory
-# from org.allbinary.graphics.Rectangle import Rectangle
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.graphics.displayable.CanvasStrings import CanvasStrings
-# from org.allbinary.graphics.opengles.OpenGLCapabilities import OpenGLCapabilities
-# from org.allbinary.image.PreResourceImageUtil import PreResourceImageUtil
-# from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
+end
 
 
-def _TrueTypeFontUtil_instance() -> object:
-    return TrueTypeFontUtil()
-
-lazy_static(TrueTypeFontUtil, "instance", _TrueTypeFontUtil_instance)
+function getFontWidths(this::TrueTypeFontUtil, filename, fontSize)
+        local commonStrings = AllBinary.getInstance(CommonStrings)
+        let
+            local index::Int32 = Int32(0)
+            while index < this.size
+            try
+            this.characterArray[Int32(0) + 1] = AllBinary.charAt(this.pattern, index)
+            if this.characterArray[Int32(0) + 1] == UInt16(' ')
+                this._characterWidth[index + 1] = (fontSize ÷ Int32(4))
+            else
+                local shortPatternIndex::Int32 = AllBinary.indexOf(this.shortPattern, this.characterArray[Int32(0) + 1])
+                local w::Int32 = (jToInt32((this.widthFloatArray[shortPatternIndex + 1] ÷ 75.0f0)) % Int32) + Int32(19)
+                this._characterWidth[index + 1] = w
+                if this.characterArray[Int32(0) + 1] == UInt16('.') || this.characterArray[Int32(0) + 1] == UInt16('1')
+                    this._characterWidth[index + 1] += Int32(4)
+                end
+                if this.characterArray[Int32(0) + 1] >= UInt16('a') && this.characterArray[Int32(0) + 1] < UInt16('k')
+                    this._characterWidth[index + 1] -= Int32(2)
+                end
+                if this.characterArray[Int32(0) + 1] >= UInt16('k') && this.characterArray[Int32(0) + 1] < UInt16('v')
+                    this._characterWidth[index + 1] -= Int32(4)
+                end
+                if this.characterArray[Int32(0) + 1] >= UInt16('v') && this.characterArray[Int32(0) + 1] < UInt16('z')
+                    this._characterWidth[index + 1] -= Int32(8)
+                end
+                if this.characterArray[Int32(0) + 1] == UInt16('D')
+                    this._characterWidth[index + 1] -= Int32(4)
+                end
+                if this.characterArray[Int32(0) + 1] >= UInt16('A') && this.characterArray[Int32(0) + 1] <= UInt16('Z')
+                    this._characterWidth[index + 1] -= Int32(2)
+                end
+            end
+            this._characterWidth[index + 1] = (((this._characterWidth[index + 1] * this.widthScale)) % Int32)
+            finally
+                index += Int32(1)
+            end
+            end
+        end
+        return this._characterWidth
+end
 

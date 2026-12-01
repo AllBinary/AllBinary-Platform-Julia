@@ -94,7 +94,7 @@ end
 
 
 function paint(this::TimeHudWidget, graphics)
-        AllBinary.paintDX(this, graphics, this.TIME_CHAR_ARRAY, Int32(0), Int32(Base.length(this.TIME_CHAR_ARRAY)), this.string, Int32(0), this.totalDigits, this.offset)
+        AllBinary.paintDX(this, graphics, this.TIME_CHAR_ARRAY, Int32(0), jArrayLength(this.TIME_CHAR_ARRAY), this.string, Int32(0), this.totalDigits, this.offset)
         nothing
 end
 
