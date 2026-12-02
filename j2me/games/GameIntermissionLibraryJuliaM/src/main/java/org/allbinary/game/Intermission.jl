@@ -14,21 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game
+# java-import org.allbinary.time.TimeDelayHelper
+# java-interfaces Intermission IntermissionInterface
 
 mutable struct Intermission <: JObject
     enabled::Bool
     timeElapsedHelper::Any
     intermissionEnableListener::Any
-    Intermission() = new()
+    Intermission() = new(false, nothing, nothing)
 end
 
 
 function initFieldsIntermission(this::Intermission)
-    this.enabled = false
-    this.timeElapsedHelper = nothing
-    this.intermissionEnableListener = nothing
-    this.enabled = false
-    this.timeElapsedHelper = newTimeDelayHelper(Int32(0))
+    
+    this.timeElapsedHelper = AllBinary.newTimeDelayHelper((0 % Int32))
     this.intermissionEnableListener = AllBinary.getInstance(NullIntermissionEnableListener)
     nothing
 end
@@ -41,13 +40,14 @@ function initIntermission(this::Intermission)
 end
 
 function newIntermission()
+    initializeJavaClass(Intermission)
     this = Intermission()
     initIntermission(this)
     this
 end
 
 
-function setListener(this::Intermission, enableListener)
+function setListener(this::Intermission, enableListener::jOverloadType(:IntermissionEnableListenerInterface))
         this.intermissionEnableListener = enableListener
         nothing
 end

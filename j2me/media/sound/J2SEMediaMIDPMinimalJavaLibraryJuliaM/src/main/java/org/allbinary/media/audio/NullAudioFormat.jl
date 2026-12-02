@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import javax.sound.sampled.AudioFormat
 
 mutable struct NullAudioFormat <: JObject
     NullAudioFormat() = new()
@@ -24,7 +25,7 @@ const NullAudioFormat_NULL_AUDIO_FORMATSet = Ref(false)
 function staticGet_NULL_AUDIO_FORMAT(::Type{NullAudioFormat})
     if !NullAudioFormat_NULL_AUDIO_FORMATSet[]
         NullAudioFormat_NULL_AUDIO_FORMATSet[] = true
-        NullAudioFormat_NULL_AUDIO_FORMATValue[] = newAudioFormat(staticGet_Encoding(AudioFormat).PCM_UNSIGNED, 0.0f0, Int32(0), Int32(0), Int32(0), 0.0f0, false)
+        NullAudioFormat_NULL_AUDIO_FORMATValue[] = AllBinary.newAudioFormat(staticGet_Encoding(AudioFormat).PCM_UNSIGNED, 0.0f0, (0 % Int32), (0 % Int32), (0 % Int32), 0.0f0, false)
     end
     NullAudioFormat_NULL_AUDIO_FORMATValue[]
 end

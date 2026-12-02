@@ -14,17 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct PlayerType <: JObject
     id::Int32
     name::Any
-    PlayerType() = new()
+    PlayerType() = new(Int32(0), nothing)
 end
 
 
 function initFieldsPlayerType(this::PlayerType)
-    this.id = Int32(0)
-    this.name = nothing
     
     this.name = AllBinary.getInstance(StringUtil).EMPTY_STRING
     nothing
@@ -39,6 +38,7 @@ function initPlayerType(this::PlayerType, name, value)
 end
 
 function newPlayerType(name, value)
+    initializeJavaClass(PlayerType)
     this = PlayerType()
     initPlayerType(this, name, value)
     this

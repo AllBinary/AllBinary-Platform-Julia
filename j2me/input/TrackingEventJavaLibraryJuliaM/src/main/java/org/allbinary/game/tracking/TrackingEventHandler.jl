@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.tracking
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TrackingEventHandler <: JObject
@@ -25,7 +28,7 @@ const TrackingEventHandler_instanceSet = Ref(false)
 function staticGet_instance(::Type{TrackingEventHandler})
     if !TrackingEventHandler_instanceSet[]
         TrackingEventHandler_instanceSet[] = true
-        TrackingEventHandler_instanceValue[] = newTrackingEventHandler()
+        TrackingEventHandler_instanceValue[] = AllBinary.newTrackingEventHandler()
     end
     TrackingEventHandler_instanceValue[]
 end
@@ -45,20 +48,21 @@ end
 
 
 function initTrackingEventHandler(this::TrackingEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsTrackingEventHandler(this)
         nothing
         nothing
 end
 
 function newTrackingEventHandler()
+    initializeJavaClass(TrackingEventHandler)
     this = TrackingEventHandler()
     initTrackingEventHandler(this)
     this
 end
 
 
-function process(this::TrackingEventHandler, eventObject, eventListenerInterface)
+function process(this::TrackingEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local trackingEventListenerInterface = (eventListenerInterface)
         AllBinary.onMovement(trackingEventListenerInterface, (eventObject))
         nothing

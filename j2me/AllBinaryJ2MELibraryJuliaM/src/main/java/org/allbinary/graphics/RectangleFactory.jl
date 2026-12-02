@@ -24,7 +24,7 @@ const RectangleFactory_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{RectangleFactory})
     if !RectangleFactory_SINGLETONSet[]
         RectangleFactory_SINGLETONSet[] = true
-        RectangleFactory_SINGLETONValue[] = newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, Int32(0), Int32(0))
+        RectangleFactory_SINGLETONValue[] = AllBinary.newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, (0 % Int32), (0 % Int32))
     end
     RectangleFactory_SINGLETONValue[]
 end
@@ -37,7 +37,7 @@ const RectangleFactory_ARRAY_OF_ARRAYSSet = Ref(false)
 function staticGet_ARRAY_OF_ARRAYS(::Type{RectangleFactory})
     if !RectangleFactory_ARRAY_OF_ARRAYSSet[]
         RectangleFactory_ARRAY_OF_ARRAYSSet[] = true
-        RectangleFactory_ARRAY_OF_ARRAYSValue[] = jNewArrayOf(Vector{Any}, Int32(0), () -> jNewArray(Any, Int32(0), nothing))
+        RectangleFactory_ARRAY_OF_ARRAYSValue[] = jNewArrayOf(Vector{Any}, (0 % Int32), () -> jNewArray(Any, (0 % Int32), nothing))
     end
     RectangleFactory_ARRAY_OF_ARRAYSValue[]
 end

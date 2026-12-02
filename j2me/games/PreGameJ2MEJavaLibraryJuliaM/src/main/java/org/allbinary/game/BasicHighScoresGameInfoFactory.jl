@@ -18,7 +18,7 @@
 mutable struct BasicHighScoresGameInfoFactory <: JObject
     MULTI_PLAYER_SERVER::Any
     SINGLE_PLAYER_SERVER::Any
-    BasicHighScoresGameInfoFactory() = new()
+    BasicHighScoresGameInfoFactory() = new(nothing, nothing)
 end
 
 const BasicHighScoresGameInfoFactory_SINGLETONValue = Ref{Any}(nothing)
@@ -26,7 +26,7 @@ const BasicHighScoresGameInfoFactory_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{BasicHighScoresGameInfoFactory})
     if !BasicHighScoresGameInfoFactory_SINGLETONSet[]
         BasicHighScoresGameInfoFactory_SINGLETONSet[] = true
-        BasicHighScoresGameInfoFactory_SINGLETONValue[] = newBasicHighScoresGameInfoFactory()
+        BasicHighScoresGameInfoFactory_SINGLETONValue[] = AllBinary.newBasicHighScoresGameInfoFactory()
     end
     BasicHighScoresGameInfoFactory_SINGLETONValue[]
 end
@@ -36,10 +36,8 @@ function staticSet_SINGLETON(::Type{BasicHighScoresGameInfoFactory}, value)
 end
 
 function initFieldsBasicHighScoresGameInfoFactory(this::BasicHighScoresGameInfoFactory)
-    this.MULTI_PLAYER_SERVER = nothing
-    this.SINGLE_PLAYER_SERVER = nothing
-    this.MULTI_PLAYER_SERVER = newGameInfo(AllBinary.getInstance(GameTypeFactory).MULTI_PLAYER, staticGet_SERVER(GameMode), AllBinary.getInstance(PlayerTypesFactory).PLAYER_TYPE_ONE, Int32(0), Int32(0))
-    this.SINGLE_PLAYER_SERVER = newGameInfo(AllBinary.getInstance(GameTypeFactory).SINGLE_PLAYER, staticGet_SERVER(GameMode), AllBinary.getInstance(PlayerTypesFactory).PLAYER_TYPE_ONE, Int32(0), Int32(0))
+    this.MULTI_PLAYER_SERVER = AllBinary.newGameInfo(AllBinary.getInstance(GameTypeFactory).MULTI_PLAYER, staticGet_SERVER(GameMode), AllBinary.getInstance(PlayerTypesFactory).PLAYER_TYPE_ONE, (0 % Int32), (0 % Int32))
+    this.SINGLE_PLAYER_SERVER = AllBinary.newGameInfo(AllBinary.getInstance(GameTypeFactory).SINGLE_PLAYER, staticGet_SERVER(GameMode), AllBinary.getInstance(PlayerTypesFactory).PLAYER_TYPE_ONE, (0 % Int32), (0 % Int32))
     nothing
 end
 

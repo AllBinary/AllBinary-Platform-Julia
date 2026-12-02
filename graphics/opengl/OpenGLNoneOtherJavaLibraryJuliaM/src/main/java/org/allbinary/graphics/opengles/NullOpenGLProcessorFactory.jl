@@ -10,7 +10,7 @@ const NullOpenGLProcessorFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{NullOpenGLProcessorFactory})
     if !NullOpenGLProcessorFactory_instanceSet[]
         NullOpenGLProcessorFactory_instanceSet[] = true
-        NullOpenGLProcessorFactory_instanceValue[] = newOpenGLProcessor()
+        NullOpenGLProcessorFactory_instanceValue[] = AllBinary.newOpenGLProcessor()
     end
     NullOpenGLProcessorFactory_instanceValue[]
 end

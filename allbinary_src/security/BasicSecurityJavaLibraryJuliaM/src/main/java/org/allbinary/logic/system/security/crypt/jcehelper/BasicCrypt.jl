@@ -14,17 +14,22 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt.jcehelper
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.init.crypt.jcehelper.CryptInterface
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.java.byteutil.ByteUtil
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces BasicCrypt CryptInterface
 
 mutable struct BasicCrypt <: JObject
     byteUtil::Any
     key::Any
-    BasicCrypt() = new()
+    BasicCrypt() = new(nothing, nothing)
 end
 
 
 function initFieldsBasicCrypt(this::BasicCrypt)
-    this.byteUtil = nothing
-    this.key = nothing
     this.byteUtil = AllBinary.getInstance(ByteUtil)
     
     nothing
@@ -45,6 +50,7 @@ function initBasicCrypt(this::BasicCrypt, keyAsString)
 end
 
 function newBasicCrypt(keyAsString)
+    initializeJavaClass(BasicCrypt)
     this = BasicCrypt()
     initBasicCrypt(this, keyAsString)
     this
@@ -74,7 +80,7 @@ end
 function mutilate(this::BasicCrypt, array)
         local value::Int8 = Int8(0)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < jArrayLength(this.key)
             try
             value = this.key[index + 1]

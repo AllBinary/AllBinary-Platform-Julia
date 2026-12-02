@@ -14,11 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct GameConfigurationSingleton <: JObject
     list::Any
     hashtable::Any
-    GameConfigurationSingleton() = new()
+    GameConfigurationSingleton() = new(nothing, nothing)
 end
 
 const GameConfigurationSingleton_SINGLETONValue = Ref{Any}(nothing)
@@ -26,7 +30,7 @@ const GameConfigurationSingleton_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{GameConfigurationSingleton})
     if !GameConfigurationSingleton_SINGLETONSet[]
         GameConfigurationSingleton_SINGLETONSet[] = true
-        GameConfigurationSingleton_SINGLETONValue[] = newGameConfigurationSingleton()
+        GameConfigurationSingleton_SINGLETONValue[] = AllBinary.newGameConfigurationSingleton()
     end
     GameConfigurationSingleton_SINGLETONValue[]
 end
@@ -36,8 +40,6 @@ function staticSet_SINGLETON(::Type{GameConfigurationSingleton}, value)
 end
 
 function initFieldsGameConfigurationSingleton(this::GameConfigurationSingleton)
-    this.list = nothing
-    this.hashtable = nothing
     
     
     nothing
@@ -51,12 +53,13 @@ end
 
 function initGameConfigurationSingleton(this::GameConfigurationSingleton)
         initFieldsGameConfigurationSingleton(this)
-        this.list = newBasicArrayListD()
+        this.list = AllBinary.newBasicArrayListD()
         this.hashtable = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
         nothing
 end
 
 function newGameConfigurationSingleton()
+    initializeJavaClass(GameConfigurationSingleton)
     this = GameConfigurationSingleton()
     initGameConfigurationSingleton(this)
     this
@@ -73,7 +76,7 @@ function getOptionsBasicArrayList(this::GameConfigurationSingleton)
 end
 
 
-function add(this::GameConfigurationSingleton, gameConfiguration)
+function add(this::GameConfigurationSingleton, gameConfiguration::jOverloadType(:GameConfiguration))
         AllBinary.add(this.list, gameConfiguration)
         nothing
 end

@@ -14,10 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import javax.microedition.lcdui.CommandListener
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Item
+# java-import org.allbinary.game.state.GameState
+# java-import org.allbinary.game.state.GameStateFactory
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces NullGameCanvasRunnable GameCanvasRunnableInterface
 
 mutable struct NullGameCanvasRunnable <: JObject
     gameStateFactory::Any
-    NullGameCanvasRunnable() = new()
+    NullGameCanvasRunnable() = new(nothing)
 end
 
 const NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEValue = Ref{Any}(nothing)
@@ -25,7 +34,7 @@ const NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLESet = Ref(false)
 function staticGet_NULL_GAME_CANVAS_RUNNABLE(::Type{NullGameCanvasRunnable})
     if !NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLESet[]
         NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLESet[] = true
-        NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEValue[] = newNullGameCanvasRunnable()
+        NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEValue[] = AllBinary.newNullGameCanvasRunnable()
     end
     NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEValue[]
 end
@@ -35,7 +44,6 @@ function staticSet_NULL_GAME_CANVAS_RUNNABLE(::Type{NullGameCanvasRunnable}, val
 end
 
 function initFieldsNullGameCanvasRunnable(this::NullGameCanvasRunnable)
-    this.gameStateFactory = nothing
     this.gameStateFactory = AllBinary.getInstance(GameStateFactory)
     nothing
 end
@@ -100,7 +108,7 @@ function isGameOver(this::NullGameCanvasRunnable)
 end
 
 
-function initCommands(this::NullGameCanvasRunnable, cmdListener)
+function initCommands(this::NullGameCanvasRunnable, cmdListener::jOverloadType(:CommandListener))
         nothing
         nothing
 end
@@ -116,18 +124,18 @@ function getLoadStateHashtable(this::NullGameCanvasRunnable)
 end
 
 
-function setLoadStateHashtable(this::NullGameCanvasRunnable, hashtable)
+function setLoadStateHashtable(this::NullGameCanvasRunnable, hashtable::jOverloadType(:ABHashtable))
         nothing
         nothing
 end
 
 
 function getType(this::NullGameCanvasRunnable)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 
-function setGameState(this::NullGameCanvasRunnable, gameState)
+function setGameState(this::NullGameCanvasRunnable, gameState::jOverloadType(:GameState))
         nothing
         nothing
 end
@@ -138,19 +146,19 @@ function getGameState(this::NullGameCanvasRunnable)
 end
 
 
-function itemStateChanged(this::NullGameCanvasRunnable, item)
+function itemStateChanged(this::NullGameCanvasRunnable, item::jOverloadType(:Item))
         nothing
         nothing
 end
 
 
-function paint(this::NullGameCanvasRunnable, graphics)
+function paint(this::NullGameCanvasRunnable, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
 
 
-function paintThreed(this::NullGameCanvasRunnable, graphics)
+function paintThreed(this::NullGameCanvasRunnable, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
@@ -167,7 +175,7 @@ function setRunning(this::NullGameCanvasRunnable, isRunning)
 end
 
 
-function setThread(this::NullGameCanvasRunnable, thread)
+function setThread(this::NullGameCanvasRunnable, thread::jOverloadType(:Thread))
         nothing
         nothing
 end

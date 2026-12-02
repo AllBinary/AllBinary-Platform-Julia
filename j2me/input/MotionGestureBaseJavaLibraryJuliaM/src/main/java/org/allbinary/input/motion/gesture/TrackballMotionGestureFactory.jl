@@ -14,13 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture
+# java-import org.allbinary.game.input.InputFactory
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct TrackballMotionGestureFactory <: JObject
     LEFT::Any
     RIGHT::Any
     UP::Any
     DOWN::Any
-    TrackballMotionGestureFactory() = new()
+    TrackballMotionGestureFactory() = new(nothing, nothing, nothing, nothing)
 end
 
 const TrackballMotionGestureFactory_instanceValue = Ref{Any}(nothing)
@@ -38,10 +40,6 @@ function staticSet_instance(::Type{TrackballMotionGestureFactory}, value)
 end
 
 function initFieldsTrackballMotionGestureFactory(this::TrackballMotionGestureFactory)
-    this.LEFT = nothing
-    this.RIGHT = nothing
-    this.UP = nothing
-    this.DOWN = nothing
     
     
     
@@ -52,7 +50,7 @@ end
 
 function getInstance(::Type{TrackballMotionGestureFactory})
         if staticGet_instance(TrackballMotionGestureFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(TrackballMotionGestureFactory, newTrackballMotionGestureFactory())
+            staticSet_instance(TrackballMotionGestureFactory, AllBinary.newTrackballMotionGestureFactory())
         end
         return (staticGet_instance(TrackballMotionGestureFactory))
 end
@@ -61,14 +59,15 @@ end
 function initTrackballMotionGestureFactory(this::TrackballMotionGestureFactory)
         initFieldsTrackballMotionGestureFactory(this)
         local MAX::Int32 = AllBinary.getInstance(InputFactory).MAX
-        this.LEFT = newMotionGestureInput(MAX - Int32(26), "L Trackball")
-        this.RIGHT = newMotionGestureInput(MAX - Int32(27), "R Trackball")
-        this.UP = newMotionGestureInput(MAX - Int32(28), "Up Trackball")
-        this.DOWN = newMotionGestureInput(MAX - Int32(29), "D Trackball")
+        this.LEFT = AllBinary.newMotionGestureInput(MAX - (26 % Int32), "L Trackball")
+        this.RIGHT = AllBinary.newMotionGestureInput(MAX - (27 % Int32), "R Trackball")
+        this.UP = AllBinary.newMotionGestureInput(MAX - (28 % Int32), "Up Trackball")
+        this.DOWN = AllBinary.newMotionGestureInput(MAX - (29 % Int32), "D Trackball")
         nothing
 end
 
 function newTrackballMotionGestureFactory()
+    initializeJavaClass(TrackballMotionGestureFactory)
     this = TrackballMotionGestureFactory()
     initTrackballMotionGestureFactory(this)
     this

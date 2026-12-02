@@ -17,12 +17,11 @@
 
 mutable struct OpenGLBitmapConfig <: JObject
     bitmapConfig::Any
-    OpenGLBitmapConfig() = new()
+    OpenGLBitmapConfig() = new(nothing)
 end
 
 
 function initFieldsOpenGLBitmapConfig(this::OpenGLBitmapConfig)
-    this.bitmapConfig = nothing
     
     nothing
 end
@@ -35,6 +34,7 @@ function initOpenGLBitmapConfig(this::OpenGLBitmapConfig, bitmapConfig)
 end
 
 function newOpenGLBitmapConfig(bitmapConfig)
+    initializeJavaClass(OpenGLBitmapConfig)
     this = OpenGLBitmapConfig()
     initOpenGLBitmapConfig(this, bitmapConfig)
     this

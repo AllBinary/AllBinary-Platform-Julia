@@ -17,7 +17,7 @@
 
 mutable struct ScreenListenerHandler <: JObject
     screenListenerInterface::Any
-    ScreenListenerHandler() = new()
+    ScreenListenerHandler() = new(nothing)
 end
 
 const ScreenListenerHandler_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const ScreenListenerHandler_instanceSet = Ref(false)
 function staticGet_instance(::Type{ScreenListenerHandler})
     if !ScreenListenerHandler_instanceSet[]
         ScreenListenerHandler_instanceSet[] = true
-        ScreenListenerHandler_instanceValue[] = newScreenListenerHandler()
+        ScreenListenerHandler_instanceValue[] = AllBinary.newScreenListenerHandler()
     end
     ScreenListenerHandler_instanceValue[]
 end
@@ -35,8 +35,7 @@ function staticSet_instance(::Type{ScreenListenerHandler}, value)
 end
 
 function initFieldsScreenListenerHandler(this::ScreenListenerHandler)
-    this.screenListenerInterface = nothing
-    this.screenListenerInterface = newScreenEmptyListener()
+    this.screenListenerInterface = AllBinary.newScreenEmptyListener()
     nothing
 end
 
@@ -56,7 +55,7 @@ function getInstance(::Type{ScreenListenerHandler})
 end
 
 
-function setListener(this::ScreenListenerHandler, screenListenerInterface)
+function setListener(this::ScreenListenerHandler, screenListenerInterface::jOverloadType(:ScreenListenerInterface))
         this.screenListenerInterface = screenListenerInterface
         nothing
 end

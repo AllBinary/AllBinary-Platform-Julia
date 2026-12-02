@@ -20,7 +20,7 @@ mutable struct TouchFeatureFactory <: JObject
     SHOW_SCREEN_BUTTONS::Any
     AUTO_HIDE_SHOW_SCREEN_BUTTONS::Any
     HIDE_SCREEN_BUTTONS::Any
-    TouchFeatureFactory() = new()
+    TouchFeatureFactory() = new(nothing, nothing, nothing, nothing)
 end
 
 const TouchFeatureFactory_instanceValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const TouchFeatureFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{TouchFeatureFactory})
     if !TouchFeatureFactory_instanceSet[]
         TouchFeatureFactory_instanceSet[] = true
-        TouchFeatureFactory_instanceValue[] = newTouchFeatureFactory()
+        TouchFeatureFactory_instanceValue[] = AllBinary.newTouchFeatureFactory()
     end
     TouchFeatureFactory_instanceValue[]
 end
@@ -38,14 +38,10 @@ function staticSet_instance(::Type{TouchFeatureFactory}, value)
 end
 
 function initFieldsTouchFeatureFactory(this::TouchFeatureFactory)
-    this.TOUCH_ENABLED = nothing
-    this.SHOW_SCREEN_BUTTONS = nothing
-    this.AUTO_HIDE_SHOW_SCREEN_BUTTONS = nothing
-    this.HIDE_SCREEN_BUTTONS = nothing
-    this.TOUCH_ENABLED = newTouchFeature("Touch Enabled")
-    this.SHOW_SCREEN_BUTTONS = newTouchFeature("Show")
-    this.AUTO_HIDE_SHOW_SCREEN_BUTTONS = newTouchFeature("Auto Hide (One Level)")
-    this.HIDE_SCREEN_BUTTONS = newTouchFeature("Hide")
+    this.TOUCH_ENABLED = AllBinary.newTouchFeature("Touch Enabled")
+    this.SHOW_SCREEN_BUTTONS = AllBinary.newTouchFeature("Show")
+    this.AUTO_HIDE_SHOW_SCREEN_BUTTONS = AllBinary.newTouchFeature("Auto Hide (One Level)")
+    this.HIDE_SCREEN_BUTTONS = AllBinary.newTouchFeature("Hide")
     nothing
 end
 
@@ -62,6 +58,7 @@ function initTouchFeatureFactory(this::TouchFeatureFactory)
 end
 
 function newTouchFeatureFactory()
+    initializeJavaClass(TouchFeatureFactory)
     this = TouchFeatureFactory()
     initTouchFeatureFactory(this)
     this

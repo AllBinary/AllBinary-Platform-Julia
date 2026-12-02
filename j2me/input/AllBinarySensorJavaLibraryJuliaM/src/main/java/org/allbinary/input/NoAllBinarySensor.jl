@@ -25,7 +25,7 @@ const NoAllBinarySensor_instanceSet = Ref(false)
 function staticGet_instance(::Type{NoAllBinarySensor})
     if !NoAllBinarySensor_instanceSet[]
         NoAllBinarySensor_instanceSet[] = true
-        NoAllBinarySensor_instanceValue[] = newNoAllBinarySensor()
+        NoAllBinarySensor_instanceValue[] = AllBinary.newNoAllBinarySensor()
     end
     NoAllBinarySensor_instanceValue[]
 end
@@ -45,13 +45,14 @@ end
 
 
 function initNoAllBinarySensor(this::NoAllBinarySensor)
-        initAllBinarySensor(this)
+        jInitBase(:AllBinarySensor, this)
         initFieldsNoAllBinarySensor(this)
         nothing
         nothing
 end
 
 function newNoAllBinarySensor()
+    initializeJavaClass(NoAllBinarySensor)
     this = NoAllBinarySensor()
     initNoAllBinarySensor(this)
     this

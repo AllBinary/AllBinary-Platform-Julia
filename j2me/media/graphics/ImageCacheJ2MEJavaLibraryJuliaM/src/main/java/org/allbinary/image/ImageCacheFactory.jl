@@ -24,7 +24,7 @@ const ImageCacheFactory_IMAGE_CACHESet = Ref(false)
 function staticGet_IMAGE_CACHE(::Type{ImageCacheFactory})
     if !ImageCacheFactory_IMAGE_CACHESet[]
         ImageCacheFactory_IMAGE_CACHESet[] = true
-        ImageCacheFactory_IMAGE_CACHEValue[] = newImageCache()
+        ImageCacheFactory_IMAGE_CACHEValue[] = AllBinary.newImageCache()
     end
     ImageCacheFactory_IMAGE_CACHEValue[]
 end

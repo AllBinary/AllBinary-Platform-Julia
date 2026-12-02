@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.canvas.transition.progress
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.graphics.paint.NullPaintable
+# java-import org.allbinary.graphics.paint.PaintableInterface
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct ProgressCanvasFactory <: JObject
     ProgressCanvasFactory() = new()
@@ -50,7 +55,7 @@ end
 
 function getInstance(::Type{ProgressCanvasFactory})
         if staticGet_PROGRESS_FORM_SCREEN(ProgressCanvasFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_PROGRESS_FORM_SCREEN(ProgressCanvasFactory, newProgressCanvas(AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(BasicColorFactory).BLACK, AllBinary.getInstance(BasicColorFactory).WHITE))
+            staticSet_PROGRESS_FORM_SCREEN(ProgressCanvasFactory, AllBinary.newProgressCanvas(AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(BasicColorFactory).BLACK, AllBinary.getInstance(BasicColorFactory).WHITE))
         end
         return (staticGet_PROGRESS_FORM_SCREEN(ProgressCanvasFactory))
 end

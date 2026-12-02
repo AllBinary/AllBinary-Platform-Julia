@@ -24,7 +24,7 @@ const NoButtonsTouchInputFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{NoButtonsTouchInputFactory})
     if !NoButtonsTouchInputFactory_instanceSet[]
         NoButtonsTouchInputFactory_instanceSet[] = true
-        NoButtonsTouchInputFactory_instanceValue[] = newBaseTouchInput()
+        NoButtonsTouchInputFactory_instanceValue[] = AllBinary.newBaseTouchInput()
     end
     NoButtonsTouchInputFactory_instanceValue[]
 end

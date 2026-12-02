@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
+# java-import javax.microedition.lcdui.Graphics
 
 mutable struct BasicColorSetUtil <: JObject
     BasicColorSetUtil() = new()
@@ -24,7 +25,7 @@ const BasicColorSetUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{BasicColorSetUtil})
     if !BasicColorSetUtil_instanceSet[]
         BasicColorSetUtil_instanceSet[] = true
-        BasicColorSetUtil_instanceValue[] = newBasicColorSetUtil()
+        BasicColorSetUtil_instanceValue[] = AllBinary.newBasicColorSetUtil()
     end
     BasicColorSetUtil_instanceValue[]
 end
@@ -50,19 +51,20 @@ function initBasicColorSetUtil(this::BasicColorSetUtil)
 end
 
 function newBasicColorSetUtil()
+    initializeJavaClass(BasicColorSetUtil)
     this = BasicColorSetUtil()
     initBasicColorSetUtil(this)
     this
 end
 
 
-function setBasicColorP(this::BasicColorSetUtil, graphics, basicColor)
+function setBasicColorP(this::BasicColorSetUtil, graphics::jOverloadType(:Graphics), basicColor::jOverloadType(:BasicColor))
         AllBinary.setColor(graphics, AllBinary.intValue(basicColor))
         nothing
 end
 
 
-function setBasicColorP3(this::BasicColorSetUtil, graphics, basicColor, value)
+function setBasicColorP3(this::BasicColorSetUtil, graphics::jOverloadType(:Graphics), basicColor::jOverloadType(:BasicColor), value)
         AllBinary.setColor(graphics, value)
         nothing
 end

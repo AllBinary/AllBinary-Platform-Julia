@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.ai
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-interfaces ArtificialIntelligence ArtificialIntelligenceInterface
 
 mutable struct ArtificialIntelligence <: JObject
     ArtificialIntelligence() = new()
@@ -24,7 +26,7 @@ const ArtificialIntelligence_AI_IDSet = Ref(false)
 function staticGet_AI_ID(::Type{ArtificialIntelligence})
     if !ArtificialIntelligence_AI_IDSet[]
         ArtificialIntelligence_AI_IDSet[] = true
-        ArtificialIntelligence_AI_IDValue[] = Int32(2)
+        ArtificialIntelligence_AI_IDValue[] = (2 % Int32)
     end
     ArtificialIntelligence_AI_IDValue[]
 end
@@ -37,7 +39,7 @@ const ArtificialIntelligence_instanceSet = Ref(false)
 function staticGet_instance(::Type{ArtificialIntelligence})
     if !ArtificialIntelligence_instanceSet[]
         ArtificialIntelligence_instanceSet[] = true
-        ArtificialIntelligence_instanceValue[] = newArtificialIntelligence()
+        ArtificialIntelligence_instanceValue[] = AllBinary.newArtificialIntelligence()
     end
     ArtificialIntelligence_instanceValue[]
 end
@@ -63,19 +65,20 @@ function initArtificialIntelligence(this::ArtificialIntelligence)
 end
 
 function newArtificialIntelligence()
+    initializeJavaClass(ArtificialIntelligence)
     this = ArtificialIntelligence()
     initArtificialIntelligence(this)
     this
 end
 
 
-function processAI(this::ArtificialIntelligence, layerManager)
+function processAI(this::ArtificialIntelligence, layerManager::jOverloadType(:AllBinaryLayerManager))
         nothing
         nothing
 end
 
 
 function getId(this::ArtificialIntelligence)
-        return Int32(1)
+        return (1 % Int32)
 end
 

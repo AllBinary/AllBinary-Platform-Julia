@@ -1,5 +1,7 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.feature
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.game.commands.GameCommandsFactory
 
 mutable struct MultiPlayerGameFeatureFactory <: JObject
     MultiPlayerGameFeatureFactory() = new()
@@ -10,7 +12,7 @@ const MultiPlayerGameFeatureFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{MultiPlayerGameFeatureFactory})
     if !MultiPlayerGameFeatureFactory_instanceSet[]
         MultiPlayerGameFeatureFactory_instanceSet[] = true
-        MultiPlayerGameFeatureFactory_instanceValue[] = newMultiPlayerGameFeatureFactory()
+        MultiPlayerGameFeatureFactory_instanceValue[] = AllBinary.newMultiPlayerGameFeatureFactory()
     end
     MultiPlayerGameFeatureFactory_instanceValue[]
 end
@@ -36,6 +38,7 @@ function initMultiPlayerGameFeatureFactory(this::MultiPlayerGameFeatureFactory)
 end
 
 function newMultiPlayerGameFeatureFactory()
+    initializeJavaClass(MultiPlayerGameFeatureFactory)
     this = MultiPlayerGameFeatureFactory()
     initMultiPlayerGameFeatureFactory(this)
     this

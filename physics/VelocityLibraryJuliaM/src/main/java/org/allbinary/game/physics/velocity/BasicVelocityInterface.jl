@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.physics.velocity
+# java-import org.allbinary.direction.Direction
+# java-import org.allbinary.logic.math.BasicDecimal
+# java-import org.allbinary.math.Angle
 
 # Java interface BasicVelocityInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type BasicVelocityInterface <: JObject end

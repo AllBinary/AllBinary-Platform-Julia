@@ -18,7 +18,7 @@
 mutable struct ScaleFactorFactory <: JObject
     DEFAULT_SCALE_FACTOR::Int32
     DEFAULT_SCALE_VALUE::Int32
-    ScaleFactorFactory() = new()
+    ScaleFactorFactory() = new(Int32(0), Int32(0))
 end
 
 const ScaleFactorFactory_instanceValue = Ref{Any}(nothing)
@@ -26,7 +26,7 @@ const ScaleFactorFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ScaleFactorFactory})
     if !ScaleFactorFactory_instanceSet[]
         ScaleFactorFactory_instanceSet[] = true
-        ScaleFactorFactory_instanceValue[] = newScaleFactorFactory()
+        ScaleFactorFactory_instanceValue[] = AllBinary.newScaleFactorFactory()
     end
     ScaleFactorFactory_instanceValue[]
 end
@@ -36,10 +36,8 @@ function staticSet_instance(::Type{ScaleFactorFactory}, value)
 end
 
 function initFieldsScaleFactorFactory(this::ScaleFactorFactory)
-    this.DEFAULT_SCALE_FACTOR = Int32(0)
-    this.DEFAULT_SCALE_VALUE = Int32(0)
-    this.DEFAULT_SCALE_FACTOR = Int32(10)
-    this.DEFAULT_SCALE_VALUE = Int32(1024)
+    this.DEFAULT_SCALE_FACTOR = (10 % Int32)
+    this.DEFAULT_SCALE_VALUE = (1024 % Int32)
     nothing
 end
 

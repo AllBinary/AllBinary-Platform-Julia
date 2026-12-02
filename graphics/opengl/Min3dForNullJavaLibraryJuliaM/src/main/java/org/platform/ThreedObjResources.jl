@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.platform
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.util.ABHashtable
 
 mutable struct ThreedObjResources <: JObject
     hashtable::Any
-    ThreedObjResources() = new()
+    ThreedObjResources() = new(nothing)
 end
 
 const ThreedObjResources_instanceValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const ThreedObjResources_instanceSet = Ref(false)
 function staticGet_instance(::Type{ThreedObjResources})
     if !ThreedObjResources_instanceSet[]
         ThreedObjResources_instanceSet[] = true
-        ThreedObjResources_instanceValue[] = newThreedObjResources()
+        ThreedObjResources_instanceValue[] = AllBinary.newThreedObjResources()
     end
     ThreedObjResources_instanceValue[]
 end
@@ -35,7 +37,6 @@ function staticSet_instance(::Type{ThreedObjResources}, value)
 end
 
 function initFieldsThreedObjResources(this::ThreedObjResources)
-    this.hashtable = nothing
     this.hashtable = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
     nothing
 end

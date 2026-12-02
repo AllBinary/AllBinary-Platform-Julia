@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
+# java-import javax.microedition.khronos.opengles.GL10
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
 
 mutable struct OpenGLESStrings <: JObject
     OpenGLESStrings() = new()
@@ -35,43 +38,43 @@ function newOpenGLESStrings()
 end
 
 
-function set(this::OpenGLESStrings, gl)
+function set(this::OpenGLESStrings, gl::jOverloadType(:GL10))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function initFont(this::OpenGLESStrings, gl, width, height)
+function initFont(this::OpenGLESStrings, gl::jOverloadType(:GL10), width, height)
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function update(this::OpenGLESStrings, gl, width, height)
+function update(this::OpenGLESStrings, gl::jOverloadType(:GL10), width, height)
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function drawChar(this::OpenGLESStrings, gl, graphics, character, x, y, anchor)
+function drawChar(this::OpenGLESStrings, gl::jOverloadType(:GL10), graphics::jOverloadType(:Graphics), character, x, y, anchor)
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function drawChars(this::OpenGLESStrings, gl, graphics, data, offset, length, x, y, anchor)
+function drawChars(this::OpenGLESStrings, gl::jOverloadType(:GL10), graphics::jOverloadType(:Graphics), data, offset, length, x, y, anchor)
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function drawString(this::OpenGLESStrings, gl, graphics, string, x, y, anchor)
+function drawString(this::OpenGLESStrings, gl::jOverloadType(:GL10), graphics::jOverloadType(:Graphics), string, x, y, anchor)
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function drawSubstring(this::OpenGLESStrings, gl, graphics, string, offset, len, x, y, anchor)
+function drawSubstring(this::OpenGLESStrings, gl::jOverloadType(:GL10), graphics::jOverloadType(:Graphics), string, offset, len, x, y, anchor)
         throw(jNewException("RuntimeException", ""))
         nothing
 end

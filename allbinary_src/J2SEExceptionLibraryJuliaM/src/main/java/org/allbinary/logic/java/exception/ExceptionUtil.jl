@@ -14,11 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.exception
+# java-import java.io.ByteArrayOutputStream
+# java-import java.io.PrintStream
 
 #ActualPlatform
 mutable struct ExceptionUtil <: JObject
     NONE::Any
-    ExceptionUtil() = new()
+    ExceptionUtil() = new(nothing)
 end
 
 const ExceptionUtil_instanceValue = Ref{Any}(nothing)
@@ -26,7 +28,7 @@ const ExceptionUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ExceptionUtil})
     if !ExceptionUtil_instanceSet[]
         ExceptionUtil_instanceSet[] = true
-        ExceptionUtil_instanceValue[] = newExceptionUtil()
+        ExceptionUtil_instanceValue[] = AllBinary.newExceptionUtil()
     end
     ExceptionUtil_instanceValue[]
 end
@@ -49,7 +51,6 @@ function staticSet_PRETEND_EXCEPTION(::Type{ExceptionUtil}, value)
 end
 
 function initFieldsExceptionUtil(this::ExceptionUtil)
-    this.NONE = nothing
     this.NONE = "No Stack Trace"
     nothing
 end
@@ -67,16 +68,17 @@ function initExceptionUtil(this::ExceptionUtil)
 end
 
 function newExceptionUtil()
+    initializeJavaClass(ExceptionUtil)
     this = ExceptionUtil()
     initExceptionUtil(this)
     this
 end
 
 
-function getStackTrace(this::ExceptionUtil, e)
+function getStackTrace(this::ExceptionUtil, e::jOverloadType(:Throwable))
         if e !== nothing
-            local byteArrayOutputStream = newByteArrayOutputStream()
-            local printStream = newPrintStream(byteArrayOutputStream)
+            local byteArrayOutputStream = AllBinary.newByteArrayOutputStream()
+            local printStream = AllBinary.newPrintStream(byteArrayOutputStream)
             AllBinary.printStackTrace(e, printStream)
             local output = AllBinary.toString(byteArrayOutputStream)
             return output

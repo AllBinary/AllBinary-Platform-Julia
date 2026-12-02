@@ -4,7 +4,7 @@
 mutable struct OpenGLStrings <: JObject
     GL_ERROR_LABEL::Any
     SET::Any
-    OpenGLStrings() = new()
+    OpenGLStrings() = new(nothing, nothing)
 end
 
 const OpenGLStrings_instanceValue = Ref{Any}(nothing)
@@ -12,7 +12,7 @@ const OpenGLStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLStrings})
     if !OpenGLStrings_instanceSet[]
         OpenGLStrings_instanceSet[] = true
-        OpenGLStrings_instanceValue[] = newOpenGLStrings()
+        OpenGLStrings_instanceValue[] = AllBinary.newOpenGLStrings()
     end
     OpenGLStrings_instanceValue[]
 end
@@ -22,8 +22,6 @@ function staticSet_instance(::Type{OpenGLStrings}, value)
 end
 
 function initFieldsOpenGLStrings(this::OpenGLStrings)
-    this.GL_ERROR_LABEL = nothing
-    this.SET = nothing
     this.GL_ERROR_LABEL = "GLError: "
     this.SET = "set(GL10)"
     nothing

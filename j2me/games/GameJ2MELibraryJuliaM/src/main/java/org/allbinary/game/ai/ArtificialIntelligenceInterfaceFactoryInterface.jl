@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ai
+# java-import org.allbinary.ai.ArtificialIntelligenceInterface
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.util.ABHashtable
 
 # Java interface ArtificialIntelligenceInterfaceFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type ArtificialIntelligenceInterfaceFactoryInterface <: JObject end

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.damage
+# java-import org.allbinary.layer.NamedInterface
+# java-interfaces DamageableInterface NamedInterface
 
 # Java interface DamageableInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type DamageableInterface <: JObject end

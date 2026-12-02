@@ -17,7 +17,7 @@
 
 mutable struct AngleIncrementInfoFactory <: JObject
     angleIncrementInfo::Any
-    AngleIncrementInfoFactory() = new()
+    AngleIncrementInfoFactory() = new(nothing)
 end
 
 const AngleIncrementInfoFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const AngleIncrementInfoFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{AngleIncrementInfoFactory})
     if !AngleIncrementInfoFactory_instanceSet[]
         AngleIncrementInfoFactory_instanceSet[] = true
-        AngleIncrementInfoFactory_instanceValue[] = newAngleIncrementInfoFactory()
+        AngleIncrementInfoFactory_instanceValue[] = AllBinary.newAngleIncrementInfoFactory()
     end
     AngleIncrementInfoFactory_instanceValue[]
 end
@@ -35,8 +35,7 @@ function staticSet_instance(::Type{AngleIncrementInfoFactory}, value)
 end
 
 function initFieldsAngleIncrementInfoFactory(this::AngleIncrementInfoFactory)
-    this.angleIncrementInfo = nothing
-    this.angleIncrementInfo = jNewArray(Any, ((AllBinary.getInstance(AngleFactory).TOTAL_ANGLE) % Int32), nothing)
+    this.angleIncrementInfo = jNewArray(Any, jNarrow(Int32, AllBinary.getInstance(AngleFactory).TOTAL_ANGLE), nothing)
     nothing
 end
 
@@ -57,11 +56,11 @@ end
 
 
 function getAt(this::AngleIncrementInfoFactory, angleIncrement)
-        local halfAngleIncrement::Int32 = (((angleIncrement) % Int32) >> Int32(1))
+        local halfAngleIncrement::Int32 = (jNarrow(Int32, angleIncrement) >> (1 % Int32))
         local angleIncrementInfo = nothing
         local angleIncrementInfoCanBeNull = this.angleIncrementInfo[halfAngleIncrement + 1]
         if angleIncrementInfoCanBeNull === nothing
-            angleIncrementInfo = newAngleIncrementInfo(angleIncrement)
+            angleIncrementInfo = AllBinary.newAngleIncrementInfo(angleIncrement)
             this.angleIncrementInfo[halfAngleIncrement + 1] = angleIncrementInfo
             return angleIncrementInfo
         else

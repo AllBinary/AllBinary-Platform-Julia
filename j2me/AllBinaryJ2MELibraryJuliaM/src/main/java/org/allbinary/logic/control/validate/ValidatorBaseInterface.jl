@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.validate
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
 
 # Java interface ValidatorBaseInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type ValidatorBaseInterface <: JObject end

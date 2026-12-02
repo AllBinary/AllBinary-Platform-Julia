@@ -17,7 +17,7 @@
 
 mutable struct SWTProcessorUtil <: JObject
     swtProcessor::Any
-    SWTProcessorUtil() = new()
+    SWTProcessorUtil() = new(nothing)
 end
 
 const SWTProcessorUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const SWTProcessorUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{SWTProcessorUtil})
     if !SWTProcessorUtil_instanceSet[]
         SWTProcessorUtil_instanceSet[] = true
-        SWTProcessorUtil_instanceValue[] = newSWTProcessorUtil()
+        SWTProcessorUtil_instanceValue[] = AllBinary.newSWTProcessorUtil()
     end
     SWTProcessorUtil_instanceValue[]
 end
@@ -35,7 +35,6 @@ function staticSet_instance(::Type{SWTProcessorUtil}, value)
 end
 
 function initFieldsSWTProcessorUtil(this::SWTProcessorUtil)
-    this.swtProcessor = nothing
     this.swtProcessor = AllBinary.getInstance(SWTProcessor)
     nothing
 end

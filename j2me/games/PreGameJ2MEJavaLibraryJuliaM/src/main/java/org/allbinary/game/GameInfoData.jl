@@ -22,7 +22,7 @@ mutable struct GameInfoData <: JObject
     HIGHEST_LEVEL::Any
     CURRENT_LEVEL::Any
     SOFTWARE_INFORMATION::Any
-    GameInfoData() = new()
+    GameInfoData() = new(nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const GameInfoData_instanceValue = Ref{Any}(nothing)
@@ -30,7 +30,7 @@ const GameInfoData_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameInfoData})
     if !GameInfoData_instanceSet[]
         GameInfoData_instanceSet[] = true
-        GameInfoData_instanceValue[] = newGameInfoData()
+        GameInfoData_instanceValue[] = AllBinary.newGameInfoData()
     end
     GameInfoData_instanceValue[]
 end
@@ -40,12 +40,6 @@ function staticSet_instance(::Type{GameInfoData}, value)
 end
 
 function initFieldsGameInfoData(this::GameInfoData)
-    this.GAME_TYPE = nothing
-    this.GAME_MODE = nothing
-    this.PLAYER_TYPE = nothing
-    this.HIGHEST_LEVEL = nothing
-    this.CURRENT_LEVEL = nothing
-    this.SOFTWARE_INFORMATION = nothing
     this.GAME_TYPE = "GAME_TYPE"
     this.GAME_MODE = "GAME_MODE"
     this.PLAYER_TYPE = "PLAYER_TYPE"
@@ -68,6 +62,7 @@ function initGameInfoData(this::GameInfoData)
 end
 
 function newGameInfoData()
+    initializeJavaClass(GameInfoData)
     this = GameInfoData()
     initGameInfoData(this)
     this

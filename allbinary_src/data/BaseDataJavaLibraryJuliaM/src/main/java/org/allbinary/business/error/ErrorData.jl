@@ -18,7 +18,7 @@
 mutable struct ErrorData <: JObject
     NAME::Any
     TEXT::Any
-    ErrorData() = new()
+    ErrorData() = new(nothing, nothing)
 end
 
 const ErrorData_instanceValue = Ref{Any}(nothing)
@@ -26,7 +26,7 @@ const ErrorData_instanceSet = Ref(false)
 function staticGet_instance(::Type{ErrorData})
     if !ErrorData_instanceSet[]
         ErrorData_instanceSet[] = true
-        ErrorData_instanceValue[] = newErrorData()
+        ErrorData_instanceValue[] = AllBinary.newErrorData()
     end
     ErrorData_instanceValue[]
 end
@@ -36,8 +36,6 @@ function staticSet_instance(::Type{ErrorData}, value)
 end
 
 function initFieldsErrorData(this::ErrorData)
-    this.NAME = nothing
-    this.TEXT = nothing
     this.NAME = "ERROR_NAME"
     this.TEXT = "ERROR_TEXT"
     nothing
@@ -56,6 +54,7 @@ function initErrorData(this::ErrorData)
 end
 
 function newErrorData()
+    initializeJavaClass(ErrorData)
     this = ErrorData()
     initErrorData(this)
     this

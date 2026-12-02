@@ -14,29 +14,30 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
+# java-import org.allbinary.graphics.displayable.MyCanvas
 
 # extends Processor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RunnableCanvasRefreshHelper <: JObject
     runnableCanvas::Any
-    RunnableCanvasRefreshHelper() = new()
+    RunnableCanvasRefreshHelper() = new(nothing)
 end
 
 
 function initFieldsRunnableCanvasRefreshHelper(this::RunnableCanvasRefreshHelper)
-    this.runnableCanvas = nothing
     
     nothing
 end
 
 
-function initRunnableCanvasRefreshHelper(this::RunnableCanvasRefreshHelper, runnableCanvas)
-        initProcessor(this)
+function initRunnableCanvasRefreshHelper(this::RunnableCanvasRefreshHelper, runnableCanvas::jOverloadType(:MyCanvas))
+        jInitBase(:Processor, this)
         initFieldsRunnableCanvasRefreshHelper(this)
         this.runnableCanvas = runnableCanvas
         nothing
 end
 
-function newRunnableCanvasRefreshHelper(runnableCanvas)
+function newRunnableCanvasRefreshHelper(runnableCanvas::jOverloadType(:MyCanvas))
+    initializeJavaClass(RunnableCanvasRefreshHelper)
     this = RunnableCanvasRefreshHelper()
     initRunnableCanvasRefreshHelper(this, runnableCanvas)
     this

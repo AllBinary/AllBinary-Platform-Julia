@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
 
 # extends Input: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameKey <: JObject
@@ -25,7 +27,7 @@ const GameKey_NULL_GAME_KEYSet = Ref(false)
 function staticGet_NULL_GAME_KEY(::Type{GameKey})
     if !GameKey_NULL_GAME_KEYSet[]
         GameKey_NULL_GAME_KEYSet[] = true
-        GameKey_NULL_GAME_KEYValue[] = newGameKey(-Int32(1), AllBinary.getInstance(StringUtil).NULL_STRING)
+        GameKey_NULL_GAME_KEYValue[] = AllBinary.newGameKey(-(1 % Int32), AllBinary.getInstance(StringUtil).NULL_STRING)
     end
     GameKey_NULL_GAME_KEYValue[]
 end
@@ -40,11 +42,12 @@ end
 
 
 function initGameKey(this::GameKey, key, name)
-        initInput(this, key, name)
+        jInitBase(:Input, this, key, name)
         nothing
 end
 
 function newGameKey(key, name)
+    initializeJavaClass(GameKey)
     this = GameKey()
     initGameKey(this, key, name)
     this
@@ -52,6 +55,6 @@ end
 
 
 function toString(this::GameKey)
-        return AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "GameKey "), AllBinary.toString(this)))
+        return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "GameKey "), jSuperInvoke(AllBinary.toString, Input, this)))
 end
 

@@ -14,11 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.health
+# java-import org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory
+# java-import org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory
+# java-import org.allbinary.game.layer.pickup.IconLayerFactory
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactory
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerTypeFactory
+# java-import org.allbinary.game.layer.pickup.PickupProcessorInterface
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-interfaces HealPickedUpLayerInterfaceFactory PickupProcessorInterface
 
 # extends PickedUpLayerInterfaceFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HealPickedUpLayerInterfaceFactory <: JObject
     pool::Any
-    HealPickedUpLayerInterfaceFactory() = new()
+    HealPickedUpLayerInterfaceFactory() = new(nothing)
 end
 
 const HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = Ref{Any}(nothing)
@@ -36,25 +45,25 @@ function staticSet_pickedUpLayerInterfaceFactoryInterface(::Type{HealPickedUpLay
 end
 
 function initFieldsHealPickedUpLayerInterfaceFactory(this::HealPickedUpLayerInterfaceFactory)
-    this.pool = nothing
-    this.pool = newHealLayerCircularStaticPool(newHealLayerFactory(), Int32(1))
+    this.pool = AllBinary.newHealLayerCircularStaticPool(AllBinary.newHealLayerFactory(), (1 % Int32))
     nothing
 end
 
 
 function init(::Type{HealPickedUpLayerInterfaceFactory})
-        staticSet_pickedUpLayerInterfaceFactoryInterface(HealPickedUpLayerInterfaceFactory, newHealPickedUpLayerInterfaceFactory())
+        staticSet_pickedUpLayerInterfaceFactoryInterface(HealPickedUpLayerInterfaceFactory, AllBinary.newHealPickedUpLayerInterfaceFactory())
         nothing
 end
 
 
 function initHealPickedUpLayerInterfaceFactory(this::HealPickedUpLayerInterfaceFactory)
-        initPickedUpLayerInterfaceFactory(this, AllBinary.getInstance(PickedUpLayerTypeFactory).HEAL, AllBinary.getInstance(IconLayerFactory, AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(HealthResources).RESOURCE), Int32(0)), Int32(10), Int32(10)), AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(HealthResources).RESOURCE), Int32(0)))
+        jInitBase(:PickedUpLayerInterfaceFactory, this, AllBinary.getInstance(PickedUpLayerTypeFactory).HEAL, AllBinary.getInstance(IconLayerFactory, AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(HealthResources).RESOURCE), (0 % Int32)), (10 % Int32), (10 % Int32)), AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(HealthResources).RESOURCE), (0 % Int32)))
         initFieldsHealPickedUpLayerInterfaceFactory(this)
         nothing
 end
 
 function newHealPickedUpLayerInterfaceFactory()
+    initializeJavaClass(HealPickedUpLayerInterfaceFactory)
     this = HealPickedUpLayerInterfaceFactory()
     initHealPickedUpLayerInterfaceFactory(this)
     this
@@ -62,7 +71,7 @@ end
 
 
 function getTotal(this::HealPickedUpLayerInterfaceFactory)
-        return Int32(1)
+        return (1 % Int32)
 end
 
 
@@ -71,7 +80,7 @@ function getInstance(::Type{HealPickedUpLayerInterfaceFactory})
 end
 
 
-function process(this::HealPickedUpLayerInterfaceFactory, sourceLayerInterface)
+function process(this::HealPickedUpLayerInterfaceFactory, sourceLayerInterface::jOverloadType(:AllBinaryLayer))
         AllBinary.visit(this.pool, sourceLayerInterface)
         nothing
 end

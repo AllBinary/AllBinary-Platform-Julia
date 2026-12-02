@@ -14,20 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.time
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonLabels
 
 mutable struct TimeDelayHelper <: JObject
     startTime::Int64
     elapsedTimeAtPause::Int64
     delay::Int32
-    TimeDelayHelper() = new()
+    TimeDelayHelper() = new(Int64(0), Int64(0), Int32(0))
 end
 
 
 function initFieldsTimeDelayHelper(this::TimeDelayHelper)
-    this.startTime = Int64(0)
-    this.elapsedTimeAtPause = Int64(0)
-    this.delay = Int32(0)
-    this.startTime = ((-Int32(1)) % Int64)
+    this.startTime = jNarrow(Int64, -(1 % Int32))
     this.elapsedTimeAtPause = staticGet_MIN_VALUE(Long)
     
     nothing
@@ -42,6 +42,7 @@ function initTimeDelayHelper(this::TimeDelayHelper, delay)
 end
 
 function newTimeDelayHelper(delay)
+    initializeJavaClass(TimeDelayHelper)
     this = TimeDelayHelper()
     initTimeDelayHelper(this, delay)
     this
@@ -50,7 +51,7 @@ end
 
 function isTimeTNT(this::TimeDelayHelper)
         local currentTime::Int64 = jCurrentTimeMillis()
-        if currentTime - this.startTime > ((this.delay) % Int64)
+        if currentTime - this.startTime > jNarrow(Int64, this.delay)
             this.startTime = currentTime
             return true
         end
@@ -60,7 +61,7 @@ end
 
 function isTimeSinceTNT(this::TimeDelayHelper, delay)
         local currentTime::Int64 = jCurrentTimeMillis()
-        if currentTime - this.startTime > ((delay) % Int64)
+        if currentTime - this.startTime > jNarrow(Int64, delay)
             this.startTime = currentTime
             return true
         end
@@ -69,7 +70,7 @@ end
 
 
 function isTime(this::TimeDelayHelper, currentTime)
-        if currentTime - this.startTime > ((this.delay) % Int64)
+        if currentTime - this.startTime > jNarrow(Int64, this.delay)
             this.startTime = currentTime
             return true
         end
@@ -78,7 +79,7 @@ end
 
 
 function isTimeWithoutReset(this::TimeDelayHelper, currentTime)
-        if currentTime - this.startTime > ((this.delay) % Int64)
+        if currentTime - this.startTime > jNarrow(Int64, this.delay)
             return true
         end
         return false
@@ -86,7 +87,7 @@ end
 
 
 function isTimeSince(this::TimeDelayHelper, delay, currentTime)
-        if currentTime - this.startTime > ((this.delay) % Int64)
+        if currentTime - this.startTime > jNarrow(Int64, this.delay)
             this.startTime = currentTime
             return true
         end
@@ -162,7 +163,7 @@ function toStringAt(this::TimeDelayHelper, currentTime)
         if elapsed > Int64(0)
             local commonLabels = AllBinary.getInstance(CommonLabels)
             local elapsedAsString = jstr(elapsed)
-            return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendlong(AllBinary.append(AllBinary.appendlong(AllBinary.append(newStringMaker(), commonLabels.START), this.startTime), commonLabels.CURRENT), currentTime), commonLabels.ELAPSED), elapsedAsString))
+            return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendlong(AllBinary.append(AllBinary.appendlong(AllBinary.append(AllBinary.newStringMaker(), commonLabels.START), this.startTime), commonLabels.CURRENT), currentTime), commonLabels.ELAPSED), elapsedAsString))
         else
             return AllBinary.getInstance(StringUtil).EMPTY_STRING
         end
@@ -175,7 +176,7 @@ function toString(this::TimeDelayHelper)
         if elapsed > Int64(0)
             local commonLabels = AllBinary.getInstance(CommonLabels)
             local elapsedAsString = jstr(elapsed)
-            return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendlong(AllBinary.append(AllBinary.appendlong(AllBinary.append(newStringMaker(), commonLabels.START), this.startTime), commonLabels.CURRENT), currentTime), commonLabels.ELAPSED), elapsedAsString))
+            return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendlong(AllBinary.append(AllBinary.appendlong(AllBinary.append(AllBinary.newStringMaker(), commonLabels.START), this.startTime), commonLabels.CURRENT), currentTime), commonLabels.ELAPSED), elapsedAsString))
         else
             return AllBinary.getInstance(StringUtil).EMPTY_STRING
         end

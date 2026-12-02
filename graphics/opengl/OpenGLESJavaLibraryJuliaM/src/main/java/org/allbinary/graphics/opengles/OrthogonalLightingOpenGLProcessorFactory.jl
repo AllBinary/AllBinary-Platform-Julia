@@ -18,7 +18,7 @@
 mutable struct OrthogonalLightingOpenGLProcessorFactory <: JObject
     sceneLightingOrthogonalModeOpenGLProcessor::Any
     sceneLightsOrthogonalModeOpenGLProcessor::Any
-    OrthogonalLightingOpenGLProcessorFactory() = new()
+    OrthogonalLightingOpenGLProcessorFactory() = new(nothing, nothing)
 end
 
 const OrthogonalLightingOpenGLProcessorFactory_instanceValue = Ref{Any}(nothing)
@@ -26,7 +26,7 @@ const OrthogonalLightingOpenGLProcessorFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{OrthogonalLightingOpenGLProcessorFactory})
     if !OrthogonalLightingOpenGLProcessorFactory_instanceSet[]
         OrthogonalLightingOpenGLProcessorFactory_instanceSet[] = true
-        OrthogonalLightingOpenGLProcessorFactory_instanceValue[] = newOrthogonalLightingOpenGLProcessorFactory()
+        OrthogonalLightingOpenGLProcessorFactory_instanceValue[] = AllBinary.newOrthogonalLightingOpenGLProcessorFactory()
     end
     OrthogonalLightingOpenGLProcessorFactory_instanceValue[]
 end
@@ -36,8 +36,6 @@ function staticSet_instance(::Type{OrthogonalLightingOpenGLProcessorFactory}, va
 end
 
 function initFieldsOrthogonalLightingOpenGLProcessorFactory(this::OrthogonalLightingOpenGLProcessorFactory)
-    this.sceneLightingOrthogonalModeOpenGLProcessor = nothing
-    this.sceneLightsOrthogonalModeOpenGLProcessor = nothing
     this.sceneLightingOrthogonalModeOpenGLProcessor = AllBinary.getInstance(NullOpenGLProcessorFactory)
     this.sceneLightsOrthogonalModeOpenGLProcessor = AllBinary.getInstance(NullOpenGLProcessorFactory)
     nothing

@@ -20,15 +20,11 @@ mutable struct VectorInfo <: JObject
     height::Int32
     points::Any
     totalFrames::Int32
-    VectorInfo() = new()
+    VectorInfo() = new(Int32(0), Int32(0), nothing, Int32(0))
 end
 
 
 function initFieldsVectorInfo(this::VectorInfo)
-    this.width = Int32(0)
-    this.height = Int32(0)
-    this.points = nothing
-    this.totalFrames = Int32(0)
     
     
     
@@ -47,6 +43,7 @@ function initVectorInfo(this::VectorInfo, width, height, points, totalFrames)
 end
 
 function newVectorInfo(width, height, points, totalFrames)
+    initializeJavaClass(VectorInfo)
     this = VectorInfo()
     initVectorInfo(this, width, height, points, totalFrames)
     this

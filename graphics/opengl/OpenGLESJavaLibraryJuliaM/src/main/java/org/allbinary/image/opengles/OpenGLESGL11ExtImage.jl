@@ -14,6 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+# java-import javax.microedition.khronos.opengles.GL
+# java-import javax.microedition.khronos.opengles.GL10
+# java-import javax.microedition.khronos.opengles.GL11
+# java-import javax.microedition.khronos.opengles.GL11Ext
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.graphics.displayable.event.DisplayChangeEvent
+# java-import org.allbinary.graphics.opengles.OpenGLLogUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.platform.graphics.PlatformBitmapBaseFactory
+# java-import org.allbinary.platform.opengles.PlatformTextureBaseFactory
 
 #Many devices don't support this even though it is supposed to
 # extends OpenGLESImage: Julia concrete types cannot be subclassed so the fields of the base class are repeated
@@ -21,37 +32,35 @@ mutable struct OpenGLESGL11ExtImage <: JObject
     logUtil::Any
     a::Int32
     rectangle::Any
-    OpenGLESGL11ExtImage() = new()
+    OpenGLESGL11ExtImage() = new(nothing, Int32(0), nothing)
 end
 
 
 function initFieldsOpenGLESGL11ExtImage(this::OpenGLESGL11ExtImage)
-    this.logUtil = nothing
-    this.a = Int32(0)
-    this.rectangle = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.a = Int32(0)
+    
     
     nothing
 end
 
 
-function initOpenGLESGL11ExtImage(this::OpenGLESGL11ExtImage, image, bitmapFactory, textureFactory)
-        initOpenGLESImage(this, image, bitmapFactory, textureFactory)
+function initOpenGLESGL11ExtImage(this::OpenGLESGL11ExtImage, image::jOverloadType(:Image), bitmapFactory::jOverloadType(:PlatformBitmapBaseFactory), textureFactory::jOverloadType(:PlatformTextureBaseFactory))
+        jInitBase(:OpenGLESImage, this, image, bitmapFactory, textureFactory)
         initFieldsOpenGLESGL11ExtImage(this)
         AllBinary.onDisplayChangeEvent(this, AllBinary.getInstance(DisplayInfoSingleton).displayChangeEvent)
-        this.rectangle = Int32[Int32(0), AllBinary.getHeight(this), AllBinary.getWidth(this), -AllBinary.getHeight(this)]
+        this.rectangle = Int32[(0 % Int32), AllBinary.getHeight(this), AllBinary.getWidth(this), -AllBinary.getHeight(this)]
         nothing
 end
 
-function newOpenGLESGL11ExtImage(image, bitmapFactory, textureFactory)
+function newOpenGLESGL11ExtImage(image::jOverloadType(:Image), bitmapFactory::jOverloadType(:PlatformBitmapBaseFactory), textureFactory::jOverloadType(:PlatformTextureBaseFactory))
+    initializeJavaClass(OpenGLESGL11ExtImage)
     this = OpenGLESGL11ExtImage()
     initOpenGLESGL11ExtImage(this, image, bitmapFactory, textureFactory)
     this
 end
 
 
-function onDisplayChangeEvent(this::OpenGLESGL11ExtImage, displayChangeEvent)
+function onDisplayChangeEvent(this::OpenGLESGL11ExtImage, displayChangeEvent::jOverloadType(:DisplayChangeEvent))
         try
             AllBinary.putF(this.logUtil, this.commonStrings.START, this, "onResize")
             this.a = AllBinary.getLastHeight(AllBinary.getInstance(DisplayInfoSingleton)) - AllBinary.getHeight(this)
@@ -62,12 +71,12 @@ function onDisplayChangeEvent(this::OpenGLESGL11ExtImage, displayChangeEvent)
 end
 
 
-function set(this::OpenGLESGL11ExtImage, gl)
+function set(this::OpenGLESGL11ExtImage, gl::jOverloadType(:GL))
         AllBinary.onDisplayChangeEvent(this, AllBinary.getInstance(DisplayInfoSingleton).displayChangeEvent)
         local gl11 = (gl)
-        if AllBinary.initTexture(this, gl11)
-            AllBinary.load(this.textureFactory, gl11, staticGet_GL_TEXTURE_2D(GL10), Int32(0), this, Int32(0), true)
-            AllBinary.glTexParameteriv(gl11, staticGet_GL_TEXTURE_2D(GL10), staticGet_GL_TEXTURE_CROP_RECT_OES(GL11Ext), this.rectangle, Int32(0))
+        if jSuperInvoke(AllBinary.initTexture, OpenGLESImage, this, gl11)
+            AllBinary.load(this.textureFactory, gl11, staticGet_GL_TEXTURE_2D(GL10), (0 % Int32), this, (0 % Int32), true)
+            AllBinary.glTexParameteriv(gl11, staticGet_GL_TEXTURE_2D(GL10), staticGet_GL_TEXTURE_CROP_RECT_OES(GL11Ext), this.rectangle, (0 % Int32))
             AllBinary.glDisable(gl11, staticGet_GL_TEXTURE_2D(GL10))
             AllBinary.logError(AllBinary.getInstance(OpenGLLogUtil), gl11, this)
         end
@@ -75,7 +84,7 @@ function set(this::OpenGLESGL11ExtImage, gl)
 end
 
 
-function draw(this::OpenGLESGL11ExtImage, gl, x, y, z)
+function draw(this::OpenGLESGL11ExtImage, gl::jOverloadType(:GL10), x, y, z)
         AllBinary.glEnable(gl, staticGet_GL_TEXTURE_2D(GL10))
         AllBinary.glBindTexture(gl, staticGet_GL_TEXTURE_2D(GL10), this.openGLESImageProperties.textureID)
         local gl11Ext = (gl)

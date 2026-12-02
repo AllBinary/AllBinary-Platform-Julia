@@ -14,23 +14,46 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
+# java-import javax.microedition.lcdui.Choice
+# java-import javax.microedition.lcdui.Command
+# java-import javax.microedition.lcdui.CommandListener
+# java-import javax.microedition.lcdui.Item
+# java-import javax.microedition.lcdui.TextField
+# java-import org.allbinary.MIDPUtil
+# java-import org.allbinary.game.commands.GameCommandsFactory
+# java-import org.allbinary.game.configuration.feature.GameFeatureChoiceGroups
+# java-import org.allbinary.game.configuration.feature.GameFeatureFormUtil
+# java-import org.allbinary.game.configuration.feature.GameFeatureItemCommandListener
+# java-import org.allbinary.game.configuration.feature.GameFeatureItemStateListener
+# java-import org.allbinary.game.configuration.feature.SensorFeatureFactory
+# java-import org.allbinary.game.configuration.persistance.GameConfigurationPersistanceSingleton
+# java-import org.allbinary.game.configuration.persistance.KeyValuePersistance
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.displayable.command.MyCommandsFactory
+# java-import org.allbinary.graphics.displayable.screen.CommandForm
+# java-import org.allbinary.input.gyro.OrientationData
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.HashtableUtil
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.util.ABHashtable
 
 # extends CommandForm: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameOptionsForm <: JObject
     meUtil::Any
-    GameOptionsForm() = new()
+    GameOptionsForm() = new(nothing)
 end
 
 
 function initFieldsGameOptionsForm(this::GameOptionsForm)
-    this.meUtil = nothing
     this.meUtil = AllBinary.getInstance(MIDPUtil)
     nothing
 end
 
 
-function initGameOptionsForm(this::GameOptionsForm, commandListener, title, backgrounBasicColor, foregroundBasicColor)
-        initCommandForm(this, commandListener, title, backgrounBasicColor, foregroundBasicColor)
+function initGameOptionsForm(this::GameOptionsForm, commandListener::jOverloadType(:CommandListener), title, backgrounBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+        jInitBase(:CommandForm, this, commandListener, title, backgrounBasicColor, foregroundBasicColor)
         initFieldsGameOptionsForm(this)
         AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         AllBinary.addConfiguration(this)
@@ -38,20 +61,21 @@ function initGameOptionsForm(this::GameOptionsForm, commandListener, title, back
         AllBinary.addChoiceGroup(gameFeatureFormUtil, this, AllBinary.get(AllBinary.getExclusiveInstance(GameFeatureChoiceGroups)), staticGet_EXCLUSIVE(Choice))
         AllBinary.addChoiceGroup(gameFeatureFormUtil, this, AllBinary.get(AllBinary.getMultipleInstance(GameFeatureChoiceGroups)), staticGet_MULTIPLE(Choice))
         AllBinary.initCommands(this, commandListener)
-        AllBinary.setItemStateListener(this, newGameFeatureItemStateListener(this))
+        AllBinary.setItemStateListener(this, AllBinary.newGameFeatureItemStateListener(this))
         AllBinary.addTextFieldsIfSimulated(this)
         nothing
 end
 
-function newGameOptionsForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+function newGameOptionsForm(commandListener::jOverloadType(:CommandListener), title, backgrounBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(GameOptionsForm)
     this = GameOptionsForm()
     initGameOptionsForm(this, commandListener, title, backgrounBasicColor, foregroundBasicColor)
     this
 end
 
 
-function closeClientInformation(this::GameOptionsForm, abeClientInformation)
-        AllBinary.close(this)
+function closeClientInformation(this::GameOptionsForm, abeClientInformation::jOverloadType(:AbeClientInformationInterface))
+        jSuperInvoke(AllBinary.close, CommandForm, this)
         AllBinary.save(this, abeClientInformation)
         nothing
 end
@@ -80,11 +104,11 @@ function addTextFields(this::GameOptionsForm)
         local gameConfigurationTextInput = nothing
         local textField = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             gameConfigurationTextInput = (AllBinary.get(hashtable, (objectArray[index + 1])))
-            textField = newTextField(AllBinary.getLabel(gameConfigurationTextInput), AllBinary.getText(gameConfigurationTextInput), Int32(30), staticGet_ANY(TextField))
+            textField = AllBinary.newTextField(AllBinary.getLabel(gameConfigurationTextInput), AllBinary.getText(gameConfigurationTextInput), (30 % Int32), staticGet_ANY(TextField))
             AllBinary.appendItem(this.meUtil, this, textField)
             finally
                 index += Int32(1)
@@ -100,20 +124,20 @@ function addConfiguration(this::GameOptionsForm)
         local NAME = "Name: "
         local list = AllBinary.getOptionsBasicArrayList(AllBinary.getInstance(GameConfigurationSingleton))
         local GAUGE_CHANGE = AllBinary.getInstance(MyCommandsFactory).GAUGE_CHANGE
-        local stringMaker = newStringMaker()
+        local stringMaker = AllBinary.newStringMaker()
         local size::Int32 = AllBinary.size(list)
         local gameConfiguration = nothing
         local gauge = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             gameConfiguration = (list.objectArray[index + 1])
-            AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+            AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
             AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(stringMaker, NAME), AllBinary.toString(gameConfiguration))), this, METHOD_NAME)
-            gauge = newGameConfigurationGauge(gameConfiguration)
+            gauge = AllBinary.newGameConfigurationGauge(gameConfiguration)
             AllBinary.setDefaultCommand(gauge, GAUGE_CHANGE)
-            AllBinary.setItemCommandListener(gauge, newGameFeatureItemCommandListener(this))
+            AllBinary.setItemCommandListener(gauge, AllBinary.newGameFeatureItemCommandListener(this))
             AllBinary.appendItem(this.meUtil, this, gauge)
             finally
                 index += Int32(1)
@@ -124,7 +148,7 @@ function addConfiguration(this::GameOptionsForm)
 end
 
 
-function initCommands(this::GameOptionsForm, cmdListener)
+function initCommands(this::GameOptionsForm, cmdListener::jOverloadType(:CommandListener))
         local gameCommandsFactory = AllBinary.getInstance(GameCommandsFactory)
         AllBinary.removeAllCommands(this)
         AllBinary.addCommand(this, gameCommandsFactory.CLOSE_OPTIONS)
@@ -134,11 +158,11 @@ function initCommands(this::GameOptionsForm, cmdListener)
 end
 
 
-function save(this::GameOptionsForm, abeClientInformation)
+function save(this::GameOptionsForm, abeClientInformation::jOverloadType(:AbeClientInformationInterface))
         local size::Int32 = AllBinary.size(this)
         local item = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             item = AllBinary.get(this, index)
@@ -164,7 +188,7 @@ function save(this::GameOptionsForm, abeClientInformation)
         local size2::Int32 = AllBinary.size(list)
         local integer = nothing
         let
-            index = Int32(0)
+            index = (0 % Int32)
             while index < size2
             try
             integer = (list.objectArray[index + 1])

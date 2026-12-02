@@ -1,5 +1,6 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+# java-import org.allbinary.layer.AllBinaryLayer
 
 mutable struct CollisionProcessor <: JObject
     CollisionProcessor() = new()
@@ -21,7 +22,7 @@ function newCollisionProcessor()
 end
 
 
-function isCollision(this::CollisionProcessor, myLayer, myLayer2)
+function isCollision(this::CollisionProcessor, myLayer::jOverloadType(:AllBinaryLayer), myLayer2::jOverloadType(:AllBinaryLayer))
         return false
 end
 

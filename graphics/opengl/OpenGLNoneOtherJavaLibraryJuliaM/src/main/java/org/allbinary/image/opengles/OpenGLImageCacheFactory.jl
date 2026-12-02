@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+# java-import org.allbinary.image.ImageCache
 
 #OpenGLNoneOtherJavaLibrary
 mutable struct OpenGLImageCacheFactory <: JObject

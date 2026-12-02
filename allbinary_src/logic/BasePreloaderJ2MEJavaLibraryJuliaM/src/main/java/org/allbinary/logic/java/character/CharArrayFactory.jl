@@ -17,7 +17,7 @@
 
 mutable struct CharArrayFactory <: JObject
     zeroCharArray::Any
-    CharArrayFactory() = new()
+    CharArrayFactory() = new(nothing)
 end
 
 const CharArrayFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const CharArrayFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{CharArrayFactory})
     if !CharArrayFactory_instanceSet[]
         CharArrayFactory_instanceSet[] = true
-        CharArrayFactory_instanceValue[] = newCharArrayFactory()
+        CharArrayFactory_instanceValue[] = AllBinary.newCharArrayFactory()
     end
     CharArrayFactory_instanceValue[]
 end
@@ -35,8 +35,7 @@ function staticSet_instance(::Type{CharArrayFactory}, value)
 end
 
 function initFieldsCharArrayFactory(this::CharArrayFactory)
-    this.zeroCharArray = nothing
-    this.zeroCharArray = jNewArray(UInt16, Int32(0), UInt16(0))
+    this.zeroCharArray = jNewArray(UInt16, (0 % Int32), UInt16(0))
     nothing
 end
 

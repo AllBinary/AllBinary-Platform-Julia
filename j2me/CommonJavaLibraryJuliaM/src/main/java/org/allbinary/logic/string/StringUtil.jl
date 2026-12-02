@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.string
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
+# java-import jsinterop.annotations.JsProperty
 
 mutable struct StringUtil <: JObject
     INIT_STRING::Any
@@ -22,7 +26,7 @@ mutable struct StringUtil <: JObject
     ONE_EMPTY_STRING_ARRAY::Any
     ONE_EMPTY_STRING_ARRAY_OF_ARRAYS::Any
     stringArray::Any
-    StringUtil() = new()
+    StringUtil() = new(nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const StringUtil_instanceValue = Ref{Any}(nothing)
@@ -30,7 +34,7 @@ const StringUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{StringUtil})
     if !StringUtil_instanceSet[]
         StringUtil_instanceSet[] = true
-        StringUtil_instanceValue[] = newStringUtil()
+        StringUtil_instanceValue[] = AllBinary.newStringUtil()
     end
     StringUtil_instanceValue[]
 end
@@ -40,18 +44,12 @@ function staticSet_instance(::Type{StringUtil}, value)
 end
 
 function initFieldsStringUtil(this::StringUtil)
-    this.INIT_STRING = nothing
-    this.NULL_STRING = nothing
-    this.EMPTY_STRING = nothing
-    this.ONE_EMPTY_STRING_ARRAY = nothing
-    this.ONE_EMPTY_STRING_ARRAY_OF_ARRAYS = nothing
-    this.stringArray = nothing
     this.INIT_STRING = ""
     this.NULL_STRING = "null"
     this.EMPTY_STRING = ""
     this.ONE_EMPTY_STRING_ARRAY = Any[this.EMPTY_STRING]
-    this.ONE_EMPTY_STRING_ARRAY_OF_ARRAYS = jNewArrayOf(Vector{Any}, Int32(0), () -> jNewArray(Any, Int32(0), nothing))
-    this.stringArray = jNewArray(Any, Int32(0), nothing)
+    this.ONE_EMPTY_STRING_ARRAY_OF_ARRAYS = jNewArrayOf(Vector{Any}, (0 % Int32), () -> jNewArray(Any, (0 % Int32), nothing))
+    this.stringArray = jNewArray(Any, (0 % Int32), nothing)
     nothing
 end
 
@@ -68,6 +66,7 @@ function initStringUtil(this::StringUtil)
 end
 
 function newStringUtil()
+    initializeJavaClass(StringUtil)
     this = StringUtil()
     initStringUtil(this)
     this
@@ -85,10 +84,10 @@ end
 
 
 function count(this::StringUtil, string, aChar)
-        local count::Int32 = Int32(0)
+        local count::Int32 = (0 % Int32)
         local size::Int32 = jLength(string)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             if jCharAt(string, index) == aChar

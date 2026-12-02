@@ -27,11 +27,12 @@ end
 
 
 function initSingleLayerLayerManager(this::SingleLayerLayerManager)
-        initLayerManager(this, AllBinary.getInstance(LayerManagerNoDebug))
+        jInitBase(:LayerManager, this, AllBinary.getInstance(LayerManagerNoDebug))
         nothing
 end
 
 function newSingleLayerLayerManager()
+    initializeJavaClass(SingleLayerLayerManager)
     this = SingleLayerLayerManager()
     initSingleLayerLayerManager(this)
     this

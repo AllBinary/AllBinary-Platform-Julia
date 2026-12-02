@@ -32,6 +32,7 @@ function initPrimitiveFloatUtil(this::PrimitiveFloatUtil)
 end
 
 function newPrimitiveFloatUtil()
+    initializeJavaClass(PrimitiveFloatUtil)
     this = PrimitiveFloatUtil()
     initPrimitiveFloatUtil(this)
     this
@@ -39,6 +40,6 @@ end
 
 
 function getArrayInstance(::Type{PrimitiveFloatUtil})
-        return jNewArray(Float32, Int32(0), 0.0f0)
+        return jNewArray(Float32, (0 % Int32), 0.0f0)
 end
 

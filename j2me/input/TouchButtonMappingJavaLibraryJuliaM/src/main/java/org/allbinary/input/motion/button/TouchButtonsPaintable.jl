@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorSetUtil
+# java-import org.allbinary.graphics.paint.Paintable
+# java-import org.allbinary.util.BasicArrayList
 
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TouchButtonsPaintable <: JObject
@@ -21,15 +26,11 @@ mutable struct TouchButtonsPaintable <: JObject
     foregroundColor::Int32
     basicSetColorUtil::Any
     touchButtonFactory::Any
-    TouchButtonsPaintable() = new()
+    TouchButtonsPaintable() = new(nothing, Int32(0), nothing, nothing)
 end
 
 
 function initFieldsTouchButtonsPaintable(this::TouchButtonsPaintable)
-    this.foregroundBasicColor = nothing
-    this.foregroundColor = Int32(0)
-    this.basicSetColorUtil = nothing
-    this.touchButtonFactory = nothing
     
     
     this.basicSetColorUtil = AllBinary.getInstance(BasicColorSetUtil)
@@ -38,28 +39,29 @@ function initFieldsTouchButtonsPaintable(this::TouchButtonsPaintable)
 end
 
 
-function initTouchButtonsPaintable(this::TouchButtonsPaintable, basicColor)
-        initPaintable(this)
+function initTouchButtonsPaintable(this::TouchButtonsPaintable, basicColor::jOverloadType(:BasicColor))
+        jInitBase(:Paintable, this)
         initFieldsTouchButtonsPaintable(this)
         this.foregroundBasicColor = basicColor
         this.foregroundColor = AllBinary.intValue(basicColor)
         nothing
 end
 
-function newTouchButtonsPaintable(basicColor)
+function newTouchButtonsPaintable(basicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(TouchButtonsPaintable)
     this = TouchButtonsPaintable()
     initTouchButtonsPaintable(this, basicColor)
     this
 end
 
 
-function paint(this::TouchButtonsPaintable, graphics)
+function paint(this::TouchButtonsPaintable, graphics::jOverloadType(:Graphics))
         local list = AllBinary.getList(this.touchButtonFactory)
         AllBinary.setBasicColorP3(this.basicSetColorUtil, graphics, this.foregroundBasicColor, this.foregroundColor)
         local touchButton = nothing
         let
             local index::Int32 = AllBinary.size(list)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             touchButton = (list.objectArray[index + 1])
             AllBinary.paint(touchButton, graphics)
@@ -69,7 +71,7 @@ function paint(this::TouchButtonsPaintable, graphics)
         end
         let
             index = AllBinary.size(list)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             touchButton = (list.objectArray[index + 1])
             AllBinary.paintHint(touchButton, graphics)

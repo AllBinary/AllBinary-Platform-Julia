@@ -14,20 +14,24 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.input.motion.gesture.MotionGestureInput
+# java-import org.allbinary.input.motion.gesture.TouchMotionGestureFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces CompleteMotionGestureInputEvent CompleteMotionGestureInputInterface
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CompleteMotionGestureInputEvent <: JObject
     logUtil::Any
     name::Any
     motionGestureInput::Any
-    CompleteMotionGestureInputEvent() = new()
+    CompleteMotionGestureInputEvent() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsCompleteMotionGestureInputEvent(this::CompleteMotionGestureInputEvent)
-    this.logUtil = nothing
-    this.name = nothing
-    this.motionGestureInput = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.name = AllBinary.getInstance(StringUtil).EMPTY_STRING
     this.motionGestureInput = AllBinary.getInstance(TouchMotionGestureFactory).NO_MOTION
@@ -35,8 +39,8 @@ function initFieldsCompleteMotionGestureInputEvent(this::CompleteMotionGestureIn
 end
 
 
-function initCompleteMotionGestureInputEvent(this::CompleteMotionGestureInputEvent, name, motionGestureInput)
-        initAllBinaryEventObject(this, motionGestureInput)
+function initCompleteMotionGestureInputEvent(this::CompleteMotionGestureInputEvent, name, motionGestureInput::jOverloadType(:MotionGestureInput))
+        jInitBase(:AllBinaryEventObject, this, motionGestureInput)
         initFieldsCompleteMotionGestureInputEvent(this)
         AllBinary.setName(this, name)
         try
@@ -48,7 +52,8 @@ function initCompleteMotionGestureInputEvent(this::CompleteMotionGestureInputEve
         nothing
 end
 
-function newCompleteMotionGestureInputEvent(name, motionGestureInput)
+function newCompleteMotionGestureInputEvent(name, motionGestureInput::jOverloadType(:MotionGestureInput))
+    initializeJavaClass(CompleteMotionGestureInputEvent)
     this = CompleteMotionGestureInputEvent()
     initCompleteMotionGestureInputEvent(this, name, motionGestureInput)
     this
@@ -66,7 +71,7 @@ function getName(this::CompleteMotionGestureInputEvent)
 end
 
 
-function setMotionGestureInput(this::CompleteMotionGestureInputEvent, motionGestureInput)
+function setMotionGestureInput(this::CompleteMotionGestureInputEvent, motionGestureInput::jOverloadType(:MotionGestureInput))
         this.motionGestureInput = motionGestureInput
         nothing
 end

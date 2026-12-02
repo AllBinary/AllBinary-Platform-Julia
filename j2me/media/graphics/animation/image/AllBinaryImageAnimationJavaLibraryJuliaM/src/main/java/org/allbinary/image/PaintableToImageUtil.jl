@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.graphics.paint.PaintableInterface
 
 mutable struct PaintableToImageUtil <: JObject
     PaintableToImageUtil() = new()
@@ -24,7 +27,7 @@ const PaintableToImageUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{PaintableToImageUtil})
     if !PaintableToImageUtil_instanceSet[]
         PaintableToImageUtil_instanceSet[] = true
-        PaintableToImageUtil_instanceValue[] = newPaintableToImageUtil()
+        PaintableToImageUtil_instanceValue[] = AllBinary.newPaintableToImageUtil()
     end
     PaintableToImageUtil_instanceValue[]
 end
@@ -48,8 +51,8 @@ function newPaintableToImageUtil()
 end
 
 
-function getImage(::Type{PaintableToImageUtil}, paintableInterface, width, height)
-        local image = AllBinary.get(AllBinary.getInstance(GameFeatureImageCacheFactory), jClassName(staticGet_instance(PaintableToImageUtil)), width, height)
+function getImage(::Type{PaintableToImageUtil}, paintableInterface::jOverloadType(:PaintableInterface), width, height)
+        local image = AllBinary.get(AllBinary.getInstance(GameFeatureImageCacheFactory), getName(getClass(staticGet_instance(PaintableToImageUtil))), width, height)
         local graphics = AllBinary.getGraphics(image)
         AllBinary.paint(paintableInterface, graphics)
         return image

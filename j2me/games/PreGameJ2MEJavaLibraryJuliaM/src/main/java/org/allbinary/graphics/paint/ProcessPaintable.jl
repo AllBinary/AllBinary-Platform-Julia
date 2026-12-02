@@ -26,7 +26,7 @@ function initFieldsProcessPaintable(this::ProcessPaintable)
 end
 
 function initProcessPaintable(this::ProcessPaintable)
-    initPaintable(this)
+    jInitBase(:Paintable, this)
     initFieldsProcessPaintable(this)
 end
 

@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.java.exception.ExceptionUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.time.TimeStampUtil
 
 #ActualPlatform
 mutable struct LogFormatUtil <: JObject
@@ -30,7 +37,7 @@ mutable struct LogFormatUtil <: JObject
     stringUtil::Any
     exceptionUtil::Any
     nullUtil::Any
-    LogFormatUtil() = new()
+    LogFormatUtil() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const LogFormatUtil_instanceValue = Ref{Any}(nothing)
@@ -38,7 +45,7 @@ const LogFormatUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{LogFormatUtil})
     if !LogFormatUtil_instanceSet[]
         LogFormatUtil_instanceSet[] = true
-        LogFormatUtil_instanceValue[] = newLogFormatUtil()
+        LogFormatUtil_instanceValue[] = AllBinary.newLogFormatUtil()
     end
     LogFormatUtil_instanceValue[]
 end
@@ -48,19 +55,6 @@ function staticSet_instance(::Type{LogFormatUtil}, value)
 end
 
 function initFieldsLogFormatUtil(this::LogFormatUtil)
-    this.timeStampUtil = nothing
-    this.commonSeps = nothing
-    this.NONE = nothing
-    this.LOG_ERROR = nothing
-    this.EMPTY = nothing
-    this.STACK_TRACE = nothing
-    this.TIME = nothing
-    this.CLASS_NAME = nothing
-    this.FUNCTION_CALL = nothing
-    this.SPECIAL_MESSAGE = nothing
-    this.stringUtil = nothing
-    this.exceptionUtil = nothing
-    this.nullUtil = nothing
     this.timeStampUtil = AllBinary.getInstance(TimeStampUtil)
     this.commonSeps = AllBinary.getInstance(CommonSeps)
     this.NONE = "None"
@@ -90,6 +84,7 @@ function initLogFormatUtil(this::LogFormatUtil)
 end
 
 function newLogFormatUtil()
+    initializeJavaClass(LogFormatUtil)
     this = LogFormatUtil()
     initLogFormatUtil(this)
     this
@@ -116,7 +111,7 @@ end
 
 
 function getF(this::LogFormatUtil, className, functionName)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, this.TIME)
         AllBinary.append(stringBuffer, AllBinary.getAsString(this.timeStampUtil))
         AllBinary.append(stringBuffer, this.CLASS_NAME)
@@ -129,7 +124,7 @@ end
 
 function getO(this::LogFormatUtil, exception)
         if exception !== this.nullUtil.NULL_OBJECT
-            local stringBuffer = newStringMaker()
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, this.LOG_ERROR)
             local exceptionAsString = AllBinary.toString(exception)
             AllBinary.append(stringBuffer, exceptionAsString)

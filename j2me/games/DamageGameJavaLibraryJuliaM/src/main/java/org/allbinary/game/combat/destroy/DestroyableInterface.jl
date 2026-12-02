@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.destroy
+# java-import org.allbinary.layer.NamedInterface
+# java-interfaces DestroyableInterface NamedInterface
 
 # Java interface DestroyableInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type DestroyableInterface <: JObject end

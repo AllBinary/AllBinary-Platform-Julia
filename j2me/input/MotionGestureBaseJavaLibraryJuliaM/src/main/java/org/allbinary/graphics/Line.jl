@@ -20,24 +20,20 @@ mutable struct Line <: JObject
     p2::Any
     deltaX::Float64
     deltaY::Float64
-    Line() = new()
+    Line() = new(nothing, nothing, 0.0, 0.0)
 end
 
 
 function initFieldsLine(this::Line)
-    this.p1 = nothing
-    this.p2 = nothing
-    this.deltaX = 0.0
-    this.deltaY = 0.0
     
     
-    this.deltaX = 0.0
-    this.deltaY = 0.0
+    
+    
     nothing
 end
 
 
-function initLine(this::Line, p1, p2)
+function initLine(this::Line, p1::jOverloadType(:GPoint), p2::jOverloadType(:GPoint))
         initFieldsLine(this)
         this.p1 = AllBinary.getInstance(PointFactory).ZERO_ZERO
         this.p2 = this.p1
@@ -46,7 +42,8 @@ function initLine(this::Line, p1, p2)
         nothing
 end
 
-function newLine(p1, p2)
+function newLine(p1::jOverloadType(:GPoint), p2::jOverloadType(:GPoint))
+    initializeJavaClass(Line)
     this = Line()
     initLine(this, p1, p2)
     this
@@ -54,7 +51,7 @@ end
 
 
 function getGradient(this::Line)
-        return AllBinary.getDeltaY(this) / AllBinary.getDeltaX(this)
+        return jDivide(AllBinary.getDeltaY(this), AllBinary.getDeltaX(this))
 end
 
 
@@ -85,14 +82,14 @@ function getP2(this::Line)
 end
 
 
-function setP1(this::Line, p1)
+function setP1(this::Line, p1::jOverloadType(:GPoint))
         this.p1 = p1
         AllBinary.update(this)
         nothing
 end
 
 
-function setP2(this::Line, p2)
+function setP2(this::Line, p2::jOverloadType(:GPoint))
         this.p2 = p2
         AllBinary.update(this)
         nothing

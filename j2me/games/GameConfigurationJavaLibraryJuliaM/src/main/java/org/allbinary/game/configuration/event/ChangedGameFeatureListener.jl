@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.event
+# java-import org.allbinary.game.configuration.GameConfiguration
 
 # extends BaseChangedGameFeatureListener: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ChangedGameFeatureListener <: JObject
@@ -25,7 +26,7 @@ const ChangedGameFeatureListener_gameFeatureListenerSet = Ref(false)
 function staticGet_gameFeatureListener(::Type{ChangedGameFeatureListener})
     if !ChangedGameFeatureListener_gameFeatureListenerSet[]
         ChangedGameFeatureListener_gameFeatureListenerSet[] = true
-        ChangedGameFeatureListener_gameFeatureListenerValue[] = newChangedGameFeatureListener()
+        ChangedGameFeatureListener_gameFeatureListenerValue[] = AllBinary.newChangedGameFeatureListener()
     end
     ChangedGameFeatureListener_gameFeatureListenerValue[]
 end
@@ -39,7 +40,7 @@ function initFieldsChangedGameFeatureListener(this::ChangedGameFeatureListener)
 end
 
 function initChangedGameFeatureListener(this::ChangedGameFeatureListener)
-    initBaseChangedGameFeatureListener(this)
+    jInitBase(:BaseChangedGameFeatureListener, this)
     initFieldsChangedGameFeatureListener(this)
 end
 
@@ -55,7 +56,7 @@ function getInstance(::Type{ChangedGameFeatureListener})
 end
 
 
-function isChangedGameConfiguration(this::ChangedGameFeatureListener, gameConfiguration)
+function isChangedGameConfiguration(this::ChangedGameFeatureListener, gameConfiguration::jOverloadType(:GameConfiguration))
         return AllBinary.contains(this.list, gameConfiguration)
 end
 

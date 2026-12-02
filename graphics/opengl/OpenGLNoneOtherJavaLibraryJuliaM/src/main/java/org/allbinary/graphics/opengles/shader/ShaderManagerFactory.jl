@@ -24,7 +24,7 @@ const ShaderManagerFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ShaderManagerFactory})
     if !ShaderManagerFactory_instanceSet[]
         ShaderManagerFactory_instanceSet[] = true
-        ShaderManagerFactory_instanceValue[] = newShaderManagerFactory()
+        ShaderManagerFactory_instanceValue[] = AllBinary.newShaderManagerFactory()
     end
     ShaderManagerFactory_instanceValue[]
 end

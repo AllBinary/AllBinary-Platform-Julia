@@ -14,19 +14,28 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt.jcehelper
+# java-import java.security.Security
+# java-import java.security.spec.KeySpec
+# java-import javax.crypto.Cipher
+# java-import javax.crypto.SecretKey
+# java-import javax.crypto.SecretKeyFactory
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.init.crypt.jcehelper.CryptInterface
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.bouncycastle.jce.provider.BouncyCastleProvider
+# java-interfaces AbCrypt CryptInterface
 
 mutable struct AbCrypt <: JObject
     tsUtil::Any
     secretComposite::Any
     algorithm::Any
-    AbCrypt() = new()
+    AbCrypt() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsAbCrypt(this::AbCrypt)
-    this.tsUtil = nothing
-    this.secretComposite = nothing
-    this.algorithm = nothing
     this.tsUtil = AllBinary.getInstance(TsUtil)
     this.secretComposite = staticGet_NULL_SECRET_COMPOSITE(BaseSecretComposite)
     
@@ -41,6 +50,7 @@ function initAbCrypt(this::AbCrypt, algorithm)
 end
 
 function newAbCrypt(algorithm)
+    initializeJavaClass(AbCrypt)
     this = AbCrypt()
     initAbCrypt(this, algorithm)
     this
@@ -51,7 +61,7 @@ function init(this::AbCrypt, keyAsString)
         local commonStrings = AllBinary.getInstance(CommonStrings)
         try
             try
-                AllBinary.addProvider(Security, newBouncyCastleProvider())
+                AllBinary.addProvider(Security, AllBinary.newBouncyCastleProvider())
             catch e
                 AllBinary.putOE(PreLogUtil, commonStrings.EXCEPTION, this, commonStrings.INIT, e)
             end
@@ -60,7 +70,7 @@ function init(this::AbCrypt, keyAsString)
             local keyFactory = AllBinary.getInstance(SecretKeyFactory, this.algorithm)
             local secretKey = AllBinary.generateSecret(keyFactory, keySpec)
             local cipher = AllBinary.getInstance(Cipher, this.algorithm)
-            this.secretComposite = newSecretComposite(secretKey, cipher, key)
+            this.secretComposite = AllBinary.newSecretComposite(secretKey, cipher, key)
         catch e
             AllBinary.putOE(PreLogUtil, "init Failed", this, commonStrings.INIT, e)
         end

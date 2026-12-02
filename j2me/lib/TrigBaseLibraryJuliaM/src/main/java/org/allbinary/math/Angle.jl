@@ -14,15 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.math
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
 
 mutable struct Angle <: JObject
     value::Int16
-    Angle() = new()
+    Angle() = new(Int16(0))
 end
 
 
 function initFieldsAngle(this::Angle)
-    this.value = Int16(0)
     
     nothing
 end
@@ -35,6 +37,7 @@ function initAngle(this::Angle, angle)
 end
 
 function newAngle(angle)
+    initializeJavaClass(Angle)
     this = Angle()
     initAngle(this, angle)
     this

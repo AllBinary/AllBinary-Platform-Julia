@@ -14,37 +14,40 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
 
 # extends ColorFillBasePaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ColorFillPaintable <: JObject
     displayInfoSingleton::Any
-    ColorFillPaintable() = new()
+    ColorFillPaintable() = new(nothing)
 end
 
 
 function initFieldsColorFillPaintable(this::ColorFillPaintable)
-    this.displayInfoSingleton = nothing
     this.displayInfoSingleton = AllBinary.getInstance(DisplayInfoSingleton)
     nothing
 end
 
 
-function initColorFillPaintable(this::ColorFillPaintable, basicColor)
-        initColorFillBasePaintable(this, basicColor)
+function initColorFillPaintable(this::ColorFillPaintable, basicColor::jOverloadType(:BasicColor))
+        jInitBase(:ColorFillBasePaintable, this, basicColor)
         initFieldsColorFillPaintable(this)
         nothing
 end
 
-function newColorFillPaintable(basicColor)
+function newColorFillPaintable(basicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(ColorFillPaintable)
     this = ColorFillPaintable()
     initColorFillPaintable(this, basicColor)
     this
 end
 
 
-function paint(this::ColorFillPaintable, graphics)
+function paint(this::ColorFillPaintable, graphics::jOverloadType(:Graphics))
         AllBinary.setColor(graphics, this.colorP)
-        AllBinary.fillRect(graphics, Int32(0), Int32(0), AllBinary.getLastWidth(this.displayInfoSingleton), AllBinary.getLastHeight(this.displayInfoSingleton))
+        AllBinary.fillRect(graphics, (0 % Int32), (0 % Int32), AllBinary.getLastWidth(this.displayInfoSingleton), AllBinary.getLastHeight(this.displayInfoSingleton))
         nothing
 end
 

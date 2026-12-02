@@ -14,15 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.gyro
+# java-import org.allbinary.input.AllBinarySensor
+# java-import org.allbinary.input.NoAllBinarySensor
 
 mutable struct SensorGameUpdateProcessor <: JObject
     inputSensor::Any
-    SensorGameUpdateProcessor() = new()
+    SensorGameUpdateProcessor() = new(nothing)
 end
 
 
 function initFieldsSensorGameUpdateProcessor(this::SensorGameUpdateProcessor)
-    this.inputSensor = nothing
     this.inputSensor = AllBinary.getInstance(NoAllBinarySensor)
     nothing
 end
@@ -38,7 +39,7 @@ function newSensorGameUpdateProcessor()
 end
 
 
-function setInputSensor(this::SensorGameUpdateProcessor, inputSensor)
+function setInputSensor(this::SensorGameUpdateProcessor, inputSensor::jOverloadType(:AllBinarySensor))
         this.inputSensor = inputSensor
         nothing
 end

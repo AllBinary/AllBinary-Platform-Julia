@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
+# java-import org.allbinary.game.configuration.feature.GameFeatureControlledInterface
+# java-import org.allbinary.graphics.RelativeRelationship
+# java-import org.allbinary.util.BasicArrayList
+# java-interfaces ResourceRelativeRelationshipFactoryInterface GameFeatureControlledInterface
 
 # Java interface ResourceRelativeRelationshipFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type ResourceRelativeRelationshipFactoryInterface <: JObject end

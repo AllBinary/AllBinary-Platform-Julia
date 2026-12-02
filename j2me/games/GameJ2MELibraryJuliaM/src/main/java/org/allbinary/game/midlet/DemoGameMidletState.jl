@@ -32,6 +32,7 @@ function initDemoGameMidletState(this::DemoGameMidletState)
 end
 
 function newDemoGameMidletState()
+    initializeJavaClass(DemoGameMidletState)
     this = DemoGameMidletState()
     initDemoGameMidletState(this)
     this

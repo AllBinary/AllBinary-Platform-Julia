@@ -14,10 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math.vector
+# java-import org.allbinary.math.NoDecimalTrigTable
 
 mutable struct AxisMathVectorUtil <: JObject
     noDecimalTrigTable::Any
-    AxisMathVectorUtil() = new()
+    AxisMathVectorUtil() = new(nothing)
 end
 
 const AxisMathVectorUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +26,7 @@ const AxisMathVectorUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{AxisMathVectorUtil})
     if !AxisMathVectorUtil_instanceSet[]
         AxisMathVectorUtil_instanceSet[] = true
-        AxisMathVectorUtil_instanceValue[] = newAxisMathVectorUtil()
+        AxisMathVectorUtil_instanceValue[] = AllBinary.newAxisMathVectorUtil()
     end
     AxisMathVectorUtil_instanceValue[]
 end
@@ -35,7 +36,6 @@ function staticSet_instance(::Type{AxisMathVectorUtil}, value)
 end
 
 function initFieldsAxisMathVectorUtil(this::AxisMathVectorUtil)
-    this.noDecimalTrigTable = nothing
     this.noDecimalTrigTable = AllBinary.getInstance(NoDecimalTrigTable)
     nothing
 end
@@ -57,16 +57,16 @@ end
 
 
 function calculateX(this::AxisMathVectorUtil, magnitude, angle)
-        return magnitude * AllBinary.cos(this.noDecimalTrigTable, angle) ÷ Int32(10)
+        return jDivide(magnitude * AllBinary.cos(this.noDecimalTrigTable, angle), (10 % Int32))
 end
 
 
 function calculateY(this::AxisMathVectorUtil, magnitude, angle)
-        return magnitude * AllBinary.sin(this.noDecimalTrigTable, angle) ÷ Int32(10)
+        return jDivide(magnitude * AllBinary.sin(this.noDecimalTrigTable, angle), (10 % Int32))
 end
 
 
 function calculateZ(this::AxisMathVectorUtil, magnitude, otherAngle)
-        return magnitude * AllBinary.sin(this.noDecimalTrigTable, otherAngle) ÷ Int32(10)
+        return jDivide(magnitude * AllBinary.sin(this.noDecimalTrigTable, otherAngle), (10 % Int32))
 end
 

@@ -14,6 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.resource
+# java-import org.allbinary.animation.BasicAnimationInterfaceFactoryInterface
+# java-import org.allbinary.animation.NullAnimationFactory
+# java-import org.allbinary.game.resource.ResourceLoadingLevelFactory
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.graphics.RectangleFactory
+# java-import org.allbinary.image.ImageCache
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces BaseResourceAnimationInterfaceFactoryInterfaceFactory FeatureResourceAnimationInterfaceFactoryInterface
 
 mutable struct BaseResourceAnimationInterfaceFactoryInterfaceFactory <: JObject
     logUtil::Any
@@ -23,30 +35,23 @@ mutable struct BaseResourceAnimationInterfaceFactoryInterfaceFactory <: JObject
     rectangleArrayOfArraysHashtable::Any
     name::Any
     initialized::Bool
-    BaseResourceAnimationInterfaceFactoryInterfaceFactory() = new()
+    BaseResourceAnimationInterfaceFactoryInterfaceFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, false)
 end
 
 
 function initFieldsBaseResourceAnimationInterfaceFactoryInterfaceFactory(this::BaseResourceAnimationInterfaceFactoryInterfaceFactory)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.hashtable = nothing
-    this.rectangleHashtable = nothing
-    this.rectangleArrayOfArraysHashtable = nothing
-    this.name = nothing
-    this.initialized = false
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     
     
     
     
-    this.initialized = false
+    
     nothing
 end
 
 
-function initBaseResourceAnimationInterfaceFactoryInterfaceFactory(this::BaseResourceAnimationInterfaceFactoryInterfaceFactory, name, hashtable, rectangleHashtable, rectangleArrayHashtable)
+function initBaseResourceAnimationInterfaceFactoryInterfaceFactory(this::BaseResourceAnimationInterfaceFactoryInterfaceFactory, name, hashtable::jOverloadType(:ABHashtable), rectangleHashtable::jOverloadType(:ABHashtable), rectangleArrayHashtable::jOverloadType(:ABHashtable))
         initFieldsBaseResourceAnimationInterfaceFactoryInterfaceFactory(this)
         this.hashtable = hashtable
         this.rectangleHashtable = rectangleHashtable
@@ -55,7 +60,8 @@ function initBaseResourceAnimationInterfaceFactoryInterfaceFactory(this::BaseRes
         nothing
 end
 
-function newBaseResourceAnimationInterfaceFactoryInterfaceFactory(name, hashtable, rectangleHashtable, rectangleArrayHashtable)
+function newBaseResourceAnimationInterfaceFactoryInterfaceFactory(name, hashtable::jOverloadType(:ABHashtable), rectangleHashtable::jOverloadType(:ABHashtable), rectangleArrayHashtable::jOverloadType(:ABHashtable))
+    initializeJavaClass(BaseResourceAnimationInterfaceFactoryInterfaceFactory)
     this = BaseResourceAnimationInterfaceFactoryInterfaceFactory()
     initBaseResourceAnimationInterfaceFactoryInterfaceFactory(this, name, hashtable, rectangleHashtable, rectangleArrayHashtable)
     this
@@ -69,21 +75,21 @@ end
 
 function init(this::BaseResourceAnimationInterfaceFactoryInterfaceFactory, level)
         local commonStrings = AllBinary.getInstance(CommonStrings)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Available List of Animations: "), AllBinary.toString(this.hashtable))), this, commonStrings.INIT)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Available List of Animations: "), AllBinary.toString(this.hashtable))), this, commonStrings.INIT)
         AllBinary.setInitialized(this, true)
         nothing
 end
 
 
-function initImageCache(this::BaseResourceAnimationInterfaceFactoryInterfaceFactory, imageCache, level)
+function initImageCache(this::BaseResourceAnimationInterfaceFactoryInterfaceFactory, imageCache::jOverloadType(:ImageCache), level)
         nothing
         nothing
 end
 
 
-function add(this::BaseResourceAnimationInterfaceFactoryInterfaceFactory, resource, animationInterfaceFactoryInterface)
+function add(this::BaseResourceAnimationInterfaceFactoryInterfaceFactory, resource, animationInterfaceFactoryInterface::jOverloadType(:BasicAnimationInterfaceFactoryInterface))
         if AllBinary.containsKey(this.hashtable, (resource))
-            throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Resource Already Created: "), resource))))
+            throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Resource Already Created: "), resource))))
         end
         AllBinary.put(this.hashtable, resource, animationInterfaceFactoryInterface)
         nothing
@@ -108,7 +114,7 @@ function getRectangle(this::BaseResourceAnimationInterfaceFactoryInterfaceFactor
 end
 
 
-function addRectangle(this::BaseResourceAnimationInterfaceFactoryInterfaceFactory, resource, rectangle)
+function addRectangle(this::BaseResourceAnimationInterfaceFactoryInterfaceFactory, resource, rectangle::jOverloadType(:Rectangle))
         AllBinary.put(this.rectangleHashtable, resource, rectangle)
         nothing
 end
@@ -147,7 +153,7 @@ end
 
 
 function toString(this::BaseResourceAnimationInterfaceFactoryInterfaceFactory)
-        return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), jClassName(this)), AllBinary.getInstance(CommonSeps).SEMICOLON), AllBinary.getInstance(CommonSeps).SPACE), this.name))
+        return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), getName(getClass(this))), AllBinary.getInstance(CommonSeps).SEMICOLON), AllBinary.getInstance(CommonSeps).SPACE), this.name))
 end
 
 

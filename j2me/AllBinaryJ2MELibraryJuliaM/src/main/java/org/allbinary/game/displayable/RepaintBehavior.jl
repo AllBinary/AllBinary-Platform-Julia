@@ -14,11 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.thread.NullRunnable
 
 mutable struct RepaintBehavior <: JObject
     logUtil::Any
     NAME::Any
-    RepaintBehavior() = new()
+    RepaintBehavior() = new(nothing, nothing)
 end
 
 const RepaintBehavior_instanceValue = Ref{Any}(nothing)
@@ -26,7 +33,7 @@ const RepaintBehavior_instanceSet = Ref(false)
 function staticGet_instance(::Type{RepaintBehavior})
     if !RepaintBehavior_instanceSet[]
         RepaintBehavior_instanceSet[] = true
-        RepaintBehavior_instanceValue[] = newRepaintBehavior()
+        RepaintBehavior_instanceValue[] = AllBinary.newRepaintBehavior()
     end
     RepaintBehavior_instanceValue[]
 end
@@ -36,8 +43,6 @@ function staticSet_instance(::Type{RepaintBehavior}, value)
 end
 
 function initFieldsRepaintBehavior(this::RepaintBehavior)
-    this.logUtil = nothing
-    this.NAME = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.NAME = "RepaintBehavior"
     nothing
@@ -59,19 +64,19 @@ function getInstance(::Type{RepaintBehavior})
 end
 
 
-function repaint(this::RepaintBehavior, canvas)
+function repaint(this::RepaintBehavior, canvas::jOverloadType(:Canvas))
         nothing
         nothing
 end
 
 
-function onChangeRepaint(this::RepaintBehavior, canvas)
+function onChangeRepaint(this::RepaintBehavior, canvas::jOverloadType(:Canvas))
         local features = AllBinary.getInstance(Features)
         local openGLFeatureFactory = AllBinary.getInstance(OpenGLFeatureFactory)
         if AllBinary.isFeature(features, openGLFeatureFactory.OPENGL)
             AllBinary.process(AllBinary.getInstance(DisplayInfoSingleton))
         else
-            local thread = newThread(newRepaintRunnable(canvas), this.NAME)
+            local thread = AllBinary.newThread(AllBinary.newRepaintRunnable(canvas), this.NAME)
             AllBinary.start(thread)
         end
         nothing

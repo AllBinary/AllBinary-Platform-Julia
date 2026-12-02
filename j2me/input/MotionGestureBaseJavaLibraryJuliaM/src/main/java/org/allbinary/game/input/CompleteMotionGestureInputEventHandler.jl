@@ -14,11 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CompleteMotionGestureInputEventHandler <: JObject
     list::Any
-    CompleteMotionGestureInputEventHandler() = new()
+    CompleteMotionGestureInputEventHandler() = new(nothing)
 end
 
 const CompleteMotionGestureInputEventHandler_SINGLETONValue = Ref{Any}(nothing)
@@ -26,7 +32,7 @@ const CompleteMotionGestureInputEventHandler_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{CompleteMotionGestureInputEventHandler})
     if !CompleteMotionGestureInputEventHandler_SINGLETONSet[]
         CompleteMotionGestureInputEventHandler_SINGLETONSet[] = true
-        CompleteMotionGestureInputEventHandler_SINGLETONValue[] = newCompleteMotionGestureInputEventHandler()
+        CompleteMotionGestureInputEventHandler_SINGLETONValue[] = AllBinary.newCompleteMotionGestureInputEventHandler()
     end
     CompleteMotionGestureInputEventHandler_SINGLETONValue[]
 end
@@ -36,8 +42,7 @@ function staticSet_SINGLETON(::Type{CompleteMotionGestureInputEventHandler}, val
 end
 
 function initFieldsCompleteMotionGestureInputEventHandler(this::CompleteMotionGestureInputEventHandler)
-    this.list = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -48,20 +53,21 @@ end
 
 
 function initCompleteMotionGestureInputEventHandler(this::CompleteMotionGestureInputEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsCompleteMotionGestureInputEventHandler(this)
         nothing
         nothing
 end
 
 function newCompleteMotionGestureInputEventHandler()
+    initializeJavaClass(CompleteMotionGestureInputEventHandler)
     this = CompleteMotionGestureInputEventHandler()
     initCompleteMotionGestureInputEventHandler(this)
     this
 end
 
 
-function addListener(this::CompleteMotionGestureInputEventHandler, completeMotionGestureInputEventListener)
+function addListener(this::CompleteMotionGestureInputEventHandler, completeMotionGestureInputEventListener::jOverloadType(:CompleteMotionGestureInputEventListener))
         if !AllBinary.contains(this.list, completeMotionGestureInputEventListener)
             AllBinary.add(this.list, completeMotionGestureInputEventListener)
         end
@@ -71,22 +77,22 @@ end
 
 function removeAllListeners(this::CompleteMotionGestureInputEventHandler)
         AllBinary.clear(this.list)
-        AllBinary.removeAllListeners(this)
+        jSuperInvoke(AllBinary.removeAllListeners, BasicEventHandler, this)
         nothing
 end
 
 
-function removeListener(this::CompleteMotionGestureInputEventHandler, eventListenerInterface)
+function removeListener(this::CompleteMotionGestureInputEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
         AllBinary.remove(this.list, eventListenerInterface)
-        AllBinary.removeListener(this, eventListenerInterface)
+        jSuperInvoke(AllBinary.removeListener, BasicEventHandler, this, eventListenerInterface)
         nothing
 end
 
 
-function fireEvent(this::CompleteMotionGestureInputEventHandler, eventObject)
+function fireEvent(this::CompleteMotionGestureInputEventHandler, eventObject::jOverloadType(:AllBinaryEventObject))
         let
             local index::Int32 = AllBinary.size(this.list)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             try
                 local completeMotionGestureInputEventListener = (this.list.objectArray[index + 1])
@@ -98,12 +104,12 @@ function fireEvent(this::CompleteMotionGestureInputEventHandler, eventObject)
             end
             end
         end
-        AllBinary.fireEvent(this, eventObject)
+        jSuperInvoke(AllBinary.fireEvent, BasicEventHandler, this, eventObject)
         nothing
 end
 
 
-function process(this::CompleteMotionGestureInputEventHandler, eventObject, eventListenerInterface)
+function process(this::CompleteMotionGestureInputEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local completeMotionGestureInputEventListenerInterface = (eventListenerInterface)
         AllBinary.onCompleteMotionGestureInputEvent(completeMotionGestureInputEventListenerInterface, (eventObject))
         nothing

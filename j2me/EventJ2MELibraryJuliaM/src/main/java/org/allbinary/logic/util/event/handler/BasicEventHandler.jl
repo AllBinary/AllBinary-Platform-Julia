@@ -14,21 +14,30 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.event.handler
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
+# java-import jsinterop.annotations.JsProperty
+# java-interfaces BasicEventHandler BasicEventHandlerInterface
 
 mutable struct BasicEventHandler <: JObject
     logUtil::Any
     commonStrings::Any
     eventStrings::Any
     eventListenerInterfaceList::Any
-    BasicEventHandler() = new()
+    BasicEventHandler() = new(nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsBasicEventHandler(this::BasicEventHandler)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.eventStrings = nothing
-    this.eventListenerInterfaceList = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.eventStrings = AllBinary.getInstance(EventStrings)
@@ -39,11 +48,12 @@ end
 
 function initBasicEventHandler(this::BasicEventHandler)
         initFieldsBasicEventHandler(this)
-        this.eventListenerInterfaceList = newBasicArrayListD()
+        this.eventListenerInterfaceList = AllBinary.newBasicArrayListD()
         nothing
 end
 
 function newBasicEventHandler()
+    initializeJavaClass(BasicEventHandler)
     this = BasicEventHandler()
     initBasicEventHandler(this)
     this
@@ -51,16 +61,16 @@ end
 
 
 function removeAllListeners(this::BasicEventHandler)
-        this.eventListenerInterfaceList = newBasicArrayListD()
+        this.eventListenerInterfaceList = AllBinary.newBasicArrayListD()
         nothing
 end
 
 
-function addListeners(this::BasicEventHandler, vector)
+function addListeners(this::BasicEventHandler, vector::jOverloadType(:BasicArrayList))
         local eventListenerInterface = nothing
         local size::Int32 = AllBinary.size(vector)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             eventListenerInterface = (AllBinary.get(vector, index))
@@ -74,11 +84,11 @@ function addListeners(this::BasicEventHandler, vector)
 end
 
 
-function removeListeners(this::BasicEventHandler, vector)
+function removeListeners(this::BasicEventHandler, vector::jOverloadType(:BasicArrayList))
         local eventListenerInterface = nothing
         local size::Int32 = AllBinary.size(vector)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             eventListenerInterface = (AllBinary.get(vector, index))
@@ -92,7 +102,7 @@ function removeListeners(this::BasicEventHandler, vector)
 end
 
 
-function addListenerSingleThreaded(this::BasicEventHandler, eventListenerInterface)
+function addListenerSingleThreaded(this::BasicEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
         if !AllBinary.contains(this.eventListenerInterfaceList, eventListenerInterface)
             AllBinary.add(this.eventListenerInterfaceList, eventListenerInterface)
         end
@@ -100,7 +110,7 @@ function addListenerSingleThreaded(this::BasicEventHandler, eventListenerInterfa
 end
 
 
-function addListenerInterface(this::BasicEventHandler, eventListenerInterface)
+function addListenerInterface(this::BasicEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
         if !AllBinary.contains(this.eventListenerInterfaceList, eventListenerInterface)
             AllBinary.add(this.eventListenerInterfaceList, eventListenerInterface)
         end
@@ -108,21 +118,21 @@ function addListenerInterface(this::BasicEventHandler, eventListenerInterface)
 end
 
 
-function removeListenerSingleThreaded(this::BasicEventHandler, eventListenerInterface)
+function removeListenerSingleThreaded(this::BasicEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
         AllBinary.remove(this.eventListenerInterfaceList, eventListenerInterface)
         nothing
 end
 
 
-function removeListener(this::BasicEventHandler, eventListenerInterface)
+function removeListener(this::BasicEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
         AllBinary.remove(this.eventListenerInterfaceList, eventListenerInterface)
         nothing
 end
 
 
-function fireEvent(this::BasicEventHandler, eventObject)
+function fireEvent(this::BasicEventHandler, eventObject::jOverloadType(:AllBinaryEventObject))
         local eventListenerInterface = nothing
-        local index::Int32 = Int32(0)
+        local index::Int32 = (0 % Int32)
         while index < AllBinary.size(this.eventListenerInterfaceList)
             try
                 eventListenerInterface = (AllBinary.get(this.eventListenerInterfaceList, index))
@@ -136,7 +146,7 @@ function fireEvent(this::BasicEventHandler, eventObject)
 end
 
 
-function process(this::BasicEventHandler, eventObject, eventListenerInterface)
+function process(this::BasicEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         AllBinary.onEvent(eventListenerInterface, eventObject)
         nothing
 end
@@ -148,11 +158,11 @@ end
 
 
 function toString(this::BasicEventHandler)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, this.eventStrings.TOTAL_LISTENERS)
         AllBinary.appendint(stringBuffer, AllBinary.size(this.eventListenerInterfaceList))
         local eventListenerInterface = nothing
-        local index::Int32 = Int32(0)
+        local index::Int32 = (0 % Int32)
         while index < AllBinary.size(this.eventListenerInterfaceList)
             try
                 eventListenerInterface = (AllBinary.get(this.eventListenerInterfaceList, index))

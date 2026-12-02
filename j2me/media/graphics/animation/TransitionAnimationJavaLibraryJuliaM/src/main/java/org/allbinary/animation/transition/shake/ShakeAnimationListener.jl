@@ -53,13 +53,13 @@ function onLargeShakeEvent(this::ShakeAnimationListener)
 end
 
 
-function onShakeEvent(this::ShakeAnimationListener, shakeEvent)
+function onShakeEvent(this::ShakeAnimationListener, shakeEvent::jOverloadType(:ShakeEvent))
         nothing
         nothing
 end
 
 
 function getType(this::ShakeAnimationListener)
-        return Int32(0)
+        return (0 % Int32)
 end
 

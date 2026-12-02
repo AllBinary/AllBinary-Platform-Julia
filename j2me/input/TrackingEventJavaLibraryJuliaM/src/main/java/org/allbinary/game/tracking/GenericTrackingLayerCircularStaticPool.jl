@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.tracking
+# java-import org.allbinary.layer.AllBinaryLayerCircularPool
 
 # extends AllBinaryLayerCircularPool: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GenericTrackingLayerCircularStaticPool <: JObject
@@ -25,7 +26,7 @@ const GenericTrackingLayerCircularStaticPool_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{GenericTrackingLayerCircularStaticPool})
     if !GenericTrackingLayerCircularStaticPool_SINGLETONSet[]
         GenericTrackingLayerCircularStaticPool_SINGLETONSet[] = true
-        GenericTrackingLayerCircularStaticPool_SINGLETONValue[] = newGenericTrackingLayerCircularStaticPool()
+        GenericTrackingLayerCircularStaticPool_SINGLETONValue[] = AllBinary.newGenericTrackingLayerCircularStaticPool()
     end
     GenericTrackingLayerCircularStaticPool_SINGLETONValue[]
 end
@@ -40,13 +41,14 @@ end
 
 
 function initGenericTrackingLayerCircularStaticPool(this::GenericTrackingLayerCircularStaticPool)
-        initAllBinaryLayerCircularPool(this)
+        jInitBase(:AllBinaryLayerCircularPool, this)
         initFieldsGenericTrackingLayerCircularStaticPool(this)
         nothing
         nothing
 end
 
 function newGenericTrackingLayerCircularStaticPool()
+    initializeJavaClass(GenericTrackingLayerCircularStaticPool)
     this = GenericTrackingLayerCircularStaticPool()
     initGenericTrackingLayerCircularStaticPool(this)
     this

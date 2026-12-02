@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system
+# java-import java.io.InputStream
+# java-import org.allbinary.data.resource.ResourceUtil
 
 mutable struct PlatformAssetManager <: JObject
     PlatformAssetManager() = new()
@@ -24,7 +26,7 @@ const PlatformAssetManager_instanceSet = Ref(false)
 function staticGet_instance(::Type{PlatformAssetManager})
     if !PlatformAssetManager_instanceSet[]
         PlatformAssetManager_instanceSet[] = true
-        PlatformAssetManager_instanceValue[] = newPlatformAssetManager()
+        PlatformAssetManager_instanceValue[] = AllBinary.newPlatformAssetManager()
     end
     PlatformAssetManager_instanceValue[]
 end

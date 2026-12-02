@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.compound
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehaviorFactory
+# java-import org.allbinary.animation.AnimationInterfaceFactoryInterface
+# java-import org.allbinary.animation.RotationAnimation
 
 # extends CompoundAnimationInterfaceFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AutoCompoundRotationAnimationInterfaceFactory <: JObject
@@ -26,12 +30,13 @@ function initFieldsAutoCompoundRotationAnimationInterfaceFactory(this::AutoCompo
 end
 
 
-function initAutoCompoundRotationAnimationInterfaceFactory(this::AutoCompoundRotationAnimationInterfaceFactory, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
-        initCompoundAnimationInterfaceFactory(this, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+function initAutoCompoundRotationAnimationInterfaceFactory(this::AutoCompoundRotationAnimationInterfaceFactory, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        jInitBase(:CompoundAnimationInterfaceFactory, this, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
         nothing
 end
 
-function newAutoCompoundRotationAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+function newAutoCompoundRotationAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+    initializeJavaClass(AutoCompoundRotationAnimationInterfaceFactory)
     this = AutoCompoundRotationAnimationInterfaceFactory()
     initAutoCompoundRotationAnimationInterfaceFactory(this, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
     this
@@ -44,6 +49,6 @@ end
 
 
 function createAnimation(this::AutoCompoundRotationAnimationInterfaceFactory, animationInterfaceArray)
-        return newAutoCompoundRotationAnimation((animationInterfaceArray), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+        return AllBinary.newAutoCompoundRotationAnimation((animationInterfaceArray), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
 end
 

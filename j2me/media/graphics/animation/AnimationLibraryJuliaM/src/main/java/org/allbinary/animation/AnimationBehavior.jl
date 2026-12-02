@@ -24,7 +24,7 @@ const AnimationBehavior_instanceSet = Ref(false)
 function staticGet_instance(::Type{AnimationBehavior})
     if !AnimationBehavior_instanceSet[]
         AnimationBehavior_instanceSet[] = true
-        AnimationBehavior_instanceValue[] = newAnimationBehavior()
+        AnimationBehavior_instanceValue[] = AllBinary.newAnimationBehavior()
     end
     AnimationBehavior_instanceValue[]
 end

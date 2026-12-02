@@ -14,32 +14,38 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.DisposalUtil
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.graphics.Anchor
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
 
 # extends IndexedAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ImageAnimation <: JObject
     image::Any
     anchor::Int32
-    ImageAnimation() = new()
+    ImageAnimation() = new(nothing, Int32(0))
 end
 
 
 function initFieldsImageAnimation(this::ImageAnimation)
-    this.image = nothing
-    this.anchor = Int32(0)
     
     this.anchor = staticGet_TOP_LEFT(Anchor)
     nothing
 end
 
 
-function initImageAnimation(this::ImageAnimation, image, animationBehavior)
-        initIndexedAnimation(this, animationBehavior)
+function initImageAnimation(this::ImageAnimation, image::jOverloadType(:Image), animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:IndexedAnimation, this, animationBehavior)
         initFieldsImageAnimation(this)
         this.image = image
         nothing
 end
 
-function newImageAnimation(image, animationBehavior)
+function newImageAnimation(image::jOverloadType(:Image), animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(ImageAnimation)
     this = ImageAnimation()
     initImageAnimation(this, image, animationBehavior)
     this
@@ -70,12 +76,12 @@ end
 
 
 function getFrame(this::ImageAnimation)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
 function getSize(this::ImageAnimation)
-        return Int32(1)
+        return (1 % Int32)
 end
 
 
@@ -90,7 +96,7 @@ function getSequence(this::ImageAnimation)
 end
 
 
-function paintXY(this::ImageAnimation, graphics, x, y)
+function paintXY(this::ImageAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.drawImage(graphics, this.image, x, y, this.anchor)
         nothing
 end

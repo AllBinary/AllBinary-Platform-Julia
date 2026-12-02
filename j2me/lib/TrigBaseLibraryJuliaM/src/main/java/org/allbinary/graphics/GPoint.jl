@@ -14,12 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.math.PositionStrings
+# java-import org.allbinary.string.CommonSeps
 
 mutable struct GPoint <: JObject
     x::Int32
     y::Int32
     z::Int32
-    GPoint() = new()
+    GPoint() = new(Int32(0), Int32(0), Int32(0))
 end
 
 const GPoint_POINT_LABELValue = Ref{Any}(nothing)
@@ -37,9 +43,6 @@ function staticSet_POINT_LABEL(::Type{GPoint}, value)
 end
 
 function initFieldsGPoint(this::GPoint)
-    this.x = Int32(0)
-    this.y = Int32(0)
-    this.z = Int32(0)
     
     
     
@@ -47,8 +50,8 @@ function initFieldsGPoint(this::GPoint)
 end
 
 
-function getInstance(::Type{GPoint}, point)
-        return newGPoint(AllBinary.getX(point), AllBinary.getY(point), AllBinary.getZ(point))
+function getInstance(::Type{GPoint}, point::jOverloadType(:GPoint))
+        return AllBinary.newGPoint(AllBinary.getX(point), AllBinary.getY(point), AllBinary.getZ(point))
 end
 
 
@@ -61,6 +64,7 @@ function initGPoint(this::GPoint, x, y, z)
 end
 
 function newGPoint(x, y, z)
+    initializeJavaClass(GPoint)
     this = GPoint()
     initGPoint(this, x, y, z)
     this
@@ -103,7 +107,7 @@ end
 
 
 function toStringStatic(::Type{GPoint}, x, y, z)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         local positionStrings = AllBinary.getInstance(PositionStrings)
         AllBinary.append(stringBuffer, staticGet_POINT_LABEL(GPoint))
         AllBinary.append(stringBuffer, positionStrings.X_LABEL)

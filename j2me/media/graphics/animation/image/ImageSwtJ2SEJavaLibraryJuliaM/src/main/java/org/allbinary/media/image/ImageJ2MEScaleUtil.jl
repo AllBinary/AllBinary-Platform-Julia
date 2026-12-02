@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
+# java-import javax.microedition.lcdui.Image
 
 mutable struct ImageJ2MEScaleUtil <: JObject
     ImageJ2MEScaleUtil() = new()
@@ -24,7 +25,7 @@ const ImageJ2MEScaleUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ImageJ2MEScaleUtil})
     if !ImageJ2MEScaleUtil_instanceSet[]
         ImageJ2MEScaleUtil_instanceSet[] = true
-        ImageJ2MEScaleUtil_instanceValue[] = newImageJ2MEScaleUtil()
+        ImageJ2MEScaleUtil_instanceValue[] = AllBinary.newImageJ2MEScaleUtil()
     end
     ImageJ2MEScaleUtil_instanceValue[]
 end
@@ -50,6 +51,7 @@ function initImageJ2MEScaleUtil(this::ImageJ2MEScaleUtil)
 end
 
 function newImageJ2MEScaleUtil()
+    initializeJavaClass(ImageJ2MEScaleUtil)
     this = ImageJ2MEScaleUtil()
     initImageJ2MEScaleUtil(this)
     this
@@ -60,7 +62,7 @@ function scaleArray(this::ImageJ2MEScaleUtil, images, width, height)
         local scaledImages = jNewArray(Any, jArrayLength(images), nothing)
         let
             local index::Int32 = jArrayLength(images)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             scaledImages[index + 1] = AllBinary.scale(this, images[index + 1], width, height)
             finally
@@ -71,7 +73,7 @@ function scaleArray(this::ImageJ2MEScaleUtil, images, width, height)
 end
 
 
-function scale(this::ImageJ2MEScaleUtil, image, width, height)
+function scale(this::ImageJ2MEScaleUtil, image::jOverloadType(:Image), width, height)
         local scaledImage = AllBinary.createImageWH(AllBinary.getInstance(ImageCopyUtil), image, width, height, true)
         return scaledImage
 end

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+# java-import javax.microedition.khronos.opengles.GL10
 
 mutable struct OpenGLESImageProcessor <: JObject
     OpenGLESImageProcessor() = new()
@@ -24,7 +25,7 @@ const OpenGLESImageProcessor_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLESImageProcessor})
     if !OpenGLESImageProcessor_instanceSet[]
         OpenGLESImageProcessor_instanceSet[] = true
-        OpenGLESImageProcessor_instanceValue[] = newOpenGLESImageProcessor()
+        OpenGLESImageProcessor_instanceValue[] = AllBinary.newOpenGLESImageProcessor()
     end
     OpenGLESImageProcessor_instanceValue[]
 end
@@ -53,25 +54,25 @@ function getInstance(::Type{OpenGLESImageProcessor})
 end
 
 
-function translate(this::OpenGLESImageProcessor, gl, translateX, translateY)
+function translate(this::OpenGLESImageProcessor, gl::jOverloadType(:GL10), translateX, translateY)
         nothing
         nothing
 end
 
 
-function rotate(this::OpenGLESImageProcessor, gl, angle)
+function rotate(this::OpenGLESImageProcessor, gl::jOverloadType(:GL10), angle)
         nothing
         nothing
 end
 
 
-function scale(this::OpenGLESImageProcessor, gl, scaleX, scaleY)
+function scale(this::OpenGLESImageProcessor, gl::jOverloadType(:GL10), scaleX, scaleY)
         nothing
         nothing
 end
 
 
-function colorMask(this::OpenGLESImageProcessor, gl, red, green, blue, alpha)
+function colorMask(this::OpenGLESImageProcessor, gl::jOverloadType(:GL10), red, green, blue, alpha)
         nothing
         nothing
 end

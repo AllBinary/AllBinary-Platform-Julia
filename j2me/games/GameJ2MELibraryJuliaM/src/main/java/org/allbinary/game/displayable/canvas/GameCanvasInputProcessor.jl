@@ -14,6 +14,21 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.game.input.GameKey
+# java-import org.allbinary.game.input.GameKeyEventSourceInterface
+# java-import org.allbinary.game.input.GameKeyFactory
+# java-import org.allbinary.game.input.InputProcessor
+# java-import org.allbinary.game.input.PlatformInputMappingFactory
+# java-import org.allbinary.game.input.event.DownGameKeyEventHandler
+# java-import org.allbinary.game.input.event.DownKeyEventHandler
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.game.input.event.GameKeyEventFactory
+# java-import org.allbinary.game.input.event.UpGameKeyEventHandler
+# java-import org.allbinary.game.input.mapping.InputToGameKeyMapping
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.logic.string.StringMaker
 
 # extends InputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameCanvasInputProcessor <: JObject
@@ -26,20 +41,11 @@ mutable struct GameCanvasInputProcessor <: JObject
     inputToGameKeyMapping::Any
     NONE::Any
     gameKeyEventFactory::Any
-    GameCanvasInputProcessor() = new()
+    GameCanvasInputProcessor() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsGameCanvasInputProcessor(this::GameCanvasInputProcessor)
-    this.logUtil = nothing
-    this.allBinaryGameCanvas = nothing
-    this.downGameKeyEventHandler = nothing
-    this.upGameKeyEventHandler = nothing
-    this.downKeyEventHandler = nothing
-    this.smallIntegerSingletonFactory = nothing
-    this.inputToGameKeyMapping = nothing
-    this.NONE = nothing
-    this.gameKeyEventFactory = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     this.downGameKeyEventHandler = AllBinary.getInstance(DownGameKeyEventHandler)
@@ -53,15 +59,16 @@ function initFieldsGameCanvasInputProcessor(this::GameCanvasInputProcessor)
 end
 
 
-function initGameCanvasInputProcessor(this::GameCanvasInputProcessor, allBinaryGameCanvas)
-        initInputProcessor(this)
+function initGameCanvasInputProcessor(this::GameCanvasInputProcessor, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
+        jInitBase(:InputProcessor, this)
         initFieldsGameCanvasInputProcessor(this)
         this.allBinaryGameCanvas = allBinaryGameCanvas
         AllBinary.init(this.inputToGameKeyMapping, this.allBinaryGameCanvas)
         nothing
 end
 
-function newGameCanvasInputProcessor(allBinaryGameCanvas)
+function newGameCanvasInputProcessor(allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
+    initializeJavaClass(GameCanvasInputProcessor)
     this = GameCanvasInputProcessor()
     initGameCanvasInputProcessor(this, allBinaryGameCanvas)
     this
@@ -76,7 +83,7 @@ function keyPressedByDevice(this::GameCanvasInputProcessor, keyCode, deviceId)
                 AllBinary.fireEvent(this.downGameKeyEventHandler, gameKeyEvent)
                 AllBinary.fireEvent(AllBinary.getInstanceForDevice(this.downGameKeyEventHandler, deviceId), gameKeyEvent)
             else
-                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), this.gameInputStrings.NO_KEY), keyCode)), this, this.gameInputStrings.ADD_KEY_EVENT)
+                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), this.gameInputStrings.NO_KEY), keyCode)), this, this.gameInputStrings.ADD_KEY_EVENT)
             end
             local keyCodeAsInteger = AllBinary.getAtNoThrow(this.smallIntegerSingletonFactory, keyCode)
             AllBinary.fireEventI(this.downKeyEventHandler, keyCodeAsInteger)
@@ -88,13 +95,13 @@ function keyPressedByDevice(this::GameCanvasInputProcessor, keyCode, deviceId)
 end
 
 
-function keyReleasedByDevice(this::GameCanvasInputProcessor, canvas, keyCode, deviceId)
+function keyReleasedByDevice(this::GameCanvasInputProcessor, canvas::jOverloadType(:Canvas), keyCode, deviceId)
         AllBinary.removeGameKeyEvent(this, canvas, keyCode, deviceId, false)
         nothing
 end
 
 
-function removeGameKeyEvent(this::GameCanvasInputProcessor, canvas, keyCode, deviceId, repeated)
+function removeGameKeyEvent(this::GameCanvasInputProcessor, canvas::jOverloadType(:Canvas), keyCode, deviceId, repeated)
         try
             local gameKey = AllBinary.getInstanceForCanvas(this.inputToGameKeyMapping, canvas, keyCode)
             if gameKey !== this.NONE
@@ -103,7 +110,7 @@ function removeGameKeyEvent(this::GameCanvasInputProcessor, canvas, keyCode, dev
                 AllBinary.fireEvent(this.upGameKeyEventHandler, gameKeyEvent)
                 AllBinary.fireEvent(AllBinary.getInstanceForDevice(this.upGameKeyEventHandler, deviceId), gameKeyEvent)
             else
-                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), this.gameInputStrings.NO_KEY), keyCode)), this, this.gameInputStrings.REMOVE_KEY_EVENT)
+                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), this.gameInputStrings.NO_KEY), keyCode)), this, this.gameInputStrings.REMOVE_KEY_EVENT)
             end
         catch e
             AllBinary.put(this.logUtil, "Key Event Error", this, this.gameInputStrings.REMOVE_KEY_EVENT, e)

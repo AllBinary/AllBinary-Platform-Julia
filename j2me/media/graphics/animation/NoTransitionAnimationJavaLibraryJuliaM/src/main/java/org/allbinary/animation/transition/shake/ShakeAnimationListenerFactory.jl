@@ -36,6 +36,6 @@ end
 
 
 function getInstance(::Type{ShakeAnimationListenerFactory})
-        return newNoShakeAnimationListener()
+        return AllBinary.newNoShakeAnimationListener()
 end
 

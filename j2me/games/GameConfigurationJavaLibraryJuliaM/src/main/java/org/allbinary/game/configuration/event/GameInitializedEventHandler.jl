@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameInitializedEventHandler <: JObject
@@ -25,7 +28,7 @@ const GameInitializedEventHandler_gameKeyEventHandlerSet = Ref(false)
 function staticGet_gameKeyEventHandler(::Type{GameInitializedEventHandler})
     if !GameInitializedEventHandler_gameKeyEventHandlerSet[]
         GameInitializedEventHandler_gameKeyEventHandlerSet[] = true
-        GameInitializedEventHandler_gameKeyEventHandlerValue[] = newGameInitializedEventHandler()
+        GameInitializedEventHandler_gameKeyEventHandlerValue[] = AllBinary.newGameInitializedEventHandler()
     end
     GameInitializedEventHandler_gameKeyEventHandlerValue[]
 end
@@ -40,13 +43,14 @@ end
 
 
 function initGameInitializedEventHandler(this::GameInitializedEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsGameInitializedEventHandler(this)
         nothing
         nothing
 end
 
 function newGameInitializedEventHandler()
+    initializeJavaClass(GameInitializedEventHandler)
     this = GameInitializedEventHandler()
     initGameInitializedEventHandler(this)
     this
@@ -58,7 +62,7 @@ function getInstance(::Type{GameInitializedEventHandler})
 end
 
 
-function process(this::GameInitializedEventHandler, eventObject, eventListenerInterface)
+function process(this::GameInitializedEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local gameInitializedListenerInterface = ((eventListenerInterface))
         AllBinary.onGameInitialized(gameInitializedListenerInterface, (eventObject))
         nothing

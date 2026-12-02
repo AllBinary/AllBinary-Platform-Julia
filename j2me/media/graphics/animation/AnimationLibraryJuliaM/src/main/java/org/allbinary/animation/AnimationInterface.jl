@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.paint.LocationPaintableInterface
+# java-interfaces AnimationInterface LocationPaintableInterface
 
 # Java interface AnimationInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type AnimationInterface <: JObject end

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image
+# java-import javax.microedition.khronos.opengles.GL
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
 
 mutable struct PreResourceImageUtil <: JObject
     PreResourceImageUtil() = new()
@@ -24,7 +27,7 @@ const PreResourceImageUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{PreResourceImageUtil})
     if !PreResourceImageUtil_instanceSet[]
         PreResourceImageUtil_instanceSet[] = true
-        PreResourceImageUtil_instanceValue[] = newPreResourceImageUtil()
+        PreResourceImageUtil_instanceValue[] = AllBinary.newPreResourceImageUtil()
     end
     PreResourceImageUtil_instanceValue[]
 end
@@ -53,18 +56,18 @@ function getInstance(::Type{PreResourceImageUtil})
 end
 
 
-function encapsulate(this::PreResourceImageUtil, image)
+function encapsulate(this::PreResourceImageUtil, image::jOverloadType(:Image))
         return image
 end
 
 
-function updateGL(this::PreResourceImageUtil, gl, image)
+function updateGL(this::PreResourceImageUtil, gl::jOverloadType(:GL), image::jOverloadType(:Image))
         nothing
         nothing
 end
 
 
-function update(this::PreResourceImageUtil, graphics, image)
+function update(this::PreResourceImageUtil, graphics::jOverloadType(:Graphics), image::jOverloadType(:Image))
         nothing
         nothing
 end

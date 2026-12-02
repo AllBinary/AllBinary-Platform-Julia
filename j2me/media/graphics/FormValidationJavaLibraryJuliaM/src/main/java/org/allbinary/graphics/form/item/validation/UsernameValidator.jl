@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item.validation
+# java-import org.allbinary.graphics.form.item.ABTextFieldItem
 
 # extends TextFieldItemValidator: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct UsernameValidator <: JObject
@@ -26,12 +27,13 @@ function initFieldsUsernameValidator(this::UsernameValidator)
 end
 
 
-function initUsernameValidator(this::UsernameValidator, textFieldItem, min, max, allowOnEmpty)
-        initTextFieldItemValidator(this, textFieldItem, min, max, allowOnEmpty)
+function initUsernameValidator(this::UsernameValidator, textFieldItem::jOverloadType(:ABTextFieldItem), min, max, allowOnEmpty)
+        jInitBase(:TextFieldItemValidator, this, textFieldItem, min, max, allowOnEmpty)
         nothing
 end
 
-function newUsernameValidator(textFieldItem, min, max, allowOnEmpty)
+function newUsernameValidator(textFieldItem::jOverloadType(:ABTextFieldItem), min, max, allowOnEmpty)
+    initializeJavaClass(UsernameValidator)
     this = UsernameValidator()
     initUsernameValidator(this, textFieldItem, min, max, allowOnEmpty)
     this

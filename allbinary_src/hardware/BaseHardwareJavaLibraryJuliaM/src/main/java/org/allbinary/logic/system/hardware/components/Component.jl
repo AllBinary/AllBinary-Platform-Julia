@@ -17,12 +17,11 @@
 
 mutable struct Component <: JObject
     name::Any
-    Component() = new()
+    Component() = new(nothing)
 end
 
 
 function initFieldsComponent(this::Component)
-    this.name = nothing
     
     nothing
 end
@@ -35,6 +34,7 @@ function initComponent(this::Component, componentName)
 end
 
 function newComponent(componentName)
+    initializeJavaClass(Component)
     this = Component()
     initComponent(this, componentName)
     this

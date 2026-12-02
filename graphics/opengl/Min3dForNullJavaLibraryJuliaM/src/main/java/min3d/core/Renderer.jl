@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package min3d.core
+# java-import javax.microedition.khronos.egl.EGLConfig
+# java-import javax.microedition.khronos.opengles.GL10
 
 # Java interface Renderer: Julia dispatches on the class so an interface is an abstract type
 abstract type Renderer <: JObject end

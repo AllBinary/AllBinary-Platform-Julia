@@ -14,37 +14,41 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.physics.movement
+# java-import org.allbinary.game.layer.AllBinaryGameLayer
+# java-import org.allbinary.game.physics.acceleration.GravityUtil
+# java-import org.allbinary.game.physics.velocity.VelocityProperties
+# java-import org.allbinary.logic.math.BasicDecimal
 
 # extends BasicConstantVelocityMovement: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SimpleGravityVelocityMovement <: JObject
     gravityUtil::Any
-    SimpleGravityVelocityMovement() = new()
+    SimpleGravityVelocityMovement() = new(nothing)
 end
 
 
 function initFieldsSimpleGravityVelocityMovement(this::SimpleGravityVelocityMovement)
-    this.gravityUtil = nothing
     this.gravityUtil = AllBinary.getInstance(GravityUtil)
     nothing
 end
 
 
-function initSimpleGravityVelocityMovement(this::SimpleGravityVelocityMovement, speedBasicDecimal)
-        initBasicConstantVelocityMovement(this, speedBasicDecimal, newVelocityProperties(((AllBinary.getUnscaled(speedBasicDecimal)) % Int32), ((AllBinary.getUnscaled(speedBasicDecimal)) % Int32)))
+function initSimpleGravityVelocityMovement(this::SimpleGravityVelocityMovement, speedBasicDecimal::jOverloadType(:BasicDecimal))
+        jInitBase(:BasicConstantVelocityMovement, this, speedBasicDecimal, AllBinary.newVelocityProperties(jNarrow(Int32, AllBinary.getUnscaled(speedBasicDecimal)), jNarrow(Int32, AllBinary.getUnscaled(speedBasicDecimal))))
         initFieldsSimpleGravityVelocityMovement(this)
         nothing
 end
 
-function newSimpleGravityVelocityMovement(speedBasicDecimal)
+function newSimpleGravityVelocityMovement(speedBasicDecimal::jOverloadType(:BasicDecimal))
+    initializeJavaClass(SimpleGravityVelocityMovement)
     this = SimpleGravityVelocityMovement()
     initSimpleGravityVelocityMovement(this, speedBasicDecimal)
     this
 end
 
 
-function process(this::SimpleGravityVelocityMovement, layer)
+function process(this::SimpleGravityVelocityMovement, layer::jOverloadType(:AllBinaryGameLayer))
         AllBinary.process(this.gravityUtil, AllBinary.getVelocityProperties(this), this.gravityUtil.GAME_GRAVITY_VELOCITY)
-        AllBinary.process(this, layer)
+        jSuperInvoke(AllBinary.process, BasicConstantVelocityMovement, this, layer)
         nothing
 end
 

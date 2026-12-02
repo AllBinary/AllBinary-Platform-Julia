@@ -19,13 +19,11 @@
 mutable struct IndexedAnimationBehaviorFactory <: JObject
     frameDelayTime::Int64
     loopTotal::Int32
-    IndexedAnimationBehaviorFactory() = new()
+    IndexedAnimationBehaviorFactory() = new(Int64(0), Int32(0))
 end
 
 
 function initFieldsIndexedAnimationBehaviorFactory(this::IndexedAnimationBehaviorFactory)
-    this.frameDelayTime = Int64(0)
-    this.loopTotal = Int32(0)
     
     
     nothing
@@ -33,7 +31,7 @@ end
 
 
 function initIndexedAnimationBehaviorFactory(this::IndexedAnimationBehaviorFactory, loopTotal, frameDelayTime)
-        initAnimationBehaviorFactory(this)
+        jInitBase(:AnimationBehaviorFactory, this)
         initFieldsIndexedAnimationBehaviorFactory(this)
         this.loopTotal = loopTotal
         this.frameDelayTime = frameDelayTime
@@ -41,6 +39,7 @@ function initIndexedAnimationBehaviorFactory(this::IndexedAnimationBehaviorFacto
 end
 
 function newIndexedAnimationBehaviorFactory(loopTotal, frameDelayTime)
+    initializeJavaClass(IndexedAnimationBehaviorFactory)
     this = IndexedAnimationBehaviorFactory()
     initIndexedAnimationBehaviorFactory(this, loopTotal, frameDelayTime)
     this
@@ -48,6 +47,6 @@ end
 
 
 function getOrCreateInstance(this::IndexedAnimationBehaviorFactory)
-        return newIndexedAnimationBehavior(this.loopTotal, this.frameDelayTime)
+        return AllBinary.newIndexedAnimationBehavior(this.loopTotal, this.frameDelayTime)
 end
 

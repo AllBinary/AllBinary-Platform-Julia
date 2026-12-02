@@ -14,6 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.destroy
+# java-import org.allbinary.game.combat.destroy.event.DestroyEventCircularStaticPool
+# java-import org.allbinary.game.combat.destroy.event.DestroyedEvent
+# java-import org.allbinary.game.combat.destroy.event.DestroyedEventHandler
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.BasicLayerProcessor
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
 
 # extends BasicLayerProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DestroyedLayerProcessor <: JObject
@@ -40,13 +50,14 @@ end
 
 
 function initDestroyedLayerProcessor(this::DestroyedLayerProcessor)
-        initBasicLayerProcessor(this)
+        jInitBase(:BasicLayerProcessor, this)
         initFieldsDestroyedLayerProcessor(this)
         nothing
         nothing
 end
 
 function newDestroyedLayerProcessor()
+    initializeJavaClass(DestroyedLayerProcessor)
     this = DestroyedLayerProcessor()
     initDestroyedLayerProcessor(this)
     this
@@ -54,7 +65,7 @@ end
 
 
 function init(::Type{DestroyedLayerProcessor})
-        staticSet_DESTROYED_LAYER_PROCESSOR(DestroyedLayerProcessor, newDestroyedLayerProcessor())
+        staticSet_DESTROYED_LAYER_PROCESSOR(DestroyedLayerProcessor, AllBinary.newDestroyedLayerProcessor())
         nothing
 end
 
@@ -64,7 +75,7 @@ function getInstance(::Type{DestroyedLayerProcessor})
 end
 
 
-function process(this::DestroyedLayerProcessor, allBinaryLayerManager)
+function process(this::DestroyedLayerProcessor, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         local list = AllBinary.getList(this)
         local size::Int32 = AllBinary.size(list)
         local destroyedEventHandler = AllBinary.getInstance(DestroyedEventHandler)
@@ -72,7 +83,7 @@ function process(this::DestroyedLayerProcessor, allBinaryLayerManager)
         local destroyedEvent = nothing
         local layerInterface = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             local layerInterfaceCanBeNull = list.objectArray[index + 1]

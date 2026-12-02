@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.special
+# java-import org.allbinary.game.collision.CollidableInterfaceCompositeInterface
+# java-import org.allbinary.game.collision.CollisionType
+# java-import org.allbinary.game.collision.CollisionTypeFactory
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerInterface
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
 
 # extends CollidableDestroyableDamageableBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CollidableCharacterNoDamageBehavior <: JObject
@@ -27,18 +33,19 @@ end
 
 
 function initCollidableCharacterNoDamageBehavior(this::CollidableCharacterNoDamageBehavior, collidable)
-        initCollidableDestroyableDamageableBehavior(this, collidable)
+        jInitBase(:CollidableDestroyableDamageableBehavior, this, collidable)
         nothing
 end
 
 function newCollidableCharacterNoDamageBehavior(collidable)
+    initializeJavaClass(CollidableCharacterNoDamageBehavior)
     this = CollidableCharacterNoDamageBehavior()
     initCollidableCharacterNoDamageBehavior(this, collidable)
     this
 end
 
 
-function collide(this::CollidableCharacterNoDamageBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function collide(this::CollidableCharacterNoDamageBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableCompositeLayer))
         local collisionTypeFactory = AllBinary.getInstance(CollisionTypeFactory)
         local collisionType = AllBinary.getCollisionTypeWith(AllBinary.getCollidableInferface(collidableInterfaceCompositeInterface), ownerLayer)
         if collisionType === collisionTypeFactory.PICKUP
@@ -51,7 +58,7 @@ function collide(this::CollidableCharacterNoDamageBehavior, ownerLayer, collidab
 end
 
 
-function collideInterface(this::CollidableCharacterNoDamageBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function collideInterface(this::CollidableCharacterNoDamageBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableInterfaceCompositeInterface))
         AllBinary.log(ForcedLogUtil, this.commonStrings.NOT_IMPLEMENTED, this)
         nothing
 end

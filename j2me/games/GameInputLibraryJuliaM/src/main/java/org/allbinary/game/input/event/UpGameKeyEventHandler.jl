@@ -14,11 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.event
+# java-import org.allbinary.game.input.LocalPlayerInputIdFactory
+# java-import org.allbinary.logic.util.event.EventListenerInterface
 
 # extends UpGameKeyEventHandlerBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct UpGameKeyEventHandler <: JObject
     playerInputIdFactory::Any
-    UpGameKeyEventHandler() = new()
+    UpGameKeyEventHandler() = new(nothing)
 end
 
 const UpGameKeyEventHandler_instanceValue = Ref{Any}(nothing)
@@ -26,7 +28,7 @@ const UpGameKeyEventHandler_instanceSet = Ref(false)
 function staticGet_instance(::Type{UpGameKeyEventHandler})
     if !UpGameKeyEventHandler_instanceSet[]
         UpGameKeyEventHandler_instanceSet[] = true
-        UpGameKeyEventHandler_instanceValue[] = newUpGameKeyEventHandler()
+        UpGameKeyEventHandler_instanceValue[] = AllBinary.newUpGameKeyEventHandler()
     end
     UpGameKeyEventHandler_instanceValue[]
 end
@@ -39,7 +41,7 @@ const UpGameKeyEventHandler_instanceArraySet = Ref(false)
 function staticGet_instanceArray(::Type{UpGameKeyEventHandler})
     if !UpGameKeyEventHandler_instanceArraySet[]
         UpGameKeyEventHandler_instanceArraySet[] = true
-        UpGameKeyEventHandler_instanceArrayValue[] = Any[newUpGameKeyEventHandlerBase(), newUpGameKeyEventHandlerBase(), newUpGameKeyEventHandlerBase(), newUpGameKeyEventHandlerBase(), newUpGameKeyEventHandlerBase(), newUpGameKeyEventHandlerBase()]
+        UpGameKeyEventHandler_instanceArrayValue[] = Any[AllBinary.newUpGameKeyEventHandlerBase(), AllBinary.newUpGameKeyEventHandlerBase(), AllBinary.newUpGameKeyEventHandlerBase(), AllBinary.newUpGameKeyEventHandlerBase(), AllBinary.newUpGameKeyEventHandlerBase(), AllBinary.newUpGameKeyEventHandlerBase()]
     end
     UpGameKeyEventHandler_instanceArrayValue[]
 end
@@ -49,7 +51,6 @@ function staticSet_instanceArray(::Type{UpGameKeyEventHandler}, value)
 end
 
 function initFieldsUpGameKeyEventHandler(this::UpGameKeyEventHandler)
-    this.playerInputIdFactory = nothing
     this.playerInputIdFactory = AllBinary.getInstance(LocalPlayerInputIdFactory)
     nothing
 end
@@ -72,13 +73,14 @@ end
 
 
 function initUpGameKeyEventHandler(this::UpGameKeyEventHandler)
-        initUpGameKeyEventHandlerBase(this)
+        jInitBase(:UpGameKeyEventHandlerBase, this)
         initFieldsUpGameKeyEventHandler(this)
         nothing
         nothing
 end
 
 function newUpGameKeyEventHandler()
+    initializeJavaClass(UpGameKeyEventHandler)
     this = UpGameKeyEventHandler()
     initUpGameKeyEventHandler(this)
     this
@@ -86,10 +88,10 @@ end
 
 
 function removeAllListeners(this::UpGameKeyEventHandler)
-        AllBinary.removeAllListeners(this)
+        jSuperInvoke(AllBinary.removeAllListeners, UpGameKeyEventHandlerBase, this)
         let
-            local index::Int32 = jArrayLength(staticGet_instanceArray(UpGameKeyEventHandler)) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(staticGet_instanceArray(UpGameKeyEventHandler)) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             AllBinary.removeAllListeners(staticGet_instanceArray(UpGameKeyEventHandler)[index + 1])
             finally
@@ -101,11 +103,11 @@ function removeAllListeners(this::UpGameKeyEventHandler)
 end
 
 
-function removeListenerSingleThreaded(this::UpGameKeyEventHandler, eventListenerInterface)
-        AllBinary.removeListenerSingleThreaded(this, eventListenerInterface)
+function removeListenerSingleThreaded(this::UpGameKeyEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
+        jSuperInvoke(AllBinary.removeListenerSingleThreaded, UpGameKeyEventHandlerBase, this, eventListenerInterface)
         let
-            local index::Int32 = jArrayLength(staticGet_instanceArray(UpGameKeyEventHandler)) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(staticGet_instanceArray(UpGameKeyEventHandler)) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             AllBinary.removeListenerSingleThreaded(staticGet_instanceArray(UpGameKeyEventHandler)[index + 1], eventListenerInterface)
             finally
@@ -117,11 +119,11 @@ function removeListenerSingleThreaded(this::UpGameKeyEventHandler, eventListener
 end
 
 
-function removeListener(this::UpGameKeyEventHandler, eventListenerInterface)
-        AllBinary.removeListener(this, eventListenerInterface)
+function removeListener(this::UpGameKeyEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
+        jSuperInvoke(AllBinary.removeListener, UpGameKeyEventHandlerBase, this, eventListenerInterface)
         let
-            local index::Int32 = jArrayLength(staticGet_instanceArray(UpGameKeyEventHandler)) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(staticGet_instanceArray(UpGameKeyEventHandler)) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             AllBinary.removeListener(staticGet_instanceArray(UpGameKeyEventHandler)[index + 1], eventListenerInterface)
             finally

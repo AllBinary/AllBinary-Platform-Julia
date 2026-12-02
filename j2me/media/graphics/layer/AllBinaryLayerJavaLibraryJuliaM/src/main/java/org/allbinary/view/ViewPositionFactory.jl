@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.view
+# java-interfaces ViewPositionFactory ViewPositionFactoryInterface
 
 mutable struct ViewPositionFactory <: JObject
     ViewPositionFactory() = new()

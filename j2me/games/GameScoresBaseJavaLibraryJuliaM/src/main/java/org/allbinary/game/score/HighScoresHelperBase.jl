@@ -14,17 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces HighScoresHelperBase HighScoresHelperBaseInterface
 
 mutable struct HighScoresHelperBase <: JObject
     logUtil::Any
     highScoresArrayP::Any
-    HighScoresHelperBase() = new()
+    HighScoresHelperBase() = new(nothing, nothing)
 end
 
 
 function initFieldsHighScoresHelperBase(this::HighScoresHelperBase)
-    this.logUtil = nothing
-    this.highScoresArrayP = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.highScoresArrayP = AllBinary.getInstance(LastFetchHighScoresFactory).highScoresArray
     nothing
@@ -44,7 +46,7 @@ end
 function setHighScoresArray(this::HighScoresHelperBase, highScoresArrayP)
         if highScoresArrayP !== nothing
             commonStrings = AllBinary.getInstance(CommonStrings)
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), commonStrings.START), jArrayLength(highScoresArrayP))), this, "setHighScoresArray")
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), commonStrings.START), jArrayLength(highScoresArrayP))), this, "setHighScoresArray")
         else
             local commonStrings = AllBinary.getInstance(CommonStrings)
             AllBinary.putF(this.logUtil, commonStrings.START, this, "setHighScoresArray")
@@ -64,7 +66,7 @@ function isAnyHighScores(this::HighScoresHelperBase)
 end
 
 
-function setSelectedHighScores(this::HighScoresHelperBase, selectedHighScores)
+function setSelectedHighScores(this::HighScoresHelperBase, selectedHighScores::jOverloadType(:HighScores))
         nothing
         nothing
 end

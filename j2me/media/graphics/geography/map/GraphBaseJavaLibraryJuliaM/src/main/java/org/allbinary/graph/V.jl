@@ -22,6 +22,6 @@ end
 
 
 function getId(this::V)
-        return Int32(0)
+        return (0 % Int32)
 end
 

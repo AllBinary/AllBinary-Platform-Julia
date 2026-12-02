@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct CountedPickedUpLayerInterfaceFactoryPool <: JObject
     list::Any
-    CountedPickedUpLayerInterfaceFactoryPool() = new()
+    CountedPickedUpLayerInterfaceFactoryPool() = new(nothing)
 end
 
 const CountedPickedUpLayerInterfaceFactoryPool_SINGLETONValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const CountedPickedUpLayerInterfaceFactoryPool_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{CountedPickedUpLayerInterfaceFactoryPool})
     if !CountedPickedUpLayerInterfaceFactoryPool_SINGLETONSet[]
         CountedPickedUpLayerInterfaceFactoryPool_SINGLETONSet[] = true
-        CountedPickedUpLayerInterfaceFactoryPool_SINGLETONValue[] = newCountedPickedUpLayerInterfaceFactoryPool()
+        CountedPickedUpLayerInterfaceFactoryPool_SINGLETONValue[] = AllBinary.newCountedPickedUpLayerInterfaceFactoryPool()
     end
     CountedPickedUpLayerInterfaceFactoryPool_SINGLETONValue[]
 end
@@ -35,7 +37,6 @@ function staticSet_SINGLETON(::Type{CountedPickedUpLayerInterfaceFactoryPool}, v
 end
 
 function initFieldsCountedPickedUpLayerInterfaceFactoryPool(this::CountedPickedUpLayerInterfaceFactoryPool)
-    this.list = nothing
     
     nothing
 end
@@ -43,11 +44,12 @@ end
 
 function initCountedPickedUpLayerInterfaceFactoryPool(this::CountedPickedUpLayerInterfaceFactoryPool)
         initFieldsCountedPickedUpLayerInterfaceFactoryPool(this)
-        this.list = newBasicArrayListD()
+        this.list = AllBinary.newBasicArrayListD()
         nothing
 end
 
 function newCountedPickedUpLayerInterfaceFactoryPool()
+    initializeJavaClass(CountedPickedUpLayerInterfaceFactoryPool)
     this = CountedPickedUpLayerInterfaceFactoryPool()
     initCountedPickedUpLayerInterfaceFactoryPool(this)
     this
@@ -65,7 +67,7 @@ end
 
 
 function init(::Type{CountedPickedUpLayerInterfaceFactoryPool})
-        staticSet_SINGLETON(CountedPickedUpLayerInterfaceFactoryPool, newCountedPickedUpLayerInterfaceFactoryPool())
+        staticSet_SINGLETON(CountedPickedUpLayerInterfaceFactoryPool, AllBinary.newCountedPickedUpLayerInterfaceFactoryPool())
         nothing
 end
 

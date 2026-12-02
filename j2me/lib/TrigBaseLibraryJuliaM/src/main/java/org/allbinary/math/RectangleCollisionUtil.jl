@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.math
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
 
 mutable struct RectangleCollisionUtil <: JObject
     RectangleCollisionUtil() = new()
@@ -24,7 +27,7 @@ const RectangleCollisionUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{RectangleCollisionUtil})
     if !RectangleCollisionUtil_instanceSet[]
         RectangleCollisionUtil_instanceSet[] = true
-        RectangleCollisionUtil_instanceValue[] = newRectangleCollisionUtil()
+        RectangleCollisionUtil_instanceValue[] = AllBinary.newRectangleCollisionUtil()
     end
     RectangleCollisionUtil_instanceValue[]
 end
@@ -50,6 +53,7 @@ function initRectangleCollisionUtil(this::RectangleCollisionUtil)
 end
 
 function newRectangleCollisionUtil()
+    initializeJavaClass(RectangleCollisionUtil)
     this = RectangleCollisionUtil()
     initRectangleCollisionUtil(this)
     this

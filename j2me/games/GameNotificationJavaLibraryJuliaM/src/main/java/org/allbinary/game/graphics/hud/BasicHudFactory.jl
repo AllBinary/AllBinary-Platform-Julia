@@ -26,7 +26,7 @@ mutable struct BasicHudFactory <: JObject
     BOTTOMCENTER::Int32
     TOPCENTER::Int32
     ABSOLUTE::Int32
-    BasicHudFactory() = new()
+    BasicHudFactory() = new(nothing, Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), Int32(0))
 end
 
 const BasicHudFactory_instanceValue = Ref{Any}(nothing)
@@ -34,7 +34,7 @@ const BasicHudFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{BasicHudFactory})
     if !BasicHudFactory_instanceSet[]
         BasicHudFactory_instanceSet[] = true
-        BasicHudFactory_instanceValue[] = newBasicHudFactory()
+        BasicHudFactory_instanceValue[] = AllBinary.newBasicHudFactory()
     end
     BasicHudFactory_instanceValue[]
 end
@@ -44,26 +44,16 @@ function staticSet_instance(::Type{BasicHudFactory}, value)
 end
 
 function initFieldsBasicHudFactory(this::BasicHudFactory)
-    this.DIRECTION_EXCEPTION = nothing
-    this.VERTICAL = Int32(0)
-    this.HORIZONTAL = Int32(0)
-    this.BOTTOMLEFT = Int32(0)
-    this.BOTTOMRIGHT = Int32(0)
-    this.TOPLEFT = Int32(0)
-    this.TOPRIGHT = Int32(0)
-    this.BOTTOMCENTER = Int32(0)
-    this.TOPCENTER = Int32(0)
-    this.ABSOLUTE = Int32(0)
     this.DIRECTION_EXCEPTION = "Only Horizontal Direction is Allowed Currently"
-    this.VERTICAL = Int32(0)
-    this.HORIZONTAL = Int32(1)
-    this.BOTTOMLEFT = Int32(0)
-    this.BOTTOMRIGHT = Int32(1)
-    this.TOPLEFT = Int32(2)
-    this.TOPRIGHT = Int32(3)
-    this.BOTTOMCENTER = Int32(4)
-    this.TOPCENTER = Int32(5)
-    this.ABSOLUTE = Int32(6)
+    this.VERTICAL = (0 % Int32)
+    this.HORIZONTAL = (1 % Int32)
+    this.BOTTOMLEFT = (0 % Int32)
+    this.BOTTOMRIGHT = (1 % Int32)
+    this.TOPLEFT = (2 % Int32)
+    this.TOPRIGHT = (3 % Int32)
+    this.BOTTOMCENTER = (4 % Int32)
+    this.TOPCENTER = (5 % Int32)
+    this.ABSOLUTE = (6 % Int32)
     nothing
 end
 
@@ -80,6 +70,7 @@ function initBasicHudFactory(this::BasicHudFactory)
 end
 
 function newBasicHudFactory()
+    initializeJavaClass(BasicHudFactory)
     this = BasicHudFactory()
     initBasicHudFactory(this)
     this

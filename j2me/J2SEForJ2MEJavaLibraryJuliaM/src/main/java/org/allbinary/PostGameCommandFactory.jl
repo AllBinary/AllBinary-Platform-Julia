@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.game.configuration.feature.MultiPlayerGameFeatureFactory
 
 mutable struct PostGameCommandFactory <: JObject
     PostGameCommandFactory() = new()
@@ -24,7 +26,7 @@ const PostGameCommandFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{PostGameCommandFactory})
     if !PostGameCommandFactory_instanceSet[]
         PostGameCommandFactory_instanceSet[] = true
-        PostGameCommandFactory_instanceValue[] = newPostGameCommandFactory()
+        PostGameCommandFactory_instanceValue[] = AllBinary.newPostGameCommandFactory()
     end
     PostGameCommandFactory_instanceValue[]
 end
@@ -53,7 +55,7 @@ function getInstance(::Type{PostGameCommandFactory})
 end
 
 
-function addCommands(this::PostGameCommandFactory, canvas)
+function addCommands(this::PostGameCommandFactory, canvas::jOverloadType(:Canvas))
         AllBinary.addCommands(AllBinary.getInstance(MultiPlayerGameFeatureFactory), canvas)
         nothing
 end

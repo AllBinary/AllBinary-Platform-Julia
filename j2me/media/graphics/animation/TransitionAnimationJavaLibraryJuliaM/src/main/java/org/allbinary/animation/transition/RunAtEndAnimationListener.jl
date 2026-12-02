@@ -14,27 +14,28 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.transition
+# java-interfaces RunAtEndAnimationListener AnimationListenerInterface
 
 mutable struct RunAtEndAnimationListener <: JObject
     runnable::Any
-    RunAtEndAnimationListener() = new()
+    RunAtEndAnimationListener() = new(nothing)
 end
 
 
 function initFieldsRunAtEndAnimationListener(this::RunAtEndAnimationListener)
-    this.runnable = nothing
     
     nothing
 end
 
 
-function initRunAtEndAnimationListener(this::RunAtEndAnimationListener, runnable)
+function initRunAtEndAnimationListener(this::RunAtEndAnimationListener, runnable::jOverloadType(:Runnable))
         initFieldsRunAtEndAnimationListener(this)
         this.runnable = runnable
         nothing
 end
 
-function newRunAtEndAnimationListener(runnable)
+function newRunAtEndAnimationListener(runnable::jOverloadType(:Runnable))
+    initializeJavaClass(RunAtEndAnimationListener)
     this = RunAtEndAnimationListener()
     initRunAtEndAnimationListener(this, runnable)
     this

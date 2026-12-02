@@ -32,6 +32,7 @@ function initStringValidationJSEUtil(this::StringValidationJSEUtil)
 end
 
 function newStringValidationJSEUtil()
+    initializeJavaClass(StringValidationJSEUtil)
     this = StringValidationJSEUtil()
     initStringValidationJSEUtil(this)
     this
@@ -41,7 +42,7 @@ end
 function isBlank(::Type{StringValidationJSEUtil}, string)
         local len::Int32 = jLength(string)
         let
-            local i::Int32 = Int32(0)
+            local i::Int32 = (0 % Int32)
             while i < len
             try
             local c::UInt16 = jCharAt(string, i)

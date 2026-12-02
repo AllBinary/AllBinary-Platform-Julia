@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.health
+# java-import org.allbinary.game.health.HealthInterface
+# java-import org.allbinary.game.health.HealthInterfaceCompositeInterface
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerCircularPool
+# java-import org.allbinary.layer.AllBinaryLayerFactoryInterface
 
 # extends AllBinaryLayerCircularPool: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HealLayerCircularStaticPool <: JObject
@@ -26,21 +31,22 @@ function initFieldsHealLayerCircularStaticPool(this::HealLayerCircularStaticPool
 end
 
 
-function initHealLayerCircularStaticPool(this::HealLayerCircularStaticPool, allbinaryLayerFactoryInterface, total)
-        initAllBinaryLayerCircularPool(this)
+function initHealLayerCircularStaticPool(this::HealLayerCircularStaticPool, allbinaryLayerFactoryInterface::jOverloadType(:AllBinaryLayerFactoryInterface), total)
+        jInitBase(:AllBinaryLayerCircularPool, this)
         initFieldsHealLayerCircularStaticPool(this)
-        AllBinary.initAllBinaryLayerCircularPool(this, allbinaryLayerFactoryInterface, total)
+        jSuperInvoke(AllBinary.initAllBinaryLayerCircularPool, AllBinaryLayerCircularPool, this, allbinaryLayerFactoryInterface, total)
         nothing
 end
 
-function newHealLayerCircularStaticPool(allbinaryLayerFactoryInterface, total)
+function newHealLayerCircularStaticPool(allbinaryLayerFactoryInterface::jOverloadType(:AllBinaryLayerFactoryInterface), total)
+    initializeJavaClass(HealLayerCircularStaticPool)
     this = HealLayerCircularStaticPool()
     initHealLayerCircularStaticPool(this, allbinaryLayerFactoryInterface, total)
     this
 end
 
 
-function visit(this::HealLayerCircularStaticPool, sourceLayerInterface)
+function visit(this::HealLayerCircularStaticPool, sourceLayerInterface::jOverloadType(:AllBinaryLayer))
         local healLayer = (AllBinary.getNextInstance(this))
         local healthInterfaceCompositeInterface = (sourceLayerInterface)
         local healthInterface = AllBinary.getHealthInterface(healthInterfaceCompositeInterface)

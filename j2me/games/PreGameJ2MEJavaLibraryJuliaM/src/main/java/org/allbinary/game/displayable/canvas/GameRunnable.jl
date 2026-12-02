@@ -14,22 +14,21 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-interfaces GameRunnable Runnable
 
 mutable struct GameRunnable <: JObject
     WAIT::Int32
     FAST::Int32
     waitInMillis::Int64
-    GameRunnable() = new()
+    GameRunnable() = new(Int32(0), Int32(0), Int64(0))
 end
 
 
 function initFieldsGameRunnable(this::GameRunnable)
-    this.WAIT = Int32(0)
-    this.FAST = Int32(0)
-    this.waitInMillis = Int64(0)
-    this.WAIT = Int32(240)
-    this.FAST = Int32(60)
-    this.waitInMillis = ((this.WAIT) % Int64)
+    this.WAIT = (240 % Int32)
+    this.FAST = (60 % Int32)
+    this.waitInMillis = jNarrow(Int64, this.WAIT)
     nothing
 end
 
@@ -41,6 +40,7 @@ function initGameRunnable(this::GameRunnable)
 end
 
 function newGameRunnable()
+    initializeJavaClass(GameRunnable)
     this = GameRunnable()
     initGameRunnable(this)
     this

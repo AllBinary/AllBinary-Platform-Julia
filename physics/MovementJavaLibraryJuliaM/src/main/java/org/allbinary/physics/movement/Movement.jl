@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.physics.movement
+# java-import org.allbinary.game.layer.AllBinaryGameLayer
+# java-import org.allbinary.logic.math.BasicDecimal
+# java-interfaces Movement MovementInterface
 
 mutable struct Movement <: JObject
     Movement() = new()
@@ -32,19 +35,20 @@ function initMovement(this::Movement)
 end
 
 function newMovement()
+    initializeJavaClass(Movement)
     this = Movement()
     initMovement(this)
     this
 end
 
 
-function init(this::Movement, speedBasicDecimal, angle, otherAngle)
+function init(this::Movement, speedBasicDecimal::jOverloadType(:BasicDecimal), angle, otherAngle)
         nothing
         nothing
 end
 
 
-function process(this::Movement, layer)
+function process(this::Movement, layer::jOverloadType(:AllBinaryGameLayer))
         nothing
         nothing
 end

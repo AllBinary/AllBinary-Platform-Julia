@@ -17,12 +17,11 @@
 
 mutable struct GameType <: JObject
     name::Any
-    GameType() = new()
+    GameType() = new(nothing)
 end
 
 
 function initFieldsGameType(this::GameType)
-    this.name = nothing
     
     nothing
 end
@@ -35,6 +34,7 @@ function initGameType(this::GameType, name)
 end
 
 function newGameType(name)
+    initializeJavaClass(GameType)
     this = GameType()
     initGameType(this, name)
     this

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.game.Sprite
 
 # Java interface SpriteFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type SpriteFactoryInterface <: JObject end

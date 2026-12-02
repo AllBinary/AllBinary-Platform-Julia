@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
+# java-import java.io.File
+# java-import org.allbinary.logic.communication.log.PreLogUtil
 
 mutable struct FileWrapperUtil <: JObject
     FileWrapperUtil() = new()
@@ -39,10 +41,10 @@ function wrapFiles(::Type{FileWrapperUtil}, files)
         try
             local abFileArray = jNewArray(Any, jArrayLength(files), nothing)
             let
-                local index::Int32 = jArrayLength(files) - Int32(1)
-                while index >= Int32(0)
+                local index::Int32 = jArrayLength(files) - (1 % Int32)
+                while index >= (0 % Int32)
                 try
-                abFileArray[index + 1] = newAbFile((files[index + 1]))
+                abFileArray[index + 1] = AllBinary.newAbFile((files[index + 1]))
                 finally
                     index -= Int32(1)
                 end
@@ -51,14 +53,14 @@ function wrapFiles(::Type{FileWrapperUtil}, files)
             return abFileArray
         catch e
             AllBinary.putSE(PreLogUtil, "Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", e)
-            return jNewArray(Any, Int32(0), nothing)
+            return jNewArray(Any, (0 % Int32), nothing)
         end
 end
 
 
-function wrapFile(::Type{FileWrapperUtil}, file)
+function wrapFile(::Type{FileWrapperUtil}, file::jOverloadType(:File))
         try
-            return newAbFile(file)
+            return AllBinary.newAbFile(file)
         catch e
             AllBinary.putSE(PreLogUtil, "Exception Wrapping File", "FileWrapperUtil", "wrapFile", e)
             return staticGet_NULL_FILE(AbFile)

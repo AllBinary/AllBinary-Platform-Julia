@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory
+# java-import org.allbinary.graphics.CellPosition
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.Rectangle
 
 # extends TouchButton: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct FullTouchButton <: JObject
@@ -26,17 +32,18 @@ function initFieldsFullTouchButton(this::FullTouchButton)
 end
 
 
-function createButton(::Type{FullTouchButton}, touchButtonInput, touchButtonResource, rawRectangle, cellPosition, xBorder, yBorder)
-        return newFullTouchButton(touchButtonInput, AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), touchButtonResource.RESOURCE), Int32(0)), AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), touchButtonResource.HINT), Int32(0)), rawRectangle, cellPosition, xBorder, yBorder)
+function createButton(::Type{FullTouchButton}, touchButtonInput::jOverloadType(:TouchButtonInput), touchButtonResource::jOverloadType(:TouchButtonResource), rawRectangle::jOverloadType(:Rectangle), cellPosition::jOverloadType(:CellPosition), xBorder, yBorder)
+        return AllBinary.newFullTouchButton(touchButtonInput, AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), touchButtonResource.RESOURCE), (0 % Int32)), AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), touchButtonResource.HINT), (0 % Int32)), rawRectangle, cellPosition, xBorder, yBorder)
 end
 
 
-function initFullTouchButton(this::FullTouchButton, touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder)
-        initTouchButton(this, touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder)
+function initFullTouchButton(this::FullTouchButton, touchButtonInput::jOverloadType(:TouchButtonInput), animationInterface::jOverloadType(:Animation), hintAnimationInterface::jOverloadType(:Animation), rawRectangle::jOverloadType(:Rectangle), cellPosition::jOverloadType(:CellPosition), xBorder, yBorder)
+        jInitBase(:TouchButton, this, touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder)
         nothing
 end
 
-function newFullTouchButton(touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder)
+function newFullTouchButton(touchButtonInput::jOverloadType(:TouchButtonInput), animationInterface::jOverloadType(:Animation), hintAnimationInterface::jOverloadType(:Animation), rawRectangle::jOverloadType(:Rectangle), cellPosition::jOverloadType(:CellPosition), xBorder, yBorder)
+    initializeJavaClass(FullTouchButton)
     this = FullTouchButton()
     initFullTouchButton(this, touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder)
     this
@@ -48,11 +55,11 @@ function updateRectangle(this::FullTouchButton)
             local pointFactory = AllBinary.getInstance(PointFactory)
             local x::Int32 = AllBinary.getWidth(this.rawRectangle) * AllBinary.getColumn(this.cellPositionP)
             local y::Int32 = AllBinary.getHeight(this.rawRectangle) * AllBinary.getRow(this.cellPositionP)
-            this.rectangleP = newRectangle(AllBinary.createXY(pointFactory, x, y), AllBinary.getWidth(this.rawRectangle) + (Int32(2) * this.xBorder), AllBinary.getHeight(this.rawRectangle) + (Int32(2) * this.yBorder))
+            this.rectangleP = AllBinary.newRectangle(AllBinary.createXY(pointFactory, x, y), jAdd(AllBinary.getWidth(this.rawRectangle), ((2 % Int32) * this.xBorder)), jAdd(AllBinary.getHeight(this.rawRectangle), ((2 % Int32) * this.yBorder)))
             local point = AllBinary.getPoint(this.rectangleP)
-            this.animationX = AllBinary.getX(point) + this.xBorder
-            this.animationY = AllBinary.getY(point) + this.yBorder
-            this.hintAnimationY = this.animationY - AllBinary.getHeight(this.rectangleP) >> Int32(1)
+            this.animationX = jAdd(AllBinary.getX(point), this.xBorder)
+            this.animationY = jAdd(AllBinary.getY(point), this.yBorder)
+            this.hintAnimationY = this.animationY - AllBinary.getHeight(this.rectangleP) >> (1 % Int32)
         catch e
             AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, "updateRectangle", e)
         end

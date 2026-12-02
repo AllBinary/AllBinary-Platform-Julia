@@ -14,11 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.pipeline
+# java-import org.allbinary.game.rand.MyRandomFactory
+# java-import org.allbinary.math.AngleFactory
+# java-import org.allbinary.util.BasicArrayList
 
 mutable struct RandomRotationFactory <: JObject
     myRandomFactory::Any
     angleFactory::Any
-    RandomRotationFactory() = new()
+    RandomRotationFactory() = new(nothing, nothing)
 end
 
 const RandomRotationFactory_instanceValue = Ref{Any}(nothing)
@@ -26,7 +29,7 @@ const RandomRotationFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{RandomRotationFactory})
     if !RandomRotationFactory_instanceSet[]
         RandomRotationFactory_instanceSet[] = true
-        RandomRotationFactory_instanceValue[] = newRandomRotationFactory()
+        RandomRotationFactory_instanceValue[] = AllBinary.newRandomRotationFactory()
     end
     RandomRotationFactory_instanceValue[]
 end
@@ -36,8 +39,6 @@ function staticSet_instance(::Type{RandomRotationFactory}, value)
 end
 
 function initFieldsRandomRotationFactory(this::RandomRotationFactory)
-    this.myRandomFactory = nothing
-    this.angleFactory = nothing
     this.myRandomFactory = AllBinary.getInstance(MyRandomFactory)
     this.angleFactory = AllBinary.getInstance(AngleFactory)
     nothing
@@ -59,8 +60,8 @@ function getInstance(::Type{RandomRotationFactory})
 end
 
 
-function getInstanceList(this::RandomRotationFactory, vector, howMuch)
-        local graphicsPipe = newBasicGraphicsPipeline(vector)
+function getInstanceList(this::RandomRotationFactory, vector::jOverloadType(:BasicArrayList), howMuch)
+        local graphicsPipe = AllBinary.newBasicGraphicsPipeline(vector)
         AllBinary.createMatrix(graphicsPipe)
         AllBinary.rotateToAngle(graphicsPipe, AllBinary.getAt(this.angleFactory, AllBinary.getNextRandomAngle(this, howMuch)))
         return AllBinary.getMatrix(graphicsPipe)
@@ -68,6 +69,6 @@ end
 
 
 function getNextRandomAngle(this::RandomRotationFactory, howMuch)
-        return AllBinary.getNextInt(this.myRandomFactory, howMuch * Int32(10))
+        return AllBinary.getNextInt(this.myRandomFactory, howMuch * (10 % Int32))
 end
 

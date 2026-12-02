@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
+# java-import org.allbinary.thread.ABRunnable
+# java-import org.allbinary.thread.NullABRunnable
 
 mutable struct LicenseCheckRunnableFactory <: JObject
     LicenseCheckRunnableFactory() = new()
@@ -35,7 +37,7 @@ function newLicenseCheckRunnableFactory()
 end
 
 
-function getInstance(this::LicenseCheckRunnableFactory, specialDemoGameMidlet)
+function getInstance(this::LicenseCheckRunnableFactory, specialDemoGameMidlet::jOverloadType(:SpecialDemoGameMidlet))
         return AllBinary.getInstance(NullABRunnable)
 end
 

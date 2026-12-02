@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+# java-import org.allbinary.game.identification.GroupInterfaceCompositeInterface
+# java-import org.allbinary.graphics.paint.PaintableInterface
+# java-interfaces LayerInterface NamedInterface PaintableInterface GroupInterfaceCompositeInterface PositionInterface
 
 # Java interface LayerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type LayerInterface <: JObject end

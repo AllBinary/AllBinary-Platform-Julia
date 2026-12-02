@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.part
+# java-import org.allbinary.graphics.RelativeRelationship
+# java-import org.allbinary.layer.AllBinaryLayer
 
 # Java interface PartFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type PartFactoryInterface <: JObject end

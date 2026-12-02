@@ -26,7 +26,7 @@ const FireworksSound_soundInterfaceSet = Ref(false)
 function staticGet_soundInterface(::Type{FireworksSound})
     if !FireworksSound_soundInterfaceSet[]
         FireworksSound_soundInterfaceSet[] = true
-        FireworksSound_soundInterfaceValue[] = newFireworksSound()
+        FireworksSound_soundInterfaceValue[] = AllBinary.newFireworksSound()
     end
     FireworksSound_soundInterfaceValue[]
 end
@@ -41,11 +41,12 @@ end
 
 
 function initFireworksSound(this::FireworksSound)
-        initCompositeSound(this, "resource:/wav/fireworks.wav")
+        jInitBase(:CompositeSound, this, "resource:/wav/fireworks.wav")
         nothing
 end
 
 function newFireworksSound()
+    initializeJavaClass(FireworksSound)
     this = FireworksSound()
     initFireworksSound(this)
     this

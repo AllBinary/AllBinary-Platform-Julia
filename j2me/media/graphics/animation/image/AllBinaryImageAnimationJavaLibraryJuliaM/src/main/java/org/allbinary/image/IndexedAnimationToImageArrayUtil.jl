@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.IndexedAnimation
 
 mutable struct IndexedAnimationToImageArrayUtil <: JObject
     IndexedAnimationToImageArrayUtil() = new()
@@ -35,11 +37,11 @@ function newIndexedAnimationToImageArrayUtil()
 end
 
 
-function getInstance(::Type{IndexedAnimationToImageArrayUtil}, width, height, sequentialAnimationInterface)
+function getInstance(::Type{IndexedAnimationToImageArrayUtil}, width, height, sequentialAnimationInterface::jOverloadType(:IndexedAnimation))
         local size::Int32 = AllBinary.getAnimationSize(sequentialAnimationInterface)
         local imageArray = jNewArray(Any, size, nothing)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             AllBinary.setFrame(sequentialAnimationInterface, index)

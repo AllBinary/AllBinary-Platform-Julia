@@ -24,7 +24,7 @@ const StatePaintableFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{StatePaintableFactory})
     if !StatePaintableFactory_instanceSet[]
         StatePaintableFactory_instanceSet[] = true
-        StatePaintableFactory_instanceValue[] = newStatePaintable()
+        StatePaintableFactory_instanceValue[] = AllBinary.newStatePaintable()
     end
     StatePaintableFactory_instanceValue[]
 end

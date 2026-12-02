@@ -14,21 +14,24 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
+# java-import org.allbinary.graphics.displayable.command.MyCommandsFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces DemoRunnable Runnable
 
 mutable struct DemoRunnable <: JObject
     logUtil::Any
     commonStrings::Any
     demoGameMidlet::Any
     startDemoGameMidletEvent::Any
-    DemoRunnable() = new()
+    DemoRunnable() = new(nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsDemoRunnable(this::DemoRunnable)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.demoGameMidlet = nothing
-    this.startDemoGameMidletEvent = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     
@@ -37,14 +40,15 @@ function initFieldsDemoRunnable(this::DemoRunnable)
 end
 
 
-function initDemoRunnable(this::DemoRunnable, demoGameMidlet)
+function initDemoRunnable(this::DemoRunnable, demoGameMidlet::jOverloadType(:DemoGameMidlet))
         initFieldsDemoRunnable(this)
         this.demoGameMidlet = demoGameMidlet
-        this.startDemoGameMidletEvent = newDemoGameMidletEvent(this.demoGameMidlet, AllBinary.getInstance(DemoGameMidletStateFactory).START_DEMO)
+        this.startDemoGameMidletEvent = AllBinary.newDemoGameMidletEvent(this.demoGameMidlet, AllBinary.getInstance(DemoGameMidletStateFactory).START_DEMO)
         nothing
 end
 
-function newDemoRunnable(demoGameMidlet)
+function newDemoRunnable(demoGameMidlet::jOverloadType(:DemoGameMidlet))
+    initializeJavaClass(DemoRunnable)
     this = DemoRunnable()
     initDemoRunnable(this, demoGameMidlet)
     this
@@ -53,7 +57,7 @@ end
 
 function run(this::DemoRunnable)
         try
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonLabels).START_LABEL), "GameCanvasRunnableInterface")), this, this.commonStrings.RUN)
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), AllBinary.getInstance(CommonLabels).START_LABEL), "GameCanvasRunnableInterface")), this, this.commonStrings.RUN)
             AllBinary.commandAction(this.demoGameMidlet, AllBinary.getInstance(MyCommandsFactory).SET_DISPLAYABLE, AllBinary.getInstance(ProgressCanvasFactory))
             AllBinary.setGameCanvasRunnableInterface(this.demoGameMidlet, AllBinary.createDemoGameCanvasRunnableInterface(this.demoGameMidlet))
             AllBinary.demoSetup(this.demoGameMidlet)

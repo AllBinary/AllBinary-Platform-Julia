@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct AllBinaryMediaManagerShutdown <: JObject
     AllBinaryMediaManagerShutdown() = new()
@@ -24,7 +26,7 @@ const AllBinaryMediaManagerShutdown_instanceSet = Ref(false)
 function staticGet_instance(::Type{AllBinaryMediaManagerShutdown})
     if !AllBinaryMediaManagerShutdown_instanceSet[]
         AllBinaryMediaManagerShutdown_instanceSet[] = true
-        AllBinaryMediaManagerShutdown_instanceValue[] = newAllBinaryMediaManagerShutdown()
+        AllBinaryMediaManagerShutdown_instanceValue[] = AllBinary.newAllBinaryMediaManagerShutdown()
     end
     AllBinaryMediaManagerShutdown_instanceValue[]
 end
@@ -48,7 +50,7 @@ function newAllBinaryMediaManagerShutdown()
 end
 
 
-function shutdown(::Type{AllBinaryMediaManagerShutdown}, soundsFactoryInterface)
+function shutdown(::Type{AllBinaryMediaManagerShutdown}, soundsFactoryInterface::jOverloadType(:SoundsFactoryInterface))
         local logUtil = AllBinary.getInstance(LogUtil)
         local commonStrings = AllBinary.getInstance(CommonStrings)
         AllBinary.putF(logUtil, commonStrings.START, staticGet_instance(AllBinaryMediaManagerShutdown), "shutdown")

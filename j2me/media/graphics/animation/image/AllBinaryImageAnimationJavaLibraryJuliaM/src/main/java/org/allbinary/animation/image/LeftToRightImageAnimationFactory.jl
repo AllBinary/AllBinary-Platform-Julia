@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehaviorFactory
 
 # extends BaseImageAnimationFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LeftToRightImageAnimationFactory <: JObject
@@ -26,12 +29,13 @@ function initFieldsLeftToRightImageAnimationFactory(this::LeftToRightImageAnimat
 end
 
 
-function initLeftToRightImageAnimationFactory(this::LeftToRightImageAnimationFactory, image, sequenceArray, dx, dy, animationBehaviorFactory)
-        initBaseImageAnimationFactory(this, image, sequenceArray, AllBinary.getWidth(image), AllBinary.getHeight(image), dx, dy, animationBehaviorFactory)
+function initLeftToRightImageAnimationFactory(this::LeftToRightImageAnimationFactory, image::jOverloadType(:Image), sequenceArray, dx, dy, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        jInitBase(:BaseImageAnimationFactory, this, image, sequenceArray, AllBinary.getWidth(image), AllBinary.getHeight(image), dx, dy, animationBehaviorFactory)
         nothing
 end
 
-function newLeftToRightImageAnimationFactory(image, sequenceArray, dx, dy, animationBehaviorFactory)
+function newLeftToRightImageAnimationFactory(image::jOverloadType(:Image), sequenceArray, dx, dy, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+    initializeJavaClass(LeftToRightImageAnimationFactory)
     this = LeftToRightImageAnimationFactory()
     initLeftToRightImageAnimationFactory(this, image, sequenceArray, dx, dy, animationBehaviorFactory)
     this
@@ -40,11 +44,11 @@ end
 
 function getInstance(this::LeftToRightImageAnimationFactory, instanceId)
         local scaledImage = AllBinary.createImage(this.animationFactoryImageScaleUtil, AllBinary.getImage(this), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
-        if this.animationFactoryInitializationVisitor.dx != Int32(0) || this.animationFactoryInitializationVisitor.dy != Int32(0)
+        if this.animationFactoryInitializationVisitor.dx != (0 % Int32) || this.animationFactoryInitializationVisitor.dy != (0 % Int32)
             AllBinary.processAdjust(this.animationFactoryImageScaleUtil, this)
-            return newAdjustedLeftToRightImageAnimation(scaledImage, AllBinary.getSequenceArray(this), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+            return AllBinary.newAdjustedLeftToRightImageAnimation(scaledImage, AllBinary.getSequenceArray(this), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
         else
-            return newLeftToRightImageAnimation(scaledImage, AllBinary.getSequenceArray(this), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+            return AllBinary.newLeftToRightImageAnimation(scaledImage, AllBinary.getSequenceArray(this), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
         end
 end
 

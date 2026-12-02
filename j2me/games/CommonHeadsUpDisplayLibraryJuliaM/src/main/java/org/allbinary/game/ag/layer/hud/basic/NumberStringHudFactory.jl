@@ -14,10 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic
+# java-import org.allbinary.game.graphics.hud.BasicHudFactory
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct NumberStringHudFactory <: JObject
     NULL_NUMBER_STRING_HUD::Any
-    NumberStringHudFactory() = new()
+    NumberStringHudFactory() = new(nothing)
 end
 
 const NumberStringHudFactory_instanceValue = Ref{Any}(nothing)
@@ -35,7 +41,6 @@ function staticSet_instance(::Type{NumberStringHudFactory}, value)
 end
 
 function initFieldsNumberStringHudFactory(this::NumberStringHudFactory)
-    this.NULL_NUMBER_STRING_HUD = nothing
     this.NULL_NUMBER_STRING_HUD = AllBinary.createHud(this)
     nothing
 end
@@ -53,7 +58,7 @@ end
 
 function getInstance(::Type{NumberStringHudFactory})
         if staticGet_instance(NumberStringHudFactory) === AllBinary.getInstance(NullUtil)
-            staticSet_instance(NumberStringHudFactory, newNumberStringHudFactory())
+            staticSet_instance(NumberStringHudFactory, AllBinary.newNumberStringHudFactory())
         end
         return (staticGet_instance(NumberStringHudFactory))
 end
@@ -61,7 +66,7 @@ end
 
 function createHud(this::NumberStringHudFactory)
         try
-            return newNumberStringHud(AllBinary.getInstance(StringUtil).EMPTY_STRING, Int32(9), AllBinary.getInstance(BasicHudFactory).ABSOLUTE, Int32(1), Int32(0), AllBinary.getInstance(BasicColorFactory).NULL_COLOR)
+            return AllBinary.newNumberStringHud(AllBinary.getInstance(StringUtil).EMPTY_STRING, (9 % Int32), AllBinary.getInstance(BasicHudFactory).ABSOLUTE, (1 % Int32), (0 % Int32), AllBinary.getInstance(BasicColorFactory).NULL_COLOR)
         catch e
             local logUtil = AllBinary.getInstance(LogUtil)
             local commonStrings = AllBinary.getInstance(CommonStrings)

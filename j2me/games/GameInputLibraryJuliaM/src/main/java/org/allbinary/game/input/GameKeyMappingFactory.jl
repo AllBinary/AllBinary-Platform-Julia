@@ -14,10 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct GameKeyMappingFactory <: JObject
     intKeyToGameKey::Any
-    GameKeyMappingFactory() = new()
+    GameKeyMappingFactory() = new(nothing)
 end
 
 const GameKeyMappingFactory_instanceValue = Ref{Any}(nothing)
@@ -35,7 +36,6 @@ function staticSet_instance(::Type{GameKeyMappingFactory}, value)
 end
 
 function initFieldsGameKeyMappingFactory(this::GameKeyMappingFactory)
-    this.intKeyToGameKey = nothing
     this.intKeyToGameKey = jNewArray(Any, AllBinary.getInstance(InputFactory).MAX, nothing)
     nothing
 end
@@ -43,7 +43,7 @@ end
 
 function getInstance(::Type{GameKeyMappingFactory})
         if staticGet_instance(GameKeyMappingFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(GameKeyMappingFactory, newGameKeyMappingFactory())
+            staticSet_instance(GameKeyMappingFactory, AllBinary.newGameKeyMappingFactory())
         end
         return (staticGet_instance(GameKeyMappingFactory))
 end
@@ -80,6 +80,7 @@ function initGameKeyMappingFactory(this::GameKeyMappingFactory)
 end
 
 function newGameKeyMappingFactory()
+    initializeJavaClass(GameKeyMappingFactory)
     this = GameKeyMappingFactory()
     initGameKeyMappingFactory(this)
     this
@@ -91,7 +92,7 @@ function getGameKey(this::GameKeyMappingFactory, key)
 end
 
 
-function setGameKey(this::GameKeyMappingFactory, gameKey)
+function setGameKey(this::GameKeyMappingFactory, gameKey::jOverloadType(:GameKey))
         this.intKeyToGameKey[AllBinary.getId(gameKey) + 1] = gameKey
         nothing
 end

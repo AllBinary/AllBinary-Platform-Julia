@@ -1,16 +1,17 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
+# java-import javax.microedition.khronos.opengles.GL10
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct OpenGLProcessor <: JObject
     logUtil::Any
     commonStrings::Any
-    OpenGLProcessor() = new()
+    OpenGLProcessor() = new(nothing, nothing)
 end
 
 
 function initFieldsOpenGLProcessor(this::OpenGLProcessor)
-    this.logUtil = nothing
-    this.commonStrings = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     nothing
@@ -27,7 +28,7 @@ function newOpenGLProcessor()
 end
 
 
-function process(this::OpenGLProcessor, gl)
+function process(this::OpenGLProcessor, gl::jOverloadType(:GL10))
         nothing
         nothing
 end

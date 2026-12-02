@@ -14,10 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.linux
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+# java-import org.allbinary.logic.communication.log.config.type.LogConfigTypes
+# java-import org.allbinary.logic.system.os.GenericOperatingSystem
+# java-import org.allbinary.logic.system.os.NoOperatingSystem
+# java-import org.allbinary.logic.system.os.OperatingSystems
+# java-import org.allbinary.logic.system.os.SystemProperties
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct LinuxOperatingSystemFactory <: JObject
     logUtil::Any
-    LinuxOperatingSystemFactory() = new()
+    LinuxOperatingSystemFactory() = new(nothing)
 end
 
 const LinuxOperatingSystemFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +33,7 @@ const LinuxOperatingSystemFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{LinuxOperatingSystemFactory})
     if !LinuxOperatingSystemFactory_instanceSet[]
         LinuxOperatingSystemFactory_instanceSet[] = true
-        LinuxOperatingSystemFactory_instanceValue[] = newLinuxOperatingSystemFactory()
+        LinuxOperatingSystemFactory_instanceValue[] = AllBinary.newLinuxOperatingSystemFactory()
     end
     LinuxOperatingSystemFactory_instanceValue[]
 end
@@ -35,7 +43,6 @@ function staticSet_instance(::Type{LinuxOperatingSystemFactory}, value)
 end
 
 function initFieldsLinuxOperatingSystemFactory(this::LinuxOperatingSystemFactory)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
@@ -53,6 +60,7 @@ function initLinuxOperatingSystemFactory(this::LinuxOperatingSystemFactory)
 end
 
 function newLinuxOperatingSystemFactory()
+    initializeJavaClass(LinuxOperatingSystemFactory)
     this = LinuxOperatingSystemFactory()
     initLinuxOperatingSystemFactory(this)
     this
@@ -64,11 +72,11 @@ function getOperatingSystemInstance(this::LinuxOperatingSystemFactory)
             local operatingSystems = AllBinary.getInstance(OperatingSystems)
             local osName = AllBinary.getName(AllBinary.getInstance(SystemProperties))
             local operatingSystemInterface = nothing
-            if jCompareTo(osName, operatingSystems.LINUX) == Int32(0)
-                operatingSystemInterface = newLinuxOS()
+            if jCompareTo(osName, operatingSystems.LINUX) == (0 % Int32)
+                operatingSystemInterface = AllBinary.newLinuxOS()
             else
                 if AllBinary.isUnknownSpecificOSAllowed(operatingSystems)
-                    operatingSystemInterface = newLinuxOS()
+                    operatingSystemInterface = AllBinary.newLinuxOS()
                 else
                     throw(jNewException("Exception", jstr("Specific Linux OS Not Supported: ") * jstr(osName)))
                 end

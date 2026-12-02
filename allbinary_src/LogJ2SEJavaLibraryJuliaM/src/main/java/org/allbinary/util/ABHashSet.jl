@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.util
+# java-import java.util.HashSet
 
 # extends HashSet: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ABHashSet <: JObject
@@ -26,7 +27,7 @@ function initFieldsABHashSet(this::ABHashSet)
 end
 
 function initABHashSet(this::ABHashSet)
-    initHashSet(this)
+    jInitBase(:HashSet, this)
     initFieldsABHashSet(this)
 end
 

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-interfaces ARunnable Runnable
 
 mutable struct ARunnable <: JObject
     ARunnable() = new()

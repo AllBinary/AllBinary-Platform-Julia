@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.physics.velocity
+# java-interfaces VelocityInterface BasicVelocityInterface
 
 # Java interface VelocityInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type VelocityInterface <: JObject end

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
+# java-import org.allbinary.layer.AllBinaryLayer
 
 # extends CollisionHelper: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SourceCollisionHelper <: JObject
@@ -26,19 +28,20 @@ function initFieldsSourceCollisionHelper(this::SourceCollisionHelper)
 end
 
 
-function initSourceCollisionHelper(this::SourceCollisionHelper, layerInterface)
-        initCollisionHelper(this, layerInterface)
+function initSourceCollisionHelper(this::SourceCollisionHelper, layerInterface::jOverloadType(:AllBinaryLayer))
+        jInitBase(:CollisionHelper, this, layerInterface)
         nothing
 end
 
-function newSourceCollisionHelper(layerInterface)
+function newSourceCollisionHelper(layerInterface::jOverloadType(:AllBinaryLayer))
+    initializeJavaClass(SourceCollisionHelper)
     this = SourceCollisionHelper()
     initSourceCollisionHelper(this, layerInterface)
     this
 end
 
 
-function isCollidable(this::SourceCollisionHelper, layerInterface)
+function isCollidable(this::SourceCollisionHelper, layerInterface::jOverloadType(:CollidableCompositeLayer))
         if this.sourceLayerInterface != layerInterface
             return true
         end

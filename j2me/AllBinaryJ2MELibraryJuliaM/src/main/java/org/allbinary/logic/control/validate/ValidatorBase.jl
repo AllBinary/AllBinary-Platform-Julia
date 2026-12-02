@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.validate
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListUtil
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces ValidatorBase ValidatorBaseInterface
 
 mutable struct ValidatorBase <: JObject
     ValidatorBase() = new()
@@ -24,7 +31,7 @@ const ValidatorBase_instanceSet = Ref(false)
 function staticGet_instance(::Type{ValidatorBase})
     if !ValidatorBase_instanceSet[]
         ValidatorBase_instanceSet[] = true
-        ValidatorBase_instanceValue[] = newValidatorBase()
+        ValidatorBase_instanceValue[] = AllBinary.newValidatorBase()
     end
     ValidatorBase_instanceValue[]
 end
@@ -50,6 +57,7 @@ function initValidatorBase(this::ValidatorBase)
 end
 
 function newValidatorBase()
+    initializeJavaClass(ValidatorBase)
     this = ValidatorBase()
     initValidatorBase(this)
     this

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehaviorFactory
 
 # extends BaseImageAnimationFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TopToBottomImageAnimationFactory <: JObject
@@ -26,12 +29,13 @@ function initFieldsTopToBottomImageAnimationFactory(this::TopToBottomImageAnimat
 end
 
 
-function initTopToBottomImageAnimationFactory(this::TopToBottomImageAnimationFactory, image, sequenceArray, animationBehaviorFactory)
-        initBaseImageAnimationFactory(this, image, sequenceArray, AllBinary.getWidth(image), AllBinary.getHeight(image), Int32(0), Int32(0), animationBehaviorFactory)
+function initTopToBottomImageAnimationFactory(this::TopToBottomImageAnimationFactory, image::jOverloadType(:Image), sequenceArray, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        jInitBase(:BaseImageAnimationFactory, this, image, sequenceArray, AllBinary.getWidth(image), AllBinary.getHeight(image), (0 % Int32), (0 % Int32), animationBehaviorFactory)
         nothing
 end
 
-function newTopToBottomImageAnimationFactory(image, sequenceArray, animationBehaviorFactory)
+function newTopToBottomImageAnimationFactory(image::jOverloadType(:Image), sequenceArray, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+    initializeJavaClass(TopToBottomImageAnimationFactory)
     this = TopToBottomImageAnimationFactory()
     initTopToBottomImageAnimationFactory(this, image, sequenceArray, animationBehaviorFactory)
     this
@@ -40,6 +44,6 @@ end
 
 function getInstance(this::TopToBottomImageAnimationFactory, instanceId)
         local scaledImage = AllBinary.createImage(this.animationFactoryImageScaleUtil, AllBinary.getImage(this), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
-        return newTopToBottomImageAnimation(scaledImage, AllBinary.getSequenceArray(this), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+        return AllBinary.newTopToBottomImageAnimation(scaledImage, AllBinary.getSequenceArray(this), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
 end
 

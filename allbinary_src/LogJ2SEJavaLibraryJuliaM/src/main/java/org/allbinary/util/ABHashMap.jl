@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.util
+# java-import java.util.HashMap
 
 # extends HashMap: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ABHashMap <: JObject
@@ -26,7 +27,7 @@ function initFieldsABHashMap(this::ABHashMap)
 end
 
 function initABHashMap(this::ABHashMap)
-    initHashMap(this)
+    jInitBase(:HashMap, this)
     initFieldsABHashMap(this)
 end
 

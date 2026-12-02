@@ -1,19 +1,18 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.color.BasicColor
 
 # extends IndexedAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct FillAnimation <: JObject
     pixelBuffer::Any
     width::Int32
     height::Int32
-    FillAnimation() = new()
+    FillAnimation() = new(nothing, Int32(0), Int32(0))
 end
 
 
 function initFieldsFillAnimation(this::FillAnimation)
-    this.pixelBuffer = nothing
-    this.width = Int32(0)
-    this.height = Int32(0)
     
     
     
@@ -21,28 +20,29 @@ function initFieldsFillAnimation(this::FillAnimation)
 end
 
 
-function initFillAnimation(this::FillAnimation, pixelBuffer, width, height, animationBehavior)
-        initIndexedAnimation(this, animationBehavior)
+function initFillAnimation(this::FillAnimation, pixelBuffer, width, height, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:IndexedAnimation, this, animationBehavior)
         initFieldsFillAnimation(this)
-        this.width = Int32(100)
-        this.height = Int32(100)
+        this.width = (100 % Int32)
+        this.height = (100 % Int32)
         this.pixelBuffer = pixelBuffer
         nothing
 end
 
-function newFillAnimation(pixelBuffer, width, height, animationBehavior)
+function newFillAnimation(pixelBuffer, width, height, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(FillAnimation)
     this = FillAnimation()
     initFillAnimation(this, pixelBuffer, width, height, animationBehavior)
     this
 end
 
 
-function setBasicColorP(this::FillAnimation, basicColor)
+function setBasicColorP(this::FillAnimation, basicColor::jOverloadType(:BasicColor))
         local changed::Bool = false
         if AllBinary.getBasicColorP(this) === nothing || AllBinary.intValue(AllBinary.getBasicColorP(this)) != AllBinary.intValue(basicColor)
             changed = true
         end
-        AllBinary.setBasicColorP(this, basicColor)
+        jSuperInvoke(AllBinary.setBasicColorP, IndexedAnimation, this, basicColor)
         if changed
             AllBinary.updateModifiers(this)
         end
@@ -50,12 +50,12 @@ function setBasicColorP(this::FillAnimation, basicColor)
 end
 
 
-function changeBasicColor(this::FillAnimation, basicColor)
+function changeBasicColor(this::FillAnimation, basicColor::jOverloadType(:BasicColor))
         local changed::Bool = false
         if AllBinary.getChangeBasicColor(this) === nothing || AllBinary.intValue(AllBinary.getChangeBasicColor(this)) != AllBinary.intValue(basicColor)
             changed = true
         end
-        AllBinary.changeBasicColor(this, basicColor)
+        jSuperInvoke(AllBinary.changeBasicColor, IndexedAnimation, this, basicColor)
         if changed
             AllBinary.updateModifiers(this)
         end
@@ -68,7 +68,7 @@ function setAlpha(this::FillAnimation, alpha)
         if this.alphaP != alpha
             changed = true
         end
-        AllBinary.setAlpha(this, alpha)
+        jSuperInvoke(AllBinary.setAlpha, IndexedAnimation, this, alpha)
         if changed
             AllBinary.updateModifiers(this)
         end
@@ -94,8 +94,8 @@ function updateModifiers(this::FillAnimation)
 end
 
 
-function paint(this::FillAnimation, g)
-        AllBinary.drawRGB(g, this.pixelBuffer, Int32(0), this.width, Int32(0), Int32(0), this.width, this.height, true)
+function paint(this::FillAnimation, g::jOverloadType(:Graphics))
+        AllBinary.drawRGB(g, this.pixelBuffer, (0 % Int32), this.width, (0 % Int32), (0 % Int32), this.width, this.height, true)
         nothing
 end
 

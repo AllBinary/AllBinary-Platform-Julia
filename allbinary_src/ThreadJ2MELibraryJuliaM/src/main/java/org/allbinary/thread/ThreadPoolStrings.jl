@@ -19,7 +19,7 @@ mutable struct ThreadPoolStrings <: JObject
     ADD_TASK::Any
     START_TASK::Any
     COMPLETE_TASK::Any
-    ThreadPoolStrings() = new()
+    ThreadPoolStrings() = new(nothing, nothing, nothing)
 end
 
 const ThreadPoolStrings_instanceValue = Ref{Any}(nothing)
@@ -27,7 +27,7 @@ const ThreadPoolStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{ThreadPoolStrings})
     if !ThreadPoolStrings_instanceSet[]
         ThreadPoolStrings_instanceSet[] = true
-        ThreadPoolStrings_instanceValue[] = newThreadPoolStrings()
+        ThreadPoolStrings_instanceValue[] = AllBinary.newThreadPoolStrings()
     end
     ThreadPoolStrings_instanceValue[]
 end
@@ -37,9 +37,6 @@ function staticSet_instance(::Type{ThreadPoolStrings}, value)
 end
 
 function initFieldsThreadPoolStrings(this::ThreadPoolStrings)
-    this.ADD_TASK = nothing
-    this.START_TASK = nothing
-    this.COMPLETE_TASK = nothing
     this.ADD_TASK = "addTask"
     this.START_TASK = "Started Task: "
     this.COMPLETE_TASK = "Completed Task: "

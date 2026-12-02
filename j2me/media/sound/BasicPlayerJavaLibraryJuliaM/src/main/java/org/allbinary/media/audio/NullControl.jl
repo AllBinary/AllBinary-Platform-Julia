@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import javax.microedition.media.Control
+# java-interfaces NullControl Control
 
 mutable struct NullControl <: JObject
     NullControl() = new()

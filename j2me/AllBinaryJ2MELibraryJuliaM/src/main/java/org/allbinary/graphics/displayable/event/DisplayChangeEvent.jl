@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DisplayChangeEvent <: JObject
@@ -27,11 +28,12 @@ end
 
 
 function initDisplayChangeEvent(this::DisplayChangeEvent, anyType)
-        initAllBinaryEventObject(this, anyType)
+        jInitBase(:AllBinaryEventObject, this, anyType)
         nothing
 end
 
 function newDisplayChangeEvent(anyType)
+    initializeJavaClass(DisplayChangeEvent)
     this = DisplayChangeEvent()
     initDisplayChangeEvent(this, anyType)
     this

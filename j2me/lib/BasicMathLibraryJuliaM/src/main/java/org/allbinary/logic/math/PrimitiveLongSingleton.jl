@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
+# java-import org.allbinary.logic.string.StringMaker
 
 mutable struct PrimitiveLongSingleton <: JObject
     UNK::Any
@@ -21,7 +22,7 @@ mutable struct PrimitiveLongSingleton <: JObject
     NUMBER_CHAR_ARRAY::Any
     NUMBER_CHAR_ARRAYS::Any
     ZERO::Any
-    PrimitiveLongSingleton() = new()
+    PrimitiveLongSingleton() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 const PrimitiveLongSingleton_instanceValue = Ref{Any}(nothing)
@@ -29,7 +30,7 @@ const PrimitiveLongSingleton_instanceSet = Ref(false)
 function staticGet_instance(::Type{PrimitiveLongSingleton})
     if !PrimitiveLongSingleton_instanceSet[]
         PrimitiveLongSingleton_instanceSet[] = true
-        PrimitiveLongSingleton_instanceValue[] = newPrimitiveLongSingleton()
+        PrimitiveLongSingleton_instanceValue[] = AllBinary.newPrimitiveLongSingleton()
     end
     PrimitiveLongSingleton_instanceValue[]
 end
@@ -39,16 +40,11 @@ function staticSet_instance(::Type{PrimitiveLongSingleton}, value)
 end
 
 function initFieldsPrimitiveLongSingleton(this::PrimitiveLongSingleton)
-    this.UNK = nothing
-    this.NUMBER_ARRAY = nothing
-    this.NUMBER_CHAR_ARRAY = nothing
-    this.NUMBER_CHAR_ARRAYS = nothing
-    this.ZERO = nothing
     this.UNK = UInt16[UInt16('U'), UInt16('n'), UInt16('k')]
-    this.NUMBER_ARRAY = Int8[Int32(0), Int32(1), Int32(2), Int32(3), Int32(4), Int32(5), Int32(6), Int32(7), Int32(8), Int32(9)]
+    this.NUMBER_ARRAY = Int8[(0 % Int32), (1 % Int32), (2 % Int32), (3 % Int32), (4 % Int32), (5 % Int32), (6 % Int32), (7 % Int32), (8 % Int32), (9 % Int32)]
     this.NUMBER_CHAR_ARRAY = UInt16[UInt16('0'), UInt16('1'), UInt16('2'), UInt16('3'), UInt16('4'), UInt16('5'), UInt16('6'), UInt16('7'), UInt16('8'), UInt16('9')]
     this.NUMBER_CHAR_ARRAYS = Vector{UInt16}[UInt16[UInt16('0')], UInt16[UInt16('1')], UInt16[UInt16('2')], UInt16[UInt16('3')], UInt16[UInt16('4')], UInt16[UInt16('5')], UInt16[UInt16('6')], UInt16[UInt16('7')], UInt16[UInt16('8')], UInt16[UInt16('9')]]
-    this.ZERO = UInt16[this.NUMBER_CHAR_ARRAY[Int32(0) + 1]]
+    this.ZERO = UInt16[this.NUMBER_CHAR_ARRAY[(0 % Int32) + 1]]
     nothing
 end
 
@@ -71,7 +67,7 @@ end
 function getNumberFromChar(this::PrimitiveLongSingleton, numberAsChar)
         local size::Int32 = jArrayLength(this.NUMBER_CHAR_ARRAY)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             if this.NUMBER_CHAR_ARRAY[index + 1] == numberAsChar
@@ -82,6 +78,6 @@ function getNumberFromChar(this::PrimitiveLongSingleton, numberAsChar)
             end
             end
         end
-        throw(jNewException("Exception", AllBinary.toString(AllBinary.appendchar(AllBinary.append(newStringMaker(), "numberAsChar was not in array: "), numberAsChar))))
+        throw(jNewException("Exception", AllBinary.toString(AllBinary.appendchar(AllBinary.append(AllBinary.newStringMaker(), "numberAsChar was not in array: "), numberAsChar))))
 end
 

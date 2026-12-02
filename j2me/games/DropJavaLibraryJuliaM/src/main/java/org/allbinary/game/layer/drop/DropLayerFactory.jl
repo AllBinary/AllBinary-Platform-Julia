@@ -14,11 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.drop
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.util.BasicArrayListUtil
 
 mutable struct DropLayerFactory <: JObject
     list::Any
     basicArrayListUtil::Any
-    DropLayerFactory() = new()
+    DropLayerFactory() = new(nothing, nothing)
 end
 
 const DropLayerFactory_DROP_LAYER_FACTORYValue = Ref{Any}(nothing)
@@ -26,7 +30,7 @@ const DropLayerFactory_DROP_LAYER_FACTORYSet = Ref(false)
 function staticGet_DROP_LAYER_FACTORY(::Type{DropLayerFactory})
     if !DropLayerFactory_DROP_LAYER_FACTORYSet[]
         DropLayerFactory_DROP_LAYER_FACTORYSet[] = true
-        DropLayerFactory_DROP_LAYER_FACTORYValue[] = newDropLayerFactory()
+        DropLayerFactory_DROP_LAYER_FACTORYValue[] = AllBinary.newDropLayerFactory()
     end
     DropLayerFactory_DROP_LAYER_FACTORYValue[]
 end
@@ -36,9 +40,7 @@ function staticSet_DROP_LAYER_FACTORY(::Type{DropLayerFactory}, value)
 end
 
 function initFieldsDropLayerFactory(this::DropLayerFactory)
-    this.list = nothing
-    this.basicArrayListUtil = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     this.basicArrayListUtil = AllBinary.getInstance(BasicArrayListUtil)
     nothing
 end
@@ -51,6 +53,7 @@ function initDropLayerFactory(this::DropLayerFactory)
 end
 
 function newDropLayerFactory()
+    initializeJavaClass(DropLayerFactory)
     this = DropLayerFactory()
     initDropLayerFactory(this)
     this
@@ -78,7 +81,7 @@ function getRandomInstance(this::DropLayerFactory)
 end
 
 
-function add(this::DropLayerFactory, layerInterfaceFactoryInterface)
+function add(this::DropLayerFactory, layerInterfaceFactoryInterface::jOverloadType(:PickedUpLayerInterfaceFactoryInterface))
         AllBinary.add(this.list, layerInterfaceFactoryInterface)
         nothing
 end

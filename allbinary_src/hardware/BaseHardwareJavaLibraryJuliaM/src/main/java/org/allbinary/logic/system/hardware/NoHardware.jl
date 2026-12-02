@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.NoHardwareComponent
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces NoHardware HardwareInterface
 
 mutable struct NoHardware <: JObject
     NoHardware() = new()
@@ -24,7 +29,7 @@ const NoHardware_instanceSet = Ref(false)
 function staticGet_instance(::Type{NoHardware})
     if !NoHardware_instanceSet[]
         NoHardware_instanceSet[] = true
-        NoHardware_instanceValue[] = newNoHardware()
+        NoHardware_instanceValue[] = AllBinary.newNoHardware()
     end
     NoHardware_instanceValue[]
 end
@@ -63,12 +68,12 @@ function toString(this::NoHardware)
 end
 
 
-function compareTo(this::NoHardware, hardwareInterface)
+function compareTo(this::NoHardware, hardwareInterface::jOverloadType(:HardwareInterface))
         return true
 end
 
 
-function difference(this::NoHardware, hardwareInterface)
+function difference(this::NoHardware, hardwareInterface::jOverloadType(:HardwareInterface))
         return AllBinary.getInstance(StdUtil).NULL_TABLE
 end
 

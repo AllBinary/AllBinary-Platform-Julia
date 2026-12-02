@@ -14,36 +14,38 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.paint.Paintable
 
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct FormPaintable <: JObject
     form::Any
-    FormPaintable() = new()
+    FormPaintable() = new(nothing)
 end
 
 
 function initFieldsFormPaintable(this::FormPaintable)
-    this.form = nothing
     
     nothing
 end
 
 
-function initFormPaintable(this::FormPaintable, form)
-        initPaintable(this)
+function initFormPaintable(this::FormPaintable, form::jOverloadType(:PaintableForm))
+        jInitBase(:Paintable, this)
         initFieldsFormPaintable(this)
         this.form = form
         nothing
 end
 
-function newFormPaintable(form)
+function newFormPaintable(form::jOverloadType(:PaintableForm))
+    initializeJavaClass(FormPaintable)
     this = FormPaintable()
     initFormPaintable(this, form)
     this
 end
 
 
-function paint(this::FormPaintable, graphics)
+function paint(this::FormPaintable, graphics::jOverloadType(:Graphics))
         AllBinary.paint(this.form, graphics)
         nothing
 end

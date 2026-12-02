@@ -14,32 +14,34 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.AnimationBehavior
 
 # extends ImageArrayAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AdjustedImageArrayAnimation <: JObject
     dx::Int32
     dy::Int32
-    AdjustedImageArrayAnimation() = new()
+    AdjustedImageArrayAnimation() = new(Int32(0), Int32(0))
 end
 
 
 function initFieldsAdjustedImageArrayAnimation(this::AdjustedImageArrayAnimation)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
+    
+    
     nothing
 end
 
 
-function initAdjustedImageArrayAnimation(this::AdjustedImageArrayAnimation, imageArray, dx, dy, animationBehavior)
-        initImageArrayAnimation(this, imageArray, animationBehavior)
+function initAdjustedImageArrayAnimation(this::AdjustedImageArrayAnimation, imageArray, dx, dy, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:ImageArrayAnimation, this, imageArray, animationBehavior)
         initFieldsAdjustedImageArrayAnimation(this)
         AllBinary.init(this, dx, dy)
         nothing
 end
 
-function newAdjustedImageArrayAnimation(imageArray, dx, dy, animationBehavior)
+function newAdjustedImageArrayAnimation(imageArray, dx, dy, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(AdjustedImageArrayAnimation)
     this = AdjustedImageArrayAnimation()
     initAdjustedImageArrayAnimation(this, imageArray, dx, dy, animationBehavior)
     this
@@ -53,8 +55,8 @@ function init(this::AdjustedImageArrayAnimation, dx, dy)
 end
 
 
-function paintXY(this::AdjustedImageArrayAnimation, graphics, x, y)
-        AllBinary.paintXY(this, graphics, x + this.dx, y + this.dy)
+function paintXY(this::AdjustedImageArrayAnimation, graphics::jOverloadType(:Graphics), x, y)
+        jSuperInvoke(AllBinary.paintXY, ImageArrayAnimation, this, graphics, x + this.dx, y + this.dy)
         nothing
 end
 

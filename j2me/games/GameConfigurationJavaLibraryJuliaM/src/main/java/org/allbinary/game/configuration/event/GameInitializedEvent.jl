@@ -14,31 +14,33 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.event
+# java-import org.allbinary.game.resource.ResourceLoadingLevel
+# java-import org.allbinary.game.resource.ResourceLoadingLevelFactory
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameInitializedEvent <: JObject
     resourceLoadingLevel::Any
     level::Int32
-    GameInitializedEvent() = new()
+    GameInitializedEvent() = new(nothing, Int32(0))
 end
 
 
 function initFieldsGameInitializedEvent(this::GameInitializedEvent)
-    this.resourceLoadingLevel = nothing
-    this.level = Int32(0)
     this.resourceLoadingLevel = AllBinary.getInstance(ResourceLoadingLevelFactory).LEVEL
-    this.level = Int32(0)
+    
     nothing
 end
 
 
 function initGameInitializedEvent(this::GameInitializedEvent, anyType)
-        initAllBinaryEventObject(this, anyType)
+        jInitBase(:AllBinaryEventObject, this, anyType)
         initFieldsGameInitializedEvent(this)
         nothing
 end
 
 function newGameInitializedEvent(anyType)
+    initializeJavaClass(GameInitializedEvent)
     this = GameInitializedEvent()
     initGameInitializedEvent(this, anyType)
     this
@@ -57,7 +59,7 @@ function getLevel(this::GameInitializedEvent)
 end
 
 
-function setResourceLoadingLevel(this::GameInitializedEvent, resourceLoadingLevel)
+function setResourceLoadingLevel(this::GameInitializedEvent, resourceLoadingLevel::jOverloadType(:ResourceLoadingLevel))
         this.resourceLoadingLevel = resourceLoadingLevel
         this.level = AllBinary.getLevel(this.resourceLoadingLevel)
         nothing

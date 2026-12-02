@@ -39,7 +39,7 @@ function init(::Type{GameInputProcessorUtil}, inputProcessorArray)
         local noInputProcessor = AllBinary.getInstance(GameInputProcessor)
         local total::Int32 = AllBinary.getInstance(InputFactory).MAX
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < total
             try
             local inputProcessorCanBeNull = inputProcessorArray[index + 1]

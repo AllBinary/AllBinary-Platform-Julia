@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.role
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct BasicUserRoles <: JObject
     roleVector::Any
-    BasicUserRoles() = new()
+    BasicUserRoles() = new(nothing)
 end
 
 const BasicUserRoles_instanceValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const BasicUserRoles_instanceSet = Ref(false)
 function staticGet_instance(::Type{BasicUserRoles})
     if !BasicUserRoles_instanceSet[]
         BasicUserRoles_instanceSet[] = true
-        BasicUserRoles_instanceValue[] = newBasicUserRoles()
+        BasicUserRoles_instanceValue[] = AllBinary.newBasicUserRoles()
     end
     BasicUserRoles_instanceValue[]
 end
@@ -35,8 +37,7 @@ function staticSet_instance(::Type{BasicUserRoles}, value)
 end
 
 function initFieldsBasicUserRoles(this::BasicUserRoles)
-    this.roleVector = nothing
-    this.roleVector = newBasicArrayListD()
+    this.roleVector = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -60,11 +61,11 @@ function getRole(this::BasicUserRoles, role)
         local roleVector = AllBinary.getAll(this)
         local size::Int32 = AllBinary.size(roleVector)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             local userRole = (AllBinary.get(roleVector, index))
-            if jCompareTo(role, AllBinary.toString(userRole)) == Int32(0)
+            if jCompareTo(role, AllBinary.toString(userRole)) == (0 % Int32)
                 return userRole
             end
             finally

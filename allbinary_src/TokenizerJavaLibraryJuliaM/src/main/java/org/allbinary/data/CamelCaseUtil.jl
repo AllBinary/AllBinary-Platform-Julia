@@ -14,10 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.data
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.string.StringValidationUtil
+# java-import org.allbinary.logic.string.tokens.Tokenizer
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct CamelCaseUtil <: JObject
     commonSeps::Any
-    CamelCaseUtil() = new()
+    CamelCaseUtil() = new(nothing)
 end
 
 const CamelCaseUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +32,7 @@ const CamelCaseUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{CamelCaseUtil})
     if !CamelCaseUtil_instanceSet[]
         CamelCaseUtil_instanceSet[] = true
-        CamelCaseUtil_instanceValue[] = newCamelCaseUtil()
+        CamelCaseUtil_instanceValue[] = AllBinary.newCamelCaseUtil()
     end
     CamelCaseUtil_instanceValue[]
 end
@@ -35,7 +42,6 @@ function staticSet_instance(::Type{CamelCaseUtil}, value)
 end
 
 function initFieldsCamelCaseUtil(this::CamelCaseUtil)
-    this.commonSeps = nothing
     this.commonSeps = AllBinary.getInstance(CommonSeps)
     nothing
 end
@@ -56,20 +62,20 @@ function getInstance(::Type{CamelCaseUtil})
 end
 
 
-function getAsCamelCase(this::CamelCaseUtil, string, stringBuilder)
+function getAsCamelCase(this::CamelCaseUtil, string, stringBuilder::jOverloadType(:StringMaker))
         local stringValidationUtil = AllBinary.getInstance(StringValidationUtil)
-        AllBinary.delete(stringBuilder, Int32(0), AllBinary.length(stringBuilder))
-        local list = newBasicArrayListD()
-        local tokenizer = newTokenizer(this.commonSeps.UNDERSCORE)
+        AllBinary.delete(stringBuilder, (0 % Int32), AllBinary.length(stringBuilder))
+        local list = AllBinary.newBasicArrayListD()
+        local tokenizer = AllBinary.newTokenizer(this.commonSeps.UNDERSCORE)
         AllBinary.getTokensFromString(tokenizer, string, list)
         local size::Int32 = AllBinary.size(list)
         local word = nothing
         let
-            local i::Int32 = Int32(0)
+            local i::Int32 = (0 % Int32)
             while i < size
             try
             word = (AllBinary.get(list, i))
-            word = (AllBinary.isEmpty(stringValidationUtil, word) ? word : AllBinary.toString(AllBinary.append(AllBinary.appendchar(newStringMaker(), AllBinary.toUpperCase(Character, jCharAt(word, Int32(0)))), Base.lowercase(jSubstring(word, Int32(1))))))
+            word = (AllBinary.isEmpty(stringValidationUtil, word) ? word : AllBinary.toString(AllBinary.append(AllBinary.appendchar(AllBinary.newStringMaker(), AllBinary.toUpperCase(Character, jCharAt(word, (0 % Int32)))), Base.lowercase(jSubstring(word, (1 % Int32))))))
             AllBinary.append(stringBuilder, word)
             finally
                 i += Int32(1)

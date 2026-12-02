@@ -14,27 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import java.io.BufferedReader
+# java-import java.io.FileReader
+# java-import org.allbinary.logic.io.file.AbFile
+# java-import org.allbinary.logic.io.file.AbFileNativeUtil
 
 mutable struct BufferedLineReader <: JObject
     tmpIn::Any
-    BufferedLineReader() = new()
+    BufferedLineReader() = new(nothing)
 end
 
 
 function initFieldsBufferedLineReader(this::BufferedLineReader)
-    this.tmpIn = nothing
     
     nothing
 end
 
 
-function initBufferedLineReader(this::BufferedLineReader, file)
+function initBufferedLineReader(this::BufferedLineReader, file::jOverloadType(:AbFile))
         initFieldsBufferedLineReader(this)
-        this.tmpIn = newBufferedReader(newFileReader(AllBinary.get(AbFileNativeUtil, file)))
+        this.tmpIn = AllBinary.newBufferedReader(AllBinary.newFileReader(AllBinary.get(AbFileNativeUtil, file)))
         nothing
 end
 
-function newBufferedLineReader(file)
+function newBufferedLineReader(file::jOverloadType(:AbFile))
+    initializeJavaClass(BufferedLineReader)
     this = BufferedLineReader()
     initBufferedLineReader(this, file)
     this
@@ -63,6 +67,6 @@ end
 
 
 function getCurrent(this::BufferedLineReader)
-        return Int32(0)
+        return (0 % Int32)
 end
 

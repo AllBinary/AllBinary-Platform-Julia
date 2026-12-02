@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.multiplayer.layer
+# java-import org.allbinary.game.identification.Group
+# java-import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.view.ViewPositionBase
+# java-interfaces MultiPlayerGameLayer MultiPlayerGameLayerInterface
 
 # extends CollidableDestroyableDamageableLayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MultiPlayerGameLayer <: JObject
@@ -26,12 +31,13 @@ function initFieldsMultiPlayerGameLayer(this::MultiPlayerGameLayer)
 end
 
 
-function initMultiPlayerGameLayer(this::MultiPlayerGameLayer, remoteInfo, groupInterface, name, layerInfo, viewPosition)
-        initCollidableDestroyableDamageableLayer(this, groupInterface, name, layerInfo, viewPosition)
+function initMultiPlayerGameLayer(this::MultiPlayerGameLayer, remoteInfo::jOverloadType(:RemoteInfo), groupInterface, name, layerInfo::jOverloadType(:Rectangle), viewPosition::jOverloadType(:ViewPositionBase))
+        jInitBase(:CollidableDestroyableDamageableLayer, this, groupInterface, name, layerInfo, viewPosition)
         nothing
 end
 
-function newMultiPlayerGameLayer(remoteInfo, groupInterface, name, layerInfo, viewPosition)
+function newMultiPlayerGameLayer(remoteInfo::jOverloadType(:RemoteInfo), groupInterface, name, layerInfo::jOverloadType(:Rectangle), viewPosition::jOverloadType(:ViewPositionBase))
+    initializeJavaClass(MultiPlayerGameLayer)
     this = MultiPlayerGameLayer()
     initMultiPlayerGameLayer(this, remoteInfo, groupInterface, name, layerInfo, viewPosition)
     this
@@ -56,6 +62,6 @@ end
 
 
 function getFiring(this::MultiPlayerGameLayer)
-        return Int32(0)
+        return (0 % Int32)
 end
 

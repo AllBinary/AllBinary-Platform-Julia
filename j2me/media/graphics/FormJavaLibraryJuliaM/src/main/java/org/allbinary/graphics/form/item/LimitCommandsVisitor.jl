@@ -14,23 +14,28 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
+# java-import javax.microedition.lcdui.Command
+# java-import org.allbinary.game.commands.GameCommandsFactory
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.graphics.form.ScreenInfo
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.util.visitor.Visitor
 
 # extends Visitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LimitCommandsVisitor <: JObject
     isNotSmallDisplay::Bool
-    LimitCommandsVisitor() = new()
+    LimitCommandsVisitor() = new(false)
 end
 
 
 function initFieldsLimitCommandsVisitor(this::LimitCommandsVisitor)
-    this.isNotSmallDisplay = false
     
     nothing
 end
 
 
 function initLimitCommandsVisitor(this::LimitCommandsVisitor)
-        initVisitor(this)
+        jInitBase(:Visitor, this)
         initFieldsLimitCommandsVisitor(this)
         local displayInfo = AllBinary.getInstance(DisplayInfoSingleton)
         this.isNotSmallDisplay = (AllBinary.isPortrait(displayInfo) && AllBinary.getLastHeight(displayInfo) > AllBinary.getInstance(ScreenInfo).SMALL_WIDTH) || (!AllBinary.isPortrait(displayInfo) && AllBinary.getLastHeight(displayInfo) > AllBinary.getInstance(ScreenInfo).SMALL_HEIGHT)
@@ -38,6 +43,7 @@ function initLimitCommandsVisitor(this::LimitCommandsVisitor)
 end
 
 function newLimitCommandsVisitor()
+    initializeJavaClass(LimitCommandsVisitor)
     this = LimitCommandsVisitor()
     initLimitCommandsVisitor(this)
     this
@@ -47,7 +53,7 @@ end
 function visit(this::LimitCommandsVisitor, anyType)
         local command = (anyType)
         local booleanFactory = AllBinary.getInstance(BooleanFactory)
-        if this.isNotSmallDisplay || AllBinary.getPriority(command) == Int32(1) || command === AllBinary.getInstance(GameCommandsFactory).EXIT_COMMAND || command === AllBinary.getInstance(GameCommandsFactory).EXIT_WITHOUT_PROGRESS_COMMAND
+        if this.isNotSmallDisplay || AllBinary.getPriority(command) == (1 % Int32) || command === AllBinary.getInstance(GameCommandsFactory).EXIT_COMMAND || command === AllBinary.getInstance(GameCommandsFactory).EXIT_WITHOUT_PROGRESS_COMMAND
             return booleanFactory.TRUE
         else
             return booleanFactory.FALSE

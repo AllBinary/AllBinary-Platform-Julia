@@ -14,11 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.pipeline.BasicGraphicsPipeline
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListS
 
 mutable struct VectorMirrorGenerator <: JObject
     logUtil::Any
     vectorAnimationUtil::Any
-    VectorMirrorGenerator() = new()
+    VectorMirrorGenerator() = new(nothing, nothing)
 end
 
 const VectorMirrorGenerator_instanceValue = Ref{Any}(nothing)
@@ -26,7 +33,7 @@ const VectorMirrorGenerator_instanceSet = Ref(false)
 function staticGet_instance(::Type{VectorMirrorGenerator})
     if !VectorMirrorGenerator_instanceSet[]
         VectorMirrorGenerator_instanceSet[] = true
-        VectorMirrorGenerator_instanceValue[] = newVectorMirrorGenerator()
+        VectorMirrorGenerator_instanceValue[] = AllBinary.newVectorMirrorGenerator()
     end
     VectorMirrorGenerator_instanceValue[]
 end
@@ -36,8 +43,6 @@ function staticSet_instance(::Type{VectorMirrorGenerator}, value)
 end
 
 function initFieldsVectorMirrorGenerator(this::VectorMirrorGenerator)
-    this.logUtil = nothing
-    this.vectorAnimationUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.vectorAnimationUtil = AllBinary.getInstance(VectorAnimationUtil)
     nothing
@@ -56,32 +61,33 @@ function initVectorMirrorGenerator(this::VectorMirrorGenerator)
 end
 
 function newVectorMirrorGenerator()
+    initializeJavaClass(VectorMirrorGenerator)
     this = VectorMirrorGenerator()
     initVectorMirrorGenerator(this)
     this
 end
 
 
-function getInstance(this::VectorMirrorGenerator, points, width)
+function getInstance(this::VectorMirrorGenerator, points::Union{Nothing,AbstractVector}, width::Signed)
         try
             local pointFactory = AllBinary.getInstance(PointFactory)
             local pointBasicArrayList = nothing
             local nextPoints = nothing
             local size2::Int32 = Int32(0)
             local size::Int32 = jArrayLength(points)
-            local pointsBasicArrayList = newBasicArrayListS(size)
+            local pointsBasicArrayList = AllBinary.newBasicArrayListS(size)
             let
-                local frame::Int32 = Int32(0)
+                local frame::Int32 = (0 % Int32)
                 while frame < size
                 try
                 nextPoints = points[frame + 1]
                 size2 = jArrayLength(nextPoints)
-                pointBasicArrayList = newBasicArrayListS(size2)
+                pointBasicArrayList = AllBinary.newBasicArrayListS(size2)
                 let
-                    local index::Int32 = Int32(0)
+                    local index::Int32 = (0 % Int32)
                     while index < size2
                     try
-                    AllBinary.add(pointBasicArrayList, AllBinary.createXY(pointFactory, nextPoints[index + 1][Int32(0) + 1], nextPoints[index + 1][Int32(1) + 1]))
+                    AllBinary.add(pointBasicArrayList, AllBinary.createXY(pointFactory, nextPoints[index + 1][(0 % Int32) + 1], nextPoints[index + 1][(1 % Int32) + 1]))
                     finally
                         index += Int32(1)
                     end
@@ -94,7 +100,7 @@ function getInstance(this::VectorMirrorGenerator, points, width)
                 end
             end
             let
-                index = Int32(0)
+                index = (0 % Int32)
                 while index < jArrayLength(points)
                 try
                 AllBinary.add(pointsBasicArrayList, AllBinary.getInstance(this, (pointsBasicArrayList.objectArray[index + 1]), width))
@@ -113,8 +119,8 @@ function getInstance(this::VectorMirrorGenerator, points, width)
 end
 
 
-function getInstance(this::VectorMirrorGenerator, pointBasicArrayList, width)
-        local graphicsPipe = newBasicGraphicsPipeline(pointBasicArrayList)
+function getInstance(this::VectorMirrorGenerator, pointBasicArrayList::jOverloadType(:BasicArrayList), width::Signed)
+        local graphicsPipe = AllBinary.newBasicGraphicsPipeline(pointBasicArrayList)
         AllBinary.createMatrix(graphicsPipe)
         AllBinary.mirror(graphicsPipe, width)
         return AllBinary.getMatrix(graphicsPipe)

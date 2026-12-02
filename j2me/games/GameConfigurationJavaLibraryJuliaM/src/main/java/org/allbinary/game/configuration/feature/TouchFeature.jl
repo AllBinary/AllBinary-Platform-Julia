@@ -27,11 +27,12 @@ end
 
 
 function initTouchFeature(this::TouchFeature, name)
-        initFeature(this, name)
+        jInitBase(:Feature, this, name)
         nothing
 end
 
 function newTouchFeature(name)
+    initializeJavaClass(TouchFeature)
     this = TouchFeature()
     initTouchFeature(this, name)
     this

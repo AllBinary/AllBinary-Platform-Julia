@@ -14,6 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.game.input.GameKey
+# java-import org.allbinary.game.input.GameKeyEventSourceInterface
+# java-import org.allbinary.game.input.Input
+# java-import org.allbinary.game.input.InputFactory
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.game.input.event.GameKeyEventFactory
+# java-import org.allbinary.game.input.mapping.InputToGameKeyMapping
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces TouchButtonInput GameKeyEventSourceInterface
 
 # extends Input: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TouchButtonInput <: JObject
@@ -21,15 +31,11 @@ mutable struct TouchButtonInput <: JObject
     gameKeyEventFactory::Any
     TOUCH_BUTTON_SOURCE_ID::Int32
     gameKeyEvent::Any
-    TouchButtonInput() = new()
+    TouchButtonInput() = new(nothing, nothing, Int32(0), nothing)
 end
 
 
 function initFieldsTouchButtonInput(this::TouchButtonInput)
-    this.logUtil = nothing
-    this.gameKeyEventFactory = nothing
-    this.TOUCH_BUTTON_SOURCE_ID = Int32(0)
-    this.gameKeyEvent = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.gameKeyEventFactory = AllBinary.getInstance(GameKeyEventFactory)
     this.TOUCH_BUTTON_SOURCE_ID = this.gameKeyEventFactory.TOUCH_BUTTON_SOURCE_ID
@@ -39,7 +45,7 @@ end
 
 
 function initTouchButtonInput(this::TouchButtonInput, id, name)
-        initInput(this, id, name)
+        jInitBase(:Input, this, id, name)
         initFieldsTouchButtonInput(this)
         local inputFactory = AllBinary.getInstance(InputFactory)
         AllBinary.add(inputFactory, AllBinary.getId(this), this)
@@ -47,13 +53,14 @@ function initTouchButtonInput(this::TouchButtonInput, id, name)
 end
 
 function newTouchButtonInput(id, name)
+    initializeJavaClass(TouchButtonInput)
     this = TouchButtonInput()
     initTouchButtonInput(this, id, name)
     this
 end
 
 
-function update(this::TouchButtonInput, inputToGameKeyMapping)
+function update(this::TouchButtonInput, inputToGameKeyMapping::jOverloadType(:InputToGameKeyMapping))
         try
             local gameKey = AllBinary.getInstance(inputToGameKeyMapping, AllBinary.getId(this))
             this.gameKeyEvent = AllBinary.getInstanceForInput(this.gameKeyEventFactory, this, gameKey)

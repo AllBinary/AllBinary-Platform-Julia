@@ -17,7 +17,7 @@
 
 mutable struct LockedResources <: JObject
     LOCKED_DEMO_GAME_FEATURE_RESOURCE::Any
-    LockedResources() = new()
+    LockedResources() = new(nothing)
 end
 
 const LockedResources_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const LockedResources_instanceSet = Ref(false)
 function staticGet_instance(::Type{LockedResources})
     if !LockedResources_instanceSet[]
         LockedResources_instanceSet[] = true
-        LockedResources_instanceValue[] = newLockedResources()
+        LockedResources_instanceValue[] = AllBinary.newLockedResources()
     end
     LockedResources_instanceValue[]
 end
@@ -35,7 +35,6 @@ function staticSet_instance(::Type{LockedResources}, value)
 end
 
 function initFieldsLockedResources(this::LockedResources)
-    this.LOCKED_DEMO_GAME_FEATURE_RESOURCE = nothing
     this.LOCKED_DEMO_GAME_FEATURE_RESOURCE = "/locked_demo_game_feature_64_by_64.png"
     nothing
 end

@@ -18,13 +18,11 @@
 mutable struct LogConfigType <: JObject
     name::Any
     description::Any
-    LogConfigType() = new()
+    LogConfigType() = new(nothing, nothing)
 end
 
 
 function initFieldsLogConfigType(this::LogConfigType)
-    this.name = nothing
-    this.description = nothing
     
     
     nothing
@@ -39,6 +37,7 @@ function initLogConfigType(this::LogConfigType, name, description)
 end
 
 function newLogConfigType(name, description)
+    initializeJavaClass(LogConfigType)
     this = LogConfigType()
     initLogConfigType(this, name, description)
     this

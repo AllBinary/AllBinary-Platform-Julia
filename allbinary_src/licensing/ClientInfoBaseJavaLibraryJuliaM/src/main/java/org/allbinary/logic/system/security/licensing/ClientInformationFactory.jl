@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct ClientInformationFactory <: JObject
     ClientInformationFactory() = new()
@@ -40,6 +43,6 @@ function getInstance(this::ClientInformationFactory)
         local commonStrings = AllBinary.getInstance(CommonStrings)
         AllBinary.putF(logUtil, commonStrings.NOT_IMPLEMENTED, this, commonStrings.GET_INSTANCE)
         local stringUtil = AllBinary.getInstance(StringUtil)
-        return newClientInformation(stringUtil.NULL_STRING, stringUtil.NULL_STRING, stringUtil.NULL_STRING, stringUtil.NULL_STRING)
+        return AllBinary.newClientInformation(stringUtil.NULL_STRING, stringUtil.NULL_STRING, stringUtil.NULL_STRING, stringUtil.NULL_STRING)
 end
 

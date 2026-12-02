@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.gyro
+# java-import org.allbinary.input.AllBinarySensorListener
+# java-import org.allbinary.logic.math.Orientation
+# java-interfaces NoGyroSensor AllBinarySensorListener
 
 # extends AllBinaryOrientationSensor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NoGyroSensor <: JObject
@@ -27,13 +30,14 @@ end
 
 
 function initNoGyroSensor(this::NoGyroSensor)
-        initAllBinaryOrientationSensor(this)
+        jInitBase(:AllBinaryOrientationSensor, this)
         initFieldsNoGyroSensor(this)
         AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         nothing
 end
 
 function newNoGyroSensor()
+    initializeJavaClass(NoGyroSensor)
     this = NoGyroSensor()
     initNoGyroSensor(this)
     this

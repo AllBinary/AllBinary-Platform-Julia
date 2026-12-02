@@ -25,7 +25,7 @@ const TouchButtonGenericActionResource_instanceSet = Ref(false)
 function staticGet_instance(::Type{TouchButtonGenericActionResource})
     if !TouchButtonGenericActionResource_instanceSet[]
         TouchButtonGenericActionResource_instanceSet[] = true
-        TouchButtonGenericActionResource_instanceValue[] = newTouchButtonGenericActionResource()
+        TouchButtonGenericActionResource_instanceValue[] = AllBinary.newTouchButtonGenericActionResource()
     end
     TouchButtonGenericActionResource_instanceValue[]
 end
@@ -45,11 +45,12 @@ end
 
 
 function initTouchButtonGenericActionResource(this::TouchButtonGenericActionResource)
-        initTouchButtonResource(this, "/touch_button_generic_action_64_by_64.png", "/touch_button_generic_action_hint_64_by_64.png")
+        jInitBase(:TouchButtonResource, this, "/touch_button_generic_action_64_by_64.png", "/touch_button_generic_action_hint_64_by_64.png")
         nothing
 end
 
 function newTouchButtonGenericActionResource()
+    initializeJavaClass(TouchButtonGenericActionResource)
     this = TouchButtonGenericActionResource()
     initTouchButtonGenericActionResource(this)
     this

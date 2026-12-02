@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
+# java-import org.allbinary.logic.system.os.GenericOperatingSystem
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
 
 # Java interface AbeClientInformationInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type AbeClientInformationInterface <: JObject end

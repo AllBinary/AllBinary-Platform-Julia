@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.font
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
 
 mutable struct MyFontProcessor <: JObject
     MyFontProcessor() = new()
@@ -24,7 +26,7 @@ const MyFontProcessor_instanceSet = Ref(false)
 function staticGet_instance(::Type{MyFontProcessor})
     if !MyFontProcessor_instanceSet[]
         MyFontProcessor_instanceSet[] = true
-        MyFontProcessor_instanceValue[] = newMyFontProcessor()
+        MyFontProcessor_instanceValue[] = AllBinary.newMyFontProcessor()
     end
     MyFontProcessor_instanceValue[]
 end
@@ -48,12 +50,12 @@ function newMyFontProcessor()
 end
 
 
-function defaultCharWidth(::Type{MyFontProcessor}, font)
+function defaultCharWidth(::Type{MyFontProcessor}, font::jOverloadType(:Font))
         return AllBinary.charWidth(font, UInt16('C'))
 end
 
 
-function defaultStringWidth(::Type{MyFontProcessor}, font, size)
+function defaultStringWidth(::Type{MyFontProcessor}, font::jOverloadType(:Font), size)
         return AllBinary.defaultCharWidth(MyFontProcessor, font) * size
 end
 
@@ -63,7 +65,7 @@ function getInstance(::Type{MyFontProcessor})
 end
 
 
-function process(this::MyFontProcessor, graphics)
+function process(this::MyFontProcessor, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

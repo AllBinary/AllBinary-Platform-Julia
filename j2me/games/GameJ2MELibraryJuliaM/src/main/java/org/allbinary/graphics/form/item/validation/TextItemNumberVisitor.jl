@@ -14,29 +14,35 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item.validation
+# java-import org.allbinary.game.input.TextNotificationUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.string.StringValidationUtil
+# java-import org.allbinary.logic.util.visitor.Visitor
+# java-import org.allbinary.string.CommonStrings
 
 # extends Visitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TextItemNumberVisitor <: JObject
     logUtil::Any
-    TextItemNumberVisitor() = new()
+    TextItemNumberVisitor() = new(nothing)
 end
 
 
 function initFieldsTextItemNumberVisitor(this::TextItemNumberVisitor)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
 
 
 function initTextItemNumberVisitor(this::TextItemNumberVisitor)
-        initVisitor(this)
+        jInitBase(:Visitor, this)
         initFieldsTextItemNumberVisitor(this)
         nothing
         nothing
 end
 
 function newTextItemNumberVisitor()
+    initializeJavaClass(TextItemNumberVisitor)
     this = TextItemNumberVisitor()
     initTextItemNumberVisitor(this)
     this
@@ -45,7 +51,7 @@ end
 
 function visit(this::TextItemNumberVisitor, anyType)
         local value = (anyType)
-        if jLength(value) < Int32(2)
+        if jLength(value) < (2 % Int32)
             local stringValidationUtil = AllBinary.getInstance(StringValidationUtil)
             if AllBinary.isNumber(stringValidationUtil, value)
                 return AllBinary.getInstance(BooleanFactory).TRUE

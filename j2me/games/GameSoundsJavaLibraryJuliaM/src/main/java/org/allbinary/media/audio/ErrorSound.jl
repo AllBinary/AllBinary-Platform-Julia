@@ -25,7 +25,7 @@ const ErrorSound_soundInterfaceSet = Ref(false)
 function staticGet_soundInterface(::Type{ErrorSound})
     if !ErrorSound_soundInterfaceSet[]
         ErrorSound_soundInterfaceSet[] = true
-        ErrorSound_soundInterfaceValue[] = newErrorSound()
+        ErrorSound_soundInterfaceValue[] = AllBinary.newErrorSound()
     end
     ErrorSound_soundInterfaceValue[]
 end
@@ -40,11 +40,12 @@ end
 
 
 function initErrorSound(this::ErrorSound)
-        initCompositeSound(this, "resource:/wav/error.wav")
+        jInitBase(:CompositeSound, this, "resource:/wav/error.wav")
         nothing
 end
 
 function newErrorSound()
+    initializeJavaClass(ErrorSound)
     this = ErrorSound()
     initErrorSound(this)
     this

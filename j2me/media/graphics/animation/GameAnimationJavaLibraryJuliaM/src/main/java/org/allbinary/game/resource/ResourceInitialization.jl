@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
+# java-import org.allbinary.init.Init
 
 # extends Init: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ResourceInitialization <: JObject
@@ -26,7 +27,7 @@ function initFieldsResourceInitialization(this::ResourceInitialization)
 end
 
 function initResourceInitialization(this::ResourceInitialization)
-    initInit(this)
+    jInitBase(:Init, this)
     initFieldsResourceInitialization(this)
 end
 

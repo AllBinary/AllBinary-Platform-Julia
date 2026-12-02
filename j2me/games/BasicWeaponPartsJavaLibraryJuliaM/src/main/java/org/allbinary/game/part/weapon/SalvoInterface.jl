@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.part.weapon
+# java-import org.allbinary.game.combat.weapon.WeaponProperties
+# java-import org.allbinary.game.score.ScoreableInterface
+# java-import org.allbinary.layer.AllBinaryLayerManager
 
 # Java interface SalvoInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type SalvoInterface <: JObject end

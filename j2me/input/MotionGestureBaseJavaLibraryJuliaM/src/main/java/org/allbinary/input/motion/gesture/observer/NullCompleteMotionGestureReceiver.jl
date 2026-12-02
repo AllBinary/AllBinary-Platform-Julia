@@ -14,15 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-interfaces NullCompleteMotionGestureReceiver CompleteMotionGestureListenerInterface
 
 mutable struct NullCompleteMotionGestureReceiver <: JObject
     logUtil::Any
-    NullCompleteMotionGestureReceiver() = new()
+    NullCompleteMotionGestureReceiver() = new(nothing)
 end
 
 
 function initFieldsNullCompleteMotionGestureReceiver(this::NullCompleteMotionGestureReceiver)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
@@ -36,13 +39,14 @@ function initNullCompleteMotionGestureReceiver(this::NullCompleteMotionGestureRe
 end
 
 function newNullCompleteMotionGestureReceiver()
+    initializeJavaClass(NullCompleteMotionGestureReceiver)
     this = NullCompleteMotionGestureReceiver()
     initNullCompleteMotionGestureReceiver(this)
     this
 end
 
 
-function onMotionGestureCompleted(this::NullCompleteMotionGestureReceiver, list)
+function onMotionGestureCompleted(this::NullCompleteMotionGestureReceiver, list::jOverloadType(:BasicArrayList))
         nothing
         nothing
 end

@@ -14,26 +14,29 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.vector
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.ColorCompositeInterface
+# java-interfaces CircleFilledAnimation ColorCompositeInterface
 
 # extends Animation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CircleFilledAnimation <: JObject
     width::Int32
     height::Int32
-    CircleFilledAnimation() = new()
+    CircleFilledAnimation() = new(Int32(0), Int32(0))
 end
 
 
 function initFieldsCircleFilledAnimation(this::CircleFilledAnimation)
-    this.width = Int32(0)
-    this.height = Int32(0)
     
     
     nothing
 end
 
 
-function initCircleFilledAnimation(this::CircleFilledAnimation, width, height, basicColor)
-        initAnimation(this)
+function initCircleFilledAnimation(this::CircleFilledAnimation, width, height, basicColor::jOverloadType(:BasicColor))
+        jInitBase(:Animation, this)
         initFieldsCircleFilledAnimation(this)
         this.width = width
         this.height = height
@@ -41,7 +44,8 @@ function initCircleFilledAnimation(this::CircleFilledAnimation, width, height, b
         nothing
 end
 
-function newCircleFilledAnimation(width, height, basicColor)
+function newCircleFilledAnimation(width, height, basicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(CircleFilledAnimation)
     this = CircleFilledAnimation()
     initCircleFilledAnimation(this, width, height, basicColor)
     this
@@ -54,7 +58,7 @@ function nextFrame(this::CircleFilledAnimation)
 end
 
 
-function paintXY(this::CircleFilledAnimation, graphics, x, y)
+function paintXY(this::CircleFilledAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.setBasicColorP3(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this), AllBinary.getColor(this))
         AllBinary.fillRect(graphics, x, y, this.width, this.height)
         nothing
@@ -62,12 +66,12 @@ end
 
 
 function getBasicColorP(this::CircleFilledAnimation)
-        return AllBinary.getBasicColorP(this)
+        return jSuperInvoke(AllBinary.getBasicColorP, Animation, this)
 end
 
 
-function setBasicColorP(this::CircleFilledAnimation, basicColor)
-        AllBinary.setBasicColorP(this, basicColor)
+function setBasicColorP(this::CircleFilledAnimation, basicColor::jOverloadType(:BasicColor))
+        jSuperInvoke(AllBinary.setBasicColorP, Animation, this, basicColor)
         nothing
 end
 

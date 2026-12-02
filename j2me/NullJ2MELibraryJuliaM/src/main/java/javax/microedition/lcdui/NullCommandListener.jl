@@ -1,5 +1,6 @@
 # Generated Code Do Not Modify
 # package javax.microedition.lcdui
+# java-interfaces NullCommandListener CommandListener
 
 mutable struct NullCommandListener <: JObject
     NullCommandListener() = new()
@@ -10,7 +11,7 @@ const NullCommandListener_NULL_COMMAND_LISTENERSet = Ref(false)
 function staticGet_NULL_COMMAND_LISTENER(::Type{NullCommandListener})
     if !NullCommandListener_NULL_COMMAND_LISTENERSet[]
         NullCommandListener_NULL_COMMAND_LISTENERSet[] = true
-        NullCommandListener_NULL_COMMAND_LISTENERValue[] = newNullCommandListener()
+        NullCommandListener_NULL_COMMAND_LISTENERValue[] = AllBinary.newNullCommandListener()
     end
     NullCommandListener_NULL_COMMAND_LISTENERValue[]
 end
@@ -34,7 +35,7 @@ function newNullCommandListener()
 end
 
 
-function commandAction(this::NullCommandListener, c, d)
+function commandAction(this::NullCommandListener, c::jOverloadType(:Command), d::jOverloadType(:Displayable))
         nothing
         nothing
 end

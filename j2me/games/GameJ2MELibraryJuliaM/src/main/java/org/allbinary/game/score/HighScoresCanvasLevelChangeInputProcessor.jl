@@ -14,6 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import javax.microedition.lcdui.Canvas
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.input.event.GameKeyEventHandler
+# java-import org.allbinary.game.input.event.GameKeyEventUtil
+# java-import org.allbinary.game.score.displayable.HighScoresCanvas
+# java-import org.allbinary.graphics.Anchor
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.graphics.font.MyFontProcessor
+# java-import org.allbinary.graphics.font.UpdateMyFontInterface
+# java-import org.allbinary.graphics.font.UpdateMyFontProcessor
+# java-import org.allbinary.util.BasicArrayList
+# java-interfaces HighScoresCanvasLevelChangeInputProcessor UpdateMyFontInterface
 
 # extends HighScoresCanvasInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HighScoresCanvasLevelChangeInputProcessor <: JObject
@@ -22,39 +35,35 @@ mutable struct HighScoresCanvasLevelChangeInputProcessor <: JObject
     myFontProcessor::Any
     anchor::Int32
     fontHeight::Int32
-    HighScoresCanvasLevelChangeInputProcessor() = new()
+    HighScoresCanvasLevelChangeInputProcessor() = new(nothing, nothing, nothing, Int32(0), Int32(0))
 end
 
 
 function initFieldsHighScoresCanvasLevelChangeInputProcessor(this::HighScoresCanvasLevelChangeInputProcessor)
-    this.displayInfoSingleton = nothing
-    this.INSTRUCTIONS = nothing
-    this.myFontProcessor = nothing
-    this.anchor = Int32(0)
-    this.fontHeight = Int32(0)
     this.displayInfoSingleton = AllBinary.getInstance(DisplayInfoSingleton)
     this.INSTRUCTIONS = "(Right = Next Track, Left = Previous Track)"
-    this.myFontProcessor = newUpdateMyFontProcessor(this)
+    this.myFontProcessor = AllBinary.newUpdateMyFontProcessor(this)
     this.anchor = staticGet_TOP_LEFT(Anchor)
-    this.fontHeight = Int32(0)
+    this.fontHeight = (0 % Int32)
     nothing
 end
 
 
-function initHighScoresCanvasLevelChangeInputProcessor(this::HighScoresCanvasLevelChangeInputProcessor, highScoresCanvas)
-        initHighScoresCanvasInputProcessor(this, highScoresCanvas)
+function initHighScoresCanvasLevelChangeInputProcessor(this::HighScoresCanvasLevelChangeInputProcessor, highScoresCanvas::jOverloadType(:HighScoresCanvas))
+        jInitBase(:HighScoresCanvasInputProcessor, this, highScoresCanvas)
         initFieldsHighScoresCanvasLevelChangeInputProcessor(this)
         nothing
 end
 
-function newHighScoresCanvasLevelChangeInputProcessor(highScoresCanvas)
+function newHighScoresCanvasLevelChangeInputProcessor(highScoresCanvas::jOverloadType(:HighScoresCanvas))
+    initializeJavaClass(HighScoresCanvasLevelChangeInputProcessor)
     this = HighScoresCanvasLevelChangeInputProcessor()
     initHighScoresCanvasLevelChangeInputProcessor(this, highScoresCanvas)
     this
 end
 
 
-function updateMeasurement(this::HighScoresCanvasLevelChangeInputProcessor, graphics)
+function updateMeasurement(this::HighScoresCanvasLevelChangeInputProcessor, graphics::jOverloadType(:Graphics))
         local font = AllBinary.getFont(graphics)
         this.fontHeight = AllBinary.getHeight(font)
         this.myFontProcessor = AllBinary.getInstance(MyFontProcessor)
@@ -75,10 +84,13 @@ end
 
 
 function update(this::HighScoresCanvasLevelChangeInputProcessor)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         local list = AllBinary.getGameKeyEventList(this)
         local size::Int32 = AllBinary.size(list)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             local anyType = list.objectArray[index + 1]
@@ -96,14 +108,18 @@ function update(this::HighScoresCanvasLevelChangeInputProcessor)
         end
         AllBinary.clear(list)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function paint(this::HighScoresCanvasLevelChangeInputProcessor, graphics)
+function paint(this::HighScoresCanvasLevelChangeInputProcessor, graphics::jOverloadType(:Graphics))
         AllBinary.process(this.myFontProcessor, graphics)
         local width::Int32 = AllBinary.getLastWidth(this.displayInfoSingleton)
-        local topScoresWidth::Int32 = (AllBinary.stringWidth(AllBinary.getFont(graphics), this.INSTRUCTIONS) >> Int32(1))
-        AllBinary.drawString(graphics, this.INSTRUCTIONS, (width >> Int32(1)) - topScoresWidth, this.fontHeight * Int32(2), this.anchor)
+        local topScoresWidth::Int32 = (AllBinary.stringWidth(AllBinary.getFont(graphics), this.INSTRUCTIONS) >> (1 % Int32))
+        AllBinary.drawString(graphics, this.INSTRUCTIONS, (width >> (1 % Int32)) - topScoresWidth, this.fontHeight * (2 % Int32), this.anchor)
         nothing
 end
 

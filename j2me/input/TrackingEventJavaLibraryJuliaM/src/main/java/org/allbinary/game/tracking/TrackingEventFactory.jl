@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.tracking
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.AllBinaryEventObjectFactoryInterface
+# java-interfaces TrackingEventFactory AllBinaryEventObjectFactoryInterface
 
 mutable struct TrackingEventFactory <: JObject
     TrackingEventFactory() = new()
@@ -32,6 +35,7 @@ function initTrackingEventFactory(this::TrackingEventFactory)
 end
 
 function newTrackingEventFactory()
+    initializeJavaClass(TrackingEventFactory)
     this = TrackingEventFactory()
     initTrackingEventFactory(this)
     this
@@ -39,6 +43,6 @@ end
 
 
 function getInstance(this::TrackingEventFactory)
-        return newTrackingEvent(AllBinary.getInstance(TrackingEventHandler))
+        return AllBinary.newTrackingEvent(AllBinary.getInstance(TrackingEventHandler))
 end
 

@@ -14,33 +14,37 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.identification
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct CompositeGroup <: JObject
     logUtil::Any
     groupInterface::Any
     list::Any
-    CompositeGroup() = new()
+    CompositeGroup() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsCompositeGroup(this::CompositeGroup)
-    this.logUtil = nothing
-    this.groupInterface = nothing
-    this.list = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
 
-function initCompositeGroup(this::CompositeGroup, groupInterface)
+function initCompositeGroup(this::CompositeGroup, groupInterface::jOverloadType(:Group))
         initFieldsCompositeGroup(this)
         this.groupInterface = groupInterface
         nothing
 end
 
-function newCompositeGroup(groupInterface)
+function newCompositeGroup(groupInterface::jOverloadType(:Group))
+    initializeJavaClass(CompositeGroup)
     this = CompositeGroup()
     initCompositeGroup(this, groupInterface)
     this
@@ -53,10 +57,10 @@ function clear(this::CompositeGroup)
 end
 
 
-function add(this::CompositeGroup, groupInterface)
+function add(this::CompositeGroup, groupInterface::jOverloadType(:Group))
         local commonStrings = AllBinary.getInstance(CommonStrings)
         local groupCommonFactory = AllBinary.getInstance(GroupCommonFactory)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, groupCommonFactory.ADDING_LABEL)
         AllBinary.append(stringBuffer, AllBinary.toString(groupInterface))
         AllBinary.append(stringBuffer, groupCommonFactory.TO_LABEL)
@@ -67,7 +71,7 @@ function add(this::CompositeGroup, groupInterface)
 end
 
 
-function isInGroup(this::CompositeGroup, groupInterface)
+function isInGroup(this::CompositeGroup, groupInterface::jOverloadType(:Group))
         if AllBinary.contains(this.list, groupInterface)
             return true
         else

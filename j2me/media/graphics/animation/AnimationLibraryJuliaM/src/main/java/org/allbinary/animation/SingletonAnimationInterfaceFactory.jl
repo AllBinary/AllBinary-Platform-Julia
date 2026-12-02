@@ -14,27 +14,29 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.media.ScaleProperties
+# java-interfaces SingletonAnimationInterfaceFactory AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface
 
 mutable struct SingletonAnimationInterfaceFactory <: JObject
     animationInterface::Any
-    SingletonAnimationInterfaceFactory() = new()
+    SingletonAnimationInterfaceFactory() = new(nothing)
 end
 
 
 function initFieldsSingletonAnimationInterfaceFactory(this::SingletonAnimationInterfaceFactory)
-    this.animationInterface = nothing
     
     nothing
 end
 
 
-function initSingletonAnimationInterfaceFactory(this::SingletonAnimationInterfaceFactory, animationInterface)
+function initSingletonAnimationInterfaceFactory(this::SingletonAnimationInterfaceFactory, animationInterface::jOverloadType(:Animation))
         initFieldsSingletonAnimationInterfaceFactory(this)
         this.animationInterface = animationInterface
         nothing
 end
 
-function newSingletonAnimationInterfaceFactory(animationInterface)
+function newSingletonAnimationInterfaceFactory(animationInterface::jOverloadType(:Animation))
+    initializeJavaClass(SingletonAnimationInterfaceFactory)
     this = SingletonAnimationInterfaceFactory()
     initSingletonAnimationInterfaceFactory(this, animationInterface)
     this
@@ -46,12 +48,12 @@ function getInstance(this::SingletonAnimationInterfaceFactory, instanceId)
 end
 
 
-function getInstanceAnimation(this::SingletonAnimationInterfaceFactory, animationInterface)
+function getInstanceAnimation(this::SingletonAnimationInterfaceFactory, animationInterface::jOverloadType(:Animation))
         return this.animationInterface
 end
 
 
-function setInitialScale(this::SingletonAnimationInterfaceFactory, scaleProperties)
+function setInitialScale(this::SingletonAnimationInterfaceFactory, scaleProperties::jOverloadType(:ScaleProperties))
         nothing
         nothing
 end

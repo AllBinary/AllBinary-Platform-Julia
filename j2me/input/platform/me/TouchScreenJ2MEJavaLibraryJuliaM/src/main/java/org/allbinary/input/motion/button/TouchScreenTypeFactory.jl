@@ -24,7 +24,7 @@ const TouchScreenTypeFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{TouchScreenTypeFactory})
     if !TouchScreenTypeFactory_instanceSet[]
         TouchScreenTypeFactory_instanceSet[] = true
-        TouchScreenTypeFactory_instanceValue[] = newTouchScreenTypeFactory()
+        TouchScreenTypeFactory_instanceValue[] = AllBinary.newTouchScreenTypeFactory()
     end
     TouchScreenTypeFactory_instanceValue[]
 end
@@ -51,6 +51,7 @@ function initTouchScreenTypeFactory(this::TouchScreenTypeFactory)
 end
 
 function newTouchScreenTypeFactory()
+    initializeJavaClass(TouchScreenTypeFactory)
     this = TouchScreenTypeFactory()
     initTouchScreenTypeFactory(this)
     this

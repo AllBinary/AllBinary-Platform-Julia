@@ -14,25 +14,24 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListUtil
 
 mutable struct Shader <: JObject
     shaderName::Any
     shaderStringList::Any
     shaderAsString::Any
     shaderHandle::Int32
-    Shader() = new()
+    Shader() = new(nothing, nothing, nothing, Int32(0))
 end
 
 
 function initFieldsShader(this::Shader)
-    this.shaderName = nothing
-    this.shaderStringList = nothing
-    this.shaderAsString = nothing
-    this.shaderHandle = Int32(0)
     this.shaderName = AllBinary.getInstance(StringUtil).EMPTY_STRING
     this.shaderStringList = AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
     this.shaderAsString = AllBinary.getInstance(StringUtil).EMPTY_STRING
-    this.shaderHandle = Int32(0)
+    
     nothing
 end
 

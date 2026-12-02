@@ -17,12 +17,11 @@
 
 mutable struct TouchScreenType <: JObject
     name::Any
-    TouchScreenType() = new()
+    TouchScreenType() = new(nothing)
 end
 
 
 function initFieldsTouchScreenType(this::TouchScreenType)
-    this.name = nothing
     
     nothing
 end
@@ -35,6 +34,7 @@ function initTouchScreenType(this::TouchScreenType, name)
 end
 
 function newTouchScreenType(name)
+    initializeJavaClass(TouchScreenType)
     this = TouchScreenType()
     initTouchScreenType(this, name)
     this

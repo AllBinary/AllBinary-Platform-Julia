@@ -14,11 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
+# java-import javax.microedition.lcdui.CommandListener
+# java-import javax.microedition.lcdui.TextField
+# java-import org.allbinary.MIDPUtil
+# java-import org.allbinary.game.commands.GameCommandsFactory
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.displayable.screen.CommandForm
+# java-import org.allbinary.logic.ABSystemWrapper
 
 # extends CommandForm: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SaveGameForm <: JObject
     meUtil::Any
-    SaveGameForm() = new()
+    SaveGameForm() = new(nothing)
 end
 
 const SaveGameForm_FORMValue = Ref{Any}(nothing)
@@ -36,14 +43,13 @@ function staticSet_FORM(::Type{SaveGameForm}, value)
 end
 
 function initFieldsSaveGameForm(this::SaveGameForm)
-    this.meUtil = nothing
     this.meUtil = AllBinary.getInstance(MIDPUtil)
     nothing
 end
 
 
-function createForm(::Type{SaveGameForm}, commandListener, title, backgrounBasicColor, foregroundBasicColor)
-        staticSet_FORM(SaveGameForm, newSaveGameForm(commandListener, title, backgrounBasicColor, foregroundBasicColor))
+function createForm(::Type{SaveGameForm}, commandListener::jOverloadType(:CommandListener), title, backgrounBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+        staticSet_FORM(SaveGameForm, AllBinary.newSaveGameForm(commandListener, title, backgrounBasicColor, foregroundBasicColor))
         return staticGet_FORM(SaveGameForm)
 end
 
@@ -53,24 +59,25 @@ function getInstance(::Type{SaveGameForm})
 end
 
 
-function initSaveGameForm(this::SaveGameForm, commandListener, title, backgrounBasicColor, foregroundBasicColor)
-        initCommandForm(this, commandListener, title, backgrounBasicColor, foregroundBasicColor)
+function initSaveGameForm(this::SaveGameForm, commandListener::jOverloadType(:CommandListener), title, backgrounBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+        jInitBase(:CommandForm, this, commandListener, title, backgrounBasicColor, foregroundBasicColor)
         initFieldsSaveGameForm(this)
         AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         local timeString = jstr(AllBinary.currentTimeMillis(AllBinary.getInstance(ABSystemWrapper)))
-        AllBinary.appendItem(this.meUtil, this, newTextField("Name: ", timeString, Int32(30), staticGet_ANY(TextField)))
+        AllBinary.appendItem(this.meUtil, this, AllBinary.newTextField("Name: ", timeString, (30 % Int32), staticGet_ANY(TextField)))
         AllBinary.initCommands(this, commandListener)
         nothing
 end
 
-function newSaveGameForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+function newSaveGameForm(commandListener::jOverloadType(:CommandListener), title, backgrounBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(SaveGameForm)
     this = SaveGameForm()
     initSaveGameForm(this, commandListener, title, backgrounBasicColor, foregroundBasicColor)
     this
 end
 
 
-function initCommands(this::SaveGameForm, cmdListener)
+function initCommands(this::SaveGameForm, cmdListener::jOverloadType(:CommandListener))
         local gameCommandsFactory = AllBinary.getInstance(GameCommandsFactory)
         AllBinary.removeAllCommands(this)
         AllBinary.addCommand(this, gameCommandsFactory.SAVE)

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint.help
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct UpdateMyFontProperties <: JObject
     actionStringArray::Any
@@ -23,25 +25,18 @@ mutable struct UpdateMyFontProperties <: JObject
     sepArray::Any
     sepWidthArray::Any
     charHeight::Int32
-    UpdateMyFontProperties() = new()
+    UpdateMyFontProperties() = new(nothing, nothing, nothing, nothing, nothing, nothing, Int32(0))
 end
 
 
 function initFieldsUpdateMyFontProperties(this::UpdateMyFontProperties)
-    this.actionStringArray = nothing
-    this.keymappingBeginWidthArray = nothing
-    this.actionStringDeltaXArray = nothing
-    this.inputDeltaXArray = nothing
-    this.sepArray = nothing
-    this.sepWidthArray = nothing
-    this.charHeight = Int32(0)
     this.actionStringArray = AllBinary.getArrayInstance(AllBinary.getInstance(StringUtil))
     this.keymappingBeginWidthArray = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY
     this.actionStringDeltaXArray = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY
     this.inputDeltaXArray = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY_ARRAY
     this.sepArray = AllBinary.getInstance(StringUtil).ONE_EMPTY_STRING_ARRAY_OF_ARRAYS
     this.sepWidthArray = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY_ARRAY
-    this.charHeight = Int32(0)
+    
     nothing
 end
 

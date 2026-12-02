@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-interfaces ColorCompositeInterface BasicColorCompositeSetterInterface
 
 # Java interface ColorCompositeInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type ColorCompositeInterface <: JObject end

@@ -14,31 +14,42 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.input.PlayerGameInput
+# java-import org.allbinary.game.input.PlayerGameInputCompositeInterface
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.graphics.displayable.CanvasStrings
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.view.StaticViewPosition
+# java-interfaces PlayerGameInputGameLayer PlayerGameInputCompositeInterface
 
 # extends AllBinaryGameLayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PlayerGameInputGameLayer <: JObject
     playerGameInput::Any
-    PlayerGameInputGameLayer() = new()
+    PlayerGameInputGameLayer() = new(nothing)
 end
 
 
 function initFieldsPlayerGameInputGameLayer(this::PlayerGameInputGameLayer)
-    this.playerGameInput = nothing
     
     nothing
 end
 
 
 function initPlayerGameInputGameLayer(this::PlayerGameInputGameLayer, playerInputId)
-        initAllBinaryGameLayer(this, AllBinary.getInstance(StringUtil).EMPTY_STRING, newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, Int32(0), Int32(0)), newStaticViewPosition(Int32(0), Int32(0), Int32(0)))
+        jInitBase(:AllBinaryGameLayer, this, AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, (0 % Int32), (0 % Int32)), AllBinary.newStaticViewPosition((0 % Int32), (0 % Int32), (0 % Int32)))
         initFieldsPlayerGameInputGameLayer(this)
-        this.playerGameInput = newPlayerGameInput(AllBinary.getGameKeyEventList(this), newBasicArrayListD(), playerInputId)
+        this.playerGameInput = AllBinary.newPlayerGameInput(AllBinary.getGameKeyEventList(this), AllBinary.newBasicArrayListD(), playerInputId)
         local canvasStrings = AllBinary.getInstance(CanvasStrings)
         AllBinary.putF(this.logUtil, "Danger Danger Danger: Should Not Be Called Except For Testing Input", this, canvasStrings.PAINT)
         nothing
 end
 
 function newPlayerGameInputGameLayer(playerInputId)
+    initializeJavaClass(PlayerGameInputGameLayer)
     this = PlayerGameInputGameLayer()
     initPlayerGameInputGameLayer(this, playerInputId)
     this
@@ -56,13 +67,13 @@ function initInputProcessors(this::PlayerGameInputGameLayer)
 end
 
 
-function processInput(this::PlayerGameInputGameLayer, myManager)
+function processInput(this::PlayerGameInputGameLayer, myManager::jOverloadType(:AllBinaryLayerManager))
         nothing
         nothing
 end
 
 
-function paint(this::PlayerGameInputGameLayer, graphics)
+function paint(this::PlayerGameInputGameLayer, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

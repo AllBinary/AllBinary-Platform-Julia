@@ -14,11 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.hud.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.NullEventListener
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
+# java-import org.allbinary.util.BasicArrayList
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameNotificationEventHandler <: JObject
     enabled::Bool
-    GameNotificationEventHandler() = new()
+    GameNotificationEventHandler() = new(false)
 end
 
 const GameNotificationEventHandler_instanceValue = Ref{Any}(nothing)
@@ -26,7 +31,7 @@ const GameNotificationEventHandler_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameNotificationEventHandler})
     if !GameNotificationEventHandler_instanceSet[]
         GameNotificationEventHandler_instanceSet[] = true
-        GameNotificationEventHandler_instanceValue[] = newGameNotificationEventHandler()
+        GameNotificationEventHandler_instanceValue[] = AllBinary.newGameNotificationEventHandler()
     end
     GameNotificationEventHandler_instanceValue[]
 end
@@ -36,20 +41,20 @@ function staticSet_instance(::Type{GameNotificationEventHandler}, value)
 end
 
 function initFieldsGameNotificationEventHandler(this::GameNotificationEventHandler)
-    this.enabled = false
     this.enabled = true
     nothing
 end
 
 
 function initGameNotificationEventHandler(this::GameNotificationEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsGameNotificationEventHandler(this)
         nothing
         nothing
 end
 
 function newGameNotificationEventHandler()
+    initializeJavaClass(GameNotificationEventHandler)
     this = GameNotificationEventHandler()
     initGameNotificationEventHandler(this)
     this
@@ -57,16 +62,23 @@ end
 
 
 function removeAllListeners(this::GameNotificationEventHandler)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         local eventListenerInterface = staticGet_NULL_EVENT_LISTENER(NullEventListener)
         local list = this.eventListenerInterfaceList
-        if AllBinary.size(list) > Int32(0)
-            eventListenerInterface = (list.objectArray[Int32(0) + 1])
+        if AllBinary.size(list) > (0 % Int32)
+            eventListenerInterface = (list.objectArray[(0 % Int32) + 1])
         end
-        AllBinary.removeAllListeners(this)
+        jSuperInvoke(AllBinary.removeAllListeners, BasicEventHandler, this)
         if eventListenerInterface !== staticGet_NULL_EVENT_LISTENER(NullEventListener)
             AllBinary.addListenerInterface(this, eventListenerInterface)
         end
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
@@ -75,7 +87,7 @@ function getInstance(::Type{GameNotificationEventHandler})
 end
 
 
-function process(this::GameNotificationEventHandler, eventObject, eventListenerInterface)
+function process(this::GameNotificationEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         if !this.enabled
             return
         end

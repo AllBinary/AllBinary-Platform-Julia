@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.event
+# java-import org.allbinary.logic.util.cache.BaseCircularPool
+# java-import org.allbinary.util.CircularIndexUtil
 
 # extends BaseCircularPool: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AllBinaryEventCircularPool <: JObject
@@ -26,8 +28,8 @@ function initFieldsAllBinaryEventCircularPool(this::AllBinaryEventCircularPool)
 end
 
 
-function initAllBinaryEventCircularPool(this::AllBinaryEventCircularPool, max)
-        initBaseCircularPool(this)
+function jCtorAllBinaryEventCircularPool(this::AllBinaryEventCircularPool, max)
+        jInitBase(:BaseCircularPool, this)
         initFieldsAllBinaryEventCircularPool(this)
         this.OBJECT_ARRAY = jNewArray(Any, max, nothing)
         this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, max)
@@ -35,17 +37,18 @@ function initAllBinaryEventCircularPool(this::AllBinaryEventCircularPool, max)
 end
 
 function newAllBinaryEventCircularPool(max)
+    initializeJavaClass(AllBinaryEventCircularPool)
     this = AllBinaryEventCircularPool()
-    initAllBinaryEventCircularPool(this, max)
+    jCtorAllBinaryEventCircularPool(this, max)
     this
 end
 
 
-function initAllBinaryEventCircularPool(this::AllBinaryEventCircularPool, allBinaryEventObjectFactoryInterface)
-        AllBinary.setIndex(this.circularIndexUtil, Int32(0))
+function initAllBinaryEventCircularPool(this::AllBinaryEventCircularPool, allBinaryEventObjectFactoryInterface::jOverloadType(:AllBinaryEventObjectFactoryInterface))
+        AllBinary.setIndex(this.circularIndexUtil, (0 % Int32))
         local size::Int32 = AllBinary.getSize(this.circularIndexUtil)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             this.OBJECT_ARRAY[index + 1] = AllBinary.getInstance(allBinaryEventObjectFactoryInterface)

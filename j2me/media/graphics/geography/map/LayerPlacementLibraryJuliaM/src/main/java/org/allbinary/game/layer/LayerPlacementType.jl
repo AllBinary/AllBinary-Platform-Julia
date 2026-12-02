@@ -17,12 +17,11 @@
 
 mutable struct LayerPlacementType <: JObject
     type_::Int32
-    LayerPlacementType() = new()
+    LayerPlacementType() = new(Int32(0))
 end
 
 
 function initFieldsLayerPlacementType(this::LayerPlacementType)
-    this.type_ = Int32(0)
     
     nothing
 end
@@ -35,6 +34,7 @@ function initLayerPlacementType(this::LayerPlacementType, type_)
 end
 
 function newLayerPlacementType(type_)
+    initializeJavaClass(LayerPlacementType)
     this = LayerPlacementType()
     initLayerPlacementType(this, type_)
     this

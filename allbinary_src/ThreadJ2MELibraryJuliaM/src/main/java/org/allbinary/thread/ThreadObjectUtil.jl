@@ -1,9 +1,10 @@
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+# java-import org.allbinary.TsUtil
 
 mutable struct ThreadObjectUtil <: JObject
     NULL_PRIORITY_RUNNABLE::Any
-    ThreadObjectUtil() = new()
+    ThreadObjectUtil() = new(nothing)
 end
 
 const ThreadObjectUtil_instanceValue = Ref{Any}(nothing)
@@ -11,7 +12,7 @@ const ThreadObjectUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ThreadObjectUtil})
     if !ThreadObjectUtil_instanceSet[]
         ThreadObjectUtil_instanceSet[] = true
-        ThreadObjectUtil_instanceValue[] = newThreadObjectUtil()
+        ThreadObjectUtil_instanceValue[] = AllBinary.newThreadObjectUtil()
     end
     ThreadObjectUtil_instanceValue[]
 end
@@ -21,8 +22,7 @@ function staticSet_instance(::Type{ThreadObjectUtil}, value)
 end
 
 function initFieldsThreadObjectUtil(this::ThreadObjectUtil)
-    this.NULL_PRIORITY_RUNNABLE = nothing
-    this.NULL_PRIORITY_RUNNABLE = newNullPriorityRunnable()
+    this.NULL_PRIORITY_RUNNABLE = AllBinary.newNullPriorityRunnable()
     nothing
 end
 
@@ -60,8 +60,8 @@ function waitObjectFor(this::ThreadObjectUtil, anyType, delay)
 end
 
 
-function processThread(this::ThreadObjectUtil, runnable)
-        local thread = newThread(runnable)
+function processThread(this::ThreadObjectUtil, runnable::jOverloadType(:Runnable))
+        local thread = AllBinary.newThread(runnable)
         AllBinary.start(thread)
         nothing
 end

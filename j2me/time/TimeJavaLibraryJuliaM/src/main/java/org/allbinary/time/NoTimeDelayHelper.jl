@@ -25,7 +25,7 @@ const NoTimeDelayHelper_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{NoTimeDelayHelper})
     if !NoTimeDelayHelper_SINGLETONSet[]
         NoTimeDelayHelper_SINGLETONSet[] = true
-        NoTimeDelayHelper_SINGLETONValue[] = newNoTimeDelayHelper()
+        NoTimeDelayHelper_SINGLETONValue[] = AllBinary.newNoTimeDelayHelper()
     end
     NoTimeDelayHelper_SINGLETONValue[]
 end
@@ -40,11 +40,12 @@ end
 
 
 function initNoTimeDelayHelper(this::NoTimeDelayHelper)
-        initTimeDelayHelper(this, Int32(0))
+        jInitBase(:TimeDelayHelper, this, (0 % Int32))
         nothing
 end
 
 function newNoTimeDelayHelper()
+    initializeJavaClass(NoTimeDelayHelper)
     this = NoTimeDelayHelper()
     initNoTimeDelayHelper(this)
     this

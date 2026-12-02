@@ -14,42 +14,52 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
+# java-import org.allbinary.game.input.InputFactory
+# java-import org.allbinary.input.motion.gesture.MotionGestureInput
+# java-import org.allbinary.input.motion.gesture.TouchMotionGestureFactory
+# java-import org.allbinary.logic.util.event.AllBinaryEventCircularPool
 
 mutable struct MotionEventCircularPool <: JObject
     MIN::Int32
     eventPool::Any
-    MotionEventCircularPool() = new()
+    MotionEventCircularPool() = new(Int32(0), nothing)
 end
 
 
 function initFieldsMotionEventCircularPool(this::MotionEventCircularPool)
-    this.MIN = Int32(0)
-    this.eventPool = nothing
     this.MIN = AllBinary.getId(AllBinary.getInstance(TouchMotionGestureFactory).LAST_MOTION)
-    this.eventPool = newAllBinaryEventCircularPool((AllBinary.getInstance(InputFactory).MAX - Int32(1)) - this.MIN)
+    this.eventPool = AllBinary.newAllBinaryEventCircularPool((AllBinary.getInstance(InputFactory).MAX - (1 % Int32)) - this.MIN)
     nothing
 end
 
 
 function createPool(::Type{MotionEventCircularPool}, id)
-        return newMotionEventCircularPool(id)
+        return AllBinary.newMotionEventCircularPool(id)
 end
 
 
 function initMotionEventCircularPool(this::MotionEventCircularPool, id)
         initFieldsMotionEventCircularPool(this)
-        AllBinary.initAllBinaryEventCircularPool(this.eventPool, newMotionEventFactory(this.eventPool, id))
+        AllBinary.initAllBinaryEventCircularPool(this.eventPool, AllBinary.newMotionEventFactory(this.eventPool, id))
         nothing
 end
 
 function newMotionEventCircularPool(id)
+    initializeJavaClass(MotionEventCircularPool)
     this = MotionEventCircularPool()
     initMotionEventCircularPool(this, id)
     this
 end
 
 
-function getInstance(this::MotionEventCircularPool, motionGestureInput)
+function getInstance(this::MotionEventCircularPool, motionGestureInput::jOverloadType(:MotionGestureInput))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         return (AllBinary.getInstance(this.eventPool, AllBinary.getId(motionGestureInput) - this.MIN))
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion
+# java-import org.allbinary.layer.AllBinaryLayerManager
 
 mutable struct AnalogControllerVisitor <: JObject
     AnalogControllerVisitor() = new()
@@ -35,7 +36,7 @@ function newAnalogControllerVisitor()
 end
 
 
-function process(this::AnalogControllerVisitor, allbinaryLayerManager, analogLocationInputProcessor)
+function process(this::AnalogControllerVisitor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), analogLocationInputProcessor::jOverloadType(:AnalogLocationInputProcessor))
         nothing
         nothing
 end

@@ -14,6 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
+# java-import javax.microedition.lcdui.CommandListener
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.game.displayable.canvas.NullWaitGameRunnable
+# java-import org.allbinary.graphics.displayable.MyCanvas
+# java-import org.allbinary.logic.ABSystemWrapper
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.thread.NullThread
+# java-import org.allbinary.thread.RunnableInterface
+# java-import org.allbinary.thread.ThreadObjectUtil
+# java-import org.allbinary.time.TimeDelayHelper
+# java-import org.allbinary.util.BasicArrayList
+# java-interfaces RunnableCanvas RunnableInterface
 
 # extends MyCanvas: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RunnableCanvas <: JObject
@@ -38,40 +55,19 @@ mutable struct RunnableCanvas <: JObject
     PROCESS_LOOP_SLEEP::Any
     pauseWait::Int64
     notified::Bool
-    RunnableCanvas() = new()
+    RunnableCanvas() = new(nothing, nothing, nothing, nothing, nothing, nothing, false, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, Int64(0), false)
 end
 
 
 function initFieldsRunnableCanvas(this::RunnableCanvas)
-    this.nullUtil = nothing
-    this.stdUtil = nothing
-    this.systemWrapper = nothing
-    this.tsUtil = nothing
-    this.thread = nothing
-    this.currentThread = nothing
-    this.running = false
-    this.loopTimeHelper = nothing
-    this.runnableCanvasRefreshHelper = nothing
-    this.commonLabels = nothing
-    this.threadObjectUtil = nothing
-    this.SET_RUNNING = nothing
-    this.IS_RUNNING = nothing
-    this.THREAD = nothing
-    this.NOT_EQUAL = nothing
-    this.PAUSE_SLEEP = nothing
-    this.START_PAUSE = nothing
-    this.END_PAUSE = nothing
-    this.PROCESS_LOOP_SLEEP = nothing
-    this.pauseWait = Int64(0)
-    this.notified = false
     this.nullUtil = AllBinary.getInstance(NullUtil)
     this.stdUtil = AllBinary.getInstance(StdUtil)
     this.systemWrapper = AllBinary.getInstance(ABSystemWrapper)
     this.tsUtil = AllBinary.getInstance(TsUtil)
     this.thread = staticGet_NULL_THREAD(NullThread)
     this.currentThread = staticGet_NULL_THREAD(NullThread)
-    this.running = false
-    this.loopTimeHelper = newTimeDelayHelper(AllBinary.getInstance(NullWaitGameRunnable).WAIT)
+    
+    this.loopTimeHelper = AllBinary.newTimeDelayHelper(AllBinary.getInstance(NullWaitGameRunnable).WAIT)
     this.runnableCanvasRefreshHelper = AllBinary.getInstance(Processor)
     this.commonLabels = AllBinary.getInstance(CommonLabels)
     this.threadObjectUtil = AllBinary.getInstance(ThreadObjectUtil)
@@ -89,11 +85,11 @@ function initFieldsRunnableCanvas(this::RunnableCanvas)
 end
 
 
-function initRunnableCanvas(this::RunnableCanvas, commandListener, childNameList, hasParam)
-        initMyCanvas(this, AllBinary.getInstance(CommonStrings).UNKNOWN, childNameList)
+function initRunnableCanvas(this::RunnableCanvas, commandListener::jOverloadType(:CommandListener), childNameList::jOverloadType(:BasicArrayList), hasParam)
+        jInitBase(:MyCanvas, this, AllBinary.getInstance(CommonStrings).UNKNOWN, childNameList)
         initFieldsRunnableCanvas(this)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "RunnableCanvas delay: "), ((this.loopTimeHelper.delay) % Int32))), this, this.commonStrings.CONSTRUCTOR)
-        this.runnableCanvasRefreshHelper = newRunnableCanvasRefreshHelper(this)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "RunnableCanvas delay: "), jNarrow(Int32, this.loopTimeHelper.delay))), this, this.commonStrings.CONSTRUCTOR)
+        this.runnableCanvasRefreshHelper = AllBinary.newRunnableCanvasRefreshHelper(this)
         if commandListener !== nothing
             AllBinary.initCommands(this, commandListener)
         elseif hasParam
@@ -102,14 +98,15 @@ function initRunnableCanvas(this::RunnableCanvas, commandListener, childNameList
         nothing
 end
 
-function newRunnableCanvas(commandListener, childNameList, hasParam)
+function newRunnableCanvas(commandListener::jOverloadType(:CommandListener), childNameList::jOverloadType(:BasicArrayList), hasParam)
+    initializeJavaClass(RunnableCanvas)
     this = RunnableCanvas()
     initRunnableCanvas(this, commandListener, childNameList, hasParam)
     this
 end
 
 
-function initCommands(this::RunnableCanvas, cmdListener)
+function initCommands(this::RunnableCanvas, cmdListener::jOverloadType(:CommandListener))
         AllBinary.putF(this.logUtil, this.commonStrings.NOT_IMPLEMENTED, this, "initCommands")
         nothing
 end
@@ -124,7 +121,7 @@ function isMainCanvas(this::RunnableCanvas)
 end
 
 
-function setThread(this::RunnableCanvas, thread)
+function setThread(this::RunnableCanvas, thread::jOverloadType(:Thread))
         this.thread = thread
         nothing
 end
@@ -134,20 +131,28 @@ function setRunning(this::RunnableCanvas, running)
         this.running = running
         if !this.running
             this.thread = staticGet_NULL_THREAD(NullThread)
-            begin
+            let jMonitorLock = jMonitor(this).lock
+        Base.lock(jMonitorLock)
+        try
                 AllBinary.notifyObject(this.threadObjectUtil, this)
-            end
+            finally
+            Base.unlock(jMonitorLock)
         end
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendboolean(AllBinary.append(newStringMaker(), this.IS_RUNNING), this.running)), this, this.SET_RUNNING)
+    end
+        end
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendboolean(AllBinary.append(AllBinary.newStringMaker(), this.IS_RUNNING), this.running)), this, this.SET_RUNNING)
         nothing
 end
 
 
 function isRunning(this::RunnableCanvas)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         if this.thread === this.currentThread
             return this.running
         else
-            local stringBuffer = newStringMaker()
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, this.THREAD)
             if this.thread !== nothing
                 AllBinary.append(stringBuffer, AllBinary.toString(this.thread))
@@ -159,6 +164,10 @@ function isRunning(this::RunnableCanvas)
             AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, this.IS_RUNNING)
             return false
         end
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
@@ -169,8 +178,8 @@ end
 
 function setWait(this::RunnableCanvas, wait)
         this.loopTimeHelper.delay = wait
-        this.pauseWait = ((wait) % Int64) * Int64(3)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "setWait - delay: "), ((this.loopTimeHelper.delay) % Int32))), this, this.commonStrings.CONSTRUCTOR)
+        this.pauseWait = jNarrow(Int64, wait) * Int64(3)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "setWait - delay: "), jNarrow(Int32, this.loopTimeHelper.delay))), this, this.commonStrings.CONSTRUCTOR)
         nothing
 end
 
@@ -204,15 +213,23 @@ end
 
 function stopWaiting(this::RunnableCanvas)
         this.notified = true
-        begin
+        let jMonitorLock = jMonitor(this).lock
+        Base.lock(jMonitorLock)
+        try
             AllBinary.notifyObject(this.threadObjectUtil, this)
+        finally
+            Base.unlock(jMonitorLock)
         end
+    end
         AllBinary.repaint(this)
         nothing
 end
 
 
 function waitOnNotify(this::RunnableCanvas, wait)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         if !this.notified
             if wait > Int64(0)
                 AllBinary.waitObjectFor(this.threadObjectUtil, this, wait)
@@ -221,6 +238,10 @@ function waitOnNotify(this::RunnableCanvas, wait)
             end
         end
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
@@ -244,15 +265,15 @@ end
 function processLoopSleep(this::RunnableCanvas)
         AllBinary.process(this.runnableCanvasRefreshHelper)
         if AllBinary.isPaused(this)
-            local stringMaker = newStringMaker()
+            local stringMaker = AllBinary.newStringMaker()
             if AllBinary.isRunning(this) && !AllBinary.isSingleThread(this)
-                AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                 local currentTimeMillis::Int64 = AllBinary.currentTimeMillis(this.systemWrapper)
                 AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendlong(AllBinary.append(AllBinary.appendlong(AllBinary.append(stringMaker, this.START_PAUSE), currentTimeMillis), this.PAUSE_SLEEP), this.pauseWait)), this, this.PROCESS_LOOP_SLEEP)
                 while AllBinary.isPaused(this) && AllBinary.isRunning(this) && !AllBinary.isSingleThread(this)
                     AllBinary.processSleep(this)
                     if !AllBinary.isPausable(this)
-                        AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                        AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                         AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendlong(AllBinary.append(stringMaker, this.END_PAUSE), currentTimeMillis)), this, this.PROCESS_LOOP_SLEEP)
                         return
                     end
@@ -260,7 +281,7 @@ function processLoopSleep(this::RunnableCanvas)
             end
         end
         local elapsedTime::Int64 = AllBinary.getElapsedTNT(this.loopTimeHelper)
-        local wait::Int64 = ((this.loopTimeHelper.delay) % Int64)
+        local wait::Int64 = jNarrow(Int64, this.loopTimeHelper.delay)
         if elapsedTime > wait
             elapsedTime = wait
         else
@@ -288,6 +309,6 @@ end
 
 
 function getType(this::RunnableCanvas)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 

@@ -14,29 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
+# java-import javax.microedition.lcdui.Command
+# java-import org.allbinary.graphics.color.BasicColor
 
 # extends ABTextItem: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CommandTextItem <: JObject
     command::Any
-    CommandTextItem() = new()
+    CommandTextItem() = new(nothing)
 end
 
 
 function initFieldsCommandTextItem(this::CommandTextItem)
-    this.command = nothing
     
     nothing
 end
 
 
-function initCommandTextItem(this::CommandTextItem, command, layout, altText, backgroundBasicColor, foregroundBasicColor)
-        initABTextItem(this, AllBinary.getLabel(command), layout, altText, backgroundBasicColor, foregroundBasicColor)
+function initCommandTextItem(this::CommandTextItem, command::jOverloadType(:Command), layout, altText, backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+        jInitBase(:ABTextItem, this, AllBinary.getLabel(command), layout, altText, backgroundBasicColor, foregroundBasicColor)
         initFieldsCommandTextItem(this)
         this.command = command
         nothing
 end
 
-function newCommandTextItem(command, layout, altText, backgroundBasicColor, foregroundBasicColor)
+function newCommandTextItem(command::jOverloadType(:Command), layout, altText, backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(CommandTextItem)
     this = CommandTextItem()
     initCommandTextItem(this, command, layout, altText, backgroundBasicColor, foregroundBasicColor)
     this

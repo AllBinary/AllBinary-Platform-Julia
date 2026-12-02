@@ -14,30 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.score
+# java-import org.allbinary.game.score.Scoreable
 
 # extends Scoreable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ScoreableAddOnlyForHud <: JObject
     scoreHudWidget::Any
-    ScoreableAddOnlyForHud() = new()
+    ScoreableAddOnlyForHud() = new(nothing)
 end
 
 
 function initFieldsScoreableAddOnlyForHud(this::ScoreableAddOnlyForHud)
-    this.scoreHudWidget = nothing
     
     nothing
 end
 
 
-function initScoreableAddOnlyForHud(this::ScoreableAddOnlyForHud, scoreVectorGraphic)
-        initScoreable(this, Int32(0))
+function initScoreableAddOnlyForHud(this::ScoreableAddOnlyForHud, scoreVectorGraphic::jOverloadType(:ScoreHudWidget))
+        jInitBase(:Scoreable, this, (0 % Int32))
         initFieldsScoreableAddOnlyForHud(this)
         this.scoreHudWidget = scoreVectorGraphic
-        AllBinary.set(AllBinary.getScoreHudWidget(this), Int32(0))
+        AllBinary.set(AllBinary.getScoreHudWidget(this), (0 % Int32))
         nothing
 end
 
-function newScoreableAddOnlyForHud(scoreVectorGraphic)
+function newScoreableAddOnlyForHud(scoreVectorGraphic::jOverloadType(:ScoreHudWidget))
+    initializeJavaClass(ScoreableAddOnlyForHud)
     this = ScoreableAddOnlyForHud()
     initScoreableAddOnlyForHud(this, scoreVectorGraphic)
     this
@@ -51,7 +52,7 @@ end
 
 
 function addPoints(this::ScoreableAddOnlyForHud, points)
-        AllBinary.addPoints(this, points)
+        jSuperInvoke(AllBinary.addPoints, Scoreable, this, points)
         AllBinary.add(AllBinary.getScoreHudWidget(this), points)
         nothing
 end

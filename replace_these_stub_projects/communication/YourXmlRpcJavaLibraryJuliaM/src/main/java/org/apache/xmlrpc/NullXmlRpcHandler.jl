@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.apache.xmlrpc
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.logic.NullUtil
+# java-interfaces NullXmlRpcHandler XmlRpcHandler
 
 mutable struct NullXmlRpcHandler <: JObject
     NullXmlRpcHandler() = new()
@@ -24,7 +28,7 @@ const NullXmlRpcHandler_NULL_XML_RPC_HANDLERSet = Ref(false)
 function staticGet_NULL_XML_RPC_HANDLER(::Type{NullXmlRpcHandler})
     if !NullXmlRpcHandler_NULL_XML_RPC_HANDLERSet[]
         NullXmlRpcHandler_NULL_XML_RPC_HANDLERSet[] = true
-        NullXmlRpcHandler_NULL_XML_RPC_HANDLERValue[] = newNullXmlRpcHandler()
+        NullXmlRpcHandler_NULL_XML_RPC_HANDLERValue[] = AllBinary.newNullXmlRpcHandler()
     end
     NullXmlRpcHandler_NULL_XML_RPC_HANDLERValue[]
 end
@@ -48,7 +52,7 @@ function newNullXmlRpcHandler()
 end
 
 
-function execute(this::NullXmlRpcHandler, method, params)
+function execute(this::NullXmlRpcHandler, method, params::jOverloadType(:BasicArrayList))
         return AllBinary.getInstance(NullUtil).NULL_OBJECT
 end
 

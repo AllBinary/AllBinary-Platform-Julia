@@ -17,7 +17,7 @@
 
 mutable struct LicenseStrings <: JObject
     LOCKED::Any
-    LicenseStrings() = new()
+    LicenseStrings() = new(nothing)
 end
 
 const LicenseStrings_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const LicenseStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{LicenseStrings})
     if !LicenseStrings_instanceSet[]
         LicenseStrings_instanceSet[] = true
-        LicenseStrings_instanceValue[] = newLicenseStrings()
+        LicenseStrings_instanceValue[] = AllBinary.newLicenseStrings()
     end
     LicenseStrings_instanceValue[]
 end
@@ -35,7 +35,6 @@ function staticSet_instance(::Type{LicenseStrings}, value)
 end
 
 function initFieldsLicenseStrings(this::LicenseStrings)
-    this.LOCKED = nothing
     this.LOCKED = "Demo Locked Feature"
     nothing
 end

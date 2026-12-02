@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.form.item.ABCustomItem
 
 mutable struct ItemIndexPaintable <: JObject
     ItemIndexPaintable() = new()
@@ -24,7 +26,7 @@ const ItemIndexPaintable_instanceSet = Ref(false)
 function staticGet_instance(::Type{ItemIndexPaintable})
     if !ItemIndexPaintable_instanceSet[]
         ItemIndexPaintable_instanceSet[] = true
-        ItemIndexPaintable_instanceValue[] = newItemIndexPaintable()
+        ItemIndexPaintable_instanceValue[] = AllBinary.newItemIndexPaintable()
     end
     ItemIndexPaintable_instanceValue[]
 end
@@ -53,7 +55,7 @@ function getInstance(::Type{ItemIndexPaintable})
 end
 
 
-function paint(this::ItemIndexPaintable, graphics, index, item, dx, dy)
-        return Int32(0)
+function paint(this::ItemIndexPaintable, graphics::jOverloadType(:Graphics), index, item::jOverloadType(:ABCustomItem), dx, dy)
+        return (0 % Int32)
 end
 

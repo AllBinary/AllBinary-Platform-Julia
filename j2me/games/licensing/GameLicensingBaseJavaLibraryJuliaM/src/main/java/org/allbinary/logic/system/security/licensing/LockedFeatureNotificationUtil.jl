@@ -14,10 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
+# java-import org.allbinary.game.layer.hud.event.GameNotificationEvent
+# java-import org.allbinary.game.layer.hud.event.GameNotificationEventHandler
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.media.audio.ErrorSound
+# java-import org.allbinary.media.audio.PrimaryPlayerQueueFactory
 
 mutable struct LockedFeatureNotificationUtil <: JObject
     gameNotificationEvent::Any
-    LockedFeatureNotificationUtil() = new()
+    LockedFeatureNotificationUtil() = new(nothing)
 end
 
 const LockedFeatureNotificationUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +33,7 @@ const LockedFeatureNotificationUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{LockedFeatureNotificationUtil})
     if !LockedFeatureNotificationUtil_instanceSet[]
         LockedFeatureNotificationUtil_instanceSet[] = true
-        LockedFeatureNotificationUtil_instanceValue[] = newLockedFeatureNotificationUtil()
+        LockedFeatureNotificationUtil_instanceValue[] = AllBinary.newLockedFeatureNotificationUtil()
     end
     LockedFeatureNotificationUtil_instanceValue[]
 end
@@ -35,8 +43,7 @@ function staticSet_instance(::Type{LockedFeatureNotificationUtil}, value)
 end
 
 function initFieldsLockedFeatureNotificationUtil(this::LockedFeatureNotificationUtil)
-    this.gameNotificationEvent = nothing
-    this.gameNotificationEvent = newGameNotificationEvent(this, AllBinary.getInstance(LicenseStrings).LOCKED, AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(3)), AllBinary.getInstance(BasicColorFactory).RED, AllBinary.getInstance(BooleanFactory).FALSE)
+    this.gameNotificationEvent = AllBinary.newGameNotificationEvent(this, AllBinary.getInstance(LicenseStrings).LOCKED, AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (3 % Int32)), AllBinary.getInstance(BasicColorFactory).RED, AllBinary.getInstance(BooleanFactory).FALSE)
     nothing
 end
 
@@ -63,7 +70,7 @@ function fire(this::LockedFeatureNotificationUtil)
 end
 
 
-function fireWithColor(this::LockedFeatureNotificationUtil, basicColor)
+function fireWithColor(this::LockedFeatureNotificationUtil, basicColor::jOverloadType(:BasicColor))
         AllBinary.add(AllBinary.getInstance(PrimaryPlayerQueueFactory), AllBinary.getInstance(ErrorSound))
         AllBinary.setBasicColorP(this.gameNotificationEvent, basicColor)
         AllBinary.fireEvent(AllBinary.getInstance(GameNotificationEventHandler), this.gameNotificationEvent)

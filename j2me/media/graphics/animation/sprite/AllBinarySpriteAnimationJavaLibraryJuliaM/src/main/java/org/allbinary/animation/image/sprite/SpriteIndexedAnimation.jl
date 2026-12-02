@@ -14,20 +14,29 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image.sprite
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.game.Sprite
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.graphics.color.ColorCompositeInterface
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonLabels
+# java-interfaces SpriteIndexedAnimation ColorCompositeInterface
 
 # extends IndexedAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SpriteIndexedAnimation <: JObject
     sprite::Any
     image::Any
     basicColorArray::Any
-    SpriteIndexedAnimation() = new()
+    SpriteIndexedAnimation() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsSpriteIndexedAnimation(this::SpriteIndexedAnimation)
-    this.sprite = nothing
-    this.image = nothing
-    this.basicColorArray = nothing
     
     
     
@@ -35,19 +44,20 @@ function initFieldsSpriteIndexedAnimation(this::SpriteIndexedAnimation)
 end
 
 
-function initSpriteIndexedAnimation(this::SpriteIndexedAnimation, sprite, image, basicColorArray, animationBehavior)
-        initIndexedAnimation(this, animationBehavior)
+function initSpriteIndexedAnimation(this::SpriteIndexedAnimation, sprite::jOverloadType(:Sprite), image::jOverloadType(:Image), basicColorArray, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:IndexedAnimation, this, animationBehavior)
         initFieldsSpriteIndexedAnimation(this)
         this.sprite = sprite
         this.image = image
         this.basicColorArray = basicColorArray
-        if jArrayLength(this.basicColorArray) != Int32(0) && AllBinary.getSize(this) != jArrayLength(this.basicColorArray)
-            throw(jNewException("Exception", AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonLabels).TOTAL_LABEL), AllBinary.getSize(this)), "!="), jArrayLength(this.basicColorArray)))))
+        if jArrayLength(this.basicColorArray) != (0 % Int32) && AllBinary.getSize(this) != jArrayLength(this.basicColorArray)
+            throw(jNewException("Exception", AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), AllBinary.getInstance(CommonLabels).TOTAL_LABEL), AllBinary.getSize(this)), "!="), jArrayLength(this.basicColorArray)))))
         end
         nothing
 end
 
-function newSpriteIndexedAnimation(sprite, image, basicColorArray, animationBehavior)
+function newSpriteIndexedAnimation(sprite::jOverloadType(:Sprite), image::jOverloadType(:Image), basicColorArray, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(SpriteIndexedAnimation)
     this = SpriteIndexedAnimation()
     initSpriteIndexedAnimation(this, sprite, image, basicColorArray, animationBehavior)
     this
@@ -59,9 +69,9 @@ function getAnimationSize(this::SpriteIndexedAnimation)
 end
 
 
-function setBasicColorP(this::SpriteIndexedAnimation, basicColor)
+function setBasicColorP(this::SpriteIndexedAnimation, basicColor::jOverloadType(:BasicColor))
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < jArrayLength(this.basicColorArray)
             try
             if basicColor === this.basicColorArray[index + 1]
@@ -86,7 +96,7 @@ function getBasicColorP(this::SpriteIndexedAnimation)
 end
 
 
-function paintFrame(this::SpriteIndexedAnimation, graphics, frame, x, y)
+function paintFrame(this::SpriteIndexedAnimation, graphics::jOverloadType(:Graphics), frame, x, y)
         AllBinary.setFrame(this, frame)
         AllBinary.setPosition(this.sprite, x, y)
         AllBinary.paint(this.sprite, graphics)
@@ -94,14 +104,14 @@ function paintFrame(this::SpriteIndexedAnimation, graphics, frame, x, y)
 end
 
 
-function paintXY(this::SpriteIndexedAnimation, graphics, x, y)
+function paintXY(this::SpriteIndexedAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.setPosition(this.sprite, x, y)
         AllBinary.paint(this.sprite, graphics)
         nothing
 end
 
 
-function paint(this::SpriteIndexedAnimation, graphics)
+function paint(this::SpriteIndexedAnimation, graphics::jOverloadType(:Graphics))
         AllBinary.paint(this.sprite, graphics)
         nothing
 end
@@ -136,7 +146,7 @@ end
 
 
 function isLastFrame(this::SpriteIndexedAnimation)
-        if AllBinary.getFrame(this.sprite) == AllBinary.getSize(this) - Int32(1)
+        if AllBinary.getFrame(this.sprite) == AllBinary.getSize(this) - (1 % Int32)
             return true
         else
             return false

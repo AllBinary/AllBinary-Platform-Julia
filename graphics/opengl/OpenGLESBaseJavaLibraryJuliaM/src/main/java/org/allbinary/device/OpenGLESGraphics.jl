@@ -1,17 +1,23 @@
 # Generated Code Do Not Modify
 # package org.allbinary.device
+# java-import javax.microedition.khronos.opengles.GL
+# java-import javax.microedition.khronos.opengles.GL10
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.font.FontDebugBase
+# java-import org.allbinary.image.opengles.OpenGLSurfaceChangedInterface
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces OpenGLESGraphics OpenGLSurfaceChangedInterface GraphicsInterface
 
 # extends Graphics: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OpenGLESGraphics <: JObject
     commonStrings::Any
     gl::Any
-    OpenGLESGraphics() = new()
+    OpenGLESGraphics() = new(nothing, nothing)
 end
 
 
 function initFieldsOpenGLESGraphics(this::OpenGLESGraphics)
-    this.commonStrings = nothing
-    this.gl = nothing
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.gl = staticGet_NULL_GL10(NullGL10)
     nothing
@@ -19,26 +25,27 @@ end
 
 
 function initOpenGLESGraphics(this::OpenGLESGraphics)
-        initGraphics(this)
+        jInitBase(:Graphics, this)
         initFieldsOpenGLESGraphics(this)
         nothing
         nothing
 end
 
 function newOpenGLESGraphics()
+    initializeJavaClass(OpenGLESGraphics)
     this = OpenGLESGraphics()
     initOpenGLESGraphics(this)
     this
 end
 
 
-function updateGL(this::OpenGLESGraphics, gl)
+function updateGL(this::OpenGLESGraphics, gl::jOverloadType(:GL))
         nothing
         nothing
 end
 
 
-function set(this::OpenGLESGraphics, gl)
+function set(this::OpenGLESGraphics, gl::jOverloadType(:GL))
         nothing
         nothing
 end
@@ -73,7 +80,7 @@ function getGl10(this::OpenGLESGraphics)
 end
 
 
-function setFontDebug(this::OpenGLESGraphics, font, fontDebug)
+function setFontDebug(this::OpenGLESGraphics, font::jOverloadType(:Font), fontDebug::jOverloadType(:FontDebugBase))
         throw(jNewException("RuntimeException", ""))
         nothing
 end

@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.resources
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.util.ABHashtable
 
 mutable struct KeyValueFactory <: JObject
     MAP::Any
-    KeyValueFactory() = new()
+    KeyValueFactory() = new(nothing)
 end
 
 const KeyValueFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const KeyValueFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{KeyValueFactory})
     if !KeyValueFactory_instanceSet[]
         KeyValueFactory_instanceSet[] = true
-        KeyValueFactory_instanceValue[] = newKeyValueFactory()
+        KeyValueFactory_instanceValue[] = AllBinary.newKeyValueFactory()
     end
     KeyValueFactory_instanceValue[]
 end
@@ -35,7 +37,6 @@ function staticSet_instance(::Type{KeyValueFactory}, value)
 end
 
 function initFieldsKeyValueFactory(this::KeyValueFactory)
-    this.MAP = nothing
     this.MAP = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
     nothing
 end

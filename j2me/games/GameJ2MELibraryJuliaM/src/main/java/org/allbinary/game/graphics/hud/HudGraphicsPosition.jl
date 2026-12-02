@@ -14,11 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.graphics.hud
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.PointFactory
 
 mutable struct HudGraphicsPosition <: JObject
     anchor::Int32
     point::Any
-    HudGraphicsPosition() = new()
+    HudGraphicsPosition() = new(Int32(0), nothing)
 end
 
 const HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONValue = Ref{Any}(nothing)
@@ -26,7 +28,7 @@ const HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONSet = Ref(false)
 function staticGet_NULL_HUD_GRAPHICS_POSITION(::Type{HudGraphicsPosition})
     if !HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONSet[]
         HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONSet[] = true
-        HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONValue[] = newHudGraphicsPosition(AllBinary.getInstance(PointFactory).ZERO_ZERO, Int32(9))
+        HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONValue[] = AllBinary.newHudGraphicsPosition(AllBinary.getInstance(PointFactory).ZERO_ZERO, (9 % Int32))
     end
     HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONValue[]
 end
@@ -36,22 +38,21 @@ function staticSet_NULL_HUD_GRAPHICS_POSITION(::Type{HudGraphicsPosition}, value
 end
 
 function initFieldsHudGraphicsPosition(this::HudGraphicsPosition)
-    this.anchor = Int32(0)
-    this.point = nothing
-    this.anchor = Int32(0)
+    
     this.point = AllBinary.getInstance(PointFactory).ZERO_ZERO
     nothing
 end
 
 
-function initHudGraphicsPosition(this::HudGraphicsPosition, point, anchor)
+function initHudGraphicsPosition(this::HudGraphicsPosition, point::jOverloadType(:GPoint), anchor)
         initFieldsHudGraphicsPosition(this)
         AllBinary.setAnchor(this, anchor)
         AllBinary.setPoint(this, point)
         nothing
 end
 
-function newHudGraphicsPosition(point, anchor)
+function newHudGraphicsPosition(point::jOverloadType(:GPoint), anchor)
+    initializeJavaClass(HudGraphicsPosition)
     this = HudGraphicsPosition()
     initHudGraphicsPosition(this, point, anchor)
     this
@@ -74,7 +75,7 @@ function getPoint(this::HudGraphicsPosition)
 end
 
 
-function setPoint(this::HudGraphicsPosition, point)
+function setPoint(this::HudGraphicsPosition, point::jOverloadType(:GPoint))
         this.point = point
         nothing
 end

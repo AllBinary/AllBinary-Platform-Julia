@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
+# java-import org.allbinary.logic.system.security.licensing.ClientInformationFactory
+# java-import org.allbinary.logic.system.security.licensing.LicenseServerInitFileUtil
 
 # extends DemoGameMidlet: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SpecialDemoGameMidlet <: JObject
@@ -26,12 +28,13 @@ function initFieldsSpecialDemoGameMidlet(this::SpecialDemoGameMidlet)
 end
 
 
-function initSpecialDemoGameMidlet(this::SpecialDemoGameMidlet, clientInformationFactory, licenseLoadingType, demoSetupFactory, licenseCheckRunnableFactory)
-        initDemoGameMidlet(this, clientInformationFactory)
+function initSpecialDemoGameMidlet(this::SpecialDemoGameMidlet, clientInformationFactory::jOverloadType(:ClientInformationFactory), licenseLoadingType::jOverloadType(:LicenseLoadingType), demoSetupFactory::jOverloadType(:LicensedDemoSetupFactory), licenseCheckRunnableFactory::jOverloadType(:LicenseCheckRunnableFactory))
+        jInitBase(:DemoGameMidlet, this, clientInformationFactory)
         nothing
 end
 
-function newSpecialDemoGameMidlet(clientInformationFactory, licenseLoadingType, demoSetupFactory, licenseCheckRunnableFactory)
+function newSpecialDemoGameMidlet(clientInformationFactory::jOverloadType(:ClientInformationFactory), licenseLoadingType::jOverloadType(:LicenseLoadingType), demoSetupFactory::jOverloadType(:LicensedDemoSetupFactory), licenseCheckRunnableFactory::jOverloadType(:LicenseCheckRunnableFactory))
+    initializeJavaClass(SpecialDemoGameMidlet)
     this = SpecialDemoGameMidlet()
     initSpecialDemoGameMidlet(this, clientInformationFactory, licenseLoadingType, demoSetupFactory, licenseCheckRunnableFactory)
     this
@@ -45,7 +48,7 @@ end
 
 
 function preInit(this::SpecialDemoGameMidlet)
-        AllBinary.init(newLicenseServerInitFileUtil())
+        AllBinary.init(AllBinary.newLicenseServerInitFileUtil())
         nothing
 end
 

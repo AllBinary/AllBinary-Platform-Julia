@@ -24,7 +24,7 @@ const ByteUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ByteUtil})
     if !ByteUtil_instanceSet[]
         ByteUtil_instanceSet[] = true
-        ByteUtil_instanceValue[] = newByteUtil()
+        ByteUtil_instanceValue[] = AllBinary.newByteUtil()
     end
     ByteUtil_instanceValue[]
 end
@@ -50,6 +50,7 @@ function initByteUtil(this::ByteUtil)
 end
 
 function newByteUtil()
+    initializeJavaClass(ByteUtil)
     this = ByteUtil()
     initByteUtil(this)
     this
@@ -59,11 +60,11 @@ end
 function xor(this::ByteUtil, array, mask)
         local bytes = jNewArray(Int8, jArrayLength(array), Int8(0))
         local size::Int32 = jArrayLength(array)
-        local index::Int32 = Int32(0)
+        local index::Int32 = (0 % Int32)
         local currentByte::Int8 = Int8(0)
         while index < size
             currentByte = array[index + 1]
-            bytes[index + 1] = (((currentByte ⊻ mask)) % Int8)
+            bytes[index + 1] = jNarrow(Int8, (currentByte ⊻ mask))
             index += Int32(1)
         end
         return bytes
@@ -73,9 +74,9 @@ end
 function not(this::ByteUtil, array)
         local bytes = jNewArray(Int8, jArrayLength(array), Int8(0))
         local size::Int32 = jArrayLength(array)
-        local index::Int32 = Int32(0)
+        local index::Int32 = (0 % Int32)
         while index < size
-            bytes[index + 1] = ((~array[index + 1]) % Int8)
+            bytes[index + 1] = jNarrow(Int8, ~array[index + 1])
             index += Int32(1)
         end
         return bytes
@@ -83,30 +84,30 @@ end
 
 
 function xorByte(this::ByteUtil, array, index)
-        local mask::Int8 = Int32(0)
-        if index == Int32(0)
-            mask = Int32(1)
+        local mask::Int8 = (0 % Int32)
+        if index == (0 % Int32)
+            mask = (1 % Int32)
         end
-        if index == Int32(1)
-            mask = Int32(2)
+        if index == (1 % Int32)
+            mask = (2 % Int32)
         end
-        if index == Int32(2)
-            mask = Int32(4)
+        if index == (2 % Int32)
+            mask = (4 % Int32)
         end
-        if index == Int32(3)
-            mask = Int32(8)
+        if index == (3 % Int32)
+            mask = (8 % Int32)
         end
-        if index == Int32(4)
-            mask = Int32(16)
+        if index == (4 % Int32)
+            mask = (16 % Int32)
         end
-        if index == Int32(5)
-            mask = Int32(32)
+        if index == (5 % Int32)
+            mask = (32 % Int32)
         end
-        if index == Int32(6)
-            mask = Int32(64)
+        if index == (6 % Int32)
+            mask = (64 % Int32)
         end
-        if index == Int32(7)
-            mask = ((-Int32(127)) % Int8)
+        if index == (7 % Int32)
+            mask = jNarrow(Int8, -(127 % Int32))
         end
         return AllBinary.xor(this, array, mask)
 end
@@ -120,7 +121,7 @@ function compare(this::ByteUtil, newByteArray, oldByteArray)
         end
         local size::Int32 = jArrayLength(newByteArray)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             if newByteArray[index + 1] != oldByteArray[index + 1]
@@ -137,23 +138,23 @@ end
 
 function compareWithStats(this::ByteUtil, newByteArray, newSize, oldByteArray, stats)
         if newSize != jArrayLength(oldByteArray)
-            stats[Int32(0) + 1] = -Int32(1)
-            stats[Int32(2) + 1] = newSize
-            stats[Int32(3) + 1] = jArrayLength(oldByteArray)
+            stats[(0 % Int32) + 1] = -(1 % Int32)
+            stats[(2 % Int32) + 1] = newSize
+            stats[(3 % Int32) + 1] = jArrayLength(oldByteArray)
             return false
         else
-            stats[Int32(0) + 1] = newSize
+            stats[(0 % Int32) + 1] = newSize
         end
-        stats[Int32(1) + 1] = Int32(0)
+        stats[(1 % Int32) + 1] = (0 % Int32)
         local size::Int32 = newSize
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             if newByteArray[index + 1] != oldByteArray[index + 1]
                 return false
             end
-            stats[Int32(1) + 1] += Int32(1)
+            stats[(1 % Int32) + 1] += Int32(1)
             finally
                 index += Int32(1)
             end

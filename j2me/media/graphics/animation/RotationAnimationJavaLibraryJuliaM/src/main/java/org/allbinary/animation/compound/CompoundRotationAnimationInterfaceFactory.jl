@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.compound
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehaviorFactory
+# java-import org.allbinary.animation.AnimationInterfaceFactoryInterface
+# java-import org.allbinary.animation.RotationAnimation
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
 
 # extends CompoundAnimationInterfaceFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CompoundRotationAnimationInterfaceFactory <: JObject
@@ -26,15 +31,16 @@ function initFieldsCompoundRotationAnimationInterfaceFactory(this::CompoundRotat
 end
 
 
-function initCompoundRotationAnimationInterfaceFactory(this::CompoundRotationAnimationInterfaceFactory, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
-        initCompoundAnimationInterfaceFactory(this, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+function initCompoundRotationAnimationInterfaceFactory(this::CompoundRotationAnimationInterfaceFactory, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        jInitBase(:CompoundAnimationInterfaceFactory, this, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
         if animationBehaviorFactory === AllBinary.getInstance(AnimationBehaviorFactory)
             AllBinary.log(ForcedLogUtil, "Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
         end
         nothing
 end
 
-function newCompoundRotationAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+function newCompoundRotationAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+    initializeJavaClass(CompoundRotationAnimationInterfaceFactory)
     this = CompoundRotationAnimationInterfaceFactory()
     initCompoundRotationAnimationInterfaceFactory(this, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
     this
@@ -47,6 +53,6 @@ end
 
 
 function createAnimation(this::CompoundRotationAnimationInterfaceFactory, animationInterfaceArray)
-        return newCompoundRotationAnimation((animationInterfaceArray), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+        return AllBinary.newCompoundRotationAnimation((animationInterfaceArray), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
 end
 

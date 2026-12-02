@@ -27,11 +27,12 @@ end
 
 
 function initCompositeSound(this::CompositeSound, resource)
-        initSound(this, resource)
+        jInitBase(:Sound, this, resource)
         nothing
 end
 
 function newCompositeSound(resource)
+    initializeJavaClass(CompositeSound)
     this = CompositeSound()
     initCompositeSound(this, resource)
     this
@@ -39,7 +40,7 @@ end
 
 
 function init(this::CompositeSound)
-        AllBinary.setPlayerP(this, newPlayerComposite(AllBinary.createPlayer(AllBinaryMediaManager, AllBinary.getResource(this)), Int32(570)))
+        AllBinary.setPlayerP(this, AllBinary.newPlayerComposite(AllBinary.createPlayer(AllBinaryMediaManager, AllBinary.getResource(this)), (570 % Int32)))
         nothing
 end
 

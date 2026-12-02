@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.string.CommonPhoneStrings
 
 mutable struct CanvasUtil <: JObject
     CanvasUtil() = new()
@@ -32,6 +34,7 @@ function initCanvasUtil(this::CanvasUtil)
 end
 
 function newCanvasUtil()
+    initializeJavaClass(CanvasUtil)
     this = CanvasUtil()
     initCanvasUtil(this)
     this

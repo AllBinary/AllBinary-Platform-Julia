@@ -25,7 +25,7 @@ const ItemPaintableFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ItemPaintableFactory})
     if !ItemPaintableFactory_instanceSet[]
         ItemPaintableFactory_instanceSet[] = true
-        ItemPaintableFactory_instanceValue[] = newItemPaintableFactory()
+        ItemPaintableFactory_instanceValue[] = AllBinary.newItemPaintableFactory()
     end
     ItemPaintableFactory_instanceValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsItemPaintableFactory(this::ItemPaintableFactory)
 end
 
 function initItemPaintableFactory(this::ItemPaintableFactory)
-    initItemPaintable(this)
+    jInitBase(:ItemPaintable, this)
     initFieldsItemPaintableFactory(this)
 end
 
@@ -55,7 +55,7 @@ function getInstance(::Type{ItemPaintableFactory})
 end
 
 
-function getInstanceItemPaintable(this::ItemPaintableFactory, paintableForm)
+function getInstanceItemPaintable(this::ItemPaintableFactory, paintableForm::jOverloadType(:PaintableForm))
         return staticGet_instance(ItemPaintableFactory)
 end
 

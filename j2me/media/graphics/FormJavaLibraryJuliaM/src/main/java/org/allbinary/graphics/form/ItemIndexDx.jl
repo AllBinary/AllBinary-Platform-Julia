@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import org.allbinary.graphics.form.item.ABCustomItem
 
 mutable struct ItemIndexDx <: JObject
     ItemIndexDx() = new()
@@ -24,7 +25,7 @@ const ItemIndexDx_instanceSet = Ref(false)
 function staticGet_instance(::Type{ItemIndexDx})
     if !ItemIndexDx_instanceSet[]
         ItemIndexDx_instanceSet[] = true
-        ItemIndexDx_instanceValue[] = newItemIndexDx()
+        ItemIndexDx_instanceValue[] = AllBinary.newItemIndexDx()
     end
     ItemIndexDx_instanceValue[]
 end
@@ -53,7 +54,7 @@ function getInstance(::Type{ItemIndexDx})
 end
 
 
-function getDx(this::ItemIndexDx, index, item, dx, dy)
-        return Int32(0)
+function getDx(this::ItemIndexDx, index, item::jOverloadType(:ABCustomItem), dx, dy)
+        return (0 % Int32)
 end
 

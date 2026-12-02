@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.input.analog.AnalogLocationInputFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
 
 mutable struct LocalPlayerInputIdFactory <: JObject
     logUtil::Any
@@ -23,7 +26,7 @@ mutable struct LocalPlayerInputIdFactory <: JObject
     playerIdToDeviceId::Any
     playersInPlay::Any
     totalDevicesMapped::Int32
-    LocalPlayerInputIdFactory() = new()
+    LocalPlayerInputIdFactory() = new(nothing, Int32(0), Int32(0), nothing, nothing, nothing, Int32(0))
 end
 
 const LocalPlayerInputIdFactory_instanceValue = Ref{Any}(nothing)
@@ -31,7 +34,7 @@ const LocalPlayerInputIdFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{LocalPlayerInputIdFactory})
     if !LocalPlayerInputIdFactory_instanceSet[]
         LocalPlayerInputIdFactory_instanceSet[] = true
-        LocalPlayerInputIdFactory_instanceValue[] = newLocalPlayerInputIdFactory()
+        LocalPlayerInputIdFactory_instanceValue[] = AllBinary.newLocalPlayerInputIdFactory()
     end
     LocalPlayerInputIdFactory_instanceValue[]
 end
@@ -41,20 +44,13 @@ function staticSet_instance(::Type{LocalPlayerInputIdFactory}, value)
 end
 
 function initFieldsLocalPlayerInputIdFactory(this::LocalPlayerInputIdFactory)
-    this.logUtil = nothing
-    this.MAX_NUMBER_OF_PLAYERS = Int32(0)
-    this.MAX_FAST_DEVICEID = Int32(0)
-    this.deviceIdToplayerId = nothing
-    this.playerIdToDeviceId = nothing
-    this.playersInPlay = nothing
-    this.totalDevicesMapped = Int32(0)
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.MAX_NUMBER_OF_PLAYERS = Int32(6)
-    this.MAX_FAST_DEVICEID = Int32(65)
+    this.MAX_NUMBER_OF_PLAYERS = (6 % Int32)
+    this.MAX_FAST_DEVICEID = (65 % Int32)
     this.deviceIdToplayerId = jNewArray(Int32, this.MAX_FAST_DEVICEID, Int32(0))
     this.playerIdToDeviceId = jNewArray(Int32, this.MAX_NUMBER_OF_PLAYERS, Int32(0))
     this.playersInPlay = jNewArray(Bool, this.MAX_NUMBER_OF_PLAYERS, false)
-    this.totalDevicesMapped = Int32(0)
+    this.totalDevicesMapped = (0 % Int32)
     nothing
 end
 
@@ -62,10 +58,10 @@ end
 function initLocalPlayerInputIdFactory(this::LocalPlayerInputIdFactory)
         initFieldsLocalPlayerInputIdFactory(this)
         let
-            local index::Int32 = jArrayLength(this.deviceIdToplayerId) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(this.deviceIdToplayerId) - (1 % Int32)
+            while index >= (0 % Int32)
             try
-            this.deviceIdToplayerId[index + 1] = -Int32(1)
+            this.deviceIdToplayerId[index + 1] = -(1 % Int32)
             finally
                 index -= Int32(1)
             end
@@ -75,6 +71,7 @@ function initLocalPlayerInputIdFactory(this::LocalPlayerInputIdFactory)
 end
 
 function newLocalPlayerInputIdFactory()
+    initializeJavaClass(LocalPlayerInputIdFactory)
     this = LocalPlayerInputIdFactory()
     initLocalPlayerInputIdFactory(this)
     this
@@ -95,13 +92,13 @@ function getPlayerForDevice(this::LocalPlayerInputIdFactory, deviceId)
         local index::Int32 = Int32(0)
         if deviceId < this.MAX_FAST_DEVICEID
             local playerInputId::Int32 = this.deviceIdToplayerId[deviceId + 1]
-            if playerInputId != -Int32(1)
+            if playerInputId != -(1 % Int32)
                 return playerInputId
             end
         else
             let
-                index = this.totalDevicesMapped - Int32(1)
-                while index >= Int32(0)
+                index = this.totalDevicesMapped - (1 % Int32)
+                while index >= (0 % Int32)
                 try
                 if this.playerIdToDeviceId[index + 1] == deviceId
                     return index
@@ -116,21 +113,21 @@ function getPlayerForDevice(this::LocalPlayerInputIdFactory, deviceId)
         if deviceId < this.MAX_FAST_DEVICEID
             this.deviceIdToplayerId[deviceId + 1] = index
         else
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.appendint(AllBinary.append(newStringMaker(), "Added DeviceId: "), deviceId), " beyond fast Id list")), this, "getPlayerForDevice")
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "Added DeviceId: "), deviceId), " beyond fast Id list")), this, "getPlayerForDevice")
         end
         this.playerIdToDeviceId[index + 1] = deviceId
         AllBinary.addPlayer(AllBinary.getInstance(AnalogLocationInputFactory), this.totalDevicesMapped)
         this.totalDevicesMapped += Int32(1)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(newStringMaker(), "Added DeviceId: "), deviceId), " at: "), index), " Total: "), this.totalDevicesMapped)), this, "getPlayerForDevice")
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "Added DeviceId: "), deviceId), " at: "), index), " Total: "), this.totalDevicesMapped)), this, "getPlayerForDevice")
         return index
 end
 
 
 function getTotalDevicesInPlay(this::LocalPlayerInputIdFactory)
-        local total::Int32 = Int32(0)
+        local total::Int32 = (0 % Int32)
         let
-            local index::Int32 = this.totalDevicesMapped - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = this.totalDevicesMapped - (1 % Int32)
+            while index >= (0 % Int32)
             try
             if this.playersInPlay[index + 1] == true
                 total += Int32(1)
@@ -150,14 +147,14 @@ end
 
 
 function setPlayerInPlay(this::LocalPlayerInputIdFactory, playerInputId)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Setting PlayerInPlay with playerInputId: "), playerInputId)), this, "setPlayerInPlay")
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "Setting PlayerInPlay with playerInputId: "), playerInputId)), this, "setPlayerInPlay")
         this.playersInPlay[playerInputId + 1] = true
         nothing
 end
 
 
 function setPlayerOutOfPlay(this::LocalPlayerInputIdFactory, playerInputId)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Setting PlayerOutOfPlay with playerInputId: "), playerInputId)), this, "setPlayerOutOfPlay")
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "Setting PlayerOutOfPlay with playerInputId: "), playerInputId)), this, "setPlayerOutOfPlay")
         this.playersInPlay[playerInputId + 1] = false
         nothing
 end

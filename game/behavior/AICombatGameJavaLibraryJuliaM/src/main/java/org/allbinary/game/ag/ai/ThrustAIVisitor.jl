@@ -14,18 +14,22 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.game.ai.BasicAI
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.util.visitor.Visitor
+# java-import org.allbinary.string.CommonStrings
 
 # extends Visitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ThrustAIVisitor <: JObject
     logUtil::Any
     TRUE::Any
-    ThrustAIVisitor() = new()
+    ThrustAIVisitor() = new(nothing, nothing)
 end
 
 
 function initFieldsThrustAIVisitor(this::ThrustAIVisitor)
-    this.logUtil = nothing
-    this.TRUE = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.TRUE = AllBinary.getInstance(BooleanFactory).TRUE
     nothing
@@ -33,13 +37,14 @@ end
 
 
 function initThrustAIVisitor(this::ThrustAIVisitor)
-        initVisitor(this)
+        jInitBase(:Visitor, this)
         initFieldsThrustAIVisitor(this)
         nothing
         nothing
 end
 
 function newThrustAIVisitor()
+    initializeJavaClass(ThrustAIVisitor)
     this = ThrustAIVisitor()
     initThrustAIVisitor(this)
     this

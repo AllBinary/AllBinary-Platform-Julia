@@ -14,11 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.media.ScaleProperties
+# java-interfaces NullRotationAnimationFactory AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface
 
 mutable struct NullRotationAnimationFactory <: JObject
     NULL_ROTATION_ANIMATION_ARRAY::Any
     NULL_ANIMATION::Any
-    NullRotationAnimationFactory() = new()
+    NullRotationAnimationFactory() = new(nothing, nothing)
 end
 
 const NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYValue = Ref{Any}(nothing)
@@ -26,7 +28,7 @@ const NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYSet = Ref(fals
 function staticGet_NULL_ROTATION_ANIMATION_FACTORY(::Type{NullRotationAnimationFactory})
     if !NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYSet[]
         NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYSet[] = true
-        NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYValue[] = newNullRotationAnimationFactory()
+        NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYValue[] = AllBinary.newNullRotationAnimationFactory()
     end
     NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYValue[]
 end
@@ -36,10 +38,8 @@ function staticSet_NULL_ROTATION_ANIMATION_FACTORY(::Type{NullRotationAnimationF
 end
 
 function initFieldsNullRotationAnimationFactory(this::NullRotationAnimationFactory)
-    this.NULL_ROTATION_ANIMATION_ARRAY = nothing
-    this.NULL_ANIMATION = nothing
-    this.NULL_ROTATION_ANIMATION_ARRAY = jNewArray(Any, Int32(0), nothing)
-    this.NULL_ANIMATION = newNullRotationAnimation2()
+    this.NULL_ROTATION_ANIMATION_ARRAY = jNewArray(Any, (0 % Int32), nothing)
+    this.NULL_ANIMATION = AllBinary.newNullRotationAnimation2()
     nothing
 end
 
@@ -51,6 +51,7 @@ function initNullRotationAnimationFactory(this::NullRotationAnimationFactory)
 end
 
 function newNullRotationAnimationFactory()
+    initializeJavaClass(NullRotationAnimationFactory)
     this = NullRotationAnimationFactory()
     initNullRotationAnimationFactory(this)
     this
@@ -67,12 +68,12 @@ function getInstance(this::NullRotationAnimationFactory, instanceId)
 end
 
 
-function getInstanceAnimation(this::NullRotationAnimationFactory, animationInterface)
+function getInstanceAnimation(this::NullRotationAnimationFactory, animationInterface::jOverloadType(:Animation))
         return this.NULL_ANIMATION
 end
 
 
-function setInitialScale(this::NullRotationAnimationFactory, scaleProperties)
+function setInitialScale(this::NullRotationAnimationFactory, scaleProperties::jOverloadType(:ScaleProperties))
         nothing
         nothing
 end

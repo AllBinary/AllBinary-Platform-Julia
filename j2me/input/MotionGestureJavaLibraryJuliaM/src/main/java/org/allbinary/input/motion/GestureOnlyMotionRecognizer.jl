@@ -14,12 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion
+# java-import org.allbinary.graphics.CustomGPoint
+# java-import org.allbinary.graphics.GPointCircularPool
+# java-import org.allbinary.input.motion.gesture.MotionGestureRecognizer
 
 # extends MotionRecognizer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GestureOnlyMotionRecognizer <: JObject
     motionGestureRecognizer::Any
     id::Int32
-    GestureOnlyMotionRecognizer() = new()
+    GestureOnlyMotionRecognizer() = new(nothing, Int32(0))
 end
 
 const GestureOnlyMotionRecognizer_indexValue = Ref{Any}(nothing)
@@ -27,7 +30,7 @@ const GestureOnlyMotionRecognizer_indexSet = Ref(false)
 function staticGet_index(::Type{GestureOnlyMotionRecognizer})
     if !GestureOnlyMotionRecognizer_indexSet[]
         GestureOnlyMotionRecognizer_indexSet[] = true
-        GestureOnlyMotionRecognizer_indexValue[] = Int32(0)
+        GestureOnlyMotionRecognizer_indexValue[] = (0 % Int32)
     end
     GestureOnlyMotionRecognizer_indexValue[]
 end
@@ -40,7 +43,7 @@ const GestureOnlyMotionRecognizer_pointCircularPoolSet = Ref(false)
 function staticGet_pointCircularPool(::Type{GestureOnlyMotionRecognizer})
     if !GestureOnlyMotionRecognizer_pointCircularPoolSet[]
         GestureOnlyMotionRecognizer_pointCircularPoolSet[] = true
-        GestureOnlyMotionRecognizer_pointCircularPoolValue[] = newGPointCircularPool(Int32(40))
+        GestureOnlyMotionRecognizer_pointCircularPoolValue[] = AllBinary.newGPointCircularPool((40 % Int32))
     end
     GestureOnlyMotionRecognizer_pointCircularPoolValue[]
 end
@@ -50,8 +53,6 @@ function staticSet_pointCircularPool(::Type{GestureOnlyMotionRecognizer}, value)
 end
 
 function initFieldsGestureOnlyMotionRecognizer(this::GestureOnlyMotionRecognizer)
-    this.motionGestureRecognizer = nothing
-    this.id = Int32(0)
     
     
     nothing
@@ -59,14 +60,15 @@ end
 
 
 function initGestureOnlyMotionRecognizer(this::GestureOnlyMotionRecognizer)
-        initMotionRecognizer(this)
+        jInitBase(:MotionRecognizer, this)
         initFieldsGestureOnlyMotionRecognizer(this)
         this.id = (let old = staticGet_index(GestureOnlyMotionRecognizer); staticSet_index(GestureOnlyMotionRecognizer, old + Int32(1)); old end)
-        this.motionGestureRecognizer = newMotionGestureRecognizer(this.id)
+        this.motionGestureRecognizer = AllBinary.newMotionGestureRecognizer(this.id)
         nothing
 end
 
 function newGestureOnlyMotionRecognizer()
+    initializeJavaClass(GestureOnlyMotionRecognizer)
     this = GestureOnlyMotionRecognizer()
     initGestureOnlyMotionRecognizer(this)
     this

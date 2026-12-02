@@ -24,7 +24,7 @@ const NullThread_NULL_THREADSet = Ref(false)
 function staticGet_NULL_THREAD(::Type{NullThread})
     if !NullThread_NULL_THREADSet[]
         NullThread_NULL_THREADSet[] = true
-        NullThread_NULL_THREADValue[] = newThread()
+        NullThread_NULL_THREADValue[] = AllBinary.newThread()
     end
     NullThread_NULL_THREADValue[]
 end

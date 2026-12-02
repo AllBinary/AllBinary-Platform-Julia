@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
+# java-interfaces AutomaticCacheInterface CacheInterface
 
 # Java interface AutomaticCacheInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type AutomaticCacheInterface <: JObject end

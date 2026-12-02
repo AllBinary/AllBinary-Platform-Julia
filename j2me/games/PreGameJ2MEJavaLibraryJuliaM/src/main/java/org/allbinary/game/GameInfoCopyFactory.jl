@@ -35,12 +35,12 @@ function newGameInfoCopyFactory()
 end
 
 
-function getInstanceMaxLevel(::Type{GameInfoCopyFactory}, gameInfo, maxLevel)
-        return newGameInfo(AllBinary.getGameType(gameInfo), AllBinary.getGameMode(gameInfo), AllBinary.getPlayerType(gameInfo), maxLevel, AllBinary.getCurrentLevel(gameInfo))
+function getInstanceMaxLevel(::Type{GameInfoCopyFactory}, gameInfo::jOverloadType(:GameInfo), maxLevel)
+        return AllBinary.newGameInfo(AllBinary.getGameType(gameInfo), AllBinary.getGameMode(gameInfo), AllBinary.getPlayerType(gameInfo), maxLevel, AllBinary.getCurrentLevel(gameInfo))
 end
 
 
-function getInstance(::Type{GameInfoCopyFactory}, gameInfo)
-        return newGameInfo(AllBinary.getGameType(gameInfo), AllBinary.getGameMode(gameInfo), AllBinary.getPlayerType(gameInfo), AllBinary.getHighestLevel(gameInfo), AllBinary.getCurrentLevel(gameInfo))
+function getInstance(::Type{GameInfoCopyFactory}, gameInfo::jOverloadType(:GameInfo))
+        return AllBinary.newGameInfo(AllBinary.getGameType(gameInfo), AllBinary.getGameMode(gameInfo), AllBinary.getPlayerType(gameInfo), AllBinary.getHighestLevel(gameInfo), AllBinary.getCurrentLevel(gameInfo))
 end
 

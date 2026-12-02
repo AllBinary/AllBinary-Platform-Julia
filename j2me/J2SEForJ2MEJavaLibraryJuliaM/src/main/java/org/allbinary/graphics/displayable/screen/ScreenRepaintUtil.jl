@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
+# java-import javax.microedition.lcdui.Displayable
 
 mutable struct ScreenRepaintUtil <: JObject
     ScreenRepaintUtil() = new()
@@ -35,7 +36,7 @@ function newScreenRepaintUtil()
 end
 
 
-function repaint(::Type{ScreenRepaintUtil}, displayable)
+function repaint(::Type{ScreenRepaintUtil}, displayable::jOverloadType(:Displayable))
         nothing
         nothing
 end

@@ -14,12 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.system.os.GenericOperatingSystem
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct SystemHardwareFactory <: JObject
     logUtil::Any
     commonStrings::Any
     hardwareInterface::Any
-    SystemHardwareFactory() = new()
+    SystemHardwareFactory() = new(nothing, nothing, nothing)
 end
 
 const SystemHardwareFactory_instanceValue = Ref{Any}(nothing)
@@ -27,7 +32,7 @@ const SystemHardwareFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{SystemHardwareFactory})
     if !SystemHardwareFactory_instanceSet[]
         SystemHardwareFactory_instanceSet[] = true
-        SystemHardwareFactory_instanceValue[] = newSystemHardwareFactory()
+        SystemHardwareFactory_instanceValue[] = AllBinary.newSystemHardwareFactory()
     end
     SystemHardwareFactory_instanceValue[]
 end
@@ -37,9 +42,6 @@ function staticSet_instance(::Type{SystemHardwareFactory}, value)
 end
 
 function initFieldsSystemHardwareFactory(this::SystemHardwareFactory)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.hardwareInterface = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.hardwareInterface = AllBinary.getInstance(NoHardware)
@@ -59,13 +61,14 @@ function initSystemHardwareFactory(this::SystemHardwareFactory)
 end
 
 function newSystemHardwareFactory()
+    initializeJavaClass(SystemHardwareFactory)
     this = SystemHardwareFactory()
     initSystemHardwareFactory(this)
     this
 end
 
 
-function getInstance(this::SystemHardwareFactory, operatingSystemInterface)
+function getInstance(this::SystemHardwareFactory, operatingSystemInterface::jOverloadType(:GenericOperatingSystem))
         try
             if this.hardwareInterface === AllBinary.getInstance(NoHardware)
                 this.hardwareInterface = AllBinary.getInstance(AllBinary.getInstance(HardwareFactory), operatingSystemInterface)
@@ -80,7 +83,7 @@ end
 
 function static_toString(::Type{SystemHardwareFactory})
         local systemHardwareFactory = AllBinary.getInstance(SystemHardwareFactory)
-        local osBuffer = newStringMaker()
+        local osBuffer = AllBinary.newStringMaker()
         AllBinary.append(osBuffer, "Hardware Info: \n")
         if systemHardwareFactory.hardwareInterface !== nothing
             AllBinary.append(osBuffer, AllBinary.toString(systemHardwareFactory.hardwareInterface))

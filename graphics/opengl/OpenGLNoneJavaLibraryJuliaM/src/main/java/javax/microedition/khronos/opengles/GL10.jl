@@ -1,5 +1,9 @@
 # Generated Code Do Not Modify
 # package javax.microedition.khronos.opengles
+# java-import java.nio.Buffer
+# java-import java.nio.FloatBuffer
+# java-import java.nio.IntBuffer
+# java-interfaces GL10 GL
 
 # Java interface GL10: Julia dispatches on the class so an interface is an abstract type
 abstract type GL10 <: JObject end
@@ -9,7 +13,7 @@ const GL10_GL_ADDSet = Ref(false)
 function staticGet_GL_ADD(::Type{GL10})
     if !GL10_GL_ADDSet[]
         GL10_GL_ADDSet[] = true
-        GL10_GL_ADDValue[] = Int32(260)
+        GL10_GL_ADDValue[] = (260 % Int32)
     end
     GL10_GL_ADDValue[]
 end
@@ -22,7 +26,7 @@ const GL10_GL_ALIASED_LINE_WIDTH_RANGESet = Ref(false)
 function staticGet_GL_ALIASED_LINE_WIDTH_RANGE(::Type{GL10})
     if !GL10_GL_ALIASED_LINE_WIDTH_RANGESet[]
         GL10_GL_ALIASED_LINE_WIDTH_RANGESet[] = true
-        GL10_GL_ALIASED_LINE_WIDTH_RANGEValue[] = Int32(33902)
+        GL10_GL_ALIASED_LINE_WIDTH_RANGEValue[] = (33902 % Int32)
     end
     GL10_GL_ALIASED_LINE_WIDTH_RANGEValue[]
 end
@@ -35,7 +39,7 @@ const GL10_GL_ALIASED_POINT_SIZE_RANGESet = Ref(false)
 function staticGet_GL_ALIASED_POINT_SIZE_RANGE(::Type{GL10})
     if !GL10_GL_ALIASED_POINT_SIZE_RANGESet[]
         GL10_GL_ALIASED_POINT_SIZE_RANGESet[] = true
-        GL10_GL_ALIASED_POINT_SIZE_RANGEValue[] = Int32(33901)
+        GL10_GL_ALIASED_POINT_SIZE_RANGEValue[] = (33901 % Int32)
     end
     GL10_GL_ALIASED_POINT_SIZE_RANGEValue[]
 end
@@ -48,7 +52,7 @@ const GL10_GL_ALPHASet = Ref(false)
 function staticGet_GL_ALPHA(::Type{GL10})
     if !GL10_GL_ALPHASet[]
         GL10_GL_ALPHASet[] = true
-        GL10_GL_ALPHAValue[] = Int32(6406)
+        GL10_GL_ALPHAValue[] = (6406 % Int32)
     end
     GL10_GL_ALPHAValue[]
 end
@@ -61,7 +65,7 @@ const GL10_GL_ALPHA_BITSSet = Ref(false)
 function staticGet_GL_ALPHA_BITS(::Type{GL10})
     if !GL10_GL_ALPHA_BITSSet[]
         GL10_GL_ALPHA_BITSSet[] = true
-        GL10_GL_ALPHA_BITSValue[] = Int32(3413)
+        GL10_GL_ALPHA_BITSValue[] = (3413 % Int32)
     end
     GL10_GL_ALPHA_BITSValue[]
 end
@@ -74,7 +78,7 @@ const GL10_GL_ALPHA_TESTSet = Ref(false)
 function staticGet_GL_ALPHA_TEST(::Type{GL10})
     if !GL10_GL_ALPHA_TESTSet[]
         GL10_GL_ALPHA_TESTSet[] = true
-        GL10_GL_ALPHA_TESTValue[] = Int32(3008)
+        GL10_GL_ALPHA_TESTValue[] = (3008 % Int32)
     end
     GL10_GL_ALPHA_TESTValue[]
 end
@@ -87,7 +91,7 @@ const GL10_GL_ALWAYSSet = Ref(false)
 function staticGet_GL_ALWAYS(::Type{GL10})
     if !GL10_GL_ALWAYSSet[]
         GL10_GL_ALWAYSSet[] = true
-        GL10_GL_ALWAYSValue[] = Int32(519)
+        GL10_GL_ALWAYSValue[] = (519 % Int32)
     end
     GL10_GL_ALWAYSValue[]
 end
@@ -100,7 +104,7 @@ const GL10_GL_AMBIENTSet = Ref(false)
 function staticGet_GL_AMBIENT(::Type{GL10})
     if !GL10_GL_AMBIENTSet[]
         GL10_GL_AMBIENTSet[] = true
-        GL10_GL_AMBIENTValue[] = Int32(4608)
+        GL10_GL_AMBIENTValue[] = (4608 % Int32)
     end
     GL10_GL_AMBIENTValue[]
 end
@@ -113,7 +117,7 @@ const GL10_GL_AMBIENT_AND_DIFFUSESet = Ref(false)
 function staticGet_GL_AMBIENT_AND_DIFFUSE(::Type{GL10})
     if !GL10_GL_AMBIENT_AND_DIFFUSESet[]
         GL10_GL_AMBIENT_AND_DIFFUSESet[] = true
-        GL10_GL_AMBIENT_AND_DIFFUSEValue[] = Int32(5634)
+        GL10_GL_AMBIENT_AND_DIFFUSEValue[] = (5634 % Int32)
     end
     GL10_GL_AMBIENT_AND_DIFFUSEValue[]
 end
@@ -126,7 +130,7 @@ const GL10_GL_ANDSet = Ref(false)
 function staticGet_GL_AND(::Type{GL10})
     if !GL10_GL_ANDSet[]
         GL10_GL_ANDSet[] = true
-        GL10_GL_ANDValue[] = Int32(5377)
+        GL10_GL_ANDValue[] = (5377 % Int32)
     end
     GL10_GL_ANDValue[]
 end
@@ -139,7 +143,7 @@ const GL10_GL_AND_INVERTEDSet = Ref(false)
 function staticGet_GL_AND_INVERTED(::Type{GL10})
     if !GL10_GL_AND_INVERTEDSet[]
         GL10_GL_AND_INVERTEDSet[] = true
-        GL10_GL_AND_INVERTEDValue[] = Int32(5380)
+        GL10_GL_AND_INVERTEDValue[] = (5380 % Int32)
     end
     GL10_GL_AND_INVERTEDValue[]
 end
@@ -152,7 +156,7 @@ const GL10_GL_AND_REVERSESet = Ref(false)
 function staticGet_GL_AND_REVERSE(::Type{GL10})
     if !GL10_GL_AND_REVERSESet[]
         GL10_GL_AND_REVERSESet[] = true
-        GL10_GL_AND_REVERSEValue[] = Int32(5378)
+        GL10_GL_AND_REVERSEValue[] = (5378 % Int32)
     end
     GL10_GL_AND_REVERSEValue[]
 end
@@ -165,7 +169,7 @@ const GL10_GL_BACKSet = Ref(false)
 function staticGet_GL_BACK(::Type{GL10})
     if !GL10_GL_BACKSet[]
         GL10_GL_BACKSet[] = true
-        GL10_GL_BACKValue[] = Int32(1029)
+        GL10_GL_BACKValue[] = (1029 % Int32)
     end
     GL10_GL_BACKValue[]
 end
@@ -178,7 +182,7 @@ const GL10_GL_BLENDSet = Ref(false)
 function staticGet_GL_BLEND(::Type{GL10})
     if !GL10_GL_BLENDSet[]
         GL10_GL_BLENDSet[] = true
-        GL10_GL_BLENDValue[] = Int32(3042)
+        GL10_GL_BLENDValue[] = (3042 % Int32)
     end
     GL10_GL_BLENDValue[]
 end
@@ -191,7 +195,7 @@ const GL10_GL_BLUE_BITSSet = Ref(false)
 function staticGet_GL_BLUE_BITS(::Type{GL10})
     if !GL10_GL_BLUE_BITSSet[]
         GL10_GL_BLUE_BITSSet[] = true
-        GL10_GL_BLUE_BITSValue[] = Int32(3412)
+        GL10_GL_BLUE_BITSValue[] = (3412 % Int32)
     end
     GL10_GL_BLUE_BITSValue[]
 end
@@ -204,7 +208,7 @@ const GL10_GL_BYTESet = Ref(false)
 function staticGet_GL_BYTE(::Type{GL10})
     if !GL10_GL_BYTESet[]
         GL10_GL_BYTESet[] = true
-        GL10_GL_BYTEValue[] = Int32(5120)
+        GL10_GL_BYTEValue[] = (5120 % Int32)
     end
     GL10_GL_BYTEValue[]
 end
@@ -217,7 +221,7 @@ const GL10_GL_CCWSet = Ref(false)
 function staticGet_GL_CCW(::Type{GL10})
     if !GL10_GL_CCWSet[]
         GL10_GL_CCWSet[] = true
-        GL10_GL_CCWValue[] = Int32(2305)
+        GL10_GL_CCWValue[] = (2305 % Int32)
     end
     GL10_GL_CCWValue[]
 end
@@ -230,7 +234,7 @@ const GL10_GL_CLAMP_TO_EDGESet = Ref(false)
 function staticGet_GL_CLAMP_TO_EDGE(::Type{GL10})
     if !GL10_GL_CLAMP_TO_EDGESet[]
         GL10_GL_CLAMP_TO_EDGESet[] = true
-        GL10_GL_CLAMP_TO_EDGEValue[] = Int32(33071)
+        GL10_GL_CLAMP_TO_EDGEValue[] = (33071 % Int32)
     end
     GL10_GL_CLAMP_TO_EDGEValue[]
 end
@@ -243,7 +247,7 @@ const GL10_GL_CLEARSet = Ref(false)
 function staticGet_GL_CLEAR(::Type{GL10})
     if !GL10_GL_CLEARSet[]
         GL10_GL_CLEARSet[] = true
-        GL10_GL_CLEARValue[] = Int32(5376)
+        GL10_GL_CLEARValue[] = (5376 % Int32)
     end
     GL10_GL_CLEARValue[]
 end
@@ -256,7 +260,7 @@ const GL10_GL_COLOR_ARRAYSet = Ref(false)
 function staticGet_GL_COLOR_ARRAY(::Type{GL10})
     if !GL10_GL_COLOR_ARRAYSet[]
         GL10_GL_COLOR_ARRAYSet[] = true
-        GL10_GL_COLOR_ARRAYValue[] = Int32(32886)
+        GL10_GL_COLOR_ARRAYValue[] = (32886 % Int32)
     end
     GL10_GL_COLOR_ARRAYValue[]
 end
@@ -269,7 +273,7 @@ const GL10_GL_COLOR_BUFFER_BITSet = Ref(false)
 function staticGet_GL_COLOR_BUFFER_BIT(::Type{GL10})
     if !GL10_GL_COLOR_BUFFER_BITSet[]
         GL10_GL_COLOR_BUFFER_BITSet[] = true
-        GL10_GL_COLOR_BUFFER_BITValue[] = Int32(16384)
+        GL10_GL_COLOR_BUFFER_BITValue[] = (16384 % Int32)
     end
     GL10_GL_COLOR_BUFFER_BITValue[]
 end
@@ -282,7 +286,7 @@ const GL10_GL_COLOR_LOGIC_OPSet = Ref(false)
 function staticGet_GL_COLOR_LOGIC_OP(::Type{GL10})
     if !GL10_GL_COLOR_LOGIC_OPSet[]
         GL10_GL_COLOR_LOGIC_OPSet[] = true
-        GL10_GL_COLOR_LOGIC_OPValue[] = Int32(3058)
+        GL10_GL_COLOR_LOGIC_OPValue[] = (3058 % Int32)
     end
     GL10_GL_COLOR_LOGIC_OPValue[]
 end
@@ -295,7 +299,7 @@ const GL10_GL_COLOR_MATERIALSet = Ref(false)
 function staticGet_GL_COLOR_MATERIAL(::Type{GL10})
     if !GL10_GL_COLOR_MATERIALSet[]
         GL10_GL_COLOR_MATERIALSet[] = true
-        GL10_GL_COLOR_MATERIALValue[] = Int32(2903)
+        GL10_GL_COLOR_MATERIALValue[] = (2903 % Int32)
     end
     GL10_GL_COLOR_MATERIALValue[]
 end
@@ -308,7 +312,7 @@ const GL10_GL_COMPRESSED_TEXTURE_FORMATSSet = Ref(false)
 function staticGet_GL_COMPRESSED_TEXTURE_FORMATS(::Type{GL10})
     if !GL10_GL_COMPRESSED_TEXTURE_FORMATSSet[]
         GL10_GL_COMPRESSED_TEXTURE_FORMATSSet[] = true
-        GL10_GL_COMPRESSED_TEXTURE_FORMATSValue[] = Int32(34467)
+        GL10_GL_COMPRESSED_TEXTURE_FORMATSValue[] = (34467 % Int32)
     end
     GL10_GL_COMPRESSED_TEXTURE_FORMATSValue[]
 end
@@ -321,7 +325,7 @@ const GL10_GL_CONSTANT_ATTENUATIONSet = Ref(false)
 function staticGet_GL_CONSTANT_ATTENUATION(::Type{GL10})
     if !GL10_GL_CONSTANT_ATTENUATIONSet[]
         GL10_GL_CONSTANT_ATTENUATIONSet[] = true
-        GL10_GL_CONSTANT_ATTENUATIONValue[] = Int32(4615)
+        GL10_GL_CONSTANT_ATTENUATIONValue[] = (4615 % Int32)
     end
     GL10_GL_CONSTANT_ATTENUATIONValue[]
 end
@@ -334,7 +338,7 @@ const GL10_GL_COPYSet = Ref(false)
 function staticGet_GL_COPY(::Type{GL10})
     if !GL10_GL_COPYSet[]
         GL10_GL_COPYSet[] = true
-        GL10_GL_COPYValue[] = Int32(5379)
+        GL10_GL_COPYValue[] = (5379 % Int32)
     end
     GL10_GL_COPYValue[]
 end
@@ -347,7 +351,7 @@ const GL10_GL_COPY_INVERTEDSet = Ref(false)
 function staticGet_GL_COPY_INVERTED(::Type{GL10})
     if !GL10_GL_COPY_INVERTEDSet[]
         GL10_GL_COPY_INVERTEDSet[] = true
-        GL10_GL_COPY_INVERTEDValue[] = Int32(5388)
+        GL10_GL_COPY_INVERTEDValue[] = (5388 % Int32)
     end
     GL10_GL_COPY_INVERTEDValue[]
 end
@@ -360,7 +364,7 @@ const GL10_GL_CULL_FACESet = Ref(false)
 function staticGet_GL_CULL_FACE(::Type{GL10})
     if !GL10_GL_CULL_FACESet[]
         GL10_GL_CULL_FACESet[] = true
-        GL10_GL_CULL_FACEValue[] = Int32(2884)
+        GL10_GL_CULL_FACEValue[] = (2884 % Int32)
     end
     GL10_GL_CULL_FACEValue[]
 end
@@ -373,7 +377,7 @@ const GL10_GL_CWSet = Ref(false)
 function staticGet_GL_CW(::Type{GL10})
     if !GL10_GL_CWSet[]
         GL10_GL_CWSet[] = true
-        GL10_GL_CWValue[] = Int32(2304)
+        GL10_GL_CWValue[] = (2304 % Int32)
     end
     GL10_GL_CWValue[]
 end
@@ -386,7 +390,7 @@ const GL10_GL_DECALSet = Ref(false)
 function staticGet_GL_DECAL(::Type{GL10})
     if !GL10_GL_DECALSet[]
         GL10_GL_DECALSet[] = true
-        GL10_GL_DECALValue[] = Int32(8449)
+        GL10_GL_DECALValue[] = (8449 % Int32)
     end
     GL10_GL_DECALValue[]
 end
@@ -399,7 +403,7 @@ const GL10_GL_DECRSet = Ref(false)
 function staticGet_GL_DECR(::Type{GL10})
     if !GL10_GL_DECRSet[]
         GL10_GL_DECRSet[] = true
-        GL10_GL_DECRValue[] = Int32(7683)
+        GL10_GL_DECRValue[] = (7683 % Int32)
     end
     GL10_GL_DECRValue[]
 end
@@ -412,7 +416,7 @@ const GL10_GL_DEPTH_BITSSet = Ref(false)
 function staticGet_GL_DEPTH_BITS(::Type{GL10})
     if !GL10_GL_DEPTH_BITSSet[]
         GL10_GL_DEPTH_BITSSet[] = true
-        GL10_GL_DEPTH_BITSValue[] = Int32(3414)
+        GL10_GL_DEPTH_BITSValue[] = (3414 % Int32)
     end
     GL10_GL_DEPTH_BITSValue[]
 end
@@ -425,7 +429,7 @@ const GL10_GL_DEPTH_BUFFER_BITSet = Ref(false)
 function staticGet_GL_DEPTH_BUFFER_BIT(::Type{GL10})
     if !GL10_GL_DEPTH_BUFFER_BITSet[]
         GL10_GL_DEPTH_BUFFER_BITSet[] = true
-        GL10_GL_DEPTH_BUFFER_BITValue[] = Int32(256)
+        GL10_GL_DEPTH_BUFFER_BITValue[] = (256 % Int32)
     end
     GL10_GL_DEPTH_BUFFER_BITValue[]
 end
@@ -438,7 +442,7 @@ const GL10_GL_DEPTH_TESTSet = Ref(false)
 function staticGet_GL_DEPTH_TEST(::Type{GL10})
     if !GL10_GL_DEPTH_TESTSet[]
         GL10_GL_DEPTH_TESTSet[] = true
-        GL10_GL_DEPTH_TESTValue[] = Int32(2929)
+        GL10_GL_DEPTH_TESTValue[] = (2929 % Int32)
     end
     GL10_GL_DEPTH_TESTValue[]
 end
@@ -451,7 +455,7 @@ const GL10_GL_DIFFUSESet = Ref(false)
 function staticGet_GL_DIFFUSE(::Type{GL10})
     if !GL10_GL_DIFFUSESet[]
         GL10_GL_DIFFUSESet[] = true
-        GL10_GL_DIFFUSEValue[] = Int32(4609)
+        GL10_GL_DIFFUSEValue[] = (4609 % Int32)
     end
     GL10_GL_DIFFUSEValue[]
 end
@@ -464,7 +468,7 @@ const GL10_GL_DITHERSet = Ref(false)
 function staticGet_GL_DITHER(::Type{GL10})
     if !GL10_GL_DITHERSet[]
         GL10_GL_DITHERSet[] = true
-        GL10_GL_DITHERValue[] = Int32(3024)
+        GL10_GL_DITHERValue[] = (3024 % Int32)
     end
     GL10_GL_DITHERValue[]
 end
@@ -477,7 +481,7 @@ const GL10_GL_DONT_CARESet = Ref(false)
 function staticGet_GL_DONT_CARE(::Type{GL10})
     if !GL10_GL_DONT_CARESet[]
         GL10_GL_DONT_CARESet[] = true
-        GL10_GL_DONT_CAREValue[] = Int32(4352)
+        GL10_GL_DONT_CAREValue[] = (4352 % Int32)
     end
     GL10_GL_DONT_CAREValue[]
 end
@@ -490,7 +494,7 @@ const GL10_GL_DST_ALPHASet = Ref(false)
 function staticGet_GL_DST_ALPHA(::Type{GL10})
     if !GL10_GL_DST_ALPHASet[]
         GL10_GL_DST_ALPHASet[] = true
-        GL10_GL_DST_ALPHAValue[] = Int32(772)
+        GL10_GL_DST_ALPHAValue[] = (772 % Int32)
     end
     GL10_GL_DST_ALPHAValue[]
 end
@@ -503,7 +507,7 @@ const GL10_GL_DST_COLORSet = Ref(false)
 function staticGet_GL_DST_COLOR(::Type{GL10})
     if !GL10_GL_DST_COLORSet[]
         GL10_GL_DST_COLORSet[] = true
-        GL10_GL_DST_COLORValue[] = Int32(774)
+        GL10_GL_DST_COLORValue[] = (774 % Int32)
     end
     GL10_GL_DST_COLORValue[]
 end
@@ -516,7 +520,7 @@ const GL10_GL_EMISSIONSet = Ref(false)
 function staticGet_GL_EMISSION(::Type{GL10})
     if !GL10_GL_EMISSIONSet[]
         GL10_GL_EMISSIONSet[] = true
-        GL10_GL_EMISSIONValue[] = Int32(5632)
+        GL10_GL_EMISSIONValue[] = (5632 % Int32)
     end
     GL10_GL_EMISSIONValue[]
 end
@@ -529,7 +533,7 @@ const GL10_GL_EQUALSet = Ref(false)
 function staticGet_GL_EQUAL(::Type{GL10})
     if !GL10_GL_EQUALSet[]
         GL10_GL_EQUALSet[] = true
-        GL10_GL_EQUALValue[] = Int32(514)
+        GL10_GL_EQUALValue[] = (514 % Int32)
     end
     GL10_GL_EQUALValue[]
 end
@@ -542,7 +546,7 @@ const GL10_GL_EQUIVSet = Ref(false)
 function staticGet_GL_EQUIV(::Type{GL10})
     if !GL10_GL_EQUIVSet[]
         GL10_GL_EQUIVSet[] = true
-        GL10_GL_EQUIVValue[] = Int32(5385)
+        GL10_GL_EQUIVValue[] = (5385 % Int32)
     end
     GL10_GL_EQUIVValue[]
 end
@@ -555,7 +559,7 @@ const GL10_GL_EXPSet = Ref(false)
 function staticGet_GL_EXP(::Type{GL10})
     if !GL10_GL_EXPSet[]
         GL10_GL_EXPSet[] = true
-        GL10_GL_EXPValue[] = Int32(2048)
+        GL10_GL_EXPValue[] = (2048 % Int32)
     end
     GL10_GL_EXPValue[]
 end
@@ -568,7 +572,7 @@ const GL10_GL_EXP2Set = Ref(false)
 function staticGet_GL_EXP2(::Type{GL10})
     if !GL10_GL_EXP2Set[]
         GL10_GL_EXP2Set[] = true
-        GL10_GL_EXP2Value[] = Int32(2049)
+        GL10_GL_EXP2Value[] = (2049 % Int32)
     end
     GL10_GL_EXP2Value[]
 end
@@ -581,7 +585,7 @@ const GL10_GL_EXTENSIONSSet = Ref(false)
 function staticGet_GL_EXTENSIONS(::Type{GL10})
     if !GL10_GL_EXTENSIONSSet[]
         GL10_GL_EXTENSIONSSet[] = true
-        GL10_GL_EXTENSIONSValue[] = Int32(7939)
+        GL10_GL_EXTENSIONSValue[] = (7939 % Int32)
     end
     GL10_GL_EXTENSIONSValue[]
 end
@@ -594,7 +598,7 @@ const GL10_GL_FALSESet = Ref(false)
 function staticGet_GL_FALSE(::Type{GL10})
     if !GL10_GL_FALSESet[]
         GL10_GL_FALSESet[] = true
-        GL10_GL_FALSEValue[] = Int32(0)
+        GL10_GL_FALSEValue[] = (0 % Int32)
     end
     GL10_GL_FALSEValue[]
 end
@@ -607,7 +611,7 @@ const GL10_GL_FASTESTSet = Ref(false)
 function staticGet_GL_FASTEST(::Type{GL10})
     if !GL10_GL_FASTESTSet[]
         GL10_GL_FASTESTSet[] = true
-        GL10_GL_FASTESTValue[] = Int32(4353)
+        GL10_GL_FASTESTValue[] = (4353 % Int32)
     end
     GL10_GL_FASTESTValue[]
 end
@@ -620,7 +624,7 @@ const GL10_GL_FIXEDSet = Ref(false)
 function staticGet_GL_FIXED(::Type{GL10})
     if !GL10_GL_FIXEDSet[]
         GL10_GL_FIXEDSet[] = true
-        GL10_GL_FIXEDValue[] = Int32(5132)
+        GL10_GL_FIXEDValue[] = (5132 % Int32)
     end
     GL10_GL_FIXEDValue[]
 end
@@ -633,7 +637,7 @@ const GL10_GL_FLATSet = Ref(false)
 function staticGet_GL_FLAT(::Type{GL10})
     if !GL10_GL_FLATSet[]
         GL10_GL_FLATSet[] = true
-        GL10_GL_FLATValue[] = Int32(7424)
+        GL10_GL_FLATValue[] = (7424 % Int32)
     end
     GL10_GL_FLATValue[]
 end
@@ -646,7 +650,7 @@ const GL10_GL_FLOATSet = Ref(false)
 function staticGet_GL_FLOAT(::Type{GL10})
     if !GL10_GL_FLOATSet[]
         GL10_GL_FLOATSet[] = true
-        GL10_GL_FLOATValue[] = Int32(5126)
+        GL10_GL_FLOATValue[] = (5126 % Int32)
     end
     GL10_GL_FLOATValue[]
 end
@@ -659,7 +663,7 @@ const GL10_GL_FOGSet = Ref(false)
 function staticGet_GL_FOG(::Type{GL10})
     if !GL10_GL_FOGSet[]
         GL10_GL_FOGSet[] = true
-        GL10_GL_FOGValue[] = Int32(2912)
+        GL10_GL_FOGValue[] = (2912 % Int32)
     end
     GL10_GL_FOGValue[]
 end
@@ -672,7 +676,7 @@ const GL10_GL_FOG_COLORSet = Ref(false)
 function staticGet_GL_FOG_COLOR(::Type{GL10})
     if !GL10_GL_FOG_COLORSet[]
         GL10_GL_FOG_COLORSet[] = true
-        GL10_GL_FOG_COLORValue[] = Int32(2918)
+        GL10_GL_FOG_COLORValue[] = (2918 % Int32)
     end
     GL10_GL_FOG_COLORValue[]
 end
@@ -685,7 +689,7 @@ const GL10_GL_FOG_DENSITYSet = Ref(false)
 function staticGet_GL_FOG_DENSITY(::Type{GL10})
     if !GL10_GL_FOG_DENSITYSet[]
         GL10_GL_FOG_DENSITYSet[] = true
-        GL10_GL_FOG_DENSITYValue[] = Int32(2914)
+        GL10_GL_FOG_DENSITYValue[] = (2914 % Int32)
     end
     GL10_GL_FOG_DENSITYValue[]
 end
@@ -698,7 +702,7 @@ const GL10_GL_FOG_ENDSet = Ref(false)
 function staticGet_GL_FOG_END(::Type{GL10})
     if !GL10_GL_FOG_ENDSet[]
         GL10_GL_FOG_ENDSet[] = true
-        GL10_GL_FOG_ENDValue[] = Int32(2916)
+        GL10_GL_FOG_ENDValue[] = (2916 % Int32)
     end
     GL10_GL_FOG_ENDValue[]
 end
@@ -711,7 +715,7 @@ const GL10_GL_FOG_HINTSet = Ref(false)
 function staticGet_GL_FOG_HINT(::Type{GL10})
     if !GL10_GL_FOG_HINTSet[]
         GL10_GL_FOG_HINTSet[] = true
-        GL10_GL_FOG_HINTValue[] = Int32(3156)
+        GL10_GL_FOG_HINTValue[] = (3156 % Int32)
     end
     GL10_GL_FOG_HINTValue[]
 end
@@ -724,7 +728,7 @@ const GL10_GL_FOG_MODESet = Ref(false)
 function staticGet_GL_FOG_MODE(::Type{GL10})
     if !GL10_GL_FOG_MODESet[]
         GL10_GL_FOG_MODESet[] = true
-        GL10_GL_FOG_MODEValue[] = Int32(2917)
+        GL10_GL_FOG_MODEValue[] = (2917 % Int32)
     end
     GL10_GL_FOG_MODEValue[]
 end
@@ -737,7 +741,7 @@ const GL10_GL_FOG_STARTSet = Ref(false)
 function staticGet_GL_FOG_START(::Type{GL10})
     if !GL10_GL_FOG_STARTSet[]
         GL10_GL_FOG_STARTSet[] = true
-        GL10_GL_FOG_STARTValue[] = Int32(2915)
+        GL10_GL_FOG_STARTValue[] = (2915 % Int32)
     end
     GL10_GL_FOG_STARTValue[]
 end
@@ -750,7 +754,7 @@ const GL10_GL_FRONTSet = Ref(false)
 function staticGet_GL_FRONT(::Type{GL10})
     if !GL10_GL_FRONTSet[]
         GL10_GL_FRONTSet[] = true
-        GL10_GL_FRONTValue[] = Int32(1028)
+        GL10_GL_FRONTValue[] = (1028 % Int32)
     end
     GL10_GL_FRONTValue[]
 end
@@ -763,7 +767,7 @@ const GL10_GL_FRONT_AND_BACKSet = Ref(false)
 function staticGet_GL_FRONT_AND_BACK(::Type{GL10})
     if !GL10_GL_FRONT_AND_BACKSet[]
         GL10_GL_FRONT_AND_BACKSet[] = true
-        GL10_GL_FRONT_AND_BACKValue[] = Int32(1032)
+        GL10_GL_FRONT_AND_BACKValue[] = (1032 % Int32)
     end
     GL10_GL_FRONT_AND_BACKValue[]
 end
@@ -776,7 +780,7 @@ const GL10_GL_GEQUALSet = Ref(false)
 function staticGet_GL_GEQUAL(::Type{GL10})
     if !GL10_GL_GEQUALSet[]
         GL10_GL_GEQUALSet[] = true
-        GL10_GL_GEQUALValue[] = Int32(518)
+        GL10_GL_GEQUALValue[] = (518 % Int32)
     end
     GL10_GL_GEQUALValue[]
 end
@@ -789,7 +793,7 @@ const GL10_GL_GREATERSet = Ref(false)
 function staticGet_GL_GREATER(::Type{GL10})
     if !GL10_GL_GREATERSet[]
         GL10_GL_GREATERSet[] = true
-        GL10_GL_GREATERValue[] = Int32(516)
+        GL10_GL_GREATERValue[] = (516 % Int32)
     end
     GL10_GL_GREATERValue[]
 end
@@ -802,7 +806,7 @@ const GL10_GL_GREEN_BITSSet = Ref(false)
 function staticGet_GL_GREEN_BITS(::Type{GL10})
     if !GL10_GL_GREEN_BITSSet[]
         GL10_GL_GREEN_BITSSet[] = true
-        GL10_GL_GREEN_BITSValue[] = Int32(3411)
+        GL10_GL_GREEN_BITSValue[] = (3411 % Int32)
     end
     GL10_GL_GREEN_BITSValue[]
 end
@@ -815,7 +819,7 @@ const GL10_GL_IMPLEMENTATION_COLOR_READ_FORMAT_OESSet = Ref(false)
 function staticGet_GL_IMPLEMENTATION_COLOR_READ_FORMAT_OES(::Type{GL10})
     if !GL10_GL_IMPLEMENTATION_COLOR_READ_FORMAT_OESSet[]
         GL10_GL_IMPLEMENTATION_COLOR_READ_FORMAT_OESSet[] = true
-        GL10_GL_IMPLEMENTATION_COLOR_READ_FORMAT_OESValue[] = Int32(35739)
+        GL10_GL_IMPLEMENTATION_COLOR_READ_FORMAT_OESValue[] = (35739 % Int32)
     end
     GL10_GL_IMPLEMENTATION_COLOR_READ_FORMAT_OESValue[]
 end
@@ -828,7 +832,7 @@ const GL10_GL_IMPLEMENTATION_COLOR_READ_TYPE_OESSet = Ref(false)
 function staticGet_GL_IMPLEMENTATION_COLOR_READ_TYPE_OES(::Type{GL10})
     if !GL10_GL_IMPLEMENTATION_COLOR_READ_TYPE_OESSet[]
         GL10_GL_IMPLEMENTATION_COLOR_READ_TYPE_OESSet[] = true
-        GL10_GL_IMPLEMENTATION_COLOR_READ_TYPE_OESValue[] = Int32(35738)
+        GL10_GL_IMPLEMENTATION_COLOR_READ_TYPE_OESValue[] = (35738 % Int32)
     end
     GL10_GL_IMPLEMENTATION_COLOR_READ_TYPE_OESValue[]
 end
@@ -841,7 +845,7 @@ const GL10_GL_INCRSet = Ref(false)
 function staticGet_GL_INCR(::Type{GL10})
     if !GL10_GL_INCRSet[]
         GL10_GL_INCRSet[] = true
-        GL10_GL_INCRValue[] = Int32(7682)
+        GL10_GL_INCRValue[] = (7682 % Int32)
     end
     GL10_GL_INCRValue[]
 end
@@ -854,7 +858,7 @@ const GL10_GL_INVALID_ENUMSet = Ref(false)
 function staticGet_GL_INVALID_ENUM(::Type{GL10})
     if !GL10_GL_INVALID_ENUMSet[]
         GL10_GL_INVALID_ENUMSet[] = true
-        GL10_GL_INVALID_ENUMValue[] = Int32(1280)
+        GL10_GL_INVALID_ENUMValue[] = (1280 % Int32)
     end
     GL10_GL_INVALID_ENUMValue[]
 end
@@ -867,7 +871,7 @@ const GL10_GL_INVALID_OPERATIONSet = Ref(false)
 function staticGet_GL_INVALID_OPERATION(::Type{GL10})
     if !GL10_GL_INVALID_OPERATIONSet[]
         GL10_GL_INVALID_OPERATIONSet[] = true
-        GL10_GL_INVALID_OPERATIONValue[] = Int32(1282)
+        GL10_GL_INVALID_OPERATIONValue[] = (1282 % Int32)
     end
     GL10_GL_INVALID_OPERATIONValue[]
 end
@@ -880,7 +884,7 @@ const GL10_GL_INVALID_VALUESet = Ref(false)
 function staticGet_GL_INVALID_VALUE(::Type{GL10})
     if !GL10_GL_INVALID_VALUESet[]
         GL10_GL_INVALID_VALUESet[] = true
-        GL10_GL_INVALID_VALUEValue[] = Int32(1281)
+        GL10_GL_INVALID_VALUEValue[] = (1281 % Int32)
     end
     GL10_GL_INVALID_VALUEValue[]
 end
@@ -893,7 +897,7 @@ const GL10_GL_INVERTSet = Ref(false)
 function staticGet_GL_INVERT(::Type{GL10})
     if !GL10_GL_INVERTSet[]
         GL10_GL_INVERTSet[] = true
-        GL10_GL_INVERTValue[] = Int32(5386)
+        GL10_GL_INVERTValue[] = (5386 % Int32)
     end
     GL10_GL_INVERTValue[]
 end
@@ -906,7 +910,7 @@ const GL10_GL_KEEPSet = Ref(false)
 function staticGet_GL_KEEP(::Type{GL10})
     if !GL10_GL_KEEPSet[]
         GL10_GL_KEEPSet[] = true
-        GL10_GL_KEEPValue[] = Int32(7680)
+        GL10_GL_KEEPValue[] = (7680 % Int32)
     end
     GL10_GL_KEEPValue[]
 end
@@ -919,7 +923,7 @@ const GL10_GL_LEQUALSet = Ref(false)
 function staticGet_GL_LEQUAL(::Type{GL10})
     if !GL10_GL_LEQUALSet[]
         GL10_GL_LEQUALSet[] = true
-        GL10_GL_LEQUALValue[] = Int32(515)
+        GL10_GL_LEQUALValue[] = (515 % Int32)
     end
     GL10_GL_LEQUALValue[]
 end
@@ -932,7 +936,7 @@ const GL10_GL_LESSSet = Ref(false)
 function staticGet_GL_LESS(::Type{GL10})
     if !GL10_GL_LESSSet[]
         GL10_GL_LESSSet[] = true
-        GL10_GL_LESSValue[] = Int32(513)
+        GL10_GL_LESSValue[] = (513 % Int32)
     end
     GL10_GL_LESSValue[]
 end
@@ -945,7 +949,7 @@ const GL10_GL_LIGHT_MODEL_AMBIENTSet = Ref(false)
 function staticGet_GL_LIGHT_MODEL_AMBIENT(::Type{GL10})
     if !GL10_GL_LIGHT_MODEL_AMBIENTSet[]
         GL10_GL_LIGHT_MODEL_AMBIENTSet[] = true
-        GL10_GL_LIGHT_MODEL_AMBIENTValue[] = Int32(2899)
+        GL10_GL_LIGHT_MODEL_AMBIENTValue[] = (2899 % Int32)
     end
     GL10_GL_LIGHT_MODEL_AMBIENTValue[]
 end
@@ -958,7 +962,7 @@ const GL10_GL_LIGHT_MODEL_TWO_SIDESet = Ref(false)
 function staticGet_GL_LIGHT_MODEL_TWO_SIDE(::Type{GL10})
     if !GL10_GL_LIGHT_MODEL_TWO_SIDESet[]
         GL10_GL_LIGHT_MODEL_TWO_SIDESet[] = true
-        GL10_GL_LIGHT_MODEL_TWO_SIDEValue[] = Int32(2898)
+        GL10_GL_LIGHT_MODEL_TWO_SIDEValue[] = (2898 % Int32)
     end
     GL10_GL_LIGHT_MODEL_TWO_SIDEValue[]
 end
@@ -971,7 +975,7 @@ const GL10_GL_LIGHT0Set = Ref(false)
 function staticGet_GL_LIGHT0(::Type{GL10})
     if !GL10_GL_LIGHT0Set[]
         GL10_GL_LIGHT0Set[] = true
-        GL10_GL_LIGHT0Value[] = Int32(16384)
+        GL10_GL_LIGHT0Value[] = (16384 % Int32)
     end
     GL10_GL_LIGHT0Value[]
 end
@@ -984,7 +988,7 @@ const GL10_GL_LIGHT1Set = Ref(false)
 function staticGet_GL_LIGHT1(::Type{GL10})
     if !GL10_GL_LIGHT1Set[]
         GL10_GL_LIGHT1Set[] = true
-        GL10_GL_LIGHT1Value[] = Int32(16385)
+        GL10_GL_LIGHT1Value[] = (16385 % Int32)
     end
     GL10_GL_LIGHT1Value[]
 end
@@ -997,7 +1001,7 @@ const GL10_GL_LIGHT2Set = Ref(false)
 function staticGet_GL_LIGHT2(::Type{GL10})
     if !GL10_GL_LIGHT2Set[]
         GL10_GL_LIGHT2Set[] = true
-        GL10_GL_LIGHT2Value[] = Int32(16386)
+        GL10_GL_LIGHT2Value[] = (16386 % Int32)
     end
     GL10_GL_LIGHT2Value[]
 end
@@ -1010,7 +1014,7 @@ const GL10_GL_LIGHT3Set = Ref(false)
 function staticGet_GL_LIGHT3(::Type{GL10})
     if !GL10_GL_LIGHT3Set[]
         GL10_GL_LIGHT3Set[] = true
-        GL10_GL_LIGHT3Value[] = Int32(16387)
+        GL10_GL_LIGHT3Value[] = (16387 % Int32)
     end
     GL10_GL_LIGHT3Value[]
 end
@@ -1023,7 +1027,7 @@ const GL10_GL_LIGHT4Set = Ref(false)
 function staticGet_GL_LIGHT4(::Type{GL10})
     if !GL10_GL_LIGHT4Set[]
         GL10_GL_LIGHT4Set[] = true
-        GL10_GL_LIGHT4Value[] = Int32(16388)
+        GL10_GL_LIGHT4Value[] = (16388 % Int32)
     end
     GL10_GL_LIGHT4Value[]
 end
@@ -1036,7 +1040,7 @@ const GL10_GL_LIGHT5Set = Ref(false)
 function staticGet_GL_LIGHT5(::Type{GL10})
     if !GL10_GL_LIGHT5Set[]
         GL10_GL_LIGHT5Set[] = true
-        GL10_GL_LIGHT5Value[] = Int32(16389)
+        GL10_GL_LIGHT5Value[] = (16389 % Int32)
     end
     GL10_GL_LIGHT5Value[]
 end
@@ -1049,7 +1053,7 @@ const GL10_GL_LIGHT6Set = Ref(false)
 function staticGet_GL_LIGHT6(::Type{GL10})
     if !GL10_GL_LIGHT6Set[]
         GL10_GL_LIGHT6Set[] = true
-        GL10_GL_LIGHT6Value[] = Int32(16390)
+        GL10_GL_LIGHT6Value[] = (16390 % Int32)
     end
     GL10_GL_LIGHT6Value[]
 end
@@ -1062,7 +1066,7 @@ const GL10_GL_LIGHT7Set = Ref(false)
 function staticGet_GL_LIGHT7(::Type{GL10})
     if !GL10_GL_LIGHT7Set[]
         GL10_GL_LIGHT7Set[] = true
-        GL10_GL_LIGHT7Value[] = Int32(16391)
+        GL10_GL_LIGHT7Value[] = (16391 % Int32)
     end
     GL10_GL_LIGHT7Value[]
 end
@@ -1075,7 +1079,7 @@ const GL10_GL_LIGHTINGSet = Ref(false)
 function staticGet_GL_LIGHTING(::Type{GL10})
     if !GL10_GL_LIGHTINGSet[]
         GL10_GL_LIGHTINGSet[] = true
-        GL10_GL_LIGHTINGValue[] = Int32(2896)
+        GL10_GL_LIGHTINGValue[] = (2896 % Int32)
     end
     GL10_GL_LIGHTINGValue[]
 end
@@ -1088,7 +1092,7 @@ const GL10_GL_LINE_LOOPSet = Ref(false)
 function staticGet_GL_LINE_LOOP(::Type{GL10})
     if !GL10_GL_LINE_LOOPSet[]
         GL10_GL_LINE_LOOPSet[] = true
-        GL10_GL_LINE_LOOPValue[] = Int32(2)
+        GL10_GL_LINE_LOOPValue[] = (2 % Int32)
     end
     GL10_GL_LINE_LOOPValue[]
 end
@@ -1101,7 +1105,7 @@ const GL10_GL_LINE_SMOOTHSet = Ref(false)
 function staticGet_GL_LINE_SMOOTH(::Type{GL10})
     if !GL10_GL_LINE_SMOOTHSet[]
         GL10_GL_LINE_SMOOTHSet[] = true
-        GL10_GL_LINE_SMOOTHValue[] = Int32(2848)
+        GL10_GL_LINE_SMOOTHValue[] = (2848 % Int32)
     end
     GL10_GL_LINE_SMOOTHValue[]
 end
@@ -1114,7 +1118,7 @@ const GL10_GL_LINE_SMOOTH_HINTSet = Ref(false)
 function staticGet_GL_LINE_SMOOTH_HINT(::Type{GL10})
     if !GL10_GL_LINE_SMOOTH_HINTSet[]
         GL10_GL_LINE_SMOOTH_HINTSet[] = true
-        GL10_GL_LINE_SMOOTH_HINTValue[] = Int32(3154)
+        GL10_GL_LINE_SMOOTH_HINTValue[] = (3154 % Int32)
     end
     GL10_GL_LINE_SMOOTH_HINTValue[]
 end
@@ -1127,7 +1131,7 @@ const GL10_GL_LINE_STRIPSet = Ref(false)
 function staticGet_GL_LINE_STRIP(::Type{GL10})
     if !GL10_GL_LINE_STRIPSet[]
         GL10_GL_LINE_STRIPSet[] = true
-        GL10_GL_LINE_STRIPValue[] = Int32(3)
+        GL10_GL_LINE_STRIPValue[] = (3 % Int32)
     end
     GL10_GL_LINE_STRIPValue[]
 end
@@ -1140,7 +1144,7 @@ const GL10_GL_LINEARSet = Ref(false)
 function staticGet_GL_LINEAR(::Type{GL10})
     if !GL10_GL_LINEARSet[]
         GL10_GL_LINEARSet[] = true
-        GL10_GL_LINEARValue[] = Int32(9729)
+        GL10_GL_LINEARValue[] = (9729 % Int32)
     end
     GL10_GL_LINEARValue[]
 end
@@ -1153,7 +1157,7 @@ const GL10_GL_LINEAR_ATTENUATIONSet = Ref(false)
 function staticGet_GL_LINEAR_ATTENUATION(::Type{GL10})
     if !GL10_GL_LINEAR_ATTENUATIONSet[]
         GL10_GL_LINEAR_ATTENUATIONSet[] = true
-        GL10_GL_LINEAR_ATTENUATIONValue[] = Int32(4616)
+        GL10_GL_LINEAR_ATTENUATIONValue[] = (4616 % Int32)
     end
     GL10_GL_LINEAR_ATTENUATIONValue[]
 end
@@ -1166,7 +1170,7 @@ const GL10_GL_LINEAR_MIPMAP_LINEARSet = Ref(false)
 function staticGet_GL_LINEAR_MIPMAP_LINEAR(::Type{GL10})
     if !GL10_GL_LINEAR_MIPMAP_LINEARSet[]
         GL10_GL_LINEAR_MIPMAP_LINEARSet[] = true
-        GL10_GL_LINEAR_MIPMAP_LINEARValue[] = Int32(9987)
+        GL10_GL_LINEAR_MIPMAP_LINEARValue[] = (9987 % Int32)
     end
     GL10_GL_LINEAR_MIPMAP_LINEARValue[]
 end
@@ -1179,7 +1183,7 @@ const GL10_GL_LINEAR_MIPMAP_NEARESTSet = Ref(false)
 function staticGet_GL_LINEAR_MIPMAP_NEAREST(::Type{GL10})
     if !GL10_GL_LINEAR_MIPMAP_NEARESTSet[]
         GL10_GL_LINEAR_MIPMAP_NEARESTSet[] = true
-        GL10_GL_LINEAR_MIPMAP_NEARESTValue[] = Int32(9985)
+        GL10_GL_LINEAR_MIPMAP_NEARESTValue[] = (9985 % Int32)
     end
     GL10_GL_LINEAR_MIPMAP_NEARESTValue[]
 end
@@ -1192,7 +1196,7 @@ const GL10_GL_LINESSet = Ref(false)
 function staticGet_GL_LINES(::Type{GL10})
     if !GL10_GL_LINESSet[]
         GL10_GL_LINESSet[] = true
-        GL10_GL_LINESValue[] = Int32(1)
+        GL10_GL_LINESValue[] = (1 % Int32)
     end
     GL10_GL_LINESValue[]
 end
@@ -1205,7 +1209,7 @@ const GL10_GL_LUMINANCESet = Ref(false)
 function staticGet_GL_LUMINANCE(::Type{GL10})
     if !GL10_GL_LUMINANCESet[]
         GL10_GL_LUMINANCESet[] = true
-        GL10_GL_LUMINANCEValue[] = Int32(6409)
+        GL10_GL_LUMINANCEValue[] = (6409 % Int32)
     end
     GL10_GL_LUMINANCEValue[]
 end
@@ -1218,7 +1222,7 @@ const GL10_GL_LUMINANCE_ALPHASet = Ref(false)
 function staticGet_GL_LUMINANCE_ALPHA(::Type{GL10})
     if !GL10_GL_LUMINANCE_ALPHASet[]
         GL10_GL_LUMINANCE_ALPHASet[] = true
-        GL10_GL_LUMINANCE_ALPHAValue[] = Int32(6410)
+        GL10_GL_LUMINANCE_ALPHAValue[] = (6410 % Int32)
     end
     GL10_GL_LUMINANCE_ALPHAValue[]
 end
@@ -1231,7 +1235,7 @@ const GL10_GL_MAX_ELEMENTS_INDICESSet = Ref(false)
 function staticGet_GL_MAX_ELEMENTS_INDICES(::Type{GL10})
     if !GL10_GL_MAX_ELEMENTS_INDICESSet[]
         GL10_GL_MAX_ELEMENTS_INDICESSet[] = true
-        GL10_GL_MAX_ELEMENTS_INDICESValue[] = Int32(33001)
+        GL10_GL_MAX_ELEMENTS_INDICESValue[] = (33001 % Int32)
     end
     GL10_GL_MAX_ELEMENTS_INDICESValue[]
 end
@@ -1244,7 +1248,7 @@ const GL10_GL_MAX_ELEMENTS_VERTICESSet = Ref(false)
 function staticGet_GL_MAX_ELEMENTS_VERTICES(::Type{GL10})
     if !GL10_GL_MAX_ELEMENTS_VERTICESSet[]
         GL10_GL_MAX_ELEMENTS_VERTICESSet[] = true
-        GL10_GL_MAX_ELEMENTS_VERTICESValue[] = Int32(33000)
+        GL10_GL_MAX_ELEMENTS_VERTICESValue[] = (33000 % Int32)
     end
     GL10_GL_MAX_ELEMENTS_VERTICESValue[]
 end
@@ -1257,7 +1261,7 @@ const GL10_GL_MAX_LIGHTSSet = Ref(false)
 function staticGet_GL_MAX_LIGHTS(::Type{GL10})
     if !GL10_GL_MAX_LIGHTSSet[]
         GL10_GL_MAX_LIGHTSSet[] = true
-        GL10_GL_MAX_LIGHTSValue[] = Int32(3377)
+        GL10_GL_MAX_LIGHTSValue[] = (3377 % Int32)
     end
     GL10_GL_MAX_LIGHTSValue[]
 end
@@ -1270,7 +1274,7 @@ const GL10_GL_MAX_MODELVIEW_STACK_DEPTHSet = Ref(false)
 function staticGet_GL_MAX_MODELVIEW_STACK_DEPTH(::Type{GL10})
     if !GL10_GL_MAX_MODELVIEW_STACK_DEPTHSet[]
         GL10_GL_MAX_MODELVIEW_STACK_DEPTHSet[] = true
-        GL10_GL_MAX_MODELVIEW_STACK_DEPTHValue[] = Int32(3382)
+        GL10_GL_MAX_MODELVIEW_STACK_DEPTHValue[] = (3382 % Int32)
     end
     GL10_GL_MAX_MODELVIEW_STACK_DEPTHValue[]
 end
@@ -1283,7 +1287,7 @@ const GL10_GL_MAX_PROJECTION_STACK_DEPTHSet = Ref(false)
 function staticGet_GL_MAX_PROJECTION_STACK_DEPTH(::Type{GL10})
     if !GL10_GL_MAX_PROJECTION_STACK_DEPTHSet[]
         GL10_GL_MAX_PROJECTION_STACK_DEPTHSet[] = true
-        GL10_GL_MAX_PROJECTION_STACK_DEPTHValue[] = Int32(3384)
+        GL10_GL_MAX_PROJECTION_STACK_DEPTHValue[] = (3384 % Int32)
     end
     GL10_GL_MAX_PROJECTION_STACK_DEPTHValue[]
 end
@@ -1296,7 +1300,7 @@ const GL10_GL_MAX_TEXTURE_SIZESet = Ref(false)
 function staticGet_GL_MAX_TEXTURE_SIZE(::Type{GL10})
     if !GL10_GL_MAX_TEXTURE_SIZESet[]
         GL10_GL_MAX_TEXTURE_SIZESet[] = true
-        GL10_GL_MAX_TEXTURE_SIZEValue[] = Int32(3379)
+        GL10_GL_MAX_TEXTURE_SIZEValue[] = (3379 % Int32)
     end
     GL10_GL_MAX_TEXTURE_SIZEValue[]
 end
@@ -1309,7 +1313,7 @@ const GL10_GL_MAX_TEXTURE_STACK_DEPTHSet = Ref(false)
 function staticGet_GL_MAX_TEXTURE_STACK_DEPTH(::Type{GL10})
     if !GL10_GL_MAX_TEXTURE_STACK_DEPTHSet[]
         GL10_GL_MAX_TEXTURE_STACK_DEPTHSet[] = true
-        GL10_GL_MAX_TEXTURE_STACK_DEPTHValue[] = Int32(3385)
+        GL10_GL_MAX_TEXTURE_STACK_DEPTHValue[] = (3385 % Int32)
     end
     GL10_GL_MAX_TEXTURE_STACK_DEPTHValue[]
 end
@@ -1322,7 +1326,7 @@ const GL10_GL_MAX_TEXTURE_UNITSSet = Ref(false)
 function staticGet_GL_MAX_TEXTURE_UNITS(::Type{GL10})
     if !GL10_GL_MAX_TEXTURE_UNITSSet[]
         GL10_GL_MAX_TEXTURE_UNITSSet[] = true
-        GL10_GL_MAX_TEXTURE_UNITSValue[] = Int32(34018)
+        GL10_GL_MAX_TEXTURE_UNITSValue[] = (34018 % Int32)
     end
     GL10_GL_MAX_TEXTURE_UNITSValue[]
 end
@@ -1335,7 +1339,7 @@ const GL10_GL_MAX_VIEWPORT_DIMSSet = Ref(false)
 function staticGet_GL_MAX_VIEWPORT_DIMS(::Type{GL10})
     if !GL10_GL_MAX_VIEWPORT_DIMSSet[]
         GL10_GL_MAX_VIEWPORT_DIMSSet[] = true
-        GL10_GL_MAX_VIEWPORT_DIMSValue[] = Int32(3386)
+        GL10_GL_MAX_VIEWPORT_DIMSValue[] = (3386 % Int32)
     end
     GL10_GL_MAX_VIEWPORT_DIMSValue[]
 end
@@ -1348,7 +1352,7 @@ const GL10_GL_MODELVIEWSet = Ref(false)
 function staticGet_GL_MODELVIEW(::Type{GL10})
     if !GL10_GL_MODELVIEWSet[]
         GL10_GL_MODELVIEWSet[] = true
-        GL10_GL_MODELVIEWValue[] = Int32(5888)
+        GL10_GL_MODELVIEWValue[] = (5888 % Int32)
     end
     GL10_GL_MODELVIEWValue[]
 end
@@ -1361,7 +1365,7 @@ const GL10_GL_MODULATESet = Ref(false)
 function staticGet_GL_MODULATE(::Type{GL10})
     if !GL10_GL_MODULATESet[]
         GL10_GL_MODULATESet[] = true
-        GL10_GL_MODULATEValue[] = Int32(8448)
+        GL10_GL_MODULATEValue[] = (8448 % Int32)
     end
     GL10_GL_MODULATEValue[]
 end
@@ -1374,7 +1378,7 @@ const GL10_GL_MULTISAMPLESet = Ref(false)
 function staticGet_GL_MULTISAMPLE(::Type{GL10})
     if !GL10_GL_MULTISAMPLESet[]
         GL10_GL_MULTISAMPLESet[] = true
-        GL10_GL_MULTISAMPLEValue[] = Int32(32925)
+        GL10_GL_MULTISAMPLEValue[] = (32925 % Int32)
     end
     GL10_GL_MULTISAMPLEValue[]
 end
@@ -1387,7 +1391,7 @@ const GL10_GL_NANDSet = Ref(false)
 function staticGet_GL_NAND(::Type{GL10})
     if !GL10_GL_NANDSet[]
         GL10_GL_NANDSet[] = true
-        GL10_GL_NANDValue[] = Int32(5390)
+        GL10_GL_NANDValue[] = (5390 % Int32)
     end
     GL10_GL_NANDValue[]
 end
@@ -1400,7 +1404,7 @@ const GL10_GL_NEARESTSet = Ref(false)
 function staticGet_GL_NEAREST(::Type{GL10})
     if !GL10_GL_NEARESTSet[]
         GL10_GL_NEARESTSet[] = true
-        GL10_GL_NEARESTValue[] = Int32(9728)
+        GL10_GL_NEARESTValue[] = (9728 % Int32)
     end
     GL10_GL_NEARESTValue[]
 end
@@ -1413,7 +1417,7 @@ const GL10_GL_NEAREST_MIPMAP_LINEARSet = Ref(false)
 function staticGet_GL_NEAREST_MIPMAP_LINEAR(::Type{GL10})
     if !GL10_GL_NEAREST_MIPMAP_LINEARSet[]
         GL10_GL_NEAREST_MIPMAP_LINEARSet[] = true
-        GL10_GL_NEAREST_MIPMAP_LINEARValue[] = Int32(9986)
+        GL10_GL_NEAREST_MIPMAP_LINEARValue[] = (9986 % Int32)
     end
     GL10_GL_NEAREST_MIPMAP_LINEARValue[]
 end
@@ -1426,7 +1430,7 @@ const GL10_GL_NEAREST_MIPMAP_NEARESTSet = Ref(false)
 function staticGet_GL_NEAREST_MIPMAP_NEAREST(::Type{GL10})
     if !GL10_GL_NEAREST_MIPMAP_NEARESTSet[]
         GL10_GL_NEAREST_MIPMAP_NEARESTSet[] = true
-        GL10_GL_NEAREST_MIPMAP_NEARESTValue[] = Int32(9984)
+        GL10_GL_NEAREST_MIPMAP_NEARESTValue[] = (9984 % Int32)
     end
     GL10_GL_NEAREST_MIPMAP_NEARESTValue[]
 end
@@ -1439,7 +1443,7 @@ const GL10_GL_NEVERSet = Ref(false)
 function staticGet_GL_NEVER(::Type{GL10})
     if !GL10_GL_NEVERSet[]
         GL10_GL_NEVERSet[] = true
-        GL10_GL_NEVERValue[] = Int32(512)
+        GL10_GL_NEVERValue[] = (512 % Int32)
     end
     GL10_GL_NEVERValue[]
 end
@@ -1452,7 +1456,7 @@ const GL10_GL_NICESTSet = Ref(false)
 function staticGet_GL_NICEST(::Type{GL10})
     if !GL10_GL_NICESTSet[]
         GL10_GL_NICESTSet[] = true
-        GL10_GL_NICESTValue[] = Int32(4354)
+        GL10_GL_NICESTValue[] = (4354 % Int32)
     end
     GL10_GL_NICESTValue[]
 end
@@ -1465,7 +1469,7 @@ const GL10_GL_NO_ERRORSet = Ref(false)
 function staticGet_GL_NO_ERROR(::Type{GL10})
     if !GL10_GL_NO_ERRORSet[]
         GL10_GL_NO_ERRORSet[] = true
-        GL10_GL_NO_ERRORValue[] = Int32(0)
+        GL10_GL_NO_ERRORValue[] = (0 % Int32)
     end
     GL10_GL_NO_ERRORValue[]
 end
@@ -1478,7 +1482,7 @@ const GL10_GL_NOOPSet = Ref(false)
 function staticGet_GL_NOOP(::Type{GL10})
     if !GL10_GL_NOOPSet[]
         GL10_GL_NOOPSet[] = true
-        GL10_GL_NOOPValue[] = Int32(5381)
+        GL10_GL_NOOPValue[] = (5381 % Int32)
     end
     GL10_GL_NOOPValue[]
 end
@@ -1491,7 +1495,7 @@ const GL10_GL_NORSet = Ref(false)
 function staticGet_GL_NOR(::Type{GL10})
     if !GL10_GL_NORSet[]
         GL10_GL_NORSet[] = true
-        GL10_GL_NORValue[] = Int32(5384)
+        GL10_GL_NORValue[] = (5384 % Int32)
     end
     GL10_GL_NORValue[]
 end
@@ -1504,7 +1508,7 @@ const GL10_GL_NORMAL_ARRAYSet = Ref(false)
 function staticGet_GL_NORMAL_ARRAY(::Type{GL10})
     if !GL10_GL_NORMAL_ARRAYSet[]
         GL10_GL_NORMAL_ARRAYSet[] = true
-        GL10_GL_NORMAL_ARRAYValue[] = Int32(32885)
+        GL10_GL_NORMAL_ARRAYValue[] = (32885 % Int32)
     end
     GL10_GL_NORMAL_ARRAYValue[]
 end
@@ -1517,7 +1521,7 @@ const GL10_GL_NORMALIZESet = Ref(false)
 function staticGet_GL_NORMALIZE(::Type{GL10})
     if !GL10_GL_NORMALIZESet[]
         GL10_GL_NORMALIZESet[] = true
-        GL10_GL_NORMALIZEValue[] = Int32(2977)
+        GL10_GL_NORMALIZEValue[] = (2977 % Int32)
     end
     GL10_GL_NORMALIZEValue[]
 end
@@ -1530,7 +1534,7 @@ const GL10_GL_NOTEQUALSet = Ref(false)
 function staticGet_GL_NOTEQUAL(::Type{GL10})
     if !GL10_GL_NOTEQUALSet[]
         GL10_GL_NOTEQUALSet[] = true
-        GL10_GL_NOTEQUALValue[] = Int32(517)
+        GL10_GL_NOTEQUALValue[] = (517 % Int32)
     end
     GL10_GL_NOTEQUALValue[]
 end
@@ -1543,7 +1547,7 @@ const GL10_GL_NUM_COMPRESSED_TEXTURE_FORMATSSet = Ref(false)
 function staticGet_GL_NUM_COMPRESSED_TEXTURE_FORMATS(::Type{GL10})
     if !GL10_GL_NUM_COMPRESSED_TEXTURE_FORMATSSet[]
         GL10_GL_NUM_COMPRESSED_TEXTURE_FORMATSSet[] = true
-        GL10_GL_NUM_COMPRESSED_TEXTURE_FORMATSValue[] = Int32(34466)
+        GL10_GL_NUM_COMPRESSED_TEXTURE_FORMATSValue[] = (34466 % Int32)
     end
     GL10_GL_NUM_COMPRESSED_TEXTURE_FORMATSValue[]
 end
@@ -1556,7 +1560,7 @@ const GL10_GL_ONESet = Ref(false)
 function staticGet_GL_ONE(::Type{GL10})
     if !GL10_GL_ONESet[]
         GL10_GL_ONESet[] = true
-        GL10_GL_ONEValue[] = Int32(1)
+        GL10_GL_ONEValue[] = (1 % Int32)
     end
     GL10_GL_ONEValue[]
 end
@@ -1569,7 +1573,7 @@ const GL10_GL_ONE_MINUS_DST_ALPHASet = Ref(false)
 function staticGet_GL_ONE_MINUS_DST_ALPHA(::Type{GL10})
     if !GL10_GL_ONE_MINUS_DST_ALPHASet[]
         GL10_GL_ONE_MINUS_DST_ALPHASet[] = true
-        GL10_GL_ONE_MINUS_DST_ALPHAValue[] = Int32(773)
+        GL10_GL_ONE_MINUS_DST_ALPHAValue[] = (773 % Int32)
     end
     GL10_GL_ONE_MINUS_DST_ALPHAValue[]
 end
@@ -1582,7 +1586,7 @@ const GL10_GL_ONE_MINUS_DST_COLORSet = Ref(false)
 function staticGet_GL_ONE_MINUS_DST_COLOR(::Type{GL10})
     if !GL10_GL_ONE_MINUS_DST_COLORSet[]
         GL10_GL_ONE_MINUS_DST_COLORSet[] = true
-        GL10_GL_ONE_MINUS_DST_COLORValue[] = Int32(775)
+        GL10_GL_ONE_MINUS_DST_COLORValue[] = (775 % Int32)
     end
     GL10_GL_ONE_MINUS_DST_COLORValue[]
 end
@@ -1595,7 +1599,7 @@ const GL10_GL_ONE_MINUS_SRC_ALPHASet = Ref(false)
 function staticGet_GL_ONE_MINUS_SRC_ALPHA(::Type{GL10})
     if !GL10_GL_ONE_MINUS_SRC_ALPHASet[]
         GL10_GL_ONE_MINUS_SRC_ALPHASet[] = true
-        GL10_GL_ONE_MINUS_SRC_ALPHAValue[] = Int32(771)
+        GL10_GL_ONE_MINUS_SRC_ALPHAValue[] = (771 % Int32)
     end
     GL10_GL_ONE_MINUS_SRC_ALPHAValue[]
 end
@@ -1608,7 +1612,7 @@ const GL10_GL_ONE_MINUS_SRC_COLORSet = Ref(false)
 function staticGet_GL_ONE_MINUS_SRC_COLOR(::Type{GL10})
     if !GL10_GL_ONE_MINUS_SRC_COLORSet[]
         GL10_GL_ONE_MINUS_SRC_COLORSet[] = true
-        GL10_GL_ONE_MINUS_SRC_COLORValue[] = Int32(769)
+        GL10_GL_ONE_MINUS_SRC_COLORValue[] = (769 % Int32)
     end
     GL10_GL_ONE_MINUS_SRC_COLORValue[]
 end
@@ -1621,7 +1625,7 @@ const GL10_GL_ORSet = Ref(false)
 function staticGet_GL_OR(::Type{GL10})
     if !GL10_GL_ORSet[]
         GL10_GL_ORSet[] = true
-        GL10_GL_ORValue[] = Int32(5383)
+        GL10_GL_ORValue[] = (5383 % Int32)
     end
     GL10_GL_ORValue[]
 end
@@ -1634,7 +1638,7 @@ const GL10_GL_OR_INVERTEDSet = Ref(false)
 function staticGet_GL_OR_INVERTED(::Type{GL10})
     if !GL10_GL_OR_INVERTEDSet[]
         GL10_GL_OR_INVERTEDSet[] = true
-        GL10_GL_OR_INVERTEDValue[] = Int32(5389)
+        GL10_GL_OR_INVERTEDValue[] = (5389 % Int32)
     end
     GL10_GL_OR_INVERTEDValue[]
 end
@@ -1647,7 +1651,7 @@ const GL10_GL_OR_REVERSESet = Ref(false)
 function staticGet_GL_OR_REVERSE(::Type{GL10})
     if !GL10_GL_OR_REVERSESet[]
         GL10_GL_OR_REVERSESet[] = true
-        GL10_GL_OR_REVERSEValue[] = Int32(5387)
+        GL10_GL_OR_REVERSEValue[] = (5387 % Int32)
     end
     GL10_GL_OR_REVERSEValue[]
 end
@@ -1660,7 +1664,7 @@ const GL10_GL_OUT_OF_MEMORYSet = Ref(false)
 function staticGet_GL_OUT_OF_MEMORY(::Type{GL10})
     if !GL10_GL_OUT_OF_MEMORYSet[]
         GL10_GL_OUT_OF_MEMORYSet[] = true
-        GL10_GL_OUT_OF_MEMORYValue[] = Int32(1285)
+        GL10_GL_OUT_OF_MEMORYValue[] = (1285 % Int32)
     end
     GL10_GL_OUT_OF_MEMORYValue[]
 end
@@ -1673,7 +1677,7 @@ const GL10_GL_PACK_ALIGNMENTSet = Ref(false)
 function staticGet_GL_PACK_ALIGNMENT(::Type{GL10})
     if !GL10_GL_PACK_ALIGNMENTSet[]
         GL10_GL_PACK_ALIGNMENTSet[] = true
-        GL10_GL_PACK_ALIGNMENTValue[] = Int32(3333)
+        GL10_GL_PACK_ALIGNMENTValue[] = (3333 % Int32)
     end
     GL10_GL_PACK_ALIGNMENTValue[]
 end
@@ -1686,7 +1690,7 @@ const GL10_GL_PALETTE4_R5_G6_B5_OESSet = Ref(false)
 function staticGet_GL_PALETTE4_R5_G6_B5_OES(::Type{GL10})
     if !GL10_GL_PALETTE4_R5_G6_B5_OESSet[]
         GL10_GL_PALETTE4_R5_G6_B5_OESSet[] = true
-        GL10_GL_PALETTE4_R5_G6_B5_OESValue[] = Int32(35730)
+        GL10_GL_PALETTE4_R5_G6_B5_OESValue[] = (35730 % Int32)
     end
     GL10_GL_PALETTE4_R5_G6_B5_OESValue[]
 end
@@ -1699,7 +1703,7 @@ const GL10_GL_PALETTE4_RGB5_A1_OESSet = Ref(false)
 function staticGet_GL_PALETTE4_RGB5_A1_OES(::Type{GL10})
     if !GL10_GL_PALETTE4_RGB5_A1_OESSet[]
         GL10_GL_PALETTE4_RGB5_A1_OESSet[] = true
-        GL10_GL_PALETTE4_RGB5_A1_OESValue[] = Int32(35732)
+        GL10_GL_PALETTE4_RGB5_A1_OESValue[] = (35732 % Int32)
     end
     GL10_GL_PALETTE4_RGB5_A1_OESValue[]
 end
@@ -1712,7 +1716,7 @@ const GL10_GL_PALETTE4_RGB8_OESSet = Ref(false)
 function staticGet_GL_PALETTE4_RGB8_OES(::Type{GL10})
     if !GL10_GL_PALETTE4_RGB8_OESSet[]
         GL10_GL_PALETTE4_RGB8_OESSet[] = true
-        GL10_GL_PALETTE4_RGB8_OESValue[] = Int32(35728)
+        GL10_GL_PALETTE4_RGB8_OESValue[] = (35728 % Int32)
     end
     GL10_GL_PALETTE4_RGB8_OESValue[]
 end
@@ -1725,7 +1729,7 @@ const GL10_GL_PALETTE4_RGBA4_OESSet = Ref(false)
 function staticGet_GL_PALETTE4_RGBA4_OES(::Type{GL10})
     if !GL10_GL_PALETTE4_RGBA4_OESSet[]
         GL10_GL_PALETTE4_RGBA4_OESSet[] = true
-        GL10_GL_PALETTE4_RGBA4_OESValue[] = Int32(35731)
+        GL10_GL_PALETTE4_RGBA4_OESValue[] = (35731 % Int32)
     end
     GL10_GL_PALETTE4_RGBA4_OESValue[]
 end
@@ -1738,7 +1742,7 @@ const GL10_GL_PALETTE4_RGBA8_OESSet = Ref(false)
 function staticGet_GL_PALETTE4_RGBA8_OES(::Type{GL10})
     if !GL10_GL_PALETTE4_RGBA8_OESSet[]
         GL10_GL_PALETTE4_RGBA8_OESSet[] = true
-        GL10_GL_PALETTE4_RGBA8_OESValue[] = Int32(35729)
+        GL10_GL_PALETTE4_RGBA8_OESValue[] = (35729 % Int32)
     end
     GL10_GL_PALETTE4_RGBA8_OESValue[]
 end
@@ -1751,7 +1755,7 @@ const GL10_GL_PALETTE8_R5_G6_B5_OESSet = Ref(false)
 function staticGet_GL_PALETTE8_R5_G6_B5_OES(::Type{GL10})
     if !GL10_GL_PALETTE8_R5_G6_B5_OESSet[]
         GL10_GL_PALETTE8_R5_G6_B5_OESSet[] = true
-        GL10_GL_PALETTE8_R5_G6_B5_OESValue[] = Int32(35735)
+        GL10_GL_PALETTE8_R5_G6_B5_OESValue[] = (35735 % Int32)
     end
     GL10_GL_PALETTE8_R5_G6_B5_OESValue[]
 end
@@ -1764,7 +1768,7 @@ const GL10_GL_PALETTE8_RGB5_A1_OESSet = Ref(false)
 function staticGet_GL_PALETTE8_RGB5_A1_OES(::Type{GL10})
     if !GL10_GL_PALETTE8_RGB5_A1_OESSet[]
         GL10_GL_PALETTE8_RGB5_A1_OESSet[] = true
-        GL10_GL_PALETTE8_RGB5_A1_OESValue[] = Int32(35737)
+        GL10_GL_PALETTE8_RGB5_A1_OESValue[] = (35737 % Int32)
     end
     GL10_GL_PALETTE8_RGB5_A1_OESValue[]
 end
@@ -1777,7 +1781,7 @@ const GL10_GL_PALETTE8_RGB8_OESSet = Ref(false)
 function staticGet_GL_PALETTE8_RGB8_OES(::Type{GL10})
     if !GL10_GL_PALETTE8_RGB8_OESSet[]
         GL10_GL_PALETTE8_RGB8_OESSet[] = true
-        GL10_GL_PALETTE8_RGB8_OESValue[] = Int32(35733)
+        GL10_GL_PALETTE8_RGB8_OESValue[] = (35733 % Int32)
     end
     GL10_GL_PALETTE8_RGB8_OESValue[]
 end
@@ -1790,7 +1794,7 @@ const GL10_GL_PALETTE8_RGBA4_OESSet = Ref(false)
 function staticGet_GL_PALETTE8_RGBA4_OES(::Type{GL10})
     if !GL10_GL_PALETTE8_RGBA4_OESSet[]
         GL10_GL_PALETTE8_RGBA4_OESSet[] = true
-        GL10_GL_PALETTE8_RGBA4_OESValue[] = Int32(35736)
+        GL10_GL_PALETTE8_RGBA4_OESValue[] = (35736 % Int32)
     end
     GL10_GL_PALETTE8_RGBA4_OESValue[]
 end
@@ -1803,7 +1807,7 @@ const GL10_GL_PALETTE8_RGBA8_OESSet = Ref(false)
 function staticGet_GL_PALETTE8_RGBA8_OES(::Type{GL10})
     if !GL10_GL_PALETTE8_RGBA8_OESSet[]
         GL10_GL_PALETTE8_RGBA8_OESSet[] = true
-        GL10_GL_PALETTE8_RGBA8_OESValue[] = Int32(35734)
+        GL10_GL_PALETTE8_RGBA8_OESValue[] = (35734 % Int32)
     end
     GL10_GL_PALETTE8_RGBA8_OESValue[]
 end
@@ -1816,7 +1820,7 @@ const GL10_GL_PERSPECTIVE_CORRECTION_HINTSet = Ref(false)
 function staticGet_GL_PERSPECTIVE_CORRECTION_HINT(::Type{GL10})
     if !GL10_GL_PERSPECTIVE_CORRECTION_HINTSet[]
         GL10_GL_PERSPECTIVE_CORRECTION_HINTSet[] = true
-        GL10_GL_PERSPECTIVE_CORRECTION_HINTValue[] = Int32(3152)
+        GL10_GL_PERSPECTIVE_CORRECTION_HINTValue[] = (3152 % Int32)
     end
     GL10_GL_PERSPECTIVE_CORRECTION_HINTValue[]
 end
@@ -1829,7 +1833,7 @@ const GL10_GL_POINT_SMOOTHSet = Ref(false)
 function staticGet_GL_POINT_SMOOTH(::Type{GL10})
     if !GL10_GL_POINT_SMOOTHSet[]
         GL10_GL_POINT_SMOOTHSet[] = true
-        GL10_GL_POINT_SMOOTHValue[] = Int32(2832)
+        GL10_GL_POINT_SMOOTHValue[] = (2832 % Int32)
     end
     GL10_GL_POINT_SMOOTHValue[]
 end
@@ -1842,7 +1846,7 @@ const GL10_GL_POINT_SMOOTH_HINTSet = Ref(false)
 function staticGet_GL_POINT_SMOOTH_HINT(::Type{GL10})
     if !GL10_GL_POINT_SMOOTH_HINTSet[]
         GL10_GL_POINT_SMOOTH_HINTSet[] = true
-        GL10_GL_POINT_SMOOTH_HINTValue[] = Int32(3153)
+        GL10_GL_POINT_SMOOTH_HINTValue[] = (3153 % Int32)
     end
     GL10_GL_POINT_SMOOTH_HINTValue[]
 end
@@ -1855,7 +1859,7 @@ const GL10_GL_POINTSSet = Ref(false)
 function staticGet_GL_POINTS(::Type{GL10})
     if !GL10_GL_POINTSSet[]
         GL10_GL_POINTSSet[] = true
-        GL10_GL_POINTSValue[] = Int32(0)
+        GL10_GL_POINTSValue[] = (0 % Int32)
     end
     GL10_GL_POINTSValue[]
 end
@@ -1868,7 +1872,7 @@ const GL10_GL_POINT_FADE_THRESHOLD_SIZESet = Ref(false)
 function staticGet_GL_POINT_FADE_THRESHOLD_SIZE(::Type{GL10})
     if !GL10_GL_POINT_FADE_THRESHOLD_SIZESet[]
         GL10_GL_POINT_FADE_THRESHOLD_SIZESet[] = true
-        GL10_GL_POINT_FADE_THRESHOLD_SIZEValue[] = Int32(33064)
+        GL10_GL_POINT_FADE_THRESHOLD_SIZEValue[] = (33064 % Int32)
     end
     GL10_GL_POINT_FADE_THRESHOLD_SIZEValue[]
 end
@@ -1881,7 +1885,7 @@ const GL10_GL_POINT_SIZESet = Ref(false)
 function staticGet_GL_POINT_SIZE(::Type{GL10})
     if !GL10_GL_POINT_SIZESet[]
         GL10_GL_POINT_SIZESet[] = true
-        GL10_GL_POINT_SIZEValue[] = Int32(2833)
+        GL10_GL_POINT_SIZEValue[] = (2833 % Int32)
     end
     GL10_GL_POINT_SIZEValue[]
 end
@@ -1894,7 +1898,7 @@ const GL10_GL_POLYGON_OFFSET_FILLSet = Ref(false)
 function staticGet_GL_POLYGON_OFFSET_FILL(::Type{GL10})
     if !GL10_GL_POLYGON_OFFSET_FILLSet[]
         GL10_GL_POLYGON_OFFSET_FILLSet[] = true
-        GL10_GL_POLYGON_OFFSET_FILLValue[] = Int32(32823)
+        GL10_GL_POLYGON_OFFSET_FILLValue[] = (32823 % Int32)
     end
     GL10_GL_POLYGON_OFFSET_FILLValue[]
 end
@@ -1907,7 +1911,7 @@ const GL10_GL_POLYGON_SMOOTH_HINTSet = Ref(false)
 function staticGet_GL_POLYGON_SMOOTH_HINT(::Type{GL10})
     if !GL10_GL_POLYGON_SMOOTH_HINTSet[]
         GL10_GL_POLYGON_SMOOTH_HINTSet[] = true
-        GL10_GL_POLYGON_SMOOTH_HINTValue[] = Int32(3155)
+        GL10_GL_POLYGON_SMOOTH_HINTValue[] = (3155 % Int32)
     end
     GL10_GL_POLYGON_SMOOTH_HINTValue[]
 end
@@ -1920,7 +1924,7 @@ const GL10_GL_POSITIONSet = Ref(false)
 function staticGet_GL_POSITION(::Type{GL10})
     if !GL10_GL_POSITIONSet[]
         GL10_GL_POSITIONSet[] = true
-        GL10_GL_POSITIONValue[] = Int32(4611)
+        GL10_GL_POSITIONValue[] = (4611 % Int32)
     end
     GL10_GL_POSITIONValue[]
 end
@@ -1933,7 +1937,7 @@ const GL10_GL_PROJECTIONSet = Ref(false)
 function staticGet_GL_PROJECTION(::Type{GL10})
     if !GL10_GL_PROJECTIONSet[]
         GL10_GL_PROJECTIONSet[] = true
-        GL10_GL_PROJECTIONValue[] = Int32(5889)
+        GL10_GL_PROJECTIONValue[] = (5889 % Int32)
     end
     GL10_GL_PROJECTIONValue[]
 end
@@ -1946,7 +1950,7 @@ const GL10_GL_QUADRATIC_ATTENUATIONSet = Ref(false)
 function staticGet_GL_QUADRATIC_ATTENUATION(::Type{GL10})
     if !GL10_GL_QUADRATIC_ATTENUATIONSet[]
         GL10_GL_QUADRATIC_ATTENUATIONSet[] = true
-        GL10_GL_QUADRATIC_ATTENUATIONValue[] = Int32(4617)
+        GL10_GL_QUADRATIC_ATTENUATIONValue[] = (4617 % Int32)
     end
     GL10_GL_QUADRATIC_ATTENUATIONValue[]
 end
@@ -1959,7 +1963,7 @@ const GL10_GL_RED_BITSSet = Ref(false)
 function staticGet_GL_RED_BITS(::Type{GL10})
     if !GL10_GL_RED_BITSSet[]
         GL10_GL_RED_BITSSet[] = true
-        GL10_GL_RED_BITSValue[] = Int32(3410)
+        GL10_GL_RED_BITSValue[] = (3410 % Int32)
     end
     GL10_GL_RED_BITSValue[]
 end
@@ -1972,7 +1976,7 @@ const GL10_GL_RENDERERSet = Ref(false)
 function staticGet_GL_RENDERER(::Type{GL10})
     if !GL10_GL_RENDERERSet[]
         GL10_GL_RENDERERSet[] = true
-        GL10_GL_RENDERERValue[] = Int32(7937)
+        GL10_GL_RENDERERValue[] = (7937 % Int32)
     end
     GL10_GL_RENDERERValue[]
 end
@@ -1985,7 +1989,7 @@ const GL10_GL_REPEATSet = Ref(false)
 function staticGet_GL_REPEAT(::Type{GL10})
     if !GL10_GL_REPEATSet[]
         GL10_GL_REPEATSet[] = true
-        GL10_GL_REPEATValue[] = Int32(10497)
+        GL10_GL_REPEATValue[] = (10497 % Int32)
     end
     GL10_GL_REPEATValue[]
 end
@@ -1998,7 +2002,7 @@ const GL10_GL_REPLACESet = Ref(false)
 function staticGet_GL_REPLACE(::Type{GL10})
     if !GL10_GL_REPLACESet[]
         GL10_GL_REPLACESet[] = true
-        GL10_GL_REPLACEValue[] = Int32(7681)
+        GL10_GL_REPLACEValue[] = (7681 % Int32)
     end
     GL10_GL_REPLACEValue[]
 end
@@ -2011,7 +2015,7 @@ const GL10_GL_RESCALE_NORMALSet = Ref(false)
 function staticGet_GL_RESCALE_NORMAL(::Type{GL10})
     if !GL10_GL_RESCALE_NORMALSet[]
         GL10_GL_RESCALE_NORMALSet[] = true
-        GL10_GL_RESCALE_NORMALValue[] = Int32(32826)
+        GL10_GL_RESCALE_NORMALValue[] = (32826 % Int32)
     end
     GL10_GL_RESCALE_NORMALValue[]
 end
@@ -2024,7 +2028,7 @@ const GL10_GL_RGBSet = Ref(false)
 function staticGet_GL_RGB(::Type{GL10})
     if !GL10_GL_RGBSet[]
         GL10_GL_RGBSet[] = true
-        GL10_GL_RGBValue[] = Int32(6407)
+        GL10_GL_RGBValue[] = (6407 % Int32)
     end
     GL10_GL_RGBValue[]
 end
@@ -2037,7 +2041,7 @@ const GL10_GL_RGBASet = Ref(false)
 function staticGet_GL_RGBA(::Type{GL10})
     if !GL10_GL_RGBASet[]
         GL10_GL_RGBASet[] = true
-        GL10_GL_RGBAValue[] = Int32(6408)
+        GL10_GL_RGBAValue[] = (6408 % Int32)
     end
     GL10_GL_RGBAValue[]
 end
@@ -2050,7 +2054,7 @@ const GL10_GL_SAMPLE_ALPHA_TO_COVERAGESet = Ref(false)
 function staticGet_GL_SAMPLE_ALPHA_TO_COVERAGE(::Type{GL10})
     if !GL10_GL_SAMPLE_ALPHA_TO_COVERAGESet[]
         GL10_GL_SAMPLE_ALPHA_TO_COVERAGESet[] = true
-        GL10_GL_SAMPLE_ALPHA_TO_COVERAGEValue[] = Int32(32926)
+        GL10_GL_SAMPLE_ALPHA_TO_COVERAGEValue[] = (32926 % Int32)
     end
     GL10_GL_SAMPLE_ALPHA_TO_COVERAGEValue[]
 end
@@ -2063,7 +2067,7 @@ const GL10_GL_SAMPLE_ALPHA_TO_ONESet = Ref(false)
 function staticGet_GL_SAMPLE_ALPHA_TO_ONE(::Type{GL10})
     if !GL10_GL_SAMPLE_ALPHA_TO_ONESet[]
         GL10_GL_SAMPLE_ALPHA_TO_ONESet[] = true
-        GL10_GL_SAMPLE_ALPHA_TO_ONEValue[] = Int32(32927)
+        GL10_GL_SAMPLE_ALPHA_TO_ONEValue[] = (32927 % Int32)
     end
     GL10_GL_SAMPLE_ALPHA_TO_ONEValue[]
 end
@@ -2076,7 +2080,7 @@ const GL10_GL_SAMPLE_COVERAGESet = Ref(false)
 function staticGet_GL_SAMPLE_COVERAGE(::Type{GL10})
     if !GL10_GL_SAMPLE_COVERAGESet[]
         GL10_GL_SAMPLE_COVERAGESet[] = true
-        GL10_GL_SAMPLE_COVERAGEValue[] = Int32(32928)
+        GL10_GL_SAMPLE_COVERAGEValue[] = (32928 % Int32)
     end
     GL10_GL_SAMPLE_COVERAGEValue[]
 end
@@ -2089,7 +2093,7 @@ const GL10_GL_SCISSOR_TESTSet = Ref(false)
 function staticGet_GL_SCISSOR_TEST(::Type{GL10})
     if !GL10_GL_SCISSOR_TESTSet[]
         GL10_GL_SCISSOR_TESTSet[] = true
-        GL10_GL_SCISSOR_TESTValue[] = Int32(3089)
+        GL10_GL_SCISSOR_TESTValue[] = (3089 % Int32)
     end
     GL10_GL_SCISSOR_TESTValue[]
 end
@@ -2102,7 +2106,7 @@ const GL10_GL_SETSet = Ref(false)
 function staticGet_GL_SET(::Type{GL10})
     if !GL10_GL_SETSet[]
         GL10_GL_SETSet[] = true
-        GL10_GL_SETValue[] = Int32(5391)
+        GL10_GL_SETValue[] = (5391 % Int32)
     end
     GL10_GL_SETValue[]
 end
@@ -2115,7 +2119,7 @@ const GL10_GL_SHININESSSet = Ref(false)
 function staticGet_GL_SHININESS(::Type{GL10})
     if !GL10_GL_SHININESSSet[]
         GL10_GL_SHININESSSet[] = true
-        GL10_GL_SHININESSValue[] = Int32(5633)
+        GL10_GL_SHININESSValue[] = (5633 % Int32)
     end
     GL10_GL_SHININESSValue[]
 end
@@ -2128,7 +2132,7 @@ const GL10_GL_SHORTSet = Ref(false)
 function staticGet_GL_SHORT(::Type{GL10})
     if !GL10_GL_SHORTSet[]
         GL10_GL_SHORTSet[] = true
-        GL10_GL_SHORTValue[] = Int32(5122)
+        GL10_GL_SHORTValue[] = (5122 % Int32)
     end
     GL10_GL_SHORTValue[]
 end
@@ -2141,7 +2145,7 @@ const GL10_GL_SMOOTHSet = Ref(false)
 function staticGet_GL_SMOOTH(::Type{GL10})
     if !GL10_GL_SMOOTHSet[]
         GL10_GL_SMOOTHSet[] = true
-        GL10_GL_SMOOTHValue[] = Int32(7425)
+        GL10_GL_SMOOTHValue[] = (7425 % Int32)
     end
     GL10_GL_SMOOTHValue[]
 end
@@ -2154,7 +2158,7 @@ const GL10_GL_SMOOTH_LINE_WIDTH_RANGESet = Ref(false)
 function staticGet_GL_SMOOTH_LINE_WIDTH_RANGE(::Type{GL10})
     if !GL10_GL_SMOOTH_LINE_WIDTH_RANGESet[]
         GL10_GL_SMOOTH_LINE_WIDTH_RANGESet[] = true
-        GL10_GL_SMOOTH_LINE_WIDTH_RANGEValue[] = Int32(2850)
+        GL10_GL_SMOOTH_LINE_WIDTH_RANGEValue[] = (2850 % Int32)
     end
     GL10_GL_SMOOTH_LINE_WIDTH_RANGEValue[]
 end
@@ -2167,7 +2171,7 @@ const GL10_GL_SMOOTH_POINT_SIZE_RANGESet = Ref(false)
 function staticGet_GL_SMOOTH_POINT_SIZE_RANGE(::Type{GL10})
     if !GL10_GL_SMOOTH_POINT_SIZE_RANGESet[]
         GL10_GL_SMOOTH_POINT_SIZE_RANGESet[] = true
-        GL10_GL_SMOOTH_POINT_SIZE_RANGEValue[] = Int32(2834)
+        GL10_GL_SMOOTH_POINT_SIZE_RANGEValue[] = (2834 % Int32)
     end
     GL10_GL_SMOOTH_POINT_SIZE_RANGEValue[]
 end
@@ -2180,7 +2184,7 @@ const GL10_GL_SPECULARSet = Ref(false)
 function staticGet_GL_SPECULAR(::Type{GL10})
     if !GL10_GL_SPECULARSet[]
         GL10_GL_SPECULARSet[] = true
-        GL10_GL_SPECULARValue[] = Int32(4610)
+        GL10_GL_SPECULARValue[] = (4610 % Int32)
     end
     GL10_GL_SPECULARValue[]
 end
@@ -2193,7 +2197,7 @@ const GL10_GL_SPOT_CUTOFFSet = Ref(false)
 function staticGet_GL_SPOT_CUTOFF(::Type{GL10})
     if !GL10_GL_SPOT_CUTOFFSet[]
         GL10_GL_SPOT_CUTOFFSet[] = true
-        GL10_GL_SPOT_CUTOFFValue[] = Int32(4614)
+        GL10_GL_SPOT_CUTOFFValue[] = (4614 % Int32)
     end
     GL10_GL_SPOT_CUTOFFValue[]
 end
@@ -2206,7 +2210,7 @@ const GL10_GL_SPOT_DIRECTIONSet = Ref(false)
 function staticGet_GL_SPOT_DIRECTION(::Type{GL10})
     if !GL10_GL_SPOT_DIRECTIONSet[]
         GL10_GL_SPOT_DIRECTIONSet[] = true
-        GL10_GL_SPOT_DIRECTIONValue[] = Int32(4612)
+        GL10_GL_SPOT_DIRECTIONValue[] = (4612 % Int32)
     end
     GL10_GL_SPOT_DIRECTIONValue[]
 end
@@ -2219,7 +2223,7 @@ const GL10_GL_SPOT_EXPONENTSet = Ref(false)
 function staticGet_GL_SPOT_EXPONENT(::Type{GL10})
     if !GL10_GL_SPOT_EXPONENTSet[]
         GL10_GL_SPOT_EXPONENTSet[] = true
-        GL10_GL_SPOT_EXPONENTValue[] = Int32(4613)
+        GL10_GL_SPOT_EXPONENTValue[] = (4613 % Int32)
     end
     GL10_GL_SPOT_EXPONENTValue[]
 end
@@ -2232,7 +2236,7 @@ const GL10_GL_SRC_ALPHASet = Ref(false)
 function staticGet_GL_SRC_ALPHA(::Type{GL10})
     if !GL10_GL_SRC_ALPHASet[]
         GL10_GL_SRC_ALPHASet[] = true
-        GL10_GL_SRC_ALPHAValue[] = Int32(770)
+        GL10_GL_SRC_ALPHAValue[] = (770 % Int32)
     end
     GL10_GL_SRC_ALPHAValue[]
 end
@@ -2245,7 +2249,7 @@ const GL10_GL_SRC_ALPHA_SATURATESet = Ref(false)
 function staticGet_GL_SRC_ALPHA_SATURATE(::Type{GL10})
     if !GL10_GL_SRC_ALPHA_SATURATESet[]
         GL10_GL_SRC_ALPHA_SATURATESet[] = true
-        GL10_GL_SRC_ALPHA_SATURATEValue[] = Int32(776)
+        GL10_GL_SRC_ALPHA_SATURATEValue[] = (776 % Int32)
     end
     GL10_GL_SRC_ALPHA_SATURATEValue[]
 end
@@ -2258,7 +2262,7 @@ const GL10_GL_SRC_COLORSet = Ref(false)
 function staticGet_GL_SRC_COLOR(::Type{GL10})
     if !GL10_GL_SRC_COLORSet[]
         GL10_GL_SRC_COLORSet[] = true
-        GL10_GL_SRC_COLORValue[] = Int32(768)
+        GL10_GL_SRC_COLORValue[] = (768 % Int32)
     end
     GL10_GL_SRC_COLORValue[]
 end
@@ -2271,7 +2275,7 @@ const GL10_GL_STACK_OVERFLOWSet = Ref(false)
 function staticGet_GL_STACK_OVERFLOW(::Type{GL10})
     if !GL10_GL_STACK_OVERFLOWSet[]
         GL10_GL_STACK_OVERFLOWSet[] = true
-        GL10_GL_STACK_OVERFLOWValue[] = Int32(1283)
+        GL10_GL_STACK_OVERFLOWValue[] = (1283 % Int32)
     end
     GL10_GL_STACK_OVERFLOWValue[]
 end
@@ -2284,7 +2288,7 @@ const GL10_GL_STACK_UNDERFLOWSet = Ref(false)
 function staticGet_GL_STACK_UNDERFLOW(::Type{GL10})
     if !GL10_GL_STACK_UNDERFLOWSet[]
         GL10_GL_STACK_UNDERFLOWSet[] = true
-        GL10_GL_STACK_UNDERFLOWValue[] = Int32(1284)
+        GL10_GL_STACK_UNDERFLOWValue[] = (1284 % Int32)
     end
     GL10_GL_STACK_UNDERFLOWValue[]
 end
@@ -2297,7 +2301,7 @@ const GL10_GL_STENCIL_BITSSet = Ref(false)
 function staticGet_GL_STENCIL_BITS(::Type{GL10})
     if !GL10_GL_STENCIL_BITSSet[]
         GL10_GL_STENCIL_BITSSet[] = true
-        GL10_GL_STENCIL_BITSValue[] = Int32(3415)
+        GL10_GL_STENCIL_BITSValue[] = (3415 % Int32)
     end
     GL10_GL_STENCIL_BITSValue[]
 end
@@ -2310,7 +2314,7 @@ const GL10_GL_STENCIL_BUFFER_BITSet = Ref(false)
 function staticGet_GL_STENCIL_BUFFER_BIT(::Type{GL10})
     if !GL10_GL_STENCIL_BUFFER_BITSet[]
         GL10_GL_STENCIL_BUFFER_BITSet[] = true
-        GL10_GL_STENCIL_BUFFER_BITValue[] = Int32(1024)
+        GL10_GL_STENCIL_BUFFER_BITValue[] = (1024 % Int32)
     end
     GL10_GL_STENCIL_BUFFER_BITValue[]
 end
@@ -2323,7 +2327,7 @@ const GL10_GL_STENCIL_TESTSet = Ref(false)
 function staticGet_GL_STENCIL_TEST(::Type{GL10})
     if !GL10_GL_STENCIL_TESTSet[]
         GL10_GL_STENCIL_TESTSet[] = true
-        GL10_GL_STENCIL_TESTValue[] = Int32(2960)
+        GL10_GL_STENCIL_TESTValue[] = (2960 % Int32)
     end
     GL10_GL_STENCIL_TESTValue[]
 end
@@ -2336,7 +2340,7 @@ const GL10_GL_SUBPIXEL_BITSSet = Ref(false)
 function staticGet_GL_SUBPIXEL_BITS(::Type{GL10})
     if !GL10_GL_SUBPIXEL_BITSSet[]
         GL10_GL_SUBPIXEL_BITSSet[] = true
-        GL10_GL_SUBPIXEL_BITSValue[] = Int32(3408)
+        GL10_GL_SUBPIXEL_BITSValue[] = (3408 % Int32)
     end
     GL10_GL_SUBPIXEL_BITSValue[]
 end
@@ -2349,7 +2353,7 @@ const GL10_GL_TEXTURESet = Ref(false)
 function staticGet_GL_TEXTURE(::Type{GL10})
     if !GL10_GL_TEXTURESet[]
         GL10_GL_TEXTURESet[] = true
-        GL10_GL_TEXTUREValue[] = Int32(5890)
+        GL10_GL_TEXTUREValue[] = (5890 % Int32)
     end
     GL10_GL_TEXTUREValue[]
 end
@@ -2362,7 +2366,7 @@ const GL10_GL_TEXTURE_2DSet = Ref(false)
 function staticGet_GL_TEXTURE_2D(::Type{GL10})
     if !GL10_GL_TEXTURE_2DSet[]
         GL10_GL_TEXTURE_2DSet[] = true
-        GL10_GL_TEXTURE_2DValue[] = Int32(3553)
+        GL10_GL_TEXTURE_2DValue[] = (3553 % Int32)
     end
     GL10_GL_TEXTURE_2DValue[]
 end
@@ -2375,7 +2379,7 @@ const GL10_GL_TEXTURE_COORD_ARRAYSet = Ref(false)
 function staticGet_GL_TEXTURE_COORD_ARRAY(::Type{GL10})
     if !GL10_GL_TEXTURE_COORD_ARRAYSet[]
         GL10_GL_TEXTURE_COORD_ARRAYSet[] = true
-        GL10_GL_TEXTURE_COORD_ARRAYValue[] = Int32(32888)
+        GL10_GL_TEXTURE_COORD_ARRAYValue[] = (32888 % Int32)
     end
     GL10_GL_TEXTURE_COORD_ARRAYValue[]
 end
@@ -2388,7 +2392,7 @@ const GL10_GL_TEXTURE_ENVSet = Ref(false)
 function staticGet_GL_TEXTURE_ENV(::Type{GL10})
     if !GL10_GL_TEXTURE_ENVSet[]
         GL10_GL_TEXTURE_ENVSet[] = true
-        GL10_GL_TEXTURE_ENVValue[] = Int32(8960)
+        GL10_GL_TEXTURE_ENVValue[] = (8960 % Int32)
     end
     GL10_GL_TEXTURE_ENVValue[]
 end
@@ -2401,7 +2405,7 @@ const GL10_GL_TEXTURE_ENV_COLORSet = Ref(false)
 function staticGet_GL_TEXTURE_ENV_COLOR(::Type{GL10})
     if !GL10_GL_TEXTURE_ENV_COLORSet[]
         GL10_GL_TEXTURE_ENV_COLORSet[] = true
-        GL10_GL_TEXTURE_ENV_COLORValue[] = Int32(8705)
+        GL10_GL_TEXTURE_ENV_COLORValue[] = (8705 % Int32)
     end
     GL10_GL_TEXTURE_ENV_COLORValue[]
 end
@@ -2414,7 +2418,7 @@ const GL10_GL_TEXTURE_ENV_MODESet = Ref(false)
 function staticGet_GL_TEXTURE_ENV_MODE(::Type{GL10})
     if !GL10_GL_TEXTURE_ENV_MODESet[]
         GL10_GL_TEXTURE_ENV_MODESet[] = true
-        GL10_GL_TEXTURE_ENV_MODEValue[] = Int32(8704)
+        GL10_GL_TEXTURE_ENV_MODEValue[] = (8704 % Int32)
     end
     GL10_GL_TEXTURE_ENV_MODEValue[]
 end
@@ -2427,7 +2431,7 @@ const GL10_GL_TEXTURE_MAG_FILTERSet = Ref(false)
 function staticGet_GL_TEXTURE_MAG_FILTER(::Type{GL10})
     if !GL10_GL_TEXTURE_MAG_FILTERSet[]
         GL10_GL_TEXTURE_MAG_FILTERSet[] = true
-        GL10_GL_TEXTURE_MAG_FILTERValue[] = Int32(10240)
+        GL10_GL_TEXTURE_MAG_FILTERValue[] = (10240 % Int32)
     end
     GL10_GL_TEXTURE_MAG_FILTERValue[]
 end
@@ -2440,7 +2444,7 @@ const GL10_GL_TEXTURE_MIN_FILTERSet = Ref(false)
 function staticGet_GL_TEXTURE_MIN_FILTER(::Type{GL10})
     if !GL10_GL_TEXTURE_MIN_FILTERSet[]
         GL10_GL_TEXTURE_MIN_FILTERSet[] = true
-        GL10_GL_TEXTURE_MIN_FILTERValue[] = Int32(10241)
+        GL10_GL_TEXTURE_MIN_FILTERValue[] = (10241 % Int32)
     end
     GL10_GL_TEXTURE_MIN_FILTERValue[]
 end
@@ -2453,7 +2457,7 @@ const GL10_GL_TEXTURE_WRAP_SSet = Ref(false)
 function staticGet_GL_TEXTURE_WRAP_S(::Type{GL10})
     if !GL10_GL_TEXTURE_WRAP_SSet[]
         GL10_GL_TEXTURE_WRAP_SSet[] = true
-        GL10_GL_TEXTURE_WRAP_SValue[] = Int32(10242)
+        GL10_GL_TEXTURE_WRAP_SValue[] = (10242 % Int32)
     end
     GL10_GL_TEXTURE_WRAP_SValue[]
 end
@@ -2466,7 +2470,7 @@ const GL10_GL_TEXTURE_WRAP_TSet = Ref(false)
 function staticGet_GL_TEXTURE_WRAP_T(::Type{GL10})
     if !GL10_GL_TEXTURE_WRAP_TSet[]
         GL10_GL_TEXTURE_WRAP_TSet[] = true
-        GL10_GL_TEXTURE_WRAP_TValue[] = Int32(10243)
+        GL10_GL_TEXTURE_WRAP_TValue[] = (10243 % Int32)
     end
     GL10_GL_TEXTURE_WRAP_TValue[]
 end
@@ -2479,7 +2483,7 @@ const GL10_GL_TEXTURE0Set = Ref(false)
 function staticGet_GL_TEXTURE0(::Type{GL10})
     if !GL10_GL_TEXTURE0Set[]
         GL10_GL_TEXTURE0Set[] = true
-        GL10_GL_TEXTURE0Value[] = Int32(33984)
+        GL10_GL_TEXTURE0Value[] = (33984 % Int32)
     end
     GL10_GL_TEXTURE0Value[]
 end
@@ -2492,7 +2496,7 @@ const GL10_GL_TEXTURE1Set = Ref(false)
 function staticGet_GL_TEXTURE1(::Type{GL10})
     if !GL10_GL_TEXTURE1Set[]
         GL10_GL_TEXTURE1Set[] = true
-        GL10_GL_TEXTURE1Value[] = Int32(33985)
+        GL10_GL_TEXTURE1Value[] = (33985 % Int32)
     end
     GL10_GL_TEXTURE1Value[]
 end
@@ -2505,7 +2509,7 @@ const GL10_GL_TEXTURE2Set = Ref(false)
 function staticGet_GL_TEXTURE2(::Type{GL10})
     if !GL10_GL_TEXTURE2Set[]
         GL10_GL_TEXTURE2Set[] = true
-        GL10_GL_TEXTURE2Value[] = Int32(33986)
+        GL10_GL_TEXTURE2Value[] = (33986 % Int32)
     end
     GL10_GL_TEXTURE2Value[]
 end
@@ -2518,7 +2522,7 @@ const GL10_GL_TEXTURE3Set = Ref(false)
 function staticGet_GL_TEXTURE3(::Type{GL10})
     if !GL10_GL_TEXTURE3Set[]
         GL10_GL_TEXTURE3Set[] = true
-        GL10_GL_TEXTURE3Value[] = Int32(33987)
+        GL10_GL_TEXTURE3Value[] = (33987 % Int32)
     end
     GL10_GL_TEXTURE3Value[]
 end
@@ -2531,7 +2535,7 @@ const GL10_GL_TEXTURE4Set = Ref(false)
 function staticGet_GL_TEXTURE4(::Type{GL10})
     if !GL10_GL_TEXTURE4Set[]
         GL10_GL_TEXTURE4Set[] = true
-        GL10_GL_TEXTURE4Value[] = Int32(33988)
+        GL10_GL_TEXTURE4Value[] = (33988 % Int32)
     end
     GL10_GL_TEXTURE4Value[]
 end
@@ -2544,7 +2548,7 @@ const GL10_GL_TEXTURE5Set = Ref(false)
 function staticGet_GL_TEXTURE5(::Type{GL10})
     if !GL10_GL_TEXTURE5Set[]
         GL10_GL_TEXTURE5Set[] = true
-        GL10_GL_TEXTURE5Value[] = Int32(33989)
+        GL10_GL_TEXTURE5Value[] = (33989 % Int32)
     end
     GL10_GL_TEXTURE5Value[]
 end
@@ -2557,7 +2561,7 @@ const GL10_GL_TEXTURE6Set = Ref(false)
 function staticGet_GL_TEXTURE6(::Type{GL10})
     if !GL10_GL_TEXTURE6Set[]
         GL10_GL_TEXTURE6Set[] = true
-        GL10_GL_TEXTURE6Value[] = Int32(33990)
+        GL10_GL_TEXTURE6Value[] = (33990 % Int32)
     end
     GL10_GL_TEXTURE6Value[]
 end
@@ -2570,7 +2574,7 @@ const GL10_GL_TEXTURE7Set = Ref(false)
 function staticGet_GL_TEXTURE7(::Type{GL10})
     if !GL10_GL_TEXTURE7Set[]
         GL10_GL_TEXTURE7Set[] = true
-        GL10_GL_TEXTURE7Value[] = Int32(33991)
+        GL10_GL_TEXTURE7Value[] = (33991 % Int32)
     end
     GL10_GL_TEXTURE7Value[]
 end
@@ -2583,7 +2587,7 @@ const GL10_GL_TEXTURE8Set = Ref(false)
 function staticGet_GL_TEXTURE8(::Type{GL10})
     if !GL10_GL_TEXTURE8Set[]
         GL10_GL_TEXTURE8Set[] = true
-        GL10_GL_TEXTURE8Value[] = Int32(33992)
+        GL10_GL_TEXTURE8Value[] = (33992 % Int32)
     end
     GL10_GL_TEXTURE8Value[]
 end
@@ -2596,7 +2600,7 @@ const GL10_GL_TEXTURE9Set = Ref(false)
 function staticGet_GL_TEXTURE9(::Type{GL10})
     if !GL10_GL_TEXTURE9Set[]
         GL10_GL_TEXTURE9Set[] = true
-        GL10_GL_TEXTURE9Value[] = Int32(33993)
+        GL10_GL_TEXTURE9Value[] = (33993 % Int32)
     end
     GL10_GL_TEXTURE9Value[]
 end
@@ -2609,7 +2613,7 @@ const GL10_GL_TEXTURE10Set = Ref(false)
 function staticGet_GL_TEXTURE10(::Type{GL10})
     if !GL10_GL_TEXTURE10Set[]
         GL10_GL_TEXTURE10Set[] = true
-        GL10_GL_TEXTURE10Value[] = Int32(33994)
+        GL10_GL_TEXTURE10Value[] = (33994 % Int32)
     end
     GL10_GL_TEXTURE10Value[]
 end
@@ -2622,7 +2626,7 @@ const GL10_GL_TEXTURE11Set = Ref(false)
 function staticGet_GL_TEXTURE11(::Type{GL10})
     if !GL10_GL_TEXTURE11Set[]
         GL10_GL_TEXTURE11Set[] = true
-        GL10_GL_TEXTURE11Value[] = Int32(33995)
+        GL10_GL_TEXTURE11Value[] = (33995 % Int32)
     end
     GL10_GL_TEXTURE11Value[]
 end
@@ -2635,7 +2639,7 @@ const GL10_GL_TEXTURE12Set = Ref(false)
 function staticGet_GL_TEXTURE12(::Type{GL10})
     if !GL10_GL_TEXTURE12Set[]
         GL10_GL_TEXTURE12Set[] = true
-        GL10_GL_TEXTURE12Value[] = Int32(33996)
+        GL10_GL_TEXTURE12Value[] = (33996 % Int32)
     end
     GL10_GL_TEXTURE12Value[]
 end
@@ -2648,7 +2652,7 @@ const GL10_GL_TEXTURE13Set = Ref(false)
 function staticGet_GL_TEXTURE13(::Type{GL10})
     if !GL10_GL_TEXTURE13Set[]
         GL10_GL_TEXTURE13Set[] = true
-        GL10_GL_TEXTURE13Value[] = Int32(33997)
+        GL10_GL_TEXTURE13Value[] = (33997 % Int32)
     end
     GL10_GL_TEXTURE13Value[]
 end
@@ -2661,7 +2665,7 @@ const GL10_GL_TEXTURE14Set = Ref(false)
 function staticGet_GL_TEXTURE14(::Type{GL10})
     if !GL10_GL_TEXTURE14Set[]
         GL10_GL_TEXTURE14Set[] = true
-        GL10_GL_TEXTURE14Value[] = Int32(33998)
+        GL10_GL_TEXTURE14Value[] = (33998 % Int32)
     end
     GL10_GL_TEXTURE14Value[]
 end
@@ -2674,7 +2678,7 @@ const GL10_GL_TEXTURE15Set = Ref(false)
 function staticGet_GL_TEXTURE15(::Type{GL10})
     if !GL10_GL_TEXTURE15Set[]
         GL10_GL_TEXTURE15Set[] = true
-        GL10_GL_TEXTURE15Value[] = Int32(33999)
+        GL10_GL_TEXTURE15Value[] = (33999 % Int32)
     end
     GL10_GL_TEXTURE15Value[]
 end
@@ -2687,7 +2691,7 @@ const GL10_GL_TEXTURE16Set = Ref(false)
 function staticGet_GL_TEXTURE16(::Type{GL10})
     if !GL10_GL_TEXTURE16Set[]
         GL10_GL_TEXTURE16Set[] = true
-        GL10_GL_TEXTURE16Value[] = Int32(34000)
+        GL10_GL_TEXTURE16Value[] = (34000 % Int32)
     end
     GL10_GL_TEXTURE16Value[]
 end
@@ -2700,7 +2704,7 @@ const GL10_GL_TEXTURE17Set = Ref(false)
 function staticGet_GL_TEXTURE17(::Type{GL10})
     if !GL10_GL_TEXTURE17Set[]
         GL10_GL_TEXTURE17Set[] = true
-        GL10_GL_TEXTURE17Value[] = Int32(34001)
+        GL10_GL_TEXTURE17Value[] = (34001 % Int32)
     end
     GL10_GL_TEXTURE17Value[]
 end
@@ -2713,7 +2717,7 @@ const GL10_GL_TEXTURE18Set = Ref(false)
 function staticGet_GL_TEXTURE18(::Type{GL10})
     if !GL10_GL_TEXTURE18Set[]
         GL10_GL_TEXTURE18Set[] = true
-        GL10_GL_TEXTURE18Value[] = Int32(34002)
+        GL10_GL_TEXTURE18Value[] = (34002 % Int32)
     end
     GL10_GL_TEXTURE18Value[]
 end
@@ -2726,7 +2730,7 @@ const GL10_GL_TEXTURE19Set = Ref(false)
 function staticGet_GL_TEXTURE19(::Type{GL10})
     if !GL10_GL_TEXTURE19Set[]
         GL10_GL_TEXTURE19Set[] = true
-        GL10_GL_TEXTURE19Value[] = Int32(34003)
+        GL10_GL_TEXTURE19Value[] = (34003 % Int32)
     end
     GL10_GL_TEXTURE19Value[]
 end
@@ -2739,7 +2743,7 @@ const GL10_GL_TEXTURE20Set = Ref(false)
 function staticGet_GL_TEXTURE20(::Type{GL10})
     if !GL10_GL_TEXTURE20Set[]
         GL10_GL_TEXTURE20Set[] = true
-        GL10_GL_TEXTURE20Value[] = Int32(34004)
+        GL10_GL_TEXTURE20Value[] = (34004 % Int32)
     end
     GL10_GL_TEXTURE20Value[]
 end
@@ -2752,7 +2756,7 @@ const GL10_GL_TEXTURE21Set = Ref(false)
 function staticGet_GL_TEXTURE21(::Type{GL10})
     if !GL10_GL_TEXTURE21Set[]
         GL10_GL_TEXTURE21Set[] = true
-        GL10_GL_TEXTURE21Value[] = Int32(34005)
+        GL10_GL_TEXTURE21Value[] = (34005 % Int32)
     end
     GL10_GL_TEXTURE21Value[]
 end
@@ -2765,7 +2769,7 @@ const GL10_GL_TEXTURE22Set = Ref(false)
 function staticGet_GL_TEXTURE22(::Type{GL10})
     if !GL10_GL_TEXTURE22Set[]
         GL10_GL_TEXTURE22Set[] = true
-        GL10_GL_TEXTURE22Value[] = Int32(34006)
+        GL10_GL_TEXTURE22Value[] = (34006 % Int32)
     end
     GL10_GL_TEXTURE22Value[]
 end
@@ -2778,7 +2782,7 @@ const GL10_GL_TEXTURE23Set = Ref(false)
 function staticGet_GL_TEXTURE23(::Type{GL10})
     if !GL10_GL_TEXTURE23Set[]
         GL10_GL_TEXTURE23Set[] = true
-        GL10_GL_TEXTURE23Value[] = Int32(34007)
+        GL10_GL_TEXTURE23Value[] = (34007 % Int32)
     end
     GL10_GL_TEXTURE23Value[]
 end
@@ -2791,7 +2795,7 @@ const GL10_GL_TEXTURE24Set = Ref(false)
 function staticGet_GL_TEXTURE24(::Type{GL10})
     if !GL10_GL_TEXTURE24Set[]
         GL10_GL_TEXTURE24Set[] = true
-        GL10_GL_TEXTURE24Value[] = Int32(34008)
+        GL10_GL_TEXTURE24Value[] = (34008 % Int32)
     end
     GL10_GL_TEXTURE24Value[]
 end
@@ -2804,7 +2808,7 @@ const GL10_GL_TEXTURE25Set = Ref(false)
 function staticGet_GL_TEXTURE25(::Type{GL10})
     if !GL10_GL_TEXTURE25Set[]
         GL10_GL_TEXTURE25Set[] = true
-        GL10_GL_TEXTURE25Value[] = Int32(34009)
+        GL10_GL_TEXTURE25Value[] = (34009 % Int32)
     end
     GL10_GL_TEXTURE25Value[]
 end
@@ -2817,7 +2821,7 @@ const GL10_GL_TEXTURE26Set = Ref(false)
 function staticGet_GL_TEXTURE26(::Type{GL10})
     if !GL10_GL_TEXTURE26Set[]
         GL10_GL_TEXTURE26Set[] = true
-        GL10_GL_TEXTURE26Value[] = Int32(34010)
+        GL10_GL_TEXTURE26Value[] = (34010 % Int32)
     end
     GL10_GL_TEXTURE26Value[]
 end
@@ -2830,7 +2834,7 @@ const GL10_GL_TEXTURE27Set = Ref(false)
 function staticGet_GL_TEXTURE27(::Type{GL10})
     if !GL10_GL_TEXTURE27Set[]
         GL10_GL_TEXTURE27Set[] = true
-        GL10_GL_TEXTURE27Value[] = Int32(34011)
+        GL10_GL_TEXTURE27Value[] = (34011 % Int32)
     end
     GL10_GL_TEXTURE27Value[]
 end
@@ -2843,7 +2847,7 @@ const GL10_GL_TEXTURE28Set = Ref(false)
 function staticGet_GL_TEXTURE28(::Type{GL10})
     if !GL10_GL_TEXTURE28Set[]
         GL10_GL_TEXTURE28Set[] = true
-        GL10_GL_TEXTURE28Value[] = Int32(34012)
+        GL10_GL_TEXTURE28Value[] = (34012 % Int32)
     end
     GL10_GL_TEXTURE28Value[]
 end
@@ -2856,7 +2860,7 @@ const GL10_GL_TEXTURE29Set = Ref(false)
 function staticGet_GL_TEXTURE29(::Type{GL10})
     if !GL10_GL_TEXTURE29Set[]
         GL10_GL_TEXTURE29Set[] = true
-        GL10_GL_TEXTURE29Value[] = Int32(34013)
+        GL10_GL_TEXTURE29Value[] = (34013 % Int32)
     end
     GL10_GL_TEXTURE29Value[]
 end
@@ -2869,7 +2873,7 @@ const GL10_GL_TEXTURE30Set = Ref(false)
 function staticGet_GL_TEXTURE30(::Type{GL10})
     if !GL10_GL_TEXTURE30Set[]
         GL10_GL_TEXTURE30Set[] = true
-        GL10_GL_TEXTURE30Value[] = Int32(34014)
+        GL10_GL_TEXTURE30Value[] = (34014 % Int32)
     end
     GL10_GL_TEXTURE30Value[]
 end
@@ -2882,7 +2886,7 @@ const GL10_GL_TEXTURE31Set = Ref(false)
 function staticGet_GL_TEXTURE31(::Type{GL10})
     if !GL10_GL_TEXTURE31Set[]
         GL10_GL_TEXTURE31Set[] = true
-        GL10_GL_TEXTURE31Value[] = Int32(34015)
+        GL10_GL_TEXTURE31Value[] = (34015 % Int32)
     end
     GL10_GL_TEXTURE31Value[]
 end
@@ -2895,7 +2899,7 @@ const GL10_GL_TRIANGLE_FANSet = Ref(false)
 function staticGet_GL_TRIANGLE_FAN(::Type{GL10})
     if !GL10_GL_TRIANGLE_FANSet[]
         GL10_GL_TRIANGLE_FANSet[] = true
-        GL10_GL_TRIANGLE_FANValue[] = Int32(6)
+        GL10_GL_TRIANGLE_FANValue[] = (6 % Int32)
     end
     GL10_GL_TRIANGLE_FANValue[]
 end
@@ -2908,7 +2912,7 @@ const GL10_GL_TRIANGLE_STRIPSet = Ref(false)
 function staticGet_GL_TRIANGLE_STRIP(::Type{GL10})
     if !GL10_GL_TRIANGLE_STRIPSet[]
         GL10_GL_TRIANGLE_STRIPSet[] = true
-        GL10_GL_TRIANGLE_STRIPValue[] = Int32(5)
+        GL10_GL_TRIANGLE_STRIPValue[] = (5 % Int32)
     end
     GL10_GL_TRIANGLE_STRIPValue[]
 end
@@ -2921,7 +2925,7 @@ const GL10_GL_TRIANGLESSet = Ref(false)
 function staticGet_GL_TRIANGLES(::Type{GL10})
     if !GL10_GL_TRIANGLESSet[]
         GL10_GL_TRIANGLESSet[] = true
-        GL10_GL_TRIANGLESValue[] = Int32(4)
+        GL10_GL_TRIANGLESValue[] = (4 % Int32)
     end
     GL10_GL_TRIANGLESValue[]
 end
@@ -2934,7 +2938,7 @@ const GL10_GL_TRUESet = Ref(false)
 function staticGet_GL_TRUE(::Type{GL10})
     if !GL10_GL_TRUESet[]
         GL10_GL_TRUESet[] = true
-        GL10_GL_TRUEValue[] = Int32(1)
+        GL10_GL_TRUEValue[] = (1 % Int32)
     end
     GL10_GL_TRUEValue[]
 end
@@ -2947,7 +2951,7 @@ const GL10_GL_UNPACK_ALIGNMENTSet = Ref(false)
 function staticGet_GL_UNPACK_ALIGNMENT(::Type{GL10})
     if !GL10_GL_UNPACK_ALIGNMENTSet[]
         GL10_GL_UNPACK_ALIGNMENTSet[] = true
-        GL10_GL_UNPACK_ALIGNMENTValue[] = Int32(3317)
+        GL10_GL_UNPACK_ALIGNMENTValue[] = (3317 % Int32)
     end
     GL10_GL_UNPACK_ALIGNMENTValue[]
 end
@@ -2960,7 +2964,7 @@ const GL10_GL_UNSIGNED_BYTESet = Ref(false)
 function staticGet_GL_UNSIGNED_BYTE(::Type{GL10})
     if !GL10_GL_UNSIGNED_BYTESet[]
         GL10_GL_UNSIGNED_BYTESet[] = true
-        GL10_GL_UNSIGNED_BYTEValue[] = Int32(5121)
+        GL10_GL_UNSIGNED_BYTEValue[] = (5121 % Int32)
     end
     GL10_GL_UNSIGNED_BYTEValue[]
 end
@@ -2973,7 +2977,7 @@ const GL10_GL_UNSIGNED_SHORTSet = Ref(false)
 function staticGet_GL_UNSIGNED_SHORT(::Type{GL10})
     if !GL10_GL_UNSIGNED_SHORTSet[]
         GL10_GL_UNSIGNED_SHORTSet[] = true
-        GL10_GL_UNSIGNED_SHORTValue[] = Int32(5123)
+        GL10_GL_UNSIGNED_SHORTValue[] = (5123 % Int32)
     end
     GL10_GL_UNSIGNED_SHORTValue[]
 end
@@ -2986,7 +2990,7 @@ const GL10_GL_UNSIGNED_SHORT_4_4_4_4Set = Ref(false)
 function staticGet_GL_UNSIGNED_SHORT_4_4_4_4(::Type{GL10})
     if !GL10_GL_UNSIGNED_SHORT_4_4_4_4Set[]
         GL10_GL_UNSIGNED_SHORT_4_4_4_4Set[] = true
-        GL10_GL_UNSIGNED_SHORT_4_4_4_4Value[] = Int32(32819)
+        GL10_GL_UNSIGNED_SHORT_4_4_4_4Value[] = (32819 % Int32)
     end
     GL10_GL_UNSIGNED_SHORT_4_4_4_4Value[]
 end
@@ -2999,7 +3003,7 @@ const GL10_GL_UNSIGNED_SHORT_5_5_5_1Set = Ref(false)
 function staticGet_GL_UNSIGNED_SHORT_5_5_5_1(::Type{GL10})
     if !GL10_GL_UNSIGNED_SHORT_5_5_5_1Set[]
         GL10_GL_UNSIGNED_SHORT_5_5_5_1Set[] = true
-        GL10_GL_UNSIGNED_SHORT_5_5_5_1Value[] = Int32(32820)
+        GL10_GL_UNSIGNED_SHORT_5_5_5_1Value[] = (32820 % Int32)
     end
     GL10_GL_UNSIGNED_SHORT_5_5_5_1Value[]
 end
@@ -3012,7 +3016,7 @@ const GL10_GL_UNSIGNED_SHORT_5_6_5Set = Ref(false)
 function staticGet_GL_UNSIGNED_SHORT_5_6_5(::Type{GL10})
     if !GL10_GL_UNSIGNED_SHORT_5_6_5Set[]
         GL10_GL_UNSIGNED_SHORT_5_6_5Set[] = true
-        GL10_GL_UNSIGNED_SHORT_5_6_5Value[] = Int32(33635)
+        GL10_GL_UNSIGNED_SHORT_5_6_5Value[] = (33635 % Int32)
     end
     GL10_GL_UNSIGNED_SHORT_5_6_5Value[]
 end
@@ -3025,7 +3029,7 @@ const GL10_GL_VENDORSet = Ref(false)
 function staticGet_GL_VENDOR(::Type{GL10})
     if !GL10_GL_VENDORSet[]
         GL10_GL_VENDORSet[] = true
-        GL10_GL_VENDORValue[] = Int32(7936)
+        GL10_GL_VENDORValue[] = (7936 % Int32)
     end
     GL10_GL_VENDORValue[]
 end
@@ -3038,7 +3042,7 @@ const GL10_GL_VERSIONSet = Ref(false)
 function staticGet_GL_VERSION(::Type{GL10})
     if !GL10_GL_VERSIONSet[]
         GL10_GL_VERSIONSet[] = true
-        GL10_GL_VERSIONValue[] = Int32(7938)
+        GL10_GL_VERSIONValue[] = (7938 % Int32)
     end
     GL10_GL_VERSIONValue[]
 end
@@ -3051,7 +3055,7 @@ const GL10_GL_VERTEX_ARRAYSet = Ref(false)
 function staticGet_GL_VERTEX_ARRAY(::Type{GL10})
     if !GL10_GL_VERTEX_ARRAYSet[]
         GL10_GL_VERTEX_ARRAYSet[] = true
-        GL10_GL_VERTEX_ARRAYValue[] = Int32(32884)
+        GL10_GL_VERTEX_ARRAYValue[] = (32884 % Int32)
     end
     GL10_GL_VERTEX_ARRAYValue[]
 end
@@ -3064,7 +3068,7 @@ const GL10_GL_XORSet = Ref(false)
 function staticGet_GL_XOR(::Type{GL10})
     if !GL10_GL_XORSet[]
         GL10_GL_XORSet[] = true
-        GL10_GL_XORValue[] = Int32(5382)
+        GL10_GL_XORValue[] = (5382 % Int32)
     end
     GL10_GL_XORValue[]
 end
@@ -3077,7 +3081,7 @@ const GL10_GL_ZEROSet = Ref(false)
 function staticGet_GL_ZERO(::Type{GL10})
     if !GL10_GL_ZEROSet[]
         GL10_GL_ZEROSet[] = true
-        GL10_GL_ZEROValue[] = Int32(0)
+        GL10_GL_ZEROValue[] = (0 % Int32)
     end
     GL10_GL_ZEROValue[]
 end

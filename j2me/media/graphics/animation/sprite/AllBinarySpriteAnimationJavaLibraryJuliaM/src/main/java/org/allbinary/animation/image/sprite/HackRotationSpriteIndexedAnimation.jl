@@ -14,33 +14,40 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image.sprite
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.game.Sprite
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.RotationAnimation
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
+# java-import org.allbinary.math.AngleInfo
+# java-import org.allbinary.util.CircularIndexUtil
 
 # extends RotationAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HackRotationSpriteIndexedAnimation <: JObject
     sprite::Any
     image::Any
-    HackRotationSpriteIndexedAnimation() = new()
+    HackRotationSpriteIndexedAnimation() = new(nothing, nothing)
 end
 
 
 function initFieldsHackRotationSpriteIndexedAnimation(this::HackRotationSpriteIndexedAnimation)
-    this.sprite = nothing
-    this.image = nothing
     
     
     nothing
 end
 
 
-function initHackRotationSpriteIndexedAnimation(this::HackRotationSpriteIndexedAnimation, sprite, image, angleInfo, animationBehavior)
-        initRotationAnimation(this, angleInfo, AllBinary.createInstance(CircularIndexUtil, Int32(360) ÷ AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(angleInfo))), animationBehavior)
+function initHackRotationSpriteIndexedAnimation(this::HackRotationSpriteIndexedAnimation, sprite::jOverloadType(:Sprite), image::jOverloadType(:Image), angleInfo::jOverloadType(:AngleInfo), animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:RotationAnimation, this, angleInfo, AllBinary.createInstance(CircularIndexUtil, jDivide((360 % Int32), AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(angleInfo)))), animationBehavior)
         initFieldsHackRotationSpriteIndexedAnimation(this)
         this.sprite = sprite
         this.image = image
         nothing
 end
 
-function newHackRotationSpriteIndexedAnimation(sprite, image, angleInfo, animationBehavior)
+function newHackRotationSpriteIndexedAnimation(sprite::jOverloadType(:Sprite), image::jOverloadType(:Image), angleInfo::jOverloadType(:AngleInfo), animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(HackRotationSpriteIndexedAnimation)
     this = HackRotationSpriteIndexedAnimation()
     initHackRotationSpriteIndexedAnimation(this, sprite, image, angleInfo, animationBehavior)
     this
@@ -52,21 +59,21 @@ function getAnimationSize(this::HackRotationSpriteIndexedAnimation)
 end
 
 
-function paintFrame(this::HackRotationSpriteIndexedAnimation, g, frame, x, y)
+function paintFrame(this::HackRotationSpriteIndexedAnimation, g::jOverloadType(:Graphics), frame, x, y)
         AllBinary.setFrame(this, frame)
         AllBinary.paintXY(this, g, x, y)
         nothing
 end
 
 
-function paintXY(this::HackRotationSpriteIndexedAnimation, g, x, y)
+function paintXY(this::HackRotationSpriteIndexedAnimation, g::jOverloadType(:Graphics), x, y)
         AllBinary.setPosition(this.sprite, x, y)
         AllBinary.paint(this, g)
         nothing
 end
 
 
-function paint(this::HackRotationSpriteIndexedAnimation, g)
+function paint(this::HackRotationSpriteIndexedAnimation, g::jOverloadType(:Graphics))
         AllBinary.paint(this.sprite, g)
         nothing
 end

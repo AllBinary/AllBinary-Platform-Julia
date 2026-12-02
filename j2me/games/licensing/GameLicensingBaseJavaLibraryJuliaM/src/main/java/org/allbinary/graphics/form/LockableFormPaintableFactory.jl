@@ -18,32 +18,32 @@
 # extends ItemPaintableFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LockableFormPaintableFactory <: JObject
     lockedIndex::Int32
-    LockableFormPaintableFactory() = new()
+    LockableFormPaintableFactory() = new(Int32(0))
 end
 
 
 function initFieldsLockableFormPaintableFactory(this::LockableFormPaintableFactory)
-    this.lockedIndex = Int32(0)
     
     nothing
 end
 
 
 function initLockableFormPaintableFactory(this::LockableFormPaintableFactory, lockedIndex)
-        initItemPaintableFactory(this)
+        jInitBase(:ItemPaintableFactory, this)
         initFieldsLockableFormPaintableFactory(this)
         this.lockedIndex = lockedIndex
         nothing
 end
 
 function newLockableFormPaintableFactory(lockedIndex)
+    initializeJavaClass(LockableFormPaintableFactory)
     this = LockableFormPaintableFactory()
     initLockableFormPaintableFactory(this, lockedIndex)
     this
 end
 
 
-function getInstanceItemPaintable(this::LockableFormPaintableFactory, paintableForm)
-        return newLockablePaintable(this.lockedIndex)
+function getInstanceItemPaintable(this::LockableFormPaintableFactory, paintableForm::jOverloadType(:PaintableForm))
+        return AllBinary.newLockablePaintable(this.lockedIndex)
 end
 

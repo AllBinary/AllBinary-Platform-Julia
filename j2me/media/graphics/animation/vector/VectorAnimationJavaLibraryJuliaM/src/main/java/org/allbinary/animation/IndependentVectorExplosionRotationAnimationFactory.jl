@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.vector.VectorInfo
+# java-interfaces IndependentVectorExplosionRotationAnimationFactory ProceduralAnimationInterfaceFactoryInterface
 
 mutable struct IndependentVectorExplosionRotationAnimationFactory <: JObject
     framePoints::Any
@@ -21,16 +25,11 @@ mutable struct IndependentVectorExplosionRotationAnimationFactory <: JObject
     basicColor::Any
     vectorAnimationFactoryInterface::Any
     vectorExplosionGenerator::Any
-    IndependentVectorExplosionRotationAnimationFactory() = new()
+    IndependentVectorExplosionRotationAnimationFactory() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsIndependentVectorExplosionRotationAnimationFactory(this::IndependentVectorExplosionRotationAnimationFactory)
-    this.framePoints = nothing
-    this.vectorInfo = nothing
-    this.basicColor = nothing
-    this.vectorAnimationFactoryInterface = nothing
-    this.vectorExplosionGenerator = nothing
     this.framePoints = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY_ARRAY_ARRAY
     
     
@@ -40,7 +39,7 @@ function initFieldsIndependentVectorExplosionRotationAnimationFactory(this::Inde
 end
 
 
-function initIndependentVectorExplosionRotationAnimationFactory(this::IndependentVectorExplosionRotationAnimationFactory, vectorInfo, basicColor, vectorAnimationFactoryInterface)
+function initIndependentVectorExplosionRotationAnimationFactory(this::IndependentVectorExplosionRotationAnimationFactory, vectorInfo::jOverloadType(:VectorInfo), basicColor::jOverloadType(:BasicColor), vectorAnimationFactoryInterface::jOverloadType(:VectorAnimationFactoryInterface))
         initFieldsIndependentVectorExplosionRotationAnimationFactory(this)
         this.vectorInfo = vectorInfo
         this.basicColor = basicColor
@@ -49,7 +48,8 @@ function initIndependentVectorExplosionRotationAnimationFactory(this::Independen
         nothing
 end
 
-function newIndependentVectorExplosionRotationAnimationFactory(vectorInfo, basicColor, vectorAnimationFactoryInterface)
+function newIndependentVectorExplosionRotationAnimationFactory(vectorInfo::jOverloadType(:VectorInfo), basicColor::jOverloadType(:BasicColor), vectorAnimationFactoryInterface::jOverloadType(:VectorAnimationFactoryInterface))
+    initializeJavaClass(IndependentVectorExplosionRotationAnimationFactory)
     this = IndependentVectorExplosionRotationAnimationFactory()
     initIndependentVectorExplosionRotationAnimationFactory(this, vectorInfo, basicColor, vectorAnimationFactoryInterface)
     this
@@ -62,13 +62,13 @@ function init(this::IndependentVectorExplosionRotationAnimationFactory)
 end
 
 
-function getInstanceAnimation(this::IndependentVectorExplosionRotationAnimationFactory, animationInterface)
-        local frame::Int32 = Int32(0)
+function getInstanceAnimation(this::IndependentVectorExplosionRotationAnimationFactory, animationInterface::jOverloadType(:Animation))
+        local frame::Int32 = (0 % Int32)
         if animationInterface !== nothing
             local rotationAnimationInterface = (animationInterface)
             frame = AllBinary.getFrame(rotationAnimationInterface)
         end
-        local points = AllBinary.getInstance(this.vectorExplosionGenerator, this.framePoints[frame + 1], Int32(6), this.vectorExplosionGenerator.ROTATION)
+        local points = AllBinary.getInstance(this.vectorExplosionGenerator, this.framePoints[frame + 1], (6 % Int32), this.vectorExplosionGenerator.ROTATION)
         return AllBinary.getInstance(this.vectorAnimationFactoryInterface, points, this.basicColor)
 end
 

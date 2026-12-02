@@ -14,18 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct Input <: JObject
     id::Int32
     name::Any
-    Input() = new()
+    Input() = new(Int32(0), nothing)
 end
 
 
 function initFieldsInput(this::Input)
-    this.id = Int32(0)
-    this.name = nothing
-    this.id = Int32(0)
+    
     this.name = AllBinary.getInstance(StringUtil).EMPTY_STRING
     nothing
 end
@@ -39,6 +39,7 @@ function initInput(this::Input, id, name)
 end
 
 function newInput(id, name)
+    initializeJavaClass(Input)
     this = Input()
     initInput(this, id, name)
     this
@@ -68,7 +69,7 @@ end
 
 
 function toString(this::Input)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "Name: ")
         AllBinary.append(stringBuffer, AllBinary.getName(this))
         AllBinary.append(stringBuffer, " Id: ")

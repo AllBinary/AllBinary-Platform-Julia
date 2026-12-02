@@ -24,7 +24,7 @@ const ThreedResources_threedResourcesSet = Ref(false)
 function staticGet_threedResources(::Type{ThreedResources})
     if !ThreedResources_threedResourcesSet[]
         ThreedResources_threedResourcesSet[] = true
-        ThreedResources_threedResourcesValue[] = newThreedResources()
+        ThreedResources_threedResourcesValue[] = AllBinary.newThreedResources()
     end
     ThreedResources_threedResourcesValue[]
 end

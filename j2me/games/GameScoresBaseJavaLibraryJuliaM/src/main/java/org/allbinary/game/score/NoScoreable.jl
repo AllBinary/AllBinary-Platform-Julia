@@ -25,7 +25,7 @@ const NoScoreable_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{NoScoreable})
     if !NoScoreable_SINGLETONSet[]
         NoScoreable_SINGLETONSet[] = true
-        NoScoreable_SINGLETONValue[] = newNoScoreable()
+        NoScoreable_SINGLETONValue[] = AllBinary.newNoScoreable()
     end
     NoScoreable_SINGLETONValue[]
 end
@@ -45,11 +45,12 @@ end
 
 
 function initNoScoreable(this::NoScoreable)
-        initScoreable(this, Int32(0))
+        jInitBase(:Scoreable, this, (0 % Int32))
         nothing
 end
 
 function newNoScoreable()
+    initializeJavaClass(NoScoreable)
     this = NoScoreable()
     initNoScoreable(this)
     this

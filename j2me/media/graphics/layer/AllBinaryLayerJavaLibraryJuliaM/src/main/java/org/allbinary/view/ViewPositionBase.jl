@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.view
+# java-import org.allbinary.graphics.GPoint
 
 # extends GPoint: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ViewPositionBase <: JObject
@@ -25,7 +26,7 @@ const ViewPositionBase_NULL_VIEW_POSITIONSet = Ref(false)
 function staticGet_NULL_VIEW_POSITION(::Type{ViewPositionBase})
     if !ViewPositionBase_NULL_VIEW_POSITIONSet[]
         ViewPositionBase_NULL_VIEW_POSITIONSet[] = true
-        ViewPositionBase_NULL_VIEW_POSITIONValue[] = newViewPositionBase(Int32(0), Int32(0), Int32(0))
+        ViewPositionBase_NULL_VIEW_POSITIONValue[] = AllBinary.newViewPositionBase((0 % Int32), (0 % Int32), (0 % Int32))
     end
     ViewPositionBase_NULL_VIEW_POSITIONValue[]
 end
@@ -40,11 +41,12 @@ end
 
 
 function initViewPositionBase(this::ViewPositionBase, x, y, z)
-        initGPoint(this, x, y, z)
+        jInitBase(:GPoint, this, x, y, z)
         nothing
 end
 
 function newViewPositionBase(x, y, z)
+    initializeJavaClass(ViewPositionBase)
     this = ViewPositionBase()
     initViewPositionBase(this, x, y, z)
     this

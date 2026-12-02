@@ -24,7 +24,7 @@ const GameSpeed_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameSpeed})
     if !GameSpeed_instanceSet[]
         GameSpeed_instanceSet[] = true
-        GameSpeed_instanceValue[] = newGameSpeed()
+        GameSpeed_instanceValue[] = AllBinary.newGameSpeed()
     end
     GameSpeed_instanceValue[]
 end
@@ -50,13 +50,13 @@ end
 
 function getSpeed(this::GameSpeed)
         local speedGameConfiguration = AllBinary.getInstance(GameConfigurationCentral).SPEED
-        return (AllBinary.intValue(AllBinary.getMaxValue(speedGameConfiguration)) - AllBinary.intValue(AllBinary.getValue(speedGameConfiguration)) + Int32(1))
+        return (jAdd(AllBinary.intValue(AllBinary.getMaxValue(speedGameConfiguration)) - AllBinary.intValue(AllBinary.getValue(speedGameConfiguration)), (1 % Int32)))
 end
 
 
 function getDelay(this::GameSpeed)
         local speedGameConfiguration = AllBinary.getInstance(GameConfigurationCentral).SPEED
-        return Int32(19) * (AllBinary.intValue(AllBinary.getMaxValue(speedGameConfiguration)) - AllBinary.intValue(AllBinary.getValue(speedGameConfiguration)))
+        return (19 % Int32) * (AllBinary.intValue(AllBinary.getMaxValue(speedGameConfiguration)) - AllBinary.intValue(AllBinary.getValue(speedGameConfiguration)))
 end
 
 

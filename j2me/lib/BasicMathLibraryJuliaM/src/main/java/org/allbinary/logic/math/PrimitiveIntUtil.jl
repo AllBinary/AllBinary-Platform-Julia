@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct PrimitiveIntUtil <: JObject
     PrimitiveIntUtil() = new()
@@ -32,6 +33,7 @@ function initPrimitiveIntUtil(this::PrimitiveIntUtil)
 end
 
 function newPrimitiveIntUtil()
+    initializeJavaClass(PrimitiveIntUtil)
     this = PrimitiveIntUtil()
     initPrimitiveIntUtil(this)
     this

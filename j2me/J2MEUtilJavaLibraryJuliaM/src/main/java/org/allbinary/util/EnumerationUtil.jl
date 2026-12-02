@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.util
+# java-import jsinterop.annotations.JsType
+# java-import java.util.Enumeration
+# java-import jsinterop.annotations.JsMethod
 
 #ArkTs does not have this.  So this is for the ArkTs build.
 mutable struct EnumerationUtil <: JObject
@@ -25,7 +28,7 @@ const EnumerationUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{EnumerationUtil})
     if !EnumerationUtil_instanceSet[]
         EnumerationUtil_instanceSet[] = true
-        EnumerationUtil_instanceValue[] = newEnumerationUtil()
+        EnumerationUtil_instanceValue[] = AllBinary.newEnumerationUtil()
     end
     EnumerationUtil_instanceValue[]
 end
@@ -54,18 +57,18 @@ function getInstance(::Type{EnumerationUtil})
 end
 
 
-function hasMoreElements(this::EnumerationUtil, enumeration)
+function hasMoreElements(this::EnumerationUtil, enumeration::jOverloadType(:Enumeration))
         return AllBinary.hasMoreElements(enumeration)
 end
 
 
-function nextElement(this::EnumerationUtil, enumeration)
+function nextElement(this::EnumerationUtil, enumeration::jOverloadType(:Enumeration))
         return AllBinary.nextElement(enumeration)
 end
 
 
-function getAsArray(this::EnumerationUtil, enumeration)
-        local basicArrayList = newBasicArrayListD()
+function getAsArray(this::EnumerationUtil, enumeration::jOverloadType(:Enumeration))
+        local basicArrayList = AllBinary.newBasicArrayListD()
         while AllBinary.hasMoreElements(this, enumeration)
             AllBinary.add(basicArrayList, AllBinary.nextElement(this, enumeration))
         end

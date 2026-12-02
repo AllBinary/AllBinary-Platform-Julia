@@ -26,7 +26,7 @@ const GameYouLoseSound_soundInterfaceSet = Ref(false)
 function staticGet_soundInterface(::Type{GameYouLoseSound})
     if !GameYouLoseSound_soundInterfaceSet[]
         GameYouLoseSound_soundInterfaceSet[] = true
-        GameYouLoseSound_soundInterfaceValue[] = newGameYouLoseSound()
+        GameYouLoseSound_soundInterfaceValue[] = AllBinary.newGameYouLoseSound()
     end
     GameYouLoseSound_soundInterfaceValue[]
 end
@@ -41,11 +41,12 @@ end
 
 
 function initGameYouLoseSound(this::GameYouLoseSound)
-        initCompositeSound(this, "resource:/wav/youlose.wav")
+        jInitBase(:CompositeSound, this, "resource:/wav/youlose.wav")
         nothing
 end
 
 function newGameYouLoseSound()
+    initializeJavaClass(GameYouLoseSound)
     this = GameYouLoseSound()
     initGameYouLoseSound(this)
     this

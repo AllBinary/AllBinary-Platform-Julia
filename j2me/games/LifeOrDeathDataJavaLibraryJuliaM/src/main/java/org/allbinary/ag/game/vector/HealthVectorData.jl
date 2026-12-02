@@ -24,7 +24,7 @@ const HealthVectorData_pointsSet = Ref(false)
 function staticGet_points(::Type{HealthVectorData})
     if !HealthVectorData_pointsSet[]
         HealthVectorData_pointsSet[] = true
-        HealthVectorData_pointsValue[] = Vector{Vector{Int32}}[Vector{Int32}[Int32[Int32(2), Int32(1)], Int32[Int32(3), Int32(2)], Int32[Int32(3), Int32(2)], Int32[Int32(4), Int32(1)], Int32[Int32(4), Int32(1)], Int32[Int32(5), Int32(1)], Int32[Int32(5), Int32(1)], Int32[Int32(6), Int32(2)], Int32[Int32(6), Int32(2)], Int32[Int32(6), Int32(3)], Int32[Int32(6), Int32(3)], Int32[Int32(3), Int32(6)], Int32[Int32(3), Int32(6)], Int32[Int32(0), Int32(3)], Int32[Int32(0), Int32(3)], Int32[Int32(0), Int32(2)], Int32[Int32(0), Int32(2)], Int32[Int32(1), Int32(1)], Int32[Int32(1), Int32(1)], Int32[Int32(2), Int32(1)], Int32[Int32(1000), Int32(1000)]]]
+        HealthVectorData_pointsValue[] = Vector{Vector{Int32}}[Vector{Int32}[Int32[(2 % Int32), (1 % Int32)], Int32[(3 % Int32), (2 % Int32)], Int32[(3 % Int32), (2 % Int32)], Int32[(4 % Int32), (1 % Int32)], Int32[(4 % Int32), (1 % Int32)], Int32[(5 % Int32), (1 % Int32)], Int32[(5 % Int32), (1 % Int32)], Int32[(6 % Int32), (2 % Int32)], Int32[(6 % Int32), (2 % Int32)], Int32[(6 % Int32), (3 % Int32)], Int32[(6 % Int32), (3 % Int32)], Int32[(3 % Int32), (6 % Int32)], Int32[(3 % Int32), (6 % Int32)], Int32[(0 % Int32), (3 % Int32)], Int32[(0 % Int32), (3 % Int32)], Int32[(0 % Int32), (2 % Int32)], Int32[(0 % Int32), (2 % Int32)], Int32[(1 % Int32), (1 % Int32)], Int32[(1 % Int32), (1 % Int32)], Int32[(2 % Int32), (1 % Int32)], Int32[(1000 % Int32), (1000 % Int32)]]]
     end
     HealthVectorData_pointsValue[]
 end

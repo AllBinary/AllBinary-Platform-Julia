@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct NullHighScoresSingletonFactory <: JObject
     NullHighScoresSingletonFactory() = new()
@@ -24,7 +25,7 @@ const NullHighScoresSingletonFactory_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{NullHighScoresSingletonFactory})
     if !NullHighScoresSingletonFactory_SINGLETONSet[]
         NullHighScoresSingletonFactory_SINGLETONSet[] = true
-        NullHighScoresSingletonFactory_SINGLETONValue[] = newHighScores(AllBinary.getInstance(CommonStrings).LOADING, "High Scores Not Loaded", AllBinary.getInstance(CommonStrings).PERIODS)
+        NullHighScoresSingletonFactory_SINGLETONValue[] = AllBinary.newHighScores(AllBinary.getInstance(CommonStrings).LOADING, "High Scores Not Loaded", AllBinary.getInstance(CommonStrings).PERIODS)
     end
     NullHighScoresSingletonFactory_SINGLETONValue[]
 end

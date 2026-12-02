@@ -14,12 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.PointFactory
 
 mutable struct GameGlobalsFactory <: JObject
     newCanvas::Bool
     newDisplaybleTime::Int64
     point::Any
-    GameGlobalsFactory() = new()
+    GameGlobalsFactory() = new(false, Int64(0), nothing)
 end
 
 const GameGlobalsFactory_instanceValue = Ref{Any}(nothing)
@@ -27,7 +29,7 @@ const GameGlobalsFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameGlobalsFactory})
     if !GameGlobalsFactory_instanceSet[]
         GameGlobalsFactory_instanceSet[] = true
-        GameGlobalsFactory_instanceValue[] = newGameGlobalsFactory()
+        GameGlobalsFactory_instanceValue[] = AllBinary.newGameGlobalsFactory()
     end
     GameGlobalsFactory_instanceValue[]
 end
@@ -37,11 +39,8 @@ function staticSet_instance(::Type{GameGlobalsFactory}, value)
 end
 
 function initFieldsGameGlobalsFactory(this::GameGlobalsFactory)
-    this.newCanvas = false
-    this.newDisplaybleTime = Int64(0)
-    this.point = nothing
     this.newCanvas = true
-    this.newDisplaybleTime = ((staticGet_MIN_VALUE(Integer)) % Int64)
+    this.newDisplaybleTime = jNarrow(Int64, staticGet_MIN_VALUE(Integer))
     this.point = AllBinary.getInstance(PointFactory).ZERO_ZERO
     nothing
 end

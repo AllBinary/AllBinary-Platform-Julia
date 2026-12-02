@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.health
+# java-interfaces NullHealthListener HealthListenerInterface
 
 mutable struct NullHealthListener <: JObject
     NullHealthListener() = new()
@@ -24,7 +25,7 @@ const NullHealthListener_NULL_HEALTH_LISTENERSet = Ref(false)
 function staticGet_NULL_HEALTH_LISTENER(::Type{NullHealthListener})
     if !NullHealthListener_NULL_HEALTH_LISTENERSet[]
         NullHealthListener_NULL_HEALTH_LISTENERSet[] = true
-        NullHealthListener_NULL_HEALTH_LISTENERValue[] = newNullHealthListener()
+        NullHealthListener_NULL_HEALTH_LISTENERValue[] = AllBinary.newNullHealthListener()
     end
     NullHealthListener_NULL_HEALTH_LISTENERValue[]
 end

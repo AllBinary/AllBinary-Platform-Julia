@@ -14,29 +14,30 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import org.allbinary.canvas.Processor
 
 # extends Processor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HorizontalFormProcessor <: JObject
     scrollCurrentSelectionForm::Any
-    HorizontalFormProcessor() = new()
+    HorizontalFormProcessor() = new(nothing)
 end
 
 
 function initFieldsHorizontalFormProcessor(this::HorizontalFormProcessor)
-    this.scrollCurrentSelectionForm = nothing
     
     nothing
 end
 
 
-function initHorizontalFormProcessor(this::HorizontalFormProcessor, scrollCurrentSelectionForm)
-        initProcessor(this)
+function initHorizontalFormProcessor(this::HorizontalFormProcessor, scrollCurrentSelectionForm::jOverloadType(:ScrollCurrentSelectionForm))
+        jInitBase(:Processor, this)
         initFieldsHorizontalFormProcessor(this)
         this.scrollCurrentSelectionForm = scrollCurrentSelectionForm
         nothing
 end
 
-function newHorizontalFormProcessor(scrollCurrentSelectionForm)
+function newHorizontalFormProcessor(scrollCurrentSelectionForm::jOverloadType(:ScrollCurrentSelectionForm))
+    initializeJavaClass(HorizontalFormProcessor)
     this = HorizontalFormProcessor()
     initHorizontalFormProcessor(this, scrollCurrentSelectionForm)
     this

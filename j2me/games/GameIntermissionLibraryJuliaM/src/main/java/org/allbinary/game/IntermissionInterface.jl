@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game
+# java-import org.allbinary.time.TimeDelayHelper
 
 # Java interface IntermissionInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type IntermissionInterface <: JObject end

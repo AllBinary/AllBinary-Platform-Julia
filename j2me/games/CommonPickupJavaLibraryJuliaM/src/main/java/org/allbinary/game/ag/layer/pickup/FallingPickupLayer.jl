@@ -14,6 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup
+# java-import org.allbinary.animation.NullAnimationFactory
+# java-import org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory
+# java-import org.allbinary.game.layer.pickup.PickupLayer
+# java-import org.allbinary.game.multiplayer.layer.RemoteInfo
+# java-import org.allbinary.game.tick.TickableInterface
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.view.ViewPosition
+# java-interfaces FallingPickupLayer TickableInterface
 
 # extends PickupLayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct FallingPickupLayer <: JObject
@@ -39,20 +49,21 @@ function initFieldsFallingPickupLayer(this::FallingPickupLayer)
 end
 
 
-function initFallingPickupLayer(this::FallingPickupLayer, remoteInfo)
-        initPickupLayer(this, staticGet_NAME(FallingPickupLayer), remoteInfo, Int32(0), staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY(CountedPickedUpLayerInterfaceFactory), AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), Int32(0)), newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, Int32(0), Int32(0)), AllBinary.getInstanceD(ViewPosition))
+function initFallingPickupLayer(this::FallingPickupLayer, remoteInfo::jOverloadType(:RemoteInfo))
+        jInitBase(:PickupLayer, this, staticGet_NAME(FallingPickupLayer), remoteInfo, (0 % Int32), staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY(CountedPickedUpLayerInterfaceFactory), AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), (0 % Int32)), AllBinary.newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, (0 % Int32), (0 % Int32)), AllBinary.getInstanceD(ViewPosition))
         nothing
 end
 
-function newFallingPickupLayer(remoteInfo)
+function newFallingPickupLayer(remoteInfo::jOverloadType(:RemoteInfo))
+    initializeJavaClass(FallingPickupLayer)
     this = FallingPickupLayer()
     initFallingPickupLayer(this, remoteInfo)
     this
 end
 
 
-function processTick(this::FallingPickupLayer, allBinaryLayerManager)
-        AllBinary.setPosition(this, this.x, this.y + Int32(1), this.z)
+function processTick(this::FallingPickupLayer, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
+        AllBinary.setPosition(this, this.x, jAdd(this.y, (1 % Int32)), this.z)
         nothing
 end
 

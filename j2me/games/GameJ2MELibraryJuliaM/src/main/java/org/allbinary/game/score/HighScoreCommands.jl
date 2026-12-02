@@ -14,12 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import javax.microedition.lcdui.Command
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct HighScoreCommands <: JObject
     DISPLAY::Any
     PERSONAL::Any
     WORLD::Any
-    HighScoreCommands() = new()
+    HighScoreCommands() = new(nothing, nothing, nothing)
 end
 
 const HighScoreCommands_instanceValue = Ref{Any}(nothing)
@@ -27,7 +29,7 @@ const HighScoreCommands_instanceSet = Ref(false)
 function staticGet_instance(::Type{HighScoreCommands})
     if !HighScoreCommands_instanceSet[]
         HighScoreCommands_instanceSet[] = true
-        HighScoreCommands_instanceValue[] = newHighScoreCommands()
+        HighScoreCommands_instanceValue[] = AllBinary.newHighScoreCommands()
     end
     HighScoreCommands_instanceValue[]
 end
@@ -37,12 +39,9 @@ function staticSet_instance(::Type{HighScoreCommands}, value)
 end
 
 function initFieldsHighScoreCommands(this::HighScoreCommands)
-    this.DISPLAY = nothing
-    this.PERSONAL = nothing
-    this.WORLD = nothing
-    this.DISPLAY = newCommand("Scores", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.PERSONAL = newCommand("Personal", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.WORLD = newCommand("World", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
+    this.DISPLAY = AllBinary.newCommand("Scores", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.PERSONAL = AllBinary.newCommand("Personal", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.WORLD = AllBinary.newCommand("World", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
     nothing
 end
 

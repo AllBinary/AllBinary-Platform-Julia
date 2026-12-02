@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.accelerometer
+# java-import org.allbinary.input.gyro.AllBinaryOrientationSensor
+# java-import org.allbinary.logic.math.Orientation
 
 # extends AllBinaryOrientationSensor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NoAccelerometerSensor <: JObject
@@ -27,13 +29,14 @@ end
 
 
 function initNoAccelerometerSensor(this::NoAccelerometerSensor)
-        initAllBinaryOrientationSensor(this)
+        jInitBase(:AllBinaryOrientationSensor, this)
         initFieldsNoAccelerometerSensor(this)
         nothing
         nothing
 end
 
 function newNoAccelerometerSensor()
+    initializeJavaClass(NoAccelerometerSensor)
     this = NoAccelerometerSensor()
     initNoAccelerometerSensor(this)
     this

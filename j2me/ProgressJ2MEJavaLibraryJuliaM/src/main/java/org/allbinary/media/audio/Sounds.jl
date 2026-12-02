@@ -14,21 +14,25 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import javax.microedition.media.Player
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct Sounds <: JObject
     logUtil::Any
     commonStrings::Any
     soundStrings::Any
     soundsFactoryInterface::Any
-    Sounds() = new()
+    Sounds() = new(nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsSounds(this::Sounds)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.soundStrings = nothing
-    this.soundsFactoryInterface = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.soundStrings = AllBinary.getInstance(SoundStrings)
@@ -37,13 +41,14 @@ function initFieldsSounds(this::Sounds)
 end
 
 
-function initSounds(this::Sounds, soundsFactoryInterface)
+function initSounds(this::Sounds, soundsFactoryInterface::jOverloadType(:SoundsFactoryInterface))
         initFieldsSounds(this)
         this.soundsFactoryInterface = soundsFactoryInterface
         nothing
 end
 
-function newSounds(soundsFactoryInterface)
+function newSounds(soundsFactoryInterface::jOverloadType(:SoundsFactoryInterface))
+    initializeJavaClass(Sounds)
     this = Sounds()
     initSounds(this, soundsFactoryInterface)
     this
@@ -59,23 +64,23 @@ function init(this::Sounds)
         local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
         local indexInteger = nothing
         local indexString = nothing
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         let
-            local i::Int32 = Int32(0)
+            local i::Int32 = (0 % Int32)
             while i < jArrayLength(soundInterfaceArray)
             try
             local soundInterface = soundInterfaceArray[i + 1]
             if soundInterface !== nothing
                 indexInteger = AllBinary.getAt(smallIntegerSingletonFactory, i)
                 indexString = AllBinary.toString(indexInteger)
-                AllBinary.delete(stringBuffer, Int32(0), AllBinary.length(stringBuffer))
+                AllBinary.delete(stringBuffer, (0 % Int32), AllBinary.length(stringBuffer))
                 AllBinary.append(stringBuffer, commonLabels.INDEX_LABEL)
                 AllBinary.append(stringBuffer, indexString)
                 AllBinary.append(stringBuffer, this.soundStrings.SOUND)
-                AllBinary.append(stringBuffer, jClassName(soundInterface))
+                AllBinary.append(stringBuffer, getName(getClass(soundInterface)))
                 AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, this.commonStrings.INIT)
                 AllBinary.init(soundInterface)
-                AllBinary.addNormalPortion(progressCanvas, Int32(100), AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.soundStrings.INIT_SOUND), indexString)))
+                AllBinary.addNormalPortion(progressCanvas, (100 % Int32), AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.soundStrings.INIT_SOUND), indexString)))
             end
             finally
                 i += Int32(1)
@@ -94,14 +99,14 @@ function stopAll(this::Sounds)
         local progressCanvas = AllBinary.getInstance(ProgressCanvasFactory)
         local player = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < jArrayLength(soundInterfaceArray)
             try
             if soundInterfaceArray[index + 1] !== nothing
                 player = AllBinary.getPlayerP(soundInterfaceArray[index + 1])
                 if player !== nothing
                     AllBinary.stop(player)
-                    AllBinary.addPortion(progressCanvas, Int32(100), this.soundStrings.STOPPING_SOUND, index)
+                    AllBinary.addPortion(progressCanvas, (100 % Int32), this.soundStrings.STOPPING_SOUND, index)
                 end
             end
             finally
@@ -119,14 +124,14 @@ function closeAll(this::Sounds)
         local progressCanvas = AllBinary.getInstance(ProgressCanvasFactory)
         local player = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < jArrayLength(soundInterfaceArray)
             try
             if soundInterfaceArray[index + 1] !== nothing
                 player = AllBinary.getPlayerP(soundInterfaceArray[index + 1])
                 if player !== nothing
                     AllBinary.close(player)
-                    AllBinary.addPortion(progressCanvas, Int32(100), this.soundStrings.CLOSING_SOUND, index)
+                    AllBinary.addPortion(progressCanvas, (100 % Int32), this.soundStrings.CLOSING_SOUND, index)
                 end
             end
             finally

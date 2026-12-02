@@ -24,7 +24,7 @@ const GameTickTimeDelayHelperFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameTickTimeDelayHelperFactory})
     if !GameTickTimeDelayHelperFactory_instanceSet[]
         GameTickTimeDelayHelperFactory_instanceSet[] = true
-        GameTickTimeDelayHelperFactory_instanceValue[] = newGameTickTimeDelayHelper(-Int32(1))
+        GameTickTimeDelayHelperFactory_instanceValue[] = AllBinary.newGameTickTimeDelayHelper(-(1 % Int32))
     end
     GameTickTimeDelayHelperFactory_instanceValue[]
 end
@@ -50,6 +50,7 @@ function initGameTickTimeDelayHelperFactory(this::GameTickTimeDelayHelperFactory
 end
 
 function newGameTickTimeDelayHelperFactory()
+    initializeJavaClass(GameTickTimeDelayHelperFactory)
     this = GameTickTimeDelayHelperFactory()
     initGameTickTimeDelayHelperFactory(this)
     this

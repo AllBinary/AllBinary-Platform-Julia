@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.time
+# java-import org.allbinary.logic.math.PrimitiveLongSingleton
+# java-import org.allbinary.logic.math.PrimitiveLongUtil
+# java-import org.allbinary.time.GameTickTimeDelayHelper
+# java-import org.allbinary.time.GameTickTimeDelayHelperFactory
 
 mutable struct HudTimer <: JObject
     startTime::Int64
@@ -25,26 +29,17 @@ mutable struct HudTimer <: JObject
     primitiveLongUtil::Any
     MAX::Any
     gameTickTimeDelayHelper::Any
-    HudTimer() = new()
+    HudTimer() = new(Int64(0), Int64(0), Int64(0), Int64(0), nothing, Int32(0), nothing, nothing, nothing)
 end
 
 
 function initFieldsHudTimer(this::HudTimer)
-    this.startTime = Int64(0)
-    this.hundredthTime = Int64(0)
-    this.maxTime = Int64(0)
-    this.modifier = Int64(0)
-    this.hundrethsString = nothing
-    this.totalDigits = Int32(0)
-    this.primitiveLongUtil = nothing
-    this.MAX = nothing
-    this.gameTickTimeDelayHelper = nothing
-    this.startTime = ((-Int32(1)) % Int64)
-    this.hundredthTime = Int64(0)
+    this.startTime = jNarrow(Int64, -(1 % Int32))
     
-    this.modifier = Int64(0)
+    
+    
     this.hundrethsString = AllBinary.getInstance(PrimitiveLongSingleton).ZERO
-    this.totalDigits = Int32(1)
+    this.totalDigits = (1 % Int32)
     
     this.MAX = UInt16[UInt16('L'), UInt16('O'), UInt16('L')]
     this.gameTickTimeDelayHelper = AllBinary.getInstance(GameTickTimeDelayHelperFactory)
@@ -55,11 +50,12 @@ end
 function initHudTimer(this::HudTimer, maxTime)
         initFieldsHudTimer(this)
         this.primitiveLongUtil = AllBinary.createPowerOfTen(PrimitiveLongUtil, maxTime)
-        this.maxTime = ((maxTime) % Int64)
+        this.maxTime = jNarrow(Int64, maxTime)
         nothing
 end
 
 function newHudTimer(maxTime)
+    initializeJavaClass(HudTimer)
     this = HudTimer()
     initHudTimer(this, maxTime)
     this
@@ -80,17 +76,17 @@ end
 
 function update(this::HudTimer)
         local lastLowerTime::Int64 = this.hundredthTime
-        local currentTime::Int64 = ((this.modifier + this.gameTickTimeDelayHelper.startTime) - this.startTime)
+        local currentTime::Int64 = ((jAdd(this.modifier, this.gameTickTimeDelayHelper.startTime)) - this.startTime)
         if currentTime < Int64(0)
             currentTime = Int64(0)
         end
-        this.hundredthTime = currentTime ÷ Int64(100)
+        this.hundredthTime = jDivide(currentTime, Int64(100))
         if this.hundredthTime >= this.maxTime
             if this.startTime > Int64(0)
                 this.hundrethsString = this.MAX
             end
         elseif lastLowerTime != this.hundredthTime
-            this.hundrethsString = AllBinary.getCharArray(this.primitiveLongUtil, ((this.hundredthTime) % Int32))
+            this.hundrethsString = AllBinary.getCharArray(this.primitiveLongUtil, jNarrow(Int32, this.hundredthTime))
             this.totalDigits = AllBinary.getCurrentTotalDigits(this.primitiveLongUtil)
         end
         nothing
@@ -98,13 +94,13 @@ end
 
 
 function reduce(this::HudTimer, value)
-        this.modifier -= ((value) % Int64)
+        this.modifier -= jNarrow(Int64, value)
         nothing
 end
 
 
 function add(this::HudTimer, value)
-        this.modifier += ((value) % Int64)
+        this.modifier += jNarrow(Int64, value)
         nothing
 end
 

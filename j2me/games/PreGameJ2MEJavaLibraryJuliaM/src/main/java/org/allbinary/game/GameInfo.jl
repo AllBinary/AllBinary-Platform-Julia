@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.util.ABHashtable
 
 mutable struct GameInfo <: JObject
     logUtil::Any
@@ -26,7 +33,7 @@ mutable struct GameInfo <: JObject
     NEW_LEVEL::Any
     SET_CURRENT_LEVEL::Any
     NEXT_GAME_LEVEL::Any
-    GameInfo() = new()
+    GameInfo() = new(nothing, nothing, nothing, nothing, nothing, Int32(0), Int32(0), nothing, nothing, nothing)
 end
 
 const GameInfo_NONEValue = Ref{Any}(nothing)
@@ -34,7 +41,7 @@ const GameInfo_NONESet = Ref(false)
 function staticGet_NONE(::Type{GameInfo})
     if !GameInfo_NONESet[]
         GameInfo_NONESet[] = true
-        GameInfo_NONEValue[] = newGameInfo(AllBinary.getInstance(GameTypeFactory).NONE, staticGet_NONE(GameMode), AllBinary.getInstance(PlayerTypesFactory).PLAYER_TYPE_ONE, -Int32(1), -Int32(1))
+        GameInfo_NONEValue[] = AllBinary.newGameInfo(AllBinary.getInstance(GameTypeFactory).NONE, staticGet_NONE(GameMode), AllBinary.getInstance(PlayerTypesFactory).PLAYER_TYPE_ONE, -(1 % Int32), -(1 % Int32))
     end
     GameInfo_NONEValue[]
 end
@@ -57,22 +64,12 @@ function staticSet_LEVEL_NAME(::Type{GameInfo}, value)
 end
 
 function initFieldsGameInfo(this::GameInfo)
-    this.logUtil = nothing
-    this.gameInfoData = nothing
-    this.gameType = nothing
-    this.gameMode = nothing
-    this.playerType = nothing
-    this.highestLevel = Int32(0)
-    this.currentLevel = Int32(0)
-    this.NEW_LEVEL = nothing
-    this.SET_CURRENT_LEVEL = nothing
-    this.NEXT_GAME_LEVEL = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.gameInfoData = AllBinary.getInstance(GameInfoData)
     
     
     
-    this.highestLevel = Int32(0)
+    
     
     this.NEW_LEVEL = "New Level: "
     this.SET_CURRENT_LEVEL = "setCurrentLevel"
@@ -81,7 +78,7 @@ function initFieldsGameInfo(this::GameInfo)
 end
 
 
-function initGameInfo(this::GameInfo, gameType, gameMode, playerType, highestLevel, currentLevel)
+function initGameInfo(this::GameInfo, gameType::jOverloadType(:GameType), gameMode::jOverloadType(:GameMode), playerType::jOverloadType(:PlayerType), highestLevel, currentLevel)
         initFieldsGameInfo(this)
         this.gameType = gameType
         this.gameMode = gameMode
@@ -91,7 +88,8 @@ function initGameInfo(this::GameInfo, gameType, gameMode, playerType, highestLev
         nothing
 end
 
-function newGameInfo(gameType, gameMode, playerType, highestLevel, currentLevel)
+function newGameInfo(gameType::jOverloadType(:GameType), gameMode::jOverloadType(:GameMode), playerType::jOverloadType(:PlayerType), highestLevel, currentLevel)
+    initializeJavaClass(GameInfo)
     this = GameInfo()
     initGameInfo(this, gameType, gameMode, playerType, highestLevel, currentLevel)
     this
@@ -131,7 +129,7 @@ end
 
 function setCurrentLevel(this::GameInfo, currentLevel)
         this.currentLevel = currentLevel
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), this.NEW_LEVEL), AllBinary.getCurrentLevel(this))), this, this.SET_CURRENT_LEVEL)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), this.NEW_LEVEL), AllBinary.getCurrentLevel(this))), this, this.SET_CURRENT_LEVEL)
         nothing
 end
 
@@ -140,13 +138,13 @@ function nextGameLevel(this::GameInfo)
         if AllBinary.getCurrentLevel(this) < AllBinary.getHighestLevel(this)
             this.currentLevel += Int32(1)
         end
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonLabels).NEXT), AllBinary.getInstance(CommonSeps).SPACE), this.NEW_LEVEL), AllBinary.getCurrentLevel(this))), this, this.NEXT_GAME_LEVEL)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), AllBinary.getInstance(CommonLabels).NEXT), AllBinary.getInstance(CommonSeps).SPACE), this.NEW_LEVEL), AllBinary.getCurrentLevel(this))), this, this.NEXT_GAME_LEVEL)
         nothing
 end
 
 
 function previousGameLevel(this::GameInfo)
-        if AllBinary.getCurrentLevel(this) > Int32(1)
+        if AllBinary.getCurrentLevel(this) > (1 % Int32)
             this.currentLevel -= Int32(1)
         end
         nothing
@@ -174,7 +172,7 @@ end
 
 
 function toString(this::GameInfo)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         local commonSeps = AllBinary.getInstance(CommonSeps)
         AllBinary.append(stringBuffer, this.gameInfoData.GAME_TYPE)
         AllBinary.append(stringBuffer, commonSeps.EQUALS)

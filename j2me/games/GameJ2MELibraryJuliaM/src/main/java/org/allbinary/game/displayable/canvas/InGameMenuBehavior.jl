@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.graphics.displayable.event.DisplayChangeEvent
 
 # extends BaseMenuBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct InGameMenuBehavior <: JObject
@@ -25,7 +26,7 @@ const InGameMenuBehavior_instanceCSet = Ref(false)
 function staticGet_instanceC(::Type{InGameMenuBehavior})
     if !InGameMenuBehavior_instanceCSet[]
         InGameMenuBehavior_instanceCSet[] = true
-        InGameMenuBehavior_instanceCValue[] = newInGameMenuBehavior()
+        InGameMenuBehavior_instanceCValue[] = AllBinary.newInGameMenuBehavior()
     end
     InGameMenuBehavior_instanceCValue[]
 end
@@ -39,7 +40,7 @@ function initFieldsInGameMenuBehavior(this::InGameMenuBehavior)
 end
 
 function initInGameMenuBehavior(this::InGameMenuBehavior)
-    initBaseMenuBehavior(this)
+    jInitBase(:BaseMenuBehavior, this)
     initFieldsInGameMenuBehavior(this)
 end
 
@@ -55,37 +56,37 @@ function getInstance(::Type{InGameMenuBehavior})
 end
 
 
-function onDisplayChangeEvent(this::InGameMenuBehavior, allBinaryGameCanvas, displayChangeEvent)
+function onDisplayChangeEvent(this::InGameMenuBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas), displayChangeEvent::jOverloadType(:DisplayChangeEvent))
         AllBinary.updateMenuFromEvent(allBinaryGameCanvas, displayChangeEvent)
         nothing
 end
 
 
-function initSpecialPaint(this::InGameMenuBehavior, allBinaryGameCanvas)
-        AllBinary.setNonBotPaintableP(allBinaryGameCanvas, newGameCanvasNonBotPaintable(allBinaryGameCanvas))
+function initSpecialPaint(this::InGameMenuBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
+        AllBinary.setNonBotPaintableP(allBinaryGameCanvas, AllBinary.newGameCanvasNonBotPaintable(allBinaryGameCanvas))
         nothing
 end
 
 
-function initMenu(this::InGameMenuBehavior, allBinaryGameCanvas)
+function initMenu(this::InGameMenuBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         AllBinary.initMenu2(allBinaryGameCanvas)
         nothing
 end
 
 
-function updateMenu(this::InGameMenuBehavior, allBinaryGameCanvas)
+function updateMenu(this::InGameMenuBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         AllBinary.initMenu2(allBinaryGameCanvas)
         nothing
 end
 
 
-function popupMenu(this::InGameMenuBehavior, allBinaryGameCanvas)
+function popupMenu(this::InGameMenuBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         AllBinary.popupMenu2(allBinaryGameCanvas)
         nothing
 end
 
 
-function closeMenu(this::InGameMenuBehavior, allBinaryGameCanvas)
+function closeMenu(this::InGameMenuBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         AllBinary.closeMenu2(allBinaryGameCanvas)
         nothing
 end

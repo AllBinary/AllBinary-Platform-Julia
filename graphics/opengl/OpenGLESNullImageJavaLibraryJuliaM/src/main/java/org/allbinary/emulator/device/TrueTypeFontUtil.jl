@@ -14,11 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.emulator.device
+# java-import javax.microedition.khronos.opengles.GL10
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.image.opengles.OpenGLESImage
 
 # extends TrueTypeFontUtilBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TrueTypeFontUtil <: JObject
     fontImage::Any
-    TrueTypeFontUtil() = new()
+    TrueTypeFontUtil() = new(nothing)
 end
 
 const TrueTypeFontUtil_instanceValue = Ref{Any}(nothing)
@@ -26,7 +30,7 @@ const TrueTypeFontUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{TrueTypeFontUtil})
     if !TrueTypeFontUtil_instanceSet[]
         TrueTypeFontUtil_instanceSet[] = true
-        TrueTypeFontUtil_instanceValue[] = newTrueTypeFontUtil()
+        TrueTypeFontUtil_instanceValue[] = AllBinary.newTrueTypeFontUtil()
     end
     TrueTypeFontUtil_instanceValue[]
 end
@@ -36,7 +40,6 @@ function staticSet_instance(::Type{TrueTypeFontUtil}, value)
 end
 
 function initFieldsTrueTypeFontUtil(this::TrueTypeFontUtil)
-    this.fontImage = nothing
     this.fontImage = staticGet_NULL_OPENGL_IMAGE(OpenGLESImage)
     nothing
 end
@@ -48,12 +51,13 @@ end
 
 
 function initTrueTypeFontUtil(this::TrueTypeFontUtil)
-        initTrueTypeFontUtilBase(this, Int32(1))
+        jInitBase(:TrueTypeFontUtilBase, this, (1 % Int32))
         initFieldsTrueTypeFontUtil(this)
         nothing
 end
 
 function newTrueTypeFontUtil()
+    initializeJavaClass(TrueTypeFontUtil)
     this = TrueTypeFontUtil()
     initTrueTypeFontUtil(this)
     this
@@ -70,7 +74,7 @@ function getCellSize(this::TrueTypeFontUtil, cellSize)
 end
 
 
-function getFontBitmap(this::TrueTypeFontUtil, filename, fontSize, cellSize, basicColor)
+function getFontBitmap(this::TrueTypeFontUtil, filename, fontSize, cellSize, basicColor::jOverloadType(:BasicColor))
         throw(jNewException("RuntimeException", ""))
 end
 
@@ -81,7 +85,7 @@ function saveFontAtlasAsFile(this::TrueTypeFontUtil)
 end
 
 
-function getFontBitmapGL(this::TrueTypeFontUtil, gl, filename, cellSize, basicColor)
+function getFontBitmapGL(this::TrueTypeFontUtil, gl::jOverloadType(:GL10), filename, cellSize, basicColor::jOverloadType(:BasicColor))
         throw(jNewException("RuntimeException", ""))
 end
 

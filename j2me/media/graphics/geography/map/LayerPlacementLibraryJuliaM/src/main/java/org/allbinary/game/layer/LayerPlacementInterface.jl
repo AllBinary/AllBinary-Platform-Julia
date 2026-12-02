@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.util.ABHashtable
 
 # Java interface LayerPlacementInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type LayerPlacementInterface <: JObject end

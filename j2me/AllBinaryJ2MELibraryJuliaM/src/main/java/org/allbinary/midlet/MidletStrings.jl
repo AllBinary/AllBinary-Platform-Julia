@@ -17,7 +17,7 @@
 
 mutable struct MidletStrings <: JObject
     COMMAND_ACTION::Any
-    MidletStrings() = new()
+    MidletStrings() = new(nothing)
 end
 
 const MidletStrings_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const MidletStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{MidletStrings})
     if !MidletStrings_instanceSet[]
         MidletStrings_instanceSet[] = true
-        MidletStrings_instanceValue[] = newMidletStrings()
+        MidletStrings_instanceValue[] = AllBinary.newMidletStrings()
     end
     MidletStrings_instanceValue[]
 end
@@ -35,7 +35,6 @@ function staticSet_instance(::Type{MidletStrings}, value)
 end
 
 function initFieldsMidletStrings(this::MidletStrings)
-    this.COMMAND_ACTION = nothing
     this.COMMAND_ACTION = "commandAction"
     nothing
 end

@@ -26,7 +26,7 @@ function initFieldsCenterViewPositionFactory(this::CenterViewPositionFactory)
 end
 
 function initCenterViewPositionFactory(this::CenterViewPositionFactory)
-    initCenterStaticViewPositionFactory(this)
+    jInitBase(:CenterStaticViewPositionFactory, this)
     initFieldsCenterViewPositionFactory(this)
 end
 

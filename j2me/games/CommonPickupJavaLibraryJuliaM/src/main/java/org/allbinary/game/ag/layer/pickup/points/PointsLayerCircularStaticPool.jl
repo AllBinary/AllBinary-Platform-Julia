@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.points
+# java-import org.allbinary.game.score.ScoreableInterface
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerCircularPool
+# java-import org.allbinary.layer.AllBinaryLayerFactoryInterface
 
 # extends AllBinaryLayerCircularPool: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PointsLayerCircularStaticPool <: JObject
@@ -26,21 +30,22 @@ function initFieldsPointsLayerCircularStaticPool(this::PointsLayerCircularStatic
 end
 
 
-function initPointsLayerCircularStaticPool(this::PointsLayerCircularStaticPool, allbinaryLayerFactoryInterface, total)
-        initAllBinaryLayerCircularPool(this)
+function initPointsLayerCircularStaticPool(this::PointsLayerCircularStaticPool, allbinaryLayerFactoryInterface::jOverloadType(:AllBinaryLayerFactoryInterface), total)
+        jInitBase(:AllBinaryLayerCircularPool, this)
         initFieldsPointsLayerCircularStaticPool(this)
-        AllBinary.initAllBinaryLayerCircularPool(this, allbinaryLayerFactoryInterface, total)
+        jSuperInvoke(AllBinary.initAllBinaryLayerCircularPool, AllBinaryLayerCircularPool, this, allbinaryLayerFactoryInterface, total)
         nothing
 end
 
-function newPointsLayerCircularStaticPool(allbinaryLayerFactoryInterface, total)
+function newPointsLayerCircularStaticPool(allbinaryLayerFactoryInterface::jOverloadType(:AllBinaryLayerFactoryInterface), total)
+    initializeJavaClass(PointsLayerCircularStaticPool)
     this = PointsLayerCircularStaticPool()
     initPointsLayerCircularStaticPool(this, allbinaryLayerFactoryInterface, total)
     this
 end
 
 
-function visit(this::PointsLayerCircularStaticPool, sourceLayerInterface)
+function visit(this::PointsLayerCircularStaticPool, sourceLayerInterface::jOverloadType(:AllBinaryLayer))
         local pointsLayer = (AllBinary.getNextInstance(this))
         local scoreableInterface = (sourceLayerInterface)
         AllBinary.visit(pointsLayer, scoreableInterface)

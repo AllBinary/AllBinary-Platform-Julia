@@ -14,15 +14,24 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
+# java-import org.allbinary.game.input.CompleteMotionGestureInputEventHandler
+# java-import org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent
+# java-import org.allbinary.game.input.motion.action.GameKeyFromMotionGestureEventListener
+# java-import org.allbinary.input.motion.gesture.MotionGestureToMotionGestureActionAssociation
+# java-import org.allbinary.input.motion.gesture.configuration.MotionGestureConfiguration
+# java-import org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-interfaces ResolveCompleteMotionGestureListener CompleteMotionGestureListenerInterface
 
 mutable struct ResolveCompleteMotionGestureListener <: JObject
     logUtil::Any
-    ResolveCompleteMotionGestureListener() = new()
+    ResolveCompleteMotionGestureListener() = new(nothing)
 end
 
 
 function initFieldsResolveCompleteMotionGestureListener(this::ResolveCompleteMotionGestureListener)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
@@ -32,24 +41,25 @@ function initResolveCompleteMotionGestureListener(this::ResolveCompleteMotionGes
         initFieldsResolveCompleteMotionGestureListener(this)
         local commonStrings = AllBinary.getInstance(CommonStrings)
         AllBinary.putF(this.logUtil, "MotionGesture to CompleteMotionGesture Reciever", this, commonStrings.CONSTRUCTOR)
-        AllBinary.addListener(AllBinary.getInstance(CompleteMotionGestureInputEventHandler), newGameKeyFromMotionGestureEventListener())
+        AllBinary.addListener(AllBinary.getInstance(CompleteMotionGestureInputEventHandler), AllBinary.newGameKeyFromMotionGestureEventListener())
         nothing
 end
 
 function newResolveCompleteMotionGestureListener()
+    initializeJavaClass(ResolveCompleteMotionGestureListener)
     this = ResolveCompleteMotionGestureListener()
     initResolveCompleteMotionGestureListener(this)
     this
 end
 
 
-function onMotionGestureCompleted(this::ResolveCompleteMotionGestureListener, list)
+function onMotionGestureCompleted(this::ResolveCompleteMotionGestureListener, list::jOverloadType(:BasicArrayList))
         local configuration = AllBinary.getInstance(MotionGestureConfigurationFactory)
         local commandActionsList = AllBinary.getAssociateCommandActionsList(configuration)
         local size::Int32 = AllBinary.size(commandActionsList)
         let
-            local index::Int32 = size - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = size - (1 % Int32)
+            while index >= (0 % Int32)
             try
             local association = (commandActionsList.objectArray[index + 1])
             if AllBinary.isMotionGestureArrayEquals(association, list) == true

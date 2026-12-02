@@ -14,29 +14,37 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
+# java-import org.allbinary.business.init.LicenseInitInfo
+# java-import org.allbinary.business.init.LicenseInitInfoUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringValidationUtil
+# java-import org.allbinary.logic.system.os.OperatingSystemFactory
+# java-import org.allbinary.string.CommonStrings
 
 # This is the information sent to the license server
 # extends ClientInformation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AbeClientInformation <: JObject
     logUtil::Any
-    AbeClientInformation() = new()
+    AbeClientInformation() = new(nothing)
 end
 
 
 function initFieldsAbeClientInformation(this::AbeClientInformation)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
 
 
 function initAbeClientInformation(this::AbeClientInformation, name, version, specialName, shortName)
-        initClientInformation(this, name, version, specialName, shortName)
+        jInitBase(:ClientInformation, this, name, version, specialName, shortName)
         initFieldsAbeClientInformation(this)
         nothing
 end
 
 function newAbeClientInformation(name, version, specialName, shortName)
+    initializeJavaClass(AbeClientInformation)
     this = AbeClientInformation()
     initAbeClientInformation(this, name, version, specialName, shortName)
     this
@@ -55,7 +63,7 @@ function init(this::AbeClientInformation)
                 AllBinary.setLicenseId(this, NONE)
             end
             local commonStrings = AllBinary.getInstance(CommonStrings)
-            AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Special Name: "), AllBinary.getSpecialName(this))), this, commonStrings.CONSTRUCTOR)
+            AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Special Name: "), AllBinary.getSpecialName(this))), this, commonStrings.CONSTRUCTOR)
         catch e
             local logUtil = AllBinary.getInstance(LogUtil)
             commonStrings = AllBinary.getInstance(CommonStrings)

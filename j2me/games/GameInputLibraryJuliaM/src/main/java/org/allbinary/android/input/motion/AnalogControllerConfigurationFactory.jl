@@ -14,13 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion
+# java-import org.allbinary.android.input.motion.event.AnalogControllerConfigurationEvent
+# java-import org.allbinary.android.input.motion.event.AnalogControllerConfigurationEventHandler
+# java-import org.allbinary.logic.math.ScaleFactorFactory
 
 mutable struct AnalogControllerConfigurationFactory <: JObject
     SCALE_FACTOR::Int32
     SCALE_VALUE::Int32
     available::Bool
     analogControllerConfigurationEvent::Any
-    AnalogControllerConfigurationFactory() = new()
+    AnalogControllerConfigurationFactory() = new(Int32(0), Int32(0), false, nothing)
 end
 
 const AnalogControllerConfigurationFactory_instanceValue = Ref{Any}(nothing)
@@ -28,7 +31,7 @@ const AnalogControllerConfigurationFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{AnalogControllerConfigurationFactory})
     if !AnalogControllerConfigurationFactory_instanceSet[]
         AnalogControllerConfigurationFactory_instanceSet[] = true
-        AnalogControllerConfigurationFactory_instanceValue[] = newAnalogControllerConfigurationFactory()
+        AnalogControllerConfigurationFactory_instanceValue[] = AllBinary.newAnalogControllerConfigurationFactory()
     end
     AnalogControllerConfigurationFactory_instanceValue[]
 end
@@ -38,14 +41,10 @@ function staticSet_instance(::Type{AnalogControllerConfigurationFactory}, value)
 end
 
 function initFieldsAnalogControllerConfigurationFactory(this::AnalogControllerConfigurationFactory)
-    this.SCALE_FACTOR = Int32(0)
-    this.SCALE_VALUE = Int32(0)
-    this.available = false
-    this.analogControllerConfigurationEvent = nothing
     this.SCALE_FACTOR = AllBinary.getInstance(ScaleFactorFactory).DEFAULT_SCALE_FACTOR
     this.SCALE_VALUE = AllBinary.getInstance(ScaleFactorFactory).DEFAULT_SCALE_VALUE
-    this.available = false
-    this.analogControllerConfigurationEvent = newAnalogControllerConfigurationEvent(this)
+    
+    this.analogControllerConfigurationEvent = AllBinary.newAnalogControllerConfigurationEvent(this)
     nothing
 end
 
@@ -62,6 +61,7 @@ function initAnalogControllerConfigurationFactory(this::AnalogControllerConfigur
 end
 
 function newAnalogControllerConfigurationFactory()
+    initializeJavaClass(AnalogControllerConfigurationFactory)
     this = AnalogControllerConfigurationFactory()
     initAnalogControllerConfigurationFactory(this)
     this

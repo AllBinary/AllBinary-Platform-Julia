@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import javax.microedition.media.Control
+# java-import org.allbinary.logic.string.StringUtil
 
 # extends BasicPlayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NoPlayer <: JObject
@@ -25,7 +27,7 @@ const NoPlayer_NO_PLAYERSet = Ref(false)
 function staticGet_NO_PLAYER(::Type{NoPlayer})
     if !NoPlayer_NO_PLAYERSet[]
         NoPlayer_NO_PLAYERSet[] = true
-        NoPlayer_NO_PLAYERValue[] = newNoPlayer()
+        NoPlayer_NO_PLAYERValue[] = AllBinary.newNoPlayer()
     end
     NoPlayer_NO_PLAYERValue[]
 end
@@ -40,13 +42,14 @@ end
 
 
 function initNoPlayer(this::NoPlayer)
-        initBasicPlayer(this)
+        jInitBase(:BasicPlayer, this)
         initFieldsNoPlayer(this)
         nothing
         nothing
 end
 
 function newNoPlayer()
+    initializeJavaClass(NoPlayer)
     this = NoPlayer()
     initNoPlayer(this)
     this
@@ -65,11 +68,11 @@ end
 
 
 function getControl(this::NoPlayer, controlType)
-        return newNullControl()
+        return AllBinary.newNullControl()
 end
 
 
 function getControls(this::NoPlayer)
-        return jNewArray(Any, Int32(0), nothing)
+        return jNewArray(Any, (0 % Int32), nothing)
 end
 

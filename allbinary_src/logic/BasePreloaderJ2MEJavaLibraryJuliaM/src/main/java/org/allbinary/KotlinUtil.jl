@@ -1,5 +1,6 @@
 # Generated Code Do Not Modify
 # package org.allbinary
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct KotlinUtil <: JObject
     KotlinUtil() = new()

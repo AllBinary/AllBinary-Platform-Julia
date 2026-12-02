@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.persistance
+# java-import javax.microedition.rms.RecordFilter
+# java-interfaces NullRecordFilter RecordFilter
 
 mutable struct NullRecordFilter <: JObject
     NullRecordFilter() = new()
@@ -24,7 +26,7 @@ const NullRecordFilter_NULL_RECORD_FILTERSet = Ref(false)
 function staticGet_NULL_RECORD_FILTER(::Type{NullRecordFilter})
     if !NullRecordFilter_NULL_RECORD_FILTERSet[]
         NullRecordFilter_NULL_RECORD_FILTERSet[] = true
-        NullRecordFilter_NULL_RECORD_FILTERValue[] = newNullRecordFilter()
+        NullRecordFilter_NULL_RECORD_FILTERValue[] = AllBinary.newNullRecordFilter()
     end
     NullRecordFilter_NULL_RECORD_FILTERValue[]
 end

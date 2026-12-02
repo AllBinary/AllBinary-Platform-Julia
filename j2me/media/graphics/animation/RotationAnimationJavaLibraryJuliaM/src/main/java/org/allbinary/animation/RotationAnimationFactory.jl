@@ -14,17 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.game.configuration.GameConfigurationCentral
+# java-import org.allbinary.math.AngleFactory
+# java-import org.allbinary.math.AngleInfo
+# java-import org.allbinary.media.ScaleProperties
+# java-interfaces RotationAnimationFactory AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface
 
 mutable struct RotationAnimationFactory <: JObject
     totalAngle::Int16
     angleIncrement::Int16
-    RotationAnimationFactory() = new()
+    RotationAnimationFactory() = new(Int16(0), Int16(0))
 end
 
 
 function initFieldsRotationAnimationFactory(this::RotationAnimationFactory)
-    this.totalAngle = Int16(0)
-    this.angleIncrement = Int16(0)
     
     
     nothing
@@ -33,7 +36,7 @@ end
 
 function createFactory(::Type{RotationAnimationFactory})
         local totalAngle::Int16 = AllBinary.getInstance(AngleFactory).TOTAL_ANGLE
-        return newRotationAnimationFactory(totalAngle, (((totalAngle ÷ AllBinary.getGameControlFidelity(AllBinary.getInstance(GameConfigurationCentral)))) % Int16))
+        return AllBinary.newRotationAnimationFactory(totalAngle, jNarrow(Int16, (jDivide(totalAngle, AllBinary.getGameControlFidelity(AllBinary.getInstance(GameConfigurationCentral))))))
 end
 
 
@@ -45,6 +48,7 @@ function initRotationAnimationFactory(this::RotationAnimationFactory, totalAngle
 end
 
 function newRotationAnimationFactory(totalAngle, angleIncrement)
+    initializeJavaClass(RotationAnimationFactory)
     this = RotationAnimationFactory()
     initRotationAnimationFactory(this, totalAngle, angleIncrement)
     this
@@ -56,12 +60,12 @@ function getInstance(this::RotationAnimationFactory, instanceId)
 end
 
 
-function getInstanceAnimation(this::RotationAnimationFactory, animationInterface)
+function getInstanceAnimation(this::RotationAnimationFactory, animationInterface::jOverloadType(:Animation))
         return AllBinary.createTotalAngle(NullRotationAnimation, AllBinary.getInstance(AngleInfo, this.angleIncrement), this.totalAngle, AllBinary.getInstance(AnimationBehavior))
 end
 
 
-function setInitialScale(this::RotationAnimationFactory, scaleProperties)
+function setInitialScale(this::RotationAnimationFactory, scaleProperties::jOverloadType(:ScaleProperties))
         nothing
         nothing
 end

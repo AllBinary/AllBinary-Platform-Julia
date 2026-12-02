@@ -25,7 +25,7 @@ const TouchButtonDownResource_instanceSet = Ref(false)
 function staticGet_instance(::Type{TouchButtonDownResource})
     if !TouchButtonDownResource_instanceSet[]
         TouchButtonDownResource_instanceSet[] = true
-        TouchButtonDownResource_instanceValue[] = newTouchButtonDownResource()
+        TouchButtonDownResource_instanceValue[] = AllBinary.newTouchButtonDownResource()
     end
     TouchButtonDownResource_instanceValue[]
 end
@@ -45,11 +45,12 @@ end
 
 
 function initTouchButtonDownResource(this::TouchButtonDownResource)
-        initTouchButtonResource(this, "/touch_button_down_arrow_64_by_64.png", "/touch_button_down_arrow_hint_64_by_64.png")
+        jInitBase(:TouchButtonResource, this, "/touch_button_down_arrow_64_by_64.png", "/touch_button_down_arrow_hint_64_by_64.png")
         nothing
 end
 
 function newTouchButtonDownResource()
+    initializeJavaClass(TouchButtonDownResource)
     this = TouchButtonDownResource()
     initTouchButtonDownResource(this)
     this

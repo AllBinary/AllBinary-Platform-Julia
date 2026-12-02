@@ -19,15 +19,12 @@ mutable struct GameTickTimeDelayHelper <: JObject
     timeDelta::Int64
     startTime::Int64
     lastStartTime::Int64
-    GameTickTimeDelayHelper() = new()
+    GameTickTimeDelayHelper() = new(Int64(0), Int64(0), Int64(0))
 end
 
 
 function initFieldsGameTickTimeDelayHelper(this::GameTickTimeDelayHelper)
-    this.timeDelta = Int64(0)
-    this.startTime = Int64(0)
-    this.lastStartTime = Int64(0)
-    this.timeDelta = Int64(0)
+    
     
     
     nothing
@@ -42,6 +39,7 @@ function initGameTickTimeDelayHelper(this::GameTickTimeDelayHelper, startTime)
 end
 
 function newGameTickTimeDelayHelper(startTime)
+    initializeJavaClass(GameTickTimeDelayHelper)
     this = GameTickTimeDelayHelper()
     initGameTickTimeDelayHelper(this, startTime)
     this

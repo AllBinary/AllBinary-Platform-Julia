@@ -14,11 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.string
+# java-import org.allbinary.TsUtil
 
 mutable struct StringValidationUtil <: JObject
     stringUtil::Any
     tsUtil::Any
-    StringValidationUtil() = new()
+    StringValidationUtil() = new(nothing, nothing)
 end
 
 const StringValidationUtil_instanceValue = Ref{Any}(nothing)
@@ -26,7 +27,7 @@ const StringValidationUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{StringValidationUtil})
     if !StringValidationUtil_instanceSet[]
         StringValidationUtil_instanceSet[] = true
-        StringValidationUtil_instanceValue[] = newStringValidationUtil()
+        StringValidationUtil_instanceValue[] = AllBinary.newStringValidationUtil()
     end
     StringValidationUtil_instanceValue[]
 end
@@ -36,8 +37,6 @@ function staticSet_instance(::Type{StringValidationUtil}, value)
 end
 
 function initFieldsStringValidationUtil(this::StringValidationUtil)
-    this.stringUtil = nothing
-    this.tsUtil = nothing
     this.stringUtil = AllBinary.getInstance(StringUtil)
     this.tsUtil = AllBinary.getInstance(TsUtil)
     nothing
@@ -56,6 +55,7 @@ function initStringValidationUtil(this::StringValidationUtil)
 end
 
 function newStringValidationUtil()
+    initializeJavaClass(StringValidationUtil)
     this = StringValidationUtil()
     initStringValidationUtil(this)
     this
@@ -63,7 +63,7 @@ end
 
 
 function containsSpaces(this::StringValidationUtil, value)
-        if jIndexOf(value, UInt16(' ')) >= Int32(0)
+        if jIndexOf(value, UInt16(' ')) >= (0 % Int32)
             return true
         end
         return false
@@ -71,9 +71,9 @@ end
 
 
 function isNumber(this::StringValidationUtil, value)
-        local numberOfDecimalPoints::Int32 = Int32(0)
+        local numberOfDecimalPoints::Int32 = (0 % Int32)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < jLength(value)
             try
             local digit::UInt16 = jCharAt(value, index)
@@ -82,7 +82,7 @@ function isNumber(this::StringValidationUtil, value)
             end
             if digit == UInt16('.')
                 numberOfDecimalPoints += Int32(1)
-                if numberOfDecimalPoints > Int32(1)
+                if numberOfDecimalPoints > (1 % Int32)
                     return false
                 end
             end
@@ -123,7 +123,7 @@ end
 
 
 function isValidNotRequired(this::StringValidationUtil, value, min, max)
-        if jLength(value) > Int32(0)
+        if jLength(value) > (0 % Int32)
             if jLength(value) < min || jLength(value) > max
                 return false
             end
@@ -133,8 +133,8 @@ end
 
 
 function isValidNotRequiredNumber(this::StringValidationUtil, value, min, max)
-        if jLength(value) > Int32(0)
-            if AllBinary.compareTo(this.tsUtil, value, this.stringUtil.NULL_STRING) == Int32(0) || jLength(value) < min || jLength(value) > max
+        if jLength(value) > (0 % Int32)
+            if AllBinary.compareTo(this.tsUtil, value, this.stringUtil.NULL_STRING) == (0 % Int32) || jLength(value) < min || jLength(value) > max
                 return false
             end
             if !AllBinary.isNumber(this, value)
@@ -146,7 +146,7 @@ end
 
 
 function isEmpty(this::StringValidationUtil, string)
-        if AllBinary.compareTo(this.tsUtil, string, this.stringUtil.NULL_STRING) != Int32(0) && AllBinary.compareTo(this.tsUtil, string, this.stringUtil.EMPTY_STRING) != Int32(0)
+        if AllBinary.compareTo(this.tsUtil, string, this.stringUtil.NULL_STRING) != (0 % Int32) && AllBinary.compareTo(this.tsUtil, string, this.stringUtil.EMPTY_STRING) != (0 % Int32)
             return false
         else
             return true

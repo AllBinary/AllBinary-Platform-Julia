@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import org.allbinary.logic.io.file.AbFile
 
 mutable struct DataOutputStreamFactory <: JObject
     DataOutputStreamFactory() = new()
@@ -24,7 +25,7 @@ const DataOutputStreamFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{DataOutputStreamFactory})
     if !DataOutputStreamFactory_instanceSet[]
         DataOutputStreamFactory_instanceSet[] = true
-        DataOutputStreamFactory_instanceValue[] = newDataOutputStreamFactory()
+        DataOutputStreamFactory_instanceValue[] = AllBinary.newDataOutputStreamFactory()
     end
     DataOutputStreamFactory_instanceValue[]
 end
@@ -53,9 +54,9 @@ function getInstance(::Type{DataOutputStreamFactory})
 end
 
 
-function getInstanceForAbFile(this::DataOutputStreamFactory, file)
+function getInstanceForAbFile(this::DataOutputStreamFactory, file::jOverloadType(:AbFile))
         local idFileOutputStream = AllBinary.createFromAbFile(AbFileOutputStream, file)
-        local idOutData = newAbDataOutputStream(idFileOutputStream)
+        local idOutData = AllBinary.newAbDataOutputStream(idFileOutputStream)
         return idOutData
 end
 
@@ -63,7 +64,7 @@ end
 function getInstance(this::DataOutputStreamFactory, filePath, fileName)
         local fileStreamFactory = AllBinary.getInstance(FileStreamFactory)
         local fileOutputStream = AllBinary.getFileOutputStreamInstance(fileStreamFactory, filePath, fileName)
-        local idOutData = newAbDataOutputStream(fileOutputStream)
+        local idOutData = AllBinary.newAbDataOutputStream(fileOutputStream)
         return idOutData
 end
 

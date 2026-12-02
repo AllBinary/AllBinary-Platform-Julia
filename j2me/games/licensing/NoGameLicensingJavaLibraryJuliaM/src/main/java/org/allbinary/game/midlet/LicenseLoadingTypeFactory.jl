@@ -20,7 +20,7 @@ mutable struct LicenseLoadingTypeFactory <: JObject
     GAME_START::Any
     LOGIN::Any
     OTHER::Any
-    LicenseLoadingTypeFactory() = new()
+    LicenseLoadingTypeFactory() = new(nothing, nothing, nothing, nothing)
 end
 
 const LicenseLoadingTypeFactory_instanceValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const LicenseLoadingTypeFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{LicenseLoadingTypeFactory})
     if !LicenseLoadingTypeFactory_instanceSet[]
         LicenseLoadingTypeFactory_instanceSet[] = true
-        LicenseLoadingTypeFactory_instanceValue[] = newLicenseLoadingTypeFactory()
+        LicenseLoadingTypeFactory_instanceValue[] = AllBinary.newLicenseLoadingTypeFactory()
     end
     LicenseLoadingTypeFactory_instanceValue[]
 end
@@ -38,14 +38,10 @@ function staticSet_instance(::Type{LicenseLoadingTypeFactory}, value)
 end
 
 function initFieldsLicenseLoadingTypeFactory(this::LicenseLoadingTypeFactory)
-    this.INITIAL_LOADING = nothing
-    this.GAME_START = nothing
-    this.LOGIN = nothing
-    this.OTHER = nothing
-    this.INITIAL_LOADING = newLicenseLoadingType("Initial Loading")
-    this.GAME_START = newLicenseLoadingType("Game Start")
-    this.LOGIN = newLicenseLoadingType("Login")
-    this.OTHER = newLicenseLoadingType("Other/Usually The First Non Demo Level")
+    this.INITIAL_LOADING = AllBinary.newLicenseLoadingType("Initial Loading")
+    this.GAME_START = AllBinary.newLicenseLoadingType("Game Start")
+    this.LOGIN = AllBinary.newLicenseLoadingType("Login")
+    this.OTHER = AllBinary.newLicenseLoadingType("Other/Usually The First Non Demo Level")
     nothing
 end
 

@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.logic.communication.log.LogUtil
 
 mutable struct FormUtil <: JObject
     FormUtil() = new()
@@ -24,7 +28,7 @@ const FormUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{FormUtil})
     if !FormUtil_instanceSet[]
         FormUtil_instanceSet[] = true
-        FormUtil_instanceValue[] = newFormUtil()
+        FormUtil_instanceValue[] = AllBinary.newFormUtil()
     end
     FormUtil_instanceValue[]
 end
@@ -56,7 +60,7 @@ end
 function createFormRectangle(this::FormUtil)
         local displayInfo = AllBinary.getInstance(DisplayInfoSingleton)
         local pointFactory = AllBinary.getInstance(PointFactory)
-        local rectangle = newRectangle(AllBinary.createXY(pointFactory, Int32(30), Int32(10)), AllBinary.getLastWidth(displayInfo) - Int32(30), AllBinary.getLastHeight(displayInfo) - Int32(35))
+        local rectangle = AllBinary.newRectangle(AllBinary.createXY(pointFactory, (30 % Int32), (10 % Int32)), AllBinary.getLastWidth(displayInfo) - (30 % Int32), AllBinary.getLastHeight(displayInfo) - (35 % Int32))
         return rectangle
 end
 

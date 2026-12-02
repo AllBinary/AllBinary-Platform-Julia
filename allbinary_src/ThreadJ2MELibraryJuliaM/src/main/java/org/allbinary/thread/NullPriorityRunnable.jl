@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+# java-interfaces NullPriorityRunnable PriorityRunnable
 
 mutable struct NullPriorityRunnable <: JObject
     NullPriorityRunnable() = new()
@@ -36,7 +37,7 @@ end
 
 
 function getPriority(this::NullPriorityRunnable)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 

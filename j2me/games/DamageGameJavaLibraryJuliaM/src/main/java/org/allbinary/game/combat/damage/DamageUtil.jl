@@ -14,11 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.damage
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
+# java-import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
 
 mutable struct DamageUtil <: JObject
     logUtil::Any
     COLLIDE::Any
-    DamageUtil() = new()
+    DamageUtil() = new(nothing, nothing)
 end
 
 const DamageUtil_instanceValue = Ref{Any}(nothing)
@@ -26,7 +30,7 @@ const DamageUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{DamageUtil})
     if !DamageUtil_instanceSet[]
         DamageUtil_instanceSet[] = true
-        DamageUtil_instanceValue[] = newDamageUtil()
+        DamageUtil_instanceValue[] = AllBinary.newDamageUtil()
     end
     DamageUtil_instanceValue[]
 end
@@ -36,8 +40,6 @@ function staticSet_instance(::Type{DamageUtil}, value)
 end
 
 function initFieldsDamageUtil(this::DamageUtil)
-    this.logUtil = nothing
-    this.COLLIDE = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.COLLIDE = "collide"
     nothing
@@ -56,23 +58,24 @@ function initDamageUtil(this::DamageUtil)
 end
 
 function newDamageUtil()
+    initializeJavaClass(DamageUtil)
     this = DamageUtil()
     initDamageUtil(this)
     this
 end
 
 
-function process(this::DamageUtil, damageableInterface, damageableInterface2)
-        AllBinary.damage(damageableInterface, AllBinary.getDamage(damageableInterface2, Int32(0)), Int32(0))
+function process(this::DamageUtil, damageableInterface::jOverloadType(:DamageableInterface), damageableInterface2::jOverloadType(:DamageableInterface))
+        AllBinary.damage(damageableInterface, AllBinary.getDamage(damageableInterface2, (0 % Int32)), (0 % Int32))
         nothing
 end
 
 
-function debugDamage(this::DamageUtil, collidableInterfaceCompositeInterface1, collidableInterfaceCompositeInterface)
+function debugDamage(this::DamageUtil, collidableInterfaceCompositeInterface1::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableCompositeLayer))
         local collidableDestroyableDamageableLayer = (collidableInterfaceCompositeInterface)
-        local damage::Int32 = AllBinary.getDamage(collidableDestroyableDamageableLayer, Int32(0))
-        if damage > Int32(20000)
-            local stringBuffer = newStringMaker()
+        local damage::Int32 = AllBinary.getDamage(collidableDestroyableDamageableLayer, (0 % Int32))
+        if damage > (20000 % Int32)
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, "Collision ")
             AllBinary.append(stringBuffer, AllBinary.toString(collidableInterfaceCompositeInterface1))
             AllBinary.append(stringBuffer, " with: ")

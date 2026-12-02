@@ -14,6 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.part
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.graphics.font.MyFontProcessor
+# java-import org.allbinary.graphics.font.UpdateMyFontInterface
+# java-import org.allbinary.graphics.font.UpdateMyFontProcessor
+# java-import org.allbinary.graphics.paint.PaintableInterface
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-interfaces CountedLayersHudPaintable PaintableInterface UpdateMyFontInterface
 
 mutable struct CountedLayersHudPaintable <: JObject
     displayInfoSingleton::Any
@@ -24,7 +34,7 @@ mutable struct CountedLayersHudPaintable <: JObject
     dropSize::Int32
     myFontProcessor::Any
     height::Int32
-    CountedLayersHudPaintable() = new()
+    CountedLayersHudPaintable() = new(nothing, nothing, Int32(0), Int32(0), Int32(0), Int32(0), nothing, Int32(0))
 end
 
 const CountedLayersHudPaintable_XXStringWidthValue = Ref{Any}(nothing)
@@ -32,7 +42,7 @@ const CountedLayersHudPaintable_XXStringWidthSet = Ref(false)
 function staticGet_XXStringWidth(::Type{CountedLayersHudPaintable})
     if !CountedLayersHudPaintable_XXStringWidthSet[]
         CountedLayersHudPaintable_XXStringWidthSet[] = true
-        CountedLayersHudPaintable_XXStringWidthValue[] = Int32(0)
+        CountedLayersHudPaintable_XXStringWidthValue[] = (0 % Int32)
     end
     CountedLayersHudPaintable_XXStringWidthValue[]
 end
@@ -42,22 +52,14 @@ function staticSet_XXStringWidth(::Type{CountedLayersHudPaintable}, value)
 end
 
 function initFieldsCountedLayersHudPaintable(this::CountedLayersHudPaintable)
-    this.displayInfoSingleton = nothing
-    this.partInterfaceArray = nothing
-    this.countedTotalStringColor = Int32(0)
-    this.countedPartsBorder = Int32(0)
-    this.startIndex = Int32(0)
-    this.dropSize = Int32(0)
-    this.myFontProcessor = nothing
-    this.height = Int32(0)
     this.displayInfoSingleton = AllBinary.getInstance(DisplayInfoSingleton)
     
     
     
     
     
-    this.myFontProcessor = newUpdateMyFontProcessor(this)
-    this.height = Int32(0)
+    this.myFontProcessor = AllBinary.newUpdateMyFontProcessor(this)
+    
     nothing
 end
 
@@ -73,19 +75,20 @@ function initCountedLayersHudPaintable(this::CountedLayersHudPaintable, partInte
 end
 
 function newCountedLayersHudPaintable(partInterfaceArray, dropSize, startIndex, countedTotalStringColor, countedPartsBorder)
+    initializeJavaClass(CountedLayersHudPaintable)
     this = CountedLayersHudPaintable()
     initCountedLayersHudPaintable(this, partInterfaceArray, dropSize, startIndex, countedTotalStringColor, countedPartsBorder)
     this
 end
 
 
-function updateMeasurement(this::CountedLayersHudPaintable, graphics)
+function updateMeasurement(this::CountedLayersHudPaintable, graphics::jOverloadType(:Graphics))
         local font = AllBinary.getFont(graphics)
         this.height = AllBinary.getHeight(font)
         if this.dropSize > AllBinary.getHeight(font)
             this.height = this.dropSize
         end
-        if staticGet_XXStringWidth(CountedLayersHudPaintable) == Int32(0)
+        if staticGet_XXStringWidth(CountedLayersHudPaintable) == (0 % Int32)
             local XXString = "XX"
             staticSet_XXStringWidth(CountedLayersHudPaintable, AllBinary.stringWidth(font, XXString))
         end
@@ -94,12 +97,12 @@ function updateMeasurement(this::CountedLayersHudPaintable, graphics)
 end
 
 
-function paint(this::CountedLayersHudPaintable, graphics)
+function paint(this::CountedLayersHudPaintable, graphics::jOverloadType(:Graphics))
         AllBinary.process(this.myFontProcessor, graphics)
         local lastWidth::Int32 = AllBinary.getLastWidth(this.displayInfoSingleton)
         local widthEdge::Int32 = lastWidth - this.dropSize
         local size::Int32 = jArrayLength(this.partInterfaceArray)
-        local count::Int32 = Int32(0)
+        local count::Int32 = (0 % Int32)
         local y::Int32 = Int32(0)
         local countedLayerInterfaceFactory = nothing
         local pickedUpLayerInterfaceFactoryInterface = nothing
@@ -110,16 +113,16 @@ function paint(this::CountedLayersHudPaintable, graphics)
             while index < size
             try
             countedLayerInterfaceFactory = (this.partInterfaceArray[index + 1])
-            if AllBinary.getTotal(countedLayerInterfaceFactory) > Int32(0)
+            if AllBinary.getTotal(countedLayerInterfaceFactory) > (0 % Int32)
                 pickedUpLayerInterfaceFactoryInterface = AllBinary.getCountedPickedUpLayerInterfaceFactory(countedLayerInterfaceFactory)
                 layerInterface = AllBinary.getIconLayer(pickedUpLayerInterfaceFactoryInterface)
-                y = Int32(40) + (count * this.height)
+                y = (40 % Int32) + (count * this.height)
                 AllBinary.setPosition(layerInterface, widthEdge, y, AllBinary.getZP(layerInterface))
                 AllBinary.paint(layerInterface, graphics)
                 AllBinary.setColor(graphics, this.countedTotalStringColor)
                 AllBinary.paint(countedLayerInterfaceFactory, graphics)
                 charArray = AllBinary.getTotalString(countedLayerInterfaceFactory)
-                AllBinary.drawChars(graphics, charArray, Int32(0), jArrayLength(charArray), widthEdge - AllBinary.getXOffset(countedLayerInterfaceFactory), y, Int32(0))
+                AllBinary.drawChars(graphics, charArray, (0 % Int32), jArrayLength(charArray), widthEdge - AllBinary.getXOffset(countedLayerInterfaceFactory), y, (0 % Int32))
                 count += Int32(1)
             end
             finally
@@ -127,15 +130,15 @@ function paint(this::CountedLayersHudPaintable, graphics)
             end
             end
         end
-        if count > Int32(0)
+        if count > (0 % Int32)
             AllBinary.setColor(graphics, this.countedPartsBorder)
-            AllBinary.drawRect(graphics, lastWidth - (staticGet_XXStringWidth(CountedLayersHudPaintable) + this.dropSize), Int32(40), staticGet_XXStringWidth(CountedLayersHudPaintable) + this.dropSize, (count * this.height) + Int32(3))
+            AllBinary.drawRect(graphics, lastWidth - (staticGet_XXStringWidth(CountedLayersHudPaintable) + this.dropSize), (40 % Int32), staticGet_XXStringWidth(CountedLayersHudPaintable) + this.dropSize, (count * this.height) + (3 % Int32))
         end
         nothing
 end
 
 
-function paintThreed(this::CountedLayersHudPaintable, graphics)
+function paintThreed(this::CountedLayersHudPaintable, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

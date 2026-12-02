@@ -18,13 +18,11 @@
 mutable struct ResourceLoadingLevel <: JObject
     name::Any
     level::Int32
-    ResourceLoadingLevel() = new()
+    ResourceLoadingLevel() = new(nothing, Int32(0))
 end
 
 
 function initFieldsResourceLoadingLevel(this::ResourceLoadingLevel)
-    this.name = nothing
-    this.level = Int32(0)
     
     
     nothing
@@ -39,6 +37,7 @@ function initResourceLoadingLevel(this::ResourceLoadingLevel, name, level)
 end
 
 function newResourceLoadingLevel(name, level)
+    initializeJavaClass(ResourceLoadingLevel)
     this = ResourceLoadingLevel()
     initResourceLoadingLevel(this, name, level)
     this

@@ -14,38 +14,39 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.mapping
+# java-import org.allbinary.game.input.GameKey
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct GameInputMapping <: JObject
     name::Any
     gameKey::Any
-    GameInputMapping() = new()
+    GameInputMapping() = new(nothing, nothing)
 end
 
 
 function initFieldsGameInputMapping(this::GameInputMapping)
-    this.name = nothing
-    this.gameKey = nothing
     this.name = AllBinary.getInstance(StringUtil).EMPTY_STRING
     this.gameKey = staticGet_NULL_GAME_KEY(GameKey)
     nothing
 end
 
 
-function initGameInputMapping(this::GameInputMapping, name, gameKey)
+function initGameInputMapping(this::GameInputMapping, name, gameKey::jOverloadType(:GameKey))
         initFieldsGameInputMapping(this)
         AllBinary.setName(this, name)
         AllBinary.setGameKey(this, gameKey)
         nothing
 end
 
-function newGameInputMapping(name, gameKey)
+function newGameInputMapping(name, gameKey::jOverloadType(:GameKey))
+    initializeJavaClass(GameInputMapping)
     this = GameInputMapping()
     initGameInputMapping(this, name, gameKey)
     this
 end
 
 
-function setGameKey(this::GameInputMapping, gameKey)
+function setGameKey(this::GameInputMapping, gameKey::jOverloadType(:GameKey))
         this.gameKey = gameKey
         nothing
 end

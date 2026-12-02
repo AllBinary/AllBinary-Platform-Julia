@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.ai.ArtificialIntelligenceInterface
+# java-import org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces SpinnerAIFactory ArtificialIntelligenceInterfaceFactoryInterface
 
 mutable struct SpinnerAIFactory <: JObject
     SpinnerAIFactory() = new()
@@ -35,8 +42,8 @@ function newSpinnerAIFactory()
 end
 
 
-function getInstance(this::SpinnerAIFactory, hashtable, ownerLayerInterface, gameInput)
+function getInstance(this::SpinnerAIFactory, hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
         local direction = Int32[staticGet_LEFT(Canvas)]
-        return newSpinnerAI(direction, ownerLayerInterface, gameInput)
+        return AllBinary.newSpinnerAI(direction, ownerLayerInterface, gameInput)
 end
 

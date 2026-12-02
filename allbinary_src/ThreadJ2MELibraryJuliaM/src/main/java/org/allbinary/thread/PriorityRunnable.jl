@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+# java-interfaces PriorityRunnable Runnable
 
 # Java interface PriorityRunnable: Julia dispatches on the class so an interface is an abstract type
 abstract type PriorityRunnable <: JObject end

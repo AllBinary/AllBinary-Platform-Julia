@@ -14,30 +14,37 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
+# java-import org.allbinary.math.AngleInfo
+# java-import org.allbinary.util.CircularIndexUtil
+# java-interfaces VectorBaseRotationAnimation VectorAnimationInterface
 
 # extends RotationAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct VectorBaseRotationAnimation <: JObject
     currentPoints::Any
-    VectorBaseRotationAnimation() = new()
+    VectorBaseRotationAnimation() = new(nothing)
 end
 
 
 function initFieldsVectorBaseRotationAnimation(this::VectorBaseRotationAnimation)
-    this.currentPoints = nothing
     this.currentPoints = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY_ARRAY_ARRAY
     nothing
 end
 
 
-function initVectorBaseRotationAnimation(this::VectorBaseRotationAnimation, angleInfo, currentPoints, basicColor, animationBehavior)
-        initRotationAnimation(this, angleInfo, AllBinary.createInstance(CircularIndexUtil, Int32(360) ÷ AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(angleInfo))), animationBehavior)
+function initVectorBaseRotationAnimation(this::VectorBaseRotationAnimation, angleInfo::jOverloadType(:AngleInfo), currentPoints, basicColor::jOverloadType(:BasicColor), animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:RotationAnimation, this, angleInfo, AllBinary.createInstance(CircularIndexUtil, jDivide((360 % Int32), AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(angleInfo)))), animationBehavior)
         initFieldsVectorBaseRotationAnimation(this)
         AllBinary.setPoints(this, currentPoints)
         AllBinary.setBasicColorP(this, basicColor)
         nothing
 end
 
-function newVectorBaseRotationAnimation(angleInfo, currentPoints, basicColor, animationBehavior)
+function newVectorBaseRotationAnimation(angleInfo::jOverloadType(:AngleInfo), currentPoints, basicColor::jOverloadType(:BasicColor), animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(VectorBaseRotationAnimation)
     this = VectorBaseRotationAnimation()
     initVectorBaseRotationAnimation(this, angleInfo, currentPoints, basicColor, animationBehavior)
     this
@@ -88,23 +95,23 @@ function getSequence(this::VectorBaseRotationAnimation)
 end
 
 
-function paintXY(this::VectorBaseRotationAnimation, graphics, x, y)
+function paintXY(this::VectorBaseRotationAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.setBasicColorP(this.basicSetColorUtil, graphics, this.basicColor)
         try
-            local nextPointX::Int32 = Int32(0)
-            local nextPointY::Int32 = Int32(0)
+            local nextPointX::Int32 = (0 % Int32)
+            local nextPointY::Int32 = (0 % Int32)
             local nextPoint = nothing
             local point = nothing
             local currentPointsFrame = this.currentPoints[AllBinary.getIndex(this.circularIndexUtil) + 1]
             local size::Int32 = jArrayLength(currentPointsFrame)
-            local index::Int32 = size - Int32(2)
-            while (index -= Int32(1)) >= Int32(0)
+            local index::Int32 = size - (2 % Int32)
+            while (index -= Int32(1)) >= (0 % Int32)
                 nextPoint = currentPointsFrame[index + 1]
-                point = currentPointsFrame[index + Int32(1) + 1]
-                nextPointX = nextPoint[Int32(0) + 1]
-                nextPointY = nextPoint[Int32(1) + 1]
-                if nextPointX != Int32(1000)
-                    AllBinary.drawLine(graphics, point[Int32(0) + 1] + x, point[Int32(1) + 1] + y, nextPointX + x, nextPointY + y)
+                point = currentPointsFrame[index + (1 % Int32) + 1]
+                nextPointX = nextPoint[(0 % Int32) + 1]
+                nextPointY = nextPoint[(1 % Int32) + 1]
+                if nextPointX != (1000 % Int32)
+                    AllBinary.drawLine(graphics, point[(0 % Int32) + 1] + x, point[(1 % Int32) + 1] + y, nextPointX + x, nextPointY + y)
                 else
                     index -= Int32(1)
                 end
@@ -129,12 +136,12 @@ end
 
 
 function getBasicColorP(this::VectorBaseRotationAnimation)
-        return AllBinary.getBasicColorP(this)
+        return jSuperInvoke(AllBinary.getBasicColorP, RotationAnimation, this)
 end
 
 
-function setBasicColorP(this::VectorBaseRotationAnimation, basicColor)
-        AllBinary.setBasicColorP(this, basicColor)
+function setBasicColorP(this::VectorBaseRotationAnimation, basicColor::jOverloadType(:BasicColor))
+        jSuperInvoke(AllBinary.setBasicColorP, RotationAnimation, this, basicColor)
         nothing
 end
 

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonLabels
 
 mutable struct ScaleProperties <: JObject
     scaleX::Float32
@@ -21,7 +23,7 @@ mutable struct ScaleProperties <: JObject
     scaleWidth::Int32
     scaleHeight::Int32
     shouldScale::Bool
-    ScaleProperties() = new()
+    ScaleProperties() = new(0.0f0, 0.0f0, Int32(0), Int32(0), false)
 end
 
 const ScaleProperties_instanceValue = Ref{Any}(nothing)
@@ -29,7 +31,7 @@ const ScaleProperties_instanceSet = Ref(false)
 function staticGet_instance(::Type{ScaleProperties})
     if !ScaleProperties_instanceSet[]
         ScaleProperties_instanceSet[] = true
-        ScaleProperties_instanceValue[] = newScaleProperties()
+        ScaleProperties_instanceValue[] = AllBinary.newScaleProperties()
     end
     ScaleProperties_instanceValue[]
 end
@@ -39,16 +41,11 @@ function staticSet_instance(::Type{ScaleProperties}, value)
 end
 
 function initFieldsScaleProperties(this::ScaleProperties)
-    this.scaleX = 0.0f0
-    this.scaleY = 0.0f0
-    this.scaleWidth = Int32(0)
-    this.scaleHeight = Int32(0)
-    this.shouldScale = false
-    this.scaleX = 0.0f0
-    this.scaleY = 0.0f0
-    this.scaleWidth = Int32(0)
-    this.scaleHeight = Int32(0)
-    this.shouldScale = false
+    
+    
+    
+    
+    
     nothing
 end
 
@@ -64,6 +61,6 @@ end
 
 
 function toString(this::ScaleProperties)
-        return AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendfloat(AllBinary.append(AllBinary.appendfloat(AllBinary.append(AllBinary.appendboolean(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonLabels).COLON_SEP), this.shouldScale), "scaleX: "), this.scaleX), "scaleY: "), this.scaleY), "scaleWidth: "), this.scaleWidth), "scaleHeight: "), this.scaleHeight))
+        return AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendfloat(AllBinary.append(AllBinary.appendfloat(AllBinary.append(AllBinary.appendboolean(AllBinary.append(AllBinary.newStringMaker(), AllBinary.getInstance(CommonLabels).COLON_SEP), this.shouldScale), "scaleX: "), this.scaleX), "scaleY: "), this.scaleY), "scaleWidth: "), this.scaleWidth), "scaleHeight: "), this.scaleHeight))
 end
 

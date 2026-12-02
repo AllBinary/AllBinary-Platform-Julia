@@ -1,5 +1,6 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.analog
+# java-import org.allbinary.graphics.CustomGPoint
 
 mutable struct AnalogLocationInput <: JObject
     playerId::Int32
@@ -7,7 +8,7 @@ mutable struct AnalogLocationInput <: JObject
     rz::Int32
     rightTrigger::Int32
     leftTrigger::Int32
-    AnalogLocationInput() = new()
+    AnalogLocationInput() = new(Int32(0), nothing, Int32(0), Int32(0), Int32(0))
 end
 
 const AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTValue = Ref{Any}(nothing)
@@ -15,7 +16,7 @@ const AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTSet = Ref(false)
 function staticGet_NULL_ANALOG_LOCATION_INPUT(::Type{AnalogLocationInput})
     if !AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTSet[]
         AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTSet[] = true
-        AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTValue[] = newAnalogLocationInput(-Int32(1))
+        AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTValue[] = AllBinary.newAnalogLocationInput(-(1 % Int32))
     end
     AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTValue[]
 end
@@ -25,16 +26,11 @@ function staticSet_NULL_ANALOG_LOCATION_INPUT(::Type{AnalogLocationInput}, value
 end
 
 function initFieldsAnalogLocationInput(this::AnalogLocationInput)
-    this.playerId = Int32(0)
-    this.customGPoint = nothing
-    this.rz = Int32(0)
-    this.rightTrigger = Int32(0)
-    this.leftTrigger = Int32(0)
     
     
-    this.rz = Int32(0)
-    this.rightTrigger = Int32(0)
-    this.leftTrigger = Int32(0)
+    
+    
+    
     nothing
 end
 
@@ -42,11 +38,12 @@ end
 function initAnalogLocationInput(this::AnalogLocationInput, playerId)
         initFieldsAnalogLocationInput(this)
         this.playerId = playerId
-        this.customGPoint = newCustomGPoint(Int32(0), Int32(0), Int32(0))
+        this.customGPoint = AllBinary.newCustomGPoint((0 % Int32), (0 % Int32), (0 % Int32))
         nothing
 end
 
 function newAnalogLocationInput(playerId)
+    initializeJavaClass(AnalogLocationInput)
     this = AnalogLocationInput()
     initAnalogLocationInput(this, playerId)
     this

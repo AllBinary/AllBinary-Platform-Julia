@@ -14,10 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
+# java-import org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct FeatureResourceInitializationUtil <: JObject
     logUtil::Any
-    FeatureResourceInitializationUtil() = new()
+    FeatureResourceInitializationUtil() = new(nothing)
 end
 
 const FeatureResourceInitializationUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +28,7 @@ const FeatureResourceInitializationUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{FeatureResourceInitializationUtil})
     if !FeatureResourceInitializationUtil_instanceSet[]
         FeatureResourceInitializationUtil_instanceSet[] = true
-        FeatureResourceInitializationUtil_instanceValue[] = newFeatureResourceInitializationUtil()
+        FeatureResourceInitializationUtil_instanceValue[] = AllBinary.newFeatureResourceInitializationUtil()
     end
     FeatureResourceInitializationUtil_instanceValue[]
 end
@@ -35,7 +38,6 @@ function staticSet_instance(::Type{FeatureResourceInitializationUtil}, value)
 end
 
 function initFieldsFeatureResourceInitializationUtil(this::FeatureResourceInitializationUtil)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end

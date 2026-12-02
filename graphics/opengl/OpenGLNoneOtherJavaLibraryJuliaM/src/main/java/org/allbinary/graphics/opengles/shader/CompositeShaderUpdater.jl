@@ -14,11 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
+# java-import javax.microedition.khronos.egl.EGLConfig
+# java-import javax.microedition.khronos.opengles.GL10
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonSeps
 
 # extends ShaderUpdater: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CompositeShaderUpdater <: JObject
     commonSeps::Any
-    CompositeShaderUpdater() = new()
+    CompositeShaderUpdater() = new(nothing)
 end
 
 const CompositeShaderUpdater_instanceCValue = Ref{Any}(nothing)
@@ -26,7 +31,7 @@ const CompositeShaderUpdater_instanceCSet = Ref(false)
 function staticGet_instanceC(::Type{CompositeShaderUpdater})
     if !CompositeShaderUpdater_instanceCSet[]
         CompositeShaderUpdater_instanceCSet[] = true
-        CompositeShaderUpdater_instanceCValue[] = newCompositeShaderUpdater(AllBinary.getArrayInstance(AllBinary.getInstance(StringUtil)), AllBinary.getArrayInstance(AllBinary.getInstance(StringUtil)), AllBinary.getArrayInstance(AllBinary.getInstance(StringUtil)), AllBinary.getInstance(NullUtil).NULL_INT_ARRAY)
+        CompositeShaderUpdater_instanceCValue[] = AllBinary.newCompositeShaderUpdater(AllBinary.getArrayInstance(AllBinary.getInstance(StringUtil)), AllBinary.getArrayInstance(AllBinary.getInstance(StringUtil)), AllBinary.getArrayInstance(AllBinary.getInstance(StringUtil)), AllBinary.getInstance(NullUtil).NULL_INT_ARRAY)
     end
     CompositeShaderUpdater_instanceCValue[]
 end
@@ -36,7 +41,6 @@ function staticSet_instanceC(::Type{CompositeShaderUpdater}, value)
 end
 
 function initFieldsCompositeShaderUpdater(this::CompositeShaderUpdater)
-    this.commonSeps = nothing
     this.commonSeps = AllBinary.getInstance(CommonSeps)
     nothing
 end
@@ -48,26 +52,27 @@ end
 
 
 function initCompositeShaderUpdater(this::CompositeShaderUpdater, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
-        initShaderUpdater(this)
+        jInitBase(:ShaderUpdater, this)
         initFieldsCompositeShaderUpdater(this)
         nothing
         nothing
 end
 
 function newCompositeShaderUpdater(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
+    initializeJavaClass(CompositeShaderUpdater)
     this = CompositeShaderUpdater()
     initCompositeShaderUpdater(this, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
     this
 end
 
 
-function onSurfaceCreated(this::CompositeShaderUpdater, gl, eglConfig, programHandle)
+function onSurfaceCreated(this::CompositeShaderUpdater, gl::jOverloadType(:GL10), eglConfig::jOverloadType(:EGLConfig), programHandle)
         nothing
         nothing
 end
 
 
-function onSurfaceDestroyed(this::CompositeShaderUpdater, gl)
+function onSurfaceDestroyed(this::CompositeShaderUpdater, gl::jOverloadType(:GL10))
         nothing
         nothing
 end

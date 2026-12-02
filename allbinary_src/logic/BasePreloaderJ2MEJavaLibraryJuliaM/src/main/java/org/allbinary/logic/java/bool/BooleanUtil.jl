@@ -14,10 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.bool
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringValidationUtil
 
 mutable struct BooleanUtil <: JObject
     tsUtil::Any
-    BooleanUtil() = new()
+    BooleanUtil() = new(nothing)
 end
 
 const BooleanUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +28,7 @@ const BooleanUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{BooleanUtil})
     if !BooleanUtil_instanceSet[]
         BooleanUtil_instanceSet[] = true
-        BooleanUtil_instanceValue[] = newBooleanUtil()
+        BooleanUtil_instanceValue[] = AllBinary.newBooleanUtil()
     end
     BooleanUtil_instanceValue[]
 end
@@ -35,7 +38,6 @@ function staticSet_instance(::Type{BooleanUtil}, value)
 end
 
 function initFieldsBooleanUtil(this::BooleanUtil)
-    this.tsUtil = nothing
     this.tsUtil = AllBinary.getInstance(TsUtil)
     nothing
 end
@@ -53,6 +55,7 @@ function initBooleanUtil(this::BooleanUtil)
 end
 
 function newBooleanUtil()
+    initializeJavaClass(BooleanUtil)
     this = BooleanUtil()
     initBooleanUtil(this)
     this
@@ -66,9 +69,9 @@ function getFromString(this::BooleanUtil, booleanString)
             return false
         end
         local booleanStringLowerCase = Base.lowercase(booleanString)
-        if AllBinary.compareTo(this.tsUtil, booleanStringLowerCase, booleanFactory.TRUE_STRING) == Int32(0)
+        if AllBinary.compareTo(this.tsUtil, booleanStringLowerCase, booleanFactory.TRUE_STRING) == (0 % Int32)
             return true
-        elseif AllBinary.compareTo(this.tsUtil, booleanStringLowerCase, booleanFactory.FALSE_STRING) == Int32(0)
+        elseif AllBinary.compareTo(this.tsUtil, booleanStringLowerCase, booleanFactory.FALSE_STRING) == (0 % Int32)
             return false
         else
             throw(jNewException("Exception", "Invalid booleanString - Must be true or false"))
@@ -79,7 +82,7 @@ end
 function isStringBoolean(this::BooleanUtil, booleanString)
         local booleanFactory = AllBinary.getInstance(BooleanFactory)
         local booleanStringLowerCase = Base.lowercase(booleanString)
-        if jCompareTo(booleanStringLowerCase, booleanFactory.TRUE_STRING) == Int32(0) || jCompareTo(booleanStringLowerCase, booleanFactory.FALSE_STRING) == Int32(0)
+        if jCompareTo(booleanStringLowerCase, booleanFactory.TRUE_STRING) == (0 % Int32) || jCompareTo(booleanStringLowerCase, booleanFactory.FALSE_STRING) == (0 % Int32)
             return true
         end
         return false
@@ -87,10 +90,10 @@ end
 
 
 function toStringFromBooleanArray(this::BooleanUtil, booleanArray)
-        local stringMaker = newStringMaker()
+        local stringMaker = AllBinary.newStringMaker()
         local size::Int32 = jArrayLength(booleanArray)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             AllBinary.appendboolean(stringMaker, booleanArray[index + 1])

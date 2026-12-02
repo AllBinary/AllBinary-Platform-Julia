@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ColorChangeEventHandler <: JObject
@@ -25,7 +26,7 @@ const ColorChangeEventHandler_eventHandlerSet = Ref(false)
 function staticGet_eventHandler(::Type{ColorChangeEventHandler})
     if !ColorChangeEventHandler_eventHandlerSet[]
         ColorChangeEventHandler_eventHandlerSet[] = true
-        ColorChangeEventHandler_eventHandlerValue[] = newColorChangeEventHandler()
+        ColorChangeEventHandler_eventHandlerValue[] = AllBinary.newColorChangeEventHandler()
     end
     ColorChangeEventHandler_eventHandlerValue[]
 end
@@ -40,13 +41,14 @@ end
 
 
 function initColorChangeEventHandler(this::ColorChangeEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsColorChangeEventHandler(this)
         nothing
         nothing
 end
 
 function newColorChangeEventHandler()
+    initializeJavaClass(ColorChangeEventHandler)
     this = ColorChangeEventHandler()
     initColorChangeEventHandler(this)
     this
@@ -54,6 +56,13 @@ end
 
 
 function getInstance(::Type{ColorChangeEventHandler})
+    let jLock = jMonitor(ColorChangeEventHandler).lock
+        Base.lock(jLock)
+        try
         return staticGet_eventHandler(ColorChangeEventHandler)
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

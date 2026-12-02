@@ -14,6 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.text
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.game.input.event.RawKeyEventListener
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.font.UpdateMyFontInterface
+# java-import org.allbinary.graphics.form.item.CustomTextBox
+# java-import org.allbinary.logic.string.StringUtil
+# java-interfaces CustomTextBoxIndexedAnimation RawKeyEventListener UpdateMyFontInterface TextInterface
 
 # extends IndexedAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CustomTextBoxIndexedAnimation <: JObject
@@ -21,15 +31,11 @@ mutable struct CustomTextBoxIndexedAnimation <: JObject
     lastText::Any
     hasChanged::Bool
     textChangeListener::Any
-    CustomTextBoxIndexedAnimation() = new()
+    CustomTextBoxIndexedAnimation() = new(nothing, nothing, false, nothing)
 end
 
 
 function initFieldsCustomTextBoxIndexedAnimation(this::CustomTextBoxIndexedAnimation)
-    this.customTextBox = nothing
-    this.lastText = nothing
-    this.hasChanged = false
-    this.textChangeListener = nothing
     
     this.lastText = AllBinary.getInstance(StringUtil).INIT_STRING
     this.hasChanged = true
@@ -38,40 +44,41 @@ function initFieldsCustomTextBoxIndexedAnimation(this::CustomTextBoxIndexedAnima
 end
 
 
-function initCustomTextBoxIndexedAnimation(this::CustomTextBoxIndexedAnimation, customTextBox)
-        initIndexedAnimation(this, AllBinary.getInstance(AnimationBehavior))
+function initCustomTextBoxIndexedAnimation(this::CustomTextBoxIndexedAnimation, customTextBox::jOverloadType(:CustomTextBox))
+        jInitBase(:IndexedAnimation, this, AllBinary.getInstance(AnimationBehavior))
         initFieldsCustomTextBoxIndexedAnimation(this)
         this.customTextBox = customTextBox
         nothing
 end
 
-function newCustomTextBoxIndexedAnimation(customTextBox)
+function newCustomTextBoxIndexedAnimation(customTextBox::jOverloadType(:CustomTextBox))
+    initializeJavaClass(CustomTextBoxIndexedAnimation)
     this = CustomTextBoxIndexedAnimation()
     initCustomTextBoxIndexedAnimation(this, customTextBox)
     this
 end
 
 
-function setBasicColorP(this::CustomTextBoxIndexedAnimation, basicColor)
+function setBasicColorP(this::CustomTextBoxIndexedAnimation, basicColor::jOverloadType(:BasicColor))
         AllBinary.setForegroundBasicColorP(AllBinary.getTextFieldItem(this.customTextBox), basicColor)
         nothing
 end
 
 
-function setBackgroundBasicColorP(this::CustomTextBoxIndexedAnimation, basicColor)
+function setBackgroundBasicColorP(this::CustomTextBoxIndexedAnimation, basicColor::jOverloadType(:BasicColor))
         AllBinary.setBackgroundBasicColorP(AllBinary.getTextFieldItem(this.customTextBox), basicColor)
         nothing
 end
 
 
-function setTextWithOnMeasure(this::CustomTextBoxIndexedAnimation, text, textChangeListener)
+function setTextWithOnMeasure(this::CustomTextBoxIndexedAnimation, text, textChangeListener::jOverloadType(:TextChangeListener))
         AllBinary.setText(this, text)
         this.textChangeListener = textChangeListener
         nothing
 end
 
 
-function updateMeasurement(this::CustomTextBoxIndexedAnimation, graphics)
+function updateMeasurement(this::CustomTextBoxIndexedAnimation, graphics::jOverloadType(:Graphics))
         local font = AllBinary.getFont(graphics)
         AllBinary.onMeasure(this.textChangeListener)
         this.textChangeListener = AllBinary.getInstance(TextChangeListener)
@@ -105,19 +112,19 @@ function getFontHeight(this::CustomTextBoxIndexedAnimation)
 end
 
 
-function paintXY(this::CustomTextBoxIndexedAnimation, graphics, x, y)
+function paintXY(this::CustomTextBoxIndexedAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.paintXY(this.customTextBox, graphics, x, y)
         nothing
 end
 
 
-function paintThreedXYZ(this::CustomTextBoxIndexedAnimation, graphics, x, y, z)
+function paintThreedXYZ(this::CustomTextBoxIndexedAnimation, graphics::jOverloadType(:Graphics), x, y, z)
         nothing
         nothing
 end
 
 
 function getWidth(this::CustomTextBoxIndexedAnimation)
-        return AllBinary.getWidth(this)
+        return jSuperInvoke(AllBinary.getWidth, IndexedAnimation, this)
 end
 

@@ -14,6 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.Line
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.input.motion.gesture.configuration.MotionGestureConfiguration
+# java-import org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory
+# java-import org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler
+# java-import org.allbinary.input.motion.gesture.observer.MotionEventCircularPool
+# java-import org.allbinary.input.motion.gesture.observer.MotionGestureEvent
+# java-import org.allbinary.input.motion.gesture.observer.MovedMotionGesturesHandler
+# java-import org.allbinary.input.motion.gesture.observer.ScrolledMotionGesturesHandler
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.math.J2SEMath
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct MotionGestureRecognizer <: JObject
     logUtil::Any
@@ -26,27 +40,17 @@ mutable struct MotionGestureRecognizer <: JObject
     movedMotionGesturesHandler::Any
     scrolledMotionGesturesHandler::Any
     motionEventCircularPool::Any
-    MotionGestureRecognizer() = new()
+    MotionGestureRecognizer() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsMotionGestureRecognizer(this::MotionGestureRecognizer)
-    this.logUtil = nothing
-    this.j2seMath = nothing
-    this.origin = nothing
-    this.previous = nothing
-    this.intermediate = nothing
-    this.line = nothing
-    this.motionGesturesHandler = nothing
-    this.movedMotionGesturesHandler = nothing
-    this.scrolledMotionGesturesHandler = nothing
-    this.motionEventCircularPool = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.j2seMath = AllBinary.getInstance(J2SEMath)
     this.origin = AllBinary.getInstance(PointFactory).ZERO_ZERO
     this.previous = this.origin
     this.intermediate = this.origin
-    this.line = newLine(this.origin, this.origin)
+    this.line = AllBinary.newLine(this.origin, this.origin)
     
     
     
@@ -58,7 +62,7 @@ end
 function initMotionGestureRecognizer(this::MotionGestureRecognizer, id)
         initFieldsMotionGestureRecognizer(this)
         this.motionEventCircularPool = AllBinary.createPool(MotionEventCircularPool, id)
-        local motionGesturesHandler = newBasicEventHandler()
+        local motionGesturesHandler = AllBinary.newBasicEventHandler()
         local movedMotionGesturesHandler = motionGesturesHandler
         local scrolledMotionGesturesHandler = motionGesturesHandler
         try
@@ -76,13 +80,14 @@ function initMotionGestureRecognizer(this::MotionGestureRecognizer, id)
 end
 
 function newMotionGestureRecognizer(id)
+    initializeJavaClass(MotionGestureRecognizer)
     this = MotionGestureRecognizer()
     initMotionGestureRecognizer(this, id)
     this
 end
 
 
-function processPressedMotionEvent(this::MotionGestureRecognizer, current, deviceId, button)
+function processPressedMotionEvent(this::MotionGestureRecognizer, current::jOverloadType(:GPoint), deviceId, button)
         this.intermediate = this.origin
         this.previous = this.origin
         local event = AllBinary.getInstance(this.motionEventCircularPool, AllBinary.getInstance(TouchMotionGestureFactory).PRESSED)
@@ -93,7 +98,7 @@ function processPressedMotionEvent(this::MotionGestureRecognizer, current, devic
 end
 
 
-function processReleasedMotionEvent(this::MotionGestureRecognizer, current, deviceId, button)
+function processReleasedMotionEvent(this::MotionGestureRecognizer, current::jOverloadType(:GPoint), deviceId, button)
         local event = AllBinary.getInstance(this.motionEventCircularPool, AllBinary.getInstance(TouchMotionGestureFactory).RELEASED)
         AllBinary.setPreviousPoint(event, this.previous)
         AllBinary.setCurrentPoint(event, current)
@@ -102,7 +107,7 @@ function processReleasedMotionEvent(this::MotionGestureRecognizer, current, devi
 end
 
 
-function processDraggedMotionEvent(this::MotionGestureRecognizer, current, deviceId, buttonMask)
+function processDraggedMotionEvent(this::MotionGestureRecognizer, current::jOverloadType(:GPoint), deviceId, buttonMask)
         if this.previous === this.origin || this.intermediate === this.origin
             this.previous = current
             this.intermediate = current
@@ -123,31 +128,31 @@ function processDraggedMotionEvent(this::MotionGestureRecognizer, current, devic
         local diagonalToleranceHigher::Float64 = 12.0
         local diagonalToleranceLower::Float64 = 12.0
         if AllBinary.isDiagonalMotionGestureAllowed(conf)
-            diagonalToleranceHigher = Float64((Int32(90) - AllBinary.getDiagonalTolerance(conf)))
+            diagonalToleranceHigher = Float64(((90 % Int32) - AllBinary.getDiagonalTolerance(conf)))
             diagonalToleranceLower = Float64(AllBinary.getDiagonalTolerance(conf))
         end
         if absGradient > Base.tan(Base.toRadians(diagonalToleranceHigher))
-            if AllBinary.getDeltaY(this.line) > Int32(0)
+            if AllBinary.getDeltaY(this.line) > (0 % Int32)
                 newMotionGesture = touchMotionGestureFactory.UP
             else
                 newMotionGesture = touchMotionGestureFactory.DOWN
             end
         else
             if absGradient < Base.tan(Base.toRadians(diagonalToleranceLower))
-                if AllBinary.getDeltaX(this.line) > Int32(0)
+                if AllBinary.getDeltaX(this.line) > (0 % Int32)
                     newMotionGesture = touchMotionGestureFactory.LEFT
                 else
                     newMotionGesture = touchMotionGestureFactory.RIGHT
                 end
             else
                 if gradient > 0.0
-                    if AllBinary.getDeltaX(this.line) > Int32(0)
+                    if AllBinary.getDeltaX(this.line) > (0 % Int32)
                         newMotionGesture = touchMotionGestureFactory.DIAGONAL_UP_LEFT
                     else
                         newMotionGesture = touchMotionGestureFactory.DIAGONAL_DOWN_RIGHT
                     end
                 else
-                    if AllBinary.getDeltaX(this.line) > Int32(0)
+                    if AllBinary.getDeltaX(this.line) > (0 % Int32)
                         newMotionGesture = touchMotionGestureFactory.DIAGONAL_DOWN_LEFT
                     else
                         newMotionGesture = touchMotionGestureFactory.DIAGONAL_UP_RIGHT
@@ -166,7 +171,7 @@ function processDraggedMotionEvent(this::MotionGestureRecognizer, current, devic
 end
 
 
-function processMovedMotionEvent(this::MotionGestureRecognizer, current, deviceId, button)
+function processMovedMotionEvent(this::MotionGestureRecognizer, current::jOverloadType(:GPoint), deviceId, button)
         local event = AllBinary.getInstance(this.motionEventCircularPool, AllBinary.getInstance(TouchMotionGestureFactory).NO_MOTION)
         AllBinary.setPreviousPoint(event, this.previous)
         AllBinary.setCurrentPoint(event, current)
@@ -175,12 +180,12 @@ function processMovedMotionEvent(this::MotionGestureRecognizer, current, deviceI
 end
 
 
-function processScrolledMotionEvent(this::MotionGestureRecognizer, current, deviceId, button)
+function processScrolledMotionEvent(this::MotionGestureRecognizer, current::jOverloadType(:GPoint), deviceId, button)
         local touchMotionGestureFactory = AllBinary.getInstance(TouchMotionGestureFactory)
         local newMotionGesture = touchMotionGestureFactory.NO_MOTION
-        if button > Int32(0)
+        if button > (0 % Int32)
             newMotionGesture = touchMotionGestureFactory.SCROLL_UP
-        elseif button < Int32(0)
+        elseif button < (0 % Int32)
             newMotionGesture = touchMotionGestureFactory.SCROLL_DOWN
         end
         local event = AllBinary.getInstance(this.motionEventCircularPool, newMotionGesture)

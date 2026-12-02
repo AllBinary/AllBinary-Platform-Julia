@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.physics.acceleration
+# java-import org.allbinary.logic.math.BasicDecimal
 
 # Java interface AccelerateableInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type AccelerateableInterface <: JObject end

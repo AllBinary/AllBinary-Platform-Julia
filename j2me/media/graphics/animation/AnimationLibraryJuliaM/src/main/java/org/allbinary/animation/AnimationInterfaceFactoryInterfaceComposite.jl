@@ -14,15 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.media.ScaleProperties
+# java-interfaces AnimationInterfaceFactoryInterfaceComposite AnimationInterfaceFactoryInterface
 
 mutable struct AnimationInterfaceFactoryInterfaceComposite <: JObject
     animationInterfaceFactoryInterfaceArray::Any
-    AnimationInterfaceFactoryInterfaceComposite() = new()
+    AnimationInterfaceFactoryInterfaceComposite() = new(nothing)
 end
 
 
 function initFieldsAnimationInterfaceFactoryInterfaceComposite(this::AnimationInterfaceFactoryInterfaceComposite)
-    this.animationInterfaceFactoryInterfaceArray = nothing
     
     nothing
 end
@@ -35,6 +36,7 @@ function initAnimationInterfaceFactoryInterfaceComposite(this::AnimationInterfac
 end
 
 function newAnimationInterfaceFactoryInterfaceComposite(basicAnimationInterfaceFactoryInterfaceArray)
+    initializeJavaClass(AnimationInterfaceFactoryInterfaceComposite)
     this = AnimationInterfaceFactoryInterfaceComposite()
     initAnimationInterfaceFactoryInterfaceComposite(this, basicAnimationInterfaceFactoryInterfaceArray)
     this
@@ -42,7 +44,7 @@ end
 
 
 function getInstance(this::AnimationInterfaceFactoryInterfaceComposite, instanceId)
-        return AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), Int32(0))
+        return AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), (0 % Int32))
 end
 
 
@@ -51,7 +53,7 @@ function getAnimationInterfaceFactoryInterfaceArray(this::AnimationInterfaceFact
 end
 
 
-function setInitialScale(this::AnimationInterfaceFactoryInterfaceComposite, scaleProperties)
+function setInitialScale(this::AnimationInterfaceFactoryInterfaceComposite, scaleProperties::jOverloadType(:ScaleProperties))
         nothing
         nothing
 end

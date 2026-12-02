@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.drop
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerInterface
+# java-import org.allbinary.layer.LayerInterface
+# java-interfaces DropLayerInterface LayerInterface
 
 # Java interface DropLayerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type DropLayerInterface <: JObject end

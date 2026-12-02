@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.midlet
+# java-import javax.microedition.lcdui.Displayable
+# java-import javax.microedition.midlet.MIDlet
 
 # Java interface MidletCompositeInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type MidletCompositeInterface <: JObject end

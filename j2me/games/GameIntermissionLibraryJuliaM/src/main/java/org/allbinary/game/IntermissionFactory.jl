@@ -14,13 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game
+# java-import org.allbinary.game.state.GameState
+# java-import org.allbinary.game.state.GameStateFactory
 
 mutable struct IntermissionFactory <: JObject
     START_LEVEL_INTERMISSION_GAME_STATE::Any
     WAIT_LEVEL_INTERMISSION_GAME_STATE::Any
     SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE::Any
     SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE::Any
-    IntermissionFactory() = new()
+    IntermissionFactory() = new(nothing, nothing, nothing, nothing)
 end
 
 const IntermissionFactory_instanceValue = Ref{Any}(nothing)
@@ -28,7 +30,7 @@ const IntermissionFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{IntermissionFactory})
     if !IntermissionFactory_instanceSet[]
         IntermissionFactory_instanceSet[] = true
-        IntermissionFactory_instanceValue[] = newIntermissionFactory()
+        IntermissionFactory_instanceValue[] = AllBinary.newIntermissionFactory()
     end
     IntermissionFactory_instanceValue[]
 end
@@ -38,10 +40,6 @@ function staticSet_instance(::Type{IntermissionFactory}, value)
 end
 
 function initFieldsIntermissionFactory(this::IntermissionFactory)
-    this.START_LEVEL_INTERMISSION_GAME_STATE = nothing
-    this.WAIT_LEVEL_INTERMISSION_GAME_STATE = nothing
-    this.SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE = nothing
-    this.SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE = nothing
     this.START_LEVEL_INTERMISSION_GAME_STATE = AllBinary.createGameState(AllBinary.getInstance(GameStateFactory), "START_LEVEL_INTERMISSION_GAME_STATE")
     this.WAIT_LEVEL_INTERMISSION_GAME_STATE = AllBinary.createGameState(AllBinary.getInstance(GameStateFactory), "WAIT_LEVEL_INTERMISSION_GAME_STATE")
     this.SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE = AllBinary.createGameState(AllBinary.getInstance(GameStateFactory), "SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE")

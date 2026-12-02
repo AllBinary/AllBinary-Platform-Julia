@@ -35,25 +35,25 @@ function newLayerManagerLoggingBase()
 end
 
 
-function append(this::LayerManagerLoggingBase, layerInterface)
+function append(this::LayerManagerLoggingBase, layerInterface::jOverloadType(:AllBinaryLayer))
         nothing
         nothing
 end
 
 
-function appendAt(this::LayerManagerLoggingBase, layerInterface, index)
+function appendAt(this::LayerManagerLoggingBase, layerInterface::jOverloadType(:AllBinaryLayer), index)
         nothing
         nothing
 end
 
 
-function remove(this::LayerManagerLoggingBase, layerInterface)
+function remove(this::LayerManagerLoggingBase, layerInterface::jOverloadType(:AllBinaryLayer))
         nothing
         nothing
 end
 
 
-function removeResult(this::LayerManagerLoggingBase, layerManager, layerInterface, result)
+function removeResult(this::LayerManagerLoggingBase, layerManager::jOverloadType(:LayerManager), layerInterface::jOverloadType(:AllBinaryLayer), result)
         nothing
         nothing
 end

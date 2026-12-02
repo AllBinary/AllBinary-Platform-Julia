@@ -14,11 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.view.event
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ViewPositionEventHandler <: JObject
     list::Any
-    ViewPositionEventHandler() = new()
+    ViewPositionEventHandler() = new(nothing)
 end
 
 const ViewPositionEventHandler_SINGLETONValue = Ref{Any}(nothing)
@@ -26,7 +33,7 @@ const ViewPositionEventHandler_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{ViewPositionEventHandler})
     if !ViewPositionEventHandler_SINGLETONSet[]
         ViewPositionEventHandler_SINGLETONSet[] = true
-        ViewPositionEventHandler_SINGLETONValue[] = newViewPositionEventHandler()
+        ViewPositionEventHandler_SINGLETONValue[] = AllBinary.newViewPositionEventHandler()
     end
     ViewPositionEventHandler_SINGLETONValue[]
 end
@@ -36,8 +43,7 @@ function staticSet_SINGLETON(::Type{ViewPositionEventHandler}, value)
 end
 
 function initFieldsViewPositionEventHandler(this::ViewPositionEventHandler)
-    this.list = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -48,20 +54,21 @@ end
 
 
 function initViewPositionEventHandler(this::ViewPositionEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsViewPositionEventHandler(this)
         nothing
         nothing
 end
 
 function newViewPositionEventHandler()
+    initializeJavaClass(ViewPositionEventHandler)
     this = ViewPositionEventHandler()
     initViewPositionEventHandler(this)
     this
 end
 
 
-function addListener(this::ViewPositionEventHandler, layerInterface)
+function addListener(this::ViewPositionEventHandler, layerInterface::jOverloadType(:AllBinaryLayer))
         if !AllBinary.contains(this.list, layerInterface)
             AllBinary.add(this.list, layerInterface)
         end
@@ -71,22 +78,22 @@ end
 
 function removeAllListeners(this::ViewPositionEventHandler)
         AllBinary.clear(this.list)
-        AllBinary.removeAllListeners(this)
+        jSuperInvoke(AllBinary.removeAllListeners, BasicEventHandler, this)
         nothing
 end
 
 
-function removeListener(this::ViewPositionEventHandler, eventListenerInterface)
+function removeListener(this::ViewPositionEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
         AllBinary.remove(this.list, eventListenerInterface)
-        AllBinary.removeListener(this, eventListenerInterface)
+        jSuperInvoke(AllBinary.removeListener, BasicEventHandler, this, eventListenerInterface)
         nothing
 end
 
 
-function fireEvent(this::ViewPositionEventHandler, eventObject)
+function fireEvent(this::ViewPositionEventHandler, eventObject::jOverloadType(:AllBinaryEventObject))
         let
             local index::Int32 = AllBinary.size(this.list)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             try
                 local layerInterface = (this.list.objectArray[index + 1])
@@ -98,12 +105,12 @@ function fireEvent(this::ViewPositionEventHandler, eventObject)
             end
             end
         end
-        AllBinary.fireEvent(this, eventObject)
+        jSuperInvoke(AllBinary.fireEvent, BasicEventHandler, this, eventObject)
         nothing
 end
 
 
-function process(this::ViewPositionEventHandler, eventObject, eventListenerInterface)
+function process(this::ViewPositionEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local viewPositionEventListenerInterface = ((eventListenerInterface))
         AllBinary.onChangeEvent(viewPositionEventListenerInterface, (eventObject))
         nothing

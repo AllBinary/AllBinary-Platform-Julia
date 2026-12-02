@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.event
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct GameKeyEventHandler <: JObject
     logUtil::Any
@@ -21,7 +24,7 @@ mutable struct GameKeyEventHandler <: JObject
     pressGameKeyEventHandler::Any
     upGameKeyEventHandler::Any
     downGameKeyEventHandler::Any
-    GameKeyEventHandler() = new()
+    GameKeyEventHandler() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 const GameKeyEventHandler_instanceValue = Ref{Any}(nothing)
@@ -29,7 +32,7 @@ const GameKeyEventHandler_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameKeyEventHandler})
     if !GameKeyEventHandler_instanceSet[]
         GameKeyEventHandler_instanceSet[] = true
-        GameKeyEventHandler_instanceValue[] = newGameKeyEventHandler()
+        GameKeyEventHandler_instanceValue[] = AllBinary.newGameKeyEventHandler()
     end
     GameKeyEventHandler_instanceValue[]
 end
@@ -39,11 +42,6 @@ function staticSet_instance(::Type{GameKeyEventHandler}, value)
 end
 
 function initFieldsGameKeyEventHandler(this::GameKeyEventHandler)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.pressGameKeyEventHandler = nothing
-    this.upGameKeyEventHandler = nothing
-    this.downGameKeyEventHandler = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.pressGameKeyEventHandler = AllBinary.getInstance(PressGameKeyEventHandler)
@@ -69,14 +67,21 @@ end
 
 
 function removeAllListeners(this::GameKeyEventHandler)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         AllBinary.removeAllListeners(this.pressGameKeyEventHandler)
         AllBinary.removeAllListeners(this.upGameKeyEventHandler)
         AllBinary.removeAllListeners(this.downGameKeyEventHandler)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function addListenerForPlayer(this::GameKeyEventHandler, eventListenerInterface, playerInputId)
+function addListenerForPlayer(this::GameKeyEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface), playerInputId)
         AllBinary.putF(this.logUtil, AllBinary.toString(eventListenerInterface), this, this.commonStrings.ADD_LISTENER)
         AllBinary.addListenerSingleThreaded(this.pressGameKeyEventHandler, eventListenerInterface)
         AllBinary.addListenerSingleThreaded(AllBinary.getInstanceForPlayer(this.upGameKeyEventHandler, playerInputId), eventListenerInterface)
@@ -85,7 +90,7 @@ function addListenerForPlayer(this::GameKeyEventHandler, eventListenerInterface,
 end
 
 
-function addListener(this::GameKeyEventHandler, eventListenerInterface)
+function addListener(this::GameKeyEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
         AllBinary.putF(this.logUtil, AllBinary.toString(eventListenerInterface), this, this.commonStrings.ADD_LISTENER)
         AllBinary.addListenerSingleThreaded(this.pressGameKeyEventHandler, eventListenerInterface)
         AllBinary.addListenerSingleThreaded(this.upGameKeyEventHandler, eventListenerInterface)
@@ -94,7 +99,7 @@ function addListener(this::GameKeyEventHandler, eventListenerInterface)
 end
 
 
-function removeListener(this::GameKeyEventHandler, eventListenerInterface)
+function removeListener(this::GameKeyEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
         AllBinary.putF(this.logUtil, AllBinary.toString(eventListenerInterface), this, this.commonStrings.REMOVE_LISTENER)
         AllBinary.removeListenerSingleThreaded(this.pressGameKeyEventHandler, eventListenerInterface)
         AllBinary.removeListenerSingleThreaded(this.upGameKeyEventHandler, eventListenerInterface)

@@ -14,13 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
+# java-import org.allbinary.game.GameAdState
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
 
 mutable struct BottomLimiter <: JObject
     bottom::Int32
     deltaY::Int32
     lower::Int32
     higher::Int32
-    BottomLimiter() = new()
+    BottomLimiter() = new(Int32(0), Int32(0), Int32(0), Int32(0))
 end
 
 const BottomLimiter_instanceValue = Ref{Any}(nothing)
@@ -28,7 +30,7 @@ const BottomLimiter_instanceSet = Ref(false)
 function staticGet_instance(::Type{BottomLimiter})
     if !BottomLimiter_instanceSet[]
         BottomLimiter_instanceSet[] = true
-        BottomLimiter_instanceValue[] = newBottomLimiter()
+        BottomLimiter_instanceValue[] = AllBinary.newBottomLimiter()
     end
     BottomLimiter_instanceValue[]
 end
@@ -38,14 +40,10 @@ function staticSet_instance(::Type{BottomLimiter}, value)
 end
 
 function initFieldsBottomLimiter(this::BottomLimiter)
-    this.bottom = Int32(0)
-    this.deltaY = Int32(0)
-    this.lower = Int32(0)
-    this.higher = Int32(0)
-    this.bottom = Int32(0)
-    this.deltaY = Int32(0)
-    this.lower = Int32(0)
-    this.higher = Int32(0)
+    
+    
+    
+    
     nothing
 end
 
@@ -62,6 +60,7 @@ function initBottomLimiter(this::BottomLimiter)
 end
 
 function newBottomLimiter()
+    initializeJavaClass(BottomLimiter)
     this = BottomLimiter()
     initBottomLimiter(this)
     this

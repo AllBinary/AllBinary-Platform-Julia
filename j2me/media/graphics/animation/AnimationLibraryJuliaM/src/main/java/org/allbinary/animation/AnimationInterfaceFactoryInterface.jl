@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.media.ScaleProperties
+# java-interfaces AnimationInterfaceFactoryInterface BasicAnimationInterfaceFactoryInterface
 
 # Java interface AnimationInterfaceFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type AnimationInterfaceFactoryInterface <: JObject end

@@ -13,11 +13,12 @@ end
 
 
 function initXmlRpcException(this::XmlRpcException, code, message)
-        initException(this, message)
+        jInitBase(:Exception, this, message)
         nothing
 end
 
 function newXmlRpcException(code, message)
+    initializeJavaClass(XmlRpcException)
     this = XmlRpcException()
     initXmlRpcException(this, code, message)
     this

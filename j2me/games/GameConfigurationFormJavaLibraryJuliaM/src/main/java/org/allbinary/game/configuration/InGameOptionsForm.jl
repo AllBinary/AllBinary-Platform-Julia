@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
+# java-import javax.microedition.lcdui.Choice
+# java-import javax.microedition.lcdui.Command
+# java-import javax.microedition.lcdui.CommandListener
+# java-import org.allbinary.game.commands.GameCommandsFactory
+# java-import org.allbinary.game.configuration.feature.GameFeatureFormUtil
+# java-import org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.displayable.screen.CommandForm
+# java-import org.allbinary.logic.string.StringUtil
 
 # extends CommandForm: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct InGameOptionsForm <: JObject
@@ -25,7 +34,7 @@ const InGameOptionsForm_DISPLAYSet = Ref(false)
 function staticGet_DISPLAY(::Type{InGameOptionsForm})
     if !InGameOptionsForm_DISPLAYSet[]
         InGameOptionsForm_DISPLAYSet[] = true
-        InGameOptionsForm_DISPLAYValue[] = newCommand("Options In Game", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
+        InGameOptionsForm_DISPLAYValue[] = AllBinary.newCommand("Options In Game", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
     end
     InGameOptionsForm_DISPLAYValue[]
 end
@@ -38,7 +47,7 @@ const InGameOptionsForm_SAVESet = Ref(false)
 function staticGet_SAVE(::Type{InGameOptionsForm})
     if !InGameOptionsForm_SAVESet[]
         InGameOptionsForm_SAVESet[] = true
-        InGameOptionsForm_SAVEValue[] = newCommand("Save", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
+        InGameOptionsForm_SAVEValue[] = AllBinary.newCommand("Save", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
     end
     InGameOptionsForm_SAVEValue[]
 end
@@ -51,7 +60,7 @@ const InGameOptionsForm_DEFAULTSet = Ref(false)
 function staticGet_DEFAULT(::Type{InGameOptionsForm})
     if !InGameOptionsForm_DEFAULTSet[]
         InGameOptionsForm_DEFAULTSet[] = true
-        InGameOptionsForm_DEFAULTValue[] = newCommand("Default", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
+        InGameOptionsForm_DEFAULTValue[] = AllBinary.newCommand("Default", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
     end
     InGameOptionsForm_DEFAULTValue[]
 end
@@ -65,8 +74,8 @@ function initFieldsInGameOptionsForm(this::InGameOptionsForm)
 end
 
 
-function initInGameOptionsForm(this::InGameOptionsForm, commandListener, title, backgrounBasicColor, foregroundBasicColor)
-        initCommandForm(this, commandListener, title, backgrounBasicColor, foregroundBasicColor)
+function initInGameOptionsForm(this::InGameOptionsForm, commandListener::jOverloadType(:CommandListener), title, backgrounBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+        jInitBase(:CommandForm, this, commandListener, title, backgrounBasicColor, foregroundBasicColor)
         AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         local gameFeatureFormUtil = AllBinary.getInstance(GameFeatureFormUtil)
         AllBinary.addChoiceGroup(gameFeatureFormUtil, this, AllBinary.get(AllBinary.getExclusiveInstance(InGameFeatureChoiceGroups)), staticGet_EXCLUSIVE(Choice))
@@ -75,14 +84,15 @@ function initInGameOptionsForm(this::InGameOptionsForm, commandListener, title, 
         nothing
 end
 
-function newInGameOptionsForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+function newInGameOptionsForm(commandListener::jOverloadType(:CommandListener), title, backgrounBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(InGameOptionsForm)
     this = InGameOptionsForm()
     initInGameOptionsForm(this, commandListener, title, backgrounBasicColor, foregroundBasicColor)
     this
 end
 
 
-function initCommands(this::InGameOptionsForm, cmdListener)
+function initCommands(this::InGameOptionsForm, cmdListener::jOverloadType(:CommandListener))
         AllBinary.removeAllCommands(this)
         AllBinary.addCommand(this, AllBinary.getInstance(GameCommandsFactory).CLOSE_AND_SHOW_GAME_CANVAS)
         AllBinary.addCommand(this, staticGet_DEFAULT(InGameOptionsForm))

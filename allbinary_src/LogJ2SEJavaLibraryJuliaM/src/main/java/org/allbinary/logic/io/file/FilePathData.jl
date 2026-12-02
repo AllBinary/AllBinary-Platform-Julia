@@ -14,11 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
+# java-import java.io.File
 
 mutable struct FilePathData <: JObject
     SEPARATORCHAR::UInt16
     PATH_START::Any
-    FilePathData() = new()
+    FilePathData() = new(UInt16(0), nothing)
 end
 
 const FilePathData_instanceValue = Ref{Any}(nothing)
@@ -26,7 +27,7 @@ const FilePathData_instanceSet = Ref(false)
 function staticGet_instance(::Type{FilePathData})
     if !FilePathData_instanceSet[]
         FilePathData_instanceSet[] = true
-        FilePathData_instanceValue[] = newFilePathData()
+        FilePathData_instanceValue[] = AllBinary.newFilePathData()
     end
     FilePathData_instanceValue[]
 end
@@ -36,8 +37,6 @@ function staticSet_instance(::Type{FilePathData}, value)
 end
 
 function initFieldsFilePathData(this::FilePathData)
-    this.SEPARATORCHAR = UInt16(0)
-    this.PATH_START = nothing
     this.SEPARATORCHAR = staticGet_separatorChar(File)
     this.PATH_START = staticGet_separator(File)
     nothing
@@ -58,6 +57,7 @@ function initFilePathData(this::FilePathData)
 end
 
 function newFilePathData()
+    initializeJavaClass(FilePathData)
     this = FilePathData()
     initFilePathData(this)
     this

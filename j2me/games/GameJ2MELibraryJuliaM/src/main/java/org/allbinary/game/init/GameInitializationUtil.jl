@@ -14,10 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.init
+# java-import org.allbinary.game.configuration.event.ChangedGameFeatureListener
+# java-import org.allbinary.game.configuration.event.GameInitializedEvent
+# java-import org.allbinary.game.configuration.event.GameInitializedEventHandler
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.MainFeatureFactory
+# java-import org.allbinary.game.resource.ResourceLoadingLevelFactory
+# java-import org.allbinary.graphics.displayable.MyCanvas
+# java-import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 
 mutable struct GameInitializationUtil <: JObject
     EVENT::Any
-    GameInitializationUtil() = new()
+    GameInitializationUtil() = new(nothing)
 end
 
 const GameInitializationUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +33,7 @@ const GameInitializationUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameInitializationUtil})
     if !GameInitializationUtil_instanceSet[]
         GameInitializationUtil_instanceSet[] = true
-        GameInitializationUtil_instanceValue[] = newGameInitializationUtil()
+        GameInitializationUtil_instanceValue[] = AllBinary.newGameInitializationUtil()
     end
     GameInitializationUtil_instanceValue[]
 end
@@ -35,8 +43,7 @@ function staticSet_instance(::Type{GameInitializationUtil}, value)
 end
 
 function initFieldsGameInitializationUtil(this::GameInitializationUtil)
-    this.EVENT = nothing
-    this.EVENT = newGameInitializedEvent(this)
+    this.EVENT = AllBinary.newGameInitializedEvent(this)
     nothing
 end
 
@@ -51,7 +58,7 @@ function newGameInitializationUtil()
 end
 
 
-function initDemo(this::GameInitializationUtil, abeClientInformation, canvas, gameInitializationInterfaceFactoryInterface)
+function initDemo(this::GameInitializationUtil, abeClientInformation::jOverloadType(:AbeClientInformationInterface), canvas::jOverloadType(:MyCanvas), gameInitializationInterfaceFactoryInterface::jOverloadType(:BasicBuildGameInitializerFactory))
         local mainFeatureFactory = AllBinary.getInstance(MainFeatureFactory)
         if AllBinary.isChangedFeature(AllBinary.getInstance(ChangedGameFeatureListener), mainFeatureFactory.STATIC)
             local gameInitializationInterface = AllBinary.getInstance(gameInitializationInterfaceFactoryInterface)
@@ -71,7 +78,7 @@ function initDemo(this::GameInitializationUtil, abeClientInformation, canvas, ga
 end
 
 
-function initGame(this::GameInitializationUtil, abeClientInformation, canvas, gameInitializationInterfaceFactoryInterface)
+function initGame(this::GameInitializationUtil, abeClientInformation::jOverloadType(:AbeClientInformationInterface), canvas::jOverloadType(:MyCanvas), gameInitializationInterfaceFactoryInterface::jOverloadType(:BasicBuildGameInitializerFactory))
         if AllBinary.isChangedFeature(AllBinary.getInstance(ChangedGameFeatureListener), AllBinary.getInstance(MainFeatureFactory).STATIC)
             local gameInitializationInterface = AllBinary.getInstance(gameInitializationInterfaceFactoryInterface)
             local resourceLoadingLevelFactory = AllBinary.getInstance(ResourceLoadingLevelFactory)

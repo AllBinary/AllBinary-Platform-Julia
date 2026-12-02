@@ -25,7 +25,7 @@ const NullInitUpdatePaintable_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{NullInitUpdatePaintable})
     if !NullInitUpdatePaintable_SINGLETONSet[]
         NullInitUpdatePaintable_SINGLETONSet[] = true
-        NullInitUpdatePaintable_SINGLETONValue[] = newNullInitUpdatePaintable()
+        NullInitUpdatePaintable_SINGLETONValue[] = AllBinary.newNullInitUpdatePaintable()
     end
     NullInitUpdatePaintable_SINGLETONValue[]
 end
@@ -40,13 +40,14 @@ end
 
 
 function initNullInitUpdatePaintable(this::NullInitUpdatePaintable)
-        initInitUpdatePaintable(this)
+        jInitBase(:InitUpdatePaintable, this)
         initFieldsNullInitUpdatePaintable(this)
         nothing
         nothing
 end
 
 function newNullInitUpdatePaintable()
+    initializeJavaClass(NullInitUpdatePaintable)
     this = NullInitUpdatePaintable()
     initNullInitUpdatePaintable(this)
     this

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.mapping.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct InputMappingEventHandler <: JObject
@@ -25,7 +28,7 @@ const InputMappingEventHandler_gameKeyEventHandlerSet = Ref(false)
 function staticGet_gameKeyEventHandler(::Type{InputMappingEventHandler})
     if !InputMappingEventHandler_gameKeyEventHandlerSet[]
         InputMappingEventHandler_gameKeyEventHandlerSet[] = true
-        InputMappingEventHandler_gameKeyEventHandlerValue[] = newInputMappingEventHandler()
+        InputMappingEventHandler_gameKeyEventHandlerValue[] = AllBinary.newInputMappingEventHandler()
     end
     InputMappingEventHandler_gameKeyEventHandlerValue[]
 end
@@ -40,13 +43,14 @@ end
 
 
 function initInputMappingEventHandler(this::InputMappingEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsInputMappingEventHandler(this)
         nothing
         nothing
 end
 
 function newInputMappingEventHandler()
+    initializeJavaClass(InputMappingEventHandler)
     this = InputMappingEventHandler()
     initInputMappingEventHandler(this)
     this
@@ -58,7 +62,7 @@ function getInstance(::Type{InputMappingEventHandler})
 end
 
 
-function process(this::InputMappingEventHandler, eventObject, eventListenerInterface)
+function process(this::InputMappingEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local inputMappingEventListenerInterface = (eventListenerInterface)
         AllBinary.onInputMappingEvent(inputMappingEventListenerInterface, (eventObject))
         nothing

@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.device
+# java-import javax.microedition.khronos.opengles.GL10
+# java-import java.nio.Buffer
+# java-import java.nio.FloatBuffer
+# java-import java.nio.IntBuffer
+# java-import org.allbinary.logic.string.StringUtil
+# java-interfaces NullGL10 GL10
 
 mutable struct NullGL10 <: JObject
     NullGL10() = new()
@@ -24,7 +30,7 @@ const NullGL10_NULL_GL10Set = Ref(false)
 function staticGet_NULL_GL10(::Type{NullGL10})
     if !NullGL10_NULL_GL10Set[]
         NullGL10_NULL_GL10Set[] = true
-        NullGL10_NULL_GL10Value[] = newNullGL10()
+        NullGL10_NULL_GL10Value[] = AllBinary.newNullGL10()
     end
     NullGL10_NULL_GL10Value[]
 end
@@ -114,19 +120,19 @@ function glColorMask(this::NullGL10, red, green, blue, alpha)
 end
 
 
-function glColorPointer(this::NullGL10, size, type_, stride, pointer)
+function glColorPointer(this::NullGL10, size, type_, stride, pointer::jOverloadType(:Buffer))
         return
         nothing
 end
 
 
-function glCompressedTexImage2D(this::NullGL10, target, level, internalformat, width, height, border, imageSize, data)
+function glCompressedTexImage2D(this::NullGL10, target, level, internalformat, width, height, border, imageSize, data::jOverloadType(:Buffer))
         return
         nothing
 end
 
 
-function glCompressedTexSubImage2D(this::NullGL10, target, level, xoffset, yoffset, width, height, format, imageSize, data)
+function glCompressedTexSubImage2D(this::NullGL10, target, level, xoffset, yoffset, width, height, format, imageSize, data::jOverloadType(:Buffer))
         return
         nothing
 end
@@ -156,7 +162,7 @@ function glDeleteTextures(this::NullGL10, n, textures, offset)
 end
 
 
-function glDeleteTextures(this::NullGL10, n, textures)
+function glDeleteTextures(this::NullGL10, n, textures::jOverloadType(:IntBuffer))
         return
         nothing
 end
@@ -198,7 +204,7 @@ function glDrawArrays(this::NullGL10, mode, first, count)
 end
 
 
-function glDrawElements(this::NullGL10, mode, count, type_, indices)
+function glDrawElements(this::NullGL10, mode, count, type_, indices::jOverloadType(:Buffer))
         return
         nothing
 end
@@ -240,7 +246,7 @@ function glFogfv(this::NullGL10, pname, params, offset)
 end
 
 
-function glFogfv(this::NullGL10, pname, params)
+function glFogfv(this::NullGL10, pname, params::jOverloadType(:FloatBuffer))
         return
         nothing
 end
@@ -264,14 +270,14 @@ function glGenTextures(this::NullGL10, n, textures, offset)
 end
 
 
-function glGenTextures(this::NullGL10, n, textures)
+function glGenTextures(this::NullGL10, n, textures::jOverloadType(:IntBuffer))
         return
         nothing
 end
 
 
 function glGetError(this::NullGL10)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
@@ -281,7 +287,7 @@ function glGetIntegerv(this::NullGL10, pname, params, offset)
 end
 
 
-function glGetIntegerv(this::NullGL10, pname, params)
+function glGetIntegerv(this::NullGL10, pname, params::jOverloadType(:IntBuffer))
         return
         nothing
 end
@@ -310,7 +316,7 @@ function glLightModelfv(this::NullGL10, pname, params, offset)
 end
 
 
-function glLightModelfv(this::NullGL10, pname, params)
+function glLightModelfv(this::NullGL10, pname, params::jOverloadType(:FloatBuffer))
         return
         nothing
 end
@@ -328,7 +334,7 @@ function glLightfv(this::NullGL10, light, pname, params, offset)
 end
 
 
-function glLightfv(this::NullGL10, light, pname, params)
+function glLightfv(this::NullGL10, light, pname, params::jOverloadType(:FloatBuffer))
         return
         nothing
 end
@@ -352,7 +358,7 @@ function glLoadMatrixf(this::NullGL10, m, offset)
 end
 
 
-function glLoadMatrixf(this::NullGL10, m)
+function glLoadMatrixf(this::NullGL10, m::jOverloadType(:FloatBuffer))
         return
         nothing
 end
@@ -376,7 +382,7 @@ function glMaterialfv(this::NullGL10, face, pname, params, offset)
 end
 
 
-function glMaterialfv(this::NullGL10, face, pname, params)
+function glMaterialfv(this::NullGL10, face, pname, params::jOverloadType(:FloatBuffer))
         return
         nothing
 end
@@ -394,7 +400,7 @@ function glMultMatrixf(this::NullGL10, m, offset)
 end
 
 
-function glMultMatrixf(this::NullGL10, m)
+function glMultMatrixf(this::NullGL10, m::jOverloadType(:FloatBuffer))
         return
         nothing
 end
@@ -412,7 +418,7 @@ function glNormal3f(this::NullGL10, nx, ny, nz)
 end
 
 
-function glNormalPointer(this::NullGL10, type_, stride, pointer)
+function glNormalPointer(this::NullGL10, type_, stride, pointer::jOverloadType(:Buffer))
         return
         nothing
 end
@@ -454,7 +460,7 @@ function glPushMatrix(this::NullGL10)
 end
 
 
-function glReadPixels(this::NullGL10, x, y, width, height, format, type_, pixels)
+function glReadPixels(this::NullGL10, x, y, width, height, format, type_, pixels::jOverloadType(:Buffer))
         return
         nothing
 end
@@ -520,7 +526,7 @@ function glStencilOp(this::NullGL10, fail, zfail, zpass)
 end
 
 
-function glTexCoordPointer(this::NullGL10, size, type_, stride, pointer)
+function glTexCoordPointer(this::NullGL10, size, type_, stride, pointer::jOverloadType(:Buffer))
         return
         nothing
 end
@@ -538,13 +544,13 @@ function glTexEnvfv(this::NullGL10, target, pname, params, offset)
 end
 
 
-function glTexEnvfv(this::NullGL10, target, pname, params)
+function glTexEnvfv(this::NullGL10, target, pname, params::jOverloadType(:FloatBuffer))
         return
         nothing
 end
 
 
-function glTexImage2D(this::NullGL10, target, level, internalformat, width, height, border, format, type_, pixels)
+function glTexImage2D(this::NullGL10, target, level, internalformat, width, height, border, format, type_, pixels::jOverloadType(:Buffer))
         return
         nothing
 end
@@ -562,7 +568,7 @@ function glTexParameteri(this::NullGL10, target, pname, param)
 end
 
 
-function glTexSubImage2D(this::NullGL10, target, level, xoffset, yoffset, width, height, format, type_, pixels)
+function glTexSubImage2D(this::NullGL10, target, level, xoffset, yoffset, width, height, format, type_, pixels::jOverloadType(:Buffer))
         return
         nothing
 end
@@ -574,7 +580,7 @@ function glTranslatef(this::NullGL10, x, y, z)
 end
 
 
-function glVertexPointer(this::NullGL10, size, type_, stride, pointer)
+function glVertexPointer(this::NullGL10, size, type_, stride, pointer::jOverloadType(:Buffer))
         return
         nothing
 end

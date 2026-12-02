@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
+# java-import org.allbinary.graphics.GPoint
 
 mutable struct DisplayPointScalar <: JObject
     DisplayPointScalar() = new()
@@ -24,7 +25,7 @@ const DisplayPointScalar_instanceSet = Ref(false)
 function staticGet_instance(::Type{DisplayPointScalar})
     if !DisplayPointScalar_instanceSet[]
         DisplayPointScalar_instanceSet[] = true
-        DisplayPointScalar_instanceValue[] = newDisplayPointScalar()
+        DisplayPointScalar_instanceValue[] = AllBinary.newDisplayPointScalar()
     end
     DisplayPointScalar_instanceValue[]
 end
@@ -50,6 +51,7 @@ function initDisplayPointScalar(this::DisplayPointScalar)
 end
 
 function newDisplayPointScalar()
+    initializeJavaClass(DisplayPointScalar)
     this = DisplayPointScalar()
     initDisplayPointScalar(this)
     this
@@ -66,7 +68,7 @@ function processY(this::DisplayPointScalar, value)
 end
 
 
-function process(this::DisplayPointScalar, point)
+function process(this::DisplayPointScalar, point::jOverloadType(:GPoint))
         return point
 end
 

@@ -14,33 +14,34 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.text
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.AnimationBehavior
 
 # extends CustomTextAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AdjustCustomTextAnimation <: JObject
     dx::Int32
     dy::Int32
-    AdjustCustomTextAnimation() = new()
+    AdjustCustomTextAnimation() = new(Int32(0), Int32(0))
 end
 
 
 function initFieldsAdjustCustomTextAnimation(this::AdjustCustomTextAnimation)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
     
     
     nothing
 end
 
 
-function initAdjustCustomTextAnimation(this::AdjustCustomTextAnimation, text, fontSize, dx, dy, animationBehavior)
-        initCustomTextAnimation(this, text, fontSize, animationBehavior)
+function initAdjustCustomTextAnimation(this::AdjustCustomTextAnimation, text, fontSize, dx, dy, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:CustomTextAnimation, this, text, fontSize, animationBehavior)
         initFieldsAdjustCustomTextAnimation(this)
         this.dx = dx
         this.dy = dy
         nothing
 end
 
-function newAdjustCustomTextAnimation(text, fontSize, dx, dy, animationBehavior)
+function newAdjustCustomTextAnimation(text, fontSize, dx, dy, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(AdjustCustomTextAnimation)
     this = AdjustCustomTextAnimation()
     initAdjustCustomTextAnimation(this, text, fontSize, dx, dy, animationBehavior)
     this
@@ -69,8 +70,8 @@ function setDy(this::AdjustCustomTextAnimation, dy)
 end
 
 
-function paintXY(this::AdjustCustomTextAnimation, graphics, x, y)
-        AllBinary.paintXY(this, graphics, x + this.dx, y + this.dy)
+function paintXY(this::AdjustCustomTextAnimation, graphics::jOverloadType(:Graphics), x, y)
+        jSuperInvoke(AllBinary.paintXY, CustomTextAnimation, this, graphics, x + this.dx, y + this.dy)
         nothing
 end
 

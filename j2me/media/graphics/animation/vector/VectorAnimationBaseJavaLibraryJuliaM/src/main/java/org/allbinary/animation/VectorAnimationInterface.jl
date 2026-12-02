@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.graphics.color.ColorCompositeInterface
+# java-interfaces VectorAnimationInterface IndexedAnimationInterface ColorCompositeInterface
 
 # Java interface VectorAnimationInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type VectorAnimationInterface <: JObject end

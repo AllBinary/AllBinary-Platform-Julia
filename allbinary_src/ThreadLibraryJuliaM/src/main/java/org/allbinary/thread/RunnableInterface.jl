@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+# java-interfaces RunnableInterface Runnable
 
 # Java interface RunnableInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type RunnableInterface <: JObject end

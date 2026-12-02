@@ -25,7 +25,7 @@ const TouchButtonTurnLeftResource_instanceSet = Ref(false)
 function staticGet_instance(::Type{TouchButtonTurnLeftResource})
     if !TouchButtonTurnLeftResource_instanceSet[]
         TouchButtonTurnLeftResource_instanceSet[] = true
-        TouchButtonTurnLeftResource_instanceValue[] = newTouchButtonTurnLeftResource()
+        TouchButtonTurnLeftResource_instanceValue[] = AllBinary.newTouchButtonTurnLeftResource()
     end
     TouchButtonTurnLeftResource_instanceValue[]
 end
@@ -45,11 +45,12 @@ end
 
 
 function initTouchButtonTurnLeftResource(this::TouchButtonTurnLeftResource)
-        initTouchButtonResource(this, "/touch_button_turn_left_arrow_64_by_64.png", "/touch_button_turn_left_arrow_hint_64_by_64.png")
+        jInitBase(:TouchButtonResource, this, "/touch_button_turn_left_arrow_64_by_64.png", "/touch_button_turn_left_arrow_hint_64_by_64.png")
         nothing
 end
 
 function newTouchButtonTurnLeftResource()
+    initializeJavaClass(TouchButtonTurnLeftResource)
     this = TouchButtonTurnLeftResource()
     initTouchButtonTurnLeftResource(this)
     this

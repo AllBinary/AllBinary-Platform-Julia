@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.event
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces VirtualKeyboardEventListenerInterface EventListenerInterface
 
 # Java interface VirtualKeyboardEventListenerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type VirtualKeyboardEventListenerInterface <: JObject end

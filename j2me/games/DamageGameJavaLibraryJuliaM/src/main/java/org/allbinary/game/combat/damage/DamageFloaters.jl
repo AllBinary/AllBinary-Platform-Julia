@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.damage
+# java-import org.allbinary.graphics.paint.Paintable
 
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DamageFloaters <: JObject
@@ -25,7 +26,7 @@ const DamageFloaters_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{DamageFloaters})
     if !DamageFloaters_SINGLETONSet[]
         DamageFloaters_SINGLETONSet[] = true
-        DamageFloaters_SINGLETONValue[] = newDamageFloaters()
+        DamageFloaters_SINGLETONValue[] = AllBinary.newDamageFloaters()
     end
     DamageFloaters_SINGLETONValue[]
 end
@@ -39,7 +40,7 @@ function initFieldsDamageFloaters(this::DamageFloaters)
 end
 
 function initDamageFloaters(this::DamageFloaters)
-    initPaintable(this)
+    jInitBase(:Paintable, this)
     initFieldsDamageFloaters(this)
 end
 

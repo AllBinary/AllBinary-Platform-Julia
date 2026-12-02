@@ -20,7 +20,7 @@ mutable struct BasicDecimal <: JObject
     scaled::Int32
     factor::Int32
     factorValue::Int32
-    BasicDecimal() = new()
+    BasicDecimal() = new(Int64(0), Int32(0), Int32(0), Int32(0))
 end
 
 const BasicDecimal_ZERO_BIGDECIMALValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const BasicDecimal_ZERO_BIGDECIMALSet = Ref(false)
 function staticGet_ZERO_BIGDECIMAL(::Type{BasicDecimal})
     if !BasicDecimal_ZERO_BIGDECIMALSet[]
         BasicDecimal_ZERO_BIGDECIMALSet[] = true
-        BasicDecimal_ZERO_BIGDECIMALValue[] = newBasicDecimal(Int32(0))
+        BasicDecimal_ZERO_BIGDECIMALValue[] = AllBinary.newBasicDecimal((0 % Int32))
     end
     BasicDecimal_ZERO_BIGDECIMALValue[]
 end
@@ -38,20 +38,16 @@ function staticSet_ZERO_BIGDECIMAL(::Type{BasicDecimal}, value)
 end
 
 function initFieldsBasicDecimal(this::BasicDecimal)
-    this.units = Int64(0)
-    this.scaled = Int32(0)
-    this.factor = Int32(0)
-    this.factorValue = Int32(0)
     
-    this.scaled = Int32(0)
+    
     this.factor = AllBinary.getInstance(ScaleFactorFactory).DEFAULT_SCALE_FACTOR
     this.factorValue = AllBinary.getInstance(ScaleFactorFactory).DEFAULT_SCALE_VALUE
     nothing
 end
 
 
-function createBigDecimal(::Type{BasicDecimal}, bigDecimal)
-        return newBasicDecimal(AllBinary.getUnscaled(bigDecimal))
+function createBigDecimal(::Type{BasicDecimal}, bigDecimal::jOverloadType(:BasicDecimal))
+        return AllBinary.newBasicDecimal(AllBinary.getUnscaled(bigDecimal))
 end
 
 
@@ -63,6 +59,7 @@ function initBasicDecimal(this::BasicDecimal, units)
 end
 
 function newBasicDecimal(units)
+    initializeJavaClass(BasicDecimal)
     this = BasicDecimal()
     initBasicDecimal(this, units)
     this
@@ -70,7 +67,7 @@ end
 
 
 function setint(this::BasicDecimal, value)
-        this.units = ((value) % Int64)
+        this.units = jNarrow(Int64, value)
         AllBinary.updateScaled(this)
         nothing
 end
@@ -83,7 +80,7 @@ function setlong(this::BasicDecimal, value)
 end
 
 
-function set(this::BasicDecimal, bigDecimal)
+function set(this::BasicDecimal, bigDecimal::jOverloadType(:BasicDecimal))
         this.units = AllBinary.getUnscaled(bigDecimal)
         AllBinary.updateScaled(this)
         nothing
@@ -91,7 +88,7 @@ end
 
 
 function addint(this::BasicDecimal, value)
-        this.units = this.units + ((value) % Int64)
+        this.units = this.units + jNarrow(Int64, value)
         AllBinary.updateScaled(this)
         nothing
 end
@@ -104,7 +101,7 @@ function addlong(this::BasicDecimal, value)
 end
 
 
-function add(this::BasicDecimal, bigDecimal)
+function add(this::BasicDecimal, bigDecimal::jOverloadType(:BasicDecimal))
         this.units = this.units + AllBinary.getUnscaled(bigDecimal)
         AllBinary.updateScaled(this)
         nothing
@@ -112,7 +109,7 @@ end
 
 
 function subtractint(this::BasicDecimal, value)
-        this.units = this.units - ((value) % Int64)
+        this.units = this.units - jNarrow(Int64, value)
         AllBinary.updateScaled(this)
         nothing
 end
@@ -125,7 +122,7 @@ function subtractlong(this::BasicDecimal, value)
 end
 
 
-function subtract(this::BasicDecimal, bigDecimal)
+function subtract(this::BasicDecimal, bigDecimal::jOverloadType(:BasicDecimal))
         this.units = this.units - AllBinary.getUnscaled(bigDecimal)
         AllBinary.updateScaled(this)
         nothing
@@ -133,7 +130,7 @@ end
 
 
 function multiplyint(this::BasicDecimal, value)
-        this.units = this.units * ((value) % Int64)
+        this.units = this.units * jNarrow(Int64, value)
         AllBinary.updateScaled(this)
         nothing
 end
@@ -146,7 +143,7 @@ function multiplylong(this::BasicDecimal, value)
 end
 
 
-function multiply(this::BasicDecimal, bigDecimal)
+function multiply(this::BasicDecimal, bigDecimal::jOverloadType(:BasicDecimal))
         this.units = this.units * AllBinary.getUnscaled(bigDecimal)
         AllBinary.updateScaled(this)
         nothing
@@ -154,21 +151,21 @@ end
 
 
 function divideint(this::BasicDecimal, value)
-        this.units = this.units ÷ ((value) % Int64)
+        this.units = jDivide(this.units, jNarrow(Int64, value))
         AllBinary.updateScaled(this)
         nothing
 end
 
 
 function dividelong(this::BasicDecimal, value)
-        this.units = this.units ÷ value
+        this.units = jDivide(this.units, value)
         AllBinary.updateScaled(this)
         nothing
 end
 
 
-function divide(this::BasicDecimal, bigDecimal)
-        this.units = this.units ÷ AllBinary.getUnscaled(bigDecimal)
+function divide(this::BasicDecimal, bigDecimal::jOverloadType(:BasicDecimal))
+        this.units = jDivide(this.units, AllBinary.getUnscaled(bigDecimal))
         AllBinary.updateScaled(this)
         nothing
 end
@@ -180,7 +177,7 @@ end
 
 
 function updateScaled(this::BasicDecimal)
-        this.scaled = (((this.units ÷ ((this.factorValue) % Int64))) % Int32)
+        this.scaled = jNarrow(Int32, (jDivide(this.units, jNarrow(Int64, this.factorValue))))
         nothing
 end
 

@@ -24,7 +24,7 @@ const PartInterfaceUtil_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{PartInterfaceUtil})
     if !PartInterfaceUtil_SINGLETONSet[]
         PartInterfaceUtil_SINGLETONSet[] = true
-        PartInterfaceUtil_SINGLETONValue[] = jNewArray(Any, Int32(0), nothing)
+        PartInterfaceUtil_SINGLETONValue[] = jNewArray(Any, (0 % Int32), nothing)
     end
     PartInterfaceUtil_SINGLETONValue[]
 end

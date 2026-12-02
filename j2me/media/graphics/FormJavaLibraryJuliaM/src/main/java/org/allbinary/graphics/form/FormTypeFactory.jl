@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct FormTypeFactory <: JObject
     UNK::Any
@@ -21,7 +23,7 @@ mutable struct FormTypeFactory <: JObject
     TEMP_HORIZONTAL_FORM::Any
     HORIZONTAL_FORM::Any
     VERTICAL_CENTER_FORM::Any
-    FormTypeFactory() = new()
+    FormTypeFactory() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 const FormTypeFactory_instanceValue = Ref{Any}(nothing)
@@ -29,7 +31,7 @@ const FormTypeFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{FormTypeFactory})
     if !FormTypeFactory_instanceSet[]
         FormTypeFactory_instanceSet[] = true
-        FormTypeFactory_instanceValue[] = newFormTypeFactory()
+        FormTypeFactory_instanceValue[] = AllBinary.newFormTypeFactory()
     end
     FormTypeFactory_instanceValue[]
 end
@@ -39,16 +41,11 @@ function staticSet_instance(::Type{FormTypeFactory}, value)
 end
 
 function initFieldsFormTypeFactory(this::FormTypeFactory)
-    this.UNK = nothing
-    this.NULL_FORM_TYPE = nothing
-    this.TEMP_HORIZONTAL_FORM = nothing
-    this.HORIZONTAL_FORM = nothing
-    this.VERTICAL_CENTER_FORM = nothing
     this.UNK = "Unknown FormType"
-    this.NULL_FORM_TYPE = newFormType(AllBinary.getInstance(StringUtil).NULL_STRING)
-    this.TEMP_HORIZONTAL_FORM = newFormType("TempHorizontal")
-    this.HORIZONTAL_FORM = newFormType("Horizontal")
-    this.VERTICAL_CENTER_FORM = newFormType("Vertical")
+    this.NULL_FORM_TYPE = AllBinary.newFormType(AllBinary.getInstance(StringUtil).NULL_STRING)
+    this.TEMP_HORIZONTAL_FORM = AllBinary.newFormType("TempHorizontal")
+    this.HORIZONTAL_FORM = AllBinary.newFormType("Horizontal")
+    this.VERTICAL_CENTER_FORM = AllBinary.newFormType("Vertical")
     nothing
 end
 

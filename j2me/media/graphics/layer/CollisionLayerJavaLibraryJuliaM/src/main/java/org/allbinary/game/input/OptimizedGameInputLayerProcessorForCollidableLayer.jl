@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.layer.AllBinaryGameLayer
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.LayerProcessor
 
 # extends LayerProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OptimizedGameInputLayerProcessorForCollidableLayer <: JObject
@@ -27,25 +31,26 @@ end
 
 
 function initOptimizedGameInputLayerProcessorForCollidableLayer(this::OptimizedGameInputLayerProcessorForCollidableLayer)
-        initLayerProcessor(this, newOptimizedGameInputLayerManager())
+        jInitBase(:LayerProcessor, this, AllBinary.newOptimizedGameInputLayerManager())
         nothing
 end
 
 function newOptimizedGameInputLayerProcessorForCollidableLayer()
+    initializeJavaClass(OptimizedGameInputLayerProcessorForCollidableLayer)
     this = OptimizedGameInputLayerProcessorForCollidableLayer()
     initOptimizedGameInputLayerProcessorForCollidableLayer(this)
     this
 end
 
 
-function processAt(this::OptimizedGameInputLayerProcessorForCollidableLayer, allBinaryLayerManager, layerInterface, index)
+function processAt(this::OptimizedGameInputLayerProcessorForCollidableLayer, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager), layerInterface::jOverloadType(:AllBinaryLayer), index)
         local gameInputInterface = (layerInterface)
         AllBinary.processInput(gameInputInterface, allBinaryLayerManager)
         nothing
 end
 
 
-function isProcessorLayer(this::OptimizedGameInputLayerProcessorForCollidableLayer, layerInterface)
+function isProcessorLayer(this::OptimizedGameInputLayerProcessorForCollidableLayer, layerInterface::jOverloadType(:AllBinaryLayer))
         if AllBinary.implmentsGameInputInterface(layerInterface)
             return true
         else

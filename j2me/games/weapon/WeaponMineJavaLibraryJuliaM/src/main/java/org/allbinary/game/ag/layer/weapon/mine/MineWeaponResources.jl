@@ -14,13 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.weapon.mine
+# java-import org.allbinary.game.layer.resources.BasicGameResources
+# java-import org.allbinary.logic.NullUtil
 
 # extends BasicGameResources: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MineWeaponResources <: JObject
     DROP_TEXT_RESOURCE::Any
     DROP_RESOURCE::Any
     DROP_ICON_RESOURCE::Any
-    MineWeaponResources() = new()
+    MineWeaponResources() = new(nothing, nothing, nothing)
 end
 
 const MineWeaponResources_instanceValue = Ref{Any}(nothing)
@@ -38,9 +40,6 @@ function staticSet_instance(::Type{MineWeaponResources}, value)
 end
 
 function initFieldsMineWeaponResources(this::MineWeaponResources)
-    this.DROP_TEXT_RESOURCE = nothing
-    this.DROP_RESOURCE = nothing
-    this.DROP_ICON_RESOURCE = nothing
     this.DROP_TEXT_RESOURCE = "/mine_drop_text_20_by_20.png"
     this.DROP_RESOURCE = "/mine_drop_20_by_20.png"
     this.DROP_ICON_RESOURCE = "/mine_drop_icon_20_by_20.png"
@@ -50,14 +49,14 @@ end
 
 function getInstance(::Type{MineWeaponResources})
         if staticGet_instance(MineWeaponResources) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(MineWeaponResources, newMineWeaponResources())
+            staticSet_instance(MineWeaponResources, AllBinary.newMineWeaponResources())
         end
         return (staticGet_instance(MineWeaponResources))
 end
 
 
 function initMineWeaponResources(this::MineWeaponResources)
-        initBasicGameResources(this)
+        jInitBase(:BasicGameResources, this)
         initFieldsMineWeaponResources(this)
         local ROOT = "/mine"
         local SMALL = "_20_by_20.png"
@@ -66,11 +65,12 @@ function initMineWeaponResources(this::MineWeaponResources)
         local SIZE_FIVE = SMALL
         local SIZE_SIX = SMALL
         local SIZE = Any[SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]
-        AllBinary.init(this, ROOT, SIZE)
+        jSuperInvoke(AllBinary.init, BasicGameResources, this, ROOT, SIZE)
         nothing
 end
 
 function newMineWeaponResources()
+    initializeJavaClass(MineWeaponResources)
     this = MineWeaponResources()
     initMineWeaponResources(this)
     this

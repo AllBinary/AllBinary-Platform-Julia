@@ -24,7 +24,7 @@ const SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTSet = Ref(false)
 function staticGet_NO_SPECIAL_GAME_INPUT(::Type{SpecialGameInputFactory})
     if !SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTSet[]
         SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTSet[] = true
-        SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTValue[] = newSpecialGameInput()
+        SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTValue[] = AllBinary.newSpecialGameInput()
     end
     SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTValue[]
 end

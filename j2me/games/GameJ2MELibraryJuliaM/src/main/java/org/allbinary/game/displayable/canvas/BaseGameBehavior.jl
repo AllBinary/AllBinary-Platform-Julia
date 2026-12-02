@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.business.advertisement.GameAdStateFactory
+# java-import org.allbinary.game.GameAdState
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.graphics.opengles.CurrentDisplayableFactory
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureFactory
+# java-import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 
 # extends DemoGameBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct BaseGameBehavior <: JObject
@@ -25,7 +31,7 @@ const BaseGameBehavior_instanceCSet = Ref(false)
 function staticGet_instanceC(::Type{BaseGameBehavior})
     if !BaseGameBehavior_instanceCSet[]
         BaseGameBehavior_instanceCSet[] = true
-        BaseGameBehavior_instanceCValue[] = newBaseGameBehavior()
+        BaseGameBehavior_instanceCValue[] = AllBinary.newBaseGameBehavior()
     end
     BaseGameBehavior_instanceCValue[]
 end
@@ -39,7 +45,7 @@ function initFieldsBaseGameBehavior(this::BaseGameBehavior)
 end
 
 function initBaseGameBehavior(this::BaseGameBehavior)
-    initDemoGameBehavior(this)
+    jInitBase(:DemoGameBehavior, this)
     initFieldsBaseGameBehavior(this)
 end
 
@@ -62,7 +68,7 @@ function init(this::BaseGameBehavior)
 end
 
 
-function pause(this::BaseGameBehavior, allBinaryGameCanvas)
+function pause(this::BaseGameBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         local features = AllBinary.getInstance(Features)
         if AllBinary.isDefault(features, AllBinary.getInstance(OpenGLFeatureFactory).OPENGL_AS_GAME_THREAD)
             local currentDisplayableFactory = AllBinary.getInstance(CurrentDisplayableFactory)
@@ -72,7 +78,7 @@ function pause(this::BaseGameBehavior, allBinaryGameCanvas)
 end
 
 
-function unPause(this::BaseGameBehavior, allBinaryGameCanvas)
+function unPause(this::BaseGameBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         if AllBinary.isDefault(AllBinary.getInstance(Features), AllBinary.getInstance(OpenGLFeatureFactory).OPENGL_AS_GAME_THREAD)
             local currentDisplayableFactory = AllBinary.getInstance(CurrentDisplayableFactory)
             AllBinary.setRunnable(currentDisplayableFactory, allBinaryGameCanvas.gameRunnable)
@@ -82,49 +88,49 @@ function unPause(this::BaseGameBehavior, allBinaryGameCanvas)
 end
 
 
-function updateTouch(this::BaseGameBehavior, allBinaryGameCanvas)
+function updateTouch(this::BaseGameBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         AllBinary.updateTouch2(allBinaryGameCanvas)
         nothing
 end
 
 
-function updateScreenButtonPaintable(this::BaseGameBehavior, allBinaryGameCanvas)
+function updateScreenButtonPaintable(this::BaseGameBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         AllBinary.updateScreenButtonPaintable2(allBinaryGameCanvas)
         nothing
 end
 
 
-function setGameState(this::BaseGameBehavior, allBinaryGameCanvas)
+function setGameState(this::BaseGameBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         AllBinary.updateGameState(allBinaryGameCanvas)
         nothing
 end
 
 
-function removeAllGameKeyInputListeners(this::BaseGameBehavior, allBinaryGameCanvas)
+function removeAllGameKeyInputListeners(this::BaseGameBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         AllBinary.removeAllGameKeyInputListeners2(allBinaryGameCanvas)
         nothing
 end
 
 
-function updateEndGameProcessor(this::BaseGameBehavior, allBinaryGameCanvas)
+function updateEndGameProcessor(this::BaseGameBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         AllBinary.updateEndGameProcessor2(allBinaryGameCanvas)
         nothing
 end
 
 
-function buildGame(this::BaseGameBehavior, allBinaryGameCanvas)
+function buildGame(this::BaseGameBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         AllBinary.buildGame2(allBinaryGameCanvas)
         nothing
 end
 
 
-function run(this::BaseGameBehavior, allBinaryGameCanvas)
+function run(this::BaseGameBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         AllBinary.run2(allBinaryGameCanvas)
         nothing
 end
 
 
-function setHighScore(this::BaseGameBehavior, abeClientInformation, allBinaryGameCanvas, name, score, autoSubmit, isLast)
+function setHighScore(this::BaseGameBehavior, abeClientInformation::jOverloadType(:AbeClientInformationInterface), allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas), name, score, autoSubmit, isLast)
         AllBinary.setHighScore2(allBinaryGameCanvas, abeClientInformation, name, score, autoSubmit, isLast)
         nothing
 end

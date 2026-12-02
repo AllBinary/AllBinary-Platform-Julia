@@ -14,11 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.input.mapping.PersistentInputMapping
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct PlatformInputMappingFactory <: JObject
     logUtil::Any
     inputToGameKeyMapping::Any
-    PlatformInputMappingFactory() = new()
+    PlatformInputMappingFactory() = new(nothing, nothing)
 end
 
 const PlatformInputMappingFactory_instanceValue = Ref{Any}(nothing)
@@ -26,7 +29,7 @@ const PlatformInputMappingFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{PlatformInputMappingFactory})
     if !PlatformInputMappingFactory_instanceSet[]
         PlatformInputMappingFactory_instanceSet[] = true
-        PlatformInputMappingFactory_instanceValue[] = newPlatformInputMappingFactory()
+        PlatformInputMappingFactory_instanceValue[] = AllBinary.newPlatformInputMappingFactory()
     end
     PlatformInputMappingFactory_instanceValue[]
 end
@@ -36,8 +39,6 @@ function staticSet_instance(::Type{PlatformInputMappingFactory}, value)
 end
 
 function initFieldsPlatformInputMappingFactory(this::PlatformInputMappingFactory)
-    this.logUtil = nothing
-    this.inputToGameKeyMapping = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.inputToGameKeyMapping = AllBinary.getNullInstance(PersistentInputMapping)
     nothing
@@ -62,7 +63,7 @@ end
 function getPersistentInputMappingInstance(this::PlatformInputMappingFactory)
         try
             if this.inputToGameKeyMapping === AllBinary.getNullInstance(PersistentInputMapping)
-                this.inputToGameKeyMapping = newMotionLaptopGameInputMapping()
+                this.inputToGameKeyMapping = AllBinary.newMotionLaptopGameInputMapping()
             end
         catch e
             local commonStrings = AllBinary.getInstance(CommonStrings)

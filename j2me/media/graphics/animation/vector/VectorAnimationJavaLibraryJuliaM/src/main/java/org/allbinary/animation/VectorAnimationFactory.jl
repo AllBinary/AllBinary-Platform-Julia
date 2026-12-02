@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.graphics.color.BasicColor
+# java-interfaces VectorAnimationFactory VectorAnimationFactoryInterface
 
 mutable struct VectorAnimationFactory <: JObject
     VectorAnimationFactory() = new()
@@ -35,7 +37,7 @@ function newVectorAnimationFactory()
 end
 
 
-function getInstance(this::VectorAnimationFactory, points, basicColor)
-        return newVectorAnimation(points, basicColor, AllBinary.getInstance(AnimationBehavior))
+function getInstance(this::VectorAnimationFactory, points, basicColor::jOverloadType(:BasicColor))
+        return AllBinary.newVectorAnimation(points, basicColor, AllBinary.getInstance(AnimationBehavior))
 end
 

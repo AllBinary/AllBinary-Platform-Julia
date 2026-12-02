@@ -19,14 +19,11 @@ mutable struct BasicLayerPlacement <: JObject
     layerType::Any
     width::Int32
     height::Int32
-    BasicLayerPlacement() = new()
+    BasicLayerPlacement() = new(nothing, Int32(0), Int32(0))
 end
 
 
 function initFieldsBasicLayerPlacement(this::BasicLayerPlacement)
-    this.layerType = nothing
-    this.width = Int32(0)
-    this.height = Int32(0)
     
     
     
@@ -34,7 +31,7 @@ function initFieldsBasicLayerPlacement(this::BasicLayerPlacement)
 end
 
 
-function initBasicLayerPlacement(this::BasicLayerPlacement, layerType, width, height)
+function initBasicLayerPlacement(this::BasicLayerPlacement, layerType::jOverloadType(:LayerPlacementType), width, height)
         initFieldsBasicLayerPlacement(this)
         this.layerType = layerType
         this.width = width
@@ -42,7 +39,8 @@ function initBasicLayerPlacement(this::BasicLayerPlacement, layerType, width, he
         nothing
 end
 
-function newBasicLayerPlacement(layerType, width, height)
+function newBasicLayerPlacement(layerType::jOverloadType(:LayerPlacementType), width, height)
+    initializeJavaClass(BasicLayerPlacement)
     this = BasicLayerPlacement()
     initBasicLayerPlacement(this, layerType, width, height)
     this
@@ -64,7 +62,7 @@ function getLayerType(this::BasicLayerPlacement)
 end
 
 
-function setLayerType(this::BasicLayerPlacement, layerType)
+function setLayerType(this::BasicLayerPlacement, layerType::jOverloadType(:LayerPlacementType))
         this.layerType = layerType
         nothing
 end

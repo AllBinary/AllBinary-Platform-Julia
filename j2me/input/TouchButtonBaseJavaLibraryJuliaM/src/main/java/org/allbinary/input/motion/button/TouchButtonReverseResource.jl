@@ -25,7 +25,7 @@ const TouchButtonReverseResource_instanceSet = Ref(false)
 function staticGet_instance(::Type{TouchButtonReverseResource})
     if !TouchButtonReverseResource_instanceSet[]
         TouchButtonReverseResource_instanceSet[] = true
-        TouchButtonReverseResource_instanceValue[] = newTouchButtonReverseResource()
+        TouchButtonReverseResource_instanceValue[] = AllBinary.newTouchButtonReverseResource()
     end
     TouchButtonReverseResource_instanceValue[]
 end
@@ -45,11 +45,12 @@ end
 
 
 function initTouchButtonReverseResource(this::TouchButtonReverseResource)
-        initTouchButtonResource(this, "/touch_button_reverse_64_by_64.png", "/touch_button_reverse_hint_64_by_64.png")
+        jInitBase(:TouchButtonResource, this, "/touch_button_reverse_64_by_64.png", "/touch_button_reverse_hint_64_by_64.png")
         nothing
 end
 
 function newTouchButtonReverseResource()
+    initializeJavaClass(TouchButtonReverseResource)
     this = TouchButtonReverseResource()
     initTouchButtonReverseResource(this)
     this

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.damage
+# java-interfaces DamageableBaseBehavior DamageableInterface
 
 mutable struct DamageableBaseBehavior <: JObject
     DamageableBaseBehavior() = new()
@@ -24,7 +25,7 @@ const DamageableBaseBehavior_instanceSet = Ref(false)
 function staticGet_instance(::Type{DamageableBaseBehavior})
     if !DamageableBaseBehavior_instanceSet[]
         DamageableBaseBehavior_instanceSet[] = true
-        DamageableBaseBehavior_instanceValue[] = newDamageableBaseBehavior()
+        DamageableBaseBehavior_instanceValue[] = AllBinary.newDamageableBaseBehavior()
     end
     DamageableBaseBehavior_instanceValue[]
 end
@@ -54,7 +55,7 @@ end
 
 
 function getName(this::DamageableBaseBehavior)
-        return jClassName(this)
+        return getName(getClass(this))
 end
 
 
@@ -65,6 +66,6 @@ end
 
 
 function getDamage(this::DamageableBaseBehavior, damageType)
-        return Int32(6000)
+        return (6000 % Int32)
 end
 

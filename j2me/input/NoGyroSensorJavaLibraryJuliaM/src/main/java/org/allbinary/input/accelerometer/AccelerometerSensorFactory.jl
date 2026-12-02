@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.accelerometer
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.SensorFeatureFactory
+# java-import org.allbinary.input.gyro.AllBinaryOrientationSensor
 
 mutable struct AccelerometerSensorFactory <: JObject
     AccelerometerSensorFactory() = new()
@@ -56,7 +59,7 @@ function init(::Type{AccelerometerSensorFactory})
         elseif AllBinary.isFeature(features, sensorFeatureFactory.SIMULATED_ORIENTATION_SENSORS)
             throw(jNewException("Exception", "No Simulation Sensors"))
         elseif AllBinary.isFeature(features, sensorFeatureFactory.NO_ORIENTATION)
-            staticSet_allBinaryAccelerometerSensor(AccelerometerSensorFactory, newNoAccelerometerSensor())
+            staticSet_allBinaryAccelerometerSensor(AccelerometerSensorFactory, AllBinary.newNoAccelerometerSensor())
         else
             throw(jNewException("Exception", "Not Such SensorFeature"))
         end

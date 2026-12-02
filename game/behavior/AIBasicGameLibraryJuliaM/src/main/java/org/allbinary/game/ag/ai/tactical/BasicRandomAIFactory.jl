@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.tactical
+# java-import org.allbinary.ai.ArtificialIntelligenceInterface
+# java-import org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface
+# java-import org.allbinary.game.ai.BasicAI
+# java-import org.allbinary.game.ag.ai.InputProbability
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.util.visitor.Visitor
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces BasicRandomAIFactory ArtificialIntelligenceInterfaceFactoryInterface
 
 mutable struct BasicRandomAIFactory <: JObject
     BasicRandomAIFactory() = new()
@@ -35,12 +44,12 @@ function newBasicRandomAIFactory()
 end
 
 
-function getInstance(this::BasicRandomAIFactory, hashtable, ownerLayerInterface, gameInput)
+function getInstance(this::BasicRandomAIFactory, hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
         local visitor = (AllBinary.get(hashtable, (staticGet_AI_VISITOR(BasicAI))))
         if visitor === nothing
             throw(jNewException("Exception", "No Visitor Provided"))
         end
         local inputProbability = (AllBinary.get(hashtable, (staticGet_INPUT_PROBABILITY(InputProbability))))
-        return newBasicRandomAI(ownerLayerInterface, gameInput, inputProbability, visitor)
+        return AllBinary.newBasicRandomAI(ownerLayerInterface, gameInput, inputProbability, visitor)
 end
 

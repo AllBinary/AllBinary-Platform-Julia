@@ -14,6 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.DisposalUtil
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.graphics.Anchor
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
+# java-import org.allbinary.util.CircularIndexUtil
 
 # extends IndexedAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TweenedImageAnimation <: JObject
@@ -23,17 +31,11 @@ mutable struct TweenedImageAnimation <: JObject
     totalFrames::Int32
     circularIndexUtil::Any
     anchor::Int32
-    TweenedImageAnimation() = new()
+    TweenedImageAnimation() = new(nothing, Int32(0), Int32(0), Int32(0), nothing, Int32(0))
 end
 
 
 function initFieldsTweenedImageAnimation(this::TweenedImageAnimation)
-    this.image = nothing
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.totalFrames = Int32(0)
-    this.circularIndexUtil = nothing
-    this.anchor = Int32(0)
     
     
     
@@ -44,8 +46,8 @@ function initFieldsTweenedImageAnimation(this::TweenedImageAnimation)
 end
 
 
-function initTweenedImageAnimation(this::TweenedImageAnimation, image, dx, dy, totalFrames, animationBehavior)
-        initIndexedAnimation(this, animationBehavior)
+function initTweenedImageAnimation(this::TweenedImageAnimation, image::jOverloadType(:Image), dx, dy, totalFrames, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:IndexedAnimation, this, animationBehavior)
         initFieldsTweenedImageAnimation(this)
         this.image = image
         this.dx = dx
@@ -55,7 +57,8 @@ function initTweenedImageAnimation(this::TweenedImageAnimation, image, dx, dy, t
         nothing
 end
 
-function newTweenedImageAnimation(image, dx, dy, totalFrames, animationBehavior)
+function newTweenedImageAnimation(image::jOverloadType(:Image), dx, dy, totalFrames, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(TweenedImageAnimation)
     this = TweenedImageAnimation()
     initTweenedImageAnimation(this, image, dx, dy, totalFrames, animationBehavior)
     this
@@ -106,7 +109,7 @@ function getSequence(this::TweenedImageAnimation)
 end
 
 
-function paintXY(this::TweenedImageAnimation, graphics, x, y)
+function paintXY(this::TweenedImageAnimation, graphics::jOverloadType(:Graphics), x, y)
         local frame::Int32 = AllBinary.getFrame(this)
         local currentX::Int32 = this.dx * frame
         local currentY::Int32 = this.dy * frame

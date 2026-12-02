@@ -10,7 +10,7 @@ const E_eSet = Ref(false)
 function staticGet_e(::Type{E})
     if !E_eSet[]
         E_eSet[] = true
-        E_eValue[] = newE()
+        E_eValue[] = AllBinary.newE()
     end
     E_eValue[]
 end

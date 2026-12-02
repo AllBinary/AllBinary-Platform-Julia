@@ -14,6 +14,24 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable
+# java-import javax.microedition.lcdui.Displayable
+# java-import org.allbinary.AndroidUtil
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.graphics.displayable.event.DisplayChangeEvent
+# java-import org.allbinary.graphics.displayable.event.DisplayChangeEventHandler
+# java-import org.allbinary.graphics.displayable.event.LastDisplayChangeEventHandler
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureFactory
+# java-import org.allbinary.graphics.threed.SWTJOGLProcessor
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.system.os.GenericOperatingSystem
+# java-import org.allbinary.logic.system.os.OperatingSystemFactory
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct DisplayInfoSingleton <: JObject
     logUtil::Any
@@ -54,7 +72,7 @@ mutable struct DisplayInfoSingleton <: JObject
     FULL::Any
     LAST::Any
     LAST_HALF::Any
-    DisplayInfoSingleton() = new()
+    DisplayInfoSingleton() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, Int32(0), Int32(0), Int32(0), Int32(0), 0.0f0, Int32(0), Int32(0), Int32(0), Int32(0), nothing, 0.0f0, 0.0f0, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const DisplayInfoSingleton_SINGLETONValue = Ref{Any}(nothing)
@@ -62,7 +80,7 @@ const DisplayInfoSingleton_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{DisplayInfoSingleton})
     if !DisplayInfoSingleton_SINGLETONSet[]
         DisplayInfoSingleton_SINGLETONSet[] = true
-        DisplayInfoSingleton_SINGLETONValue[] = newDisplayInfoSingleton()
+        DisplayInfoSingleton_SINGLETONValue[] = AllBinary.newDisplayInfoSingleton()
     end
     DisplayInfoSingleton_SINGLETONValue[]
 end
@@ -72,44 +90,6 @@ function staticSet_SINGLETON(::Type{DisplayInfoSingleton}, value)
 end
 
 function initFieldsDisplayInfoSingleton(this::DisplayInfoSingleton)
-    this.logUtil = nothing
-    this.commonLabels = nothing
-    this.commonSeps = nothing
-    this.commonStrings = nothing
-    this.ORIENTATION = nothing
-    this.ADJUSTING_FOR_SCALING_IN_PORTRAIT = nothing
-    this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE = nothing
-    this.last = nothing
-    this.lastHalf = nothing
-    this.full = nothing
-    this.top = Int32(0)
-    this.left = Int32(0)
-    this.xOffset = Int32(0)
-    this.yOffset = Int32(0)
-    this.scaleLargestTo = 0.0f0
-    this.WIDTH = Int32(0)
-    this.HEIGHT = Int32(0)
-    this.CUSTOM_WIDTH = Int32(0)
-    this.CUSTOM_HEIGHT = Int32(0)
-    this.scalableListener = nothing
-    this.displayRatio = 0.0f0
-    this.ratio = 0.0f0
-    this.SET_LAST_SIZE_METHOD_NAME = nothing
-    this.FULL_WIDTH = nothing
-    this.FULL_HEIGHT = nothing
-    this.LAST_WIDTH = nothing
-    this.LAST_HEIGHT = nothing
-    this.PORTRAIT = nothing
-    this.LANDSCAPE = nothing
-    this.displayChangeEvent = nothing
-    this.FIRE_METHOD_NAME = nothing
-    this.REASON = nothing
-    this.UPDATE_FROM_ORIENTATION_CHANGE = nothing
-    this.list = nothing
-    this.DISPLAY_INFO = nothing
-    this.FULL = nothing
-    this.LAST = nothing
-    this.LAST_HALF = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonLabels = AllBinary.getInstance(CommonLabels)
     this.commonSeps = AllBinary.getInstance(CommonSeps)
@@ -117,20 +97,20 @@ function initFieldsDisplayInfoSingleton(this::DisplayInfoSingleton)
     this.ORIENTATION = "ORIENTATION"
     this.ADJUSTING_FOR_SCALING_IN_PORTRAIT = "Adjusting for Scaling in portrait display ratio: "
     this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE = "Adjusting for Scaling in landscape display ratio: "
-    this.last = jNewArray(Int32, Int32(4), Int32(0))
-    this.lastHalf = jNewArray(Int32, Int32(4), Int32(0))
-    this.full = jNewArray(Int32, Int32(4), Int32(0))
-    this.top = Int32(0)
-    this.left = Int32(0)
-    this.xOffset = Int32(0)
-    this.yOffset = Int32(0)
-    this.scaleLargestTo = 0.0f0
-    this.WIDTH = Int32(0)
-    this.HEIGHT = Int32(1)
-    this.CUSTOM_WIDTH = Int32(2)
-    this.CUSTOM_HEIGHT = Int32(3)
-    this.scalableListener = newBaseScalable()
-    this.displayRatio = 0.0f0
+    this.last = jNewArray(Int32, (4 % Int32), Int32(0))
+    this.lastHalf = jNewArray(Int32, (4 % Int32), Int32(0))
+    this.full = jNewArray(Int32, (4 % Int32), Int32(0))
+    
+    
+    
+    
+    
+    this.WIDTH = (0 % Int32)
+    this.HEIGHT = (1 % Int32)
+    this.CUSTOM_WIDTH = (2 % Int32)
+    this.CUSTOM_HEIGHT = (3 % Int32)
+    this.scalableListener = AllBinary.newBaseScalable()
+    
     this.ratio = 1.0f0
     this.SET_LAST_SIZE_METHOD_NAME = "setLastSize"
     this.FULL_WIDTH = " FullWidth: "
@@ -139,11 +119,11 @@ function initFieldsDisplayInfoSingleton(this::DisplayInfoSingleton)
     this.LAST_HEIGHT = " LastHeight: "
     this.PORTRAIT = "Portrait"
     this.LANDSCAPE = "Landscape"
-    this.displayChangeEvent = newDisplayChangeEvent(this)
+    this.displayChangeEvent = AllBinary.newDisplayChangeEvent(this)
     this.FIRE_METHOD_NAME = "fire"
     this.REASON = "reason: "
     this.UPDATE_FROM_ORIENTATION_CHANGE = "Updating from Orientation Change "
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     this.DISPLAY_INFO = "Display Info: "
     this.FULL = "full"
     this.LAST = "last"
@@ -161,12 +141,12 @@ function initDisplayInfoSingleton(this::DisplayInfoSingleton)
         initFieldsDisplayInfoSingleton(this)
         local size::Int32 = jArrayLength(this.last)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
-            this.last[index + 1] = Int32(0)
-            this.lastHalf[index + 1] = Int32(0)
-            this.full[index + 1] = Int32(0)
+            this.last[index + 1] = (0 % Int32)
+            this.lastHalf[index + 1] = (0 % Int32)
+            this.full[index + 1] = (0 % Int32)
             finally
                 index += Int32(1)
             end
@@ -181,6 +161,7 @@ function initDisplayInfoSingleton(this::DisplayInfoSingleton)
 end
 
 function newDisplayInfoSingleton()
+    initializeJavaClass(DisplayInfoSingleton)
     this = DisplayInfoSingleton()
     initDisplayInfoSingleton(this)
     this
@@ -222,23 +203,23 @@ end
 
 
 function setLastSizeForce(this::DisplayInfoSingleton, aLastWidth, aLastHeight, reason)
-        local stringMaker = newStringMaker()
+        local stringMaker = AllBinary.newStringMaker()
         AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(stringMaker, AllBinary.getInstance(CommonLabels).START_LABEL), reason)), this, this.SET_LAST_SIZE_METHOD_NAME)
         local aFullWidth::Int32 = aLastWidth
         local aFullHeight::Int32 = aLastHeight
-        AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+        AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
         AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(stringMaker, this.FULL_WIDTH), aFullWidth), this.FULL_HEIGHT), aFullHeight), AllBinary.toString(this))), this, this.SET_LAST_SIZE_METHOD_NAME)
         local operatingSystemInterface = AllBinary.getOperatingSystemInstance(AllBinary.getInstance(OperatingSystemFactory))
         if AllBinary.isOverScan(operatingSystemInterface)
-            aLastWidth = aLastWidth * AllBinary.getOverScanXPercent(operatingSystemInterface) ÷ Int32(100)
-            aLastHeight = aLastHeight * AllBinary.getOverScanYPercent(operatingSystemInterface) ÷ Int32(100)
+            aLastWidth = jDivide(aLastWidth * AllBinary.getOverScanXPercent(operatingSystemInterface), (100 % Int32))
+            aLastHeight = jDivide(aLastHeight * AllBinary.getOverScanYPercent(operatingSystemInterface), (100 % Int32))
         end
         if AllBinary.isScalable(operatingSystemInterface)
             if AllBinary.isPortraitWH(this, aLastWidth, aLastHeight)
                 if Float32(aLastHeight) > this.scaleLargestTo
-                    this.displayRatio = this.scaleLargestTo ÷ Float32(aLastHeight)
-                    this.ratio = Float32(aLastHeight) ÷ this.scaleLargestTo
-                    AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                    this.displayRatio = jDivide(this.scaleLargestTo, Float32(aLastHeight))
+                    this.ratio = jDivide(Float32(aLastHeight), this.scaleLargestTo)
+                    AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                     AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendfloat(AllBinary.append(stringMaker, this.ADJUSTING_FOR_SCALING_IN_PORTRAIT), this.displayRatio)), this, this.SET_LAST_SIZE_METHOD_NAME)
                     aLastWidth = (jToInt32((Float32(aLastWidth) * this.displayRatio)) % Int32)
                     aLastHeight = (jToInt32((Float32(aLastHeight) * this.displayRatio)) % Int32)
@@ -249,9 +230,9 @@ function setLastSizeForce(this::DisplayInfoSingleton, aLastWidth, aLastHeight, r
                 end
             else
                 if Float32(aLastWidth) > this.scaleLargestTo
-                    this.displayRatio = this.scaleLargestTo ÷ Float32(aLastWidth)
-                    this.ratio = Float32(aLastWidth) ÷ this.scaleLargestTo
-                    AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                    this.displayRatio = jDivide(this.scaleLargestTo, Float32(aLastWidth))
+                    this.ratio = jDivide(Float32(aLastWidth), this.scaleLargestTo)
+                    AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                     AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendfloat(AllBinary.append(stringMaker, this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE), this.displayRatio)), this, this.SET_LAST_SIZE_METHOD_NAME)
                     aLastWidth = (jToInt32((Float32(aLastWidth) * this.displayRatio)) % Int32)
                     aLastHeight = (jToInt32((Float32(aLastHeight) * this.displayRatio)) % Int32)
@@ -262,7 +243,7 @@ function setLastSizeForce(this::DisplayInfoSingleton, aLastWidth, aLastHeight, r
                 end
             end
         end
-        AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+        AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
         AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(stringMaker, this.LAST_WIDTH), aLastWidth), this.LAST_HEIGHT), aLastHeight)), this, this.SET_LAST_SIZE_METHOD_NAME)
         this.xOffset = aFullWidth - aLastWidth
         this.yOffset = aFullHeight - aLastHeight
@@ -271,9 +252,9 @@ function setLastSizeForce(this::DisplayInfoSingleton, aLastWidth, aLastHeight, r
         this.full[this.WIDTH + 1] = aFullWidth
         this.full[this.HEIGHT + 1] = aFullHeight
         this.last[this.WIDTH + 1] = aLastWidth
-        this.lastHalf[this.WIDTH + 1] = (this.last[this.WIDTH + 1] >> Int32(1))
+        this.lastHalf[this.WIDTH + 1] = (this.last[this.WIDTH + 1] >> (1 % Int32))
         this.last[this.HEIGHT + 1] = aLastHeight
-        this.lastHalf[this.HEIGHT + 1] = (this.last[this.HEIGHT + 1] >> Int32(1))
+        this.lastHalf[this.HEIGHT + 1] = (this.last[this.HEIGHT + 1] >> (1 % Int32))
         AllBinary.setCustom(AllBinary.getInstance(SWTJOGLProcessor), aLastWidth, aLastHeight, this.ratio)
         AllBinary.add(this, this.SET_LAST_SIZE_METHOD_NAME)
         nothing
@@ -295,9 +276,9 @@ end
 
 
 function add(this::DisplayInfoSingleton, reason)
-        local stringMaker = newStringMaker()
+        local stringMaker = AllBinary.newStringMaker()
         AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(stringMaker, this.REASON), reason)), this, this.FIRE_METHOD_NAME)
-        AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+        AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
         AllBinary.putF(this.logUtil, AllBinary.toStringAppend(this, stringMaker), this, this.FIRE_METHOD_NAME)
         AllBinary.add(this.list, reason)
         nothing
@@ -306,7 +287,7 @@ end
 
 function process(this::DisplayInfoSingleton)
         try
-            if AllBinary.size(this.list) > Int32(0)
+            if AllBinary.size(this.list) > (0 % Int32)
                 AllBinary.processForced(this)
             end
             AllBinary.clear(this.list)
@@ -331,30 +312,30 @@ function processForced(this::DisplayInfoSingleton)
 end
 
 
-function update(this::DisplayInfoSingleton, displayable, reason)
+function update(this::DisplayInfoSingleton, displayable::jOverloadType(:Displayable), reason)
         local aLastWidth::Int32 = AllBinary.getWidth(displayable)
         local aLastHeight::Int32 = AllBinary.getHeight(displayable)
         local aFullWidth::Int32 = aLastWidth
         local aFullHeight::Int32 = aLastHeight
-        local stringMaker = newStringMaker()
+        local stringMaker = AllBinary.newStringMaker()
         AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.append(stringMaker, AllBinary.getInstance(CommonLabels).START_LABEL), reason), this.LAST_WIDTH), aLastWidth), this.LAST_HEIGHT), aLastHeight), this.commonSeps.SPACE), AllBinary.toString(this))), this, this.commonStrings.UPDATE)
-        if aLastWidth > Int32(0) && aLastHeight > Int32(0)
+        if aLastWidth > (0 % Int32) && aLastHeight > (0 % Int32)
             local features = AllBinary.getInstance(Features)
             local openGLFeatureFactory = AllBinary.getInstance(OpenGLFeatureFactory)
             if !AllBinary.isDefault(features, openGLFeatureFactory.OPENGL) || this.last[this.WIDTH + 1] != aLastWidth || this.last[this.HEIGHT + 1] != aLastHeight
-                AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                 AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(stringMaker, this.UPDATE_FROM_ORIENTATION_CHANGE)), this, this.commonStrings.UPDATE)
                 local operatingSystemInterface = AllBinary.getOperatingSystemInstance(AllBinary.getInstance(OperatingSystemFactory))
                 if AllBinary.isOverScan(operatingSystemInterface)
-                    aLastWidth = aLastWidth * AllBinary.getOverScanXPercent(operatingSystemInterface) ÷ Int32(100)
-                    aLastHeight = aLastHeight * AllBinary.getOverScanYPercent(operatingSystemInterface) ÷ Int32(100)
+                    aLastWidth = jDivide(aLastWidth * AllBinary.getOverScanXPercent(operatingSystemInterface), (100 % Int32))
+                    aLastHeight = jDivide(aLastHeight * AllBinary.getOverScanYPercent(operatingSystemInterface), (100 % Int32))
                 end
                 if AllBinary.isScalable(operatingSystemInterface)
                     if AllBinary.isPortraitWH(this, aLastWidth, aLastHeight)
                         if Float32(aLastHeight) > this.scaleLargestTo
-                            this.displayRatio = this.scaleLargestTo ÷ Float32(aLastHeight)
-                            this.ratio = Float32(aLastHeight) ÷ this.scaleLargestTo
-                            AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                            this.displayRatio = jDivide(this.scaleLargestTo, Float32(aLastHeight))
+                            this.ratio = jDivide(Float32(aLastHeight), this.scaleLargestTo)
+                            AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                             AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendfloat(AllBinary.append(stringMaker, this.ADJUSTING_FOR_SCALING_IN_PORTRAIT), this.displayRatio)), this, this.commonStrings.UPDATE)
                             aLastWidth = (jToInt32((Float32(aLastWidth) * this.displayRatio)) % Int32)
                             aLastHeight = (jToInt32((Float32(aLastHeight) * this.displayRatio)) % Int32)
@@ -365,9 +346,9 @@ function update(this::DisplayInfoSingleton, displayable, reason)
                         end
                     else
                         if Float32(aLastWidth) > this.scaleLargestTo
-                            this.displayRatio = this.scaleLargestTo ÷ Float32(aLastWidth)
-                            this.ratio = Float32(aLastWidth) ÷ this.scaleLargestTo
-                            AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                            this.displayRatio = jDivide(this.scaleLargestTo, Float32(aLastWidth))
+                            this.ratio = jDivide(Float32(aLastWidth), this.scaleLargestTo)
+                            AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                             AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendfloat(AllBinary.append(stringMaker, this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE), this.displayRatio)), this, this.commonStrings.UPDATE)
                             aLastWidth = (jToInt32((Float32(aLastWidth) * this.displayRatio)) % Int32)
                             aLastHeight = (jToInt32((Float32(aLastHeight) * this.displayRatio)) % Int32)
@@ -378,7 +359,7 @@ function update(this::DisplayInfoSingleton, displayable, reason)
                         end
                     end
                 end
-                AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                 AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.append(stringMaker, this.UPDATE_FROM_ORIENTATION_CHANGE), this.LAST_WIDTH), aLastWidth), this.LAST_HEIGHT), aLastHeight)), this, this.commonStrings.UPDATE)
                 this.xOffset = aFullWidth - aLastWidth
                 this.yOffset = aFullHeight - aLastHeight
@@ -387,9 +368,9 @@ function update(this::DisplayInfoSingleton, displayable, reason)
                 this.full[this.WIDTH + 1] = aFullWidth
                 this.full[this.HEIGHT + 1] = aFullHeight
                 this.last[this.WIDTH + 1] = aLastWidth
-                this.lastHalf[this.WIDTH + 1] = (this.last[this.WIDTH + 1] >> Int32(1))
+                this.lastHalf[this.WIDTH + 1] = (this.last[this.WIDTH + 1] >> (1 % Int32))
                 this.last[this.HEIGHT + 1] = aLastHeight
-                this.lastHalf[this.HEIGHT + 1] = (this.last[this.HEIGHT + 1] >> Int32(1))
+                this.lastHalf[this.HEIGHT + 1] = (this.last[this.HEIGHT + 1] >> (1 % Int32))
                 AllBinary.setCustom(AllBinary.getInstance(SWTJOGLProcessor), aLastWidth, aLastHeight, this.ratio)
                 AllBinary.add(this, this.commonStrings.UPDATE)
             end
@@ -399,12 +380,12 @@ end
 
 
 function toString(this::DisplayInfoSingleton)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         return AllBinary.toStringAppend(this, stringBuffer)
 end
 
 
-function toStringAppend(this::DisplayInfoSingleton, stringBuffer)
+function toStringAppend(this::DisplayInfoSingleton, stringBuffer::jOverloadType(:StringMaker))
         AllBinary.append(stringBuffer, this.DISPLAY_INFO)
         AllBinary.append(stringBuffer, this.FULL)
         AllBinary.append(stringBuffer, this.commonLabels.WIDTH_LABEL)
@@ -487,14 +468,14 @@ end
 
 function setCustom(this::DisplayInfoSingleton, width, height)
         this.last[this.CUSTOM_WIDTH + 1] = width
-        this.lastHalf[this.CUSTOM_WIDTH + 1] = (this.last[this.CUSTOM_WIDTH + 1] >> Int32(1))
+        this.lastHalf[this.CUSTOM_WIDTH + 1] = (this.last[this.CUSTOM_WIDTH + 1] >> (1 % Int32))
         this.last[this.CUSTOM_HEIGHT + 1] = height
-        this.lastHalf[this.CUSTOM_HEIGHT + 1] = (this.last[this.CUSTOM_HEIGHT + 1] >> Int32(1))
+        this.lastHalf[this.CUSTOM_HEIGHT + 1] = (this.last[this.CUSTOM_HEIGHT + 1] >> (1 % Int32))
         nothing
 end
 
 
-function setScalableListener(this::DisplayInfoSingleton, scalableListener)
+function setScalableListener(this::DisplayInfoSingleton, scalableListener::jOverloadType(:BaseScalable))
         this.scalableListener = scalableListener
         nothing
 end

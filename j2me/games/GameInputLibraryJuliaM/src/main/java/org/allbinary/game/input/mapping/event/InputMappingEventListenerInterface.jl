@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.mapping.event
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces InputMappingEventListenerInterface EventListenerInterface
 
 # Java interface InputMappingEventListenerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type InputMappingEventListenerInterface <: JObject end

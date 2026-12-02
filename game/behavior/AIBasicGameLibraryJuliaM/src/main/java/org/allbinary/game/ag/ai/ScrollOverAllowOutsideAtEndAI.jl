@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import org.allbinary.game.ai.BasicAI
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
 
 # extends BasicAI: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ScrollOverAllowOutsideAtEndAI <: JObject
@@ -26,19 +31,20 @@ function initFieldsScrollOverAllowOutsideAtEndAI(this::ScrollOverAllowOutsideAtE
 end
 
 
-function initScrollOverAllowOutsideAtEndAI(this::ScrollOverAllowOutsideAtEndAI, ownerLayerInterface, gameInput)
-        initBasicAI(this, ownerLayerInterface, gameInput)
+function initScrollOverAllowOutsideAtEndAI(this::ScrollOverAllowOutsideAtEndAI, ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        jInitBase(:BasicAI, this, ownerLayerInterface, gameInput)
         nothing
 end
 
-function newScrollOverAllowOutsideAtEndAI(ownerLayerInterface, gameInput)
+function newScrollOverAllowOutsideAtEndAI(ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+    initializeJavaClass(ScrollOverAllowOutsideAtEndAI)
     this = ScrollOverAllowOutsideAtEndAI()
     initScrollOverAllowOutsideAtEndAI(this, ownerLayerInterface, gameInput)
     this
 end
 
 
-function processAI(this::ScrollOverAllowOutsideAtEndAI, allBinaryLayerManager)
+function processAI(this::ScrollOverAllowOutsideAtEndAI, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         local ownerLayerInterface = AllBinary.getOwnerLayerInterface(this)
         local x::Int32 = AllBinary.getXP(ownerLayerInterface)
         local y::Int32 = AllBinary.getYP(ownerLayerInterface)
@@ -52,10 +58,10 @@ function processAI(this::ScrollOverAllowOutsideAtEndAI, allBinaryLayerManager)
             AllBinary.setPosition(ownerLayerInterface, x, -height, AllBinary.getZP(ownerLayerInterface))
         end
         if x < -width
-            AllBinary.setPosition(ownerLayerInterface, AllBinary.getLastWidth(displayInfo) + width, y, AllBinary.getZP(ownerLayerInterface))
+            AllBinary.setPosition(ownerLayerInterface, jAdd(AllBinary.getLastWidth(displayInfo), width), y, AllBinary.getZP(ownerLayerInterface))
         end
         if y < -height
-            AllBinary.setPosition(ownerLayerInterface, x, AllBinary.getLastHeight(displayInfo) + height, AllBinary.getZP(ownerLayerInterface))
+            AllBinary.setPosition(ownerLayerInterface, x, jAdd(AllBinary.getLastHeight(displayInfo), height), AllBinary.getZP(ownerLayerInterface))
         end
         nothing
 end

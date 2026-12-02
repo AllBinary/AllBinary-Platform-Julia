@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
+# java-import javax.microedition.lcdui.Image
 
 mutable struct ImageCompleteUtil <: JObject
     ImageCompleteUtil() = new()
@@ -24,7 +25,7 @@ const ImageCompleteUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ImageCompleteUtil})
     if !ImageCompleteUtil_instanceSet[]
         ImageCompleteUtil_instanceSet[] = true
-        ImageCompleteUtil_instanceValue[] = newImageCompleteUtil()
+        ImageCompleteUtil_instanceValue[] = AllBinary.newImageCompleteUtil()
     end
     ImageCompleteUtil_instanceValue[]
 end
@@ -53,7 +54,7 @@ function getInstance(::Type{ImageCompleteUtil})
 end
 
 
-function waitForImage(this::ImageCompleteUtil, image, name)
+function waitForImage(this::ImageCompleteUtil, image::jOverloadType(:Image), name)
         nothing
         nothing
 end

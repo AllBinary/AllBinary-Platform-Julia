@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import java.io.DataOutputStream
+# java-import java.io.OutputStream
 
 # extends DataOutputStream: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AbDataOutputStream <: JObject
@@ -26,12 +28,13 @@ function initFieldsAbDataOutputStream(this::AbDataOutputStream)
 end
 
 
-function initAbDataOutputStream(this::AbDataOutputStream, out)
-        initDataOutputStream(this, out)
+function initAbDataOutputStream(this::AbDataOutputStream, out::jOverloadType(:OutputStream))
+        jInitBase(:DataOutputStream, this, out)
         nothing
 end
 
-function newAbDataOutputStream(out)
+function newAbDataOutputStream(out::jOverloadType(:OutputStream))
+    initializeJavaClass(AbDataOutputStream)
     this = AbDataOutputStream()
     initAbDataOutputStream(this, out)
     this

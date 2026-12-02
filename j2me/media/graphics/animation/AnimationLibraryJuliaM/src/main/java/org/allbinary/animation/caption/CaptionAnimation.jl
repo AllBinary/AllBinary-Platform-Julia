@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.caption
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.Animation
 
 # extends Animation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CaptionAnimation <: JObject
@@ -23,17 +25,11 @@ mutable struct CaptionAnimation <: JObject
     captionDy::Int32
     dx::Int32
     dy::Int32
-    CaptionAnimation() = new()
+    CaptionAnimation() = new(nothing, nothing, Int32(0), Int32(0), Int32(0), Int32(0))
 end
 
 
 function initFieldsCaptionAnimation(this::CaptionAnimation)
-    this.animationInterface = nothing
-    this.overlayAnimationInterface = nothing
-    this.captionDx = Int32(0)
-    this.captionDy = Int32(0)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
     
     
     
@@ -44,8 +40,8 @@ function initFieldsCaptionAnimation(this::CaptionAnimation)
 end
 
 
-function initCaptionAnimation(this::CaptionAnimation, animationInterface, overlayAnimationInterface, captionDx, captionDy, dx, dy)
-        initAnimation(this)
+function initCaptionAnimation(this::CaptionAnimation, animationInterface::jOverloadType(:Animation), overlayAnimationInterface::jOverloadType(:Animation), captionDx, captionDy, dx, dy)
+        jInitBase(:Animation, this)
         initFieldsCaptionAnimation(this)
         this.animationInterface = animationInterface
         this.overlayAnimationInterface = overlayAnimationInterface
@@ -56,7 +52,8 @@ function initCaptionAnimation(this::CaptionAnimation, animationInterface, overla
         nothing
 end
 
-function newCaptionAnimation(animationInterface, overlayAnimationInterface, captionDx, captionDy, dx, dy)
+function newCaptionAnimation(animationInterface::jOverloadType(:Animation), overlayAnimationInterface::jOverloadType(:Animation), captionDx, captionDy, dx, dy)
+    initializeJavaClass(CaptionAnimation)
     this = CaptionAnimation()
     initCaptionAnimation(this, animationInterface, overlayAnimationInterface, captionDx, captionDy, dx, dy)
     this
@@ -69,14 +66,14 @@ function nextFrame(this::CaptionAnimation)
 end
 
 
-function paintXY(this::CaptionAnimation, graphics, x, y)
+function paintXY(this::CaptionAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.paintXY(this.animationInterface, graphics, x + this.captionDx, y + this.captionDy)
         AllBinary.paintXY(this.overlayAnimationInterface, graphics, x + this.captionDx + this.dx, y + this.captionDy + this.dy)
         nothing
 end
 
 
-function paintThreedXYZ(this::CaptionAnimation, graphics, x, y, z)
+function paintThreedXYZ(this::CaptionAnimation, graphics::jOverloadType(:Graphics), x, y, z)
         AllBinary.paintThreedXYZ(this.animationInterface, graphics, x + this.captionDx, y + this.captionDy, z)
         AllBinary.paintThreedXYZ(this.overlayAnimationInterface, graphics, x + this.captionDx + this.dx, y + this.captionDy + this.dy, z)
         nothing

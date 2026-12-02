@@ -14,6 +14,92 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import javax.microedition.lcdui.Command
+# java-import javax.microedition.lcdui.CommandListener
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Item
+# java-import org.allbinary.J2MEUtil
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.IndexedAnimationBehavior
+# java-import org.allbinary.animation.special.SpecialAnimation
+# java-import org.allbinary.business.advertisement.GameAdStateFactory
+# java-import org.allbinary.canvas.BaseGameStatistics
+# java-import org.allbinary.canvas.CustomGameMenuUtil
+# java-import org.allbinary.canvas.FullScreenUtil
+# java-import org.allbinary.canvas.GameStatisticsFactory
+# java-import org.allbinary.canvas.RunnableCanvas
+# java-import org.allbinary.game.GameAdState
+# java-import org.allbinary.game.commands.GameCommandsFactory
+# java-import org.allbinary.game.configuration.event.ChangedGameFeatureListener
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.GameFeatureFactory
+# java-import org.allbinary.game.configuration.feature.InputFeatureFactory
+# java-import org.allbinary.game.configuration.feature.MainFeatureFactory
+# java-import org.allbinary.game.init.BasicBuildGameInitializerFactory
+# java-import org.allbinary.game.init.GameInitializationUtil
+# java-import org.allbinary.game.input.GameInputStrings
+# java-import org.allbinary.game.input.GameKey
+# java-import org.allbinary.game.input.GameKeyFactory
+# java-import org.allbinary.game.input.PlatformInputMappingFactory
+# java-import org.allbinary.game.input.event.DownGameKeyEventHandler
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.game.input.event.GameKeyEventFactory
+# java-import org.allbinary.game.input.event.GameKeyEventHandler
+# java-import org.allbinary.game.input.event.UpGameKeyEventHandler
+# java-import org.allbinary.game.input.mapping.InputToGameKeyMapping
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
+# java-import org.allbinary.game.layer.SWTUtil
+# java-import org.allbinary.game.midlet.DemoGameMidlet
+# java-import org.allbinary.game.score.HighScoreCommands
+# java-import org.allbinary.game.score.HighScores
+# java-import org.allbinary.game.score.HighScoresFactoryInterface
+# java-import org.allbinary.game.score.HighScoresHelper
+# java-import org.allbinary.game.score.HighScoresPaintable
+# java-import org.allbinary.game.score.NullHighScoresSingletonFactory
+# java-import org.allbinary.game.state.GameState
+# java-import org.allbinary.game.state.GameStateFactory
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.graphics.ResizableListenerHandler
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.graphics.displayable.command.MyCommandsFactory
+# java-import org.allbinary.graphics.displayable.event.DisplayChangeEvent
+# java-import org.allbinary.graphics.displayable.event.DisplayChangeEventHandler
+# java-import org.allbinary.graphics.displayable.event.DisplayChangeEventListener
+# java-import org.allbinary.graphics.form.FormType
+# java-import org.allbinary.graphics.form.FormTypeFactory
+# java-import org.allbinary.graphics.form.ScrollSelectionForm
+# java-import org.allbinary.graphics.opengles.CurrentDisplayableFactory
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureFactory
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureUtil
+# java-import org.allbinary.graphics.opengles.OpenGLThreadUtil
+# java-import org.allbinary.graphics.paint.InitUpdatePaintable
+# java-import org.allbinary.graphics.paint.NullPaintable
+# java-import org.allbinary.graphics.paint.Paintable
+# java-import org.allbinary.graphics.paint.PaintableInterface
+# java-import org.allbinary.graphics.paint.StatePaintable
+# java-import org.allbinary.graphics.paint.StatePaintableFactory
+# java-import org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.system.os.OperatingSystemFactory
+# java-import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
+# java-import org.allbinary.logic.system.security.licensing.InApplicationPurchaseFactory
+# java-import org.allbinary.logic.system.security.licensing.LockableFeature
+# java-import org.allbinary.logic.system.security.licensing.LockableFeatureFactory
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.media.audio.AllBinaryMediaManager
+# java-import org.allbinary.media.audio.EarlySoundsFactory
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.time.TimeDelayHelper
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-interfaces StartCanvas GameCanvasRunnableInterface MenuListener DisplayChangeEventListener
 
 # extends RunnableCanvas: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct StartCanvas <: JObject
@@ -51,7 +137,7 @@ mutable struct StartCanvas <: JObject
     gameKeyEventFactory::Any
     SET_STATE::Any
     baseGameStatistics::Any
-    StartCanvas() = new()
+    StartCanvas() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, Int32(0), nothing, nothing, nothing, nothing, nothing, false, nothing, nothing, nothing, Int32(0), nothing, nothing, nothing, false, nothing, nothing, nothing, nothing)
 end
 
 const StartCanvas_idValue = Ref{Any}(nothing)
@@ -59,7 +145,7 @@ const StartCanvas_idSet = Ref(false)
 function staticGet_id(::Type{StartCanvas})
     if !StartCanvas_idSet[]
         StartCanvas_idSet[] = true
-        StartCanvas_idValue[] = Int32(0)
+        StartCanvas_idValue[] = (0 % Int32)
     end
     StartCanvas_idValue[]
 end
@@ -82,40 +168,6 @@ function staticSet_BOT_GAME_STATS(::Type{StartCanvas}, value)
 end
 
 function initFieldsStartCanvas(this::StartCanvas)
-    this.basicColorFactory = nothing
-    this.features = nothing
-    this.openGLFeatureFactory = nothing
-    this.myCommandsFactory = nothing
-    this.gameAdStateFactory = nothing
-    this.gameStateFactory = nothing
-    this.gameInputStrings = nothing
-    this.formUtil = nothing
-    this.basicGameDemoPaintable = nothing
-    this.specialAnimationInterface = nothing
-    this.paintedSpecialAnimationInterface = nothing
-    this.fullScreenUtil = nothing
-    this.highScoresHelper = nothing
-    this.realHighScoresPaintable = nothing
-    this.highScoresPaintable = nothing
-    this.state = Int32(0)
-    this.timeDelayHelper = nothing
-    this.highScoresFactoryInterface = nothing
-    this.menuInputProcessor = nothing
-    this.menuForm = nothing
-    this.gameInitializationInterfaceFactoryInterface = nothing
-    this.initialized = false
-    this.defaultPaintableInterface = nothing
-    this.paintableInterface = nothing
-    this.overlayPaintable = nothing
-    this.tempWait = Int32(0)
-    this.inputToGameKeyMapping = nothing
-    this.gameRunnable = nothing
-    this.progressPaintable = nothing
-    this.isSingleKeyRepeatableProcessing = false
-    this.NONE = nothing
-    this.gameKeyEventFactory = nothing
-    this.SET_STATE = nothing
-    this.baseGameStatistics = nothing
     this.basicColorFactory = AllBinary.getInstance(BasicColorFactory)
     this.features = AllBinary.getInstance(Features)
     this.openGLFeatureFactory = AllBinary.getInstance(OpenGLFeatureFactory)
@@ -128,16 +180,16 @@ function initFieldsStartCanvas(this::StartCanvas)
     this.specialAnimationInterface = AllBinary.getInstance(SpecialAnimation)
     this.paintedSpecialAnimationInterface = AllBinary.getInstance(SpecialAnimation)
     this.fullScreenUtil = AllBinary.getInstance(FullScreenUtil)
-    this.highScoresHelper = newHighScoresHelper()
-    this.realHighScoresPaintable = newHighScoresPaintable()
+    this.highScoresHelper = AllBinary.newHighScoresHelper()
+    this.realHighScoresPaintable = AllBinary.newHighScoresPaintable()
     this.highScoresPaintable = AllBinary.getInstance(NullPaintable)
-    this.state = Int32(0)
-    this.timeDelayHelper = newTimeDelayHelper(Int32(6000))
+    this.state = (0 % Int32)
+    this.timeDelayHelper = AllBinary.newTimeDelayHelper((6000 % Int32))
     
     this.menuInputProcessor = AllBinary.getInstance(NoMenuInputProcessor)
     this.menuForm = AllBinary.getNullScrollSelectionForm(ScrollSelectionForm)
     
-    this.initialized = false
+    
     this.defaultPaintableInterface = AllBinary.getInstance(NullPaintable)
     this.paintableInterface = AllBinary.getInstance(NullPaintable)
     
@@ -154,8 +206,8 @@ function initFieldsStartCanvas(this::StartCanvas)
 end
 
 
-function initStartCanvas(this::StartCanvas, abeClientInformation, commandListener, highScoresFactoryInterface, paintable, overlayPaintable, gameInitializationInterfaceFactoryInterface, isContinue)
-        initRunnableCanvas(this, commandListener, AllBinary.getInstance(CurrentDisplayableFactory).DEFAULT_CHILD_NAME_LIST, true)
+function initStartCanvas(this::StartCanvas, abeClientInformation::jOverloadType(:AbeClientInformationInterface), commandListener::jOverloadType(:CommandListener), highScoresFactoryInterface::jOverloadType(:HighScoresFactoryInterface), paintable::jOverloadType(:Paintable), overlayPaintable::jOverloadType(:InitUpdatePaintable), gameInitializationInterfaceFactoryInterface::jOverloadType(:BasicBuildGameInitializerFactory), isContinue)
+        jInitBase(:RunnableCanvas, this, commandListener, AllBinary.getInstance(CurrentDisplayableFactory).DEFAULT_CHILD_NAME_LIST, true)
         initFieldsStartCanvas(this)
         AllBinary.setWait(this, AllBinary.getInstance(NullWaitGameRunnable).WAIT)
         this.gameInitializationInterfaceFactoryInterface = gameInitializationInterfaceFactoryInterface
@@ -175,20 +227,21 @@ function initStartCanvas(this::StartCanvas, abeClientInformation, commandListene
         nothing
 end
 
-function newStartCanvas(abeClientInformation, commandListener, highScoresFactoryInterface, paintable, overlayPaintable, gameInitializationInterfaceFactoryInterface, isContinue)
+function newStartCanvas(abeClientInformation::jOverloadType(:AbeClientInformationInterface), commandListener::jOverloadType(:CommandListener), highScoresFactoryInterface::jOverloadType(:HighScoresFactoryInterface), paintable::jOverloadType(:Paintable), overlayPaintable::jOverloadType(:InitUpdatePaintable), gameInitializationInterfaceFactoryInterface::jOverloadType(:BasicBuildGameInitializerFactory), isContinue)
+    initializeJavaClass(StartCanvas)
     this = StartCanvas()
     initStartCanvas(this, abeClientInformation, commandListener, highScoresFactoryInterface, paintable, overlayPaintable, gameInitializationInterfaceFactoryInterface, isContinue)
     this
 end
 
 
-function onEvent(this::StartCanvas, eventObject)
+function onEvent(this::StartCanvas, eventObject::jOverloadType(:AllBinaryEventObject))
         AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
         nothing
 end
 
 
-function onDisplayChangeEvent(this::StartCanvas, displayChangeEvent)
+function onDisplayChangeEvent(this::StartCanvas, displayChangeEvent::jOverloadType(:DisplayChangeEvent))
         try
             local scrollSelectionForm = AllBinary.getMenuForm(this)
             if scrollSelectionForm !== nothing
@@ -210,12 +263,12 @@ function getCustomCommands(this::StartCanvas)
             commandArray = Any[gameCommandsFactory.START_COMMAND, AllBinary.getInstance(HighScoreCommands).DISPLAY, staticGet_DISPLAY(GameInputMappingCanvas), gameCommandsFactory.DISPLAY_ABOUT]
             return commandArray
         else
-            local commandList = newBasicArrayListD()
+            local commandList = AllBinary.newBasicArrayListD()
             AllBinary.add(commandList, gameCommandsFactory.START_COMMAND)
             local inApplicationPurchaseFactory = AllBinary.getInstance(InApplicationPurchaseFactory)
             if AllBinary.isEnabled(inApplicationPurchaseFactory)
                 local list = AllBinary.getList(AllBinary.getInstance(LockableFeatureFactory))
-                if AllBinary.size(list) > Int32(0) && !AllBinary.isPurchased(inApplicationPurchaseFactory, (AllBinary.get(list, Int32(0))))
+                if AllBinary.size(list) > (0 % Int32) && !AllBinary.isPurchased(inApplicationPurchaseFactory, (AllBinary.get(list, (0 % Int32))))
                     AllBinary.add(commandList, gameCommandsFactory.BUY_COMMAND)
                 end
             end
@@ -239,12 +292,12 @@ function getCustomCommands(this::StartCanvas)
 end
 
 
-function initCommands(this::StartCanvas, cmdListener)
+function initCommands(this::StartCanvas, cmdListener::jOverloadType(:CommandListener))
         AllBinary.removeAllCommands(this)
         local commandArray = AllBinary.getCustomCommands(this)
         local size::Int32 = jArrayLength(commandArray)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             AllBinary.addCommand(this, (commandArray[index + 1]))
@@ -271,7 +324,7 @@ function mediaInit(this::StartCanvas)
 end
 
 
-function itemStateChanged(this::StartCanvas, item)
+function itemStateChanged(this::StartCanvas, item::jOverloadType(:Item))
         AllBinary.log(ForcedLogUtil, this.commonStrings.NOT_IMPLEMENTED, this)
         nothing
 end
@@ -304,19 +357,19 @@ end
 
 
 function keyPressed(this::StartCanvas, keyCode)
-        AllBinary.keyPressedByDevice(this, keyCode, Int32(0))
+        AllBinary.keyPressedByDevice(this, keyCode, (0 % Int32))
         nothing
 end
 
 
 function keyReleased(this::StartCanvas, keyCode)
-        AllBinary.keyReleasedByDevice(this, keyCode, Int32(0))
+        AllBinary.keyReleasedByDevice(this, keyCode, (0 % Int32))
         nothing
 end
 
 
 function keyRepeated(this::StartCanvas, keyCode)
-        AllBinary.keyRepeatedByDevice(this, keyCode, Int32(0))
+        AllBinary.keyRepeatedByDevice(this, keyCode, (0 % Int32))
         nothing
 end
 
@@ -348,7 +401,7 @@ function addGameKeyEvent(this::StartCanvas, keyCode, repeated)
                 local gameKeyEvent = AllBinary.getInstanceForInput(this.gameKeyEventFactory, this, gameKey)
                 AllBinary.fireEvent(AllBinary.getInstance(DownGameKeyEventHandler), gameKeyEvent)
             else
-                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), this.gameInputStrings.NO_KEY), keyCode)), this, this.gameInputStrings.ADD_KEY_EVENT)
+                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), this.gameInputStrings.NO_KEY), keyCode)), this, this.gameInputStrings.ADD_KEY_EVENT)
             end
         catch e
             AllBinary.put(this.logUtil, "Key Event Error", this, this.gameInputStrings.ADD_KEY_EVENT, e)
@@ -364,7 +417,7 @@ function removeGameKeyEvent(this::StartCanvas, keyCode, repeated)
                 local gameKeyEvent = AllBinary.getInstanceForInput(this.gameKeyEventFactory, this, gameKey)
                 AllBinary.fireEvent(AllBinary.getInstance(UpGameKeyEventHandler), gameKeyEvent)
             else
-                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), this.gameInputStrings.NO_KEY), keyCode)), this, this.gameInputStrings.REMOVE_KEY_EVENT)
+                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), this.gameInputStrings.NO_KEY), keyCode)), this, this.gameInputStrings.REMOVE_KEY_EVENT)
             end
         catch e
             AllBinary.put(this.logUtil, "Key Event Error", this, this.gameInputStrings.REMOVE_KEY_EVENT, e)
@@ -374,16 +427,30 @@ end
 
 
 function pause(this::StartCanvas)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         AllBinary.close(this)
         AllBinary.setPaused(this, true)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function unPause(this::StartCanvas)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         AllBinary.open(this)
         AllBinary.setPaused(this, false)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
@@ -397,12 +464,12 @@ end
 
 
 function isGameOver(this::StartCanvas)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.commonStrings.NOT_IMPLEMENTED), " since not a game")), this, "isGameOver")
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.commonStrings.NOT_IMPLEMENTED), " since not a game")), this, "isGameOver")
         return false
 end
 
 
-function setLoadStateHashtable(this::StartCanvas, hashtable)
+function setLoadStateHashtable(this::StartCanvas, hashtable::jOverloadType(:ABHashtable))
         AllBinary.putF(this.logUtil, "Trying to continue a demo lol - only continue a game canvas not the demo", this, "setLoadStateHashtable")
         nothing
 end
@@ -426,9 +493,9 @@ function setHighScoreSubmitted(this::StartCanvas, isNotUsed)
 end
 
 
-function paint(this::StartCanvas, graphics)
+function paint(this::StartCanvas, graphics::jOverloadType(:Graphics))
         AllBinary.paint(this.paintableInterface, graphics)
-        AllBinary.paintXY(this.paintedSpecialAnimationInterface, graphics, Int32(0), Int32(0))
+        AllBinary.paintXY(this.paintedSpecialAnimationInterface, graphics, (0 % Int32), (0 % Int32))
         AllBinary.paint(this.highScoresPaintable, graphics)
         AllBinary.paint(AllBinary.getBasicGameDemoPaintable(this), graphics)
         AllBinary.paint(this.overlayPaintable, graphics)
@@ -437,30 +504,37 @@ function paint(this::StartCanvas, graphics)
 end
 
 
-function paintThreed(this::StartCanvas, graphics)
+function paintThreed(this::StartCanvas, graphics::jOverloadType(:Graphics))
         AllBinary.paintThreed(this.paintableInterface, graphics)
-        AllBinary.paintThreedXYZ(this.paintedSpecialAnimationInterface, graphics, Int32(0), Int32(0), Int32(0))
+        AllBinary.paintThreedXYZ(this.paintedSpecialAnimationInterface, graphics, (0 % Int32), (0 % Int32), (0 % Int32))
         nothing
 end
 
 
 function processGameOver(this::StartCanvas)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         AllBinary.putF(this.logUtil, "Not Implemented since not a game", this, "setGameOver")
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function demoStateChange(this::StartCanvas)
-        local newState::Int32 = this.state + Int32(1)
-        if newState > Int32(2)
-            newState = Int32(0)
-        elseif newState == Int32(2)
+        local newState::Int32 = this.state + (1 % Int32)
+        if newState > (2 % Int32)
+            newState = (0 % Int32)
+        elseif newState == (2 % Int32)
             if !AllBinary.isAnyHighScores(this.highScoresHelper)
-                newState = Int32(0)
+                newState = (0 % Int32)
             else
                 local highScores = AllBinary.getNextHighScores(this.highScoresHelper)
                 if highScores === AllBinary.getInstance(NullHighScoresSingletonFactory)
-                    newState = Int32(0)
+                    newState = (0 % Int32)
                 else
                     AllBinary.setHighScores(AllBinary.getRealHighScoresPaintable(this), highScores)
                 end
@@ -475,13 +549,13 @@ end
 function updateDemoState(this::StartCanvas)
         AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.createInstance(AllBinary.getInstance(SmallIntegerSingletonFactory), this.state)), this, this.SET_STATE)
         AllBinary.setState(AllBinary.getBasicGameDemoPaintable(this), this.state)
-        if this.state == Int32(0)
+        if this.state == (0 % Int32)
             this.highScoresPaintable = AllBinary.getInstance(NullPaintable)
             this.paintedSpecialAnimationInterface = AllBinary.getSpecialAnimationInterface(this)
             AllBinary.reset(AllBinary.getSpecialAnimationInterface(this))
-        elseif this.state == Int32(1)
+        elseif this.state == (1 % Int32)
             this.paintedSpecialAnimationInterface = AllBinary.getInstance(SpecialAnimation)
-        elseif this.state == Int32(2)
+        elseif this.state == (2 % Int32)
             this.highScoresPaintable = AllBinary.getRealHighScoresPaintable(this)
         end
         local gameAdState = AllBinary.getCurrentInstance(this.gameAdStateFactory)
@@ -527,9 +601,9 @@ end
 function process(this::StartCanvas)
         AllBinary.processInputList(AllBinary.getMenuInputProcessor(this))
         AllBinary.preDemoProcess(this)
-        if this.state == Int32(0)
+        if this.state == (0 % Int32)
             local indexedAnimationBehavior = (AllBinary.getAnimationBehavior(AllBinary.getSpecialAnimationInterface(this)))
-            if indexedAnimationBehavior.loopIndex < Int32(1)
+            if indexedAnimationBehavior.loopIndex < (1 % Int32)
                 AllBinary.setStartTimeTNT(this.timeDelayHelper)
             end
             local demoGameMidlet = (AllBinary.getCustomCommandListener(this))
@@ -556,13 +630,13 @@ function run(this::StartCanvas)
         AllBinary.putF(this.logUtil, this.commonStrings.START_RUNNABLE, this, this.commonStrings.RUN)
         try
             local progressCanvas = AllBinary.getInstance(ProgressCanvasFactory)
-            AllBinary.addNormalPortion(progressCanvas, Int32(50), "Demo Thread")
+            AllBinary.addNormalPortion(progressCanvas, (50 % Int32), "Demo Thread")
             AllBinary.setCurrentThread(this)
             AllBinary.setRunning(this, true)
             if AllBinary.isFeature(this.features, AllBinary.getInstance(MainFeatureFactory).LOAD_ONDEMAND)
                 AllBinary.end_(progressCanvas)
             else
-                AllBinary.addNormalPortion(progressCanvas, Int32(50), "Demo Thread Running")
+                AllBinary.addNormalPortion(progressCanvas, (50 % Int32), "Demo Thread Running")
             end
             AllBinary.initOnRun(this.fullScreenUtil, this, AllBinary.getCustomCommandListener(this))
             AllBinary.initMenu(this)
@@ -590,7 +664,7 @@ end
 
 
 function setRunning(this::StartCanvas, running)
-        AllBinary.setRunning(this, running)
+        jSuperInvoke(AllBinary.setRunning, RunnableCanvas, this, running)
         try
             if (AllBinary.isDefault(this.features, this.openGLFeatureFactory.OPENGL) || AllBinary.isHTML(J2MEUtil)) && !running
                 local currentDisplayableFactory = AllBinary.getInstance(CurrentDisplayableFactory)
@@ -606,7 +680,7 @@ end
 
 function end_(this::StartCanvas)
         local progressCanvas = AllBinary.getInstance(ProgressCanvasFactory)
-        AllBinary.add(this.baseGameStatistics, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), staticGet_BOT_GAME_STATS(StartCanvas)), AllBinary.toString(this.baseGameStatistics)), AllBinary.getInstance(CommonSeps).NEW_LINE)))
+        AllBinary.add(this.baseGameStatistics, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), staticGet_BOT_GAME_STATS(StartCanvas)), AllBinary.toString(this.baseGameStatistics)), AllBinary.getInstance(CommonSeps).NEW_LINE)))
         AllBinary.init(this.baseGameStatistics)
         if AllBinary.isFeature(this.features, AllBinary.getInstance(MainFeatureFactory).LOAD_ONDEMAND)
             AllBinary.start(progressCanvas)
@@ -618,7 +692,7 @@ function end_(this::StartCanvas)
 end
 
 
-function setGameState(this::StartCanvas, gameState)
+function setGameState(this::StartCanvas, gameState::jOverloadType(:GameState))
         nothing
         nothing
 end
@@ -651,8 +725,8 @@ function getRealHighScoresPaintable(this::StartCanvas)
 end
 
 
-function setSpecialAnimationInterface(this::StartCanvas, specialAnimationInterface)
-        AllBinary.setFrame(specialAnimationInterface, Int32(0))
+function setSpecialAnimationInterface(this::StartCanvas, specialAnimationInterface::jOverloadType(:SpecialAnimation))
+        AllBinary.setFrame(specialAnimationInterface, (0 % Int32))
         this.specialAnimationInterface = specialAnimationInterface
         nothing
 end
@@ -663,7 +737,7 @@ function getSpecialAnimationInterface(this::StartCanvas)
 end
 
 
-function setPaintableInterface(this::StartCanvas, paintableInterface)
+function setPaintableInterface(this::StartCanvas, paintableInterface::jOverloadType(:PaintableInterface))
         this.paintableInterface = paintableInterface
         nothing
 end
@@ -674,7 +748,7 @@ function getPaintableInterface(this::StartCanvas)
 end
 
 
-function setDefaultPaintableInterface(this::StartCanvas, defaultPaintableInterface)
+function setDefaultPaintableInterface(this::StartCanvas, defaultPaintableInterface::jOverloadType(:Paintable))
         this.defaultPaintableInterface = defaultPaintableInterface
         nothing
 end
@@ -690,7 +764,7 @@ function getHighScoresFactoryInterface(this::StartCanvas)
 end
 
 
-function setMenuInputProcessor(this::StartCanvas, menuInputProcessor)
+function setMenuInputProcessor(this::StartCanvas, menuInputProcessor::jOverloadType(:BasicMenuInputProcessor))
         this.menuInputProcessor = menuInputProcessor
         nothing
 end
@@ -706,7 +780,7 @@ function getMenuForm(this::StartCanvas)
 end
 
 
-function setMenuForm(this::StartCanvas, menuForm)
+function setMenuForm(this::StartCanvas, menuForm::jOverloadType(:ScrollSelectionForm))
         this.menuForm = menuForm
         nothing
 end
@@ -722,7 +796,7 @@ function getOverlayPaintable(this::StartCanvas)
 end
 
 
-function setBasicGameDemoPaintable(this::StartCanvas, basicGameDemoPaintable)
+function setBasicGameDemoPaintable(this::StartCanvas, basicGameDemoPaintable::jOverloadType(:StatePaintable))
         this.basicGameDemoPaintable = basicGameDemoPaintable
         nothing
 end
@@ -766,16 +840,16 @@ end
 
 
 function getTitle(this::StartCanvas)
-        return AllBinary.getTitle(this)
+        return jSuperInvoke(AllBinary.getTitle, RunnableCanvas, this)
 end
 
 
 function isPaused(this::StartCanvas)
-        return AllBinary.isPaused(this)
+        return jSuperInvoke(AllBinary.isPaused, RunnableCanvas, this)
 end
 
 
 function getType(this::StartCanvas)
-        return AllBinary.getType(this)
+        return jSuperInvoke(AllBinary.getType, RunnableCanvas, this)
 end
 

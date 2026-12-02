@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.event
+# java-import org.allbinary.game.input.GameKeyEventSourceInterface
+# java-import org.allbinary.game.input.Input
+# java-import org.allbinary.game.input.InputFactory
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
 
 mutable struct GameKeyEventFactory <: JObject
     logUtil::Any
@@ -21,7 +26,7 @@ mutable struct GameKeyEventFactory <: JObject
     MOTION_GESTURE_SOURCE_ID::Int32
     MAX_SOURCES::Int32
     ARRAY::Any
-    GameKeyEventFactory() = new()
+    GameKeyEventFactory() = new(nothing, Int32(0), Int32(0), Int32(0), nothing)
 end
 
 const GameKeyEventFactory_instanceValue = Ref{Any}(nothing)
@@ -39,15 +44,10 @@ function staticSet_instance(::Type{GameKeyEventFactory}, value)
 end
 
 function initFieldsGameKeyEventFactory(this::GameKeyEventFactory)
-    this.logUtil = nothing
-    this.TOUCH_BUTTON_SOURCE_ID = Int32(0)
-    this.MOTION_GESTURE_SOURCE_ID = Int32(0)
-    this.MAX_SOURCES = Int32(0)
-    this.ARRAY = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.TOUCH_BUTTON_SOURCE_ID = Int32(2)
-    this.MOTION_GESTURE_SOURCE_ID = Int32(3)
-    this.MAX_SOURCES = Int32(4)
+    this.TOUCH_BUTTON_SOURCE_ID = (2 % Int32)
+    this.MOTION_GESTURE_SOURCE_ID = (3 % Int32)
+    this.MAX_SOURCES = (4 % Int32)
     this.ARRAY = jNewArrayOf(Vector{Any}, this.MAX_SOURCES, () -> jNewArray(Any, AllBinary.getInstance(InputFactory).MAX, nothing))
     nothing
 end
@@ -55,7 +55,7 @@ end
 
 function getInstance(::Type{GameKeyEventFactory})
         if staticGet_instance(GameKeyEventFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(GameKeyEventFactory, newGameKeyEventFactory())
+            staticSet_instance(GameKeyEventFactory, AllBinary.newGameKeyEventFactory())
         end
         return (staticGet_instance(GameKeyEventFactory))
 end
@@ -68,6 +68,7 @@ function initGameKeyEventFactory(this::GameKeyEventFactory)
 end
 
 function newGameKeyEventFactory()
+    initializeJavaClass(GameKeyEventFactory)
     this = GameKeyEventFactory()
     initGameKeyEventFactory(this)
     this
@@ -79,11 +80,11 @@ function init(this::GameKeyEventFactory)
         local size::Int32 = AllBinary.getInstance(InputFactory).MAX
         let
             local index::Int32 = this.MAX_SOURCES
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             let
                 local index2::Int32 = size
-                while (index2 -= Int32(1)) >= Int32(0)
+                while (index2 -= Int32(1)) >= (0 % Int32)
                 try
                 this.ARRAY[index + 1][index2 + 1] = AllBinary.createEvent(GameKeyEvent, nullUtil.NULL_OBJECT, index, index2)
                 finally
@@ -98,13 +99,13 @@ function init(this::GameKeyEventFactory)
 end
 
 
-function getInstanceForKey(this::GameKeyEventFactory, anyType, key)
+function getInstanceForKey(this::GameKeyEventFactory, anyType::jOverloadType(:GameKeyEventSourceInterface), key)
         local gameKeyEvent = this.ARRAY[AllBinary.getSourceId(anyType) + 1][key + 1]
         return gameKeyEvent
 end
 
 
-function getInstanceForInput(this::GameKeyEventFactory, anyType, input)
+function getInstanceForInput(this::GameKeyEventFactory, anyType::jOverloadType(:GameKeyEventSourceInterface), input::jOverloadType(:Input))
         local gameKeyEvent = this.ARRAY[AllBinary.getSourceId(anyType) + 1][AllBinary.getId(input) + 1]
         return gameKeyEvent
 end

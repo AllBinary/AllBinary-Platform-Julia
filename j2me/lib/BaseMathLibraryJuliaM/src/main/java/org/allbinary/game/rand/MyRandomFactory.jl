@@ -14,12 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.rand
+# java-import java.util.Random
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
+# java-import org.allbinary.logic.math.MathUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonSeps
 
 #Do not use in client code for money related things.
 mutable struct MyRandomFactory <: JObject
     mathUtil::Any
     rand::Any
-    MyRandomFactory() = new()
+    MyRandomFactory() = new(nothing, nothing)
 end
 
 const MyRandomFactory_instanceValue = Ref{Any}(nothing)
@@ -27,7 +34,7 @@ const MyRandomFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{MyRandomFactory})
     if !MyRandomFactory_instanceSet[]
         MyRandomFactory_instanceSet[] = true
-        MyRandomFactory_instanceValue[] = newMyRandomFactory()
+        MyRandomFactory_instanceValue[] = AllBinary.newMyRandomFactory()
     end
     MyRandomFactory_instanceValue[]
 end
@@ -37,8 +44,6 @@ function staticSet_instance(::Type{MyRandomFactory}, value)
 end
 
 function initFieldsMyRandomFactory(this::MyRandomFactory)
-    this.mathUtil = nothing
-    this.rand = nothing
     this.mathUtil = AllBinary.getInstance(MathUtil)
     
     nothing
@@ -52,11 +57,12 @@ end
 
 function initMyRandomFactory(this::MyRandomFactory)
         initFieldsMyRandomFactory(this)
-        this.rand = newRandom(jCurrentTimeMillis())
+        this.rand = AllBinary.newRandom(jCurrentTimeMillis())
         nothing
 end
 
 function newMyRandomFactory()
+    initializeJavaClass(MyRandomFactory)
     this = MyRandomFactory()
     initMyRandomFactory(this)
     this
@@ -64,14 +70,14 @@ end
 
 
 function setSeed(this::MyRandomFactory, seed)
-        this.rand = newRandom(seed)
+        this.rand = AllBinary.newRandom(seed)
         nothing
 end
 
 
 function getNextInt(this::MyRandomFactory, range)
-        local div::Int32 = (staticGet_MAX_VALUE(Integer) ÷ range) + Int32(1)
-        return (AllBinary.nextInt(this.rand) ÷ div)
+        local div::Int32 = (jDivide(staticGet_MAX_VALUE(Integer), range)) + (1 % Int32)
+        return (jDivide(AllBinary.nextInt(this.rand), div))
 end
 
 
@@ -81,8 +87,8 @@ end
 
 
 function getAbsoluteNextIntAllowZero(this::MyRandomFactory, range)
-        if range == Int32(0)
-            return Int32(0)
+        if range == (0 % Int32)
+            return (0 % Int32)
         else
             return AllBinary.abs(this.mathUtil, AllBinary.getNextInt(this, range))
         end
@@ -90,7 +96,7 @@ end
 
 
 function shuffle(this::MyRandomFactory, intArray)
-        AllBinary.shuffleTotal(this, intArray, jArrayLength(intArray) * Int32(7))
+        AllBinary.shuffleTotal(this, intArray, jArrayLength(intArray) * (7 % Int32))
         nothing
 end
 
@@ -101,7 +107,7 @@ function shuffleTotal(this::MyRandomFactory, intArray, shuffleTotal)
         local randomIndex2::Int32 = Int32(0)
         local value::Int32 = Int32(0)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < shuffleTotal
             try
             randomIndex = AllBinary.getAbsoluteNextIntAllowZero(this, size)
@@ -119,7 +125,7 @@ end
 
 
 function shuffle2(this::MyRandomFactory, intArray, intArray2)
-        AllBinary.shuffle2Total(this, intArray, intArray2, jArrayLength(intArray) * Int32(7))
+        AllBinary.shuffle2Total(this, intArray, intArray2, jArrayLength(intArray) * (7 % Int32))
         nothing
 end
 
@@ -131,7 +137,7 @@ function shuffle2Total(this::MyRandomFactory, intArray, intArray2, shuffleTotal)
         local value::Int32 = Int32(0)
         local value2::Int32 = Int32(0)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < shuffleTotal
             try
             randomIndex = AllBinary.getAbsoluteNextIntAllowZero(this, size)
@@ -153,26 +159,26 @@ end
 
 function main(::Type{MyRandomFactory}, args)
         local randomFactory = AllBinary.getInstance(MyRandomFactory)
-        local stringBuilder = newStringMaker()
+        local stringBuilder = AllBinary.newStringMaker()
         local commonSeps = AllBinary.getInstance(CommonSeps)
-        local size2::Int32 = Int32(100)
+        local size2::Int32 = (100 % Int32)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size2
             try
-            AllBinary.append(AllBinary.appendint(stringBuilder, AllBinary.getAbsoluteNextInt(randomFactory, Int32(3))), commonSeps.COMMA)
+            AllBinary.append(AllBinary.appendint(stringBuilder, AllBinary.getAbsoluteNextInt(randomFactory, (3 % Int32))), commonSeps.COMMA)
             finally
                 index += Int32(1)
             end
             end
         end
         Base.println(jstr(AllBinary.toString(stringBuilder)))
-        AllBinary.delete(stringBuilder, Int32(0), AllBinary.length(stringBuilder))
-        local intArray = jNewArray(Int32, Int32(52), Int32(0))
-        local intArray2 = jNewArray(Int32, Int32(52), Int32(0))
+        AllBinary.delete(stringBuilder, (0 % Int32), AllBinary.length(stringBuilder))
+        local intArray = jNewArray(Int32, (52 % Int32), Int32(0))
+        local intArray2 = jNewArray(Int32, (52 % Int32), Int32(0))
         local size::Int32 = jArrayLength(intArray)
         let
-            index = Int32(0)
+            index = (0 % Int32)
             while index < size
             try
             intArray[index + 1] = index
@@ -184,7 +190,7 @@ function main(::Type{MyRandomFactory}, args)
         end
         AllBinary.shuffle2(randomFactory, intArray, intArray2)
         let
-            index = Int32(0)
+            index = (0 % Int32)
             while index < size
             try
             AllBinary.append(AllBinary.appendint(stringBuilder, intArray[index + 1]), commonSeps.COMMA)
@@ -194,9 +200,9 @@ function main(::Type{MyRandomFactory}, args)
             end
         end
         Base.println(jstr(AllBinary.toString(stringBuilder)))
-        AllBinary.delete(stringBuilder, Int32(0), AllBinary.length(stringBuilder))
+        AllBinary.delete(stringBuilder, (0 % Int32), AllBinary.length(stringBuilder))
         let
-            index = Int32(0)
+            index = (0 % Int32)
             while index < size
             try
             AllBinary.append(AllBinary.appendint(stringBuilder, intArray2[index + 1]), commonSeps.COMMA)
@@ -208,12 +214,12 @@ function main(::Type{MyRandomFactory}, args)
         Base.println(jstr(AllBinary.toString(stringBuilder)))
         local found::Bool = false
         let
-            index = Int32(0)
+            index = (0 % Int32)
             while index < size
             try
             found = false
             let
-                local index2::Int32 = Int32(0)
+                local index2::Int32 = (0 % Int32)
                 while index2 < size
                 try
                 if intArray[index2 + 1] == index

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable
+# java-import javax.microedition.lcdui.Command
+# java-import javax.microedition.lcdui.CommandListener
 
 # Java interface DisplayableInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type DisplayableInterface <: JObject end

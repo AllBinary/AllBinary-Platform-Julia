@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.special
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.layer.AllBinaryLayerManager
 
 # extends SpecialGameInputInterfaceProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SpecialRightGameInputInterfaceProcessor <: JObject
@@ -26,19 +28,20 @@ function initFieldsSpecialRightGameInputInterfaceProcessor(this::SpecialRightGam
 end
 
 
-function initSpecialRightGameInputInterfaceProcessor(this::SpecialRightGameInputInterfaceProcessor, collidableDestroyableDamageableLayer)
-        initSpecialGameInputInterfaceProcessor(this, collidableDestroyableDamageableLayer)
+function initSpecialRightGameInputInterfaceProcessor(this::SpecialRightGameInputInterfaceProcessor, collidableDestroyableDamageableLayer::jOverloadType(:SpecialGameInputInterface))
+        jInitBase(:SpecialGameInputInterfaceProcessor, this, collidableDestroyableDamageableLayer)
         nothing
 end
 
-function newSpecialRightGameInputInterfaceProcessor(collidableDestroyableDamageableLayer)
+function newSpecialRightGameInputInterfaceProcessor(collidableDestroyableDamageableLayer::jOverloadType(:SpecialGameInputInterface))
+    initializeJavaClass(SpecialRightGameInputInterfaceProcessor)
     this = SpecialRightGameInputInterfaceProcessor()
     initSpecialRightGameInputInterfaceProcessor(this, collidableDestroyableDamageableLayer)
     this
 end
 
 
-function processEvent(this::SpecialRightGameInputInterfaceProcessor, allbinaryLayerManager, gameKeyEvent)
+function processEvent(this::SpecialRightGameInputInterfaceProcessor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         AllBinary.right(this.specialGameInputInterface)
         nothing
 end

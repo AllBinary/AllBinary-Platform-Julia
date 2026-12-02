@@ -14,54 +14,61 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.part.weapon
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.game.combat.weapon.WeaponProperties
+# java-import org.allbinary.game.layer.weapon.WeaponLayer
+# java-import org.allbinary.game.layer.weapon.WeaponLayerCircularPool
+# java-import org.allbinary.game.score.ScoreableInterface
+# java-import org.allbinary.graphics.RelativeRelationship
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.math.AngleFactory
 
 # extends BasicWeaponPart: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ArcedMultiBeamWeaponPart <: JObject
     weaponLayerCircularStaticPool::Any
     total::Int32
     TOTAL_ANGLE::Int32
-    ArcedMultiBeamWeaponPart() = new()
+    ArcedMultiBeamWeaponPart() = new(nothing, Int32(0), Int32(0))
 end
 
 
 function initFieldsArcedMultiBeamWeaponPart(this::ArcedMultiBeamWeaponPart)
-    this.weaponLayerCircularStaticPool = nothing
-    this.total = Int32(0)
-    this.TOTAL_ANGLE = Int32(0)
     
     
-    this.TOTAL_ANGLE = ((AllBinary.getInstance(AngleFactory).TOTAL_ANGLE) % Int32)
+    this.TOTAL_ANGLE = jNarrow(Int32, AllBinary.getInstance(AngleFactory).TOTAL_ANGLE)
     nothing
 end
 
 
-function initArcedMultiBeamWeaponPart(this::ArcedMultiBeamWeaponPart, animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, total, weaponProperties, scoreableInterface, relativeRelationship)
-        initBasicWeaponPart(this, animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
+function initArcedMultiBeamWeaponPart(this::ArcedMultiBeamWeaponPart, animationInterface::jOverloadType(:Animation), sourceLayerInterface::jOverloadType(:AllBinaryLayer), weaponLayerCircularStaticPool::jOverloadType(:WeaponLayerCircularPool), total, weaponProperties::jOverloadType(:WeaponProperties), scoreableInterface::jOverloadType(:ScoreableInterface), relativeRelationship::jOverloadType(:RelativeRelationship))
+        jInitBase(:BasicWeaponPart, this, animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
         initFieldsArcedMultiBeamWeaponPart(this)
         this.total = total
         this.weaponLayerCircularStaticPool = weaponLayerCircularStaticPool
         nothing
 end
 
-function newArcedMultiBeamWeaponPart(animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, total, weaponProperties, scoreableInterface, relativeRelationship)
+function newArcedMultiBeamWeaponPart(animationInterface::jOverloadType(:Animation), sourceLayerInterface::jOverloadType(:AllBinaryLayer), weaponLayerCircularStaticPool::jOverloadType(:WeaponLayerCircularPool), total, weaponProperties::jOverloadType(:WeaponProperties), scoreableInterface::jOverloadType(:ScoreableInterface), relativeRelationship::jOverloadType(:RelativeRelationship))
+    initializeJavaClass(ArcedMultiBeamWeaponPart)
     this = ArcedMultiBeamWeaponPart()
     initArcedMultiBeamWeaponPart(this, animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, total, weaponProperties, scoreableInterface, relativeRelationship)
     this
 end
 
 
-function processScore(this::ArcedMultiBeamWeaponPart, allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface)
-        local increment::Int16 = ((((this.total - Int32(1)) ÷ this.TOTAL_ANGLE)) % Int16)
-        local minAngle::Int16 = (((((angle) % Int32) - ((((increment) % Int32) * this.total) >> Int32(1)))) % Int16)
-        local next::Int32 = Int32(0)
+function processScore(this::ArcedMultiBeamWeaponPart, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), angle, otherAngle, weaponProperties::jOverloadType(:WeaponProperties), scoreableInterface::jOverloadType(:ScoreableInterface))
+        local increment::Int16 = jNarrow(Int16, (jDivide((this.total - (1 % Int32)), this.TOTAL_ANGLE)))
+        local minAngle::Int16 = jNarrow(Int16, (jNarrow(Int32, angle) - ((jNarrow(Int32, increment) * this.total) >> (1 % Int32))))
+        local next::Int32 = (0 % Int32)
         local weaponLayer = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < this.total
             try
-            weaponLayer = AllBinary.getInstanceWeaponLayer(this.weaponLayerCircularStaticPool, AllBinary.getOwnerLayerInterface(this), AllBinary.getX(this.relativeRelationship), AllBinary.getY(this.relativeRelationship), Int32(0), (minAngle + increment), ((otherAngle) % Int32), weaponProperties, scoreableInterface)
+            weaponLayer = AllBinary.getInstanceWeaponLayer(this.weaponLayerCircularStaticPool, AllBinary.getOwnerLayerInterface(this), AllBinary.getX(this.relativeRelationship), AllBinary.getY(this.relativeRelationship), (0 % Int32), (minAngle + increment), jNarrow(Int32, otherAngle), weaponProperties, scoreableInterface)
             AllBinary.append(allbinaryLayerManager, weaponLayer)
-            next += ((increment) % Int32)
+            next += jNarrow(Int32, increment)
             finally
                 index += Int32(1)
             end

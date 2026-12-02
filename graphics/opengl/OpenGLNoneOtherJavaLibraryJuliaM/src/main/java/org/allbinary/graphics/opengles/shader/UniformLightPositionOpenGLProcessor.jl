@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
+# java-import javax.microedition.khronos.opengles.GL10
 
 # extends OpenGLObject3dProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct UniformLightPositionOpenGLProcessor <: JObject
@@ -26,21 +27,22 @@ function initFieldsUniformLightPositionOpenGLProcessor(this::UniformLightPositio
 end
 
 
-function initUniformLightPositionOpenGLProcessor(this::UniformLightPositionOpenGLProcessor, shaderComposite, handleIndex)
-        initOpenGLObject3dProcessor(this)
+function initUniformLightPositionOpenGLProcessor(this::UniformLightPositionOpenGLProcessor, shaderComposite::jOverloadType(:ShaderComposite), handleIndex)
+        jInitBase(:OpenGLObject3dProcessor, this)
         initFieldsUniformLightPositionOpenGLProcessor(this)
         nothing
         nothing
 end
 
-function newUniformLightPositionOpenGLProcessor(shaderComposite, handleIndex)
+function newUniformLightPositionOpenGLProcessor(shaderComposite::jOverloadType(:ShaderComposite), handleIndex)
+    initializeJavaClass(UniformLightPositionOpenGLProcessor)
     this = UniformLightPositionOpenGLProcessor()
     initUniformLightPositionOpenGLProcessor(this, shaderComposite, handleIndex)
     this
 end
 
 
-function process(this::UniformLightPositionOpenGLProcessor, gl, unused)
+function process(this::UniformLightPositionOpenGLProcessor, gl::jOverloadType(:GL10), unused)
         nothing
         nothing
 end

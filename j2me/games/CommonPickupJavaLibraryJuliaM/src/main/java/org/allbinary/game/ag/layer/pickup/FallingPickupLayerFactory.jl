@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup
+# java-import org.allbinary.game.multiplayer.layer.RemoteInfo
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerFactoryInterface
+# java-interfaces FallingPickupLayerFactory AllBinaryLayerFactoryInterface
 
 mutable struct FallingPickupLayerFactory <: JObject
     FallingPickupLayerFactory() = new()
@@ -36,6 +40,6 @@ end
 
 
 function getInstance(this::FallingPickupLayerFactory)
-        return newFallingPickupLayer(staticGet_REMOTE_INFO(RemoteInfo))
+        return AllBinary.newFallingPickupLayer(staticGet_REMOTE_INFO(RemoteInfo))
 end
 

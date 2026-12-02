@@ -14,32 +14,36 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.util.HashtableUtil
+# java-import org.allbinary.game.ai.BasicAI
+# java-import org.allbinary.util.ABHashtable
 
 # extends BasicAI: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct KeyPressesAI <: JObject
     on::Bool
     keys::Any
-    KeyPressesAI() = new()
+    KeyPressesAI() = new(false, nothing)
 end
 
 
 function initFieldsKeyPressesAI(this::KeyPressesAI)
-    this.on = false
-    this.keys = nothing
     this.on = true
     
     nothing
 end
 
 
-function initKeyPressesAI(this::KeyPressesAI, hashtable, ownerLayerInterface, gameInput)
-        initBasicAI(this, ownerLayerInterface, gameInput)
+function initKeyPressesAI(this::KeyPressesAI, hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        jInitBase(:BasicAI, this, ownerLayerInterface, gameInput)
         initFieldsKeyPressesAI(this)
         this.keys = jNewArray(Int32, AllBinary.size(hashtable), nothing)
         local objectArray = AllBinary.getKeysAsArray(AllBinary.getInstance(HashtableUtil), hashtable)
         local size::Int32 = jArrayLength(objectArray)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             this.keys[index + 1] = (AllBinary.get(hashtable, (objectArray[index + 1])))
@@ -51,20 +55,21 @@ function initKeyPressesAI(this::KeyPressesAI, hashtable, ownerLayerInterface, ga
         nothing
 end
 
-function newKeyPressesAI(hashtable, ownerLayerInterface, gameInput)
+function newKeyPressesAI(hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+    initializeJavaClass(KeyPressesAI)
     this = KeyPressesAI()
     initKeyPressesAI(this, hashtable, ownerLayerInterface, gameInput)
     this
 end
 
 
-function processAI(this::KeyPressesAI, allBinaryLayerManager)
+function processAI(this::KeyPressesAI, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         if this.on
             let
-                local index::Int32 = Int32(0)
+                local index::Int32 = (0 % Int32)
                 while index < jArrayLength(this.keys)
                 try
-                AllBinary.processKeyAI(this, AllBinary.intValue(this.keys[index + 1]))
+                jSuperInvoke(AllBinary.processKeyAI, BasicAI, this, AllBinary.intValue(this.keys[index + 1]))
                 finally
                     index += Int32(1)
                 end

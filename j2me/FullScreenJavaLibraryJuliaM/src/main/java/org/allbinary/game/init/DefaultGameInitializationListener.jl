@@ -14,19 +14,27 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.init
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.game.configuration.event.GameInitializedEvent
+# java-import org.allbinary.game.configuration.event.GameInitializedEventHandler
+# java-import org.allbinary.game.configuration.event.GameInitializedListenerInterface
+# java-import org.allbinary.game.resource.FeatureResourceInitializationUtil
+# java-import org.allbinary.graphics.threed.SWTJOGLProcessor
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-interfaces DefaultGameInitializationListener GameInitializedListenerInterface
 
 mutable struct DefaultGameInitializationListener <: JObject
     logUtil::Any
     swtJOGLProcessor::Any
     firstTime::Bool
-    DefaultGameInitializationListener() = new()
+    DefaultGameInitializationListener() = new(nothing, nothing, false)
 end
 
 
 function initFieldsDefaultGameInitializationListener(this::DefaultGameInitializationListener)
-    this.logUtil = nothing
-    this.swtJOGLProcessor = nothing
-    this.firstTime = false
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.swtJOGLProcessor = AllBinary.getInstance(SWTJOGLProcessor)
     this.firstTime = true
@@ -43,26 +51,27 @@ function initDefaultGameInitializationListener(this::DefaultGameInitializationLi
 end
 
 function newDefaultGameInitializationListener()
+    initializeJavaClass(DefaultGameInitializationListener)
     this = DefaultGameInitializationListener()
     initDefaultGameInitializationListener(this)
     this
 end
 
 
-function onEvent(this::DefaultGameInitializationListener, eventObject)
+function onEvent(this::DefaultGameInitializationListener, eventObject::jOverloadType(:AllBinaryEventObject))
         AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
         nothing
 end
 
 
-function onGameInitialized(this::DefaultGameInitializationListener, gameInitializedEvent)
+function onGameInitialized(this::DefaultGameInitializationListener, gameInitializedEvent::jOverloadType(:GameInitializedEvent))
         local ON_GAME_INITIALIZED = "onGameInitialized"
         local commonStrings = AllBinary.getInstance(CommonStrings)
         try
             AllBinary.putF(this.logUtil, commonStrings.START, this, ON_GAME_INITIALIZED)
             while !AllBinary.isHolderCreated(this.swtJOGLProcessor)
                 AllBinary.putF(this.logUtil, commonStrings.UPDATE, this, ON_GAME_INITIALIZED)
-                AllBinary.sleep(Thread, Int32(20))
+                AllBinary.sleep(Thread, (20 % Int32))
             end
             AllBinary.init(AllBinary.getInstance(FeatureResourceInitializationUtil), AllBinary.getLevel(gameInitializedEvent))
             if this.firstTime

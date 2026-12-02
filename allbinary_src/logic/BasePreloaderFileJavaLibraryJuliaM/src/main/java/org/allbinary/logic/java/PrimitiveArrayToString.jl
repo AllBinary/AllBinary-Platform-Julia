@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java
+# java-import org.allbinary.logic.string.StringMaker
 
 mutable struct PrimitiveArrayToString <: JObject
     PrimitiveArrayToString() = new()
@@ -36,9 +37,9 @@ end
 
 
 function toString(::Type{PrimitiveArrayToString}, floats)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < jArrayLength(floats)
             try
             AllBinary.appendfloat(stringBuffer, floats[index + 1])

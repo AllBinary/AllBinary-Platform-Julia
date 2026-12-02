@@ -14,6 +14,28 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.weapon
+# java-import javax.microedition.khronos.opengles.GL
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.animation.NullAnimationFactory
+# java-import org.allbinary.game.collision.CollidableBaseBehavior
+# java-import org.allbinary.game.combat.destroy.DestroyedLayerProcessor
+# java-import org.allbinary.game.combat.weapon.WeaponProperties
+# java-import org.allbinary.game.configuration.GameConfigurationUtil
+# java-import org.allbinary.game.identification.BasicGroupFactory
+# java-import org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer
+# java-import org.allbinary.game.multiplayer.layer.RemoteInfo
+# java-import org.allbinary.game.score.NoScoreable
+# java-import org.allbinary.game.score.ScoreableInterface
+# java-import org.allbinary.game.tick.TickableInterface
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.physics.movement.Movement
+# java-import org.allbinary.view.ViewPosition
+# java-import org.allbinary.view.ViewPositionBase
+# java-interfaces WeaponLayer TickableInterface
 
 # extends MultiPlayerGameLayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct WeaponLayer <: JObject
@@ -29,29 +51,17 @@ mutable struct WeaponLayer <: JObject
     weaponProperties::Any
     multiPlayerType::Int32
     collidableWeaponBehavior::Any
-    WeaponLayer() = new()
+    WeaponLayer() = new(nothing, nothing, nothing, nothing, Int32(0), Int32(0), false, nothing, nothing, nothing, Int32(0), nothing)
 end
 
 
 function initFieldsWeaponLayer(this::WeaponLayer)
-    this.animationInterface = nothing
-    this.initAnimationInterface = nothing
-    this.destroyedAnimationInterface = nothing
-    this.sourceLayerInterface = nothing
-    this.totalDamage = Int32(0)
-    this.initDamage = Int32(0)
-    this.destroyed = false
-    this.scoreableInterface = nothing
-    this.movement = nothing
-    this.weaponProperties = nothing
-    this.multiPlayerType = Int32(0)
-    this.collidableWeaponBehavior = nothing
-    this.animationInterface = AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), Int32(0))
+    this.animationInterface = AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), (0 % Int32))
     
     
     this.sourceLayerInterface = staticGet_NULL_ALLBINARY_LAYER(AllBinaryLayer)
-    this.totalDamage = Int32(0)
-    this.initDamage = Int32(0)
+    
+    
     this.destroyed = true
     this.scoreableInterface = AllBinary.getInstance(NoScoreable)
     
@@ -62,8 +72,8 @@ function initFieldsWeaponLayer(this::WeaponLayer)
 end
 
 
-function initWeaponLayer(this::WeaponLayer, name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
-        initMultiPlayerGameLayer(this, remoteInfo, AllBinary.getInstance(BasicGroupFactory).NONE_ARRAY, name, rectangle, viewPosition)
+function initWeaponLayer(this::WeaponLayer, name, remoteInfo::jOverloadType(:RemoteInfo), multiPlayerType, movement::jOverloadType(:Movement), animationInterface::jOverloadType(:Animation), destroyedAnimationInterface::jOverloadType(:Animation), rectangle::jOverloadType(:Rectangle), viewPosition::jOverloadType(:ViewPositionBase))
+        jInitBase(:MultiPlayerGameLayer, this, remoteInfo, AllBinary.getInstance(BasicGroupFactory).NONE_ARRAY, name, rectangle, viewPosition)
         initFieldsWeaponLayer(this)
         this.initAnimationInterface = animationInterface
         AllBinary.setAnimationInterface(this, animationInterface)
@@ -73,15 +83,16 @@ function initWeaponLayer(this::WeaponLayer, name, remoteInfo, multiPlayerType, m
         nothing
 end
 
-function newWeaponLayer(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
+function newWeaponLayer(name, remoteInfo::jOverloadType(:RemoteInfo), multiPlayerType, movement::jOverloadType(:Movement), animationInterface::jOverloadType(:Animation), destroyedAnimationInterface::jOverloadType(:Animation), rectangle::jOverloadType(:Rectangle), viewPosition::jOverloadType(:ViewPositionBase))
+    initializeJavaClass(WeaponLayer)
     this = WeaponLayer()
     initWeaponLayer(this, name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
     this
 end
 
 
-function setCollidableInferface(this::WeaponLayer, collidableInferface)
-        AllBinary.setCollidableInferface(this, collidableInferface)
+function setCollidableInferface(this::WeaponLayer, collidableInferface::jOverloadType(:CollidableBaseBehavior))
+        jSuperInvoke(AllBinary.setCollidableInferface, MultiPlayerGameLayer, this, collidableInferface)
         this.collidableWeaponBehavior = (AllBinary.getCollidableInferface(this))
         nothing
 end
@@ -95,7 +106,7 @@ function initXYZ(this::WeaponLayer, x, y, z)
 end
 
 
-function init(this::WeaponLayer, sourceLayerInterface, angle, otherAngle, weaponProperties, scoreable)
+function init(this::WeaponLayer, sourceLayerInterface::jOverloadType(:AllBinaryLayer), angle, otherAngle, weaponProperties::jOverloadType(:WeaponProperties), scoreable::jOverloadType(:ScoreableInterface))
         AllBinary.setWeaponPropertiesP(this, weaponProperties)
         AllBinary.setReadyForExplosion(this, false)
         AllBinary.setAnimationInterface(this, AllBinary.getInitAnimationInterfaceP(this))
@@ -105,7 +116,7 @@ function init(this::WeaponLayer, sourceLayerInterface, angle, otherAngle, weapon
         if scoreable !== nothing
             this.scoreableInterface = scoreable
         end
-        this.totalDamage = Int32(0)
+        this.totalDamage = (0 % Int32)
         this.initDamage = AllBinary.getDamage(weaponProperties)
         AllBinary.setDestroyed(this, false)
         AllBinary.init(this.movement, AllBinary.getSpeed(weaponProperties), angle, otherAngle)
@@ -115,7 +126,7 @@ end
 
 function setGroupInterfaces(this::WeaponLayer)
         local basicGroupFactory = AllBinary.getInstance(BasicGroupFactory)
-        if AllBinary.getGroupInterface(this.sourceLayerInterface)[Int32(0) + 1] == basicGroupFactory.ENEMY
+        if AllBinary.getGroupInterface(this.sourceLayerInterface)[(0 % Int32) + 1] == basicGroupFactory.ENEMY
             AllBinary.setGroupInterface(this, basicGroupFactory.ENEMY_ARRAY)
         else
             AllBinary.setGroupInterface(this, AllBinary.getGroupInterface(this.sourceLayerInterface))
@@ -124,12 +135,12 @@ function setGroupInterfaces(this::WeaponLayer)
 end
 
 
-function processTick(this::WeaponLayer, allBinaryLayerManager)
+function processTick(this::WeaponLayer, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         if AllBinary.isExhausted(this) && !AllBinary.isDestroyed(this)
             if AllBinary.isReadyForExplosion(this)
                 local indexedAnimationInterface = (AllBinary.getAnimationInterface(this))
                 local currentFrame::Int32 = AllBinary.getFrame(indexedAnimationInterface)
-                if currentFrame < AllBinary.getAnimationSize(indexedAnimationInterface) - Int32(1)
+                if currentFrame < AllBinary.getAnimationSize(indexedAnimationInterface) - (1 % Int32)
                     AllBinary.nextFrame(indexedAnimationInterface)
                 else
                     AllBinary.setDestroyed(this, true)
@@ -169,7 +180,7 @@ end
 
 
 function isExhausted(this::WeaponLayer)
-        if this.totalDamage > AllBinary.getInitDamage(this) || this.totalDamage < Int32(0)
+        if this.totalDamage > AllBinary.getInitDamage(this) || this.totalDamage < (0 % Int32)
             return true
         else
             return false
@@ -183,7 +194,7 @@ function getDamage(this::WeaponLayer, damageType)
             AllBinary.givePoints(this, total)
             return total
         end
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
@@ -202,7 +213,7 @@ function getInitDamage(this::WeaponLayer)
 end
 
 
-function setAnimationInterface(this::WeaponLayer, animationInterface)
+function setAnimationInterface(this::WeaponLayer, animationInterface::jOverloadType(:Animation))
         this.animationInterface = animationInterface
         nothing
 end
@@ -218,7 +229,7 @@ function getInitAnimationInterfaceP(this::WeaponLayer)
 end
 
 
-function setInitAnimationInterfaceP(this::WeaponLayer, initAnimationInterface)
+function setInitAnimationInterfaceP(this::WeaponLayer, initAnimationInterface::jOverloadType(:Animation))
         this.initAnimationInterface = initAnimationInterface
         nothing
 end
@@ -234,20 +245,20 @@ function getOwnerLayerInterface(this::WeaponLayer)
 end
 
 
-function setOwnerLayerInterface(this::WeaponLayer, sourceLayerInterface)
+function setOwnerLayerInterface(this::WeaponLayer, sourceLayerInterface::jOverloadType(:AllBinaryLayer))
         this.sourceLayerInterface = sourceLayerInterface
         nothing
 end
 
 
-function paint(this::WeaponLayer, graphics)
+function paint(this::WeaponLayer, graphics::jOverloadType(:Graphics))
         local viewPosition = AllBinary.getViewPosition(this)
         AllBinary.paintXY(this.animationInterface, graphics, AllBinary.getX(viewPosition) - AllBinary.getHalfWidth(this), AllBinary.getY(viewPosition) - AllBinary.getHalfHeight(this))
         nothing
 end
 
 
-function paintThreed(this::WeaponLayer, graphics)
+function paintThreed(this::WeaponLayer, graphics::jOverloadType(:Graphics))
         local viewPosition = AllBinary.getViewPosition(this)
         AllBinary.paintThreedXYZ(this.animationInterface, graphics, AllBinary.getX(viewPosition) - AllBinary.getHalfWidth(this), AllBinary.getY(viewPosition) - AllBinary.getHalfHeight(this), AllBinary.getZ(viewPosition) - AllBinary.getHalfDepth(this))
         nothing
@@ -259,7 +270,7 @@ function getMovement(this::WeaponLayer)
 end
 
 
-function setMovement(this::WeaponLayer, movement)
+function setMovement(this::WeaponLayer, movement::jOverloadType(:Movement))
         this.movement = movement
         nothing
 end
@@ -271,7 +282,7 @@ end
 
 
 function getStaticType(::Type{WeaponLayer})
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
@@ -280,7 +291,7 @@ function getMultiPlayerType(this::WeaponLayer)
 end
 
 
-function setWeaponPropertiesP(this::WeaponLayer, weaponProperties)
+function setWeaponPropertiesP(this::WeaponLayer, weaponProperties::jOverloadType(:WeaponProperties))
         this.weaponProperties = weaponProperties
         nothing
 end
@@ -296,7 +307,7 @@ function implmentsTickableInterface(this::WeaponLayer)
 end
 
 
-function set(this::WeaponLayer, gl)
+function set(this::WeaponLayer, gl::jOverloadType(:GL))
         AllBinary.set(this.initAnimationInterface, gl)
         nothing
 end

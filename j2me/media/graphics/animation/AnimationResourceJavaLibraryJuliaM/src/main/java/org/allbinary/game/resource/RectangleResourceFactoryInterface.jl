@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
+# java-import org.allbinary.graphics.Rectangle
 
 # Java interface RectangleResourceFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type RectangleResourceFactoryInterface <: JObject end

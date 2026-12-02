@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
+# java-import org.allbinary.game.configuration.feature.Feature
 
 # extends Feature: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OpenGLFeature <: JObject
@@ -27,11 +28,12 @@ end
 
 
 function initOpenGLFeature(this::OpenGLFeature, name)
-        initFeature(this, name)
+        jInitBase(:Feature, this, name)
         nothing
 end
 
 function newOpenGLFeature(name)
+    initializeJavaClass(OpenGLFeature)
     this = OpenGLFeature()
     initOpenGLFeature(this, name)
     this

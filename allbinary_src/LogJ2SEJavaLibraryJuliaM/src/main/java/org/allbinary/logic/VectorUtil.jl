@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic
+# java-import java.util.Vector
 
 mutable struct VectorUtil <: JObject
     VectorUtil() = new()
@@ -24,7 +25,7 @@ const VectorUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{VectorUtil})
     if !VectorUtil_instanceSet[]
         VectorUtil_instanceSet[] = true
-        VectorUtil_instanceValue[] = newVectorUtil()
+        VectorUtil_instanceValue[] = AllBinary.newVectorUtil()
     end
     VectorUtil_instanceValue[]
 end

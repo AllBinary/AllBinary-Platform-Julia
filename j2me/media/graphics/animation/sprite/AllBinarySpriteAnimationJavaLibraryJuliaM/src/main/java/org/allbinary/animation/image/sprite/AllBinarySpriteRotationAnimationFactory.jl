@@ -14,59 +14,68 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image.sprite
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.game.Sprite
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehaviorFactory
+# java-import org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface
+# java-import org.allbinary.animation.image.BaseImageAnimationFactory
+# java-import org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
+# java-interfaces AllBinarySpriteRotationAnimationFactory ProceduralAnimationInterfaceFactoryInterface
 
 # extends BaseImageAnimationFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AllBinarySpriteRotationAnimationFactory <: JObject
     animationFactorySpriteScaleUtil::Any
-    AllBinarySpriteRotationAnimationFactory() = new()
+    AllBinarySpriteRotationAnimationFactory() = new(nothing)
 end
 
 
 function initFieldsAllBinarySpriteRotationAnimationFactory(this::AllBinarySpriteRotationAnimationFactory)
-    this.animationFactorySpriteScaleUtil = nothing
     this.animationFactorySpriteScaleUtil = AllBinary.getInstance(AnimationFactorySpriteScaleUtil)
     nothing
 end
 
 
-function createWHDY(::Type{AllBinarySpriteRotationAnimationFactory}, image, dx, dy, animationBehaviorFactory)
-        local spriteRotationAnimationFactory = newAllBinarySpriteRotationAnimationFactory(image, AllBinary.getArrayInstance(PrimitiveIntUtil), (AllBinary.getHeight(image) >> Int32(2)), (AllBinary.getHeight(image) >> Int32(2)), Int32(0), Int32(0), animationBehaviorFactory)
+function createWHDY(::Type{AllBinarySpriteRotationAnimationFactory}, image::jOverloadType(:Image), dx, dy, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        local spriteRotationAnimationFactory = AllBinary.newAllBinarySpriteRotationAnimationFactory(image, AllBinary.getArrayInstance(PrimitiveIntUtil), (AllBinary.getHeight(image) >> (2 % Int32)), (AllBinary.getHeight(image) >> (2 % Int32)), (0 % Int32), (0 % Int32), animationBehaviorFactory)
         AllBinary.initWH(spriteRotationAnimationFactory, dx, dy)
         return spriteRotationAnimationFactory
 end
 
 
-function createWH(::Type{AllBinarySpriteRotationAnimationFactory}, image, animationBehaviorFactory)
-        return AllBinary.createWHDY(AllBinarySpriteRotationAnimationFactory, image, Int32(0), Int32(0), animationBehaviorFactory)
+function createWH(::Type{AllBinarySpriteRotationAnimationFactory}, image::jOverloadType(:Image), animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        return AllBinary.createWHDY(AllBinarySpriteRotationAnimationFactory, image, (0 % Int32), (0 % Int32), animationBehaviorFactory)
 end
 
 
-function createDXY(::Type{AllBinarySpriteRotationAnimationFactory}, image, dx, dy, animationBehaviorFactory)
-        local spriteRotationAnimationFactory = newAllBinarySpriteRotationAnimationFactory(image, AllBinary.getArrayInstance(PrimitiveIntUtil), AllBinary.getHeight(image), AllBinary.getHeight(image), Int32(0), Int32(0), animationBehaviorFactory)
+function createDXY(::Type{AllBinarySpriteRotationAnimationFactory}, image::jOverloadType(:Image), dx, dy, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        local spriteRotationAnimationFactory = AllBinary.newAllBinarySpriteRotationAnimationFactory(image, AllBinary.getArrayInstance(PrimitiveIntUtil), AllBinary.getHeight(image), AllBinary.getHeight(image), (0 % Int32), (0 % Int32), animationBehaviorFactory)
         AllBinary.init(spriteRotationAnimationFactory, dx, dy)
         return spriteRotationAnimationFactory
 end
 
 
-function createDXYQ(::Type{AllBinarySpriteRotationAnimationFactory}, image, dx, dy, animationBehaviorFactory)
-        local spriteRotationAnimationFactory = newAllBinarySpriteRotationAnimationFactory(image, AllBinary.getArrayInstance(PrimitiveIntUtil), (AllBinary.getHeight(image) >> Int32(2)), (AllBinary.getHeight(image) >> Int32(2)), Int32(0), Int32(0), animationBehaviorFactory)
+function createDXYQ(::Type{AllBinarySpriteRotationAnimationFactory}, image::jOverloadType(:Image), dx, dy, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        local spriteRotationAnimationFactory = AllBinary.newAllBinarySpriteRotationAnimationFactory(image, AllBinary.getArrayInstance(PrimitiveIntUtil), (AllBinary.getHeight(image) >> (2 % Int32)), (AllBinary.getHeight(image) >> (2 % Int32)), (0 % Int32), (0 % Int32), animationBehaviorFactory)
         AllBinary.init(spriteRotationAnimationFactory, dx, dy)
         return spriteRotationAnimationFactory
 end
 
 
-function createQ(::Type{AllBinarySpriteRotationAnimationFactory}, image, animationBehaviorFactory)
-        return newAllBinarySpriteRotationAnimationFactory(image, AllBinary.getArrayInstance(PrimitiveIntUtil), (AllBinary.getHeight(image) >> Int32(2)), (AllBinary.getHeight(image) >> Int32(2)), Int32(0), Int32(0), animationBehaviorFactory)
+function createQ(::Type{AllBinarySpriteRotationAnimationFactory}, image::jOverloadType(:Image), animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        return AllBinary.newAllBinarySpriteRotationAnimationFactory(image, AllBinary.getArrayInstance(PrimitiveIntUtil), (AllBinary.getHeight(image) >> (2 % Int32)), (AllBinary.getHeight(image) >> (2 % Int32)), (0 % Int32), (0 % Int32), animationBehaviorFactory)
 end
 
 
-function createWHF(::Type{AllBinarySpriteRotationAnimationFactory}, image, animationBehaviorFactory)
-        return newAllBinarySpriteRotationAnimationFactory(image, AllBinary.getArrayInstance(PrimitiveIntUtil), AllBinary.getHeight(image), AllBinary.getHeight(image), Int32(0), Int32(0), animationBehaviorFactory)
+function createWHF(::Type{AllBinarySpriteRotationAnimationFactory}, image::jOverloadType(:Image), animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        return AllBinary.newAllBinarySpriteRotationAnimationFactory(image, AllBinary.getArrayInstance(PrimitiveIntUtil), AllBinary.getHeight(image), AllBinary.getHeight(image), (0 % Int32), (0 % Int32), animationBehaviorFactory)
 end
 
 
-function initAllBinarySpriteRotationAnimationFactory(this::AllBinarySpriteRotationAnimationFactory, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
-        initBaseImageAnimationFactory(this, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
+function initAllBinarySpriteRotationAnimationFactory(this::AllBinarySpriteRotationAnimationFactory, image::jOverloadType(:Image), sequenceArray, width, height, dx, dy, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        jInitBase(:BaseImageAnimationFactory, this, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
         initFieldsAllBinarySpriteRotationAnimationFactory(this)
         if animationBehaviorFactory === AllBinary.getInstance(AnimationBehaviorFactory)
             AllBinary.log(ForcedLogUtil, "Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
@@ -74,7 +83,8 @@ function initAllBinarySpriteRotationAnimationFactory(this::AllBinarySpriteRotati
         nothing
 end
 
-function newAllBinarySpriteRotationAnimationFactory(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
+function newAllBinarySpriteRotationAnimationFactory(image::jOverloadType(:Image), sequenceArray, width, height, dx, dy, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+    initializeJavaClass(AllBinarySpriteRotationAnimationFactory)
     this = AllBinarySpriteRotationAnimationFactory()
     initAllBinarySpriteRotationAnimationFactory(this, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
     this
@@ -90,23 +100,23 @@ end
 
 function initWH(this::AllBinarySpriteRotationAnimationFactory, dx, dy)
         AllBinary.init(this, dx, dy)
-        this.animationFactoryInitializationVisitor.dx += -this.animationFactoryInitializationVisitor.width ÷ Int32(5)
-        this.animationFactoryInitializationVisitor.dy += -this.animationFactoryInitializationVisitor.height ÷ Int32(5)
+        this.animationFactoryInitializationVisitor.dx += jDivide(-this.animationFactoryInitializationVisitor.width, (5 % Int32))
+        this.animationFactoryInitializationVisitor.dy += jDivide(-this.animationFactoryInitializationVisitor.height, (5 % Int32))
         nothing
 end
 
 
 function getInstance(this::AllBinarySpriteRotationAnimationFactory, instanceId)
         local sprite = AllBinary.createImage(this.animationFactorySpriteScaleUtil, AllBinary.getImage(this), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
-        if this.animationFactoryInitializationVisitor.dx != Int32(0) || this.animationFactoryInitializationVisitor.dy != Int32(0)
-            return newAllBinaryAdjustedSpriteRotationAnimation(sprite, AllBinary.getImage(this), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+        if this.animationFactoryInitializationVisitor.dx != (0 % Int32) || this.animationFactoryInitializationVisitor.dy != (0 % Int32)
+            return AllBinary.newAllBinaryAdjustedSpriteRotationAnimation(sprite, AllBinary.getImage(this), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
         else
-            return newAllBinarySpriteRotationAnimation(sprite, AllBinary.getImage(this), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+            return AllBinary.newAllBinarySpriteRotationAnimation(sprite, AllBinary.getImage(this), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
         end
 end
 
 
-function getInstanceAnimation(this::AllBinarySpriteRotationAnimationFactory, animationInterface)
-        return AllBinary.getInstance(this, Int32(0))
+function getInstanceAnimation(this::AllBinarySpriteRotationAnimationFactory, animationInterface::jOverloadType(:Animation))
+        return AllBinary.getInstance(this, (0 % Int32))
 end
 

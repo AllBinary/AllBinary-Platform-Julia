@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
+# java-import org.allbinary.logic.util.cache.BaseCircularPool
+# java-import org.allbinary.util.CircularIndexUtil
 
 # extends BaseCircularPool: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GPointCircularPool <: JObject
@@ -27,15 +29,15 @@ end
 
 
 function initGPointCircularPool(this::GPointCircularPool, size)
-        initBaseCircularPool(this)
+        jInitBase(:BaseCircularPool, this)
         initFieldsGPointCircularPool(this)
         this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, size)
         this.OBJECT_ARRAY = jNewArray(Any, size, nothing)
         let
-            local index::Int32 = size - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = size - (1 % Int32)
+            while index >= (0 % Int32)
             try
-            this.OBJECT_ARRAY[index + 1] = AllBinary.getInstance3(CustomGPoint, Int32(0), Int32(0))
+            this.OBJECT_ARRAY[index + 1] = AllBinary.getInstance3(CustomGPoint, (0 % Int32), (0 % Int32))
             finally
                 index -= Int32(1)
             end
@@ -45,6 +47,7 @@ function initGPointCircularPool(this::GPointCircularPool, size)
 end
 
 function newGPointCircularPool(size)
+    initializeJavaClass(GPointCircularPool)
     this = GPointCircularPool()
     initGPointCircularPool(this, size)
     this

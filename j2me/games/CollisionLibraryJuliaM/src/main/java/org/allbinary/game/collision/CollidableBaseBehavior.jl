@@ -14,21 +14,25 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces CollidableBaseBehavior CollidableInterface
 
 mutable struct CollidableBaseBehavior <: JObject
     logUtil::Any
     commonStrings::Any
     layerCollisionUtil::Any
     collidable::Bool
-    CollidableBaseBehavior() = new()
+    CollidableBaseBehavior() = new(nothing, nothing, nothing, false)
 end
 
 
 function initFieldsCollidableBaseBehavior(this::CollidableBaseBehavior)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.layerCollisionUtil = nothing
-    this.collidable = false
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.layerCollisionUtil = AllBinary.getInstance(LayerCollisionUtil)
@@ -44,6 +48,7 @@ function initCollidableBaseBehavior(this::CollidableBaseBehavior, collidable)
 end
 
 function newCollidableBaseBehavior(collidable)
+    initializeJavaClass(CollidableBaseBehavior)
     this = CollidableBaseBehavior()
     initCollidableBaseBehavior(this, collidable)
     this
@@ -57,7 +62,7 @@ end
 
 
 function getName(this::CollidableBaseBehavior)
-        return jClassName(this)
+        return getName(getClass(this))
 end
 
 
@@ -67,40 +72,40 @@ function setCollidable(this::CollidableBaseBehavior, collidable)
 end
 
 
-function isCollidable(this::CollidableBaseBehavior, ownerLayer)
+function isCollidable(this::CollidableBaseBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer))
         return this.collidable
 end
 
 
-function collide(this::CollidableBaseBehavior, ownerLayer, allbinaryCollidableLayer)
-        throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), this.commonStrings.NOT_IMPLEMENTED), AllBinary.getInstance(CommonLabels).COLON_SEP), jClassName(this)))))
+function collide(this::CollidableBaseBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), allbinaryCollidableLayer::jOverloadType(:CollidableCompositeLayer))
+        throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.commonStrings.NOT_IMPLEMENTED), AllBinary.getInstance(CommonLabels).COLON_SEP), getName(getClass(this))))))
         nothing
 end
 
 
-function isCollision(this::CollidableBaseBehavior, ownerLayer, collisionLayer)
+function isCollision(this::CollidableBaseBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collisionLayer::jOverloadType(:CollidableCompositeLayer))
         return AllBinary.isCollision(this.layerCollisionUtil, ownerLayer, collisionLayer)
 end
 
 
-function isCollisionInterface(this::CollidableBaseBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function isCollisionInterface(this::CollidableBaseBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableInterfaceCompositeInterface))
         return AllBinary.isCollision(this.layerCollisionUtil, ownerLayer, (collidableInterfaceCompositeInterface))
 end
 
 
-function collideInterface(this::CollidableBaseBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function collideInterface(this::CollidableBaseBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableInterfaceCompositeInterface))
         throw(jNewException("Exception", this.commonStrings.NOT_IMPLEMENTED))
         nothing
 end
 
 
-function paint(this::CollidableBaseBehavior, ownerLayer, graphics)
+function paint(this::CollidableBaseBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
 
 
-function getCollisionTypeWith(this::CollidableBaseBehavior, layerInterface)
+function getCollisionTypeWith(this::CollidableBaseBehavior, layerInterface::jOverloadType(:AllBinaryLayer))
         return AllBinary.getInstance(CollisionTypeFactory).NONE
 end
 

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.feature
+# java-import javax.microedition.lcdui.Canvas
+# java-import javax.microedition.lcdui.Graphics
 
 # extends Canvas: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameFeatureCanvas <: JObject
@@ -27,20 +29,21 @@ end
 
 
 function initGameFeatureCanvas(this::GameFeatureCanvas)
-        initCanvas(this)
+        jInitBase(:Canvas, this)
         initFieldsGameFeatureCanvas(this)
         nothing
         nothing
 end
 
 function newGameFeatureCanvas()
+    initializeJavaClass(GameFeatureCanvas)
     this = GameFeatureCanvas()
     initGameFeatureCanvas(this)
     this
 end
 
 
-function paint(this::GameFeatureCanvas, graphics)
+function paint(this::GameFeatureCanvas, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

@@ -14,32 +14,34 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.AnimationBehavior
 
 # extends ImageAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AdjustedImageAnimation <: JObject
     dx::Int32
     dy::Int32
-    AdjustedImageAnimation() = new()
+    AdjustedImageAnimation() = new(Int32(0), Int32(0))
 end
 
 
 function initFieldsAdjustedImageAnimation(this::AdjustedImageAnimation)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
+    
+    
     nothing
 end
 
 
-function initAdjustedImageAnimation(this::AdjustedImageAnimation, image, dx, dy, animationBehavior)
-        initImageAnimation(this, image, animationBehavior)
+function initAdjustedImageAnimation(this::AdjustedImageAnimation, image::jOverloadType(:Image), dx, dy, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:ImageAnimation, this, image, animationBehavior)
         initFieldsAdjustedImageAnimation(this)
         AllBinary.init(this, dx, dy)
         nothing
 end
 
-function newAdjustedImageAnimation(image, dx, dy, animationBehavior)
+function newAdjustedImageAnimation(image::jOverloadType(:Image), dx, dy, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(AdjustedImageAnimation)
     this = AdjustedImageAnimation()
     initAdjustedImageAnimation(this, image, dx, dy, animationBehavior)
     this
@@ -53,8 +55,8 @@ function init(this::AdjustedImageAnimation, dx, dy)
 end
 
 
-function paintXY(this::AdjustedImageAnimation, graphics, x, y)
-        AllBinary.paintXY(this, graphics, x + this.dx, y + this.dy)
+function paintXY(this::AdjustedImageAnimation, graphics::jOverloadType(:Graphics), x, y)
+        jSuperInvoke(AllBinary.paintXY, ImageAnimation, this, graphics, x + this.dx, y + this.dy)
         nothing
 end
 

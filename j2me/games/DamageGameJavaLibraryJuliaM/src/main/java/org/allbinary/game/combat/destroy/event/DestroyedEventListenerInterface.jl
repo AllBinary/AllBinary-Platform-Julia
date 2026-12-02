@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.destroy.event
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces DestroyedEventListenerInterface EventListenerInterface
 
 # Java interface DestroyedEventListenerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type DestroyedEventListenerInterface <: JObject end

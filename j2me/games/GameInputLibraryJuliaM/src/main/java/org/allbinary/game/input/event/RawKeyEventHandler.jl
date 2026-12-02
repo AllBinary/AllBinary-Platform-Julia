@@ -14,11 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.event
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct RawKeyEventHandler <: JObject
     logUtil::Any
     eventListenerInterfaceList::Any
-    RawKeyEventHandler() = new()
+    RawKeyEventHandler() = new(nothing, nothing)
 end
 
 const RawKeyEventHandler_instanceValue = Ref{Any}(nothing)
@@ -26,7 +32,7 @@ const RawKeyEventHandler_instanceSet = Ref(false)
 function staticGet_instance(::Type{RawKeyEventHandler})
     if !RawKeyEventHandler_instanceSet[]
         RawKeyEventHandler_instanceSet[] = true
-        RawKeyEventHandler_instanceValue[] = newRawKeyEventHandler()
+        RawKeyEventHandler_instanceValue[] = AllBinary.newRawKeyEventHandler()
     end
     RawKeyEventHandler_instanceValue[]
 end
@@ -62,8 +68,6 @@ function staticSet_LISTENER_LABEL(::Type{RawKeyEventHandler}, value)
 end
 
 function initFieldsRawKeyEventHandler(this::RawKeyEventHandler)
-    this.logUtil = nothing
-    this.eventListenerInterfaceList = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     nothing
@@ -77,11 +81,12 @@ end
 
 function initRawKeyEventHandler(this::RawKeyEventHandler)
         initFieldsRawKeyEventHandler(this)
-        this.eventListenerInterfaceList = newBasicArrayListD()
+        this.eventListenerInterfaceList = AllBinary.newBasicArrayListD()
         nothing
 end
 
 function newRawKeyEventHandler()
+    initializeJavaClass(RawKeyEventHandler)
     this = RawKeyEventHandler()
     initRawKeyEventHandler(this)
     this
@@ -89,16 +94,16 @@ end
 
 
 function removeAllListeners(this::RawKeyEventHandler)
-        this.eventListenerInterfaceList = newBasicArrayListD()
+        this.eventListenerInterfaceList = AllBinary.newBasicArrayListD()
         nothing
 end
 
 
-function addListeners(this::RawKeyEventHandler, vector)
+function addListeners(this::RawKeyEventHandler, vector::jOverloadType(:BasicArrayList))
         local eventListenerInterface = nothing
         local size::Int32 = AllBinary.size(vector)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             eventListenerInterface = (AllBinary.get(vector, index))
@@ -112,7 +117,7 @@ function addListeners(this::RawKeyEventHandler, vector)
 end
 
 
-function addListenerSingleThreaded(this::RawKeyEventHandler, eventListenerInterface)
+function addListenerSingleThreaded(this::RawKeyEventHandler, eventListenerInterface::jOverloadType(:RawKeyEventListener))
         if !AllBinary.contains(this.eventListenerInterfaceList, eventListenerInterface)
             AllBinary.add(this.eventListenerInterfaceList, eventListenerInterface)
         end
@@ -120,7 +125,7 @@ function addListenerSingleThreaded(this::RawKeyEventHandler, eventListenerInterf
 end
 
 
-function addListener(this::RawKeyEventHandler, eventListenerInterface)
+function addListener(this::RawKeyEventHandler, eventListenerInterface::jOverloadType(:RawKeyEventListener))
         if !AllBinary.contains(this.eventListenerInterfaceList, eventListenerInterface)
             AllBinary.add(this.eventListenerInterfaceList, eventListenerInterface)
         end
@@ -128,13 +133,13 @@ function addListener(this::RawKeyEventHandler, eventListenerInterface)
 end
 
 
-function removeListenerSingleThreaded(this::RawKeyEventHandler, eventListenerInterface)
+function removeListenerSingleThreaded(this::RawKeyEventHandler, eventListenerInterface::jOverloadType(:RawKeyEventListener))
         AllBinary.remove(this.eventListenerInterfaceList, eventListenerInterface)
         nothing
 end
 
 
-function removeListener(this::RawKeyEventHandler, eventListenerInterface)
+function removeListener(this::RawKeyEventHandler, eventListenerInterface::jOverloadType(:RawKeyEventListener))
         AllBinary.remove(this.eventListenerInterfaceList, eventListenerInterface)
         nothing
 end
@@ -142,7 +147,7 @@ end
 
 function fireEvent(this::RawKeyEventHandler, keyCode, deviceId, repeated)
         local eventListenerInterface = nothing
-        local index::Int32 = Int32(0)
+        local index::Int32 = (0 % Int32)
         while index < AllBinary.size(this.eventListenerInterfaceList)
             try
                 eventListenerInterface = (AllBinary.get(this.eventListenerInterfaceList, index))
@@ -157,7 +162,7 @@ function fireEvent(this::RawKeyEventHandler, keyCode, deviceId, repeated)
 end
 
 
-function process(this::RawKeyEventHandler, keyCode, deviceId, repeated, eventListenerInterface)
+function process(this::RawKeyEventHandler, keyCode, deviceId, repeated, eventListenerInterface::jOverloadType(:RawKeyEventListener))
         AllBinary.onEventRaw(eventListenerInterface, keyCode, deviceId, repeated)
         nothing
 end
@@ -169,11 +174,11 @@ end
 
 
 function toString(this::RawKeyEventHandler)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, staticGet_TOTAL_LISTENERS(RawKeyEventHandler))
         AllBinary.appendint(stringBuffer, AllBinary.size(this.eventListenerInterfaceList))
         local eventListenerInterface = nothing
-        local index::Int32 = Int32(0)
+        local index::Int32 = (0 % Int32)
         while index < AllBinary.size(this.eventListenerInterfaceList)
             try
                 eventListenerInterface = (AllBinary.get(this.eventListenerInterfaceList, index))

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt.jcehelper
+# java-import javax.crypto.Cipher
+# java-import javax.crypto.SecretKey
+# java-import org.allbinary.logic.java.byteutil.ByteUtil
 
 # extends BaseSecretComposite: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SecretComposite <: JObject
@@ -21,15 +24,11 @@ mutable struct SecretComposite <: JObject
     cipher::Any
     secretKey::Any
     key::Any
-    SecretComposite() = new()
+    SecretComposite() = new(nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsSecretComposite(this::SecretComposite)
-    this.byteUtil = nothing
-    this.cipher = nothing
-    this.secretKey = nothing
-    this.key = nothing
     this.byteUtil = AllBinary.getInstance(ByteUtil)
     
     
@@ -38,8 +37,8 @@ function initFieldsSecretComposite(this::SecretComposite)
 end
 
 
-function initSecretComposite(this::SecretComposite, secretKey, cipher, key)
-        initBaseSecretComposite(this)
+function initSecretComposite(this::SecretComposite, secretKey::jOverloadType(:SecretKey), cipher::jOverloadType(:Cipher), key)
+        jInitBase(:BaseSecretComposite, this)
         initFieldsSecretComposite(this)
         this.secretKey = secretKey
         this.cipher = cipher
@@ -47,7 +46,8 @@ function initSecretComposite(this::SecretComposite, secretKey, cipher, key)
         nothing
 end
 
-function newSecretComposite(secretKey, cipher, key)
+function newSecretComposite(secretKey::jOverloadType(:SecretKey), cipher::jOverloadType(:Cipher), key)
+    initializeJavaClass(SecretComposite)
     this = SecretComposite()
     initSecretComposite(this, secretKey, cipher, key)
     this
@@ -69,12 +69,12 @@ end
 
 function mutilate(this::SecretComposite, array)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < jArrayLength(this.key)
             try
             local value::Int8 = this.key[index + 1]
-            if ((value) % Int32) < Int32(8) && ((value) % Int32) > Int32(0)
-                array = AllBinary.xorByte(this.byteUtil, array, ((value) % Int32))
+            if jNarrow(Int32, value) < (8 % Int32) && jNarrow(Int32, value) > (0 % Int32)
+                array = AllBinary.xorByte(this.byteUtil, array, jNarrow(Int32, value))
             end
             finally
                 index += Int32(1)

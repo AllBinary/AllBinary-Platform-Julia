@@ -14,11 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt
+# java-import org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct WeakCrypt <: JObject
     tsUtil::Any
     abCrypt::Any
-    WeakCrypt() = new()
+    WeakCrypt() = new(nothing, nothing)
 end
 
 const WeakCrypt_keysValue = Ref{Any}(nothing)
@@ -49,10 +55,8 @@ function staticSet_KEYMAX(::Type{WeakCrypt}, value)
 end
 
 function initFieldsWeakCrypt(this::WeakCrypt)
-    this.tsUtil = nothing
-    this.abCrypt = nothing
     this.tsUtil = AllBinary.getInstance(TsUtil)
-    this.abCrypt = newAbCrypt(AllBinary.getInstance(KeySpecFactory).DES)
+    this.abCrypt = AllBinary.newAbCrypt(AllBinary.getInstance(KeySpecFactory).DES)
     nothing
 end
 
@@ -69,6 +73,7 @@ function initWeakCrypt(this::WeakCrypt, key)
 end
 
 function newWeakCrypt(key)
+    initializeJavaClass(WeakCrypt)
     this = WeakCrypt()
     initWeakCrypt(this, key)
     this

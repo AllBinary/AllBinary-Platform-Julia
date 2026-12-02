@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
+# java-import javax.microedition.lcdui.Item
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct GameConfigurationUtil <: JObject
     logUtil::Any
@@ -22,7 +27,7 @@ mutable struct GameConfigurationUtil <: JObject
     FROM::Any
     TO::Any
     COMPETITION_VALUE::Int32
-    GameConfigurationUtil() = new()
+    GameConfigurationUtil() = new(nothing, nothing, nothing, nothing, nothing, Int32(0))
 end
 
 const GameConfigurationUtil_instanceValue = Ref{Any}(nothing)
@@ -30,7 +35,7 @@ const GameConfigurationUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameConfigurationUtil})
     if !GameConfigurationUtil_instanceSet[]
         GameConfigurationUtil_instanceSet[] = true
-        GameConfigurationUtil_instanceValue[] = newGameConfigurationUtil()
+        GameConfigurationUtil_instanceValue[] = AllBinary.newGameConfigurationUtil()
     end
     GameConfigurationUtil_instanceValue[]
 end
@@ -40,18 +45,12 @@ function staticSet_instance(::Type{GameConfigurationUtil}, value)
 end
 
 function initFieldsGameConfigurationUtil(this::GameConfigurationUtil)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.GAUGE_UPDATE = nothing
-    this.FROM = nothing
-    this.TO = nothing
-    this.COMPETITION_VALUE = Int32(0)
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.GAUGE_UPDATE = "Gauge Update: "
     this.FROM = " from: "
     this.TO = " to: "
-    this.COMPETITION_VALUE = Int32(1)
+    this.COMPETITION_VALUE = (1 % Int32)
     nothing
 end
 
@@ -71,7 +70,7 @@ function getInstance(::Type{GameConfigurationUtil})
 end
 
 
-function change(this::GameConfigurationUtil, gameOptionsForm, gauge)
+function change(this::GameConfigurationUtil, gameOptionsForm::jOverloadType(:GameOptionsForm), gauge::jOverloadType(:GameConfigurationGauge))
         AllBinary.update(this, gauge)
         local gameConfigurationSingleton = AllBinary.getInstance(GameConfigurationSingleton)
         local gameConfiguration = AllBinary.getInstanceByName(gameConfigurationSingleton, AllBinary.getLabel(gauge))
@@ -80,32 +79,32 @@ function change(this::GameConfigurationUtil, gameOptionsForm, gauge)
 end
 
 
-function update(this::GameConfigurationUtil, gauge)
+function update(this::GameConfigurationUtil, gauge::jOverloadType(:GameConfigurationGauge))
         local gameConfigurationSingleton = AllBinary.getInstance(GameConfigurationSingleton)
         local gameConfiguration = AllBinary.getInstanceByName(gameConfigurationSingleton, AllBinary.getLabel(gauge))
         local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
-        local value = AllBinary.getAt(smallIntegerSingletonFactory, AllBinary.getValue(gauge) + AllBinary.intValue(AllBinary.getMinValue(gameConfiguration)))
-        local stringBuffer = newStringMaker()
+        local value = AllBinary.getAt(smallIntegerSingletonFactory, jAdd(AllBinary.getValue(gauge), AllBinary.intValue(AllBinary.getMinValue(gameConfiguration))))
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, this.GAUGE_UPDATE)
         AllBinary.append(stringBuffer, AllBinary.getName(gameConfiguration))
         AllBinary.append(stringBuffer, this.FROM)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(gameConfiguration))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(gameConfiguration))))
         AllBinary.append(stringBuffer, this.TO)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(value)) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(value)))
         AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, this.commonStrings.UPDATE)
         AllBinary.setValue(gameConfiguration, value)
         nothing
 end
 
 
-function setDefault(this::GameConfigurationUtil, gauge)
+function setDefault(this::GameConfigurationUtil, gauge::jOverloadType(:GameConfigurationGauge))
         local gameConfigurationSingleton = AllBinary.getInstance(GameConfigurationSingleton)
         local gameConfiguration = AllBinary.getInstanceByName(gameConfigurationSingleton, AllBinary.getLabel(gauge))
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "Gauge Default: ")
         AllBinary.append(stringBuffer, AllBinary.getName(gameConfiguration))
         AllBinary.append(stringBuffer, this.TO)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getDefaultValue(gameConfiguration))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getDefaultValue(gameConfiguration))))
         AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, "setDefault")
         AllBinary.setValue(gauge, AllBinary.intValue(AllBinary.getDefaultValue(gameConfiguration)) - AllBinary.intValue(AllBinary.getMinValue(gameConfiguration)))
         AllBinary.setValue(gameConfiguration, AllBinary.getDefaultValue(gameConfiguration))
@@ -113,7 +112,7 @@ function setDefault(this::GameConfigurationUtil, gauge)
 end
 
 
-function updateChallange(this::GameConfigurationUtil, gameOptionsForm, gameConfiguration)
+function updateChallange(this::GameConfigurationUtil, gameOptionsForm::jOverloadType(:GameOptionsForm), gameConfiguration::jOverloadType(:GameConfiguration))
         local gameConfigurationSingleton = AllBinary.getInstance(GameConfigurationSingleton)
         local gameConfigurationCentral = AllBinary.getInstance(GameConfigurationCentral)
         if gameConfiguration === gameConfigurationCentral.CHALLENGE_LEVEL
@@ -124,7 +123,7 @@ function updateChallange(this::GameConfigurationUtil, gameOptionsForm, gameConfi
             AllBinary.setValue(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL, AllBinary.getValue(gameConfiguration))
             local size::Int32 = AllBinary.size(gameOptionsForm)
             let
-                local index::Int32 = Int32(0)
+                local index::Int32 = (0 % Int32)
                 while index < size
                 try
                 local item = AllBinary.get(gameOptionsForm, index)
@@ -155,8 +154,8 @@ end
 function updateCompetitionValue(this::GameConfigurationUtil)
         AllBinary.putF(this.logUtil, this.commonStrings.START, this, "updateCompetitionValue")
         local gameConfigurationCentral = AllBinary.getInstance(GameConfigurationCentral)
-        this.COMPETITION_VALUE = AllBinary.intValue(AllBinary.getValue(gameConfigurationCentral.COLLIDE_DAMAGE)) + AllBinary.intValue(AllBinary.getValue(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL)) + AllBinary.intValue(AllBinary.getValue(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL)) + AllBinary.intValue(AllBinary.getValue(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL))
-        this.COMPETITION_VALUE = (this.COMPETITION_VALUE >> Int32(2))
+        this.COMPETITION_VALUE = jAdd(jAdd(jAdd(AllBinary.intValue(AllBinary.getValue(gameConfigurationCentral.COLLIDE_DAMAGE)), AllBinary.intValue(AllBinary.getValue(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL))), AllBinary.intValue(AllBinary.getValue(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL))), AllBinary.intValue(AllBinary.getValue(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL)))
+        this.COMPETITION_VALUE = (this.COMPETITION_VALUE >> (2 % Int32))
         nothing
 end
 

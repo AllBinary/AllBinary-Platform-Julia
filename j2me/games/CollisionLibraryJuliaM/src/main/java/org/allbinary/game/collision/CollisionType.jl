@@ -17,12 +17,11 @@
 
 mutable struct CollisionType <: JObject
     name::Any
-    CollisionType() = new()
+    CollisionType() = new(nothing)
 end
 
 
 function initFieldsCollisionType(this::CollisionType)
-    this.name = nothing
     
     nothing
 end
@@ -35,6 +34,7 @@ function initCollisionType(this::CollisionType, name)
 end
 
 function newCollisionType(name)
+    initializeJavaClass(CollisionType)
     this = CollisionType()
     initCollisionType(this, name)
     this

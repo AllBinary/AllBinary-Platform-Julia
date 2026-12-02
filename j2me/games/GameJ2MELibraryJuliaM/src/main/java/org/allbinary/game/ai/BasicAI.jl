@@ -14,6 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ai
+# java-import org.allbinary.ai.ArtificialIntelligence
+# java-import org.allbinary.game.displayable.canvas.CanvasUtil
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.game.input.GameKeyEventSourceInterface
+# java-import org.allbinary.game.input.event.GameKeyEventFactory
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces BasicAI GameKeyEventSourceInterface
 
 # extends ArtificialIntelligence: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct BasicAI <: JObject
@@ -23,7 +36,7 @@ mutable struct BasicAI <: JObject
     ownerLayerInterface::Any
     gameInput::Any
     lastKey::Int32
-    BasicAI() = new()
+    BasicAI() = new(nothing, nothing, nothing, nothing, nothing, Int32(0))
 end
 
 const BasicAI_AI_VISITORValue = Ref{Any}(nothing)
@@ -31,7 +44,7 @@ const BasicAI_AI_VISITORSet = Ref(false)
 function staticGet_AI_VISITOR(::Type{BasicAI})
     if !BasicAI_AI_VISITORSet[]
         BasicAI_AI_VISITORSet[] = true
-        BasicAI_AI_VISITORValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(2))
+        BasicAI_AI_VISITORValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (2 % Int32))
     end
     BasicAI_AI_VISITORValue[]
 end
@@ -44,7 +57,7 @@ const BasicAI_IDSet = Ref(false)
 function staticGet_ID(::Type{BasicAI})
     if !BasicAI_IDSet[]
         BasicAI_IDSet[] = true
-        BasicAI_IDValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(1))
+        BasicAI_IDValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (1 % Int32))
     end
     BasicAI_IDValue[]
 end
@@ -54,45 +67,40 @@ function staticSet_ID(::Type{BasicAI}, value)
 end
 
 function initFieldsBasicAI(this::BasicAI)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.gameKeyEventFactory = nothing
-    this.ownerLayerInterface = nothing
-    this.gameInput = nothing
-    this.lastKey = Int32(0)
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.gameKeyEventFactory = AllBinary.getInstance(GameKeyEventFactory)
     
     
-    this.lastKey = -Int32(1)
+    this.lastKey = -(1 % Int32)
     nothing
 end
 
 
-function initBasicAI(this::BasicAI, ownerLayerInterface, gameInput)
-        initArtificialIntelligence(this)
+function initBasicAI(this::BasicAI, ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        jInitBase(:ArtificialIntelligence, this)
         initFieldsBasicAI(this)
         this.ownerLayerInterface = ownerLayerInterface
         this.gameInput = gameInput
         nothing
 end
 
-function newBasicAI(ownerLayerInterface, gameInput)
+function newBasicAI(ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+    initializeJavaClass(BasicAI)
     this = BasicAI()
     initBasicAI(this, ownerLayerInterface, gameInput)
     this
 end
 
 
-function processAI(this::BasicAI, allBinaryLayerManager)
+function processAI(this::BasicAI, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         throw(jNewException("Exception", this.commonStrings.NOT_IMPLEMENTED))
         nothing
 end
 
 
 function processKeyAI(this::BasicAI, key)
-        if key != -Int32(1)
+        if key != -(1 % Int32)
             AllBinary.add(this.gameInput, AllBinary.getInstanceForKey(this.gameKeyEventFactory, this, key))
         end
         nothing
@@ -121,12 +129,12 @@ end
 
 
 function getName(this::BasicAI)
-        return jClassName(this)
+        return getName(getClass(this))
 end
 
 
 function toString(this::BasicAI)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, AllBinary.getInstance(CommonSeps).NEW_LINE)
         AllBinary.append(stringBuffer, AllBinary.getName(this))
         AllBinary.append(stringBuffer, " LastKey: ")
@@ -136,6 +144,6 @@ end
 
 
 function getSourceId(this::BasicAI)
-        return Int32(1)
+        return (1 % Int32)
 end
 

@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item.validation
+# java-import org.allbinary.graphics.form.item.ABTextFieldItem
+# java-import org.allbinary.logic.control.validate.ValidatorBase
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends ValidatorBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NumberTextFieldItemValidator <: JObject
@@ -21,15 +28,11 @@ mutable struct NumberTextFieldItemValidator <: JObject
     min::Int32
     max::Int32
     maxChars::Int32
-    NumberTextFieldItemValidator() = new()
+    NumberTextFieldItemValidator() = new(nothing, Int32(0), Int32(0), Int32(0))
 end
 
 
 function initFieldsNumberTextFieldItemValidator(this::NumberTextFieldItemValidator)
-    this.textFieldItem = nothing
-    this.min = Int32(0)
-    this.max = Int32(0)
-    this.maxChars = Int32(0)
     
     
     
@@ -38,8 +41,8 @@ function initFieldsNumberTextFieldItemValidator(this::NumberTextFieldItemValidat
 end
 
 
-function initNumberTextFieldItemValidator(this::NumberTextFieldItemValidator, textFieldItem, maxChars, min, max)
-        initValidatorBase(this)
+function initNumberTextFieldItemValidator(this::NumberTextFieldItemValidator, textFieldItem::jOverloadType(:ABTextFieldItem), maxChars, min, max)
+        jInitBase(:ValidatorBase, this)
         initFieldsNumberTextFieldItemValidator(this)
         this.textFieldItem = textFieldItem
         this.min = min
@@ -48,20 +51,21 @@ function initNumberTextFieldItemValidator(this::NumberTextFieldItemValidator, te
         nothing
 end
 
-function newNumberTextFieldItemValidator(textFieldItem, maxChars, min, max)
+function newNumberTextFieldItemValidator(textFieldItem::jOverloadType(:ABTextFieldItem), maxChars, min, max)
+    initializeJavaClass(NumberTextFieldItemValidator)
     this = NumberTextFieldItemValidator()
     initNumberTextFieldItemValidator(this, textFieldItem, maxChars, min, max)
     this
 end
 
 
-function isNumberValid(this::NumberTextFieldItemValidator, value)
+function isNumberValid(this::NumberTextFieldItemValidator, value::jOverloadType(:Integer))
         return AllBinary.getInstance(BooleanFactory).TRUE
 end
 
 
-function toNumberVector(this::NumberTextFieldItemValidator, value)
-        return newBasicArrayListD()
+function toNumberVector(this::NumberTextFieldItemValidator, value::jOverloadType(:Integer))
+        return AllBinary.newBasicArrayListD()
 end
 
 
@@ -69,14 +73,14 @@ function isValid(this::NumberTextFieldItemValidator)
         local result = AllBinary.getInstance(BooleanFactory).TRUE
         local string = AllBinary.getString(this.textFieldItem)
         local textLength::Int32 = jLength(string)
-        if textLength > Int32(0) && textLength < this.maxChars
+        if textLength > (0 % Int32) && textLength < this.maxChars
             try
-                Base.parse(Int32, AllBinary.getString(this.textFieldItem))
+                jParseInteger(Int32, AllBinary.getString(this.textFieldItem))
             catch e
                 result = AllBinary.getInstance(BooleanFactory).FALSE
             end
         else
-            if textLength < Int32(1)
+            if textLength < (1 % Int32)
                 result = AllBinary.getInstance(BooleanFactory).FALSE
             elseif textLength > this.maxChars
                 result = AllBinary.getInstance(BooleanFactory).FALSE
@@ -87,33 +91,33 @@ end
 
 
 function toList(this::NumberTextFieldItemValidator)
-        local list = newBasicArrayListD()
+        local list = AllBinary.newBasicArrayListD()
         local string = AllBinary.getString(this.textFieldItem)
         local textLength::Int32 = jLength(string)
         local label = AllBinary.getLabel(this.textFieldItem)
-        local name = jSubstring(label, Int32(0), jLength(label) - Int32(2))
+        local name = jSubstring(label, (0 % Int32), jLength(label) - (2 % Int32))
         local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
-        local stringMaker = newStringMaker()
-        if textLength > Int32(0) && textLength < this.maxChars
+        local stringMaker = AllBinary.newStringMaker()
+        if textLength > (0 % Int32) && textLength < this.maxChars
             try
-                local number = AllBinary.createInstance(smallIntegerSingletonFactory, Base.parse(Int32, AllBinary.getString(this.textFieldItem)))
+                local number = AllBinary.createInstance(smallIntegerSingletonFactory, jParseInteger(Int32, AllBinary.getString(this.textFieldItem)))
                 if AllBinary.intValue(number) > this.min
-                    AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                    AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                     AllBinary.add(list, AllBinary.toString(AllBinary.append(AllBinary.append(stringMaker, name), " is to small")))
                 elseif AllBinary.intValue(number) > this.max
-                    AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                    AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                     AllBinary.add(list, AllBinary.toString(AllBinary.append(AllBinary.append(stringMaker, name), " is to large")))
                 end
             catch e
-                AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                 AllBinary.add(list, AllBinary.toString(AllBinary.append(AllBinary.append(stringMaker, name), " is not a number")))
             end
         else
-            if textLength < Int32(1)
-                AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+            if textLength < (1 % Int32)
+                AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                 AllBinary.add(list, AllBinary.toString(AllBinary.append(AllBinary.append(stringMaker, name), " is to short")))
             elseif textLength > this.maxChars
-                AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                 AllBinary.add(list, AllBinary.toString(AllBinary.append(AllBinary.append(stringMaker, name), " is to long")))
             end
         end

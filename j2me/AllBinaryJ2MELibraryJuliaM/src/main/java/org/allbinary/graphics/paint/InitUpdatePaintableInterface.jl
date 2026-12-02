@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.paint
+# java-import org.allbinary.init.InitInterface
+# java-import org.allbinary.init.UpdateInterface
+# java-interfaces InitUpdatePaintableInterface InitInterface UpdateInterface PaintableInterface
 
 # Java interface InitUpdatePaintableInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type InitUpdatePaintableInterface <: JObject end

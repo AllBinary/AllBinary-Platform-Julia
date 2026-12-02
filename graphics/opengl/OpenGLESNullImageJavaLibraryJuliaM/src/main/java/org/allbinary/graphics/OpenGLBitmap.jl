@@ -1,28 +1,29 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
+# java-import org.allbinary.platform.graphics.PlatformBitmapBase
 
 # extends PlatformBitmapBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OpenGLBitmap <: JObject
     bitmap::Any
-    OpenGLBitmap() = new()
+    OpenGLBitmap() = new(nothing)
 end
 
 
 function initFieldsOpenGLBitmap(this::OpenGLBitmap)
-    this.bitmap = nothing
     
     nothing
 end
 
 
 function initOpenGLBitmap(this::OpenGLBitmap, bitmap)
-        initPlatformBitmapBase(this)
+        jInitBase(:PlatformBitmapBase, this)
         initFieldsOpenGLBitmap(this)
         this.bitmap = bitmap
         nothing
 end
 
 function newOpenGLBitmap(bitmap)
+    initializeJavaClass(OpenGLBitmap)
     this = OpenGLBitmap()
     initOpenGLBitmap(this, bitmap)
     this

@@ -14,12 +14,24 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureFactory
+# java-import org.allbinary.image.opengles.ModifierOpenGLESImageProcessor
+# java-import org.allbinary.image.opengles.OpenGLESImage
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.eclipse.swt.graphics.ImageData
+# java-import org.microemu.device.swt.SwtImmutableImage
+# java-import org.microemu.device.swt.SwtMutableImage
 
 mutable struct ImageModifierUtil <: JObject
     logUtil::Any
     imageCopyUtil::Any
     features::Any
-    ImageModifierUtil() = new()
+    ImageModifierUtil() = new(nothing, nothing, nothing)
 end
 
 const ImageModifierUtil_instanceValue = Ref{Any}(nothing)
@@ -27,7 +39,7 @@ const ImageModifierUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ImageModifierUtil})
     if !ImageModifierUtil_instanceSet[]
         ImageModifierUtil_instanceSet[] = true
-        ImageModifierUtil_instanceValue[] = newImageModifierUtil()
+        ImageModifierUtil_instanceValue[] = AllBinary.newImageModifierUtil()
     end
     ImageModifierUtil_instanceValue[]
 end
@@ -37,9 +49,6 @@ function staticSet_instance(::Type{ImageModifierUtil}, value)
 end
 
 function initFieldsImageModifierUtil(this::ImageModifierUtil)
-    this.logUtil = nothing
-    this.imageCopyUtil = nothing
-    this.features = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.imageCopyUtil = AllBinary.getInstance(ImageCopyUtil)
     this.features = AllBinary.getInstance(Features)
@@ -62,13 +71,13 @@ function getInstanceOrCreate(::Type{ImageModifierUtil})
 end
 
 
-function setBasicColorP(this::ImageModifierUtil, basicColor)
+function setBasicColorP(this::ImageModifierUtil, basicColor::jOverloadType(:BasicColor))
         nothing
         nothing
 end
 
 
-function setColor(this::ImageModifierUtil, unusedOriginalImage, image, imageIndex, basicColor)
+function setColor(this::ImageModifierUtil, unusedOriginalImage::jOverloadType(:Image), image::jOverloadType(:Image), imageIndex, basicColor::jOverloadType(:BasicColor))
         local newBufferedImage = nothing
         if AllBinary.isMutable(image)
             swtImage = (image)
@@ -83,27 +92,27 @@ function setColor(this::ImageModifierUtil, unusedOriginalImage, image, imageInde
         local width::Int32 = AllBinary.getWidth(image)
         local height::Int32 = AllBinary.getHeight(image)
         local imageData = AllBinary.getImageData(newBufferedImage)
-        if imageData.depth == Int32(24)
+        if imageData.depth == (24 % Int32)
             local rx::Int32 = Int32(0)
             local gx::Int32 = Int32(0)
             local bx::Int32 = Int32(0)
             local index3::Int32 = Int32(0)
             let
-                local index::Int32 = Int32(0)
+                local index::Int32 = (0 % Int32)
                 while index < width
                 try
                 let
-                    local index2::Int32 = Int32(0)
+                    local index2::Int32 = (0 % Int32)
                     while index2 < height
                     try
-                    index3 = (index2 * imageData.bytesPerLine) + (index * Int32(4))
-                    rx = (imageData.data[index3 + 1] & Int32(0xFF)) << Int32(16)
-                    gx = (imageData.data[index3 + Int32(1) + 1] & Int32(0xFF)) << Int32(8)
-                    bx = (imageData.data[index3 + Int32(2) + 1] & Int32(0xFF))
-                    if rx != Int32(0) || gx != Int32(0) || bx != Int32(0)
-                        imageData.data[index3 + 1] = ((r) % Int8)
-                        imageData.data[index3 + Int32(1) + 1] = ((g) % Int8)
-                        imageData.data[index3 + Int32(2) + 1] = ((b) % Int8)
+                    index3 = jAdd((index2 * imageData.bytesPerLine), (index * (4 % Int32)))
+                    rx = (imageData.data[index3 + 1] & (0xFF % Int32)) << (16 % Int32)
+                    gx = (imageData.data[index3 + (1 % Int32) + 1] & (0xFF % Int32)) << (8 % Int32)
+                    bx = (imageData.data[index3 + (2 % Int32) + 1] & (0xFF % Int32))
+                    if rx != (0 % Int32) || gx != (0 % Int32) || bx != (0 % Int32)
+                        imageData.data[index3 + 1] = jNarrow(Int8, r)
+                        imageData.data[index3 + (1 % Int32) + 1] = jNarrow(Int8, g)
+                        imageData.data[index3 + (2 % Int32) + 1] = jNarrow(Int8, b)
                     end
                     finally
                         index2 += Int32(1)
@@ -120,7 +129,7 @@ function setColor(this::ImageModifierUtil, unusedOriginalImage, image, imageInde
 end
 
 
-function changeColor(this::ImageModifierUtil, unusedOriginalImage, image, imageIndex, basicColor)
+function changeColor(this::ImageModifierUtil, unusedOriginalImage::jOverloadType(:Image), image::jOverloadType(:Image), imageIndex, basicColor::jOverloadType(:BasicColor))
         if AllBinary.isFeature(this.features, AllBinary.getInstance(OpenGLFeatureFactory).OPENGL)
             if AllBinary.getType(image) >= staticGet_TYPE(OpenGLESImage)
                 local openGLESImage = AllBinary.getOpenGLESImage(SwtOpenGLESImageBridge, image)
@@ -140,30 +149,30 @@ function changeColor(this::ImageModifierUtil, unusedOriginalImage, image, imageI
             newBufferedImage = (AllBinary.getImage(swtImage))
         end
         local MAX::Float32 = 255.0f0
-        local r::Float32 = (Float32(basicColor.red)) / MAX
-        local g::Float32 = (Float32(basicColor.green)) / MAX
-        local b::Float32 = (Float32(basicColor.blue)) / MAX
+        local r::Float32 = jDivide((Float32(basicColor.red)), MAX)
+        local g::Float32 = jDivide((Float32(basicColor.green)), MAX)
+        local b::Float32 = jDivide((Float32(basicColor.blue)), MAX)
         local rx::Int32 = Int32(0)
         local gx::Int32 = Int32(0)
         local bx::Int32 = Int32(0)
         local imageData = AllBinary.getImageData(newBufferedImage)
-        if imageData.depth == Int32(24)
+        if imageData.depth == (24 % Int32)
             local size::Int32 = jArrayLength(imageData.data)
             let
-                local index::Int32 = Int32(0)
+                local index::Int32 = (0 % Int32)
                 while index < size
                 try
-                rx = (imageData.data[index + 1] & Int32(0xFF)) << Int32(16)
-                gx = (imageData.data[index + Int32(1) + 1] & Int32(0xFF)) << Int32(8)
-                bx = (imageData.data[index + Int32(2) + 1] & Int32(0xFF))
+                rx = (imageData.data[index + 1] & (0xFF % Int32)) << (16 % Int32)
+                gx = (imageData.data[index + (1 % Int32) + 1] & (0xFF % Int32)) << (8 % Int32)
+                bx = (imageData.data[index + (2 % Int32) + 1] & (0xFF % Int32))
                 rx = (jToInt32(rx * r) % Int32)
                 gx = (jToInt32(gx * g) % Int32)
                 bx = (jToInt32(bx * b) % Int32)
-                imageData.data[index + 1] = ((rx) % Int8)
-                imageData.data[index + Int32(1) + 1] = ((gx) % Int8)
-                imageData.data[index + Int32(2) + 1] = ((bx) % Int8)
+                imageData.data[index + 1] = jNarrow(Int8, rx)
+                imageData.data[index + (1 % Int32) + 1] = jNarrow(Int8, gx)
+                imageData.data[index + (2 % Int32) + 1] = jNarrow(Int8, bx)
                 finally
-                    index += Int32(4)
+                    index += (4 % Int32)
                 end
                 end
             end
@@ -172,12 +181,12 @@ function changeColor(this::ImageModifierUtil, unusedOriginalImage, image, imageI
 end
 
 
-function setAlpha(this::ImageModifierUtil, unusedOriginalImage, image, imageIndex, alphaInt)
+function setAlpha(this::ImageModifierUtil, unusedOriginalImage::jOverloadType(:Image), image::jOverloadType(:Image), imageIndex, alphaInt)
         if AllBinary.isFeature(this.features, AllBinary.getInstance(OpenGLFeatureFactory).OPENGL)
             if AllBinary.getType(image) >= staticGet_TYPE(OpenGLESImage)
                 local openGLESImage = AllBinary.getOpenGLESImage(SwtOpenGLESImageBridge, image)
                 openGLESImage.imageProcessor = AllBinary.getInstance(ModifierOpenGLESImageProcessor)
-                openGLESImage.openGLESImageProperties.alphaf = (Float32(alphaInt)) / 255.0f0
+                openGLESImage.openGLESImageProperties.alphaf = jDivide((Float32(alphaInt)), 255.0f0)
                 return
             end
         end
@@ -186,8 +195,8 @@ function setAlpha(this::ImageModifierUtil, unusedOriginalImage, image, imageInde
 end
 
 
-function setAlphaSWT(this::ImageModifierUtil, image, alphaInt)
-        local alpha::Int8 = ((alphaInt) % Int8)
+function setAlphaSWT(this::ImageModifierUtil, image::jOverloadType(:Image), alphaInt)
+        local alpha::Int8 = jNarrow(Int8, alphaInt)
         local newBufferedImage = nothing
         if AllBinary.isMutable(image)
             swtImage = (image)
@@ -207,7 +216,7 @@ function getImageArray(this::ImageModifierUtil, originalImageArray)
             local size::Int32 = jArrayLength(newImageArray)
             local originalImage = nothing
             let
-                local index::Int32 = Int32(0)
+                local index::Int32 = (0 % Int32)
                 while index < size
                 try
                 originalImage = originalImageArray[index + 1]
@@ -227,7 +236,7 @@ function getImageArray(this::ImageModifierUtil, originalImageArray)
 end
 
 
-function handleImage(this::ImageModifierUtil, imageArray, index, image)
+function handleImage(this::ImageModifierUtil, imageArray, index, image::jOverloadType(:Image))
         nothing
         nothing
 end

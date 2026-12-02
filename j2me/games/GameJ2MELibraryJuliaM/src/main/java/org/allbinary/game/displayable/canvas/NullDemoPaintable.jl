@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-interfaces NullDemoPaintable DemoPaintableInterface
 
 mutable struct NullDemoPaintable <: JObject
     NullDemoPaintable() = new()
@@ -24,7 +25,7 @@ const NullDemoPaintable_NULL_DEMO_PAINTABLESet = Ref(false)
 function staticGet_NULL_DEMO_PAINTABLE(::Type{NullDemoPaintable})
     if !NullDemoPaintable_NULL_DEMO_PAINTABLESet[]
         NullDemoPaintable_NULL_DEMO_PAINTABLESet[] = true
-        NullDemoPaintable_NULL_DEMO_PAINTABLEValue[] = newNullDemoPaintable()
+        NullDemoPaintable_NULL_DEMO_PAINTABLEValue[] = AllBinary.newNullDemoPaintable()
     end
     NullDemoPaintable_NULL_DEMO_PAINTABLEValue[]
 end

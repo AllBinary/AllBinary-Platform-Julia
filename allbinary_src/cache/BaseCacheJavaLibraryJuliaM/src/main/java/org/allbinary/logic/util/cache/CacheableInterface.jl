@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
 
 # Java interface CacheableInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type CacheableInterface <: JObject end

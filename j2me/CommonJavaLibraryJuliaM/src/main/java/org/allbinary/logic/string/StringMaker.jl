@@ -1,29 +1,31 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.string
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
 
 mutable struct StringMaker <: JObject
     charArray::Any
     currentLength::Int32
-    StringMaker() = new()
+    StringMaker() = new(nothing, Int32(0))
 end
 
 
 function initFieldsStringMaker(this::StringMaker)
-    this.charArray = nothing
-    this.currentLength = Int32(0)
     
-    this.currentLength = Int32(0)
+    
     nothing
 end
 
 
 function initStringMaker(this::StringMaker)
         initFieldsStringMaker(this)
-        this.charArray = jNewArray(UInt16, Int32(20), UInt16(0))
+        this.charArray = jNewArray(UInt16, (20 % Int32), UInt16(0))
         nothing
 end
 
 function newStringMaker()
+    initializeJavaClass(StringMaker)
     this = StringMaker()
     initStringMaker(this)
     this
@@ -33,14 +35,14 @@ end
 function append(this::StringMaker, string)
         local stringLength::Int32 = jLength(string)
         AllBinary.ensureCapacity(this, this.currentLength + stringLength)
-        jGetChars(string, Int32(0), stringLength, this.charArray, this.currentLength)
+        jGetChars(string, (0 % Int32), stringLength, this.charArray, this.currentLength)
         this.currentLength += stringLength
         return this
 end
 
 
 function appendchar(this::StringMaker, c)
-        AllBinary.ensureCapacity(this, this.currentLength + Int32(1))
+        AllBinary.ensureCapacity(this, this.currentLength + (1 % Int32))
         this.charArray[(let old = this.currentLength; this.currentLength += Int32(1); old end) + 1] = c
         return this
 end
@@ -94,13 +96,13 @@ end
 
 function appendboolean(this::StringMaker, bool)
         if bool
-            AllBinary.ensureCapacity(this, this.currentLength + Int32(4))
+            AllBinary.ensureCapacity(this, this.currentLength + (4 % Int32))
             this.charArray[(let old = this.currentLength; this.currentLength += Int32(1); old end) + 1] = UInt16('t')
             this.charArray[(let old = this.currentLength; this.currentLength += Int32(1); old end) + 1] = UInt16('r')
             this.charArray[(let old = this.currentLength; this.currentLength += Int32(1); old end) + 1] = UInt16('u')
             this.charArray[(let old = this.currentLength; this.currentLength += Int32(1); old end) + 1] = UInt16('e')
         else
-            AllBinary.ensureCapacity(this, this.currentLength + Int32(5))
+            AllBinary.ensureCapacity(this, this.currentLength + (5 % Int32))
             this.charArray[(let old = this.currentLength; this.currentLength += Int32(1); old end) + 1] = UInt16('f')
             this.charArray[(let old = this.currentLength; this.currentLength += Int32(1); old end) + 1] = UInt16('a')
             this.charArray[(let old = this.currentLength; this.currentLength += Int32(1); old end) + 1] = UInt16('l')
@@ -114,13 +116,13 @@ end
 function ensureCapacity(this::StringMaker, minSize)
         local oldCapacity::Int32 = jArrayLength(this.charArray)
         if minSize > oldCapacity
-            local newCapacity::Int32 = oldCapacity * Int32(3)
+            local newCapacity::Int32 = oldCapacity * (3 % Int32)
             if newCapacity < minSize
                 newCapacity = minSize
             end
             local copy = jNewArray(UInt16, newCapacity, UInt16(0))
             local min::Int32 = AllBinary.min(this, jArrayLength(this.charArray), newCapacity)
-            jArraycopy(this.charArray, Int32(0), copy, Int32(0), min)
+            jArraycopy(this.charArray, (0 % Int32), copy, (0 % Int32), min)
             this.charArray = copy
         end
         nothing
@@ -144,6 +146,6 @@ end
 
 
 function toString(this::StringMaker)
-        return jFromChars(this.charArray, Int32(0), this.currentLength)
+        return jFromChars(this.charArray, (0 % Int32), this.currentLength)
 end
 

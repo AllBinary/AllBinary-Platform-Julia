@@ -14,11 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AnalogControllerConfigurationEventHandler <: JObject
     list::Any
-    AnalogControllerConfigurationEventHandler() = new()
+    AnalogControllerConfigurationEventHandler() = new(nothing)
 end
 
 const AnalogControllerConfigurationEventHandler_instanceValue = Ref{Any}(nothing)
@@ -26,7 +32,7 @@ const AnalogControllerConfigurationEventHandler_instanceSet = Ref(false)
 function staticGet_instance(::Type{AnalogControllerConfigurationEventHandler})
     if !AnalogControllerConfigurationEventHandler_instanceSet[]
         AnalogControllerConfigurationEventHandler_instanceSet[] = true
-        AnalogControllerConfigurationEventHandler_instanceValue[] = newAnalogControllerConfigurationEventHandler()
+        AnalogControllerConfigurationEventHandler_instanceValue[] = AllBinary.newAnalogControllerConfigurationEventHandler()
     end
     AnalogControllerConfigurationEventHandler_instanceValue[]
 end
@@ -36,8 +42,7 @@ function staticSet_instance(::Type{AnalogControllerConfigurationEventHandler}, v
 end
 
 function initFieldsAnalogControllerConfigurationEventHandler(this::AnalogControllerConfigurationEventHandler)
-    this.list = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -48,20 +53,21 @@ end
 
 
 function initAnalogControllerConfigurationEventHandler(this::AnalogControllerConfigurationEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsAnalogControllerConfigurationEventHandler(this)
         nothing
         nothing
 end
 
 function newAnalogControllerConfigurationEventHandler()
+    initializeJavaClass(AnalogControllerConfigurationEventHandler)
     this = AnalogControllerConfigurationEventHandler()
     initAnalogControllerConfigurationEventHandler(this)
     this
 end
 
 
-function addListener(this::AnalogControllerConfigurationEventHandler, analogControllerConfigurationEventListenerInterface)
+function addListener(this::AnalogControllerConfigurationEventHandler, analogControllerConfigurationEventListenerInterface::jOverloadType(:AnalogControllerConfigurationEventListenerInterface))
         if !AllBinary.contains(this.list, analogControllerConfigurationEventListenerInterface)
             AllBinary.add(this.list, analogControllerConfigurationEventListenerInterface)
         end
@@ -71,22 +77,22 @@ end
 
 function removeAllListeners(this::AnalogControllerConfigurationEventHandler)
         AllBinary.clear(this.list)
-        AllBinary.removeAllListeners(this)
+        jSuperInvoke(AllBinary.removeAllListeners, BasicEventHandler, this)
         nothing
 end
 
 
-function removeListener(this::AnalogControllerConfigurationEventHandler, eventListenerInterface)
+function removeListener(this::AnalogControllerConfigurationEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
         AllBinary.remove(this.list, eventListenerInterface)
-        AllBinary.removeListener(this, eventListenerInterface)
+        jSuperInvoke(AllBinary.removeListener, BasicEventHandler, this, eventListenerInterface)
         nothing
 end
 
 
-function fireEvent(this::AnalogControllerConfigurationEventHandler, eventObject)
+function fireEvent(this::AnalogControllerConfigurationEventHandler, eventObject::jOverloadType(:AllBinaryEventObject))
         let
             local index::Int32 = AllBinary.size(this.list)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             try
                 local playerGameInput = (this.list.objectArray[index + 1])
@@ -98,12 +104,12 @@ function fireEvent(this::AnalogControllerConfigurationEventHandler, eventObject)
             end
             end
         end
-        AllBinary.fireEvent(this, eventObject)
+        jSuperInvoke(AllBinary.fireEvent, BasicEventHandler, this, eventObject)
         nothing
 end
 
 
-function process(this::AnalogControllerConfigurationEventHandler, eventObject, eventListenerInterface)
+function process(this::AnalogControllerConfigurationEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local analogControllerConfigurationEventListenerInterface = ((eventListenerInterface))
         AllBinary.onAnalogControllerConfigurationEvent(analogControllerConfigurationEventListenerInterface, (eventObject))
         nothing

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os
+# java-import org.allbinary.logic.java.character.CharacterSet
 
 # Java interface OperatingSystemInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type OperatingSystemInterface <: JObject end

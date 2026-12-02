@@ -23,7 +23,7 @@ mutable struct SmallLongFactory <: JObject
     MIN::Int32
     lastMin::Int32
     lastNegativeMin::Int32
-    SmallLongFactory() = new()
+    SmallLongFactory() = new(Int32(0), Int32(0), nothing, nothing, Int32(0), Int32(0), Int32(0))
 end
 
 const SmallLongFactory_instanceValue = Ref{Any}(nothing)
@@ -31,7 +31,7 @@ const SmallLongFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{SmallLongFactory})
     if !SmallLongFactory_instanceSet[]
         SmallLongFactory_instanceSet[] = true
-        SmallLongFactory_instanceValue[] = newSmallLongFactory()
+        SmallLongFactory_instanceValue[] = AllBinary.newSmallLongFactory()
     end
     SmallLongFactory_instanceValue[]
 end
@@ -41,20 +41,13 @@ function staticSet_instance(::Type{SmallLongFactory}, value)
 end
 
 function initFieldsSmallLongFactory(this::SmallLongFactory)
-    this.NEGATIVE_MAX = Int32(0)
-    this.POSITIVE_MAX = Int32(0)
-    this.INTEGER_ARRAY = nothing
-    this.STRING_ARRAY = nothing
-    this.MIN = Int32(0)
-    this.lastMin = Int32(0)
-    this.lastNegativeMin = Int32(0)
-    this.NEGATIVE_MAX = Int32(500)
-    this.POSITIVE_MAX = Int32(0x2D1)
+    this.NEGATIVE_MAX = (500 % Int32)
+    this.POSITIVE_MAX = (0x2D1 % Int32)
     this.INTEGER_ARRAY = jNewArray(Int64, this.NEGATIVE_MAX + this.POSITIVE_MAX, nothing)
     this.STRING_ARRAY = jNewArray(Any, this.NEGATIVE_MAX + this.POSITIVE_MAX, nothing)
-    this.MIN = Int32(0)
-    this.lastMin = Int32(0)
-    this.lastNegativeMin = Int32(0)
+    this.MIN = (0 % Int32)
+    this.lastMin = (0 % Int32)
+    this.lastNegativeMin = (0 % Int32)
     nothing
 end
 
@@ -66,7 +59,7 @@ end
 
 function initWithRange(this::SmallLongFactory, value, negativeValue)
         let
-            local index::Int32 = value - Int32(1)
+            local index::Int32 = value - (1 % Int32)
             while index >= this.lastMin
             try
             this.INTEGER_ARRAY[index + this.NEGATIVE_MAX + 1] = index
@@ -76,7 +69,7 @@ function initWithRange(this::SmallLongFactory, value, negativeValue)
             end
         end
         let
-            index = negativeValue - Int32(1)
+            index = negativeValue - (1 % Int32)
             while index >= this.lastNegativeMin
             try
             this.INTEGER_ARRAY[index + 1] = -index
@@ -97,10 +90,10 @@ end
 
 
 function init(this::SmallLongFactory)
-        if this.INTEGER_ARRAY[Int32(0) + 1] === nothing
+        if this.INTEGER_ARRAY[(0 % Int32) + 1] === nothing
             if this.lastMin < this.POSITIVE_MAX || this.lastNegativeMin < this.NEGATIVE_MAX
                 let
-                    local index::Int32 = this.POSITIVE_MAX - Int32(1)
+                    local index::Int32 = this.POSITIVE_MAX - (1 % Int32)
                     while index >= this.lastMin
                     try
                     this.INTEGER_ARRAY[index + this.NEGATIVE_MAX + 1] = index
@@ -110,7 +103,7 @@ function init(this::SmallLongFactory)
                     end
                 end
                 let
-                    index = this.NEGATIVE_MAX - Int32(1)
+                    index = this.NEGATIVE_MAX - (1 % Int32)
                     while index >= this.lastNegativeMin
                     try
                     this.INTEGER_ARRAY[index + 1] = -index
@@ -134,6 +127,7 @@ function initSmallLongFactory(this::SmallLongFactory)
 end
 
 function newSmallLongFactory()
+    initializeJavaClass(SmallLongFactory)
     this = SmallLongFactory()
     initSmallLongFactory(this)
     this
@@ -141,10 +135,10 @@ end
 
 
 function getInstanceNoThrow(this::SmallLongFactory, index)
-        if index + ((this.NEGATIVE_MAX) % Int64) > ((jArrayLength(this.INTEGER_ARRAY) - Int32(1)) % Int64)
-            return this.INTEGER_ARRAY[-Int32(1) + this.NEGATIVE_MAX + 1]
+        if index + jNarrow(Int64, this.NEGATIVE_MAX) > jNarrow(Int64, jArrayLength(this.INTEGER_ARRAY) - (1 % Int32))
+            return this.INTEGER_ARRAY[-(1 % Int32) + this.NEGATIVE_MAX + 1]
         end
-        return this.INTEGER_ARRAY[(((index) % Int32)) + this.NEGATIVE_MAX + 1]
+        return this.INTEGER_ARRAY[(jNarrow(Int32, index)) + this.NEGATIVE_MAX + 1]
 end
 
 

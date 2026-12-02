@@ -10,13 +10,11 @@
 mutable struct TouchButtonResource <: JObject
     RESOURCE::Any
     HINT::Any
-    TouchButtonResource() = new()
+    TouchButtonResource() = new(nothing, nothing)
 end
 
 
 function initFieldsTouchButtonResource(this::TouchButtonResource)
-    this.RESOURCE = nothing
-    this.HINT = nothing
     
     
     nothing
@@ -31,6 +29,7 @@ function initTouchButtonResource(this::TouchButtonResource, resource, hint)
 end
 
 function newTouchButtonResource(resource, hint)
+    initializeJavaClass(TouchButtonResource)
     this = TouchButtonResource()
     initTouchButtonResource(this, resource, hint)
     this

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.io.file.AbFile
+# java-import org.allbinary.logic.io.path.AbPath
 
 mutable struct FileStreamFactory <: JObject
     FileStreamFactory() = new()
@@ -40,7 +43,7 @@ end
 
 function getInstance(::Type{FileStreamFactory})
         if staticGet_SINGLETON(FileStreamFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_SINGLETON(FileStreamFactory, newFileStreamFactory())
+            staticSet_SINGLETON(FileStreamFactory, AllBinary.newFileStreamFactory())
         end
         return (staticGet_SINGLETON(FileStreamFactory))
 end
@@ -53,6 +56,7 @@ function initFileStreamFactory(this::FileStreamFactory)
 end
 
 function newFileStreamFactory()
+    initializeJavaClass(FileStreamFactory)
     this = FileStreamFactory()
     initFileStreamFactory(this)
     this
@@ -60,14 +64,14 @@ end
 
 
 function getFileInputStreamInstance(this::FileStreamFactory, path, fileName)
-        local FILEABPATH = newAbPath(path, fileName)
+        local FILEABPATH = AllBinary.newAbPath(path, fileName)
         local file = AllBinary.createAbFileFromAbPath(AbFile, FILEABPATH)
         return AllBinary.createFromAbFile(AbFileInputStream, file)
 end
 
 
 function getFileOutputStreamInstance(this::FileStreamFactory, path, fileName)
-        local FILEABPATH = newAbPath(path, fileName)
+        local FILEABPATH = AllBinary.newAbPath(path, fileName)
         local file = AllBinary.createAbFileFromAbPath(AbFile, FILEABPATH)
         if AllBinary.exists(file)
             AllBinary.delete(file)
@@ -78,7 +82,7 @@ end
 
 
 function delete(this::FileStreamFactory, path, fileName)
-        local FILEABPATH = newAbPath(path, fileName)
+        local FILEABPATH = AllBinary.newAbPath(path, fileName)
         local file = AllBinary.createAbFileFromAbPath(AbFile, FILEABPATH)
         AllBinary.delete(file)
         nothing

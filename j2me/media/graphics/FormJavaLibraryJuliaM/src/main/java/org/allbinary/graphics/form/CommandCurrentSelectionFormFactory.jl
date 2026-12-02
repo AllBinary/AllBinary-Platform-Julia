@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.TouchFeatureFactory
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.form.item.ABCustomItem
 
 mutable struct CommandCurrentSelectionFormFactory <: JObject
     CommandCurrentSelectionFormFactory() = new()
@@ -35,9 +40,9 @@ function newCommandCurrentSelectionFormFactory()
 end
 
 
-function getInstance(::Type{CommandCurrentSelectionFormFactory}, title, items, rectangle, formType, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
+function getInstance(::Type{CommandCurrentSelectionFormFactory}, title, items, rectangle::jOverloadType(:Rectangle), formType::jOverloadType(:FormType), border, moveForSmallScreen, backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
         if AllBinary.isFeature(AllBinary.getInstance(Features), AllBinary.getInstance(TouchFeatureFactory).TOUCH_ENABLED)
-            local scrollSelectionForm = newCommandCurrentSelectionForm(title, items, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
+            local scrollSelectionForm = AllBinary.newCommandCurrentSelectionForm(title, items, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
             AllBinary.init(scrollSelectionForm, rectangle, formType)
             return scrollSelectionForm
         else

@@ -14,12 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.physics.velocity
+# java-interfaces VelocityProperties VelocityInterface
 
 # extends BasicVelocityProperties: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct VelocityProperties <: JObject
     maxForwardVelocity::Int32
     maxReverseVelocity::Int32
-    VelocityProperties() = new()
+    VelocityProperties() = new(Int32(0), Int32(0))
 end
 
 const VelocityProperties_NULL_VELOCITY_PROPERTIESValue = Ref{Any}(nothing)
@@ -27,7 +28,7 @@ const VelocityProperties_NULL_VELOCITY_PROPERTIESSet = Ref(false)
 function staticGet_NULL_VELOCITY_PROPERTIES(::Type{VelocityProperties})
     if !VelocityProperties_NULL_VELOCITY_PROPERTIESSet[]
         VelocityProperties_NULL_VELOCITY_PROPERTIESSet[] = true
-        VelocityProperties_NULL_VELOCITY_PROPERTIESValue[] = newVelocityProperties(Int32(0), Int32(0))
+        VelocityProperties_NULL_VELOCITY_PROPERTIESValue[] = AllBinary.newVelocityProperties((0 % Int32), (0 % Int32))
     end
     VelocityProperties_NULL_VELOCITY_PROPERTIESValue[]
 end
@@ -37,16 +38,14 @@ function staticSet_NULL_VELOCITY_PROPERTIES(::Type{VelocityProperties}, value)
 end
 
 function initFieldsVelocityProperties(this::VelocityProperties)
-    this.maxForwardVelocity = Int32(0)
-    this.maxReverseVelocity = Int32(0)
-    this.maxForwardVelocity = Int32(0)
-    this.maxReverseVelocity = Int32(0)
+    
+    
     nothing
 end
 
 
 function initVelocityProperties(this::VelocityProperties, maxForwardVelocity, maxReverseVelocity)
-        initBasicVelocityProperties(this)
+        jInitBase(:BasicVelocityProperties, this)
         initFieldsVelocityProperties(this)
         AllBinary.setMaxForwardVelocity(this, maxForwardVelocity)
         AllBinary.setMaxReverseVelocity(this, maxReverseVelocity)
@@ -54,6 +53,7 @@ function initVelocityProperties(this::VelocityProperties, maxForwardVelocity, ma
 end
 
 function newVelocityProperties(maxForwardVelocity, maxReverseVelocity)
+    initializeJavaClass(VelocityProperties)
     this = VelocityProperties()
     initVelocityProperties(this, maxForwardVelocity, maxReverseVelocity)
     this
@@ -194,14 +194,14 @@ end
 
 
 function setVelocityi(this::VelocityProperties, magnitude, angle, otherAngle)
-        AllBinary.setVelocityi(this, magnitude, angle, otherAngle)
+        jSuperInvoke(AllBinary.setVelocityi, BasicVelocityProperties, this, magnitude, angle, otherAngle)
         AllBinary.limitXYToForwardAndReverseMaxVelocity(this)
         nothing
 end
 
 
 function addVelocityi(this::VelocityProperties, magnitude, angle, otherAngle)
-        AllBinary.addVelocityi(this, magnitude, angle, otherAngle)
+        jSuperInvoke(AllBinary.addVelocityi, BasicVelocityProperties, this, magnitude, angle, otherAngle)
         AllBinary.limitXYToForwardAndReverseMaxVelocity(this)
         nothing
 end

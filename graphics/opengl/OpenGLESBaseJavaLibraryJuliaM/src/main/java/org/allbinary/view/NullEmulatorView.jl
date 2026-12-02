@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.view
+# java-import javax.microedition.lcdui.Displayable
+# java-import javax.microedition.midlet.MIDlet
+# java-interfaces NullEmulatorView EmulatorViewInterface
 
 mutable struct NullEmulatorView <: JObject
     NullEmulatorView() = new()
@@ -24,7 +27,7 @@ const NullEmulatorView_NULL_EMULATOR_VIEWSet = Ref(false)
 function staticGet_NULL_EMULATOR_VIEW(::Type{NullEmulatorView})
     if !NullEmulatorView_NULL_EMULATOR_VIEWSet[]
         NullEmulatorView_NULL_EMULATOR_VIEWSet[] = true
-        NullEmulatorView_NULL_EMULATOR_VIEWValue[] = newNullEmulatorView()
+        NullEmulatorView_NULL_EMULATOR_VIEWValue[] = AllBinary.newNullEmulatorView()
     end
     NullEmulatorView_NULL_EMULATOR_VIEWValue[]
 end
@@ -48,7 +51,7 @@ function newNullEmulatorView()
 end
 
 
-function setMidlet(this::NullEmulatorView, midlet)
+function setMidlet(this::NullEmulatorView, midlet::jOverloadType(:MIDlet))
         nothing
         nothing
 end
@@ -60,7 +63,7 @@ function onEmulatorInitComplete(this::NullEmulatorView, midletActivity)
 end
 
 
-function onSetDisplayable(this::NullEmulatorView, displayable)
+function onSetDisplayable(this::NullEmulatorView, displayable::jOverloadType(:Displayable))
         nothing
         nothing
 end

@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.drop
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.BasicLayerProcessor
+# java-import org.allbinary.util.BasicArrayList
 
 # extends BasicLayerProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DropLayerProcessor <: JObject
@@ -25,7 +29,7 @@ const DropLayerProcessor_LAYER_PROCESSORSet = Ref(false)
 function staticGet_LAYER_PROCESSOR(::Type{DropLayerProcessor})
     if !DropLayerProcessor_LAYER_PROCESSORSet[]
         DropLayerProcessor_LAYER_PROCESSORSet[] = true
-        DropLayerProcessor_LAYER_PROCESSORValue[] = newDropLayerProcessor()
+        DropLayerProcessor_LAYER_PROCESSORValue[] = AllBinary.newDropLayerProcessor()
     end
     DropLayerProcessor_LAYER_PROCESSORValue[]
 end
@@ -40,13 +44,14 @@ end
 
 
 function initDropLayerProcessor(this::DropLayerProcessor)
-        initBasicLayerProcessor(this)
+        jInitBase(:BasicLayerProcessor, this)
         initFieldsDropLayerProcessor(this)
         nothing
         nothing
 end
 
 function newDropLayerProcessor()
+    initializeJavaClass(DropLayerProcessor)
     this = DropLayerProcessor()
     initDropLayerProcessor(this)
     this
@@ -58,13 +63,13 @@ function getInstance(::Type{DropLayerProcessor})
 end
 
 
-function process(this::DropLayerProcessor, allBinaryLayerManager)
+function process(this::DropLayerProcessor, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         local list = AllBinary.getList(this)
         local size::Int32 = AllBinary.size(list)
         local layerInterface = nothing
         local dropLayerInterface = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             layerInterface = (list.objectArray[index + 1])

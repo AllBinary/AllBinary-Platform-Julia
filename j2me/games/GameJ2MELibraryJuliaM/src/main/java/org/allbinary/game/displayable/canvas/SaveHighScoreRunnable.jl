@@ -14,19 +14,22 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.game.score.displayable.HighScoreTextBox
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces SaveHighScoreRunnable Runnable
 
 mutable struct SaveHighScoreRunnable <: JObject
     progressCanvas::Any
     isLast::Bool
     textBox::Any
-    SaveHighScoreRunnable() = new()
+    SaveHighScoreRunnable() = new(nothing, false, nothing)
 end
 
 
 function initFieldsSaveHighScoreRunnable(this::SaveHighScoreRunnable)
-    this.progressCanvas = nothing
-    this.isLast = false
-    this.textBox = nothing
     this.progressCanvas = AllBinary.getInstance(ProgressCanvasFactory)
     
     
@@ -34,14 +37,15 @@ function initFieldsSaveHighScoreRunnable(this::SaveHighScoreRunnable)
 end
 
 
-function initSaveHighScoreRunnable(this::SaveHighScoreRunnable, isLast, textBox)
+function initSaveHighScoreRunnable(this::SaveHighScoreRunnable, isLast, textBox::jOverloadType(:HighScoreTextBox))
         initFieldsSaveHighScoreRunnable(this)
         this.isLast = isLast
         this.textBox = textBox
         nothing
 end
 
-function newSaveHighScoreRunnable(isLast, textBox)
+function newSaveHighScoreRunnable(isLast, textBox::jOverloadType(:HighScoreTextBox))
+    initializeJavaClass(SaveHighScoreRunnable)
     this = SaveHighScoreRunnable()
     initSaveHighScoreRunnable(this, isLast, textBox)
     this

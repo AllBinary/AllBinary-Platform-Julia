@@ -14,12 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.event
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct VirtualKeyboardEventHandler <: JObject
     SHOW_EVENT::Any
     HIDE_EVENT::Any
-    VirtualKeyboardEventHandler() = new()
+    VirtualKeyboardEventHandler() = new(nothing, nothing)
 end
 
 const VirtualKeyboardEventHandler_gameKeyEventHandlerValue = Ref{Any}(nothing)
@@ -27,7 +31,7 @@ const VirtualKeyboardEventHandler_gameKeyEventHandlerSet = Ref(false)
 function staticGet_gameKeyEventHandler(::Type{VirtualKeyboardEventHandler})
     if !VirtualKeyboardEventHandler_gameKeyEventHandlerSet[]
         VirtualKeyboardEventHandler_gameKeyEventHandlerSet[] = true
-        VirtualKeyboardEventHandler_gameKeyEventHandlerValue[] = newVirtualKeyboardEventHandler()
+        VirtualKeyboardEventHandler_gameKeyEventHandlerValue[] = AllBinary.newVirtualKeyboardEventHandler()
     end
     VirtualKeyboardEventHandler_gameKeyEventHandlerValue[]
 end
@@ -37,22 +41,21 @@ function staticSet_gameKeyEventHandler(::Type{VirtualKeyboardEventHandler}, valu
 end
 
 function initFieldsVirtualKeyboardEventHandler(this::VirtualKeyboardEventHandler)
-    this.SHOW_EVENT = nothing
-    this.HIDE_EVENT = nothing
-    this.SHOW_EVENT = newVirtualKeyboardEvent(AllBinary.getInstance(BooleanFactory).TRUE)
-    this.HIDE_EVENT = newVirtualKeyboardEvent(AllBinary.getInstance(BooleanFactory).FALSE)
+    this.SHOW_EVENT = AllBinary.newVirtualKeyboardEvent(AllBinary.getInstance(BooleanFactory).TRUE)
+    this.HIDE_EVENT = AllBinary.newVirtualKeyboardEvent(AllBinary.getInstance(BooleanFactory).FALSE)
     nothing
 end
 
 
 function initVirtualKeyboardEventHandler(this::VirtualKeyboardEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsVirtualKeyboardEventHandler(this)
         nothing
         nothing
 end
 
 function newVirtualKeyboardEventHandler()
+    initializeJavaClass(VirtualKeyboardEventHandler)
     this = VirtualKeyboardEventHandler()
     initVirtualKeyboardEventHandler(this)
     this
@@ -64,7 +67,7 @@ function getInstance(::Type{VirtualKeyboardEventHandler})
 end
 
 
-function process(this::VirtualKeyboardEventHandler, eventObject, eventListenerInterface)
+function process(this::VirtualKeyboardEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local virtualKeyboardEventListenerInterface = (eventListenerInterface)
         AllBinary.onVirtualKeyboardEvent(virtualKeyboardEventListenerInterface, (eventObject))
         nothing
@@ -73,7 +76,7 @@ end
 
 function open(this::VirtualKeyboardEventHandler)
         try
-            AllBinary.sleep(Thread, Int32(120))
+            AllBinary.sleep(Thread, (120 % Int32))
             AllBinary.fireEvent(this, this.SHOW_EVENT)
         catch e
             AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, "open", e)
@@ -84,7 +87,7 @@ end
 
 function close(this::VirtualKeyboardEventHandler)
         try
-            AllBinary.sleep(Thread, Int32(120))
+            AllBinary.sleep(Thread, (120 % Int32))
             AllBinary.fireEvent(this, this.HIDE_EVENT)
         catch e
             AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.CLOSE, e)

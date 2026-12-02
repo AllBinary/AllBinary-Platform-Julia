@@ -25,7 +25,7 @@ const SimpleShaderInitializer_instanceCSet = Ref(false)
 function staticGet_instanceC(::Type{SimpleShaderInitializer})
     if !SimpleShaderInitializer_instanceCSet[]
         SimpleShaderInitializer_instanceCSet[] = true
-        SimpleShaderInitializer_instanceCValue[] = newSimpleShaderInitializer()
+        SimpleShaderInitializer_instanceCValue[] = AllBinary.newSimpleShaderInitializer()
     end
     SimpleShaderInitializer_instanceCValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsSimpleShaderInitializer(this::SimpleShaderInitializer)
 end
 
 function initSimpleShaderInitializer(this::SimpleShaderInitializer)
-    initShaderInitializer(this)
+    jInitBase(:ShaderInitializer, this)
     initFieldsSimpleShaderInitializer(this)
 end
 

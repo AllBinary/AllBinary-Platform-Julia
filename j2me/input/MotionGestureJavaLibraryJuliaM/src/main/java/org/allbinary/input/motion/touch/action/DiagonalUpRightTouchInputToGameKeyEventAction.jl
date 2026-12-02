@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.touch.action
+# java-import org.allbinary.game.input.PlatformInputMappingFactory
+# java-import org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent
+# java-import org.allbinary.input.motion.gesture.TouchMotionGestureFactory
+# java-import org.allbinary.logic.NullUtil
 
 # extends GameKeyCompleteMotionGestureInputEvent: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DiagonalUpRightTouchInputToGameKeyEventAction <: JObject
@@ -41,18 +45,19 @@ end
 
 function getInstance(::Type{DiagonalUpRightTouchInputToGameKeyEventAction})
         if staticGet_instance(DiagonalUpRightTouchInputToGameKeyEventAction) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(DiagonalUpRightTouchInputToGameKeyEventAction, newDiagonalUpRightTouchInputToGameKeyEventAction())
+            staticSet_instance(DiagonalUpRightTouchInputToGameKeyEventAction, AllBinary.newDiagonalUpRightTouchInputToGameKeyEventAction())
         end
         return (staticGet_instance(DiagonalUpRightTouchInputToGameKeyEventAction))
 end
 
 
 function initDiagonalUpRightTouchInputToGameKeyEventAction(this::DiagonalUpRightTouchInputToGameKeyEventAction)
-        initGameKeyCompleteMotionGestureInputEvent(this, "Diagonal Up Right Action", AllBinary.getInstance(TouchMotionGestureFactory).DIAGONAL_UP_RIGHT, AllBinary.getInputMapping(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))))
+        jInitBase(:GameKeyCompleteMotionGestureInputEvent, this, "Diagonal Up Right Action", AllBinary.getInstance(TouchMotionGestureFactory).DIAGONAL_UP_RIGHT, AllBinary.getInputMapping(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))))
         nothing
 end
 
 function newDiagonalUpRightTouchInputToGameKeyEventAction()
+    initializeJavaClass(DiagonalUpRightTouchInputToGameKeyEventAction)
     this = DiagonalUpRightTouchInputToGameKeyEventAction()
     initDiagonalUpRightTouchInputToGameKeyEventAction(this)
     this

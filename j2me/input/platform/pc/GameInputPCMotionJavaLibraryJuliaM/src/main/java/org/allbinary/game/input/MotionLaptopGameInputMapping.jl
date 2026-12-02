@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.input.mapping.InputToGameKeyMapping
 
 # extends PCGameInputMapping: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MotionLaptopGameInputMapping <: JObject
@@ -26,7 +27,7 @@ function initFieldsMotionLaptopGameInputMapping(this::MotionLaptopGameInputMappi
 end
 
 function initMotionLaptopGameInputMapping(this::MotionLaptopGameInputMapping)
-    initPCGameInputMapping(this)
+    jInitBase(:PCGameInputMapping, this)
     initFieldsMotionLaptopGameInputMapping(this)
 end
 
@@ -38,6 +39,6 @@ end
 
 
 function getDefault(this::MotionLaptopGameInputMapping)
-        return AllBinary.getInputMapping(newMotionLaptopDefaultGameInputMapping())
+        return AllBinary.getInputMapping(AllBinary.newMotionLaptopDefaultGameInputMapping())
 end
 

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.gyro
+# java-import org.allbinary.game.input.InputFactory
+# java-import org.allbinary.input.motion.gesture.MotionGestureInput
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct OrientationMotionGestureFactory <: JObject
     LEFT::Any
@@ -22,7 +25,7 @@ mutable struct OrientationMotionGestureFactory <: JObject
     DOWN::Any
     ROLL_LEFT::Any
     ROLL_RIGHT::Any
-    OrientationMotionGestureFactory() = new()
+    OrientationMotionGestureFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const OrientationMotionGestureFactory_instanceValue = Ref{Any}(nothing)
@@ -40,12 +43,6 @@ function staticSet_instance(::Type{OrientationMotionGestureFactory}, value)
 end
 
 function initFieldsOrientationMotionGestureFactory(this::OrientationMotionGestureFactory)
-    this.LEFT = nothing
-    this.RIGHT = nothing
-    this.UP = nothing
-    this.DOWN = nothing
-    this.ROLL_LEFT = nothing
-    this.ROLL_RIGHT = nothing
     
     
     
@@ -58,7 +55,7 @@ end
 
 function getInstance(::Type{OrientationMotionGestureFactory})
         if staticGet_instance(OrientationMotionGestureFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(OrientationMotionGestureFactory, newOrientationMotionGestureFactory())
+            staticSet_instance(OrientationMotionGestureFactory, AllBinary.newOrientationMotionGestureFactory())
         end
         return (staticGet_instance(OrientationMotionGestureFactory))
 end
@@ -67,16 +64,17 @@ end
 function initOrientationMotionGestureFactory(this::OrientationMotionGestureFactory)
         initFieldsOrientationMotionGestureFactory(this)
         local MAX::Int32 = AllBinary.getInstance(InputFactory).MAX
-        this.LEFT = newMotionGestureInput(MAX - Int32(20), "Left Orient")
-        this.RIGHT = newMotionGestureInput(MAX - Int32(21), "Right Orient")
-        this.UP = newMotionGestureInput(MAX - Int32(22), "Up Orient")
-        this.DOWN = newMotionGestureInput(MAX - Int32(23), "Down Orient")
-        this.ROLL_LEFT = newMotionGestureInput(MAX - Int32(24), "Roll Left")
-        this.ROLL_RIGHT = newMotionGestureInput(MAX - Int32(25), "Roll Right")
+        this.LEFT = AllBinary.newMotionGestureInput(MAX - (20 % Int32), "Left Orient")
+        this.RIGHT = AllBinary.newMotionGestureInput(MAX - (21 % Int32), "Right Orient")
+        this.UP = AllBinary.newMotionGestureInput(MAX - (22 % Int32), "Up Orient")
+        this.DOWN = AllBinary.newMotionGestureInput(MAX - (23 % Int32), "Down Orient")
+        this.ROLL_LEFT = AllBinary.newMotionGestureInput(MAX - (24 % Int32), "Roll Left")
+        this.ROLL_RIGHT = AllBinary.newMotionGestureInput(MAX - (25 % Int32), "Roll Right")
         nothing
 end
 
 function newOrientationMotionGestureFactory()
+    initializeJavaClass(OrientationMotionGestureFactory)
     this = OrientationMotionGestureFactory()
     initOrientationMotionGestureFactory(this)
     this

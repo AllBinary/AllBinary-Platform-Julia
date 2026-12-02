@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import javax.microedition.lcdui.Canvas
 
 mutable struct GameKeyUtil <: JObject
     GameKeyUtil() = new()
@@ -24,7 +25,7 @@ const GameKeyUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameKeyUtil})
     if !GameKeyUtil_instanceSet[]
         GameKeyUtil_instanceSet[] = true
-        GameKeyUtil_instanceValue[] = newGameKeyUtil()
+        GameKeyUtil_instanceValue[] = AllBinary.newGameKeyUtil()
     end
     GameKeyUtil_instanceValue[]
 end

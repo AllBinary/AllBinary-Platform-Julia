@@ -1,5 +1,6 @@
 # Generated Code Do Not Modify
 # package org.bouncycastle.jce.provider
+# java-import java.security.Provider
 
 # extends Provider: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct BouncyCastleProvider <: JObject
@@ -39,11 +40,12 @@ end
 
 
 function initBouncyCastleProvider(this::BouncyCastleProvider)
-        initProvider(this, staticGet_PROVIDER_NAME(BouncyCastleProvider), 1.41, staticGet_info(BouncyCastleProvider))
+        jInitBase(:Provider, this, staticGet_PROVIDER_NAME(BouncyCastleProvider), 1.41, staticGet_info(BouncyCastleProvider))
         nothing
 end
 
 function newBouncyCastleProvider()
+    initializeJavaClass(BouncyCastleProvider)
     this = BouncyCastleProvider()
     initBouncyCastleProvider(this)
     this

@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.SingletonAnimationInterfaceFactory
+# java-import org.allbinary.image.AnimationFrameToImageUtil
 
 # extends SingletonAnimationInterfaceFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ImageAnimationSingletonInterfaceFactory <: JObject
@@ -26,12 +30,13 @@ function initFieldsImageAnimationSingletonInterfaceFactory(this::ImageAnimationS
 end
 
 
-function initImageAnimationSingletonInterfaceFactory(this::ImageAnimationSingletonInterfaceFactory, animationInterface, width, height)
-        initSingletonAnimationInterfaceFactory(this, newImageAnimation(AllBinary.getInstanceWH(AllBinary.getInstance(AnimationFrameToImageUtil), width, height, animationInterface), AllBinary.getInstance(AnimationBehavior)))
+function initImageAnimationSingletonInterfaceFactory(this::ImageAnimationSingletonInterfaceFactory, animationInterface::jOverloadType(:Animation), width, height)
+        jInitBase(:SingletonAnimationInterfaceFactory, this, AllBinary.newImageAnimation(AllBinary.getInstanceWH(AllBinary.getInstance(AnimationFrameToImageUtil), width, height, animationInterface), AllBinary.getInstance(AnimationBehavior)))
         nothing
 end
 
-function newImageAnimationSingletonInterfaceFactory(animationInterface, width, height)
+function newImageAnimationSingletonInterfaceFactory(animationInterface::jOverloadType(:Animation), width, height)
+    initializeJavaClass(ImageAnimationSingletonInterfaceFactory)
     this = ImageAnimationSingletonInterfaceFactory()
     initImageAnimationSingletonInterfaceFactory(this, animationInterface, width, height)
     this

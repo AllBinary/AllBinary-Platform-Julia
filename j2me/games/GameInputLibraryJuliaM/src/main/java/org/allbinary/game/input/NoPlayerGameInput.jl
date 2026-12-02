@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends PlayerGameInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NoPlayerGameInput <: JObject
@@ -25,7 +27,7 @@ const NoPlayerGameInput_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{NoPlayerGameInput})
     if !NoPlayerGameInput_SINGLETONSet[]
         NoPlayerGameInput_SINGLETONSet[] = true
-        NoPlayerGameInput_SINGLETONValue[] = newNoPlayerGameInput()
+        NoPlayerGameInput_SINGLETONValue[] = AllBinary.newNoPlayerGameInput()
     end
     NoPlayerGameInput_SINGLETONValue[]
 end
@@ -45,25 +47,40 @@ end
 
 
 function initNoPlayerGameInput(this::NoPlayerGameInput)
-        initPlayerGameInput(this, newBasicArrayListD(), newBasicArrayListD(), -Int32(1))
+        jInitBase(:PlayerGameInput, this, AllBinary.newBasicArrayListD(), AllBinary.newBasicArrayListD(), -(1 % Int32))
         nothing
 end
 
 function newNoPlayerGameInput()
+    initializeJavaClass(NoPlayerGameInput)
     this = NoPlayerGameInput()
     initNoPlayerGameInput(this)
     this
 end
 
 
-function onDownGameKeyEvent(this::NoPlayerGameInput, gameKeyEvent)
+function onDownGameKeyEvent(this::NoPlayerGameInput, gameKeyEvent::jOverloadType(:GameKeyEvent))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         nothing
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function onUpGameKeyEvent(this::NoPlayerGameInput, gameKeyEvent)
+function onUpGameKeyEvent(this::NoPlayerGameInput, gameKeyEvent::jOverloadType(:GameKeyEvent))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         nothing
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

@@ -14,19 +14,26 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.resources
+# java-import org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.MainFeatureFactory
+# java-import org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory
+# java-import org.allbinary.game.layer.LayerPlacementInterfaceBasicArrayListFactoryInterface
+# java-import org.allbinary.game.resource.ResourceLoadingLevelFactory
+# java-import org.allbinary.image.ImageCache
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct OnDemandLoader <: JObject
     onDemandResourcesFactory::Any
     gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory::Any
     resourceAnimationInterfaceFactoryInterfaceFactory::Any
-    OnDemandLoader() = new()
+    OnDemandLoader() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsOnDemandLoader(this::OnDemandLoader)
-    this.onDemandResourcesFactory = nothing
-    this.gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = nothing
-    this.resourceAnimationInterfaceFactoryInterfaceFactory = nothing
     
     
     
@@ -34,7 +41,7 @@ function initFieldsOnDemandLoader(this::OnDemandLoader)
 end
 
 
-function initOnDemandLoader(this::OnDemandLoader, onDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory)
+function initOnDemandLoader(this::OnDemandLoader, onDemandResourcesFactory::jOverloadType(:OnDemandResourcesFactory), gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory::jOverloadType(:GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory), resourceAnimationInterfaceFactoryInterfaceFactory::jOverloadType(:BaseResourceAnimationInterfaceFactoryInterfaceFactory))
         initFieldsOnDemandLoader(this)
         this.onDemandResourcesFactory = onDemandResourcesFactory
         this.gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory
@@ -42,14 +49,15 @@ function initOnDemandLoader(this::OnDemandLoader, onDemandResourcesFactory, game
         nothing
 end
 
-function newOnDemandLoader(onDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory)
+function newOnDemandLoader(onDemandResourcesFactory::jOverloadType(:OnDemandResourcesFactory), gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory::jOverloadType(:GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory), resourceAnimationInterfaceFactoryInterfaceFactory::jOverloadType(:BaseResourceAnimationInterfaceFactoryInterfaceFactory))
+    initializeJavaClass(OnDemandLoader)
     this = OnDemandLoader()
     initOnDemandLoader(this, onDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory)
     this
 end
 
 
-function init(this::OnDemandLoader, imageCache, level, loadingString)
+function init(this::OnDemandLoader, imageCache::jOverloadType(:ImageCache), level, loadingString)
         local resourceLoadingLevelFactory = AllBinary.getInstance(ResourceLoadingLevelFactory)
         if AllBinary.isFeature(AllBinary.getInstance(Features), AllBinary.getInstance(MainFeatureFactory).LOAD_ALL)
             if AllBinary.isInitialized(this.resourceAnimationInterfaceFactoryInterfaceFactory)
@@ -64,13 +72,13 @@ function init(this::OnDemandLoader, imageCache, level, loadingString)
 end
 
 
-function initAll(this::OnDemandLoader, imageCache, loadingString)
-        local index::Int32 = Int32(0)
-        local portion::Int32 = Int32(120)
+function initAll(this::OnDemandLoader, imageCache::jOverloadType(:ImageCache), loadingString)
+        local index::Int32 = (0 % Int32)
+        local portion::Int32 = (120 % Int32)
         local onDemandResources = nothing
         let
             local onDemandIndex::Int32 = AllBinary.size(this.onDemandResourcesFactory)
-            while (onDemandIndex -= Int32(1)) >= Int32(0)
+            while (onDemandIndex -= Int32(1)) >= (0 % Int32)
             try
             onDemandResources = AllBinary.remove(this.onDemandResourcesFactory, onDemandIndex)
             if onDemandResources !== staticGet_NULL_ON_DEMAND_RESOURCES(OnDemandResources)
@@ -84,16 +92,16 @@ function initAll(this::OnDemandLoader, imageCache, loadingString)
 end
 
 
-function initLevel(this::OnDemandLoader, layerPlacementInterfaceBasicArrayListFactoryInterface, imageCache, level, loadingString)
+function initLevel(this::OnDemandLoader, layerPlacementInterfaceBasicArrayListFactoryInterface::jOverloadType(:LayerPlacementInterfaceBasicArrayListFactoryInterface), imageCache::jOverloadType(:ImageCache), level, loadingString)
         local commonStrings = AllBinary.getInstance(CommonStrings)
-        local portion::Int32 = Int32(120)
-        local index::Int32 = Int32(0)
+        local portion::Int32 = (120 % Int32)
+        local index::Int32 = (0 % Int32)
         local onDemandArray = AllBinary.getOnDemandResources(layerPlacementInterfaceBasicArrayListFactoryInterface)
-        AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), commonStrings.START), jArrayLength(onDemandArray))), this, "initLevel")
+        AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), commonStrings.START), jArrayLength(onDemandArray))), this, "initLevel")
         local onDemandResources = nothing
         let
             local onDemandIndex::Int32 = jArrayLength(onDemandArray)
-            while (onDemandIndex -= Int32(1)) >= Int32(0)
+            while (onDemandIndex -= Int32(1)) >= (0 % Int32)
             try
             onDemandResources = AllBinary.remove(this.onDemandResourcesFactory, onDemandArray[onDemandIndex + 1])
             if onDemandResources !== staticGet_NULL_ON_DEMAND_RESOURCES(OnDemandResources)

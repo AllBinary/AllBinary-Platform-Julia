@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.windows
+# java-import org.allbinary.logic.system.os.GenericOperatingSystem
 
 # extends GenericOperatingSystem: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct WindowsOS <: JObject
@@ -27,13 +28,14 @@ end
 
 
 function initWindowsOS(this::WindowsOS)
-        initGenericOperatingSystem(this)
+        jInitBase(:GenericOperatingSystem, this)
         initFieldsWindowsOS(this)
         this.scalable = true
         nothing
 end
 
 function newWindowsOS()
+    initializeJavaClass(WindowsOS)
     this = WindowsOS()
     initWindowsOS(this)
     this

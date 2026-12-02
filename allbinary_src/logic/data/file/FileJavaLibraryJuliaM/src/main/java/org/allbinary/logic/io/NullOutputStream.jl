@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import java.io.IOException
+# java-import java.io.OutputStream
 
 # extends OutputStream: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullOutputStream <: JObject
@@ -25,7 +27,7 @@ const NullOutputStream_NULL_OUTPUT_STREAMSet = Ref(false)
 function staticGet_NULL_OUTPUT_STREAM(::Type{NullOutputStream})
     if !NullOutputStream_NULL_OUTPUT_STREAMSet[]
         NullOutputStream_NULL_OUTPUT_STREAMSet[] = true
-        NullOutputStream_NULL_OUTPUT_STREAMValue[] = newNullOutputStream()
+        NullOutputStream_NULL_OUTPUT_STREAMValue[] = AllBinary.newNullOutputStream()
     end
     NullOutputStream_NULL_OUTPUT_STREAMValue[]
 end
@@ -39,7 +41,7 @@ function initFieldsNullOutputStream(this::NullOutputStream)
 end
 
 function initNullOutputStream(this::NullOutputStream)
-    initOutputStream(this)
+    jInitBase(:OutputStream, this)
     initFieldsNullOutputStream(this)
 end
 

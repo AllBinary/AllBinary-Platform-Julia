@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.physics.movement
+# java-import org.allbinary.game.layer.AllBinaryGameLayer
+# java-import org.allbinary.game.physics.velocity.VelocityProperties
+# java-import org.allbinary.logic.math.BasicDecimal
 
 # extends BasicConstantVelocityMovement: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OscillateVelocityMovement <: JObject
@@ -21,40 +24,37 @@ mutable struct OscillateVelocityMovement <: JObject
     oscillateMax::Int32
     oscillate::Int32
     oscillatePositive::Bool
-    OscillateVelocityMovement() = new()
+    OscillateVelocityMovement() = new(Int32(0), Int32(0), Int32(0), false)
 end
 
 
 function initFieldsOscillateVelocityMovement(this::OscillateVelocityMovement)
-    this.oscillateMin = Int32(0)
-    this.oscillateMax = Int32(0)
-    this.oscillate = Int32(0)
-    this.oscillatePositive = false
     
     
-    this.oscillate = Int32(0)
-    this.oscillatePositive = false
+    
+    
     nothing
 end
 
 
-function initOscillateVelocityMovement(this::OscillateVelocityMovement, speedBasicDecimal, oscillateMin, oscillateMax)
-        initBasicConstantVelocityMovement(this, speedBasicDecimal, newVelocityProperties(((AllBinary.getUnscaled(speedBasicDecimal)) % Int32), ((AllBinary.getUnscaled(speedBasicDecimal)) % Int32)))
+function initOscillateVelocityMovement(this::OscillateVelocityMovement, speedBasicDecimal::jOverloadType(:BasicDecimal), oscillateMin, oscillateMax)
+        jInitBase(:BasicConstantVelocityMovement, this, speedBasicDecimal, AllBinary.newVelocityProperties(jNarrow(Int32, AllBinary.getUnscaled(speedBasicDecimal)), jNarrow(Int32, AllBinary.getUnscaled(speedBasicDecimal))))
         initFieldsOscillateVelocityMovement(this)
         this.oscillateMin = oscillateMin
         this.oscillateMax = oscillateMax
         nothing
 end
 
-function newOscillateVelocityMovement(speedBasicDecimal, oscillateMin, oscillateMax)
+function newOscillateVelocityMovement(speedBasicDecimal::jOverloadType(:BasicDecimal), oscillateMin, oscillateMax)
+    initializeJavaClass(OscillateVelocityMovement)
     this = OscillateVelocityMovement()
     initOscillateVelocityMovement(this, speedBasicDecimal, oscillateMin, oscillateMax)
     this
 end
 
 
-function process(this::OscillateVelocityMovement, layer)
-        AllBinary.process(this, layer)
+function process(this::OscillateVelocityMovement, layer::jOverloadType(:AllBinaryGameLayer))
+        jSuperInvoke(AllBinary.process, BasicConstantVelocityMovement, this, layer)
         if this.oscillate < this.oscillateMin
             this.oscillatePositive = true
         elseif this.oscillate > this.oscillateMax
@@ -62,10 +62,10 @@ function process(this::OscillateVelocityMovement, layer)
         end
         if this.oscillatePositive
             this.oscillate += Int32(1)
-            AllBinary.addint(AllBinary.getVelocityXBasicDecimalP(AllBinary.getVelocityProperties(this)), Int32(2000))
+            AllBinary.addint(AllBinary.getVelocityXBasicDecimalP(AllBinary.getVelocityProperties(this)), (2000 % Int32))
         else
             this.oscillate -= Int32(1)
-            AllBinary.subtractint(AllBinary.getVelocityXBasicDecimalP(AllBinary.getVelocityProperties(this)), Int32(2000))
+            AllBinary.subtractint(AllBinary.getVelocityXBasicDecimalP(AllBinary.getVelocityProperties(this)), (2000 % Int32))
         end
         nothing
 end

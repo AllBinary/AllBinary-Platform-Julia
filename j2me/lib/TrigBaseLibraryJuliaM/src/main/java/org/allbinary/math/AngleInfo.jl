@@ -14,12 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.math
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonSeps
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
 
 mutable struct AngleInfo <: JObject
     angleIncrementInfo::Any
     angle::Int16
     frameUtil::Any
-    AngleInfo() = new()
+    AngleInfo() = new(nothing, Int16(0), nothing)
 end
 
 const AngleInfo_ANGLEValue = Ref{Any}(nothing)
@@ -37,28 +43,26 @@ function staticSet_ANGLE(::Type{AngleInfo}, value)
 end
 
 function initFieldsAngleInfo(this::AngleInfo)
-    this.angleIncrementInfo = nothing
-    this.angle = Int16(0)
-    this.frameUtil = nothing
     
-    this.angle = Int32(0)
+    this.angle = (0 % Int32)
     this.frameUtil = AllBinary.getInstance(FrameUtil)
     nothing
 end
 
 
 function getInstance(::Type{AngleInfo}, angleIncrement)
-        return newAngleInfo(AllBinary.getAt(AllBinary.getInstance(AngleIncrementInfoFactory), angleIncrement))
+        return AllBinary.newAngleInfo(AllBinary.getAt(AllBinary.getInstance(AngleIncrementInfoFactory), angleIncrement))
 end
 
 
-function initAngleInfo(this::AngleInfo, angleIncrementInfo)
+function initAngleInfo(this::AngleInfo, angleIncrementInfo::jOverloadType(:AngleIncrementInfo))
         initFieldsAngleInfo(this)
         this.angleIncrementInfo = angleIncrementInfo
         nothing
 end
 
-function newAngleInfo(angleIncrementInfo)
+function newAngleInfo(angleIncrementInfo::jOverloadType(:AngleIncrementInfo))
+    initializeJavaClass(AngleInfo)
     this = AngleInfo()
     initAngleInfo(this, angleIncrementInfo)
     this
@@ -66,8 +70,8 @@ end
 
 
 function adjustAngle(this::AngleInfo, frame)
-        local newAngle::Int32 = AllBinary.getAngleIncrement(this.angleIncrementInfo) * frame - Int32(90)
-        AllBinary.setAngle(this, ((AllBinary.adjustAngleToFrameAngle(this.frameUtil, newAngle)) % Int16))
+        local newAngle::Int32 = AllBinary.getAngleIncrement(this.angleIncrementInfo) * frame - (90 % Int32)
+        AllBinary.setAngle(this, jNarrow(Int16, AllBinary.adjustAngleToFrameAngle(this.frameUtil, newAngle)))
         nothing
 end
 
@@ -89,7 +93,7 @@ end
 
 
 function toString(this::AngleInfo)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, staticGet_ANGLE(AngleInfo))
         AllBinary.appendshort(stringBuffer, this.angle)
         AllBinary.append(stringBuffer, AllBinary.getInstance(CommonSeps).SPACE)

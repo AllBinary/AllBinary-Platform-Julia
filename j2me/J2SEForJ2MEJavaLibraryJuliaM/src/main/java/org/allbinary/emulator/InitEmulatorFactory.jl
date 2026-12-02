@@ -17,7 +17,7 @@
 
 mutable struct InitEmulatorFactory <: JObject
     initEmulator::Bool
-    InitEmulatorFactory() = new()
+    InitEmulatorFactory() = new(false)
 end
 
 const InitEmulatorFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const InitEmulatorFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{InitEmulatorFactory})
     if !InitEmulatorFactory_instanceSet[]
         InitEmulatorFactory_instanceSet[] = true
-        InitEmulatorFactory_instanceValue[] = newInitEmulatorFactory()
+        InitEmulatorFactory_instanceValue[] = AllBinary.newInitEmulatorFactory()
     end
     InitEmulatorFactory_instanceValue[]
 end
@@ -35,7 +35,6 @@ function staticSet_instance(::Type{InitEmulatorFactory}, value)
 end
 
 function initFieldsInitEmulatorFactory(this::InitEmulatorFactory)
-    this.initEmulator = false
     this.initEmulator = false
     nothing
 end

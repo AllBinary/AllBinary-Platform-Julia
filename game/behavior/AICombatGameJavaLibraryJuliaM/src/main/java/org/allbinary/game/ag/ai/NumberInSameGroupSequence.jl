@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
 
 mutable struct NumberInSameGroupSequence <: JObject
     NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO::Any
@@ -27,22 +28,11 @@ mutable struct NumberInSameGroupSequence <: JObject
     NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT::Any
     NUMBER_ON_SAME_TEAM_SEQUENCE_NINE::Any
     NUMBER_ON_SAME_TEAM_SEQUENCE::Any
-    NumberInSameGroupSequence() = new()
+    NumberInSameGroupSequence() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsNumberInSameGroupSequence(this::NumberInSameGroupSequence)
-    this.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO = nothing
-    this.NUMBER_ON_SAME_TEAM_SEQUENCE_ONE = nothing
-    this.NUMBER_ON_SAME_TEAM_SEQUENCE_TWO = nothing
-    this.NUMBER_ON_SAME_TEAM_SEQUENCE_THREE = nothing
-    this.NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR = nothing
-    this.NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE = nothing
-    this.NUMBER_ON_SAME_TEAM_SEQUENCE_SIX = nothing
-    this.NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN = nothing
-    this.NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT = nothing
-    this.NUMBER_ON_SAME_TEAM_SEQUENCE_NINE = nothing
-    this.NUMBER_ON_SAME_TEAM_SEQUENCE = nothing
     
     
     
@@ -59,28 +49,29 @@ end
 
 
 function getInstance(::Type{NumberInSameGroupSequence})
-        return newNumberInSameGroupSequence()
+        return AllBinary.newNumberInSameGroupSequence()
 end
 
 
 function initNumberInSameGroupSequence(this::NumberInSameGroupSequence)
         initFieldsNumberInSameGroupSequence(this)
         local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO = AllBinary.getAt(smallIntegerSingletonFactory, Int32(100))
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_ONE = AllBinary.getAt(smallIntegerSingletonFactory, Int32(101))
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_TWO = AllBinary.getAt(smallIntegerSingletonFactory, Int32(102))
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_THREE = AllBinary.getAt(smallIntegerSingletonFactory, Int32(103))
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR = AllBinary.getAt(smallIntegerSingletonFactory, Int32(104))
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE = AllBinary.getAt(smallIntegerSingletonFactory, Int32(105))
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_SIX = AllBinary.getAt(smallIntegerSingletonFactory, Int32(106))
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN = AllBinary.getAt(smallIntegerSingletonFactory, Int32(107))
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT = AllBinary.getAt(smallIntegerSingletonFactory, Int32(108))
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_NINE = AllBinary.getAt(smallIntegerSingletonFactory, Int32(109))
+        this.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO = AllBinary.getAt(smallIntegerSingletonFactory, (100 % Int32))
+        this.NUMBER_ON_SAME_TEAM_SEQUENCE_ONE = AllBinary.getAt(smallIntegerSingletonFactory, (101 % Int32))
+        this.NUMBER_ON_SAME_TEAM_SEQUENCE_TWO = AllBinary.getAt(smallIntegerSingletonFactory, (102 % Int32))
+        this.NUMBER_ON_SAME_TEAM_SEQUENCE_THREE = AllBinary.getAt(smallIntegerSingletonFactory, (103 % Int32))
+        this.NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR = AllBinary.getAt(smallIntegerSingletonFactory, (104 % Int32))
+        this.NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE = AllBinary.getAt(smallIntegerSingletonFactory, (105 % Int32))
+        this.NUMBER_ON_SAME_TEAM_SEQUENCE_SIX = AllBinary.getAt(smallIntegerSingletonFactory, (106 % Int32))
+        this.NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN = AllBinary.getAt(smallIntegerSingletonFactory, (107 % Int32))
+        this.NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT = AllBinary.getAt(smallIntegerSingletonFactory, (108 % Int32))
+        this.NUMBER_ON_SAME_TEAM_SEQUENCE_NINE = AllBinary.getAt(smallIntegerSingletonFactory, (109 % Int32))
         this.NUMBER_ON_SAME_TEAM_SEQUENCE = Int32[this.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO, this.NUMBER_ON_SAME_TEAM_SEQUENCE_ONE, this.NUMBER_ON_SAME_TEAM_SEQUENCE_THREE, this.NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR, this.NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE, this.NUMBER_ON_SAME_TEAM_SEQUENCE_SIX, this.NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN, this.NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT, this.NUMBER_ON_SAME_TEAM_SEQUENCE_NINE]
         nothing
 end
 
 function newNumberInSameGroupSequence()
+    initializeJavaClass(NumberInSameGroupSequence)
     this = NumberInSameGroupSequence()
     initNumberInSameGroupSequence(this)
     this

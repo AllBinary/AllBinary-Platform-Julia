@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import javax.microedition.lcdui.Command
 
 # extends HighScoreCommandsBaseFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HighScoreCommandsFactory <: JObject
@@ -25,7 +26,7 @@ const HighScoreCommandsFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{HighScoreCommandsFactory})
     if !HighScoreCommandsFactory_instanceSet[]
         HighScoreCommandsFactory_instanceSet[] = true
-        HighScoreCommandsFactory_instanceValue[] = newHighScoreCommandsFactory()
+        HighScoreCommandsFactory_instanceValue[] = AllBinary.newHighScoreCommandsFactory()
     end
     HighScoreCommandsFactory_instanceValue[]
 end
@@ -45,11 +46,12 @@ end
 
 
 function initHighScoreCommandsFactory(this::HighScoreCommandsFactory)
-        initHighScoreCommandsBaseFactory(this, Any[AllBinary.getInstance(HighScoreCommands).PERSONAL, AllBinary.getInstance(HighScoreCommands).WORLD])
+        jInitBase(:HighScoreCommandsBaseFactory, this, Any[AllBinary.getInstance(HighScoreCommands).PERSONAL, AllBinary.getInstance(HighScoreCommands).WORLD])
         nothing
 end
 
 function newHighScoreCommandsFactory()
+    initializeJavaClass(HighScoreCommandsFactory)
     this = HighScoreCommandsFactory()
     initHighScoreCommandsFactory(this)
     this

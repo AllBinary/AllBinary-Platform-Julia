@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion
+# java-import org.allbinary.game.input.analog.AnalogLocationInput
+# java-import org.allbinary.game.input.analog.AnalogLocationInputFactory
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.util.BasicArrayList
 
 # extends AnalogControllerVisitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AllAnalogControllerVisitor <: JObject
@@ -26,7 +30,7 @@ function initFieldsAllAnalogControllerVisitor(this::AllAnalogControllerVisitor)
 end
 
 function initAllAnalogControllerVisitor(this::AllAnalogControllerVisitor)
-    initAnalogControllerVisitor(this)
+    jInitBase(:AnalogControllerVisitor, this)
     initFieldsAllAnalogControllerVisitor(this)
 end
 
@@ -37,12 +41,12 @@ function newAllAnalogControllerVisitor()
 end
 
 
-function process(this::AllAnalogControllerVisitor, allbinaryLayerManager, analogLocationInputProcessor)
+function process(this::AllAnalogControllerVisitor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), analogLocationInputProcessor::jOverloadType(:AnalogLocationInputProcessor))
         local analogLocationInputList = AllBinary.getList(AllBinary.getInstance(AnalogLocationInputFactory))
         local analogLocationInput = nothing
         let
-            local index::Int32 = AllBinary.size(analogLocationInputList) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = AllBinary.size(analogLocationInputList) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             analogLocationInput = (AllBinary.get(analogLocationInputList, index))
             AllBinary.process(analogLocationInputProcessor, allbinaryLayerManager, analogLocationInput)

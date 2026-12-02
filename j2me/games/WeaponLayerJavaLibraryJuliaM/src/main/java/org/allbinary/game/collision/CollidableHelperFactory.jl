@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.GameFeatureFactory
+# java-import org.allbinary.layer.AllBinaryLayer
 
 mutable struct CollidableHelperFactory <: JObject
     CollidableHelperFactory() = new()
@@ -37,9 +40,9 @@ end
 
 function getInstance(::Type{CollidableHelperFactory})
         if AllBinary.isFeature(AllBinary.getInstance(Features), AllBinary.getInstance(GameFeatureFactory).COLLISIONS_WITH_SOURCE)
-            return newCollisionHelper(staticGet_NULL_ALLBINARY_LAYER(AllBinaryLayer))
+            return AllBinary.newCollisionHelper(staticGet_NULL_ALLBINARY_LAYER(AllBinaryLayer))
         else
-            return newSourceCollisionHelper(staticGet_NULL_ALLBINARY_LAYER(AllBinaryLayer))
+            return AllBinary.newSourceCollisionHelper(staticGet_NULL_ALLBINARY_LAYER(AllBinaryLayer))
         end
 end
 

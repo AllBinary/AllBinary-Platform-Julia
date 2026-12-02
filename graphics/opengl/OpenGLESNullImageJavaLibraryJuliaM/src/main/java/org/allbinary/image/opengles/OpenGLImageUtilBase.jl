@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+# java-import java.io.IOException
+# java-import java.io.InputStream
+# java-import org.allbinary.graphics.OpenGLBitmap
+# java-import org.allbinary.graphics.color.BasicColor
 
 mutable struct OpenGLImageUtilBase <: JObject
     OpenGLImageUtilBase() = new()
@@ -35,12 +39,12 @@ function newOpenGLImageUtilBase()
 end
 
 
-function paint(this::OpenGLImageUtilBase, alphaBitmap, originalBitmap, index)
+function paint(this::OpenGLImageUtilBase, alphaBitmap::jOverloadType(:OpenGLBitmap), originalBitmap::jOverloadType(:OpenGLBitmap), index)
         throw(jNewException("RuntimeException", ""))
 end
 
 
-function paint(this::OpenGLImageUtilBase, colorBitmap, originalBitmap, alpha, basicColor)
+function paint(this::OpenGLImageUtilBase, colorBitmap::jOverloadType(:OpenGLBitmap), originalBitmap::jOverloadType(:OpenGLBitmap), alpha, basicColor::jOverloadType(:BasicColor))
         throw(jNewException("RuntimeException", ""))
 end
 
@@ -50,7 +54,7 @@ function createImage(this::OpenGLImageUtilBase, name)
 end
 
 
-function createImageFromInputStream(this::OpenGLImageUtilBase, inputStream)
+function createImageFromInputStream(this::OpenGLImageUtilBase, inputStream::jOverloadType(:InputStream))
         throw(jNewException("RuntimeException", ""))
 end
 

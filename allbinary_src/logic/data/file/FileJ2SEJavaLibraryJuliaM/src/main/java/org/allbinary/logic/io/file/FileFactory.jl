@@ -24,7 +24,7 @@ const FileFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{FileFactory})
     if !FileFactory_instanceSet[]
         FileFactory_instanceSet[] = true
-        FileFactory_instanceValue[] = newFileFactory()
+        FileFactory_instanceValue[] = AllBinary.newFileFactory()
     end
     FileFactory_instanceValue[]
 end
@@ -58,7 +58,7 @@ function getInstance(this::FileFactory, filePath)
 end
 
 
-function getInstance(this::FileFactory, file, childFilePath)
+function getInstance(this::FileFactory, file::jOverloadType(:AbFile), childFilePath)
         return AllBinary.createAbFileWithChild(AbFile, file, childFilePath)
 end
 

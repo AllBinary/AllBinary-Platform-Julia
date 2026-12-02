@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import java.io.BufferedReader
+# java-import java.io.BufferedWriter
+# java-import java.io.FileReader
+# java-import java.io.FileWriter
+# java-import org.allbinary.logic.io.file.AbFile
+# java-import org.allbinary.logic.io.file.AbFileNativeUtil
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct BufferedIOUtil <: JObject
     BufferedIOUtil() = new()
@@ -35,13 +42,13 @@ function newBufferedIOUtil()
 end
 
 
-function copy(::Type{BufferedIOUtil}, backupFile, backupFileBak)
+function copy(::Type{BufferedIOUtil}, backupFile::jOverloadType(:AbFile), backupFileBak::jOverloadType(:AbFile))
         local line = AllBinary.getInstance(StringUtil).EMPTY_STRING
-        local tmpOut = newBufferedWriter(newFileWriter(AllBinary.get(AbFileNativeUtil, backupFileBak)))
-        local tmpIn = newBufferedReader(newFileReader(AllBinary.get(AbFileNativeUtil, backupFile)))
+        local tmpOut = AllBinary.newBufferedWriter(AllBinary.newFileWriter(AllBinary.get(AbFileNativeUtil, backupFileBak)))
+        local tmpIn = AllBinary.newBufferedReader(AllBinary.newFileReader(AllBinary.get(AbFileNativeUtil, backupFile)))
         while AllBinary.ready(tmpIn)
             line = AllBinary.readLine(tmpIn)
-            AllBinary.write(tmpOut, line, Int32(0), jLength(line))
+            AllBinary.write(tmpOut, line, (0 % Int32), jLength(line))
             AllBinary.newLine(tmpOut)
         end
         AllBinary.flush(tmpOut)

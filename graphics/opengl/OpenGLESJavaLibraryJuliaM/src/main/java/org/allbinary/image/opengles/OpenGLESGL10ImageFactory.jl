@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.platform.graphics.PlatformBitmapBaseFactory
+# java-import org.allbinary.platform.opengles.PlatformTextureBaseFactory
 
 # extends OpenGLImageFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OpenGLESGL10ImageFactory <: JObject
@@ -26,7 +29,7 @@ function initFieldsOpenGLESGL10ImageFactory(this::OpenGLESGL10ImageFactory)
 end
 
 function initOpenGLESGL10ImageFactory(this::OpenGLESGL10ImageFactory)
-    initOpenGLImageFactory(this)
+    jInitBase(:OpenGLImageFactory, this)
     initFieldsOpenGLESGL10ImageFactory(this)
 end
 
@@ -37,7 +40,7 @@ function newOpenGLESGL10ImageFactory()
 end
 
 
-function getInstance(this::OpenGLESGL10ImageFactory, image, bitmapFactory, textureFactory)
-        return newOpenGLESGL10Image(image, bitmapFactory, textureFactory)
+function getInstance(this::OpenGLESGL10ImageFactory, image::jOverloadType(:Image), bitmapFactory::jOverloadType(:PlatformBitmapBaseFactory), textureFactory::jOverloadType(:PlatformTextureBaseFactory))
+        return AllBinary.newOpenGLESGL10Image(image, bitmapFactory, textureFactory)
 end
 

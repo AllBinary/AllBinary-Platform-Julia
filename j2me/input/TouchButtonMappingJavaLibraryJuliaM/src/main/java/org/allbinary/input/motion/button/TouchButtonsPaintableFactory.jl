@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.paint.Paintable
 
 mutable struct TouchButtonsPaintableFactory <: JObject
     TouchButtonsPaintableFactory() = new()
@@ -35,7 +37,7 @@ function newTouchButtonsPaintableFactory()
 end
 
 
-function getInstance(::Type{TouchButtonsPaintableFactory}, basicColor)
-        return newTouchButtonsPaintable(basicColor)
+function getInstance(::Type{TouchButtonsPaintableFactory}, basicColor::jOverloadType(:BasicColor))
+        return AllBinary.newTouchButtonsPaintable(basicColor)
 end
 

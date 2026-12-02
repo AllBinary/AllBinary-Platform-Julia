@@ -24,7 +24,7 @@ const ThirdPartyStoreFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ThirdPartyStoreFactory})
     if !ThirdPartyStoreFactory_instanceSet[]
         ThirdPartyStoreFactory_instanceSet[] = true
-        ThirdPartyStoreFactory_instanceValue[] = newNoThirdPartyStore()
+        ThirdPartyStoreFactory_instanceValue[] = AllBinary.newNoThirdPartyStore()
     end
     ThirdPartyStoreFactory_instanceValue[]
 end
@@ -50,6 +50,7 @@ function initThirdPartyStoreFactory(this::ThirdPartyStoreFactory)
 end
 
 function newThirdPartyStoreFactory()
+    initializeJavaClass(ThirdPartyStoreFactory)
     this = ThirdPartyStoreFactory()
     initThirdPartyStoreFactory(this)
     this

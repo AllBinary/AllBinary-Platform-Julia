@@ -14,13 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http
+# java-import org.allbinary.string.CommonSeps
 
 mutable struct HttpData <: JObject
     EQUALS::Any
     PARAM_SEP::Any
     URL_PARAM_SEP::Any
     URL_LABEL::Any
-    HttpData() = new()
+    HttpData() = new(nothing, nothing, nothing, nothing)
 end
 
 const HttpData_instanceValue = Ref{Any}(nothing)
@@ -28,7 +29,7 @@ const HttpData_instanceSet = Ref(false)
 function staticGet_instance(::Type{HttpData})
     if !HttpData_instanceSet[]
         HttpData_instanceSet[] = true
-        HttpData_instanceValue[] = newHttpData()
+        HttpData_instanceValue[] = AllBinary.newHttpData()
     end
     HttpData_instanceValue[]
 end
@@ -38,10 +39,6 @@ function staticSet_instance(::Type{HttpData}, value)
 end
 
 function initFieldsHttpData(this::HttpData)
-    this.EQUALS = nothing
-    this.PARAM_SEP = nothing
-    this.URL_PARAM_SEP = nothing
-    this.URL_LABEL = nothing
     
     
     
@@ -65,6 +62,7 @@ function initHttpData(this::HttpData)
 end
 
 function newHttpData()
+    initializeJavaClass(HttpData)
     this = HttpData()
     initHttpData(this)
     this

@@ -14,35 +14,39 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.game.Sprite
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.graphics.Anchor
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
 
 # extends ImageSegmentAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RightToLeftImageAnimation <: JObject
     startWidth::Int32
     currentWidth::Int32
     anchor::Int32
-    RightToLeftImageAnimation() = new()
+    RightToLeftImageAnimation() = new(Int32(0), Int32(0), Int32(0))
 end
 
 
 function initFieldsRightToLeftImageAnimation(this::RightToLeftImageAnimation)
-    this.startWidth = Int32(0)
-    this.currentWidth = Int32(0)
-    this.anchor = Int32(0)
-    this.startWidth = Int32(0)
-    this.currentWidth = Int32(0)
+    
+    
     this.anchor = staticGet_TOP_LEFT(Anchor)
     nothing
 end
 
 
-function initRightToLeftImageAnimation(this::RightToLeftImageAnimation, image, animationBehavior)
-        initImageSegmentAnimation(this, image, AllBinary.getArrayInstance(PrimitiveIntUtil), animationBehavior)
+function initRightToLeftImageAnimation(this::RightToLeftImageAnimation, image::jOverloadType(:Image), animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:ImageSegmentAnimation, this, image, AllBinary.getArrayInstance(PrimitiveIntUtil), animationBehavior)
         initFieldsRightToLeftImageAnimation(this)
-        AllBinary.setFrame(this, AllBinary.getSize(this) - Int32(1))
+        AllBinary.setFrame(this, AllBinary.getSize(this) - (1 % Int32))
         nothing
 end
 
-function newRightToLeftImageAnimation(image, animationBehavior)
+function newRightToLeftImageAnimation(image::jOverloadType(:Image), animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(RightToLeftImageAnimation)
     this = RightToLeftImageAnimation()
     initRightToLeftImageAnimation(this, image, animationBehavior)
     this
@@ -50,34 +54,34 @@ end
 
 
 function nextFrame(this::RightToLeftImageAnimation)
-        AllBinary.previousFrame(this)
+        jSuperInvoke(AllBinary.previousFrame, ImageSegmentAnimation, this)
         AllBinary.update(this)
         nothing
 end
 
 
 function previousFrame(this::RightToLeftImageAnimation)
-        AllBinary.nextFrame(this)
+        jSuperInvoke(AllBinary.nextFrame, ImageSegmentAnimation, this)
         AllBinary.update(this)
         nothing
 end
 
 
 function setFrame(this::RightToLeftImageAnimation, index)
-        AllBinary.setFrame(this, index)
+        jSuperInvoke(AllBinary.setFrame, ImageSegmentAnimation, this, index)
         AllBinary.update(this)
         nothing
 end
 
 
 function update(this::RightToLeftImageAnimation)
-        this.startWidth = AllBinary.getDrawWidth(this) * AllBinary.getFrame(this) / AllBinary.getSize(this)
+        this.startWidth = jDivide(AllBinary.getDrawWidth(this) * AllBinary.getFrame(this), AllBinary.getSize(this))
         this.currentWidth = AllBinary.getDrawWidth(this) - this.startWidth
         nothing
 end
 
 
-function paintXY(this::RightToLeftImageAnimation, graphics, x, y)
+function paintXY(this::RightToLeftImageAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.drawRegion(graphics, AllBinary.getImage(this), this.startWidth, AllBinary.getStartY(this), this.currentWidth, AllBinary.getDrawHeight(this), staticGet_TRANS_NONE(Sprite), x + this.startWidth, y, this.anchor)
         nothing
 end

@@ -14,35 +14,39 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.game.Sprite
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.graphics.Anchor
 
 # extends ImageSegmentAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TopToBottomImageAnimation <: JObject
     currentHeight::Int32
     anchor::Int32
-    TopToBottomImageAnimation() = new()
+    TopToBottomImageAnimation() = new(Int32(0), Int32(0))
 end
 
 
 function initFieldsTopToBottomImageAnimation(this::TopToBottomImageAnimation)
-    this.currentHeight = Int32(0)
-    this.anchor = Int32(0)
     
     this.anchor = staticGet_TOP_LEFT(Anchor)
     nothing
 end
 
 
-function initTopToBottomImageAnimation(this::TopToBottomImageAnimation, image, sequenceArray, animationBehavior)
-        initImageSegmentAnimation(this, image, sequenceArray, animationBehavior)
+function initTopToBottomImageAnimation(this::TopToBottomImageAnimation, image::jOverloadType(:Image), sequenceArray, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:ImageSegmentAnimation, this, image, sequenceArray, animationBehavior)
         initFieldsTopToBottomImageAnimation(this)
-        this.currentHeight = Int32(0)
-        if AllBinary.getSequence(this)[Int32(0) + 1] == -Int32(1)
-            AllBinary.setFrame(this, AllBinary.getSize(this) - Int32(1))
+        this.currentHeight = (0 % Int32)
+        if AllBinary.getSequence(this)[(0 % Int32) + 1] == -(1 % Int32)
+            AllBinary.setFrame(this, AllBinary.getSize(this) - (1 % Int32))
         end
         nothing
 end
 
-function newTopToBottomImageAnimation(image, sequenceArray, animationBehavior)
+function newTopToBottomImageAnimation(image::jOverloadType(:Image), sequenceArray, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(TopToBottomImageAnimation)
     this = TopToBottomImageAnimation()
     initTopToBottomImageAnimation(this, image, sequenceArray, animationBehavior)
     this
@@ -50,10 +54,10 @@ end
 
 
 function nextFrame(this::TopToBottomImageAnimation)
-        if AllBinary.getSequence(this)[Int32(0) + 1] == -Int32(1)
-            AllBinary.previousFrame(this)
+        if AllBinary.getSequence(this)[(0 % Int32) + 1] == -(1 % Int32)
+            jSuperInvoke(AllBinary.previousFrame, ImageSegmentAnimation, this)
         else
-            AllBinary.nextFrame(this)
+            jSuperInvoke(AllBinary.nextFrame, ImageSegmentAnimation, this)
         end
         AllBinary.update(this)
         nothing
@@ -61,10 +65,10 @@ end
 
 
 function previousFrame(this::TopToBottomImageAnimation)
-        if AllBinary.getSequence(this)[Int32(0) + 1] == -Int32(1)
-            AllBinary.nextFrame(this)
+        if AllBinary.getSequence(this)[(0 % Int32) + 1] == -(1 % Int32)
+            jSuperInvoke(AllBinary.nextFrame, ImageSegmentAnimation, this)
         else
-            AllBinary.previousFrame(this)
+            jSuperInvoke(AllBinary.previousFrame, ImageSegmentAnimation, this)
         end
         AllBinary.update(this)
         nothing
@@ -72,19 +76,19 @@ end
 
 
 function setFrame(this::TopToBottomImageAnimation, index)
-        AllBinary.setFrame(this, index)
+        jSuperInvoke(AllBinary.setFrame, ImageSegmentAnimation, this, index)
         AllBinary.update(this)
         nothing
 end
 
 
 function update(this::TopToBottomImageAnimation)
-        this.currentHeight = AllBinary.getDrawHeight(this) * AllBinary.getFrame(this) / AllBinary.getSize(this)
+        this.currentHeight = jDivide(AllBinary.getDrawHeight(this) * AllBinary.getFrame(this), AllBinary.getSize(this))
         nothing
 end
 
 
-function paintXY(this::TopToBottomImageAnimation, graphics, x, y)
+function paintXY(this::TopToBottomImageAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.drawRegion(graphics, AllBinary.getImage(this), AllBinary.getStartX(this), AllBinary.getStartY(this), AllBinary.getDrawWidth(this), this.currentHeight, staticGet_TRANS_NONE(Sprite), x, y, this.anchor)
         nothing
 end

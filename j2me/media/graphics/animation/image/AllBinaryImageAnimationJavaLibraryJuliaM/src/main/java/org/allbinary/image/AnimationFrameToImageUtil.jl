@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.Animation
 
 mutable struct AnimationFrameToImageUtil <: JObject
     AnimationFrameToImageUtil() = new()
@@ -24,7 +27,7 @@ const AnimationFrameToImageUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{AnimationFrameToImageUtil})
     if !AnimationFrameToImageUtil_instanceSet[]
         AnimationFrameToImageUtil_instanceSet[] = true
-        AnimationFrameToImageUtil_instanceValue[] = newAnimationFrameToImageUtil()
+        AnimationFrameToImageUtil_instanceValue[] = AllBinary.newAnimationFrameToImageUtil()
     end
     AnimationFrameToImageUtil_instanceValue[]
 end
@@ -53,22 +56,22 @@ function getInstance(::Type{AnimationFrameToImageUtil})
 end
 
 
-function getInstanceTranslate(this::AnimationFrameToImageUtil, width, height, animationInterface)
-        local image = AllBinary.get(AllBinary.getInstance(GameFeatureImageCacheFactory), jClassName(staticGet_instance(AnimationFrameToImageUtil)), ((width * Int32(3)) >> Int32(1)), ((height * Int32(3)) >> Int32(1)))
+function getInstanceTranslate(this::AnimationFrameToImageUtil, width, height, animationInterface::jOverloadType(:Animation))
+        local image = AllBinary.get(AllBinary.getInstance(GameFeatureImageCacheFactory), getName(getClass(staticGet_instance(AnimationFrameToImageUtil))), ((width * (3 % Int32)) >> (1 % Int32)), ((height * (3 % Int32)) >> (1 % Int32)))
         local graphics = AllBinary.getGraphics(image)
-        local tranlateX::Int32 = (width >> Int32(2))
-        local tranlateY::Int32 = (height >> Int32(2))
+        local tranlateX::Int32 = (width >> (2 % Int32))
+        local tranlateY::Int32 = (height >> (2 % Int32))
         AllBinary.translate(graphics, tranlateX, tranlateY)
-        AllBinary.paintXY(animationInterface, graphics, Int32(0), Int32(0))
+        AllBinary.paintXY(animationInterface, graphics, (0 % Int32), (0 % Int32))
         AllBinary.translate(graphics, -tranlateX, -tranlateY)
         return image
 end
 
 
-function getInstanceWH(this::AnimationFrameToImageUtil, width, height, animationInterface)
-        local image = AllBinary.get(AllBinary.getInstance(GameFeatureImageCacheFactory), jClassName(staticGet_instance(AnimationFrameToImageUtil)), width, height)
+function getInstanceWH(this::AnimationFrameToImageUtil, width, height, animationInterface::jOverloadType(:Animation))
+        local image = AllBinary.get(AllBinary.getInstance(GameFeatureImageCacheFactory), getName(getClass(staticGet_instance(AnimationFrameToImageUtil))), width, height)
         local graphics = AllBinary.getGraphics(image)
-        AllBinary.paintXY(animationInterface, graphics, Int32(0), Int32(0))
+        AllBinary.paintXY(animationInterface, graphics, (0 % Int32), (0 % Int32))
         return image
 end
 

@@ -1,5 +1,6 @@
 # Generated Code Do Not Modify
 # package javax.microedition.lcdui
+# java-import java.util.Stack
 
 # extends Canvas: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullCanvas <: JObject
@@ -11,7 +12,7 @@ const NullCanvas_NULL_CANVASSet = Ref(false)
 function staticGet_NULL_CANVAS(::Type{NullCanvas})
     if !NullCanvas_NULL_CANVASSet[]
         NullCanvas_NULL_CANVASSet[] = true
-        NullCanvas_NULL_CANVASValue[] = newNullCanvas()
+        NullCanvas_NULL_CANVASValue[] = AllBinary.newNullCanvas()
     end
     NullCanvas_NULL_CANVASValue[]
 end
@@ -26,13 +27,14 @@ end
 
 
 function initNullCanvas(this::NullCanvas)
-        initCanvas(this)
+        jInitBase(:Canvas, this)
         initFieldsNullCanvas(this)
         nothing
         nothing
 end
 
 function newNullCanvas()
+    initializeJavaClass(NullCanvas)
     this = NullCanvas()
     initNullCanvas(this)
     this
@@ -56,18 +58,18 @@ function getCommandStack(this::NullCanvas)
 end
 
 
-function isCommand(this::NullCanvas, command)
+function isCommand(this::NullCanvas, command::jOverloadType(:Command))
         throw(jNewException("RuntimeException", ""))
 end
 
 
-function addCommand(this::NullCanvas, command)
+function addCommand(this::NullCanvas, command::jOverloadType(:Command))
         nothing
         nothing
 end
 
 
-function removeCommand(this::NullCanvas, command)
+function removeCommand(this::NullCanvas, command::jOverloadType(:Command))
         nothing
         nothing
 end
@@ -79,7 +81,7 @@ function removeAllCommands(this::NullCanvas)
 end
 
 
-function setCommandListener(this::NullCanvas, l)
+function setCommandListener(this::NullCanvas, l::jOverloadType(:CommandListener))
         nothing
         nothing
 end
@@ -119,7 +121,7 @@ function process(this::NullCanvas)
 end
 
 
-function paint(this::NullCanvas, graphics)
+function paint(this::NullCanvas, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

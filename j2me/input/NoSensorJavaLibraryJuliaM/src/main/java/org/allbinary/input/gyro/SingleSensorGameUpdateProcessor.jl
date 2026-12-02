@@ -26,7 +26,7 @@ function initFieldsSingleSensorGameUpdateProcessor(this::SingleSensorGameUpdateP
 end
 
 function initSingleSensorGameUpdateProcessor(this::SingleSensorGameUpdateProcessor)
-    initSensorGameUpdateProcessor(this)
+    jInitBase(:SensorGameUpdateProcessor, this)
     initFieldsSingleSensorGameUpdateProcessor(this)
 end
 

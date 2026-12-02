@@ -17,7 +17,7 @@
 
 mutable struct LifeResources <: JObject
     RESOURCE::Any
-    LifeResources() = new()
+    LifeResources() = new(nothing)
 end
 
 const LifeResources_SINGLETONValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const LifeResources_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{LifeResources})
     if !LifeResources_SINGLETONSet[]
         LifeResources_SINGLETONSet[] = true
-        LifeResources_SINGLETONValue[] = newLifeResources()
+        LifeResources_SINGLETONValue[] = AllBinary.newLifeResources()
     end
     LifeResources_SINGLETONValue[]
 end
@@ -35,7 +35,6 @@ function staticSet_SINGLETON(::Type{LifeResources}, value)
 end
 
 function initFieldsLifeResources(this::LifeResources)
-    this.RESOURCE = nothing
     this.RESOURCE = "life_drop_20_by_20.png"
     nothing
 end
@@ -48,6 +47,7 @@ function initLifeResources(this::LifeResources)
 end
 
 function newLifeResources()
+    initializeJavaClass(LifeResources)
     this = LifeResources()
     initLifeResources(this)
     this

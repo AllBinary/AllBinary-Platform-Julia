@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.math
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonPhoneStrings
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.string.CommonStrings
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
+# java-import jsinterop.annotations.JsProperty
 
 mutable struct AngleFactory <: JObject
     logUtil::Any
@@ -27,7 +36,7 @@ mutable struct AngleFactory <: JObject
     LEFT::Any
     RIGHT::Any
     frameUtil::Any
-    AngleFactory() = new()
+    AngleFactory() = new(nothing, Int16(0), Int16(0), nothing, Int16(0), nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const AngleFactory_instanceValue = Ref{Any}(nothing)
@@ -35,7 +44,7 @@ const AngleFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{AngleFactory})
     if !AngleFactory_instanceSet[]
         AngleFactory_instanceSet[] = true
-        AngleFactory_instanceValue[] = newAngleFactory()
+        AngleFactory_instanceValue[] = AllBinary.newAngleFactory()
     end
     AngleFactory_instanceValue[]
 end
@@ -45,23 +54,12 @@ function staticSet_instance(::Type{AngleFactory}, value)
 end
 
 function initFieldsAngleFactory(this::AngleFactory)
-    this.logUtil = nothing
-    this.TOTAL_ANGLE = Int16(0)
-    this.QUARTER_TOTAL_ANGLE = Int16(0)
-    this.angleArray = nothing
-    this.NEGATIVE_ONE = Int16(0)
-    this.NOT_ANGLE = nothing
-    this.DOWN = nothing
-    this.UP = nothing
-    this.LEFT = nothing
-    this.RIGHT = nothing
-    this.frameUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.TOTAL_ANGLE = Int32(360)
-    this.QUARTER_TOTAL_ANGLE = Int32(90)
-    this.angleArray = jNewArray(Any, ((this.TOTAL_ANGLE) % Int32), nothing)
-    this.NEGATIVE_ONE = ((-Int32(1)) % Int16)
-    this.NOT_ANGLE = newNamedAngle(this.NEGATIVE_ONE, AllBinary.getInstance(CommonStrings).EMPTY)
+    this.TOTAL_ANGLE = (360 % Int32)
+    this.QUARTER_TOTAL_ANGLE = (90 % Int32)
+    this.angleArray = jNewArray(Any, jNarrow(Int32, this.TOTAL_ANGLE), nothing)
+    this.NEGATIVE_ONE = jNarrow(Int16, -(1 % Int32))
+    this.NOT_ANGLE = AllBinary.newNamedAngle(this.NEGATIVE_ONE, AllBinary.getInstance(CommonStrings).EMPTY)
     
     
     
@@ -79,50 +77,50 @@ end
 function initAngleFactory(this::AngleFactory)
         initFieldsAngleFactory(this)
         local commonPhoneStrings = AllBinary.getInstance(CommonPhoneStrings)
-        local total::Int16 = ((jArrayLength(this.angleArray)) % Int16)
-        this.UP = newNamedAngle(((Int32(0)) % Int16), commonPhoneStrings.UP)
-        this.angleArray[Int32(0) + 1] = this.UP
+        local total::Int16 = jNarrow(Int16, jArrayLength(this.angleArray))
+        this.UP = AllBinary.newNamedAngle(jNarrow(Int16, (0 % Int32)), commonPhoneStrings.UP)
+        this.angleArray[(0 % Int32) + 1] = this.UP
         let
-            local index::Int32 = Int32(1)
-            while index < Int32(90)
+            local index::Int32 = (1 % Int32)
+            while index < (90 % Int32)
             try
-            this.angleArray[index + 1] = newAngle(((index) % Int16))
+            this.angleArray[index + 1] = AllBinary.newAngle(jNarrow(Int16, index))
             finally
                 index += Int32(1)
             end
             end
         end
-        this.RIGHT = newNamedAngle(((Int32(90)) % Int16), commonPhoneStrings.RIGHT)
-        this.angleArray[Int32(90) + 1] = this.RIGHT
+        this.RIGHT = AllBinary.newNamedAngle(jNarrow(Int16, (90 % Int32)), commonPhoneStrings.RIGHT)
+        this.angleArray[(90 % Int32) + 1] = this.RIGHT
         let
-            index = Int32(91)
-            while index < Int32(180)
+            index = (91 % Int32)
+            while index < (180 % Int32)
             try
-            this.angleArray[index + 1] = newAngle(((index) % Int16))
+            this.angleArray[index + 1] = AllBinary.newAngle(jNarrow(Int16, index))
             finally
                 index += Int32(1)
             end
             end
         end
-        this.DOWN = newNamedAngle(((Int32(180)) % Int16), commonPhoneStrings.DOWN)
-        this.angleArray[Int32(180) + 1] = this.DOWN
+        this.DOWN = AllBinary.newNamedAngle(jNarrow(Int16, (180 % Int32)), commonPhoneStrings.DOWN)
+        this.angleArray[(180 % Int32) + 1] = this.DOWN
         let
-            index = Int32(181)
-            while index < Int32(270)
+            index = (181 % Int32)
+            while index < (270 % Int32)
             try
-            this.angleArray[index + 1] = newAngle(((index) % Int16))
+            this.angleArray[index + 1] = AllBinary.newAngle(jNarrow(Int16, index))
             finally
                 index += Int32(1)
             end
             end
         end
-        this.LEFT = newNamedAngle(((Int32(270)) % Int16), commonPhoneStrings.LEFT)
-        this.angleArray[Int32(270) + 1] = this.LEFT
+        this.LEFT = AllBinary.newNamedAngle(jNarrow(Int16, (270 % Int32)), commonPhoneStrings.LEFT)
+        this.angleArray[(270 % Int32) + 1] = this.LEFT
         let
-            index = Int32(271)
-            while index < ((total) % Int32)
+            index = (271 % Int32)
+            while index < jNarrow(Int32, total)
             try
-            this.angleArray[index + 1] = newAngle(((index) % Int16))
+            this.angleArray[index + 1] = AllBinary.newAngle(jNarrow(Int16, index))
             finally
                 index += Int32(1)
             end
@@ -132,6 +130,7 @@ function initAngleFactory(this::AngleFactory)
 end
 
 function newAngleFactory()
+    initializeJavaClass(AngleFactory)
     this = AngleFactory()
     initAngleFactory(this)
     this
@@ -139,19 +138,19 @@ end
 
 
 function getAt(this::AngleFactory, index)
-        local adjustedIndex::Int32 = ((AllBinary.adjustAngleToFrameAngle(this.frameUtil, index)) % Int32)
+        local adjustedIndex::Int32 = jNarrow(Int32, AllBinary.adjustAngleToFrameAngle(this.frameUtil, index))
         return this.angleArray[adjustedIndex + 1]
 end
 
 
 function getClosestDirection(this::AngleFactory, angle)
-        if (angle >= Int32(315) && angle < Int32(360)) || (angle >= Int32(0) && angle < Int32(45))
+        if (angle >= (315 % Int32) && angle < (360 % Int32)) || (angle >= (0 % Int32) && angle < (45 % Int32))
             return this.UP
-        elseif angle >= Int32(45) && angle < Int32(135)
+        elseif angle >= (45 % Int32) && angle < (135 % Int32)
             return this.RIGHT
-        elseif angle >= Int32(135) && angle < Int32(225)
+        elseif angle >= (135 % Int32) && angle < (225 % Int32)
             return this.DOWN
-        elseif angle >= Int32(225) && angle < Int32(315)
+        elseif angle >= (225 % Int32) && angle < (315 % Int32)
             return this.LEFT
         end
         throw(jNewException("RuntimeException", ""))
@@ -164,13 +163,13 @@ end
 
 
 function main(::Type{AngleFactory}, args)
-        local stringMaker = newStringMaker()
+        local stringMaker = AllBinary.newStringMaker()
         local angleFactory = AllBinary.getInstance(AngleFactory)
         let
-            local index::Int32 = Int32(0)
-            while index < Int32(360)
+            local index::Int32 = (0 % Int32)
+            while index < (360 % Int32)
             try
-            AllBinary.append(AllBinary.appendshort(AllBinary.append(AllBinary.appendint(stringMaker, index), AllBinary.getInstance(CommonSeps).FORWARD_SLASH), ((AllBinary.getValue(AllBinary.getClosestDirection(angleFactory, index))) % Int16)), AllBinary.getInstance(CommonSeps).NEW_LINE)
+            AllBinary.append(AllBinary.appendshort(AllBinary.append(AllBinary.appendint(stringMaker, index), AllBinary.getInstance(CommonSeps).FORWARD_SLASH), jNarrow(Int16, AllBinary.getValue(AllBinary.getClosestDirection(angleFactory, index)))), AllBinary.getInstance(CommonSeps).NEW_LINE)
             finally
                 index += Int32(1)
             end

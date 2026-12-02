@@ -14,6 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.game.input.event.DownGameKeyEventHandler
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.game.input.event.UpGameKeyEventHandler
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.math.RectangleCollisionUtil
+# java-import org.allbinary.util.BasicArrayList
 
 mutable struct TouchButtonRecognizer <: JObject
     logUtil::Any
@@ -23,25 +31,18 @@ mutable struct TouchButtonRecognizer <: JObject
     lastPressedTouchButtonInput::Any
     currentlyPressedTouchButtonSingleton::Any
     releaseHelper::Any
-    TouchButtonRecognizer() = new()
+    TouchButtonRecognizer() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsTouchButtonRecognizer(this::TouchButtonRecognizer)
-    this.logUtil = nothing
-    this.rectangleCollisionUtil = nothing
-    this.upGameKeyEventHandler = nothing
-    this.downGameKeyEventHandler = nothing
-    this.lastPressedTouchButtonInput = nothing
-    this.currentlyPressedTouchButtonSingleton = nothing
-    this.releaseHelper = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.rectangleCollisionUtil = AllBinary.getInstance(RectangleCollisionUtil)
     this.upGameKeyEventHandler = AllBinary.getInstance(UpGameKeyEventHandler)
     this.downGameKeyEventHandler = AllBinary.getInstance(DownGameKeyEventHandler)
     this.lastPressedTouchButtonInput = AllBinary.getInstance(BasicTouchInputFactory).NONE
     this.currentlyPressedTouchButtonSingleton = AllBinary.getInstance(CurrentlyPressedTouchButtonSingleton)
-    this.releaseHelper = nothing
+    
     nothing
 end
 
@@ -49,21 +50,22 @@ end
 function initTouchButtonRecognizer(this::TouchButtonRecognizer)
         initFieldsTouchButtonRecognizer(this)
         if AllBinary.isMultiTouch(AllBinary.getInstance(TouchScreenFactory))
-            this.releaseHelper = newMultitouchReleaseHelper(this)
+            this.releaseHelper = AllBinary.newMultitouchReleaseHelper(this)
         else
-            this.releaseHelper = newReleaseHelper(this)
+            this.releaseHelper = AllBinary.newReleaseHelper(this)
         end
         nothing
 end
 
 function newTouchButtonRecognizer()
+    initializeJavaClass(TouchButtonRecognizer)
     this = TouchButtonRecognizer()
     initTouchButtonRecognizer(this)
     this
 end
 
 
-function processRelease(this::TouchButtonRecognizer, touchButtonInput, deviceId)
+function processRelease(this::TouchButtonRecognizer, touchButtonInput::jOverloadType(:TouchButtonInput), deviceId)
         AllBinary.release(this.releaseHelper, touchButtonInput, deviceId)
         local gameKeyEvent = AllBinary.getGameKeyEvent(touchButtonInput)
         AllBinary.fireEvent(this.upGameKeyEventHandler, gameKeyEvent)
@@ -74,6 +76,9 @@ end
 
 
 function releaseTouchButtonInput(this::TouchButtonRecognizer, x, y, deviceId)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         local touchButtonInput = this.lastPressedTouchButtonInput
         if AllBinary.contains(this.currentlyPressedTouchButtonSingleton, touchButtonInput)
             this.lastPressedTouchButtonInput = AllBinary.getInstance(BasicTouchInputFactory).NONE
@@ -85,8 +90,8 @@ function releaseTouchButtonInput(this::TouchButtonRecognizer, x, y, deviceId)
             local point = nothing
             local touchButton = nothing
             let
-                local index::Int32 = AllBinary.size(list) - Int32(1)
-                while index >= Int32(0)
+                local index::Int32 = AllBinary.size(list) - (1 % Int32)
+                while index >= (0 % Int32)
                 try
                 touchButton = (list.objectArray[index + 1])
                 rectangle = AllBinary.getRectangle(touchButton)
@@ -103,10 +108,17 @@ function releaseTouchButtonInput(this::TouchButtonRecognizer, x, y, deviceId)
             end
         end
         return false
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function pressTouchButtonInput(this::TouchButtonRecognizer, x, y, deviceId)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         local list = AllBinary.getList(AllBinary.getInstance(TouchButtonFactory))
         local rectangle = nothing
         local point = nothing
@@ -114,8 +126,8 @@ function pressTouchButtonInput(this::TouchButtonRecognizer, x, y, deviceId)
         local touchButtonInput = nothing
         local gameKeyEvent = nothing
         let
-            local index::Int32 = AllBinary.size(list) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = AllBinary.size(list) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             touchButton = (list.objectArray[index + 1])
             rectangle = AllBinary.getRectangle(touchButton)
@@ -138,5 +150,9 @@ function pressTouchButtonInput(this::TouchButtonRecognizer, x, y, deviceId)
             end
         end
         return false
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

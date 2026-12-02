@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game
+# java-interfaces NullIntermissionEnableListener IntermissionEnableListenerInterface
 
 mutable struct NullIntermissionEnableListener <: JObject
     NullIntermissionEnableListener() = new()
@@ -24,7 +25,7 @@ const NullIntermissionEnableListener_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{NullIntermissionEnableListener})
     if !NullIntermissionEnableListener_SINGLETONSet[]
         NullIntermissionEnableListener_SINGLETONSet[] = true
-        NullIntermissionEnableListener_SINGLETONValue[] = newNullIntermissionEnableListener()
+        NullIntermissionEnableListener_SINGLETONValue[] = AllBinary.newNullIntermissionEnableListener()
     end
     NullIntermissionEnableListener_SINGLETONValue[]
 end
@@ -50,6 +51,7 @@ function initNullIntermissionEnableListener(this::NullIntermissionEnableListener
 end
 
 function newNullIntermissionEnableListener()
+    initializeJavaClass(NullIntermissionEnableListener)
     this = NullIntermissionEnableListener()
     initNullIntermissionEnableListener(this)
     this

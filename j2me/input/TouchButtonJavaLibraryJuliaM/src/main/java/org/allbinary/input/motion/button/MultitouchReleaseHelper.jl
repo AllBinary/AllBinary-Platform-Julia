@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.game.input.event.GameKeyEvent
 
 # extends ReleaseHelper: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MultitouchReleaseHelper <: JObject
@@ -26,25 +27,26 @@ function initFieldsMultitouchReleaseHelper(this::MultitouchReleaseHelper)
 end
 
 
-function initMultitouchReleaseHelper(this::MultitouchReleaseHelper, touchButtonRecognizer)
-        initReleaseHelper(this, touchButtonRecognizer)
+function initMultitouchReleaseHelper(this::MultitouchReleaseHelper, touchButtonRecognizer::jOverloadType(:TouchButtonRecognizer))
+        jInitBase(:ReleaseHelper, this, touchButtonRecognizer)
         nothing
 end
 
-function newMultitouchReleaseHelper(touchButtonRecognizer)
+function newMultitouchReleaseHelper(touchButtonRecognizer::jOverloadType(:TouchButtonRecognizer))
+    initializeJavaClass(MultitouchReleaseHelper)
     this = MultitouchReleaseHelper()
     initMultitouchReleaseHelper(this, touchButtonRecognizer)
     this
 end
 
 
-function release(this::MultitouchReleaseHelper, touchButtonInput, deviceId)
+function release(this::MultitouchReleaseHelper, touchButtonInput::jOverloadType(:TouchButtonInput), deviceId)
         local cancelTouchButtonInput = AllBinary.getCancel(AllBinary.getInstance(CancelTouchButtonInputFactory), touchButtonInput)
         local nextTouchButtonInput = nothing
         local gameKeyEvent = nothing
         let
-            local index::Int32 = AllBinary.size(this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = AllBinary.size(this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             nextTouchButtonInput = AllBinary.get(this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton, index)
             if cancelTouchButtonInput === nextTouchButtonInput

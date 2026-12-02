@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt.jcehelper
+# java-import org.allbinary.init.crypt.jcehelper.CryptInterface
+# java-interfaces NoCrypt CryptInterface
 
 mutable struct NoCrypt <: JObject
     NoCrypt() = new()

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.input.mapping.InputToGameKeyMapping
 
 # extends J2MEGameInputMapping: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NormalJ2MEGameInputMapping <: JObject
@@ -26,7 +27,7 @@ function initFieldsNormalJ2MEGameInputMapping(this::NormalJ2MEGameInputMapping)
 end
 
 function initNormalJ2MEGameInputMapping(this::NormalJ2MEGameInputMapping)
-    initJ2MEGameInputMapping(this)
+    jInitBase(:J2MEGameInputMapping, this)
     initFieldsNormalJ2MEGameInputMapping(this)
 end
 
@@ -38,6 +39,6 @@ end
 
 
 function getDefault(this::NormalJ2MEGameInputMapping)
-        return AllBinary.getInputMapping(newNormalJ2MEDefaultGameInputMapping())
+        return AllBinary.getInputMapping(AllBinary.newNormalJ2MEDefaultGameInputMapping())
 end
 

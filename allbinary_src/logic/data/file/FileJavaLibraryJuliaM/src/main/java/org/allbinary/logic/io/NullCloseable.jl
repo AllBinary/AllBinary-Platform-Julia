@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import java.io.Closeable
+# java-import java.io.IOException
+# java-interfaces NullCloseable Closeable
 
 mutable struct NullCloseable <: JObject
     NullCloseable() = new()
@@ -24,7 +27,7 @@ const NullCloseable_NULL_CLOSEABLESet = Ref(false)
 function staticGet_NULL_CLOSEABLE(::Type{NullCloseable})
     if !NullCloseable_NULL_CLOSEABLESet[]
         NullCloseable_NULL_CLOSEABLESet[] = true
-        NullCloseable_NULL_CLOSEABLEValue[] = newNullCloseable()
+        NullCloseable_NULL_CLOSEABLEValue[] = AllBinary.newNullCloseable()
     end
     NullCloseable_NULL_CLOSEABLEValue[]
 end

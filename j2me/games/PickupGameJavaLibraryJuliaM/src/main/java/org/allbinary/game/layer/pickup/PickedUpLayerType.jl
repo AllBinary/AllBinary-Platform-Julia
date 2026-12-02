@@ -17,12 +17,11 @@
 
 mutable struct PickedUpLayerType <: JObject
     name::Any
-    PickedUpLayerType() = new()
+    PickedUpLayerType() = new(nothing)
 end
 
 
 function initFieldsPickedUpLayerType(this::PickedUpLayerType)
-    this.name = nothing
     
     nothing
 end
@@ -35,6 +34,7 @@ function initPickedUpLayerType(this::PickedUpLayerType, name)
 end
 
 function newPickedUpLayerType(name)
+    initializeJavaClass(PickedUpLayerType)
     this = PickedUpLayerType()
     initPickedUpLayerType(this, name)
     this

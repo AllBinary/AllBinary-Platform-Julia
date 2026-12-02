@@ -14,11 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.event
+# java-import org.allbinary.game.input.LocalPlayerInputIdFactory
+# java-import org.allbinary.logic.util.event.EventListenerInterface
 
 # extends UpKeyEventHandlerBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct UpKeyEventHandler <: JObject
     playerInputIdFactory::Any
-    UpKeyEventHandler() = new()
+    UpKeyEventHandler() = new(nothing)
 end
 
 const UpKeyEventHandler_instanceValue = Ref{Any}(nothing)
@@ -26,7 +28,7 @@ const UpKeyEventHandler_instanceSet = Ref(false)
 function staticGet_instance(::Type{UpKeyEventHandler})
     if !UpKeyEventHandler_instanceSet[]
         UpKeyEventHandler_instanceSet[] = true
-        UpKeyEventHandler_instanceValue[] = newUpKeyEventHandler()
+        UpKeyEventHandler_instanceValue[] = AllBinary.newUpKeyEventHandler()
     end
     UpKeyEventHandler_instanceValue[]
 end
@@ -39,7 +41,7 @@ const UpKeyEventHandler_instanceArraySet = Ref(false)
 function staticGet_instanceArray(::Type{UpKeyEventHandler})
     if !UpKeyEventHandler_instanceArraySet[]
         UpKeyEventHandler_instanceArraySet[] = true
-        UpKeyEventHandler_instanceArrayValue[] = Any[newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase()]
+        UpKeyEventHandler_instanceArrayValue[] = Any[AllBinary.newUpKeyEventHandlerBase(), AllBinary.newUpKeyEventHandlerBase(), AllBinary.newUpKeyEventHandlerBase(), AllBinary.newUpKeyEventHandlerBase(), AllBinary.newUpKeyEventHandlerBase(), AllBinary.newUpKeyEventHandlerBase()]
     end
     UpKeyEventHandler_instanceArrayValue[]
 end
@@ -49,7 +51,6 @@ function staticSet_instanceArray(::Type{UpKeyEventHandler}, value)
 end
 
 function initFieldsUpKeyEventHandler(this::UpKeyEventHandler)
-    this.playerInputIdFactory = nothing
     this.playerInputIdFactory = AllBinary.getInstance(LocalPlayerInputIdFactory)
     nothing
 end
@@ -72,13 +73,14 @@ end
 
 
 function initUpKeyEventHandler(this::UpKeyEventHandler)
-        initUpKeyEventHandlerBase(this)
+        jInitBase(:UpKeyEventHandlerBase, this)
         initFieldsUpKeyEventHandler(this)
         nothing
         nothing
 end
 
 function newUpKeyEventHandler()
+    initializeJavaClass(UpKeyEventHandler)
     this = UpKeyEventHandler()
     initUpKeyEventHandler(this)
     this
@@ -86,10 +88,10 @@ end
 
 
 function removeAllListeners(this::UpKeyEventHandler)
-        AllBinary.removeAllListeners(this)
+        jSuperInvoke(AllBinary.removeAllListeners, UpKeyEventHandlerBase, this)
         let
-            local index::Int32 = jArrayLength(staticGet_instanceArray(UpKeyEventHandler)) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(staticGet_instanceArray(UpKeyEventHandler)) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             AllBinary.removeAllListeners(staticGet_instanceArray(UpKeyEventHandler)[index + 1])
             finally
@@ -101,11 +103,11 @@ function removeAllListeners(this::UpKeyEventHandler)
 end
 
 
-function removeListenerSingleThreaded(this::UpKeyEventHandler, eventListenerInterface)
-        AllBinary.removeListenerSingleThreaded(this, eventListenerInterface)
+function removeListenerSingleThreaded(this::UpKeyEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
+        jSuperInvoke(AllBinary.removeListenerSingleThreaded, UpKeyEventHandlerBase, this, eventListenerInterface)
         let
-            local index::Int32 = jArrayLength(staticGet_instanceArray(UpKeyEventHandler)) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(staticGet_instanceArray(UpKeyEventHandler)) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             AllBinary.removeListenerSingleThreaded(staticGet_instanceArray(UpKeyEventHandler)[index + 1], eventListenerInterface)
             finally
@@ -117,11 +119,11 @@ function removeListenerSingleThreaded(this::UpKeyEventHandler, eventListenerInte
 end
 
 
-function removeListener(this::UpKeyEventHandler, eventListenerInterface)
-        AllBinary.removeListener(this, eventListenerInterface)
+function removeListener(this::UpKeyEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
+        jSuperInvoke(AllBinary.removeListener, UpKeyEventHandlerBase, this, eventListenerInterface)
         let
-            local index::Int32 = jArrayLength(staticGet_instanceArray(UpKeyEventHandler)) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(staticGet_instanceArray(UpKeyEventHandler)) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             AllBinary.removeListener(staticGet_instanceArray(UpKeyEventHandler)[index + 1], eventListenerInterface)
             finally

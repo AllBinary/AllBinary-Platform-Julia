@@ -33,6 +33,7 @@ function initCharacterSet(this::CharacterSet)
 end
 
 function newCharacterSet()
+    initializeJavaClass(CharacterSet)
     this = CharacterSet()
     initCharacterSet(this)
     this

@@ -14,36 +14,37 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import org.allbinary.graphics.form.item.ABCustomItem
 
 # extends ItemIndexDx: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HorizontalItemIndexDx <: JObject
     scrollCurrentSelectionForm::Any
-    HorizontalItemIndexDx() = new()
+    HorizontalItemIndexDx() = new(nothing)
 end
 
 
 function initFieldsHorizontalItemIndexDx(this::HorizontalItemIndexDx)
-    this.scrollCurrentSelectionForm = nothing
     
     nothing
 end
 
 
-function initHorizontalItemIndexDx(this::HorizontalItemIndexDx, scrollCurrentSelectionForm)
-        initItemIndexDx(this)
+function initHorizontalItemIndexDx(this::HorizontalItemIndexDx, scrollCurrentSelectionForm::jOverloadType(:ScrollCurrentSelectionForm))
+        jInitBase(:ItemIndexDx, this)
         initFieldsHorizontalItemIndexDx(this)
         this.scrollCurrentSelectionForm = scrollCurrentSelectionForm
         nothing
 end
 
-function newHorizontalItemIndexDx(scrollCurrentSelectionForm)
+function newHorizontalItemIndexDx(scrollCurrentSelectionForm::jOverloadType(:ScrollCurrentSelectionForm))
+    initializeJavaClass(HorizontalItemIndexDx)
     this = HorizontalItemIndexDx()
     initHorizontalItemIndexDx(this, scrollCurrentSelectionForm)
     this
 end
 
 
-function getDx(this::HorizontalItemIndexDx, index, item, dx, dy)
+function getDx(this::HorizontalItemIndexDx, index, item::jOverloadType(:ABCustomItem), dx, dy)
         return AllBinary.getXHorizontalForm(this.scrollCurrentSelectionForm, index, item, dx, dy)
 end
 

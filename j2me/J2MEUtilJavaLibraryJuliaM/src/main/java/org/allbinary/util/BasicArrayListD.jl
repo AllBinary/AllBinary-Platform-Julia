@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.util
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsConstructor
 
 # extends BasicArrayListS: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct BasicArrayListD <: JObject
@@ -27,11 +29,12 @@ end
 
 
 function initBasicArrayListD(this::BasicArrayListD)
-        initBasicArrayListS(this, Int32(7))
+        jInitBase(:BasicArrayListS, this, (7 % Int32))
         nothing
 end
 
 function newBasicArrayListD()
+    initializeJavaClass(BasicArrayListD)
     this = BasicArrayListD()
     initBasicArrayListD(this)
     this

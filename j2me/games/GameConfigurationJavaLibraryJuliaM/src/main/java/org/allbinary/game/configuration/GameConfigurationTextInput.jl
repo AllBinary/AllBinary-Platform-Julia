@@ -14,11 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
+# java-import javax.microedition.lcdui.TextField
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.util.ABHashtable
 
 mutable struct GameConfigurationTextInput <: JObject
     label::Any
     text::Any
-    GameConfigurationTextInput() = new()
+    GameConfigurationTextInput() = new(nothing, nothing)
 end
 
 const GameConfigurationTextInput_hashtableValue = Ref{Any}(nothing)
@@ -39,7 +43,7 @@ const GameConfigurationTextInput_SIMULATOR_IPSet = Ref(false)
 function staticGet_SIMULATOR_IP(::Type{GameConfigurationTextInput})
     if !GameConfigurationTextInput_SIMULATOR_IPSet[]
         GameConfigurationTextInput_SIMULATOR_IPSet[] = true
-        GameConfigurationTextInput_SIMULATOR_IPValue[] = newGameConfigurationTextInput("IP: ", "192.168.1.3")
+        GameConfigurationTextInput_SIMULATOR_IPValue[] = AllBinary.newGameConfigurationTextInput("IP: ", "192.168.1.3")
     end
     GameConfigurationTextInput_SIMULATOR_IPValue[]
 end
@@ -52,7 +56,7 @@ const GameConfigurationTextInput_SIMULATOR_PORTSet = Ref(false)
 function staticGet_SIMULATOR_PORT(::Type{GameConfigurationTextInput})
     if !GameConfigurationTextInput_SIMULATOR_PORTSet[]
         GameConfigurationTextInput_SIMULATOR_PORTSet[] = true
-        GameConfigurationTextInput_SIMULATOR_PORTValue[] = newGameConfigurationTextInput("Port: ", "8010")
+        GameConfigurationTextInput_SIMULATOR_PORTValue[] = AllBinary.newGameConfigurationTextInput("Port: ", "8010")
     end
     GameConfigurationTextInput_SIMULATOR_PORTValue[]
 end
@@ -62,8 +66,6 @@ function staticSet_SIMULATOR_PORT(::Type{GameConfigurationTextInput}, value)
 end
 
 function initFieldsGameConfigurationTextInput(this::GameConfigurationTextInput)
-    this.label = nothing
-    this.text = nothing
     this.label = AllBinary.getInstance(StringUtil).EMPTY_STRING
     this.text = AllBinary.getInstance(StringUtil).EMPTY_STRING
     nothing
@@ -79,13 +81,14 @@ function initGameConfigurationTextInput(this::GameConfigurationTextInput, label,
 end
 
 function newGameConfigurationTextInput(label, text)
+    initializeJavaClass(GameConfigurationTextInput)
     this = GameConfigurationTextInput()
     initGameConfigurationTextInput(this, label, text)
     this
 end
 
 
-function update(::Type{GameConfigurationTextInput}, textField)
+function update(::Type{GameConfigurationTextInput}, textField::jOverloadType(:TextField))
         local anyType = (AllBinary.getLabel(textField))
         local gameConfigurationTextInput = (AllBinary.get(staticGet_hashtable(GameConfigurationTextInput), anyType))
         AllBinary.setText(gameConfigurationTextInput, AllBinary.getString(textField))

@@ -14,10 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import java.io.ByteArrayOutputStream
+# java-import java.io.Closeable
+# java-import java.io.InputStream
+# java-import java.io.OutputStream
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct StreamUtil <: JObject
     logUtil::Any
-    StreamUtil() = new()
+    StreamUtil() = new(nothing)
 end
 
 const StreamUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +31,7 @@ const StreamUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{StreamUtil})
     if !StreamUtil_instanceSet[]
         StreamUtil_instanceSet[] = true
-        StreamUtil_instanceValue[] = newStreamUtil()
+        StreamUtil_instanceValue[] = AllBinary.newStreamUtil()
     end
     StreamUtil_instanceValue[]
 end
@@ -35,7 +41,6 @@ function staticSet_instance(::Type{StreamUtil}, value)
 end
 
 function initFieldsStreamUtil(this::StreamUtil)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
@@ -53,28 +58,29 @@ function initStreamUtil(this::StreamUtil)
 end
 
 function newStreamUtil()
+    initializeJavaClass(StreamUtil)
     this = StreamUtil()
     initStreamUtil(this)
     this
 end
 
 
-function get(this::StreamUtil, inputStream, outputStream, buffer)
-        local len::Int32 = Int32(0)
+function get(this::StreamUtil, inputStream::jOverloadType(:InputStream), outputStream::jOverloadType(:OutputStream), buffer)
+        local len::Int32 = (0 % Int32)
         while true
-            len = AllBinary.read(inputStream, buffer, Int32(0), jArrayLength(buffer))
-            if len != -Int32(1)
+            len = AllBinary.read(inputStream, buffer, (0 % Int32), jArrayLength(buffer))
+            if len != -(1 % Int32)
                 nothing
             else
                 break
             end
-            AllBinary.write(outputStream, buffer, Int32(0), len)
+            AllBinary.write(outputStream, buffer, (0 % Int32), len)
         end
         return outputStream
 end
 
 
-function getByteArray(this::StreamUtil, inputStream, outputStream2, byteArray)
+function getByteArray(this::StreamUtil, inputStream::jOverloadType(:InputStream), outputStream2::jOverloadType(:ByteArrayOutputStream), byteArray)
         local outputStream = outputStream2
         try
             AllBinary.get(this, inputStream, outputStream, byteArray)
@@ -87,7 +93,7 @@ function getByteArray(this::StreamUtil, inputStream, outputStream2, byteArray)
 end
 
 
-function close(this::StreamUtil, closeable)
+function close(this::StreamUtil, closeable::jOverloadType(:Closeable))
         try
             if closeable !== nothing
                 AllBinary.close(closeable)

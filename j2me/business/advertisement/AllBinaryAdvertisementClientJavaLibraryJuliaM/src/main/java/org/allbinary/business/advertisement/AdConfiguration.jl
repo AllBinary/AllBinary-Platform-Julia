@@ -14,19 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
+# java-import org.allbinary.direction.Direction
+# java-import org.allbinary.game.state.GameState
 
 mutable struct AdConfiguration <: JObject
     INNERACTIVE::Any
     LEADBOLT::Any
     ADMOB::Any
-    AdConfiguration() = new()
+    AdConfiguration() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsAdConfiguration(this::AdConfiguration)
-    this.INNERACTIVE = nothing
-    this.LEADBOLT = nothing
-    this.ADMOB = nothing
     
     
     
@@ -36,13 +35,14 @@ end
 
 function initAdConfiguration(this::AdConfiguration, advertIdArray)
         initFieldsAdConfiguration(this)
-        this.INNERACTIVE = (advertIdArray[Int32(0) + 1])
-        this.ADMOB = (advertIdArray[Int32(1) + 1])
-        this.LEADBOLT = (advertIdArray[Int32(2) + 1])
+        this.INNERACTIVE = (advertIdArray[(0 % Int32) + 1])
+        this.ADMOB = (advertIdArray[(1 % Int32) + 1])
+        this.LEADBOLT = (advertIdArray[(2 % Int32) + 1])
         nothing
 end
 
 function newAdConfiguration(advertIdArray)
+    initializeJavaClass(AdConfiguration)
     this = AdConfiguration()
     initAdConfiguration(this, advertIdArray)
     this
@@ -50,11 +50,11 @@ end
 
 
 function getValidAdSpots(this::AdConfiguration)
-        return jNewArray(Any, Int32(0), nothing)
+        return jNewArray(Any, (0 % Int32), nothing)
 end
 
 
-function process(this::AdConfiguration, gameState)
+function process(this::AdConfiguration, gameState::jOverloadType(:GameState))
         nothing
         nothing
 end

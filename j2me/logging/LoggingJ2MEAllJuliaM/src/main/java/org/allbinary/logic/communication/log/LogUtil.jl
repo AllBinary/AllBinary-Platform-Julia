@@ -14,12 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.string.CommonStrings
 
 #ActualPlatform
 mutable struct LogUtil <: JObject
     logFormatUtil::Any
     LOG_SUCCESS::Any
-    LogUtil() = new()
+    LogUtil() = new(nothing, nothing)
 end
 
 const LogUtil_instanceValue = Ref{Any}(nothing)
@@ -27,7 +31,7 @@ const LogUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{LogUtil})
     if !LogUtil_instanceSet[]
         LogUtil_instanceSet[] = true
-        LogUtil_instanceValue[] = newLogUtil()
+        LogUtil_instanceValue[] = AllBinary.newLogUtil()
     end
     LogUtil_instanceValue[]
 end
@@ -37,8 +41,6 @@ function staticSet_instance(::Type{LogUtil}, value)
 end
 
 function initFieldsLogUtil(this::LogUtil)
-    this.logFormatUtil = nothing
-    this.LOG_SUCCESS = nothing
     this.logFormatUtil = AllBinary.getInstance(LogFormatUtil)
     this.LOG_SUCCESS = "org.allbinary: "
     nothing
@@ -57,13 +59,14 @@ function initLogUtil(this::LogUtil)
 end
 
 function newLogUtil()
+    initializeJavaClass(LogUtil)
     this = LogUtil()
     initLogUtil(this)
     this
 end
 
 
-function putL(this::LogUtil, log)
+function putL(this::LogUtil, log::jOverloadType(:Log))
         local specialMessage = AllBinary.getSpecialMessage(log)
         local anyType = AllBinary.getObject(log)
         local functionName = AllBinary.getFunctionName(log)
@@ -75,8 +78,8 @@ end
 
 function putF(this::LogUtil, specialMessage, anyType, functionName)
         local className = AllBinary.getInstance(CommonStrings).EMPTY
-        if jClassName(anyType) != nothing
-            className = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), jClassName(anyType)), AllBinary.getInstance(CommonSeps).COLON), AllBinary.toHexString(Integer, AllBinary.hashCode(AllBinary.getInstance(TsUtil), anyType))))
+        if getName(getClass(anyType)) != nothing
+            className = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), getName(getClass(anyType))), AllBinary.getInstance(CommonSeps).COLON), AllBinary.toHexString(Integer, AllBinary.hashCode(AllBinary.getInstance(TsUtil), anyType))))
         end
         local message = AllBinary.getS(this.logFormatUtil, className, functionName, specialMessage)
         Base.println(jstr(this.LOG_SUCCESS))
@@ -95,10 +98,10 @@ end
 
 function put(this::LogUtil, specialMessage, anyType, functionName, exception)
         local className = AllBinary.getInstance(CommonStrings).EMPTY
-        if jClassName(anyType) != nothing
+        if getName(getClass(anyType)) != nothing
             local hashCodeValue::Int32 = AllBinary.hashCode(AllBinary.getInstance(TsUtil), anyType)
             local hexString = AllBinary.toHexString(Integer, hashCodeValue)
-            className = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), jClassName(anyType)), AllBinary.getInstance(CommonSeps).COLON), hexString))
+            className = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), getName(getClass(anyType))), AllBinary.getInstance(CommonSeps).COLON), hexString))
         end
         local message = AllBinary.get(this.logFormatUtil, className, functionName, specialMessage, exception)
         Base.println(jstr(this.LOG_SUCCESS))

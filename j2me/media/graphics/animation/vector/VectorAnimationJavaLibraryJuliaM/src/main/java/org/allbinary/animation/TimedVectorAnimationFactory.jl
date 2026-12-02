@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.graphics.color.BasicColor
+# java-interfaces TimedVectorAnimationFactory VectorAnimationFactoryInterface
 
 mutable struct TimedVectorAnimationFactory <: JObject
     TimedVectorAnimationFactory() = new()
@@ -35,7 +37,7 @@ function newTimedVectorAnimationFactory()
 end
 
 
-function getInstance(this::TimedVectorAnimationFactory, points, basicColor)
-        return newTimedVectorAnimation(points, basicColor, AllBinary.getInstance(AnimationBehavior))
+function getInstance(this::TimedVectorAnimationFactory, points, basicColor::jOverloadType(:BasicColor))
+        return AllBinary.newTimedVectorAnimation(points, basicColor, AllBinary.getInstance(AnimationBehavior))
 end
 

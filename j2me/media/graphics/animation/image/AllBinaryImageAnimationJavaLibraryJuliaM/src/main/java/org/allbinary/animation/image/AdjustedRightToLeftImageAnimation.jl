@@ -14,32 +14,34 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.AnimationBehavior
 
 # extends RightToLeftImageAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AdjustedRightToLeftImageAnimation <: JObject
     dx::Int32
     dy::Int32
-    AdjustedRightToLeftImageAnimation() = new()
+    AdjustedRightToLeftImageAnimation() = new(Int32(0), Int32(0))
 end
 
 
 function initFieldsAdjustedRightToLeftImageAnimation(this::AdjustedRightToLeftImageAnimation)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
+    
+    
     nothing
 end
 
 
-function initAdjustedRightToLeftImageAnimation(this::AdjustedRightToLeftImageAnimation, image, dx, dy, animationBehavior)
-        initRightToLeftImageAnimation(this, image, animationBehavior)
+function initAdjustedRightToLeftImageAnimation(this::AdjustedRightToLeftImageAnimation, image::jOverloadType(:Image), dx, dy, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:RightToLeftImageAnimation, this, image, animationBehavior)
         initFieldsAdjustedRightToLeftImageAnimation(this)
         AllBinary.init(this, dx, dy)
         nothing
 end
 
-function newAdjustedRightToLeftImageAnimation(image, dx, dy, animationBehavior)
+function newAdjustedRightToLeftImageAnimation(image::jOverloadType(:Image), dx, dy, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(AdjustedRightToLeftImageAnimation)
     this = AdjustedRightToLeftImageAnimation()
     initAdjustedRightToLeftImageAnimation(this, image, dx, dy, animationBehavior)
     this
@@ -53,8 +55,8 @@ function init(this::AdjustedRightToLeftImageAnimation, dx, dy)
 end
 
 
-function paintXY(this::AdjustedRightToLeftImageAnimation, graphics, x, y)
-        AllBinary.paintXY(this, graphics, x + this.dx, y + this.dy)
+function paintXY(this::AdjustedRightToLeftImageAnimation, graphics::jOverloadType(:Graphics), x, y)
+        jSuperInvoke(AllBinary.paintXY, RightToLeftImageAnimation, this, graphics, x + this.dx, y + this.dy)
         nothing
 end
 

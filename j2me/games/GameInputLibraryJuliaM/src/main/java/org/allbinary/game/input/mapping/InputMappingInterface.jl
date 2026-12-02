@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.mapping
+# java-import org.allbinary.game.input.GameKey
+# java-import org.allbinary.game.input.Input
 
 # Java interface InputMappingInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type InputMappingInterface <: JObject end

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.event
+# java-interfaces BasicEventListenerInterface EventListenerInterface
 
 # Java interface BasicEventListenerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type BasicEventListenerInterface <: JObject end

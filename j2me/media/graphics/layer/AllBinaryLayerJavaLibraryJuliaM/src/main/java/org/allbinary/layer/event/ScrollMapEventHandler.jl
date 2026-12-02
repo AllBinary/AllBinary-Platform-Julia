@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ScrollMapEventHandler <: JObject
@@ -25,7 +28,7 @@ const ScrollMapEventHandler_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{ScrollMapEventHandler})
     if !ScrollMapEventHandler_SINGLETONSet[]
         ScrollMapEventHandler_SINGLETONSet[] = true
-        ScrollMapEventHandler_SINGLETONValue[] = newScrollMapEventHandler()
+        ScrollMapEventHandler_SINGLETONValue[] = AllBinary.newScrollMapEventHandler()
     end
     ScrollMapEventHandler_SINGLETONValue[]
 end
@@ -40,13 +43,14 @@ end
 
 
 function initScrollMapEventHandler(this::ScrollMapEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsScrollMapEventHandler(this)
         nothing
         nothing
 end
 
 function newScrollMapEventHandler()
+    initializeJavaClass(ScrollMapEventHandler)
     this = ScrollMapEventHandler()
     initScrollMapEventHandler(this)
     this
@@ -58,7 +62,7 @@ function getInstance(::Type{ScrollMapEventHandler})
 end
 
 
-function process(this::ScrollMapEventHandler, eventObject, eventListenerInterface)
+function process(this::ScrollMapEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local scrollMapEventListenerInterface = ((eventListenerInterface))
         AllBinary.onMoveEvent(scrollMapEventListenerInterface, (eventObject))
         nothing

@@ -14,6 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import javax.microedition.media.Control
+# java-import javax.microedition.media.Controllable
+# java-import javax.microedition.media.Player
+# java-import javax.microedition.media.PlayerListener
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.time.GameTickTimeDelayHelper
+# java-import org.allbinary.time.GameTickTimeDelayHelperFactory
+# java-import org.allbinary.time.TimeDelayHelper
+# java-interfaces PlayerComposite Controllable Player
 
 #BasicPlayer
 mutable struct PlayerComposite <: JObject
@@ -22,46 +32,49 @@ mutable struct PlayerComposite <: JObject
     player::Any
     timeElapsedHelper::Any
     gameTickTimeDelayHelper::Any
-    PlayerComposite() = new()
+    PlayerComposite() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsPlayerComposite(this::PlayerComposite)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.player = nothing
-    this.timeElapsedHelper = nothing
-    this.gameTickTimeDelayHelper = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     
-    this.timeElapsedHelper = newTimeDelayHelper(Int32(0))
+    this.timeElapsedHelper = AllBinary.newTimeDelayHelper((0 % Int32))
     this.gameTickTimeDelayHelper = AllBinary.getInstance(GameTickTimeDelayHelperFactory)
     nothing
 end
 
 
-function initPlayerComposite(this::PlayerComposite, player, repeatTime)
+function initPlayerComposite(this::PlayerComposite, player::jOverloadType(:Player), repeatTime)
         initFieldsPlayerComposite(this)
         this.player = player
         this.timeElapsedHelper.delay = repeatTime
         nothing
 end
 
-function newPlayerComposite(player, repeatTime)
+function newPlayerComposite(player::jOverloadType(:Player), repeatTime)
+    initializeJavaClass(PlayerComposite)
     this = PlayerComposite()
     initPlayerComposite(this, player, repeatTime)
     this
 end
 
 
-function addPlayerListener(this::PlayerComposite, playerListener)
+function addPlayerListener(this::PlayerComposite, playerListener::jOverloadType(:PlayerListener))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         AllBinary.addPlayerListener(this.player, playerListener)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function removePlayerListener(this::PlayerComposite, playerListener)
+function removePlayerListener(this::PlayerComposite, playerListener::jOverloadType(:PlayerListener))
         AllBinary.removePlayerListener(this.player, playerListener)
         nothing
 end
@@ -130,7 +143,7 @@ function setMediaTime(this::PlayerComposite, now)
             return AllBinary.setMediaTime(this.player, now)
         catch e
             AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, "setMediaTime", e)
-            return ((-Int32(1)) % Int64)
+            return jNarrow(Int64, -(1 % Int32))
         end
 end
 

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.system
+# java-import org.allbinary.logic.string.StringMaker
 
 #ActualPlatform
 mutable struct Memory <: JObject
@@ -37,7 +38,7 @@ end
 
 
 function getInfo(::Type{Memory})
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "Memory: Free: ")
         AllBinary.appendlong(stringBuffer, AllBinary.freeMemory(AllBinary.getRuntime(Runtime)))
         AllBinary.append(stringBuffer, " Max: ")

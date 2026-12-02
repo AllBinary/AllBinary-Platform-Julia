@@ -14,22 +14,30 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.motion.action
+# java-import org.allbinary.game.input.CompleteMotionGestureInputEvent
+# java-import org.allbinary.game.input.CompleteMotionGestureInputEventListener
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.game.input.event.PressGameKeyEventHandler
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.string.CommonStrings
 
 # extends CompleteMotionGestureInputEventListener: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SingleKeyPressGameKeyFromMotionGestureEventListener <: JObject
     logUtil::Any
-    SingleKeyPressGameKeyFromMotionGestureEventListener() = new()
+    SingleKeyPressGameKeyFromMotionGestureEventListener() = new(nothing)
 end
 
 
 function initFieldsSingleKeyPressGameKeyFromMotionGestureEventListener(this::SingleKeyPressGameKeyFromMotionGestureEventListener)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
 
 function initSingleKeyPressGameKeyFromMotionGestureEventListener(this::SingleKeyPressGameKeyFromMotionGestureEventListener)
-    initCompleteMotionGestureInputEventListener(this)
+    jInitBase(:CompleteMotionGestureInputEventListener, this)
     initFieldsSingleKeyPressGameKeyFromMotionGestureEventListener(this)
 end
 
@@ -40,13 +48,13 @@ function newSingleKeyPressGameKeyFromMotionGestureEventListener()
 end
 
 
-function onEvent(this::SingleKeyPressGameKeyFromMotionGestureEventListener, eventObject)
+function onEvent(this::SingleKeyPressGameKeyFromMotionGestureEventListener, eventObject::jOverloadType(:AllBinaryEventObject))
         AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
         nothing
 end
 
 
-function onCompleteMotionGestureInputEvent(this::SingleKeyPressGameKeyFromMotionGestureEventListener, completeMotionGestureInputEvent)
+function onCompleteMotionGestureInputEvent(this::SingleKeyPressGameKeyFromMotionGestureEventListener, completeMotionGestureInputEvent::jOverloadType(:CompleteMotionGestureInputEvent))
         try
             local gameKeyCompleteMotionGestureInputEvent = (completeMotionGestureInputEvent)
             local gameKeyEvent = AllBinary.getGameKeyEvent(gameKeyCompleteMotionGestureInputEvent)

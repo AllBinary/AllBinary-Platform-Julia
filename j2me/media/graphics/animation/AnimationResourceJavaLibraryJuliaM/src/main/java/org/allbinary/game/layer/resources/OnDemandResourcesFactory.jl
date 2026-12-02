@@ -36,7 +36,7 @@ end
 
 
 function size(this::OnDemandResourcesFactory)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 

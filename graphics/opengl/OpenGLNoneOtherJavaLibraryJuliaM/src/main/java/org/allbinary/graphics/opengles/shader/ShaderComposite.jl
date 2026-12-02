@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
+# java-import javax.microedition.khronos.opengles.GL10
+# java-import org.allbinary.graphics.opengles.NullOpenGLProcessorFactory
+# java-import org.allbinary.graphics.opengles.OpenGLProcessor
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct ShaderComposite <: JObject
     disableProgramShaderOpenGLProcessor::Any
@@ -39,34 +43,11 @@ mutable struct ShaderComposite <: JObject
     uniformCameraPositionOpenGLProcessor::Any
     uniformTextureUnitOpenGLProcessor::Any
     programHandle::Int32
-    ShaderComposite() = new()
+    ShaderComposite() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, Int32(0))
 end
 
 
 function initFieldsShaderComposite(this::ShaderComposite)
-    this.disableProgramShaderOpenGLProcessor = nothing
-    this.requiresOpenGLVersion = nothing
-    this.shaderArray = nothing
-    this.shaderInitializer = nothing
-    this.compositeShaderUpdater = nothing
-    this.modelViewProjection = nothing
-    this.colorOpenGLProcessor = nothing
-    this.vertexOpenGLProcessor = nothing
-    this.useProgramShaderOpenGLProcessor = nothing
-    this.shaderMatrixOpenGLProcessor = nothing
-    this.colorEnableVertexAttribArrayOpenGLProcessor = nothing
-    this.normalEnableVertexAttribArrayOpenGLProcessor = nothing
-    this.vertexEnableVertexAttribArrayOpenGLProcessor = nothing
-    this.textureEnableVertexAttribArrayOpenGLProcessor = nothing
-    this.colorDisableVertexAttribArrayOpenGLProcessor = nothing
-    this.normalDisableVertexAttribArrayOpenGLProcessor = nothing
-    this.vertexDisableVertexAttribArrayOpenGLProcessor = nothing
-    this.textureDisableVertexAttribArrayOpenGLProcessor = nothing
-    this.uniformLightPositionOpenGLProcessor = nothing
-    this.uniformLightColorOpenGLProcessor = nothing
-    this.uniformCameraPositionOpenGLProcessor = nothing
-    this.uniformTextureUnitOpenGLProcessor = nothing
-    this.programHandle = Int32(0)
     
     
     
@@ -89,12 +70,12 @@ function initFieldsShaderComposite(this::ShaderComposite)
     this.uniformLightColorOpenGLProcessor = AllBinary.getInstance(NullOpenGLTextureProcessor)
     this.uniformCameraPositionOpenGLProcessor = AllBinary.getInstance(NullOpenGLTextureProcessor)
     this.uniformTextureUnitOpenGLProcessor = AllBinary.getInstance(NullOpenGLTextureProcessor)
-    this.programHandle = Int32(0)
+    
     nothing
 end
 
 
-function initShaderComposite(this::ShaderComposite, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
+function initShaderComposite(this::ShaderComposite, requiresOpenGLVersion, shaderArray, compositeShaderUpdater::jOverloadType(:CompositeShaderUpdater), shaderInitializer::jOverloadType(:ShaderInitializer), modelViewProjection::jOverloadType(:ModelViewProjection), colorOpenGLProcessor::jOverloadType(:OpenGLProcessor), vertexOpenGLProcessor::jOverloadType(:OpenGLProcessor), disableProgramShaderOpenGLProcessor::jOverloadType(:OpenGLProcessor))
         initFieldsShaderComposite(this)
         this.requiresOpenGLVersion = requiresOpenGLVersion
         this.shaderArray = shaderArray
@@ -107,14 +88,15 @@ function initShaderComposite(this::ShaderComposite, requiresOpenGLVersion, shade
         nothing
 end
 
-function newShaderComposite(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
+function newShaderComposite(requiresOpenGLVersion, shaderArray, compositeShaderUpdater::jOverloadType(:CompositeShaderUpdater), shaderInitializer::jOverloadType(:ShaderInitializer), modelViewProjection::jOverloadType(:ModelViewProjection), colorOpenGLProcessor::jOverloadType(:OpenGLProcessor), vertexOpenGLProcessor::jOverloadType(:OpenGLProcessor), disableProgramShaderOpenGLProcessor::jOverloadType(:OpenGLProcessor))
+    initializeJavaClass(ShaderComposite)
     this = ShaderComposite()
     initShaderComposite(this, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
     this
 end
 
 
-function init(this::ShaderComposite, gl)
+function init(this::ShaderComposite, gl::jOverloadType(:GL10))
         this.programHandle = AllBinary.init(this.shaderInitializer, gl, this.shaderArray, AllBinary.getArrayInstance(AllBinary.getInstance(StringUtil)))
         nothing
 end

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureFactory
+# java-import org.allbinary.image.opengles.OpenGLImageCacheFactory
 
 # extends TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory <: JObject
@@ -27,11 +30,12 @@ end
 
 
 function initTouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory(this::TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory)
-        initTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(this, "OpenGL TouchButton Animations")
+        jInitBase(:TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, this, "OpenGL TouchButton Animations")
         nothing
 end
 
 function newTouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory()
+    initializeJavaClass(TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory)
     this = TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory()
     initTouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory(this)
     this
@@ -39,7 +43,7 @@ end
 
 
 function init(this::TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory, level)
-        AllBinary.initImageCache(this, AllBinary.getInstance(OpenGLImageCacheFactory), level)
+        jSuperInvoke(AllBinary.initImageCache, TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, this, AllBinary.getInstance(OpenGLImageCacheFactory), level)
         nothing
 end
 

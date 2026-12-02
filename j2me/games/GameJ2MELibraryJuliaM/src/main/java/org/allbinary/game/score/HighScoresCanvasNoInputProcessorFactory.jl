@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import org.allbinary.game.score.displayable.HighScoresCanvas
+# java-interfaces HighScoresCanvasNoInputProcessorFactory HighScoresCanvasInputProcessorFactoryInterface
 
 mutable struct HighScoresCanvasNoInputProcessorFactory <: JObject
     HighScoresCanvasNoInputProcessorFactory() = new()
@@ -35,7 +37,7 @@ function newHighScoresCanvasNoInputProcessorFactory()
 end
 
 
-function getInstance(this::HighScoresCanvasNoInputProcessorFactory, highScoresCanvas)
-        return newHighScoresCanvasInputProcessor(highScoresCanvas)
+function getInstance(this::HighScoresCanvasNoInputProcessorFactory, highScoresCanvas::jOverloadType(:HighScoresCanvas))
+        return AllBinary.newHighScoresCanvasInputProcessor(highScoresCanvas)
 end
 

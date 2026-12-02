@@ -14,29 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import org.allbinary.canvas.Processor
+# java-import org.allbinary.game.input.PlayerGameInputCompositeInterface
 
 # extends Processor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct FormPlayerGameInputProcessor <: JObject
     playerGameInputCompositeInterface::Any
-    FormPlayerGameInputProcessor() = new()
+    FormPlayerGameInputProcessor() = new(nothing)
 end
 
 
 function initFieldsFormPlayerGameInputProcessor(this::FormPlayerGameInputProcessor)
-    this.playerGameInputCompositeInterface = nothing
     
     nothing
 end
 
 
-function initFormPlayerGameInputProcessor(this::FormPlayerGameInputProcessor, playerGameInputCompositeInterface)
-        initProcessor(this)
+function initFormPlayerGameInputProcessor(this::FormPlayerGameInputProcessor, playerGameInputCompositeInterface::jOverloadType(:PlayerGameInputCompositeInterface))
+        jInitBase(:Processor, this)
         initFieldsFormPlayerGameInputProcessor(this)
         this.playerGameInputCompositeInterface = playerGameInputCompositeInterface
         nothing
 end
 
-function newFormPlayerGameInputProcessor(playerGameInputCompositeInterface)
+function newFormPlayerGameInputProcessor(playerGameInputCompositeInterface::jOverloadType(:PlayerGameInputCompositeInterface))
+    initializeJavaClass(FormPlayerGameInputProcessor)
     this = FormPlayerGameInputProcessor()
     initFormPlayerGameInputProcessor(this, playerGameInputCompositeInterface)
     this

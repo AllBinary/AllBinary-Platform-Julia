@@ -14,12 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.layer.hud.event.GameNotificationEvent
+# java-import org.allbinary.game.layer.hud.event.GameNotificationEventHandler
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.media.audio.ErrorSound
+# java-import org.allbinary.media.audio.PrimaryPlayerQueueFactory
+# java-import org.allbinary.media.audio.SelectSound
 
 mutable struct TextNotificationUtil <: JObject
     TWO::Any
     FALSE::Any
     gameNotificationEventHandler::Any
-    TextNotificationUtil() = new()
+    TextNotificationUtil() = new(nothing, nothing, nothing)
 end
 
 const TextNotificationUtil_instanceValue = Ref{Any}(nothing)
@@ -27,7 +35,7 @@ const TextNotificationUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{TextNotificationUtil})
     if !TextNotificationUtil_instanceSet[]
         TextNotificationUtil_instanceSet[] = true
-        TextNotificationUtil_instanceValue[] = newTextNotificationUtil()
+        TextNotificationUtil_instanceValue[] = AllBinary.newTextNotificationUtil()
     end
     TextNotificationUtil_instanceValue[]
 end
@@ -37,10 +45,7 @@ function staticSet_instance(::Type{TextNotificationUtil}, value)
 end
 
 function initFieldsTextNotificationUtil(this::TextNotificationUtil)
-    this.TWO = nothing
-    this.FALSE = nothing
-    this.gameNotificationEventHandler = nothing
-    this.TWO = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(2))
+    this.TWO = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (2 % Int32))
     this.FALSE = AllBinary.getInstance(BooleanFactory).FALSE
     this.gameNotificationEventHandler = AllBinary.getInstance(GameNotificationEventHandler)
     nothing
@@ -84,7 +89,7 @@ end
 
 
 function fire(this::TextNotificationUtil, message)
-        local gameNotificationEvent = newGameNotificationEvent(this, message, this.TWO, AllBinary.getInstance(BasicColorFactory).RED, this.FALSE)
+        local gameNotificationEvent = AllBinary.newGameNotificationEvent(this, message, this.TWO, AllBinary.getInstance(BasicColorFactory).RED, this.FALSE)
         AllBinary.fireEvent(this.gameNotificationEventHandler, gameNotificationEvent)
         nothing
 end

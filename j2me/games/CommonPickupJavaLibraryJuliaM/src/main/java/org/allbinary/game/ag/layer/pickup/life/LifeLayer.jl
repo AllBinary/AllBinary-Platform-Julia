@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.life
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.ag.life.Life
+# java-import org.allbinary.game.ag.life.LifeVisitorInterface
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.view.ViewPosition
+# java-interfaces LifeLayer LifeVisitorInterface
 
 # extends AllBinaryLayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LifeLayer <: JObject
@@ -27,25 +36,26 @@ end
 
 
 function initLifeLayer(this::LifeLayer)
-        initAllBinaryLayer(this, AllBinary.getInstance(StringUtil).EMPTY_STRING, newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, Int32(0), Int32(0)), AllBinary.getInstanceD(ViewPosition))
+        jInitBase(:AllBinaryLayer, this, AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, (0 % Int32), (0 % Int32)), AllBinary.getInstanceD(ViewPosition))
         nothing
 end
 
 function newLifeLayer()
+    initializeJavaClass(LifeLayer)
     this = LifeLayer()
     initLifeLayer(this)
     this
 end
 
 
-function paint(this::LifeLayer, graphics)
+function paint(this::LifeLayer, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
 
 
-function visit(this::LifeLayer, lifeInterface)
-        AllBinary.add(lifeInterface, ((Int32(1)) % Int16))
+function visit(this::LifeLayer, lifeInterface::jOverloadType(:Life))
+        AllBinary.add(lifeInterface, jNarrow(Int16, (1 % Int32)))
         nothing
 end
 

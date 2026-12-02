@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.role
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct AdminRoleFactory <: JObject
     adminRoles::Any
@@ -27,7 +29,7 @@ mutable struct AdminRoleFactory <: JObject
     adjusterManagementRoles::Any
     shippingManagementRoles::Any
     webManagementRoles::Any
-    AdminRoleFactory() = new()
+    AdminRoleFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const AdminRoleFactory_instanceValue = Ref{Any}(nothing)
@@ -35,7 +37,7 @@ const AdminRoleFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{AdminRoleFactory})
     if !AdminRoleFactory_instanceSet[]
         AdminRoleFactory_instanceSet[] = true
-        AdminRoleFactory_instanceValue[] = newAdminRoleFactory()
+        AdminRoleFactory_instanceValue[] = AllBinary.newAdminRoleFactory()
     end
     AdminRoleFactory_instanceValue[]
 end
@@ -45,28 +47,17 @@ function staticSet_instance(::Type{AdminRoleFactory}, value)
 end
 
 function initFieldsAdminRoleFactory(this::AdminRoleFactory)
-    this.adminRoles = nothing
-    this.storeAdminRoles = nothing
-    this.storeManagementRoles = nothing
-    this.productManagementRoles = nothing
-    this.reviewManagementRoles = nothing
-    this.customerManagementRoles = nothing
-    this.workflowManagementRoles = nothing
-    this.orderManagementRoles = nothing
-    this.adjusterManagementRoles = nothing
-    this.shippingManagementRoles = nothing
-    this.webManagementRoles = nothing
-    this.adminRoles = newBasicArrayListD()
-    this.storeAdminRoles = newBasicArrayListD()
-    this.storeManagementRoles = newBasicArrayListD()
-    this.productManagementRoles = newBasicArrayListD()
-    this.reviewManagementRoles = newBasicArrayListD()
-    this.customerManagementRoles = newBasicArrayListD()
-    this.workflowManagementRoles = newBasicArrayListD()
-    this.orderManagementRoles = newBasicArrayListD()
-    this.adjusterManagementRoles = newBasicArrayListD()
-    this.shippingManagementRoles = newBasicArrayListD()
-    this.webManagementRoles = newBasicArrayListD()
+    this.adminRoles = AllBinary.newBasicArrayListD()
+    this.storeAdminRoles = AllBinary.newBasicArrayListD()
+    this.storeManagementRoles = AllBinary.newBasicArrayListD()
+    this.productManagementRoles = AllBinary.newBasicArrayListD()
+    this.reviewManagementRoles = AllBinary.newBasicArrayListD()
+    this.customerManagementRoles = AllBinary.newBasicArrayListD()
+    this.workflowManagementRoles = AllBinary.newBasicArrayListD()
+    this.orderManagementRoles = AllBinary.newBasicArrayListD()
+    this.adjusterManagementRoles = AllBinary.newBasicArrayListD()
+    this.shippingManagementRoles = AllBinary.newBasicArrayListD()
+    this.webManagementRoles = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -118,6 +109,7 @@ function initAdminRoleFactory(this::AdminRoleFactory)
 end
 
 function newAdminRoleFactory()
+    initializeJavaClass(AdminRoleFactory)
     this = AdminRoleFactory()
     initAdminRoleFactory(this)
     this

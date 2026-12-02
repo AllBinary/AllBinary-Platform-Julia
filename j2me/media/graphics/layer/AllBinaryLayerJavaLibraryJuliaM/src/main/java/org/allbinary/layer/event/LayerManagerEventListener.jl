@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-interfaces LayerManagerEventListener LayerManagerEventListenerInterface
 
 mutable struct LayerManagerEventListener <: JObject
     LayerManagerEventListener() = new()
@@ -35,19 +37,19 @@ function newLayerManagerEventListener()
 end
 
 
-function onEvent(this::LayerManagerEventListener, eventObject)
+function onEvent(this::LayerManagerEventListener, eventObject::jOverloadType(:AllBinaryEventObject))
         nothing
         nothing
 end
 
 
-function onCreateLayerManagerEvent(this::LayerManagerEventListener, layerManagerEvent)
+function onCreateLayerManagerEvent(this::LayerManagerEventListener, layerManagerEvent::jOverloadType(:LayerManagerEvent))
         nothing
         nothing
 end
 
 
-function onDeleteLayerManagerEvent(this::LayerManagerEventListener, layerManagerEvent)
+function onDeleteLayerManagerEvent(this::LayerManagerEventListener, layerManagerEvent::jOverloadType(:LayerManagerEvent))
         nothing
         nothing
 end

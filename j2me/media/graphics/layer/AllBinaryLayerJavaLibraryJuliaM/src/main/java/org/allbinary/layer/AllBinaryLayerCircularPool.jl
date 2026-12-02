@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+# java-import org.allbinary.logic.util.cache.BaseCircularPool
+# java-import org.allbinary.util.CircularIndexUtil
 
 # extends BaseCircularPool: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AllBinaryLayerCircularPool <: JObject
@@ -26,25 +28,26 @@ function initFieldsAllBinaryLayerCircularPool(this::AllBinaryLayerCircularPool)
 end
 
 
-function initAllBinaryLayerCircularPool(this::AllBinaryLayerCircularPool)
-        initBaseCircularPool(this)
+function jCtorAllBinaryLayerCircularPool(this::AllBinaryLayerCircularPool)
+        jInitBase(:BaseCircularPool, this)
         initFieldsAllBinaryLayerCircularPool(this)
         nothing
         nothing
 end
 
 function newAllBinaryLayerCircularPool()
+    initializeJavaClass(AllBinaryLayerCircularPool)
     this = AllBinaryLayerCircularPool()
-    initAllBinaryLayerCircularPool(this)
+    jCtorAllBinaryLayerCircularPool(this)
     this
 end
 
 
-function initAllBinaryLayerCircularPool(this::AllBinaryLayerCircularPool, allbinaryLayerFactoryInterface, total)
+function initAllBinaryLayerCircularPool(this::AllBinaryLayerCircularPool, allbinaryLayerFactoryInterface::jOverloadType(:AllBinaryLayerFactoryInterface), total)
         this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, total)
         this.OBJECT_ARRAY = jNewArray(Any, total, nothing)
         let
-            local localIndex::Int32 = Int32(0)
+            local localIndex::Int32 = (0 % Int32)
             while localIndex < total
             try
             this.OBJECT_ARRAY[localIndex + 1] = AllBinary.getInstance(allbinaryLayerFactoryInterface)

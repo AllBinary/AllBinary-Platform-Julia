@@ -14,10 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.feature
+# java-import org.allbinary.game.configuration.event.ChangedGameFeatureListener
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.util.ABHashtable
 
 mutable struct Feature <: JObject
     name::Any
-    Feature() = new()
+    Feature() = new(nothing)
 end
 
 const Feature_hashtableValue = Ref{Any}(nothing)
@@ -35,7 +38,6 @@ function staticSet_hashtable(::Type{Feature}, value)
 end
 
 function initFieldsFeature(this::Feature)
-    this.name = nothing
     
     nothing
 end
@@ -50,6 +52,7 @@ function initFeature(this::Feature, name)
 end
 
 function newFeature(name)
+    initializeJavaClass(Feature)
     this = Feature()
     initFeature(this, name)
     this
@@ -61,7 +64,7 @@ function getInstance(::Type{Feature}, name)
 end
 
 
-function add(::Type{Feature}, name, gameFeature)
+function add(::Type{Feature}, name, gameFeature::jOverloadType(:Feature))
         AllBinary.put(staticGet_hashtable(Feature), name, gameFeature)
         nothing
 end

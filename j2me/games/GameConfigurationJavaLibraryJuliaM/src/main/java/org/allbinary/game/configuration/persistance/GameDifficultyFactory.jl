@@ -17,7 +17,7 @@
 
 mutable struct GameDifficultyFactory <: JObject
     level::Int32
-    GameDifficultyFactory() = new()
+    GameDifficultyFactory() = new(Int32(0))
 end
 
 const GameDifficultyFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const GameDifficultyFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameDifficultyFactory})
     if !GameDifficultyFactory_instanceSet[]
         GameDifficultyFactory_instanceSet[] = true
-        GameDifficultyFactory_instanceValue[] = newGameDifficultyFactory()
+        GameDifficultyFactory_instanceValue[] = AllBinary.newGameDifficultyFactory()
     end
     GameDifficultyFactory_instanceValue[]
 end
@@ -35,8 +35,7 @@ function staticSet_instance(::Type{GameDifficultyFactory}, value)
 end
 
 function initFieldsGameDifficultyFactory(this::GameDifficultyFactory)
-    this.level = Int32(0)
-    this.level = Int32(0)
+    this.level = (0 % Int32)
     nothing
 end
 

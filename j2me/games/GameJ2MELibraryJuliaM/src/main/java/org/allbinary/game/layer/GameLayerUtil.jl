@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.view.ViewPositionBase
 
 mutable struct GameLayerUtil <: JObject
     GameLayerUtil() = new()
@@ -32,16 +35,17 @@ function initGameLayerUtil(this::GameLayerUtil)
 end
 
 function newGameLayerUtil()
+    initializeJavaClass(GameLayerUtil)
     this = GameLayerUtil()
     initGameLayerUtil(this)
     this
 end
 
 
-function isOnScreen(::Type{GameLayerUtil}, layer)
+function isOnScreen(::Type{GameLayerUtil}, layer::jOverloadType(:AllBinaryLayer))
         local displayInfo = AllBinary.getInstance(DisplayInfoSingleton)
         local viewPosition = AllBinary.getViewPosition(layer)
-        return AllBinary.isInside(GameLayerUtil, AllBinary.getX(viewPosition), AllBinary.getY(viewPosition), AllBinary.getX2(viewPosition), AllBinary.getY2(viewPosition), Int32(0), Int32(0), AllBinary.getLastWidth(displayInfo), AllBinary.getLastHeight(displayInfo))
+        return AllBinary.isInside(GameLayerUtil, AllBinary.getX(viewPosition), AllBinary.getY(viewPosition), AllBinary.getX2(viewPosition), AllBinary.getY2(viewPosition), (0 % Int32), (0 % Int32), AllBinary.getLastWidth(displayInfo), AllBinary.getLastHeight(displayInfo))
 end
 
 

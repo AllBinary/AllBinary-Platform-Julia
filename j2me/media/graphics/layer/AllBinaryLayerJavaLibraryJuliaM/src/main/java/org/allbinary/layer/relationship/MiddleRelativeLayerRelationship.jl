@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer.relationship
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.util.BasicArrayListUtil
 
 # extends RelativeLayerRelationship: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MiddleRelativeLayerRelationship <: JObject
@@ -26,12 +29,13 @@ function initFieldsMiddleRelativeLayerRelationship(this::MiddleRelativeLayerRela
 end
 
 
-function initMiddleRelativeLayerRelationship(this::MiddleRelativeLayerRelationship, layer)
-        initRelativeLayerRelationship(this, layer, AllBinary.createXY(AllBinary.getInstance(PointFactory), AllBinary.getHalfWidth(layer), AllBinary.getHalfHeight(layer)), AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil)))
+function initMiddleRelativeLayerRelationship(this::MiddleRelativeLayerRelationship, layer::jOverloadType(:AllBinaryLayer))
+        jInitBase(:RelativeLayerRelationship, this, layer, AllBinary.createXY(AllBinary.getInstance(PointFactory), AllBinary.getHalfWidth(layer), AllBinary.getHalfHeight(layer)), AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil)))
         nothing
 end
 
-function newMiddleRelativeLayerRelationship(layer)
+function newMiddleRelativeLayerRelationship(layer::jOverloadType(:AllBinaryLayer))
+    initializeJavaClass(MiddleRelativeLayerRelationship)
     this = MiddleRelativeLayerRelationship()
     initMiddleRelativeLayerRelationship(this, layer)
     this

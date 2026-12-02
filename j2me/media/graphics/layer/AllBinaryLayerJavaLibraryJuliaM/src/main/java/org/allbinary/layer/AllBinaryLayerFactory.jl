@@ -14,27 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.view.ViewPosition
+# java-interfaces AllBinaryLayerFactory AllBinaryLayerFactoryInterface
 
 mutable struct AllBinaryLayerFactory <: JObject
     rectangle::Any
-    AllBinaryLayerFactory() = new()
+    AllBinaryLayerFactory() = new(nothing)
 end
 
 
 function initFieldsAllBinaryLayerFactory(this::AllBinaryLayerFactory)
-    this.rectangle = nothing
     
     nothing
 end
 
 
-function initAllBinaryLayerFactory(this::AllBinaryLayerFactory, rectangle)
+function initAllBinaryLayerFactory(this::AllBinaryLayerFactory, rectangle::jOverloadType(:Rectangle))
         initFieldsAllBinaryLayerFactory(this)
         this.rectangle = rectangle
         nothing
 end
 
-function newAllBinaryLayerFactory(rectangle)
+function newAllBinaryLayerFactory(rectangle::jOverloadType(:Rectangle))
+    initializeJavaClass(AllBinaryLayerFactory)
     this = AllBinaryLayerFactory()
     initAllBinaryLayerFactory(this, rectangle)
     this
@@ -42,6 +46,6 @@ end
 
 
 function getInstance(this::AllBinaryLayerFactory)
-        return newAllBinaryLayer(AllBinary.getInstance(StringUtil).EMPTY_STRING, this.rectangle, AllBinary.getInstanceD(ViewPosition))
+        return AllBinary.newAllBinaryLayer(AllBinary.getInstance(StringUtil).EMPTY_STRING, this.rectangle, AllBinary.getInstanceD(ViewPosition))
 end
 

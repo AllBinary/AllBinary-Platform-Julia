@@ -1,5 +1,6 @@
 # Generated Code Do Not Modify
 # package org.platform
+# java-import java.io.InputStream
 
 mutable struct OpenGLResources <: JObject
     OpenGLResources() = new()
@@ -10,7 +11,7 @@ const OpenGLResources_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLResources})
     if !OpenGLResources_instanceSet[]
         OpenGLResources_instanceSet[] = true
-        OpenGLResources_instanceValue[] = newOpenGLResources()
+        OpenGLResources_instanceValue[] = AllBinary.newOpenGLResources()
     end
     OpenGLResources_instanceValue[]
 end

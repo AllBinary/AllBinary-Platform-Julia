@@ -14,11 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.physics.acceleration
+# java-import org.allbinary.game.physics.velocity.BasicVelocityProperties
 
 mutable struct GravityUtil <: JObject
     GAME_GRAVITY_VELOCITY::Int32
     MAX_GAME_VELOCITY::Int32
-    GravityUtil() = new()
+    GravityUtil() = new(Int32(0), Int32(0))
 end
 
 const GravityUtil_instanceValue = Ref{Any}(nothing)
@@ -26,7 +27,7 @@ const GravityUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{GravityUtil})
     if !GravityUtil_instanceSet[]
         GravityUtil_instanceSet[] = true
-        GravityUtil_instanceValue[] = newGravityUtil()
+        GravityUtil_instanceValue[] = AllBinary.newGravityUtil()
     end
     GravityUtil_instanceValue[]
 end
@@ -36,10 +37,8 @@ function staticSet_instance(::Type{GravityUtil}, value)
 end
 
 function initFieldsGravityUtil(this::GravityUtil)
-    this.GAME_GRAVITY_VELOCITY = Int32(0)
-    this.MAX_GAME_VELOCITY = Int32(0)
-    this.GAME_GRAVITY_VELOCITY = Int32(1800)
-    this.MAX_GAME_VELOCITY = Int32(18000)
+    this.GAME_GRAVITY_VELOCITY = (1800 % Int32)
+    this.MAX_GAME_VELOCITY = (18000 % Int32)
     nothing
 end
 
@@ -59,7 +58,7 @@ function getInstance(::Type{GravityUtil})
 end
 
 
-function process(this::GravityUtil, velocityProperties, customGravity)
+function process(this::GravityUtil, velocityProperties::jOverloadType(:BasicVelocityProperties), customGravity)
         AllBinary.addint(AllBinary.getVelocityYBasicDecimalP(velocityProperties), customGravity)
         nothing
 end

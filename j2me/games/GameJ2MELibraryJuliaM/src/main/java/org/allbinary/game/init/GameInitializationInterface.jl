@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.init
+# java-import javax.microedition.lcdui.CommandListener
+# java-import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 
 # Java interface GameInitializationInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type GameInitializationInterface <: JObject end

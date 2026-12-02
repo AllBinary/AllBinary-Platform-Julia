@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.NamedInterface
+# java-interfaces CollidableInterface NamedInterface
 
 # Java interface CollidableInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type CollidableInterface <: JObject end

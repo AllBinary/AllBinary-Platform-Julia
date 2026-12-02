@@ -14,33 +14,36 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
+# java-import org.allbinary.game.GameType
+# java-import org.allbinary.game.state.GameState
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventStrings
 
 mutable struct GameAdStateBase <: JObject
     adConfigurationP::Any
     advertisementsP::Any
     okayToShowAdsP::Bool
-    GameAdStateBase() = new()
+    GameAdStateBase() = new(nothing, nothing, false)
 end
 
 
 function initFieldsGameAdStateBase(this::GameAdStateBase)
-    this.adConfigurationP = nothing
-    this.advertisementsP = nothing
-    this.okayToShowAdsP = false
     
-    this.advertisementsP = newAdvertisements()
-    this.okayToShowAdsP = false
+    this.advertisementsP = AllBinary.newAdvertisements()
+    
     nothing
 end
 
 
-function initGameAdStateBase(this::GameAdStateBase, adConfiguration)
+function initGameAdStateBase(this::GameAdStateBase, adConfiguration::jOverloadType(:AdConfiguration))
         initFieldsGameAdStateBase(this)
         this.adConfigurationP = adConfiguration
         nothing
 end
 
-function newGameAdStateBase(adConfiguration)
+function newGameAdStateBase(adConfiguration::jOverloadType(:AdConfiguration))
+    initializeJavaClass(GameAdStateBase)
     this = GameAdStateBase()
     initGameAdStateBase(this, adConfiguration)
     this
@@ -87,13 +90,13 @@ function hide(this::GameAdStateBase)
 end
 
 
-function onEvent(this::GameAdStateBase, eventObject)
+function onEvent(this::GameAdStateBase, eventObject::jOverloadType(:AllBinaryEventObject))
         AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
         nothing
 end
 
 
-function processAdState(this::GameAdStateBase, gameState, gameType)
+function processAdState(this::GameAdStateBase, gameState::jOverloadType(:GameState), gameType::jOverloadType(:GameType))
         nothing
         nothing
 end

@@ -20,7 +20,7 @@ mutable struct ShaderStrings <: JObject
     UNIFORM_BLOCK_HANDLE::Any
     UNIFORM_HANDLE::Any
     UNIFORM_ATTRIBUTE_HANDLE::Any
-    ShaderStrings() = new()
+    ShaderStrings() = new(nothing, nothing, nothing, nothing)
 end
 
 const ShaderStrings_instanceValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const ShaderStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{ShaderStrings})
     if !ShaderStrings_instanceSet[]
         ShaderStrings_instanceSet[] = true
-        ShaderStrings_instanceValue[] = newShaderStrings()
+        ShaderStrings_instanceValue[] = AllBinary.newShaderStrings()
     end
     ShaderStrings_instanceValue[]
 end
@@ -38,10 +38,6 @@ function staticSet_instance(::Type{ShaderStrings}, value)
 end
 
 function initFieldsShaderStrings(this::ShaderStrings)
-    this.NO_PROGRAM_HANDLE = nothing
-    this.UNIFORM_BLOCK_HANDLE = nothing
-    this.UNIFORM_HANDLE = nothing
-    this.UNIFORM_ATTRIBUTE_HANDLE = nothing
     this.NO_PROGRAM_HANDLE = "No program handle"
     this.UNIFORM_BLOCK_HANDLE = "Uniform Block Handle: "
     this.UNIFORM_HANDLE = "Uniform Handle: "

@@ -14,29 +14,33 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer.relationship
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.RelativeRelationship
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.util.BasicArrayList
 
 # extends RelativeRelationship: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RelativeLayerRelationship <: JObject
     layer::Any
-    RelativeLayerRelationship() = new()
+    RelativeLayerRelationship() = new(nothing)
 end
 
 
 function initFieldsRelativeLayerRelationship(this::RelativeLayerRelationship)
-    this.layer = nothing
     this.layer = staticGet_NULL_ALLBINARY_LAYER(AllBinaryLayer)
     nothing
 end
 
 
-function initRelativeLayerRelationship(this::RelativeLayerRelationship, layer, point, typesAllowedList)
-        initRelativeRelationship(this, point, typesAllowedList)
+function initRelativeLayerRelationship(this::RelativeLayerRelationship, layer::jOverloadType(:AllBinaryLayer), point::jOverloadType(:GPoint), typesAllowedList::jOverloadType(:BasicArrayList))
+        jInitBase(:RelativeRelationship, this, point, typesAllowedList)
         initFieldsRelativeLayerRelationship(this)
         this.layer = layer
         nothing
 end
 
-function newRelativeLayerRelationship(layer, point, typesAllowedList)
+function newRelativeLayerRelationship(layer::jOverloadType(:AllBinaryLayer), point::jOverloadType(:GPoint), typesAllowedList::jOverloadType(:BasicArrayList))
+    initializeJavaClass(RelativeLayerRelationship)
     this = RelativeLayerRelationship()
     initRelativeLayerRelationship(this, layer, point, typesAllowedList)
     this
@@ -44,16 +48,16 @@ end
 
 
 function getX(this::RelativeLayerRelationship)
-        return AllBinary.getXP(this.layer) + AllBinary.getX(this)
+        return jAdd(AllBinary.getXP(this.layer), jSuperInvoke(AllBinary.getX, RelativeRelationship, this))
 end
 
 
 function getY(this::RelativeLayerRelationship)
-        return AllBinary.getYP(this.layer) + AllBinary.getY(this)
+        return jAdd(AllBinary.getYP(this.layer), jSuperInvoke(AllBinary.getY, RelativeRelationship, this))
 end
 
 
 function getZ(this::RelativeLayerRelationship)
-        return AllBinary.getZP(this.layer) + AllBinary.getZ(this)
+        return jAdd(AllBinary.getZP(this.layer), jSuperInvoke(AllBinary.getZ, RelativeRelationship, this))
 end
 

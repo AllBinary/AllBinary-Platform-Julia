@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
+# java-import org.allbinary.logic.system.SoftwareInformation
 
 # Java interface GameAdStateFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type GameAdStateFactoryInterface <: JObject end

@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import javax.microedition.media.Control
+# java-import javax.microedition.media.MediaException
+# java-import javax.microedition.media.Player
+# java-import javax.microedition.media.PlayerListener
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-interfaces BasicPlayer Player Controllable2
 
 #BasicPlayerJavaLibrary
 mutable struct BasicPlayer <: JObject
@@ -21,7 +30,7 @@ mutable struct BasicPlayer <: JObject
     listenersList::Any
     stateP::Int32
     loopCountP::Int32
-    BasicPlayer() = new()
+    BasicPlayer() = new(nothing, nothing, Int32(0), Int32(0))
 end
 
 const BasicPlayer_CONTROL_TYPEValue = Ref{Any}(nothing)
@@ -39,26 +48,23 @@ function staticSet_CONTROL_TYPE(::Type{BasicPlayer}, value)
 end
 
 function initFieldsBasicPlayer(this::BasicPlayer)
-    this.commonStrings = nothing
-    this.listenersList = nothing
-    this.stateP = Int32(0)
-    this.loopCountP = Int32(0)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
-    this.listenersList = newBasicArrayListD()
-    this.stateP = Int32(0)
-    this.loopCountP = Int32(0)
+    this.listenersList = AllBinary.newBasicArrayListD()
+    
+    
     nothing
 end
 
 
 function initBasicPlayer(this::BasicPlayer)
         initFieldsBasicPlayer(this)
-        AllBinary.setLoopCount(this, Int32(0))
+        AllBinary.setLoopCount(this, (0 % Int32))
         AllBinary.setState(this, staticGet_UNREALIZED(Player))
         nothing
 end
 
 function newBasicPlayer()
+    initializeJavaClass(BasicPlayer)
     this = BasicPlayer()
     initBasicPlayer(this)
     this
@@ -71,12 +77,12 @@ end
 
 
 function getControl(this::BasicPlayer, controlType)
-        return newNullControl()
+        return AllBinary.newNullControl()
 end
 
 
 function getControls(this::BasicPlayer)
-        return jNewArray(Any, Int32(0), nothing)
+        return jNewArray(Any, (0 % Int32), nothing)
 end
 
 
@@ -86,15 +92,22 @@ function close(this::BasicPlayer)
 end
 
 
-function addPlayerListener(this::BasicPlayer, playerListener)
+function addPlayerListener(this::BasicPlayer, playerListener::jOverloadType(:PlayerListener))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         if !AllBinary.contains(this.listenersList, playerListener)
             AllBinary.add(this.listenersList, playerListener)
         end
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function removePlayerListener(this::BasicPlayer, playerListener)
+function removePlayerListener(this::BasicPlayer, playerListener::jOverloadType(:PlayerListener))
         AllBinary.remove(this.listenersList, playerListener)
         nothing
 end
@@ -106,8 +119,15 @@ end
 
 
 function setState(this::BasicPlayer, state)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         this.stateP = state
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
@@ -140,8 +160,15 @@ end
 
 
 function setLoopCount(this::BasicPlayer, count)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         this.loopCountP = count
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
@@ -151,19 +178,40 @@ end
 
 
 function setMediaTime(this::BasicPlayer, now)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         return Int64(0)
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function start(this::BasicPlayer)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         AllBinary.setState(this, staticGet_STARTED(Player))
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function stop(this::BasicPlayer)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         AllBinary.setState(this, staticGet_PREFETCHED(Player))
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 

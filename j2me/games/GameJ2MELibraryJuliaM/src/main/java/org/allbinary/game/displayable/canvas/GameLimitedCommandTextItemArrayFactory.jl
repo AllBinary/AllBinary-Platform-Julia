@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.graphics.form.item.CommandTextItemArrayFactory
+# java-import org.allbinary.graphics.form.item.LimitCommandsVisitor
 
 mutable struct GameLimitedCommandTextItemArrayFactory <: JObject
     commandTextItemArrayFactory::Any
-    GameLimitedCommandTextItemArrayFactory() = new()
+    GameLimitedCommandTextItemArrayFactory() = new(nothing)
 end
 
 const GameLimitedCommandTextItemArrayFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const GameLimitedCommandTextItemArrayFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameLimitedCommandTextItemArrayFactory})
     if !GameLimitedCommandTextItemArrayFactory_instanceSet[]
         GameLimitedCommandTextItemArrayFactory_instanceSet[] = true
-        GameLimitedCommandTextItemArrayFactory_instanceValue[] = newGameLimitedCommandTextItemArrayFactory()
+        GameLimitedCommandTextItemArrayFactory_instanceValue[] = AllBinary.newGameLimitedCommandTextItemArrayFactory()
     end
     GameLimitedCommandTextItemArrayFactory_instanceValue[]
 end
@@ -35,8 +37,7 @@ function staticSet_instance(::Type{GameLimitedCommandTextItemArrayFactory}, valu
 end
 
 function initFieldsGameLimitedCommandTextItemArrayFactory(this::GameLimitedCommandTextItemArrayFactory)
-    this.commandTextItemArrayFactory = nothing
-    this.commandTextItemArrayFactory = newCommandTextItemArrayFactory(newLimitCommandsVisitor())
+    this.commandTextItemArrayFactory = AllBinary.newCommandTextItemArrayFactory(AllBinary.newLimitCommandsVisitor())
     nothing
 end
 

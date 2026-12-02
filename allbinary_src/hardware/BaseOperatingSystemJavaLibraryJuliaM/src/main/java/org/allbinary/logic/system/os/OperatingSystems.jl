@@ -28,7 +28,7 @@ mutable struct OperatingSystems <: JObject
     ANDROID::Any
     HARMONY::Any
     unknownSpecificOSAllowed::Bool
-    OperatingSystems() = new()
+    OperatingSystems() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, false)
 end
 
 const OperatingSystems_instanceValue = Ref{Any}(nothing)
@@ -36,7 +36,7 @@ const OperatingSystems_instanceSet = Ref(false)
 function staticGet_instance(::Type{OperatingSystems})
     if !OperatingSystems_instanceSet[]
         OperatingSystems_instanceSet[] = true
-        OperatingSystems_instanceValue[] = newOperatingSystems()
+        OperatingSystems_instanceValue[] = AllBinary.newOperatingSystems()
     end
     OperatingSystems_instanceValue[]
 end
@@ -46,18 +46,6 @@ function staticSet_instance(::Type{OperatingSystems}, value)
 end
 
 function initFieldsOperatingSystems(this::OperatingSystems)
-    this.LINUX = nothing
-    this.WINDOWS = nothing
-    this.SOLARIS = nothing
-    this.WINDOWS2000 = nothing
-    this.WINDOWS_NT = nothing
-    this.WINDOWS_10 = nothing
-    this.WINDOWS_11 = nothing
-    this.WINDOWS_VISTA = nothing
-    this.WINDOWS_XP = nothing
-    this.ANDROID = nothing
-    this.HARMONY = nothing
-    this.unknownSpecificOSAllowed = false
     this.LINUX = "Linux"
     this.WINDOWS = "Windows"
     this.SOLARIS = "Solaris"
@@ -81,6 +69,7 @@ function initOperatingSystems(this::OperatingSystems)
 end
 
 function newOperatingSystems()
+    initializeJavaClass(OperatingSystems)
     this = OperatingSystems()
     initOperatingSystems(this)
     this

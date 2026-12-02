@@ -14,6 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.GameFeatureControlledInterface
+# java-import org.allbinary.game.configuration.feature.GraphicsFeatureFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct FeaturedResourceFactory <: JObject
     logUtil::Any
@@ -28,25 +39,13 @@ mutable struct FeaturedResourceFactory <: JObject
     IS_LOADING_LEVEL_LABEL::Any
     IS_FEATURE::Any
     GAME_FEATURE_CONTROLLED::Any
-    FeaturedResourceFactory() = new()
+    FeaturedResourceFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsFeaturedResourceFactory(this::FeaturedResourceFactory)
-    this.logUtil = nothing
-    this.list = nothing
-    this.commonStrings = nothing
-    this.ANIMATION_FEATURES = nothing
-    this.IMAGE_LABEL = nothing
-    this.IMAGE_GRAPHICS_ARRAY = nothing
-    this.IMAGE_GRAPHICS_ROTATION = nothing
-    this.SPRITE_QUARTER = nothing
-    this.SPRITE_FULL = nothing
-    this.IS_LOADING_LEVEL_LABEL = nothing
-    this.IS_FEATURE = nothing
-    this.GAME_FEATURE_CONTROLLED = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.ANIMATION_FEATURES = "Animation Features: Vector: "
     this.IMAGE_LABEL = " Image: "
@@ -68,6 +67,7 @@ function initFeaturedResourceFactory(this::FeaturedResourceFactory)
 end
 
 function newFeaturedResourceFactory()
+    initializeJavaClass(FeaturedResourceFactory)
     this = FeaturedResourceFactory()
     initFeaturedResourceFactory(this)
     this
@@ -77,13 +77,13 @@ end
 function init(this::FeaturedResourceFactory, level)
         local size::Int32 = AllBinary.size(this.list)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             local featureInterface = (this.list.objectArray[index + 1])
             local isLoadingLevel::Bool = AllBinary.isLoadingLevel(featureInterface, level)
             local isFeature::Bool = AllBinary.isFeature(featureInterface)
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendboolean(AllBinary.append(AllBinary.appendboolean(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), this.GAME_FEATURE_CONTROLLED), AllBinary.toString(featureInterface)), this.IS_LOADING_LEVEL_LABEL), AllBinary.getLevelString(AllBinary.getInstance(ResourceLoadingLevelFactory), level)), AllBinary.getInstance(CommonSeps).COLON_SEP), isLoadingLevel), this.IS_FEATURE), isFeature)), this, this.commonStrings.INIT)
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendboolean(AllBinary.append(AllBinary.appendboolean(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.GAME_FEATURE_CONTROLLED), AllBinary.toString(featureInterface)), this.IS_LOADING_LEVEL_LABEL), AllBinary.getLevelString(AllBinary.getInstance(ResourceLoadingLevelFactory), level)), AllBinary.getInstance(CommonSeps).COLON_SEP), isLoadingLevel), this.IS_FEATURE), isFeature)), this, this.commonStrings.INIT)
             if isLoadingLevel && isFeature
                 AllBinary.init(featureInterface, level)
             end
@@ -94,14 +94,14 @@ function init(this::FeaturedResourceFactory, level)
         end
         local features = AllBinary.getInstance(Features)
         local graphicsFeatureFactory = AllBinary.getInstance(GraphicsFeatureFactory)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, this.ANIMATION_FEATURES)
         AllBinary.appendboolean(stringBuffer, AllBinary.isFeature(features, graphicsFeatureFactory.VECTOR_GRAPHICS))
         AllBinary.append(stringBuffer, this.IMAGE_LABEL)
         AllBinary.appendboolean(stringBuffer, AllBinary.isFeature(features, graphicsFeatureFactory.IMAGE_GRAPHICS))
         AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, this.commonStrings.INIT)
         if AllBinary.isFeature(features, graphicsFeatureFactory.IMAGE_GRAPHICS)
-            AllBinary.delete(stringBuffer, Int32(0), AllBinary.length(stringBuffer))
+            AllBinary.delete(stringBuffer, (0 % Int32), AllBinary.length(stringBuffer))
             AllBinary.append(stringBuffer, this.IMAGE_GRAPHICS_ARRAY)
             AllBinary.appendboolean(stringBuffer, AllBinary.isFeature(features, graphicsFeatureFactory.IMAGE_TO_ARRAY_GRAPHICS))
             AllBinary.append(stringBuffer, this.IMAGE_GRAPHICS_ROTATION)
@@ -122,8 +122,8 @@ function clear(this::FeaturedResourceFactory)
 end
 
 
-function add(this::FeaturedResourceFactory, featureInterface)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonLabels).START_LABEL), AllBinary.toString(AllBinary.getInstance(StringUtil), featureInterface))), this, this.commonStrings.ADD)
+function add(this::FeaturedResourceFactory, featureInterface::jOverloadType(:GameFeatureControlledInterface))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), AllBinary.getInstance(CommonLabels).START_LABEL), AllBinary.toString(AllBinary.getInstance(StringUtil), featureInterface))), this, this.commonStrings.ADD)
         AllBinary.add(this.list, featureInterface)
         nothing
 end

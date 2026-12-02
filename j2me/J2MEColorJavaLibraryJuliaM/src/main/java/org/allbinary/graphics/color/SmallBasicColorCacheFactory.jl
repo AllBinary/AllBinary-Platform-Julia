@@ -14,13 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct SmallBasicColorCacheFactory <: JObject
     SIZE::Int32
     INDEX_TO_COLOR::Any
     BASIC_COLOR_ARRAY::Any
     colorIndex::Int32
-    SmallBasicColorCacheFactory() = new()
+    SmallBasicColorCacheFactory() = new(Int32(0), nothing, nothing, Int32(0))
 end
 
 const SmallBasicColorCacheFactory_instanceValue = Ref{Any}(nothing)
@@ -28,7 +29,7 @@ const SmallBasicColorCacheFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{SmallBasicColorCacheFactory})
     if !SmallBasicColorCacheFactory_instanceSet[]
         SmallBasicColorCacheFactory_instanceSet[] = true
-        SmallBasicColorCacheFactory_instanceValue[] = newSmallBasicColorCacheFactory()
+        SmallBasicColorCacheFactory_instanceValue[] = AllBinary.newSmallBasicColorCacheFactory()
     end
     SmallBasicColorCacheFactory_instanceValue[]
 end
@@ -38,14 +39,10 @@ function staticSet_instance(::Type{SmallBasicColorCacheFactory}, value)
 end
 
 function initFieldsSmallBasicColorCacheFactory(this::SmallBasicColorCacheFactory)
-    this.SIZE = Int32(0)
-    this.INDEX_TO_COLOR = nothing
-    this.BASIC_COLOR_ARRAY = nothing
-    this.colorIndex = Int32(0)
-    this.SIZE = Int32(255)
+    this.SIZE = (255 % Int32)
     this.INDEX_TO_COLOR = jNewArray(Int32, this.SIZE, Int32(0))
     this.BASIC_COLOR_ARRAY = jNewArray(Any, this.SIZE, nothing)
-    this.colorIndex = Int32(0)
+    this.colorIndex = (0 % Int32)
     nothing
 end
 
@@ -62,13 +59,14 @@ function initSmallBasicColorCacheFactory(this::SmallBasicColorCacheFactory)
 end
 
 function newSmallBasicColorCacheFactory()
+    initializeJavaClass(SmallBasicColorCacheFactory)
     this = SmallBasicColorCacheFactory()
     initSmallBasicColorCacheFactory(this)
     this
 end
 
 
-function add(this::SmallBasicColorCacheFactory, basicDefaultColor)
+function add(this::SmallBasicColorCacheFactory, basicDefaultColor::jOverloadType(:BasicColor))
         this.BASIC_COLOR_ARRAY[this.colorIndex + 1] = basicDefaultColor
         this.INDEX_TO_COLOR[this.colorIndex + 1] = AllBinary.intValue(basicDefaultColor)
         this.colorIndex += Int32(1)
@@ -79,7 +77,7 @@ end
 function getAndOrCreate(this::SmallBasicColorCacheFactory, colorAsInt)
         local basicColor = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < this.SIZE
             try
             if this.INDEX_TO_COLOR[index + 1] == colorAsInt
@@ -90,8 +88,8 @@ function getAndOrCreate(this::SmallBasicColorCacheFactory, colorAsInt)
             end
             end
         end
-        local ALPHA_MASK::Int32 = Int32(0xFF000000)
-        basicColor = AllBinary.createInstanceAN(AllBinary.getInstance(BasicColorFactory), colorAsInt & ALPHA_MASK, colorAsInt & Int32(0x00FFFFFF), AllBinary.getInstance(StringUtil).EMPTY_STRING)
+        local ALPHA_MASK::Int32 = (0xFF000000 % Int32)
+        basicColor = AllBinary.createInstanceAN(AllBinary.getInstance(BasicColorFactory), colorAsInt & ALPHA_MASK, colorAsInt & (0x00FFFFFF % Int32), AllBinary.getInstance(StringUtil).EMPTY_STRING)
         AllBinary.add(this, basicColor)
         return basicColor
 end

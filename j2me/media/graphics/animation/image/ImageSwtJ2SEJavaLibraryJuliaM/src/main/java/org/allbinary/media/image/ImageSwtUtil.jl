@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
+# java-import org.eclipse.swt.graphics.Color
+# java-import org.eclipse.swt.graphics.RGB
+# java-import org.microemu.app.BareMain
 
 mutable struct ImageSwtUtil <: JObject
     ImageSwtUtil() = new()
@@ -24,7 +27,7 @@ const ImageSwtUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ImageSwtUtil})
     if !ImageSwtUtil_instanceSet[]
         ImageSwtUtil_instanceSet[] = true
-        ImageSwtUtil_instanceValue[] = newImageSwtUtil()
+        ImageSwtUtil_instanceValue[] = AllBinary.newImageSwtUtil()
     end
     ImageSwtUtil_instanceValue[]
 end

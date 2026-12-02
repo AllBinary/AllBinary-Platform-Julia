@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.GameFeatureChoiceGroups
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct OpenGLOptions <: JObject
     OpenGLOptions() = new()
@@ -38,14 +42,14 @@ end
 function init(this::OpenGLOptions)
         local openGLFeatureFactory = AllBinary.getInstance(OpenGLFeatureFactory)
         if AllBinary.isFeature(AllBinary.getInstance(Features), openGLFeatureFactory.OPENGL_OPTIONS)
-            local openGLMultipleList = newBasicArrayListD()
+            local openGLMultipleList = AllBinary.newBasicArrayListD()
             AllBinary.add(openGLMultipleList, openGLFeatureFactory.OPENGL)
             AllBinary.add(AllBinary.getMultipleInstance(GameFeatureChoiceGroups), "OpenGL (Complete Restart)", openGLMultipleList)
-            local openGLVersionSelectorMultipleList = newBasicArrayListD()
+            local openGLVersionSelectorMultipleList = AllBinary.newBasicArrayListD()
             AllBinary.add(openGLVersionSelectorMultipleList, openGLFeatureFactory.OPENGL_AUTO_SELECT)
             AllBinary.add(openGLVersionSelectorMultipleList, openGLFeatureFactory.OPENGL_MINIMUM)
             AllBinary.add(AllBinary.getExclusiveInstance(GameFeatureChoiceGroups), "OpenGL Version Selector", openGLVersionSelectorMultipleList)
-            local openGLImageColorMultipleList = newBasicArrayListD()
+            local openGLImageColorMultipleList = AllBinary.newBasicArrayListD()
             AllBinary.add(openGLImageColorMultipleList, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
             AllBinary.add(openGLImageColorMultipleList, openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888)
             AllBinary.add(AllBinary.getExclusiveInstance(GameFeatureChoiceGroups), "OpenGL Image Color RGBA", openGLImageColorMultipleList)

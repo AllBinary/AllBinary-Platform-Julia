@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-interfaces ProceduralAnimationInterfaceFactoryInterface BasicAnimationInterfaceFactoryInterface
 
 # Java interface ProceduralAnimationInterfaceFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type ProceduralAnimationInterfaceFactoryInterface <: JObject end

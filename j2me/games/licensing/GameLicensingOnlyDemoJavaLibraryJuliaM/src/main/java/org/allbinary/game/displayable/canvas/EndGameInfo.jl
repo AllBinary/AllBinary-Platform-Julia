@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.game.GameInfo
+# java-import org.allbinary.graphics.displayable.MyCanvas
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct EndGameInfo <: JObject
     NORMAL_GAME_OVER_WIN::Any
@@ -21,16 +24,11 @@ mutable struct EndGameInfo <: JObject
     TEASER_DEMO_GAME_END::Any
     gameOverStr::Any
     winStr::Any
-    EndGameInfo() = new()
+    EndGameInfo() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsEndGameInfo(this::EndGameInfo)
-    this.NORMAL_GAME_OVER_WIN = nothing
-    this.TEASER_DEMO_GAME_END_LAST_LEVEL = nothing
-    this.TEASER_DEMO_GAME_END = nothing
-    this.gameOverStr = nothing
-    this.winStr = nothing
     this.NORMAL_GAME_OVER_WIN = "You Won"
     this.TEASER_DEMO_GAME_END_LAST_LEVEL = "End of Demo."
     this.TEASER_DEMO_GAME_END = "Demo Game Over."
@@ -50,7 +48,7 @@ function newEndGameInfo()
 end
 
 
-function update(this::EndGameInfo, gameInfo, myCanvas)
+function update(this::EndGameInfo, gameInfo::jOverloadType(:GameInfo), myCanvas::jOverloadType(:MyCanvas))
         if AllBinary.isLastLevel(gameInfo)
             AllBinary.setWinStr(this, this.TEASER_DEMO_GAME_END_LAST_LEVEL)
             AllBinary.setGameOverStr(this, this.TEASER_DEMO_GAME_END_LAST_LEVEL)

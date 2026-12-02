@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.time.GameTickTimeDelayHelper
+# java-import org.allbinary.time.GameTickTimeDelayHelperFactory
 
 # extends GameRunnable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameCanvasRunnable <: JObject
@@ -21,15 +26,11 @@ mutable struct GameCanvasRunnable <: JObject
     gameTickDisplayInfoSingleton::Any
     allBinaryGameCanvas::Any
     gameTickTimeDelayHelper::Any
-    GameCanvasRunnable() = new()
+    GameCanvasRunnable() = new(nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsGameCanvasRunnable(this::GameCanvasRunnable)
-    this.logUtil = nothing
-    this.gameTickDisplayInfoSingleton = nothing
-    this.allBinaryGameCanvas = nothing
-    this.gameTickTimeDelayHelper = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.gameTickDisplayInfoSingleton = AllBinary.getInstance(GameTickDisplayInfoSingleton)
     
@@ -38,14 +39,15 @@ function initFieldsGameCanvasRunnable(this::GameCanvasRunnable)
 end
 
 
-function initGameCanvasRunnable(this::GameCanvasRunnable, allBinaryGameCanvas)
-        initGameRunnable(this)
+function initGameCanvasRunnable(this::GameCanvasRunnable, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
+        jInitBase(:GameRunnable, this)
         initFieldsGameCanvasRunnable(this)
         this.allBinaryGameCanvas = allBinaryGameCanvas
         nothing
 end
 
-function newGameCanvasRunnable(allBinaryGameCanvas)
+function newGameCanvasRunnable(allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
+    initializeJavaClass(GameCanvasRunnable)
     this = GameCanvasRunnable()
     initGameCanvasRunnable(this, allBinaryGameCanvas)
     this

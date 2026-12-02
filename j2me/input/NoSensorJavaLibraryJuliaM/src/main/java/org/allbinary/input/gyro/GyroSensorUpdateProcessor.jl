@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.gyro
+# java-import org.allbinary.canvas.Processor
 
 # extends Processor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GyroSensorUpdateProcessor <: JObject
@@ -26,7 +27,7 @@ function initFieldsGyroSensorUpdateProcessor(this::GyroSensorUpdateProcessor)
 end
 
 function initGyroSensorUpdateProcessor(this::GyroSensorUpdateProcessor)
-    initProcessor(this)
+    jInitBase(:Processor, this)
     initFieldsGyroSensorUpdateProcessor(this)
 end
 

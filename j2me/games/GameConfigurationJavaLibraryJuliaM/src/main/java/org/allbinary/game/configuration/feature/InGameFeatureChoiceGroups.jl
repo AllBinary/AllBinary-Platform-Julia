@@ -14,10 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.feature
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
 
 mutable struct InGameFeatureChoiceGroups <: JObject
     hashtable::Any
-    InGameFeatureChoiceGroups() = new()
+    InGameFeatureChoiceGroups() = new(nothing)
 end
 
 const InGameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveValue = Ref{Any}(nothing)
@@ -25,7 +28,7 @@ const InGameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveSet = Ref(false)
 function staticGet_gameFeatureChoiceGroupsExclusive(::Type{InGameFeatureChoiceGroups})
     if !InGameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveSet[]
         InGameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveSet[] = true
-        InGameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveValue[] = newInGameFeatureChoiceGroups()
+        InGameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveValue[] = AllBinary.newInGameFeatureChoiceGroups()
     end
     InGameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveValue[]
 end
@@ -38,7 +41,7 @@ const InGameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleSet = Ref(false)
 function staticGet_gameFeatureChoiceGroupsMultiple(::Type{InGameFeatureChoiceGroups})
     if !InGameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleSet[]
         InGameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleSet[] = true
-        InGameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleValue[] = newInGameFeatureChoiceGroups()
+        InGameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleValue[] = AllBinary.newInGameFeatureChoiceGroups()
     end
     InGameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleValue[]
 end
@@ -48,7 +51,6 @@ function staticSet_gameFeatureChoiceGroupsMultiple(::Type{InGameFeatureChoiceGro
 end
 
 function initFieldsInGameFeatureChoiceGroups(this::InGameFeatureChoiceGroups)
-    this.hashtable = nothing
     this.hashtable = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
     nothing
 end
@@ -61,6 +63,7 @@ function initInGameFeatureChoiceGroups(this::InGameFeatureChoiceGroups)
 end
 
 function newInGameFeatureChoiceGroups()
+    initializeJavaClass(InGameFeatureChoiceGroups)
     this = InGameFeatureChoiceGroups()
     initInGameFeatureChoiceGroups(this)
     this
@@ -82,7 +85,7 @@ function get(this::InGameFeatureChoiceGroups)
 end
 
 
-function add(this::InGameFeatureChoiceGroups, name, list)
+function add(this::InGameFeatureChoiceGroups, name, list::jOverloadType(:BasicArrayList))
         AllBinary.put(this.hashtable, name, list)
         nothing
 end

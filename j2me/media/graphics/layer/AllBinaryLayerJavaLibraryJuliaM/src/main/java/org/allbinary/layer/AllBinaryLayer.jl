@@ -14,6 +14,22 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.identification.BasicGroupFactory
+# java-import org.allbinary.game.identification.Group
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.graphics.RectangleFactory
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureUtil
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.math.PositionStrings
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.view.ViewPositionBase
+# java-import org.allbinary.view.event.ViewPositionEvent
+# java-interfaces AllBinaryLayer LayerInterface
 
 # extends Layer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AllBinaryLayer <: JObject
@@ -22,7 +38,7 @@ mutable struct AllBinaryLayer <: JObject
     halfHeight::Int32
     name::Any
     viewPosition::Any
-    AllBinaryLayer() = new()
+    AllBinaryLayer() = new(nothing, Int32(0), Int32(0), nothing, nothing)
 end
 
 const AllBinaryLayer_NULL_ALLBINARY_LAYERValue = Ref{Any}(nothing)
@@ -30,7 +46,7 @@ const AllBinaryLayer_NULL_ALLBINARY_LAYERSet = Ref(false)
 function staticGet_NULL_ALLBINARY_LAYER(::Type{AllBinaryLayer})
     if !AllBinaryLayer_NULL_ALLBINARY_LAYERSet[]
         AllBinaryLayer_NULL_ALLBINARY_LAYERSet[] = true
-        AllBinaryLayer_NULL_ALLBINARY_LAYERValue[] = newAllBinaryLayer(AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SINGLETON(RectangleFactory), staticGet_NULL_VIEW_POSITION(ViewPositionBase))
+        AllBinaryLayer_NULL_ALLBINARY_LAYERValue[] = AllBinary.newAllBinaryLayer(AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SINGLETON(RectangleFactory), staticGet_NULL_VIEW_POSITION(ViewPositionBase))
     end
     AllBinaryLayer_NULL_ALLBINARY_LAYERValue[]
 end
@@ -53,36 +69,32 @@ function staticSet_TYPE(::Type{AllBinaryLayer}, value)
 end
 
 function initFieldsAllBinaryLayer(this::AllBinaryLayer)
-    this.viewPositionEvent = nothing
-    this.halfWidth = Int32(0)
-    this.halfHeight = Int32(0)
-    this.name = nothing
-    this.viewPosition = nothing
-    this.viewPositionEvent = newViewPositionEvent(this)
-    this.halfWidth = Int32(0)
-    this.halfHeight = Int32(0)
+    this.viewPositionEvent = AllBinary.newViewPositionEvent(this)
+    
+    
     
     this.viewPosition = staticGet_NULL_VIEW_POSITION(ViewPositionBase)
     nothing
 end
 
 
-function initAllBinaryLayer(this::AllBinaryLayer, name, rectangle, viewPosition)
-        initLayer(this, AllBinary.getWidth(rectangle), AllBinary.getHeight(rectangle))
+function initAllBinaryLayer(this::AllBinaryLayer, name, rectangle::jOverloadType(:Rectangle), viewPosition::jOverloadType(:ViewPositionBase))
+        jInitBase(:Layer, this, AllBinary.getWidth(rectangle), AllBinary.getHeight(rectangle))
         initFieldsAllBinaryLayer(this)
         local localName = nothing
-        localName = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), name), AllBinary.getInstance(CommonSeps).COLON), AllBinary.toHexString(Integer, AllBinary.hashCode(AllBinary.getInstance(TsUtil), this))))
+        localName = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), name), AllBinary.getInstance(CommonSeps).COLON), AllBinary.toHexString(Integer, AllBinary.hashCode(AllBinary.getInstance(TsUtil), this))))
         this.name = localName
         local point = AllBinary.getPoint(rectangle)
         AllBinary.setPosition(this, AllBinary.getX(point), AllBinary.getY(point), AllBinary.getZ(point))
-        AllBinary.setHalfWidth(this, (AllBinary.getWidth(this) >> Int32(1)))
-        AllBinary.setHalfHeight(this, (AllBinary.getHeight(this) >> Int32(1)))
+        AllBinary.setHalfWidth(this, (AllBinary.getWidth(this) >> (1 % Int32)))
+        AllBinary.setHalfHeight(this, (AllBinary.getHeight(this) >> (1 % Int32)))
         this.viewPosition = viewPosition
         AllBinary.setAllbinaryLayer(this.viewPosition, this)
         nothing
 end
 
-function newAllBinaryLayer(name, rectangle, viewPosition)
+function newAllBinaryLayer(name, rectangle::jOverloadType(:Rectangle), viewPosition::jOverloadType(:ViewPositionBase))
+    initializeJavaClass(AllBinaryLayer)
     this = AllBinaryLayer()
     initAllBinaryLayer(this, name, rectangle, viewPosition)
     this
@@ -90,66 +102,66 @@ end
 
 
 function setPosition(this::AllBinaryLayer, x, y, z)
-        AllBinary.setPosition(this, x, y, z)
+        jSuperInvoke(AllBinary.setPosition, Layer, this, x, y, z)
         nothing
 end
 
 
 function moveDXYZ(this::AllBinaryLayer, dx, dy, dz)
-        AllBinary.moveDXYZ(this, dx, dy, dz)
+        jSuperInvoke(AllBinary.moveDXYZ, Layer, this, dx, dy, dz)
         nothing
 end
 
 
 function getXP(this::AllBinaryLayer)
-        return AllBinary.getXP(this)
+        return jSuperInvoke(AllBinary.getXP, Layer, this)
 end
 
 
 function getYP(this::AllBinaryLayer)
-        return AllBinary.getYP(this)
+        return jSuperInvoke(AllBinary.getYP, Layer, this)
 end
 
 
 function getZP(this::AllBinaryLayer)
-        return AllBinary.getZP(this)
+        return jSuperInvoke(AllBinary.getZP, Layer, this)
 end
 
 
 function getWidth(this::AllBinaryLayer)
-        return AllBinary.getWidth(this)
+        return jSuperInvoke(AllBinary.getWidth, Layer, this)
 end
 
 
 function getHeight(this::AllBinaryLayer)
-        return AllBinary.getHeight(this)
+        return jSuperInvoke(AllBinary.getHeight, Layer, this)
 end
 
 
 function setVisible(this::AllBinaryLayer, visible)
-        AllBinary.setVisible(this, visible)
+        jSuperInvoke(AllBinary.setVisible, Layer, this, visible)
         nothing
 end
 
 
 function isVisible(this::AllBinaryLayer)
-        return AllBinary.isVisible(this)
+        return jSuperInvoke(AllBinary.isVisible, Layer, this)
 end
 
 
-function paint(this::AllBinaryLayer, graphics)
-        AllBinary.paint(this, graphics)
+function paint(this::AllBinaryLayer, graphics::jOverloadType(:Graphics))
+        jSuperInvoke(AllBinary.paint, Layer, this, graphics)
         nothing
 end
 
 
-function onChangeEvent(this::AllBinaryLayer, layerManagerEvent)
+function onChangeEvent(this::AllBinaryLayer, layerManagerEvent::jOverloadType(:ViewPositionEvent))
         nothing
         nothing
 end
 
 
-function paintThreed(this::AllBinaryLayer, graphics)
+function paintThreed(this::AllBinaryLayer, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
@@ -166,7 +178,7 @@ end
 
 
 function getZ2(this::AllBinaryLayer)
-        return (((AllBinary.getZP(this) + AllBinary.getDepth(this))) % Int32)
+        return jNarrow(Int32, (jAdd(AllBinary.getZP(this), AllBinary.getDepth(this))))
 end
 
 
@@ -198,7 +210,7 @@ end
 
 
 function getHalfDepth(this::AllBinaryLayer)
-        return ((AllBinary.getDepth(this)) % Int32) ÷ Int32(2)
+        return jDivide(jNarrow(Int32, AllBinary.getDepth(this)), (2 % Int32))
 end
 
 
@@ -207,7 +219,7 @@ function getViewPosition(this::AllBinaryLayer)
 end
 
 
-function setViewPosition(this::AllBinaryLayer, viewPosition)
+function setViewPosition(this::AllBinaryLayer, viewPosition::jOverloadType(:ViewPositionBase))
         this.viewPosition = viewPosition
         nothing
 end
@@ -244,16 +256,16 @@ end
 
 
 function getType(this::AllBinaryLayer)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 
 function getMultiPlayerType(this::AllBinaryLayer)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 
-function toStringAppend(this::AllBinaryLayer, stringBuffer)
+function toStringAppend(this::AllBinaryLayer, stringBuffer::jOverloadType(:StringMaker))
         local commonSeps = AllBinary.getInstance(CommonSeps)
         local positionStrings = AllBinary.getInstance(PositionStrings)
         local commonLabels = AllBinary.getInstance(CommonLabels)
@@ -281,7 +293,7 @@ end
 
 
 function toString(this::AllBinaryLayer)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.toStringAppend(this, stringBuffer)
         return AllBinary.toString(stringBuffer)
 end

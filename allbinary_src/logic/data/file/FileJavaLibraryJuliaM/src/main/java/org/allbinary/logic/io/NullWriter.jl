@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import java.io.IOException
+# java-import java.io.Writer
 
 # extends Writer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullWriter <: JObject
@@ -25,7 +27,7 @@ const NullWriter_NULL_WRITERSet = Ref(false)
 function staticGet_NULL_WRITER(::Type{NullWriter})
     if !NullWriter_NULL_WRITERSet[]
         NullWriter_NULL_WRITERSet[] = true
-        NullWriter_NULL_WRITERValue[] = newNullWriter()
+        NullWriter_NULL_WRITERValue[] = AllBinary.newNullWriter()
     end
     NullWriter_NULL_WRITERValue[]
 end
@@ -39,7 +41,7 @@ function initFieldsNullWriter(this::NullWriter)
 end
 
 function initNullWriter(this::NullWriter)
-    initWriter(this)
+    jInitBase(:Writer, this)
     initFieldsNullWriter(this)
 end
 
@@ -50,25 +52,25 @@ function newNullWriter()
 end
 
 
-function write(this::NullWriter, c)
+function write(this::NullWriter, c::Signed)
         nothing
         nothing
 end
 
 
-function write(this::NullWriter, cbuf, off, len)
+function write(this::NullWriter, cbuf::Union{Nothing,AbstractVector{UInt16}}, off::Signed, len::Signed)
         nothing
         nothing
 end
 
 
-function write(this::NullWriter, str)
+function write(this::NullWriter, str::Union{Nothing,AbstractString})
         nothing
         nothing
 end
 
 
-function write(this::NullWriter, str, off, len)
+function write(this::NullWriter, str::Union{Nothing,AbstractString}, off::Signed, len::Signed)
         nothing
         nothing
 end

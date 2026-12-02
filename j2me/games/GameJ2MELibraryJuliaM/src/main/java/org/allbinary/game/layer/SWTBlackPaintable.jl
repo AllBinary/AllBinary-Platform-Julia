@@ -14,25 +14,28 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.graphics.color.BasicColorSetUtil
+# java-import org.allbinary.graphics.paint.Paintable
 
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SWTBlackPaintable <: JObject
     basicSetColorUtil::Any
     BLACK::Any
-    SWTBlackPaintable() = new()
+    SWTBlackPaintable() = new(nothing, nothing)
 end
 
 
 function initFieldsSWTBlackPaintable(this::SWTBlackPaintable)
-    this.basicSetColorUtil = nothing
-    this.BLACK = nothing
     this.basicSetColorUtil = AllBinary.getInstance(BasicColorSetUtil)
     this.BLACK = AllBinary.getInstance(BasicColorFactory).BLACK
     nothing
 end
 
 function initSWTBlackPaintable(this::SWTBlackPaintable)
-    initPaintable(this)
+    jInitBase(:Paintable, this)
     initFieldsSWTBlackPaintable(this)
 end
 
@@ -43,7 +46,7 @@ function newSWTBlackPaintable()
 end
 
 
-function paint(this::SWTBlackPaintable, graphics)
+function paint(this::SWTBlackPaintable, graphics::jOverloadType(:Graphics))
         AllBinary.setBasicColorP(this.basicSetColorUtil, graphics, this.BLACK)
         nothing
 end

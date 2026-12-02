@@ -1,5 +1,8 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.math.AngleFactory
+# java-import org.allbinary.math.AngleInfo
+# java-import org.allbinary.util.CircularIndexUtil
 
 # extends RotationAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullRotationAnimation <: JObject
@@ -12,22 +15,23 @@ function initFieldsNullRotationAnimation(this::NullRotationAnimation)
 end
 
 
-function createTotalAngle(::Type{NullRotationAnimation}, angleInfo, totalAngle, animationBehavior)
-        return newNullRotationAnimation(angleInfo, AllBinary.createInstance(CircularIndexUtil, totalAngle ÷ AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(angleInfo))), animationBehavior)
+function createTotalAngle(::Type{NullRotationAnimation}, angleInfo::jOverloadType(:AngleInfo), totalAngle, animationBehavior::jOverloadType(:AnimationBehavior))
+        return AllBinary.newNullRotationAnimation(angleInfo, AllBinary.createInstance(CircularIndexUtil, jDivide(totalAngle, AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(angleInfo)))), animationBehavior)
 end
 
 
-function createQuarter(::Type{NullRotationAnimation}, animationBehavior)
-        return newNullRotationAnimation(AllBinary.getInstance(AngleInfo, AllBinary.getInstance(AngleFactory).QUARTER_TOTAL_ANGLE), AllBinary.createInstance(CircularIndexUtil, Int32(4)), animationBehavior)
+function createQuarter(::Type{NullRotationAnimation}, animationBehavior::jOverloadType(:AnimationBehavior))
+        return AllBinary.newNullRotationAnimation(AllBinary.getInstance(AngleInfo, AllBinary.getInstance(AngleFactory).QUARTER_TOTAL_ANGLE), AllBinary.createInstance(CircularIndexUtil, (4 % Int32)), animationBehavior)
 end
 
 
-function initNullRotationAnimation(this::NullRotationAnimation, angleInfo, circularIndexUtil, animationBehavior)
-        initRotationAnimation(this, angleInfo, circularIndexUtil, animationBehavior)
+function initNullRotationAnimation(this::NullRotationAnimation, angleInfo::jOverloadType(:AngleInfo), circularIndexUtil::jOverloadType(:CircularIndexUtil), animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:RotationAnimation, this, angleInfo, circularIndexUtil, animationBehavior)
         nothing
 end
 
-function newNullRotationAnimation(angleInfo, circularIndexUtil, animationBehavior)
+function newNullRotationAnimation(angleInfo::jOverloadType(:AngleInfo), circularIndexUtil::jOverloadType(:CircularIndexUtil), animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(NullRotationAnimation)
     this = NullRotationAnimation()
     initNullRotationAnimation(this, angleInfo, circularIndexUtil, animationBehavior)
     this
@@ -35,6 +39,6 @@ end
 
 
 function getAnimationSize(this::NullRotationAnimation)
-        return Int32(0)
+        return (0 % Int32)
 end
 

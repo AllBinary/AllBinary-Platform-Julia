@@ -14,12 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt.jcehelper
+# java-import java.security.spec.KeySpec
+# java-import javax.crypto.spec.DESKeySpec
+# java-import javax.crypto.spec.DESedeKeySpec
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct KeySpecFactory <: JObject
     DES::Any
     DESEDE::Any
     BLOWFISH::Any
-    KeySpecFactory() = new()
+    KeySpecFactory() = new(nothing, nothing, nothing)
 end
 
 const KeySpecFactory_instanceValue = Ref{Any}(nothing)
@@ -27,7 +33,7 @@ const KeySpecFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{KeySpecFactory})
     if !KeySpecFactory_instanceSet[]
         KeySpecFactory_instanceSet[] = true
-        KeySpecFactory_instanceValue[] = newKeySpecFactory()
+        KeySpecFactory_instanceValue[] = AllBinary.newKeySpecFactory()
     end
     KeySpecFactory_instanceValue[]
 end
@@ -37,9 +43,6 @@ function staticSet_instance(::Type{KeySpecFactory}, value)
 end
 
 function initFieldsKeySpecFactory(this::KeySpecFactory)
-    this.DES = nothing
-    this.DESEDE = nothing
-    this.BLOWFISH = nothing
     this.DES = "DES"
     this.DESEDE = "DESede"
     this.BLOWFISH = "Blowfish"
@@ -59,6 +62,7 @@ function initKeySpecFactory(this::KeySpecFactory)
 end
 
 function newKeySpecFactory()
+    initializeJavaClass(KeySpecFactory)
     this = KeySpecFactory()
     initKeySpecFactory(this)
     this
@@ -68,10 +72,10 @@ end
 function getInstance(this::KeySpecFactory, algorithm, keyData)
         try
             local tsUtil = AllBinary.getInstance(TsUtil)
-            if AllBinary.compareTo(tsUtil, algorithm, this.DES) == Int32(0)
-                return newDESKeySpec(keyData)
-            elseif AllBinary.compareTo(tsUtil, algorithm, this.DESEDE) == Int32(0)
-                return newDESedeKeySpec(keyData)
+            if AllBinary.compareTo(tsUtil, algorithm, this.DES) == (0 % Int32)
+                return AllBinary.newDESKeySpec(keyData)
+            elseif AllBinary.compareTo(tsUtil, algorithm, this.DESEDE) == (0 % Int32)
+                return AllBinary.newDESedeKeySpec(keyData)
             else
                 throw(jNewException("RuntimeException", ""))
             end

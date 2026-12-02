@@ -14,29 +14,35 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item.validation
+# java-import org.allbinary.game.input.TextNotificationUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.string.StringValidationUtil
+# java-import org.allbinary.logic.util.visitor.Visitor
+# java-import org.allbinary.string.CommonStrings
 
 # extends Visitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TextItemUserIdentifierVisitor <: JObject
     logUtil::Any
-    TextItemUserIdentifierVisitor() = new()
+    TextItemUserIdentifierVisitor() = new(nothing)
 end
 
 
 function initFieldsTextItemUserIdentifierVisitor(this::TextItemUserIdentifierVisitor)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
 
 
 function initTextItemUserIdentifierVisitor(this::TextItemUserIdentifierVisitor)
-        initVisitor(this)
+        jInitBase(:Visitor, this)
         initFieldsTextItemUserIdentifierVisitor(this)
         nothing
         nothing
 end
 
 function newTextItemUserIdentifierVisitor()
+    initializeJavaClass(TextItemUserIdentifierVisitor)
     this = TextItemUserIdentifierVisitor()
     initTextItemUserIdentifierVisitor(this)
     this
@@ -45,8 +51,8 @@ end
 
 function visit(this::TextItemUserIdentifierVisitor, anyType)
         local value = (anyType)
-        if jLength(value) < Int32(2)
-            local charValue::UInt16 = jCharAt(value, Int32(0))
+        if jLength(value) < (2 % Int32)
+            local charValue::UInt16 = jCharAt(value, (0 % Int32))
             local stringValidationUtil = AllBinary.getInstance(StringValidationUtil)
             if AllBinary.isNumber(stringValidationUtil, value)
                 return AllBinary.getInstance(BooleanFactory).TRUE
@@ -68,7 +74,7 @@ end
 
 
 function isLetter(this::TextItemUserIdentifierVisitor, charValue)
-        local value::Int32 = ((charValue) % Int32)
-        return (value > Int32(64) && value < Int32(91)) || (value > Int32(96) && value < Int32(123))
+        local value::Int32 = jNarrow(Int32, charValue)
+        return (value > (64 % Int32) && value < (91 % Int32)) || (value > (96 % Int32) && value < (123 % Int32))
 end
 

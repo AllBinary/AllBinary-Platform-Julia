@@ -14,29 +14,35 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.input.PlayerGameInput
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.game.score.displayable.HighScoresCanvas
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends PlayerGameInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HighScoresCanvasInputProcessor <: JObject
     highScoresCanvas::Any
-    HighScoresCanvasInputProcessor() = new()
+    HighScoresCanvasInputProcessor() = new(nothing)
 end
 
 
 function initFieldsHighScoresCanvasInputProcessor(this::HighScoresCanvasInputProcessor)
-    this.highScoresCanvas = nothing
     
     nothing
 end
 
 
-function initHighScoresCanvasInputProcessor(this::HighScoresCanvasInputProcessor, highScoresCanvas)
-        initPlayerGameInput(this, newBasicArrayListD(), newBasicArrayListD(), -Int32(1))
+function initHighScoresCanvasInputProcessor(this::HighScoresCanvasInputProcessor, highScoresCanvas::jOverloadType(:HighScoresCanvas))
+        jInitBase(:PlayerGameInput, this, AllBinary.newBasicArrayListD(), AllBinary.newBasicArrayListD(), -(1 % Int32))
         initFieldsHighScoresCanvasInputProcessor(this)
         this.highScoresCanvas = highScoresCanvas
         nothing
 end
 
-function newHighScoresCanvasInputProcessor(highScoresCanvas)
+function newHighScoresCanvasInputProcessor(highScoresCanvas::jOverloadType(:HighScoresCanvas))
+    initializeJavaClass(HighScoresCanvasInputProcessor)
     this = HighScoresCanvasInputProcessor()
     initHighScoresCanvasInputProcessor(this, highScoresCanvas)
     this
@@ -55,28 +61,49 @@ function close(this::HighScoresCanvasInputProcessor)
 end
 
 
-function onPressGameKeyEvent(this::HighScoresCanvasInputProcessor, gameKeyEvent)
-        AllBinary.onPressGameKeyEvent(this, gameKeyEvent)
+function onPressGameKeyEvent(this::HighScoresCanvasInputProcessor, gameKeyEvent::jOverloadType(:GameKeyEvent))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
+        jSuperInvoke(AllBinary.onPressGameKeyEvent, PlayerGameInput, this, gameKeyEvent)
         AllBinary.update(this)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function onDownGameKeyEvent(this::HighScoresCanvasInputProcessor, gameKeyEvent)
-        AllBinary.onDownGameKeyEvent(this, gameKeyEvent)
+function onDownGameKeyEvent(this::HighScoresCanvasInputProcessor, gameKeyEvent::jOverloadType(:GameKeyEvent))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
+        jSuperInvoke(AllBinary.onDownGameKeyEvent, PlayerGameInput, this, gameKeyEvent)
         AllBinary.update(this)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function onUpGameKeyEvent(this::HighScoresCanvasInputProcessor, gameKeyEvent)
-        AllBinary.onUpGameKeyEvent(this, gameKeyEvent)
+function onUpGameKeyEvent(this::HighScoresCanvasInputProcessor, gameKeyEvent::jOverloadType(:GameKeyEvent))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
+        jSuperInvoke(AllBinary.onUpGameKeyEvent, PlayerGameInput, this, gameKeyEvent)
         AllBinary.update(this)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function paint(this::HighScoresCanvasInputProcessor, graphics)
+function paint(this::HighScoresCanvasInputProcessor, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.motion.action
+# java-import org.allbinary.game.input.CompleteMotionGestureInputEvent
+# java-import org.allbinary.game.input.GameKey
+# java-import org.allbinary.game.input.GameKeyEventSourceInterface
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.game.input.event.GameKeyEventFactory
+# java-import org.allbinary.game.input.mapping.InputToGameKeyMapping
+# java-import org.allbinary.input.motion.gesture.MotionGestureInput
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces GameKeyCompleteMotionGestureInputEvent GameKeyEventSourceInterface
 
 # extends CompleteMotionGestureInputEvent: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameKeyCompleteMotionGestureInputEvent <: JObject
@@ -22,16 +31,11 @@ mutable struct GameKeyCompleteMotionGestureInputEvent <: JObject
     gameKey::Any
     gameKeyEvent::Any
     inputToGameKeyMapping::Any
-    GameKeyCompleteMotionGestureInputEvent() = new()
+    GameKeyCompleteMotionGestureInputEvent() = new(nothing, Int32(0), nothing, nothing, nothing)
 end
 
 
 function initFieldsGameKeyCompleteMotionGestureInputEvent(this::GameKeyCompleteMotionGestureInputEvent)
-    this.gameKeyEventFactory = nothing
-    this.SOURCE_ID = Int32(0)
-    this.gameKey = nothing
-    this.gameKeyEvent = nothing
-    this.inputToGameKeyMapping = nothing
     this.gameKeyEventFactory = AllBinary.getInstance(GameKeyEventFactory)
     this.SOURCE_ID = this.gameKeyEventFactory.MOTION_GESTURE_SOURCE_ID
     this.gameKey = staticGet_NULL_GAME_KEY(GameKey)
@@ -41,8 +45,8 @@ function initFieldsGameKeyCompleteMotionGestureInputEvent(this::GameKeyCompleteM
 end
 
 
-function initGameKeyCompleteMotionGestureInputEvent(this::GameKeyCompleteMotionGestureInputEvent, name, motionGestureInput, inputToGameKeyMapping)
-        initCompleteMotionGestureInputEvent(this, name, motionGestureInput)
+function initGameKeyCompleteMotionGestureInputEvent(this::GameKeyCompleteMotionGestureInputEvent, name, motionGestureInput::jOverloadType(:MotionGestureInput), inputToGameKeyMapping::jOverloadType(:InputToGameKeyMapping))
+        jInitBase(:CompleteMotionGestureInputEvent, this, name, motionGestureInput)
         initFieldsGameKeyCompleteMotionGestureInputEvent(this)
         this.inputToGameKeyMapping = inputToGameKeyMapping
         AllBinary.add(AllBinary.getInstance(GameKeyCompleteMotionGestureInputEventFactory), this)
@@ -50,7 +54,8 @@ function initGameKeyCompleteMotionGestureInputEvent(this::GameKeyCompleteMotionG
         nothing
 end
 
-function newGameKeyCompleteMotionGestureInputEvent(name, motionGestureInput, inputToGameKeyMapping)
+function newGameKeyCompleteMotionGestureInputEvent(name, motionGestureInput::jOverloadType(:MotionGestureInput), inputToGameKeyMapping::jOverloadType(:InputToGameKeyMapping))
+    initializeJavaClass(GameKeyCompleteMotionGestureInputEvent)
     this = GameKeyCompleteMotionGestureInputEvent()
     initGameKeyCompleteMotionGestureInputEvent(this, name, motionGestureInput, inputToGameKeyMapping)
     this
@@ -74,7 +79,7 @@ function update(this::GameKeyCompleteMotionGestureInputEvent)
 end
 
 
-function setGameKeyEvent(this::GameKeyCompleteMotionGestureInputEvent, gameKeyEvent)
+function setGameKeyEvent(this::GameKeyCompleteMotionGestureInputEvent, gameKeyEvent::jOverloadType(:GameKeyEvent))
         this.gameKeyEvent = gameKeyEvent
         nothing
 end
@@ -85,7 +90,7 @@ function getGameKeyEvent(this::GameKeyCompleteMotionGestureInputEvent)
 end
 
 
-function setGameKey(this::GameKeyCompleteMotionGestureInputEvent, gameKey)
+function setGameKey(this::GameKeyCompleteMotionGestureInputEvent, gameKey::jOverloadType(:GameKey))
         this.gameKey = gameKey
         nothing
 end

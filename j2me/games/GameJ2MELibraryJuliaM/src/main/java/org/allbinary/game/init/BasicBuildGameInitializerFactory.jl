@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.init
+# java-interfaces BasicBuildGameInitializerFactory GameInitializationInterfaceFactoryInterface
 
 mutable struct BasicBuildGameInitializerFactory <: JObject
     BasicBuildGameInitializerFactory() = new()
@@ -24,7 +25,7 @@ const BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYS
 function staticGet_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(::Type{BasicBuildGameInitializerFactory})
     if !BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYSet[]
         BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYSet[] = true
-        BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYValue[] = newBasicBuildGameInitializerFactory()
+        BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYValue[] = AllBinary.newBasicBuildGameInitializerFactory()
     end
     BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYValue[]
 end

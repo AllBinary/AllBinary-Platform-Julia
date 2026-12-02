@@ -24,7 +24,7 @@ const MotionGestureConfigurationFactory_configSet = Ref(false)
 function staticGet_config(::Type{MotionGestureConfigurationFactory})
     if !MotionGestureConfigurationFactory_configSet[]
         MotionGestureConfigurationFactory_configSet[] = true
-        MotionGestureConfigurationFactory_configValue[] = newMotionGestureConfiguration()
+        MotionGestureConfigurationFactory_configValue[] = AllBinary.newMotionGestureConfiguration()
     end
     MotionGestureConfigurationFactory_configValue[]
 end
@@ -45,6 +45,7 @@ function initMotionGestureConfigurationFactory(this::MotionGestureConfigurationF
 end
 
 function newMotionGestureConfigurationFactory()
+    initializeJavaClass(MotionGestureConfigurationFactory)
     this = MotionGestureConfigurationFactory()
     initMotionGestureConfigurationFactory(this)
     this

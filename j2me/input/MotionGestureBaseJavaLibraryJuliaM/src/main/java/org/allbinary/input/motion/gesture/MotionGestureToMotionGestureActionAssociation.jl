@@ -14,31 +14,32 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture
+# java-import org.allbinary.game.input.CompleteMotionGestureInputEvent
+# java-import org.allbinary.util.BasicArrayList
 
 mutable struct MotionGestureToMotionGestureActionAssociation <: JObject
     list::Any
     motionGestureAction::Any
-    MotionGestureToMotionGestureActionAssociation() = new()
+    MotionGestureToMotionGestureActionAssociation() = new(nothing, nothing)
 end
 
 
 function initFieldsMotionGestureToMotionGestureActionAssociation(this::MotionGestureToMotionGestureActionAssociation)
-    this.list = nothing
-    this.motionGestureAction = nothing
     
     
     nothing
 end
 
 
-function initMotionGestureToMotionGestureActionAssociation(this::MotionGestureToMotionGestureActionAssociation, list, commandAction)
+function initMotionGestureToMotionGestureActionAssociation(this::MotionGestureToMotionGestureActionAssociation, list::jOverloadType(:BasicArrayList), commandAction::jOverloadType(:CompleteMotionGestureInputEvent))
         initFieldsMotionGestureToMotionGestureActionAssociation(this)
         this.list = list
         this.motionGestureAction = commandAction
         nothing
 end
 
-function newMotionGestureToMotionGestureActionAssociation(list, commandAction)
+function newMotionGestureToMotionGestureActionAssociation(list::jOverloadType(:BasicArrayList), commandAction::jOverloadType(:CompleteMotionGestureInputEvent))
+    initializeJavaClass(MotionGestureToMotionGestureActionAssociation)
     this = MotionGestureToMotionGestureActionAssociation()
     initMotionGestureToMotionGestureActionAssociation(this, list, commandAction)
     this
@@ -50,7 +51,7 @@ function getMotionGesture(this::MotionGestureToMotionGestureActionAssociation)
 end
 
 
-function setMotionGestures(this::MotionGestureToMotionGestureActionAssociation, list)
+function setMotionGestures(this::MotionGestureToMotionGestureActionAssociation, list::jOverloadType(:BasicArrayList))
         this.list = list
         nothing
 end
@@ -61,20 +62,20 @@ function getCommandAction(this::MotionGestureToMotionGestureActionAssociation)
 end
 
 
-function setMotionGestureAction(this::MotionGestureToMotionGestureActionAssociation, commandAction)
+function setMotionGestureAction(this::MotionGestureToMotionGestureActionAssociation, commandAction::jOverloadType(:CompleteMotionGestureInputEvent))
         this.motionGestureAction = commandAction
         nothing
 end
 
 
-function isMotionGestureArrayEquals(this::MotionGestureToMotionGestureActionAssociation, aList)
+function isMotionGestureArrayEquals(this::MotionGestureToMotionGestureActionAssociation, aList::jOverloadType(:BasicArrayList))
         local size::Int32 = AllBinary.size(aList)
         if AllBinary.size(this.list) != size
             return false
         end
         let
-            local i::Int32 = size - Int32(1)
-            while i >= Int32(0)
+            local i::Int32 = size - (1 % Int32)
+            while i >= (0 % Int32)
             try
             if aList.objectArray[i + 1] != this.list.objectArray[i + 1]
                 return false

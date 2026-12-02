@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.view.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ViewPositionEvent <: JObject
@@ -27,11 +28,12 @@ end
 
 
 function initViewPositionEvent(this::ViewPositionEvent, anyType)
-        initAllBinaryEventObject(this, anyType)
+        jInitBase(:AllBinaryEventObject, this, anyType)
         nothing
 end
 
 function newViewPositionEvent(anyType)
+    initializeJavaClass(ViewPositionEvent)
     this = ViewPositionEvent()
     initViewPositionEvent(this, anyType)
     this

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
 
 # extends Input: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct J2MEGameKey <: JObject
@@ -27,9 +29,9 @@ end
 
 
 function initJ2MEGameKey(this::J2MEGameKey, key, keyName)
-        initInput(this, key, keyName)
+        jInitBase(:Input, this, key, keyName)
         local id::Int32 = AllBinary.getId(this)
-        if id >= Int32(0)
+        if id >= (0 % Int32)
             local inputFactory = AllBinary.getInstance(InputFactory)
             AllBinary.add(inputFactory, id, this)
         end
@@ -37,6 +39,7 @@ function initJ2MEGameKey(this::J2MEGameKey, key, keyName)
 end
 
 function newJ2MEGameKey(key, keyName)
+    initializeJavaClass(J2MEGameKey)
     this = J2MEGameKey()
     initJ2MEGameKey(this, key, keyName)
     this
@@ -44,7 +47,7 @@ end
 
 
 function toString(this::J2MEGameKey)
-        return AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "J2MEGameKey: "), AllBinary.toString(this)))
+        return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "J2MEGameKey: "), jSuperInvoke(AllBinary.toString, Input, this)))
 end
 
 

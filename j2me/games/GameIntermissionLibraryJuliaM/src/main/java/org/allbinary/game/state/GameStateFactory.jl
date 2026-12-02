@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.state
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct GameStateFactory <: JObject
     index::Int32
@@ -21,7 +22,7 @@ mutable struct GameStateFactory <: JObject
     PLAYING_GAME_STATE::Any
     SHOW_END_RESULT_GAME_STATE::Any
     SHOW_HIGH_SCORE_GAME_STATE::Any
-    GameStateFactory() = new()
+    GameStateFactory() = new(Int32(0), nothing, nothing, nothing, nothing)
 end
 
 const GameStateFactory_instanceValue = Ref{Any}(nothing)
@@ -39,12 +40,7 @@ function staticSet_instance(::Type{GameStateFactory}, value)
 end
 
 function initFieldsGameStateFactory(this::GameStateFactory)
-    this.index = Int32(0)
-    this.NO_GAME_STATE = nothing
-    this.PLAYING_GAME_STATE = nothing
-    this.SHOW_END_RESULT_GAME_STATE = nothing
-    this.SHOW_HIGH_SCORE_GAME_STATE = nothing
-    this.index = Int32(0)
+    this.index = (0 % Int32)
     this.NO_GAME_STATE = AllBinary.createGameState(this, "NO_GAME_STATE")
     this.PLAYING_GAME_STATE = AllBinary.createGameState(this, "PLAYING_GAME_STATE")
     this.SHOW_END_RESULT_GAME_STATE = AllBinary.createGameState(this, "SHOW_END_RESULT_GAME_STATE")
@@ -55,7 +51,7 @@ end
 
 function getInstance(::Type{GameStateFactory})
         if staticGet_instance(GameStateFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(GameStateFactory, newGameStateFactory())
+            staticSet_instance(GameStateFactory, AllBinary.newGameStateFactory())
         end
         return (staticGet_instance(GameStateFactory))
 end
@@ -68,6 +64,7 @@ function initGameStateFactory(this::GameStateFactory)
 end
 
 function newGameStateFactory()
+    initializeJavaClass(GameStateFactory)
     this = GameStateFactory()
     initGameStateFactory(this)
     this
@@ -75,6 +72,6 @@ end
 
 
 function createGameState(this::GameStateFactory, name)
-        return newGameState(name, (let old = this.index; this.index += Int32(1); old end))
+        return AllBinary.newGameState(name, (let old = this.index; this.index += Int32(1); old end))
 end
 

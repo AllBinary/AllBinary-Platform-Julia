@@ -10,7 +10,7 @@ const OpenGLThreadUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLThreadUtil})
     if !OpenGLThreadUtil_instanceSet[]
         OpenGLThreadUtil_instanceSet[] = true
-        OpenGLThreadUtil_instanceValue[] = newOpenGLThreadUtil()
+        OpenGLThreadUtil_instanceValue[] = AllBinary.newOpenGLThreadUtil()
     end
     OpenGLThreadUtil_instanceValue[]
 end

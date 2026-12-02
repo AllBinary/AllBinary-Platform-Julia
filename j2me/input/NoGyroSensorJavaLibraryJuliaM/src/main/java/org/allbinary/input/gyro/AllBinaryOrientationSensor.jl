@@ -14,11 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.gyro
+# java-import org.allbinary.game.input.CompleteMotionGestureInputEventListenerInterface
+# java-import org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventListener
+# java-import org.allbinary.input.AllBinarySensor
+# java-import org.allbinary.logic.math.Orientation
 
 # extends AllBinarySensor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AllBinaryOrientationSensor <: JObject
     listener::Any
-    AllBinaryOrientationSensor() = new()
+    AllBinaryOrientationSensor() = new(nothing)
 end
 
 const AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORValue = Ref{Any}(nothing)
@@ -26,7 +30,7 @@ const AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORSet = Ref(fals
 function staticGet_NULL_ALLBINARY_ORIENTATION_SENSOR(::Type{AllBinaryOrientationSensor})
     if !AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORSet[]
         AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORSet[] = true
-        AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORValue[] = newAllBinaryOrientationSensor()
+        AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORValue[] = AllBinary.newAllBinaryOrientationSensor()
     end
     AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORValue[]
 end
@@ -36,26 +40,26 @@ function staticSet_NULL_ALLBINARY_ORIENTATION_SENSOR(::Type{AllBinaryOrientation
 end
 
 function initFieldsAllBinaryOrientationSensor(this::AllBinaryOrientationSensor)
-    this.listener = nothing
     this.listener = AllBinary.getInstance(NoCompleteMotionGestureInputEventListener)
     nothing
 end
 
 
-function setListener(this::AllBinaryOrientationSensor, completeMotionGestureInputEventListenerInterface)
+function setListener(this::AllBinaryOrientationSensor, completeMotionGestureInputEventListenerInterface::jOverloadType(:CompleteMotionGestureInputEventListenerInterface))
         this.listener = completeMotionGestureInputEventListenerInterface
         nothing
 end
 
 
 function initAllBinaryOrientationSensor(this::AllBinaryOrientationSensor)
-        initAllBinarySensor(this)
+        jInitBase(:AllBinarySensor, this)
         initFieldsAllBinaryOrientationSensor(this)
         nothing
         nothing
 end
 
 function newAllBinaryOrientationSensor()
+    initializeJavaClass(AllBinaryOrientationSensor)
     this = AllBinaryOrientationSensor()
     initAllBinaryOrientationSensor(this)
     this

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.paint
+# java-import javax.microedition.lcdui.Graphics
 
 # Java interface PaintableInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type PaintableInterface <: JObject end

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces AnimationListener EventListenerInterface
 
 # Java interface AnimationListener: Julia dispatches on the class so an interface is an abstract type
 abstract type AnimationListener <: JObject end

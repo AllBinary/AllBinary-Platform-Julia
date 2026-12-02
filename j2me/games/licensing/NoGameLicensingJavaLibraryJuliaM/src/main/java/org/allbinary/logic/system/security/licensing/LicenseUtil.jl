@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
+# java-import javax.microedition.lcdui.CommandListener
 
 mutable struct LicenseUtil <: JObject
     LicenseUtil() = new()
@@ -24,7 +25,7 @@ const LicenseUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{LicenseUtil})
     if !LicenseUtil_instanceSet[]
         LicenseUtil_instanceSet[] = true
-        LicenseUtil_instanceValue[] = newLicenseUtil()
+        LicenseUtil_instanceValue[] = AllBinary.newLicenseUtil()
     end
     LicenseUtil_instanceValue[]
 end
@@ -60,17 +61,31 @@ end
 
 
 function isRunning(this::LicenseUtil)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         return false
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function setRunning(this::LicenseUtil, running)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         nothing
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function shouldWait(this::LicenseUtil, commandListener)
+function shouldWait(this::LicenseUtil, commandListener::jOverloadType(:CommandListener))
         return AllBinary.isRunning(this)
 end
 

@@ -14,11 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+# java-import org.allbinary.logic.communication.log.LogUtil
 
 mutable struct ThreadUtil <: JObject
     logUtil::Any
     JOIN::Any
-    ThreadUtil() = new()
+    ThreadUtil() = new(nothing, nothing)
 end
 
 const ThreadUtil_instanceValue = Ref{Any}(nothing)
@@ -26,7 +27,7 @@ const ThreadUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ThreadUtil})
     if !ThreadUtil_instanceSet[]
         ThreadUtil_instanceSet[] = true
-        ThreadUtil_instanceValue[] = newThreadUtil()
+        ThreadUtil_instanceValue[] = AllBinary.newThreadUtil()
     end
     ThreadUtil_instanceValue[]
 end
@@ -36,8 +37,6 @@ function staticSet_instance(::Type{ThreadUtil}, value)
 end
 
 function initFieldsThreadUtil(this::ThreadUtil)
-    this.logUtil = nothing
-    this.JOIN = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.JOIN = "join"
     nothing
@@ -59,7 +58,7 @@ function getInstance(::Type{ThreadUtil})
 end
 
 
-function isRunning(this::ThreadUtil, thread)
+function isRunning(this::ThreadUtil, thread::jOverloadType(:Thread))
         if thread !== nothing && AllBinary.isAlive(thread)
             return true
         else
@@ -68,7 +67,7 @@ function isRunning(this::ThreadUtil, thread)
 end
 
 
-function join(this::ThreadUtil, thread)
+function join(this::ThreadUtil, thread::jOverloadType(:Thread))
         if AllBinary.isRunning(AllBinary.getInstance(ThreadUtil), thread)
             AllBinary.putF(this.logUtil, "Waiting for Thread To Join/End", this, this.JOIN)
             AllBinary.join(thread)

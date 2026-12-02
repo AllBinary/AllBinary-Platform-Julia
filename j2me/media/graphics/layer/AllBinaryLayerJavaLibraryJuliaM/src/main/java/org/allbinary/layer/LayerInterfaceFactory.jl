@@ -14,12 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.util.BasicArrayListUtil
 
 mutable struct LayerInterfaceFactory <: JObject
     logUtil::Any
     list::Any
     HASHTABLE_LABEL::Any
-    LayerInterfaceFactory() = new()
+    LayerInterfaceFactory() = new(nothing, nothing, nothing)
 end
 
 const LayerInterfaceFactory_SINGLETONValue = Ref{Any}(nothing)
@@ -27,7 +35,7 @@ const LayerInterfaceFactory_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{LayerInterfaceFactory})
     if !LayerInterfaceFactory_SINGLETONSet[]
         LayerInterfaceFactory_SINGLETONSet[] = true
-        LayerInterfaceFactory_SINGLETONValue[] = newLayerInterfaceFactory()
+        LayerInterfaceFactory_SINGLETONValue[] = AllBinary.newLayerInterfaceFactory()
     end
     LayerInterfaceFactory_SINGLETONValue[]
 end
@@ -37,9 +45,6 @@ function staticSet_SINGLETON(::Type{LayerInterfaceFactory}, value)
 end
 
 function initFieldsLayerInterfaceFactory(this::LayerInterfaceFactory)
-    this.logUtil = nothing
-    this.list = nothing
-    this.HASHTABLE_LABEL = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.list = AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
     this.HASHTABLE_LABEL = "Hashtable: "
@@ -63,21 +68,21 @@ end
 
 
 function init(this::LayerInterfaceFactory)
-        this.list = newBasicArrayListD()
+        this.list = AllBinary.newBasicArrayListD()
         nothing
 end
 
 
-function getNexInstance(this::LayerInterfaceFactory, hashtable, x, y, z)
+function getNexInstance(this::LayerInterfaceFactory, hashtable::jOverloadType(:ABHashtable), x, y, z)
         local commonStrings = AllBinary.getInstance(CommonStrings)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.HASHTABLE_LABEL), AllBinary.toString(AllBinary.getInstance(StringUtil), hashtable))), this, commonStrings.GET_INSTANCE)
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.HASHTABLE_LABEL), AllBinary.toString(AllBinary.getInstance(StringUtil), hashtable))), this, commonStrings.GET_INSTANCE)
         local typeInteger = (AllBinary.get(hashtable, (staticGet_ID(Layer))))
-        local layerInterfaceFactoryInterface = (this.list.objectArray[AllBinary.intValue(typeInteger) - Int32(1) + 1])
+        local layerInterfaceFactoryInterface = (this.list.objectArray[AllBinary.intValue(typeInteger) - (1 % Int32) + 1])
         return AllBinary.getNextInstance(layerInterfaceFactoryInterface, hashtable, x, y, z)
 end
 
 
-function add(this::LayerInterfaceFactory, layerInterfaceFactoryInterface)
+function add(this::LayerInterfaceFactory, layerInterfaceFactoryInterface::jOverloadType(:LayerInterfaceFactoryInterface))
         AllBinary.add(this.list, layerInterfaceFactoryInterface)
         nothing
 end

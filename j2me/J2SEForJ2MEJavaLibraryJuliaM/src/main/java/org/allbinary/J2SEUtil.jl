@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary
+# java-import java.util.HashMap
+# java-import java.util.Map
+# java-import java.util.Set
 
 #J2SEForJ2ME
 mutable struct J2SEUtil <: JObject
@@ -25,7 +28,7 @@ const J2SEUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{J2SEUtil})
     if !J2SEUtil_instanceSet[]
         J2SEUtil_instanceSet[] = true
-        J2SEUtil_instanceValue[] = newJ2SEUtil()
+        J2SEUtil_instanceValue[] = AllBinary.newJ2SEUtil()
     end
     J2SEUtil_instanceValue[]
 end
@@ -54,19 +57,19 @@ function getInstance(::Type{J2SEUtil})
 end
 
 
-function getHashMapAsArray(this::J2SEUtil, hashMap)
+function getHashMapAsArray(this::J2SEUtil, hashMap::jOverloadType(:HashMap))
         local objectArray = AllBinary.toArray(AllBinary.keySet(hashMap))
         return objectArray
 end
 
 
-function getMapAsArray(this::J2SEUtil, map)
+function getMapAsArray(this::J2SEUtil, map::jOverloadType(:Map))
         local objectArray = AllBinary.toArray(AllBinary.keySet(map))
         return objectArray
 end
 
 
-function getSetAsArray(this::J2SEUtil, set)
+function getSetAsArray(this::J2SEUtil, set::jOverloadType(:Set))
         local objectArray = AllBinary.toArray(set)
         return objectArray
 end

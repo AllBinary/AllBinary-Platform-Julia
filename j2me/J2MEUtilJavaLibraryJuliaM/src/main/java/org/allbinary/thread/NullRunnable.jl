@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
 
 # extends ARunnable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullRunnable <: JObject
@@ -25,7 +28,7 @@ const NullRunnable_instanceSet = Ref(false)
 function staticGet_instance(::Type{NullRunnable})
     if !NullRunnable_instanceSet[]
         NullRunnable_instanceSet[] = true
-        NullRunnable_instanceValue[] = newNullRunnable()
+        NullRunnable_instanceValue[] = AllBinary.newNullRunnable()
     end
     NullRunnable_instanceValue[]
 end
@@ -45,13 +48,14 @@ end
 
 
 function initNullRunnable(this::NullRunnable)
-        initARunnable(this)
+        jInitBase(:ARunnable, this)
         initFieldsNullRunnable(this)
         nothing
         nothing
 end
 
 function newNullRunnable()
+    initializeJavaClass(NullRunnable)
     this = NullRunnable()
     initNullRunnable(this)
     this

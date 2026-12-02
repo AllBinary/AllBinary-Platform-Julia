@@ -14,6 +14,25 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.init
+# java-import javax.microedition.lcdui.CommandListener
+# java-import org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory
+# java-import org.allbinary.game.configuration.GameConfigurationCentral
+# java-import org.allbinary.game.configuration.event.ChangedGameFeatureListener
+# java-import org.allbinary.game.configuration.feature.InputFeatureFactory
+# java-import org.allbinary.game.configuration.feature.MainFeatureFactory
+# java-import org.allbinary.game.input.PlatformInputMappingFactory
+# java-import org.allbinary.game.input.event.GameKeyEventFactory
+# java-import org.allbinary.game.resource.FeaturedResourceRelativeRelationshipFactory
+# java-import org.allbinary.game.resource.ResourceInitialization
+# java-import org.allbinary.game.resource.ResourceLoadingLevelFactory
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
+# java-import org.allbinary.image.GameFeatureImageCacheFactory
+# java-import org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput
+# java-import org.allbinary.input.motion.button.BasicTouchInputFactory
+# java-import org.allbinary.input.motion.button.CancelTouchButtonInputFactory
+# java-import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
+# java-interfaces BaseGameInitialization GameInitializationInterface
 
 mutable struct BaseGameInitialization <: JObject
     resourceInitializationArray::Any
@@ -25,7 +44,7 @@ mutable struct BaseGameInitialization <: JObject
     GAME_CHANGABLE_RESOURCES::Int32
     gameInitialized::Bool
     allLoaded::Bool
-    BaseGameInitialization() = new()
+    BaseGameInitialization() = new(nothing, Int32(0), false, Int32(0), Int32(0), Int32(0), Int32(0), false, false)
 end
 
 const BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONValue = Ref{Any}(nothing)
@@ -33,7 +52,7 @@ const BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONSet = Ref(false)
 function staticGet_NULL_BASE_GAME_INITIALIZATION(::Type{BaseGameInitialization})
     if !BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONSet[]
         BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONSet[] = true
-        BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONValue[] = newBaseGameInitialization(jNewArray(Any, Int32(0), nothing), Int32(0))
+        BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONValue[] = AllBinary.newBaseGameInitialization(jNewArray(Any, (0 % Int32), nothing), (0 % Int32))
     end
     BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONValue[]
 end
@@ -43,24 +62,15 @@ function staticSet_NULL_BASE_GAME_INITIALIZATION(::Type{BaseGameInitialization},
 end
 
 function initFieldsBaseGameInitialization(this::BaseGameInitialization)
-    this.resourceInitializationArray = nothing
-    this.portion = Int32(0)
-    this.initialized = false
-    this.EARLY_RESOURCES = Int32(0)
-    this.GAME_RESOURCES = Int32(0)
-    this.EARLY_CHANGABLE_RESOURCES = Int32(0)
-    this.GAME_CHANGABLE_RESOURCES = Int32(0)
-    this.gameInitialized = false
-    this.allLoaded = false
     
     
-    this.initialized = false
-    this.EARLY_RESOURCES = Int32(0)
-    this.GAME_RESOURCES = Int32(1)
-    this.EARLY_CHANGABLE_RESOURCES = Int32(2)
-    this.GAME_CHANGABLE_RESOURCES = Int32(3)
-    this.gameInitialized = false
-    this.allLoaded = false
+    
+    this.EARLY_RESOURCES = (0 % Int32)
+    this.GAME_RESOURCES = (1 % Int32)
+    this.EARLY_CHANGABLE_RESOURCES = (2 % Int32)
+    this.GAME_CHANGABLE_RESOURCES = (3 % Int32)
+    
+    
     nothing
 end
 
@@ -73,6 +83,7 @@ function initBaseGameInitialization(this::BaseGameInitialization, resourceInitia
 end
 
 function newBaseGameInitialization(resourceInitializationArray, portion)
+    initializeJavaClass(BaseGameInitialization)
     this = BaseGameInitialization()
     initBaseGameInitialization(this, resourceInitializationArray, portion)
     this
@@ -85,22 +96,22 @@ function initKey(this::BaseGameInitialization, portion)
 end
 
 
-function initKeyMapping(this::BaseGameInitialization, abeClientInformation, portion)
+function initKeyMapping(this::BaseGameInitialization, abeClientInformation::jOverloadType(:AbeClientInformationInterface), portion)
         if AllBinary.isChangedFeature(AllBinary.getInstance(ChangedGameFeatureListener), AllBinary.getInstance(InputFeatureFactory).INPUT_MAPPING)
             AllBinary.init(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory)), abeClientInformation)
-            AllBinary.addNormalPortion(AllBinary.getInstance(ProgressCanvasFactory), Int32(50), "Game Keys")
+            AllBinary.addNormalPortion(AllBinary.getInstance(ProgressCanvasFactory), (50 % Int32), "Game Keys")
             AllBinary.remove(AllBinary.getInstance(ChangedGameFeatureListener), AllBinary.getInstance(InputFeatureFactory).INPUT_MAPPING)
         end
         nothing
 end
 
 
-function init(this::BaseGameInitialization, abeClientInformation, commandListener, level)
+function init(this::BaseGameInitialization, abeClientInformation::jOverloadType(:AbeClientInformationInterface), commandListener::jOverloadType(:CommandListener), level)
         local resourceLoadingLevelFactory = AllBinary.getInstance(ResourceLoadingLevelFactory)
         if !AllBinary.isInitialized(this) && (level == AllBinary.getLevel(resourceLoadingLevelFactory.LOAD_ALL) || level == AllBinary.getLevel(resourceLoadingLevelFactory.LOAD_EARLY))
-            local localPortion::Int32 = Int32(40)
+            local localPortion::Int32 = (40 % Int32)
             if level == AllBinary.getLevel(resourceLoadingLevelFactory.LOAD_EARLY)
-                localPortion = Int32(8)
+                localPortion = (8 % Int32)
             end
             AllBinary.setInitialized(this, true)
             AllBinary.initKey(this, AllBinary.getPortion(this))
@@ -131,7 +142,7 @@ function resourceInitialization(this::BaseGameInitialization, level)
             if this.allLoaded
                 AllBinary.clearResources(this)
             end
-            if AllBinary.size(AllBinary.getList(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory))) == Int32(0)
+            if AllBinary.size(AllBinary.getList(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory))) == (0 % Int32)
                 AllBinary.init(this.resourceInitializationArray[this.EARLY_CHANGABLE_RESOURCES + 1])
             end
             AllBinary.init(this.resourceInitializationArray[this.GAME_CHANGABLE_RESOURCES + 1])

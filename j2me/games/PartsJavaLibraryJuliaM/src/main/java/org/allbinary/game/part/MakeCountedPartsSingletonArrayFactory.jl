@@ -14,11 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.part
+# java-import org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory
+# java-import org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryPool
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.util.BasicArrayListUtil
 
 mutable struct MakeCountedPartsSingletonArrayFactory <: JObject
     logUtil::Any
     list::Any
-    MakeCountedPartsSingletonArrayFactory() = new()
+    MakeCountedPartsSingletonArrayFactory() = new(nothing, nothing)
 end
 
 const MakeCountedPartsSingletonArrayFactory_instanceValue = Ref{Any}(nothing)
@@ -26,7 +34,7 @@ const MakeCountedPartsSingletonArrayFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{MakeCountedPartsSingletonArrayFactory})
     if !MakeCountedPartsSingletonArrayFactory_instanceSet[]
         MakeCountedPartsSingletonArrayFactory_instanceSet[] = true
-        MakeCountedPartsSingletonArrayFactory_instanceValue[] = newMakeCountedPartsSingletonArrayFactory()
+        MakeCountedPartsSingletonArrayFactory_instanceValue[] = AllBinary.newMakeCountedPartsSingletonArrayFactory()
     end
     MakeCountedPartsSingletonArrayFactory_instanceValue[]
 end
@@ -36,8 +44,6 @@ function staticSet_instance(::Type{MakeCountedPartsSingletonArrayFactory}, value
 end
 
 function initFieldsMakeCountedPartsSingletonArrayFactory(this::MakeCountedPartsSingletonArrayFactory)
-    this.logUtil = nothing
-    this.list = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.list = AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
     nothing
@@ -60,9 +66,9 @@ end
 
 
 function getUpdated(this::MakeCountedPartsSingletonArrayFactory, partInterfaceArray)
-        this.list = newBasicArrayListD()
+        this.list = AllBinary.newBasicArrayListD()
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < jArrayLength(partInterfaceArray)
             try
             AllBinary.add(this.list, partInterfaceArray[index + 1])
@@ -75,17 +81,17 @@ function getUpdated(this::MakeCountedPartsSingletonArrayFactory, partInterfaceAr
         local layerInterfaceFactoryInterface = nothing
         local size::Int32 = AllBinary.size(countedBasicArrayList)
         let
-            index = Int32(0)
+            index = (0 % Int32)
             while index < size
             try
             layerInterfaceFactoryInterface = (countedBasicArrayList.objectArray[index + 1])
-            AllBinary.add(this.list, newCountedLayerInterfaceFactoryPart(Int32(0), layerInterfaceFactoryInterface))
+            AllBinary.add(this.list, AllBinary.newCountedLayerInterfaceFactoryPart((0 % Int32), layerInterfaceFactoryInterface))
             finally
                 index += Int32(1)
             end
             end
         end
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "Total Parts: ")
         AllBinary.appendint(stringBuffer, AllBinary.size(this.list))
         AllBinary.append(stringBuffer, " Counted: ")
@@ -95,7 +101,7 @@ function getUpdated(this::MakeCountedPartsSingletonArrayFactory, partInterfaceAr
         local newPartInterfaceArray = jNewArray(Any, AllBinary.size(this.list), nothing)
         local newSize::Int32 = jArrayLength(newPartInterfaceArray)
         let
-            index = Int32(0)
+            index = (0 % Int32)
             while index < newSize
             try
             newPartInterfaceArray[index + 1] = (AllBinary.get(this.list, index))

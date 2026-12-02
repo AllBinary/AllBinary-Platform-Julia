@@ -48,7 +48,7 @@ function newURLGLOBALS()
 end
 
 
-function init(::Type{URLGLOBALS}, urlGlobalsInterface)
+function init(::Type{URLGLOBALS}, urlGlobalsInterface::jOverloadType(:UrlGlobalsInterface))
         staticSet_urlGlobalsInterface(URLGLOBALS, urlGlobalsInterface)
         nothing
 end

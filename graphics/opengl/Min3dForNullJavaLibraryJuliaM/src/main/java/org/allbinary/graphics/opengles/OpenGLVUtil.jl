@@ -25,7 +25,7 @@ const OpenGLVUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLVUtil})
     if !OpenGLVUtil_instanceSet[]
         OpenGLVUtil_instanceSet[] = true
-        OpenGLVUtil_instanceValue[] = newOpenGLVUtil()
+        OpenGLVUtil_instanceValue[] = AllBinary.newOpenGLVUtil()
     end
     OpenGLVUtil_instanceValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsOpenGLVUtil(this::OpenGLVUtil)
 end
 
 function initOpenGLVUtil(this::OpenGLVUtil)
-    initOpenGLVUtilBase(this)
+    jInitBase(:OpenGLVUtilBase, this)
     initFieldsOpenGLVUtil(this)
 end
 

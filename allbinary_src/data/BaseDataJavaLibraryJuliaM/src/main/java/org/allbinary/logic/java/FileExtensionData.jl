@@ -18,7 +18,7 @@
 mutable struct FileExtensionData <: JObject
     DOT_JAVA_SOURCE::Any
     JAVA_SOURCE::Any
-    FileExtensionData() = new()
+    FileExtensionData() = new(nothing, nothing)
 end
 
 const FileExtensionData_instanceValue = Ref{Any}(nothing)
@@ -26,7 +26,7 @@ const FileExtensionData_instanceSet = Ref(false)
 function staticGet_instance(::Type{FileExtensionData})
     if !FileExtensionData_instanceSet[]
         FileExtensionData_instanceSet[] = true
-        FileExtensionData_instanceValue[] = newFileExtensionData()
+        FileExtensionData_instanceValue[] = AllBinary.newFileExtensionData()
     end
     FileExtensionData_instanceValue[]
 end
@@ -36,8 +36,6 @@ function staticSet_instance(::Type{FileExtensionData}, value)
 end
 
 function initFieldsFileExtensionData(this::FileExtensionData)
-    this.DOT_JAVA_SOURCE = nothing
-    this.JAVA_SOURCE = nothing
     this.DOT_JAVA_SOURCE = ".java"
     this.JAVA_SOURCE = "java"
     nothing
@@ -56,6 +54,7 @@ function initFileExtensionData(this::FileExtensionData)
 end
 
 function newFileExtensionData()
+    initializeJavaClass(FileExtensionData)
     this = FileExtensionData()
     initFileExtensionData(this)
     this

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import java.io.FileNotFoundException
+# java-import org.allbinary.logic.io.file.AbFile
+# java-import org.allbinary.logic.io.file.AbFileNativeUtil
 
 # extends AbFileInputStream: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AbFileLocalInputStream <: JObject
@@ -26,12 +29,13 @@ function initFieldsAbFileLocalInputStream(this::AbFileLocalInputStream)
 end
 
 
-function initAbFileLocalInputStream(this::AbFileLocalInputStream, file)
-        initAbFileInputStream(this, AllBinary.getPath(AllBinary.get(AbFileNativeUtil, file)))
+function initAbFileLocalInputStream(this::AbFileLocalInputStream, file::jOverloadType(:AbFile))
+        jInitBase(:AbFileInputStream, this, AllBinary.getPath(AllBinary.get(AbFileNativeUtil, file)))
         nothing
 end
 
-function newAbFileLocalInputStream(file)
+function newAbFileLocalInputStream(file::jOverloadType(:AbFile))
+    initializeJavaClass(AbFileLocalInputStream)
     this = AbFileLocalInputStream()
     initAbFileLocalInputStream(this, file)
     this

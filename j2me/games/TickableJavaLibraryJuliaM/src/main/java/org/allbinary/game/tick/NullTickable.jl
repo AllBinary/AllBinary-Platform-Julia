@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.tick
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-interfaces NullTickable TickableInterface
 
 mutable struct NullTickable <: JObject
     NAME::Any
-    NullTickable() = new()
+    NullTickable() = new(nothing)
 end
 
 const NullTickable_SINGLETONValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const NullTickable_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{NullTickable})
     if !NullTickable_SINGLETONSet[]
         NullTickable_SINGLETONSet[] = true
-        NullTickable_SINGLETONValue[] = newNullTickable()
+        NullTickable_SINGLETONValue[] = AllBinary.newNullTickable()
     end
     NullTickable_SINGLETONValue[]
 end
@@ -35,7 +37,6 @@ function staticSet_SINGLETON(::Type{NullTickable}, value)
 end
 
 function initFieldsNullTickable(this::NullTickable)
-    this.NAME = nothing
     this.NAME = "NulLTickable"
     nothing
 end
@@ -56,7 +57,7 @@ function getInstance(::Type{NullTickable})
 end
 
 
-function processTick(this::NullTickable, allBinaryLayerManager)
+function processTick(this::NullTickable, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         nothing
         nothing
 end

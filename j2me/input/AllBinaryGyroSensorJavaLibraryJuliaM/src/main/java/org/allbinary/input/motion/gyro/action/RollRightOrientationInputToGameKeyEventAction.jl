@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gyro.action
+# java-import org.allbinary.game.input.PlatformInputMappingFactory
+# java-import org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent
+# java-import org.allbinary.input.gyro.OrientationMotionGestureFactory
+# java-import org.allbinary.logic.NullUtil
 
 # extends GameKeyCompleteMotionGestureInputEvent: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RollRightOrientationInputToGameKeyEventAction <: JObject
@@ -41,18 +45,19 @@ end
 
 function getInstance(::Type{RollRightOrientationInputToGameKeyEventAction})
         if staticGet_instance(RollRightOrientationInputToGameKeyEventAction) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(RollRightOrientationInputToGameKeyEventAction, newRollRightOrientationInputToGameKeyEventAction())
+            staticSet_instance(RollRightOrientationInputToGameKeyEventAction, AllBinary.newRollRightOrientationInputToGameKeyEventAction())
         end
         return (staticGet_instance(RollRightOrientationInputToGameKeyEventAction))
 end
 
 
 function initRollRightOrientationInputToGameKeyEventAction(this::RollRightOrientationInputToGameKeyEventAction)
-        initGameKeyCompleteMotionGestureInputEvent(this, "Roll Right Action", AllBinary.getInstance(OrientationMotionGestureFactory).ROLL_RIGHT, AllBinary.getInputMapping(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))))
+        jInitBase(:GameKeyCompleteMotionGestureInputEvent, this, "Roll Right Action", AllBinary.getInstance(OrientationMotionGestureFactory).ROLL_RIGHT, AllBinary.getInputMapping(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))))
         nothing
 end
 
 function newRollRightOrientationInputToGameKeyEventAction()
+    initializeJavaClass(RollRightOrientationInputToGameKeyEventAction)
     this = RollRightOrientationInputToGameKeyEventAction()
     initRollRightOrientationInputToGameKeyEventAction(this)
     this

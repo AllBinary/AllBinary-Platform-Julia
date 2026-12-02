@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
+# java-import javax.microedition.khronos.opengles.GL10
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct ShaderInitializer <: JObject
     commonStrings::Any
-    ShaderInitializer() = new()
+    ShaderInitializer() = new(nothing)
 end
 
 const ShaderInitializer_instanceValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const ShaderInitializer_instanceSet = Ref(false)
 function staticGet_instance(::Type{ShaderInitializer})
     if !ShaderInitializer_instanceSet[]
         ShaderInitializer_instanceSet[] = true
-        ShaderInitializer_instanceValue[] = newShaderInitializer()
+        ShaderInitializer_instanceValue[] = AllBinary.newShaderInitializer()
     end
     ShaderInitializer_instanceValue[]
 end
@@ -35,7 +37,6 @@ function staticSet_instance(::Type{ShaderInitializer}, value)
 end
 
 function initFieldsShaderInitializer(this::ShaderInitializer)
-    this.commonStrings = nothing
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     nothing
 end
@@ -56,7 +57,7 @@ function getInstance(::Type{ShaderInitializer})
 end
 
 
-function init(this::ShaderInitializer, gl, shader, attributeArray)
-        return -Int32(1)
+function init(this::ShaderInitializer, gl::jOverloadType(:GL10), shader, attributeArray)
+        return -(1 % Int32)
 end
 

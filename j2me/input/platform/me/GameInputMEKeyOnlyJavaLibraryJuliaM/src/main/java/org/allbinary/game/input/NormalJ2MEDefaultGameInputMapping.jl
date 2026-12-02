@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.configuration.persistance.GamePersistanceStrings
+# java-import org.allbinary.game.input.mapping.InputToGameKeyMapping
+# java-import org.allbinary.game.input.mapping.PersistentInputMapping
 
 # extends PersistentInputMapping: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NormalJ2MEDefaultGameInputMapping <: JObject
@@ -27,7 +30,7 @@ end
 
 
 function initNormalJ2MEDefaultGameInputMapping(this::NormalJ2MEDefaultGameInputMapping)
-        initPersistentInputMapping(this, AllBinary.getInstance(GamePersistanceStrings).DEFAULT_INPUT_MAPPING_RECORD_ID)
+        jInitBase(:PersistentInputMapping, this, AllBinary.getInstance(GamePersistanceStrings).DEFAULT_INPUT_MAPPING_RECORD_ID)
         local inputToGameKeyMapping = AllBinary.getInputMapping(this)
         local gameKeyFactory = AllBinary.getInstance(GameKeyFactory)
         AllBinary.add(inputToGameKeyMapping, gameKeyFactory.UP, gameKeyFactory.KEY_NUM2)
@@ -57,6 +60,7 @@ function initNormalJ2MEDefaultGameInputMapping(this::NormalJ2MEDefaultGameInputM
 end
 
 function newNormalJ2MEDefaultGameInputMapping()
+    initializeJavaClass(NormalJ2MEDefaultGameInputMapping)
     this = NormalJ2MEDefaultGameInputMapping()
     initNormalJ2MEDefaultGameInputMapping(this)
     this

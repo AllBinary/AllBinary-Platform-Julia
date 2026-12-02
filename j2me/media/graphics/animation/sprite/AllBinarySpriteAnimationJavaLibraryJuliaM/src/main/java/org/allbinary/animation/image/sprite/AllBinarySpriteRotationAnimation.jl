@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image.sprite
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.game.Sprite
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.direction.Direction
+# java-import org.allbinary.math.Angle
+# java-import org.allbinary.math.AngleFactory
+# java-import org.allbinary.math.AngleInfo
 
 # extends HackRotationSpriteIndexedAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AllBinarySpriteRotationAnimation <: JObject
@@ -26,13 +33,14 @@ function initFieldsAllBinarySpriteRotationAnimation(this::AllBinarySpriteRotatio
 end
 
 
-function initAllBinarySpriteRotationAnimation(this::AllBinarySpriteRotationAnimation, sprite, image, animationBehavior)
-        initHackRotationSpriteIndexedAnimation(this, sprite, image, AllBinary.getInstance(AngleInfo, (((AllBinary.getInstance(AngleFactory).TOTAL_ANGLE / AllBinary.getRawFrameCount(sprite))) % Int16)), animationBehavior)
+function initAllBinarySpriteRotationAnimation(this::AllBinarySpriteRotationAnimation, sprite::jOverloadType(:Sprite), image::jOverloadType(:Image), animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:HackRotationSpriteIndexedAnimation, this, sprite, image, AllBinary.getInstance(AngleInfo, jNarrow(Int16, (jDivide(AllBinary.getInstance(AngleFactory).TOTAL_ANGLE, AllBinary.getRawFrameCount(sprite))))), animationBehavior)
         AllBinary.adjustAngle(this.angleInfo, AllBinary.getFrame(this.sprite))
         nothing
 end
 
-function newAllBinarySpriteRotationAnimation(sprite, image, animationBehavior)
+function newAllBinarySpriteRotationAnimation(sprite::jOverloadType(:Sprite), image::jOverloadType(:Image), animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(AllBinarySpriteRotationAnimation)
     this = AllBinarySpriteRotationAnimation()
     initAllBinarySpriteRotationAnimation(this, sprite, image, animationBehavior)
     this
@@ -53,14 +61,14 @@ function previousRotation(this::AllBinarySpriteRotationAnimation)
 end
 
 
-function setFrameByDirection(this::AllBinarySpriteRotationAnimation, direction)
+function setFrameByDirection(this::AllBinarySpriteRotationAnimation, direction::jOverloadType(:Direction))
         local angle = AllBinary.getFrameAngle(this.directionUtil, direction)
         AllBinary.adjustFrameToAngle(this, angle)
         nothing
 end
 
 
-function setFrameToAngle(this::AllBinarySpriteRotationAnimation, angle)
+function setFrameToAngle(this::AllBinarySpriteRotationAnimation, angle::jOverloadType(:Angle))
         AllBinary.adjustFrameToAngle(this, angle)
         nothing
 end
@@ -73,14 +81,14 @@ function setFrame(this::AllBinarySpriteRotationAnimation, index)
 end
 
 
-function adjustFrameToAngle(this::AllBinarySpriteRotationAnimation, angle)
+function adjustFrameToAngle(this::AllBinarySpriteRotationAnimation, angle::jOverloadType(:Angle))
         AllBinary.adjustFrame(this, AllBinary.getValue(angle))
         nothing
 end
 
 
 function adjustFrame(this::AllBinarySpriteRotationAnimation, angle)
-        AllBinary.setFrame(this, AllBinary.getFrameForAngle(this.frameUtil, angle, ((AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(this.angleInfo))) % Int32)))
+        AllBinary.setFrame(this, AllBinary.getFrameForAngle(this.frameUtil, angle, jNarrow(Int32, AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(this.angleInfo)))))
         nothing
 end
 

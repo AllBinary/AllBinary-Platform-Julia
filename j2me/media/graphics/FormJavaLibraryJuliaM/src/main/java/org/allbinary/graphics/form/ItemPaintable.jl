@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import javax.microedition.lcdui.Graphics
 
 mutable struct ItemPaintable <: JObject
     ItemPaintable() = new()
@@ -35,7 +36,7 @@ function newItemPaintable()
 end
 
 
-function paint(this::ItemPaintable, graphics, currentIndex, x, y)
+function paint(this::ItemPaintable, graphics::jOverloadType(:Graphics), currentIndex, x, y)
         nothing
         nothing
 end

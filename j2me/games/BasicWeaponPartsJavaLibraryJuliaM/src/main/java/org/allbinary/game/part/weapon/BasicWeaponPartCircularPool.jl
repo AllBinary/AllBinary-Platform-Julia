@@ -14,10 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.part.weapon
+# java-import org.allbinary.game.combat.weapon.WeaponProperties
+# java-import org.allbinary.game.score.ScoreableInterface
+# java-import org.allbinary.graphics.RelativeRelationship
+# java-import org.allbinary.layer.AllBinaryLayer
 
 mutable struct BasicWeaponPartCircularPool <: JObject
     basicWeaponPart::Any
-    BasicWeaponPartCircularPool() = new()
+    BasicWeaponPartCircularPool() = new(nothing)
 end
 
 const BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLValue = Ref{Any}(nothing)
@@ -25,7 +29,7 @@ const BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLSet = Ref(
 function staticGet_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(::Type{BasicWeaponPartCircularPool})
     if !BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLSet[]
         BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLSet[] = true
-        BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLValue[] = newBasicWeaponPartCircularPool()
+        BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLValue[] = AllBinary.newBasicWeaponPartCircularPool()
     end
     BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLValue[]
 end
@@ -35,7 +39,6 @@ function staticSet_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(::Type{BasicWeaponPartCi
 end
 
 function initFieldsBasicWeaponPartCircularPool(this::BasicWeaponPartCircularPool)
-    this.basicWeaponPart = nothing
     this.basicWeaponPart = staticGet_NULL_BASIC_WEAPON_PART(BasicWeaponPart)
     nothing
 end
@@ -51,14 +54,21 @@ function newBasicWeaponPartCircularPool()
 end
 
 
-function init(this::BasicWeaponPartCircularPool, basicWeaponPartFactoryInterface)
+function init(this::BasicWeaponPartCircularPool, basicWeaponPartFactoryInterface::jOverloadType(:BasicWeaponPartFactoryInterface))
         this.basicWeaponPart = AllBinary.getInstance(basicWeaponPartFactoryInterface)
         nothing
 end
 
 
-function getInstance(this::BasicWeaponPartCircularPool, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
+function getInstance(this::BasicWeaponPartCircularPool, sourceLayerInterface::jOverloadType(:AllBinaryLayer), weaponProperties::jOverloadType(:WeaponProperties), scoreableInterface::jOverloadType(:ScoreableInterface), relativeRelationship::jOverloadType(:RelativeRelationship))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         AllBinary.init(this.basicWeaponPart, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
         return this.basicWeaponPart
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

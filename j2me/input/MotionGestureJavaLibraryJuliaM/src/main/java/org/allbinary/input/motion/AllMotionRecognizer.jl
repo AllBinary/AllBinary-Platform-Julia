@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion
+# java-import org.allbinary.graphics.CustomGPoint
+# java-import org.allbinary.graphics.GPointCircularPool
+# java-import org.allbinary.input.motion.button.TouchButtonRecognizer
+# java-import org.allbinary.input.motion.gesture.MotionGestureRecognizer
+# java-import org.allbinary.logic.communication.log.LogUtil
 
 # extends MotionRecognizer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AllMotionRecognizer <: JObject
@@ -24,7 +29,7 @@ mutable struct AllMotionRecognizer <: JObject
     id::Int32
     lastX::Int32
     lastY::Int32
-    AllMotionRecognizer() = new()
+    AllMotionRecognizer() = new(nothing, nothing, false, nothing, Int32(0), Int32(0), Int32(0))
 end
 
 const AllMotionRecognizer_indexValue = Ref{Any}(nothing)
@@ -32,7 +37,7 @@ const AllMotionRecognizer_indexSet = Ref(false)
 function staticGet_index(::Type{AllMotionRecognizer})
     if !AllMotionRecognizer_indexSet[]
         AllMotionRecognizer_indexSet[] = true
-        AllMotionRecognizer_indexValue[] = Int32(0)
+        AllMotionRecognizer_indexValue[] = (0 % Int32)
     end
     AllMotionRecognizer_indexValue[]
 end
@@ -45,7 +50,7 @@ const AllMotionRecognizer_pointCircularPoolSet = Ref(false)
 function staticGet_pointCircularPool(::Type{AllMotionRecognizer})
     if !AllMotionRecognizer_pointCircularPoolSet[]
         AllMotionRecognizer_pointCircularPoolSet[] = true
-        AllMotionRecognizer_pointCircularPoolValue[] = newGPointCircularPool(Int32(40))
+        AllMotionRecognizer_pointCircularPoolValue[] = AllBinary.newGPointCircularPool((40 % Int32))
     end
     AllMotionRecognizer_pointCircularPoolValue[]
 end
@@ -55,34 +60,28 @@ function staticSet_pointCircularPool(::Type{AllMotionRecognizer}, value)
 end
 
 function initFieldsAllMotionRecognizer(this::AllMotionRecognizer)
-    this.logUtil = nothing
-    this.motionGestureRecognizer = nothing
-    this.touchButtonProcessing = false
-    this.touchButtonRecognizer = nothing
-    this.id = Int32(0)
-    this.lastX = Int32(0)
-    this.lastY = Int32(0)
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     this.touchButtonProcessing = false
     
     
-    this.lastX = Int32(0)
-    this.lastY = Int32(0)
+    
+    
     nothing
 end
 
 
 function initAllMotionRecognizer(this::AllMotionRecognizer)
-        initMotionRecognizer(this)
+        jInitBase(:MotionRecognizer, this)
         initFieldsAllMotionRecognizer(this)
         this.id = (let old = staticGet_index(AllMotionRecognizer); staticSet_index(AllMotionRecognizer, old + Int32(1)); old end)
-        this.motionGestureRecognizer = newMotionGestureRecognizer(this.id)
-        this.touchButtonRecognizer = newTouchButtonRecognizer()
+        this.motionGestureRecognizer = AllBinary.newMotionGestureRecognizer(this.id)
+        this.touchButtonRecognizer = AllBinary.newTouchButtonRecognizer()
         nothing
 end
 
 function newAllMotionRecognizer()
+    initializeJavaClass(AllMotionRecognizer)
     this = AllMotionRecognizer()
     initAllMotionRecognizer(this)
     this

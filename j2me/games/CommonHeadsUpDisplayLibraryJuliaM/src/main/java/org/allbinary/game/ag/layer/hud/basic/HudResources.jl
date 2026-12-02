@@ -18,7 +18,7 @@
 mutable struct HudResources <: JObject
     RESOURCE_LIFE::Any
     RESOURCE_HEALTH::Any
-    HudResources() = new()
+    HudResources() = new(nothing, nothing)
 end
 
 const HudResources_instanceValue = Ref{Any}(nothing)
@@ -26,7 +26,7 @@ const HudResources_instanceSet = Ref(false)
 function staticGet_instance(::Type{HudResources})
     if !HudResources_instanceSet[]
         HudResources_instanceSet[] = true
-        HudResources_instanceValue[] = newHudResources()
+        HudResources_instanceValue[] = AllBinary.newHudResources()
     end
     HudResources_instanceValue[]
 end
@@ -36,8 +36,6 @@ function staticSet_instance(::Type{HudResources}, value)
 end
 
 function initFieldsHudResources(this::HudResources)
-    this.RESOURCE_LIFE = nothing
-    this.RESOURCE_HEALTH = nothing
     this.RESOURCE_LIFE = "/hud_life_10_by_10.png"
     this.RESOURCE_HEALTH = "/hud_health_10_by_10.png"
     nothing
@@ -56,6 +54,7 @@ function initHudResources(this::HudResources)
 end
 
 function newHudResources()
+    initializeJavaClass(HudResources)
     this = HudResources()
     initHudResources(this)
     this

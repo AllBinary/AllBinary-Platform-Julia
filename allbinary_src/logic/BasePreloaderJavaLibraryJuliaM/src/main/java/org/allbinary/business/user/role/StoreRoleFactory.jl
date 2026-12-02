@@ -14,12 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.role
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct StoreRoleFactory <: JObject
     roles::Any
     subscriberRoles::Any
     wholesaleRoles::Any
-    StoreRoleFactory() = new()
+    StoreRoleFactory() = new(nothing, nothing, nothing)
 end
 
 const StoreRoleFactory_instanceValue = Ref{Any}(nothing)
@@ -27,7 +29,7 @@ const StoreRoleFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{StoreRoleFactory})
     if !StoreRoleFactory_instanceSet[]
         StoreRoleFactory_instanceSet[] = true
-        StoreRoleFactory_instanceValue[] = newStoreRoleFactory()
+        StoreRoleFactory_instanceValue[] = AllBinary.newStoreRoleFactory()
     end
     StoreRoleFactory_instanceValue[]
 end
@@ -37,12 +39,9 @@ function staticSet_instance(::Type{StoreRoleFactory}, value)
 end
 
 function initFieldsStoreRoleFactory(this::StoreRoleFactory)
-    this.roles = nothing
-    this.subscriberRoles = nothing
-    this.wholesaleRoles = nothing
-    this.roles = newBasicArrayListD()
-    this.subscriberRoles = newBasicArrayListD()
-    this.wholesaleRoles = newBasicArrayListD()
+    this.roles = AllBinary.newBasicArrayListD()
+    this.subscriberRoles = AllBinary.newBasicArrayListD()
+    this.wholesaleRoles = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -64,6 +63,7 @@ function initStoreRoleFactory(this::StoreRoleFactory)
 end
 
 function newStoreRoleFactory()
+    initializeJavaClass(StoreRoleFactory)
     this = StoreRoleFactory()
     initStoreRoleFactory(this)
     this

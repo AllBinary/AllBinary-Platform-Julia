@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.direction.DirectionFactory
 
 mutable struct LayerPlacementTypeFactory <: JObject
     MAP::Any
@@ -21,7 +22,7 @@ mutable struct LayerPlacementTypeFactory <: JObject
     DOWN::Any
     UP::Any
     RIGHT::Any
-    LayerPlacementTypeFactory() = new()
+    LayerPlacementTypeFactory() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 const LayerPlacementTypeFactory_instanceValue = Ref{Any}(nothing)
@@ -29,7 +30,7 @@ const LayerPlacementTypeFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{LayerPlacementTypeFactory})
     if !LayerPlacementTypeFactory_instanceSet[]
         LayerPlacementTypeFactory_instanceSet[] = true
-        LayerPlacementTypeFactory_instanceValue[] = newLayerPlacementTypeFactory()
+        LayerPlacementTypeFactory_instanceValue[] = AllBinary.newLayerPlacementTypeFactory()
     end
     LayerPlacementTypeFactory_instanceValue[]
 end
@@ -39,16 +40,11 @@ function staticSet_instance(::Type{LayerPlacementTypeFactory}, value)
 end
 
 function initFieldsLayerPlacementTypeFactory(this::LayerPlacementTypeFactory)
-    this.MAP = nothing
-    this.LEFT = nothing
-    this.DOWN = nothing
-    this.UP = nothing
-    this.RIGHT = nothing
-    this.MAP = newLayerPlacementType(staticGet_MAX_VALUE(Integer))
-    this.LEFT = newLayerPlacementType(AllBinary.getValue(AllBinary.getInstance(DirectionFactory).LEFT))
-    this.DOWN = newLayerPlacementType(AllBinary.getValue(AllBinary.getInstance(DirectionFactory).DOWN))
-    this.UP = newLayerPlacementType(AllBinary.getValue(AllBinary.getInstance(DirectionFactory).UP))
-    this.RIGHT = newLayerPlacementType(AllBinary.getValue(AllBinary.getInstance(DirectionFactory).RIGHT))
+    this.MAP = AllBinary.newLayerPlacementType(staticGet_MAX_VALUE(Integer))
+    this.LEFT = AllBinary.newLayerPlacementType(AllBinary.getValue(AllBinary.getInstance(DirectionFactory).LEFT))
+    this.DOWN = AllBinary.newLayerPlacementType(AllBinary.getValue(AllBinary.getInstance(DirectionFactory).DOWN))
+    this.UP = AllBinary.newLayerPlacementType(AllBinary.getValue(AllBinary.getInstance(DirectionFactory).UP))
+    this.RIGHT = AllBinary.newLayerPlacementType(AllBinary.getValue(AllBinary.getInstance(DirectionFactory).RIGHT))
     nothing
 end
 

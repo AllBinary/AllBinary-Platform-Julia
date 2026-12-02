@@ -14,6 +14,22 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.AnimationBehaviorFactory
+# java-import org.allbinary.animation.NullAnimationFactory
+# java-import org.allbinary.animation.image.sprite.OneRowSpriteIndexedAnimationFactory
+# java-import org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.resource.ResourceLoadingLevelFactory
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureFactory
+# java-import org.allbinary.image.ImageCache
+# java-import org.allbinary.image.ImageCacheFactory
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.system.os.OperatingSystemFactory
+# java-import org.allbinary.media.image.ImageCompleteUtil
 
 # extends BaseResourceAnimationInterfaceFactoryInterfaceFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory <: JObject
@@ -27,16 +43,17 @@ end
 
 
 function createFactory(::Type{TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory})
-        return newTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory("TouchButton Animations")
+        return AllBinary.newTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory("TouchButton Animations")
 end
 
 
 function initTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(this::TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, name)
-        initBaseResourceAnimationInterfaceFactoryInterfaceFactory(this, name, AllBinary.createHashtable(AllBinary.getInstance(StdUtil)), AllBinary.createHashtable(AllBinary.getInstance(StdUtil)), AllBinary.createHashtable(AllBinary.getInstance(StdUtil)))
+        jInitBase(:BaseResourceAnimationInterfaceFactoryInterfaceFactory, this, name, AllBinary.createHashtable(AllBinary.getInstance(StdUtil)), AllBinary.createHashtable(AllBinary.getInstance(StdUtil)), AllBinary.createHashtable(AllBinary.getInstance(StdUtil)))
         nothing
 end
 
 function newTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(name)
+    initializeJavaClass(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory)
     this = TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory()
     initTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(this, name)
     this
@@ -49,13 +66,13 @@ function init(this::TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory
 end
 
 
-function initImageCache(this::TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, imageCache, level)
+function initImageCache(this::TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, imageCache::jOverloadType(:ImageCache), level)
         if AllBinary.isInitialized(this)
             return
         end
-        local portion::Int32 = Int32(140)
-        local loadingString = AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.toString(this)), " Loading: "))
-        local index::Int32 = Int32(0)
+        local portion::Int32 = (140 % Int32)
+        local loadingString = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), AllBinary.toString(this)), " Loading: "))
+        local index::Int32 = (0 % Int32)
         local progressCanvas = AllBinary.getInstance(ProgressCanvasFactory)
         AllBinary.addPortion(progressCanvas, portion, loadingString, (let old = index; index += Int32(1); old end))
         local touchButtonBlankResource = AllBinary.getInstance(TouchButtonBlankResource)
@@ -123,7 +140,7 @@ function initImageCache(this::TouchButtonResourceAnimationInterfaceFactoryInterf
         else
             AllBinary.add(this, touchButtonStartResource.HINT, nullAnimationFactory)
         end
-        AllBinary.init(this, level)
+        jSuperInvoke(AllBinary.init, BaseResourceAnimationInterfaceFactoryInterfaceFactory, this, level)
         nothing
 end
 
@@ -133,7 +150,7 @@ function isLoadingLevel(this::TouchButtonResourceAnimationInterfaceFactoryInterf
         if level == AllBinary.getLevel(resourceLoadingLevelFactory.LOAD_TOUCH)
             return true
         else
-            return AllBinary.isLoadingLevel(this, level)
+            return jSuperInvoke(AllBinary.isLoadingLevel, BaseResourceAnimationInterfaceFactoryInterfaceFactory, this, level)
         end
 end
 

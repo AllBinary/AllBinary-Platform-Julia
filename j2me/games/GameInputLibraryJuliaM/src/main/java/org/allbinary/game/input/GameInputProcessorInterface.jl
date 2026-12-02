@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.util.BasicArrayList
 
 # Java interface GameInputProcessorInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type GameInputProcessorInterface <: JObject end

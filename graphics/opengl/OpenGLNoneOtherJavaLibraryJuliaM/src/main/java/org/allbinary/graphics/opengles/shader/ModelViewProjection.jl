@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct ModelViewProjection <: JObject
     ModelViewProjection() = new()
@@ -24,7 +25,7 @@ const ModelViewProjection_instanceSet = Ref(false)
 function staticGet_instance(::Type{ModelViewProjection})
     if !ModelViewProjection_instanceSet[]
         ModelViewProjection_instanceSet[] = true
-        ModelViewProjection_instanceValue[] = newModelViewProjection()
+        ModelViewProjection_instanceValue[] = AllBinary.newModelViewProjection()
     end
     ModelViewProjection_instanceValue[]
 end

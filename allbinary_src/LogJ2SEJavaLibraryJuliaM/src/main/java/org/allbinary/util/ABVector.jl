@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.util
+# java-import java.util.Vector
 
 # extends Vector: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ABVector <: JObject
@@ -26,7 +27,7 @@ function initFieldsABVector(this::ABVector)
 end
 
 function initABVector(this::ABVector)
-    initVector(this)
+    jInitBase(:Vector, this)
     initFieldsABVector(this)
 end
 

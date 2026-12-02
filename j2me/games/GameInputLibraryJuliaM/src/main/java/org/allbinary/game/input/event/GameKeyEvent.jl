@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.event
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameKeyEvent <: JObject
@@ -22,7 +25,7 @@ mutable struct GameKeyEvent <: JObject
     key::Int32
     gameActionKey::Int32
     originalKey::Int32
-    GameKeyEvent() = new()
+    GameKeyEvent() = new(Int32(0), false, Int32(0), Int32(0), Int32(0))
 end
 
 const GameKeyEvent_NONEValue = Ref{Any}(nothing)
@@ -30,7 +33,7 @@ const GameKeyEvent_NONESet = Ref(false)
 function staticGet_NONE(::Type{GameKeyEvent})
     if !GameKeyEvent_NONESet[]
         GameKeyEvent_NONESet[] = true
-        GameKeyEvent_NONEValue[] = newGameKeyEvent(AllBinary.getInstance(NullUtil).NULL_OBJECT, -Int32(1), -Int32(1), -Int32(1), -Int32(1), false)
+        GameKeyEvent_NONEValue[] = AllBinary.newGameKeyEvent(AllBinary.getInstance(NullUtil).NULL_OBJECT, -(1 % Int32), -(1 % Int32), -(1 % Int32), -(1 % Int32), false)
     end
     GameKeyEvent_NONEValue[]
 end
@@ -40,27 +43,22 @@ function staticSet_NONE(::Type{GameKeyEvent}, value)
 end
 
 function initFieldsGameKeyEvent(this::GameKeyEvent)
-    this.sourceId = Int32(0)
-    this.repeated = false
-    this.key = Int32(0)
-    this.gameActionKey = Int32(0)
-    this.originalKey = Int32(0)
     
-    this.repeated = false
     
-    this.gameActionKey = Int32(0)
-    this.originalKey = Int32(0)
+    
+    
+    
     nothing
 end
 
 
 function createEvent(::Type{GameKeyEvent}, anyType, sourceId, key)
-        return newGameKeyEvent(anyType, sourceId, Int32(0), Int32(0), key, false)
+        return AllBinary.newGameKeyEvent(anyType, sourceId, (0 % Int32), (0 % Int32), key, false)
 end
 
 
 function initGameKeyEvent(this::GameKeyEvent, anyType, sourceId, originalKey, gameActionKey, key, repeated)
-        initAllBinaryEventObject(this, anyType)
+        jInitBase(:AllBinaryEventObject, this, anyType)
         initFieldsGameKeyEvent(this)
         this.sourceId = sourceId
         AllBinary.setOriginalKey(this, originalKey)
@@ -71,6 +69,7 @@ function initGameKeyEvent(this::GameKeyEvent, anyType, sourceId, originalKey, ga
 end
 
 function newGameKeyEvent(anyType, sourceId, originalKey, gameActionKey, key, repeated)
+    initializeJavaClass(GameKeyEvent)
     this = GameKeyEvent()
     initGameKeyEvent(this, anyType, sourceId, originalKey, gameActionKey, key, repeated)
     this
@@ -100,7 +99,7 @@ end
 
 
 function toString(this::GameKeyEvent)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "\nKey: ")
         AllBinary.appendint(stringBuffer, AllBinary.getKey(this))
         return AllBinary.toString(stringBuffer)

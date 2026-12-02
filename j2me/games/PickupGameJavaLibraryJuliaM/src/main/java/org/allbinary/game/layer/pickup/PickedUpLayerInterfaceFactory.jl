@@ -14,20 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.layer.AllBinaryLayer
 
 # extends PickedUpLayerInterfaceFactoryBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PickedUpLayerInterfaceFactory <: JObject
     pickedUpLayerType::Any
     iconLayer::Any
     animationInterface::Any
-    PickedUpLayerInterfaceFactory() = new()
+    PickedUpLayerInterfaceFactory() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsPickedUpLayerInterfaceFactory(this::PickedUpLayerInterfaceFactory)
-    this.pickedUpLayerType = nothing
-    this.iconLayer = nothing
-    this.animationInterface = nothing
     
     
     
@@ -35,8 +34,8 @@ function initFieldsPickedUpLayerInterfaceFactory(this::PickedUpLayerInterfaceFac
 end
 
 
-function initPickedUpLayerInterfaceFactory(this::PickedUpLayerInterfaceFactory, pickeUpLayerType, iconLayer, animationInterface)
-        initPickedUpLayerInterfaceFactoryBase(this)
+function initPickedUpLayerInterfaceFactory(this::PickedUpLayerInterfaceFactory, pickeUpLayerType::jOverloadType(:PickedUpLayerType), iconLayer::jOverloadType(:IconLayer), animationInterface::jOverloadType(:Animation))
+        jInitBase(:PickedUpLayerInterfaceFactoryBase, this)
         initFieldsPickedUpLayerInterfaceFactory(this)
         this.pickedUpLayerType = pickeUpLayerType
         this.animationInterface = animationInterface
@@ -44,7 +43,8 @@ function initPickedUpLayerInterfaceFactory(this::PickedUpLayerInterfaceFactory, 
         nothing
 end
 
-function newPickedUpLayerInterfaceFactory(pickeUpLayerType, iconLayer, animationInterface)
+function newPickedUpLayerInterfaceFactory(pickeUpLayerType::jOverloadType(:PickedUpLayerType), iconLayer::jOverloadType(:IconLayer), animationInterface::jOverloadType(:Animation))
+    initializeJavaClass(PickedUpLayerInterfaceFactory)
     this = PickedUpLayerInterfaceFactory()
     initPickedUpLayerInterfaceFactory(this, pickeUpLayerType, iconLayer, animationInterface)
     this

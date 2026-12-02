@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.special
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.graphics.paint.PaintableInterface
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-interfaces SpecialGameInputInterface PaintableInterface
 
 # Java interface SpecialGameInputInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type SpecialGameInputInterface <: JObject end

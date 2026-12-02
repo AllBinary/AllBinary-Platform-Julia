@@ -32,6 +32,7 @@ function initAndroidUtil(this::AndroidUtil)
 end
 
 function newAndroidUtil()
+    initializeJavaClass(AndroidUtil)
     this = AndroidUtil()
     initAndroidUtil(this)
     this

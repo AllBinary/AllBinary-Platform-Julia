@@ -17,12 +17,11 @@
 
 mutable struct GameState <: JObject
     name::Any
-    GameState() = new()
+    GameState() = new(nothing)
 end
 
 
 function initFieldsGameState(this::GameState)
-    this.name = nothing
     
     nothing
 end
@@ -35,6 +34,7 @@ function initGameState(this::GameState, name, state)
 end
 
 function newGameState(name, state)
+    initializeJavaClass(GameState)
     this = GameState()
     initGameState(this, name, state)
     this

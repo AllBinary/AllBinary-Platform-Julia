@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.game.input.event.DownGameKeyEventHandler
+# java-import org.allbinary.game.input.event.UpGameKeyEventHandler
 
 mutable struct GameEventHandlerUtil <: JObject
     GameEventHandlerUtil() = new()

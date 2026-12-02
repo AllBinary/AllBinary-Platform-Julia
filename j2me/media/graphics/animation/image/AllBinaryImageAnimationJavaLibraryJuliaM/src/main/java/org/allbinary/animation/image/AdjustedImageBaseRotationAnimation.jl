@@ -14,32 +14,35 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.math.AngleInfo
 
 # extends ImageBaseRotationAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AdjustedImageBaseRotationAnimation <: JObject
     dx::Int32
     dy::Int32
-    AdjustedImageBaseRotationAnimation() = new()
+    AdjustedImageBaseRotationAnimation() = new(Int32(0), Int32(0))
 end
 
 
 function initFieldsAdjustedImageBaseRotationAnimation(this::AdjustedImageBaseRotationAnimation)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
+    
+    
     nothing
 end
 
 
-function initAdjustedImageBaseRotationAnimation(this::AdjustedImageBaseRotationAnimation, image, angleInfo, totalAngle, dx, dy, animationBehavior)
-        initImageBaseRotationAnimation(this, image, angleInfo, totalAngle, animationBehavior)
+function initAdjustedImageBaseRotationAnimation(this::AdjustedImageBaseRotationAnimation, image::jOverloadType(:Image), angleInfo::jOverloadType(:AngleInfo), totalAngle, dx, dy, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:ImageBaseRotationAnimation, this, image, angleInfo, totalAngle, animationBehavior)
         initFieldsAdjustedImageBaseRotationAnimation(this)
         AllBinary.init(this, dx, dy)
         nothing
 end
 
-function newAdjustedImageBaseRotationAnimation(image, angleInfo, totalAngle, dx, dy, animationBehavior)
+function newAdjustedImageBaseRotationAnimation(image::jOverloadType(:Image), angleInfo::jOverloadType(:AngleInfo), totalAngle, dx, dy, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(AdjustedImageBaseRotationAnimation)
     this = AdjustedImageBaseRotationAnimation()
     initAdjustedImageBaseRotationAnimation(this, image, angleInfo, totalAngle, dx, dy, animationBehavior)
     this
@@ -53,8 +56,8 @@ function init(this::AdjustedImageBaseRotationAnimation, dx, dy)
 end
 
 
-function paintXY(this::AdjustedImageBaseRotationAnimation, graphics, x, y)
-        AllBinary.paintXY(this, graphics, x + this.dx, y + this.dy)
+function paintXY(this::AdjustedImageBaseRotationAnimation, graphics::jOverloadType(:Graphics), x, y)
+        jSuperInvoke(AllBinary.paintXY, ImageBaseRotationAnimation, this, graphics, x + this.dx, y + this.dy)
         nothing
 end
 

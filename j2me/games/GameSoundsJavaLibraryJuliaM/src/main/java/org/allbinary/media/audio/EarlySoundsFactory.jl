@@ -25,7 +25,7 @@ const EarlySoundsFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{EarlySoundsFactory})
     if !EarlySoundsFactory_instanceSet[]
         EarlySoundsFactory_instanceSet[] = true
-        EarlySoundsFactory_instanceValue[] = newEarlySoundsFactory()
+        EarlySoundsFactory_instanceValue[] = AllBinary.newEarlySoundsFactory()
     end
     EarlySoundsFactory_instanceValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsEarlySoundsFactory(this::EarlySoundsFactory)
 end
 
 function initEarlySoundsFactory(this::EarlySoundsFactory)
-    initBaseSoundsFactory(this)
+    jInitBase(:BaseSoundsFactory, this)
     initFieldsEarlySoundsFactory(this)
 end
 
@@ -51,8 +51,8 @@ end
 
 
 function getSoundInterfaceArray(this::EarlySoundsFactory)
-        local soundInterfaceArray = jNewArray(Any, Int32(2), nothing)
-        local index::Int32 = Int32(0)
+        local soundInterfaceArray = jNewArray(Any, (2 % Int32), nothing)
+        local index::Int32 = (0 % Int32)
         soundInterfaceArray[(let old = index; index += Int32(1); old end) + 1] = AllBinary.getInstance(SelectSound)
         soundInterfaceArray[(let old = index; index += Int32(1); old end) + 1] = AllBinary.getInstance(ErrorSound)
         return soundInterfaceArray

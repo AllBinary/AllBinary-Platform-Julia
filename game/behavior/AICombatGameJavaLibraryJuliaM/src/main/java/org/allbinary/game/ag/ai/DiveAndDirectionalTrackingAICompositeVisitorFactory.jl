@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import org.allbinary.logic.util.visitor.Visitor
 
 mutable struct DiveAndDirectionalTrackingAICompositeVisitorFactory <: JObject
     DiveAndDirectionalTrackingAICompositeVisitorFactory() = new()
@@ -35,7 +36,7 @@ function newDiveAndDirectionalTrackingAICompositeVisitorFactory()
 end
 
 
-function getInstance(this::DiveAndDirectionalTrackingAICompositeVisitorFactory, diveBombAI)
+function getInstance(this::DiveAndDirectionalTrackingAICompositeVisitorFactory, diveBombAI::jOverloadType(:DiveAndDirectionalTrackingAI))
         return AllBinary.getInstance(Visitor)
 end
 

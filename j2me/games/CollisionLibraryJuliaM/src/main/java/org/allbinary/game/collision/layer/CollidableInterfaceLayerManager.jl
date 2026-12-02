@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision.layer
+# java-import org.allbinary.layer.LayerManager
+# java-import org.allbinary.layer.LayerManagerNoDebug
 
 # extends LayerManager: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CollidableInterfaceLayerManager <: JObject
@@ -27,11 +29,12 @@ end
 
 
 function initCollidableInterfaceLayerManager(this::CollidableInterfaceLayerManager)
-        initLayerManager(this, AllBinary.getInstance(LayerManagerNoDebug))
+        jInitBase(:LayerManager, this, AllBinary.getInstance(LayerManagerNoDebug))
         nothing
 end
 
 function newCollidableInterfaceLayerManager()
+    initializeJavaClass(CollidableInterfaceLayerManager)
     this = CollidableInterfaceLayerManager()
     initCollidableInterfaceLayerManager(this)
     this

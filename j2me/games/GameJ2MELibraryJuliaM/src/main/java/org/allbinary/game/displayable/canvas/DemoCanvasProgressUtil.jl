@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
+# java-import org.allbinary.graphics.paint.PaintableComposite
+# java-import org.allbinary.graphics.paint.PaintableInterface
 
 mutable struct DemoCanvasProgressUtil <: JObject
     DemoCanvasProgressUtil() = new()
@@ -35,19 +39,19 @@ function newDemoCanvasProgressUtil()
 end
 
 
-function showProgress(::Type{DemoCanvasProgressUtil}, demoCanvas)
+function showProgress(::Type{DemoCanvasProgressUtil}, demoCanvas::jOverloadType(:DemoCanvas))
         AllBinary.showProgressOptionallyInTheBackground(DemoCanvasProgressUtil, demoCanvas, false)
         nothing
 end
 
 
-function showProgressOptionallyInTheBackground(::Type{DemoCanvasProgressUtil}, demoCanvas, background)
+function showProgressOptionallyInTheBackground(::Type{DemoCanvasProgressUtil}, demoCanvas::jOverloadType(:DemoCanvas), background)
         local progressCanvas = AllBinary.getInstance(ProgressCanvasFactory)
         AllBinary.startBackground(progressCanvas, background)
-        local paintableArray = jNewArray(Any, Int32(2), nothing)
-        paintableArray[Int32(0) + 1] = progressCanvas
-        paintableArray[Int32(1) + 1] = AllBinary.getDefaultPaintableInterface(demoCanvas)
-        AllBinary.setDefaultPaintableInterface(demoCanvas, newPaintableComposite(paintableArray))
+        local paintableArray = jNewArray(Any, (2 % Int32), nothing)
+        paintableArray[(0 % Int32) + 1] = progressCanvas
+        paintableArray[(1 % Int32) + 1] = AllBinary.getDefaultPaintableInterface(demoCanvas)
+        AllBinary.setDefaultPaintableInterface(demoCanvas, AllBinary.newPaintableComposite(paintableArray))
         AllBinary.setPaintableInterface(demoCanvas, AllBinary.getDefaultPaintableInterface(demoCanvas))
         nothing
 end

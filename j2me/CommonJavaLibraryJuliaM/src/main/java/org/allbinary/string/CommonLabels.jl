@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.string
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsProperty
 
 mutable struct CommonLabels <: JObject
     WIDTH_LABEL::Any
@@ -31,7 +34,7 @@ mutable struct CommonLabels <: JObject
     ITEM_LABEL::Any
     RESULT_::Any
     COLON_SEP::Any
-    CommonLabels() = new()
+    CommonLabels() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const CommonLabels_instanceValue = Ref{Any}(nothing)
@@ -39,7 +42,7 @@ const CommonLabels_instanceSet = Ref(false)
 function staticGet_instance(::Type{CommonLabels})
     if !CommonLabels_instanceSet[]
         CommonLabels_instanceSet[] = true
-        CommonLabels_instanceValue[] = newCommonLabels()
+        CommonLabels_instanceValue[] = AllBinary.newCommonLabels()
     end
     CommonLabels_instanceValue[]
 end
@@ -49,21 +52,6 @@ function staticSet_instance(::Type{CommonLabels}, value)
 end
 
 function initFieldsCommonLabels(this::CommonLabels)
-    this.WIDTH_LABEL = nothing
-    this.HEIGHT_LABEL = nothing
-    this.END_LABEL = nothing
-    this.TOTAL_LABEL = nothing
-    this.INDEX_LABEL = nothing
-    this.START_LABEL = nothing
-    this.COMMAND_LABEL = nothing
-    this.NAME_LABEL = nothing
-    this.START = nothing
-    this.ELAPSED = nothing
-    this.CURRENT = nothing
-    this.NEXT = nothing
-    this.ITEM_LABEL = nothing
-    this.RESULT_ = nothing
-    this.COLON_SEP = nothing
     this.WIDTH_LABEL = " Width: "
     this.HEIGHT_LABEL = " Height: "
     this.END_LABEL = "End: "

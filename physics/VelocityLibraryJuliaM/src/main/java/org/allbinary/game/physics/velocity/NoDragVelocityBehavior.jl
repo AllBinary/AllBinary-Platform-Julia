@@ -25,7 +25,7 @@ const NoDragVelocityBehavior_instanceSet = Ref(false)
 function staticGet_instance(::Type{NoDragVelocityBehavior})
     if !NoDragVelocityBehavior_instanceSet[]
         NoDragVelocityBehavior_instanceSet[] = true
-        NoDragVelocityBehavior_instanceValue[] = newNoDragVelocityBehavior()
+        NoDragVelocityBehavior_instanceValue[] = AllBinary.newNoDragVelocityBehavior()
     end
     NoDragVelocityBehavior_instanceValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsNoDragVelocityBehavior(this::NoDragVelocityBehavior)
 end
 
 function initNoDragVelocityBehavior(this::NoDragVelocityBehavior)
-    initVelocityBehaviorBase(this)
+    jInitBase(:VelocityBehaviorBase, this)
     initFieldsNoDragVelocityBehavior(this)
 end
 

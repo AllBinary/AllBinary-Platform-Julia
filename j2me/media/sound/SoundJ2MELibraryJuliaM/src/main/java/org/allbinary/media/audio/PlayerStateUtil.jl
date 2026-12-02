@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import javax.microedition.media.Player
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct PlayerStateUtil <: JObject
     commonStrings::Any
@@ -22,7 +24,7 @@ mutable struct PlayerStateUtil <: JObject
     PREFETCHED::Any
     STARTED::Any
     CLOSED::Any
-    PlayerStateUtil() = new()
+    PlayerStateUtil() = new(nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const PlayerStateUtil_instanceValue = Ref{Any}(nothing)
@@ -30,7 +32,7 @@ const PlayerStateUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{PlayerStateUtil})
     if !PlayerStateUtil_instanceSet[]
         PlayerStateUtil_instanceSet[] = true
-        PlayerStateUtil_instanceValue[] = newPlayerStateUtil()
+        PlayerStateUtil_instanceValue[] = AllBinary.newPlayerStateUtil()
     end
     PlayerStateUtil_instanceValue[]
 end
@@ -40,12 +42,6 @@ function staticSet_instance(::Type{PlayerStateUtil}, value)
 end
 
 function initFieldsPlayerStateUtil(this::PlayerStateUtil)
-    this.commonStrings = nothing
-    this.UNREALIZED = nothing
-    this.REALIZED = nothing
-    this.PREFETCHED = nothing
-    this.STARTED = nothing
-    this.CLOSED = nothing
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.UNREALIZED = "UNREALIZED"
     this.REALIZED = "REALIZED"

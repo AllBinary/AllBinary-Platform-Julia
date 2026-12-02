@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.logic.communication.log.LogFormatUtil
 
 mutable struct Log <: JObject
     logFormatUtil::Any
@@ -21,16 +23,11 @@ mutable struct Log <: JObject
     anyType::Any
     functionName::Any
     exception::Any
-    Log() = new()
+    Log() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsLog(this::Log)
-    this.logFormatUtil = nothing
-    this.specialMessage = nothing
-    this.anyType = nothing
-    this.functionName = nothing
-    this.exception = nothing
     this.logFormatUtil = AllBinary.getInstance(LogFormatUtil)
     
     
@@ -50,6 +47,7 @@ function initLog(this::Log, specialMessage, anyType, functionName, exception)
 end
 
 function newLog(specialMessage, anyType, functionName, exception)
+    initializeJavaClass(Log)
     this = Log()
     initLog(this, specialMessage, anyType, functionName, exception)
     this
@@ -78,7 +76,7 @@ end
 
 function toString(this::Log)
         local className = AllBinary.getInstance(CommonStrings).EMPTY
-        local clazz = jClassName(this.anyType)
+        local clazz = getClass(this.anyType)
         if AllBinary.getName(clazz) != nothing
             className = AllBinary.getName(clazz)
         end

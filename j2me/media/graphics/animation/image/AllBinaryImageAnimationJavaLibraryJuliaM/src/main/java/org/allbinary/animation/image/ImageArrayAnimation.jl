@@ -14,6 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.NullImage
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.graphics.Anchor
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
+# java-import org.allbinary.util.CircularIndexUtil
 
 # extends IndexedAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ImageArrayAnimation <: JObject
@@ -21,31 +29,28 @@ mutable struct ImageArrayAnimation <: JObject
     totalFrames::Int32
     circularIndexUtil::Any
     anchor::Int32
-    ImageArrayAnimation() = new()
+    ImageArrayAnimation() = new(nothing, Int32(0), nothing, Int32(0))
 end
 
 
 function initFieldsImageArrayAnimation(this::ImageArrayAnimation)
-    this.imageArray = nothing
-    this.totalFrames = Int32(0)
-    this.circularIndexUtil = nothing
-    this.anchor = Int32(0)
     this.imageArray = staticGet_NULL_IMAGE_ARRAY(NullImage)
-    this.totalFrames = Int32(0)
+    
     this.circularIndexUtil = staticGet_NULL_CIRCULAR_INDEX_UTIL(CircularIndexUtil)
     this.anchor = staticGet_TOP_LEFT(Anchor)
     nothing
 end
 
 
-function initImageArrayAnimation(this::ImageArrayAnimation, imageArray, animationBehavior)
-        initIndexedAnimation(this, animationBehavior)
+function initImageArrayAnimation(this::ImageArrayAnimation, imageArray, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:IndexedAnimation, this, animationBehavior)
         initFieldsImageArrayAnimation(this)
         AllBinary.setImageArray(this, imageArray)
         nothing
 end
 
-function newImageArrayAnimation(imageArray, animationBehavior)
+function newImageArrayAnimation(imageArray, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(ImageArrayAnimation)
     this = ImageArrayAnimation()
     initImageArrayAnimation(this, imageArray, animationBehavior)
     this
@@ -114,7 +119,7 @@ function setImageArray(this::ImageArrayAnimation, imageArray)
 end
 
 
-function paintXY(this::ImageArrayAnimation, graphics, x, y)
+function paintXY(this::ImageArrayAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.drawImage(graphics, this.imageArray[AllBinary.getIndex(this.circularIndexUtil) + 1], x, y, this.anchor)
         nothing
 end

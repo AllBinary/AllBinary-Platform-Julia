@@ -14,12 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.notification
+# java-import org.allbinary.game.layer.hud.event.GameNotificationEvent
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct GameNotification <: JObject
     stringList::Any
     timeList::Any
     colorList::Any
-    GameNotification() = new()
+    GameNotification() = new(nothing, nothing, nothing)
 end
 
 const GameNotification_NULL_GAME_NOTIFICATION_EVENTValue = Ref{Any}(nothing)
@@ -27,7 +35,7 @@ const GameNotification_NULL_GAME_NOTIFICATION_EVENTSet = Ref(false)
 function staticGet_NULL_GAME_NOTIFICATION_EVENT(::Type{GameNotification})
     if !GameNotification_NULL_GAME_NOTIFICATION_EVENTSet[]
         GameNotification_NULL_GAME_NOTIFICATION_EVENTSet[] = true
-        GameNotification_NULL_GAME_NOTIFICATION_EVENTValue[] = newGameNotificationEvent(AllBinary.getInstance(NullUtil).NULL_OBJECT, AllBinary.getInstance(StringUtil).EMPTY_STRING, Int32(0), AllBinary.getInstance(BasicColorFactory).RED, AllBinary.getInstance(BooleanFactory).FALSE)
+        GameNotification_NULL_GAME_NOTIFICATION_EVENTValue[] = AllBinary.newGameNotificationEvent(AllBinary.getInstance(NullUtil).NULL_OBJECT, AllBinary.getInstance(StringUtil).EMPTY_STRING, (0 % Int32), AllBinary.getInstance(BasicColorFactory).RED, AllBinary.getInstance(BooleanFactory).FALSE)
     end
     GameNotification_NULL_GAME_NOTIFICATION_EVENTValue[]
 end
@@ -37,12 +45,9 @@ function staticSet_NULL_GAME_NOTIFICATION_EVENT(::Type{GameNotification}, value)
 end
 
 function initFieldsGameNotification(this::GameNotification)
-    this.stringList = nothing
-    this.timeList = nothing
-    this.colorList = nothing
-    this.stringList = newBasicArrayListD()
-    this.timeList = newBasicArrayListD()
-    this.colorList = newBasicArrayListD()
+    this.stringList = AllBinary.newBasicArrayListD()
+    this.timeList = AllBinary.newBasicArrayListD()
+    this.colorList = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -57,7 +62,7 @@ function newGameNotification()
 end
 
 
-function add(this::GameNotification, string, seconds, basicColor)
+function add(this::GameNotification, string, seconds::jOverloadType(:Integer), basicColor::jOverloadType(:BasicColor))
         if !AllBinary.contains(this.stringList, string)
             AllBinary.add(this.stringList, string)
             AllBinary.add(this.timeList, seconds)

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.content
+# java-import javax.microedition.lcdui.Command
 
 mutable struct NotificationUtil <: JObject
     NotificationUtil() = new()
@@ -24,7 +25,7 @@ const NotificationUtil_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{NotificationUtil})
     if !NotificationUtil_SINGLETONSet[]
         NotificationUtil_SINGLETONSet[] = true
-        NotificationUtil_SINGLETONValue[] = newNotificationUtil()
+        NotificationUtil_SINGLETONValue[] = AllBinary.newNotificationUtil()
     end
     NotificationUtil_SINGLETONValue[]
 end
@@ -53,7 +54,7 @@ function getInstance(::Type{NotificationUtil})
 end
 
 
-function notify(this::NotificationUtil, command, resource, message)
+function notify(this::NotificationUtil, command::jOverloadType(:Command), resource, message)
         nothing
         nothing
 end

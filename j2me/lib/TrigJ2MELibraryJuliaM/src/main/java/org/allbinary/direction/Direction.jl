@@ -14,13 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.direction
+# java-import org.allbinary.logic.string.StringMaker
 
 mutable struct Direction <: JObject
     name::Any
     otherName::Any
     value::Int32
     frameFactor::Int32
-    Direction() = new()
+    Direction() = new(nothing, nothing, Int32(0), Int32(0))
 end
 
 const Direction_directionArrayValue = Ref{Any}(nothing)
@@ -28,7 +29,7 @@ const Direction_directionArraySet = Ref(false)
 function staticGet_directionArray(::Type{Direction})
     if !Direction_directionArraySet[]
         Direction_directionArraySet[] = true
-        Direction_directionArrayValue[] = jNewArray(Any, Int32(13), nothing)
+        Direction_directionArrayValue[] = jNewArray(Any, (13 % Int32), nothing)
     end
     Direction_directionArrayValue[]
 end
@@ -38,10 +39,6 @@ function staticSet_directionArray(::Type{Direction}, value)
 end
 
 function initFieldsDirection(this::Direction)
-    this.name = nothing
-    this.otherName = nothing
-    this.value = Int32(0)
-    this.frameFactor = Int32(0)
     
     
     
@@ -61,6 +58,7 @@ function initDirection(this::Direction, name, otherName, value, frameFactor)
 end
 
 function newDirection(name, otherName, value, frameFactor)
+    initializeJavaClass(Direction)
     this = Direction()
     initDirection(this, name, otherName, value, frameFactor)
     this
@@ -93,7 +91,7 @@ end
 
 
 function toString(this::Direction)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "Direction: ")
         AllBinary.append(stringBuffer, AllBinary.getName(this))
         AllBinary.append(stringBuffer, " Or: ")

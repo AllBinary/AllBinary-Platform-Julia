@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import javax.microedition.lcdui.Canvas
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.NullCanvas
+# java-import javax.microedition.lcdui.NullImage
+# java-import org.allbinary.graphics.Anchor
+# java-import org.allbinary.graphics.displayable.MyCanvas
+# java-import org.allbinary.graphics.paint.ProcessPaintable
+# java-import org.allbinary.util.CircularIndexUtil
 
 # extends ProcessPaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct BufferedGameCanvasPaintHelper <: JObject
@@ -23,7 +32,7 @@ mutable struct BufferedGameCanvasPaintHelper <: JObject
     circularIndexUtil::Any
     drawCircularIndexUtil::Any
     anchor::Int32
-    BufferedGameCanvasPaintHelper() = new()
+    BufferedGameCanvasPaintHelper() = new(nothing, nothing, nothing, nothing, nothing, Int32(0))
 end
 
 const BufferedGameCanvasPaintHelper_MAX_IMAGESValue = Ref{Any}(nothing)
@@ -31,7 +40,7 @@ const BufferedGameCanvasPaintHelper_MAX_IMAGESSet = Ref(false)
 function staticGet_MAX_IMAGES(::Type{BufferedGameCanvasPaintHelper})
     if !BufferedGameCanvasPaintHelper_MAX_IMAGESSet[]
         BufferedGameCanvasPaintHelper_MAX_IMAGESSet[] = true
-        BufferedGameCanvasPaintHelper_MAX_IMAGESValue[] = Int32(4)
+        BufferedGameCanvasPaintHelper_MAX_IMAGESValue[] = (4 % Int32)
     end
     BufferedGameCanvasPaintHelper_MAX_IMAGESValue[]
 end
@@ -41,30 +50,25 @@ function staticSet_MAX_IMAGES(::Type{BufferedGameCanvasPaintHelper}, value)
 end
 
 function initFieldsBufferedGameCanvasPaintHelper(this::BufferedGameCanvasPaintHelper)
-    this.gameCanvas = nothing
-    this.offScreenImage = nothing
-    this.previousImage = nothing
-    this.circularIndexUtil = nothing
-    this.drawCircularIndexUtil = nothing
-    this.anchor = Int32(0)
     this.gameCanvas = staticGet_NULL_CANVAS(NullCanvas)
     this.offScreenImage = jNewArray(Any, staticGet_MAX_IMAGES(BufferedGameCanvasPaintHelper), nothing)
     this.previousImage = staticGet_NULL_IMAGE(NullImage)
     this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, staticGet_MAX_IMAGES(BufferedGameCanvasPaintHelper))
-    this.drawCircularIndexUtil = AllBinary.createInstanceAt(CircularIndexUtil, staticGet_MAX_IMAGES(BufferedGameCanvasPaintHelper) - Int32(1), staticGet_MAX_IMAGES(BufferedGameCanvasPaintHelper))
+    this.drawCircularIndexUtil = AllBinary.createInstanceAt(CircularIndexUtil, staticGet_MAX_IMAGES(BufferedGameCanvasPaintHelper) - (1 % Int32), staticGet_MAX_IMAGES(BufferedGameCanvasPaintHelper))
     this.anchor = staticGet_TOP_LEFT(Anchor)
     nothing
 end
 
 
-function initBufferedGameCanvasPaintHelper(this::BufferedGameCanvasPaintHelper, gameCanvas)
-        initProcessPaintable(this)
+function initBufferedGameCanvasPaintHelper(this::BufferedGameCanvasPaintHelper, gameCanvas::jOverloadType(:AllBinaryGameCanvas))
+        jInitBase(:ProcessPaintable, this)
         initFieldsBufferedGameCanvasPaintHelper(this)
         throw(jNewException("Exception", "No Longer Used"))
         nothing
 end
 
-function newBufferedGameCanvasPaintHelper(gameCanvas)
+function newBufferedGameCanvasPaintHelper(gameCanvas::jOverloadType(:AllBinaryGameCanvas))
+    initializeJavaClass(BufferedGameCanvasPaintHelper)
     this = BufferedGameCanvasPaintHelper()
     initBufferedGameCanvasPaintHelper(this, gameCanvas)
     this
@@ -80,9 +84,9 @@ function process(this::BufferedGameCanvasPaintHelper)
 end
 
 
-function paint(this::BufferedGameCanvasPaintHelper, graphics)
+function paint(this::BufferedGameCanvasPaintHelper, graphics::jOverloadType(:Graphics))
         this.previousImage = this.offScreenImage[AllBinary.getIndex(this.drawCircularIndexUtil) + 1]
-        AllBinary.drawImage(graphics, this.previousImage, Int32(0), Int32(0), this.anchor)
+        AllBinary.drawImage(graphics, this.previousImage, (0 % Int32), (0 % Int32), this.anchor)
         nothing
 end
 

@@ -14,17 +14,21 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.string.tokens
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct Tokenizer <: JObject
     sep::Any
     endSep::Any
-    Tokenizer() = new()
+    Tokenizer() = new(nothing, nothing)
 end
 
 
 function initFieldsTokenizer(this::Tokenizer)
-    this.sep = nothing
-    this.endSep = nothing
     
     this.endSep = AllBinary.getInstance(StringUtil).EMPTY_STRING
     nothing
@@ -33,7 +37,7 @@ end
 
 function initTokenizer(this::Tokenizer, sep)
         initFieldsTokenizer(this)
-        if AllBinary.compareTo(AllBinary.getInstance(TsUtil), sep, AllBinary.getInstance(StringUtil).EMPTY_STRING) == Int32(0)
+        if AllBinary.compareTo(AllBinary.getInstance(TsUtil), sep, AllBinary.getInstance(StringUtil).EMPTY_STRING) == (0 % Int32)
             throw(jNewException("Exception", "Sep provided is not valid"))
         end
         this.sep = sep
@@ -41,6 +45,7 @@ function initTokenizer(this::Tokenizer, sep)
 end
 
 function newTokenizer(sep)
+    initializeJavaClass(Tokenizer)
     this = Tokenizer()
     initTokenizer(this, sep)
     this
@@ -60,15 +65,15 @@ end
 
 
 function getInsideSep(this::Tokenizer, string)
-        local tokenList = newBasicArrayListD()
-        local index::Int32 = Int32(0)
+        local tokenList = AllBinary.newBasicArrayListD()
+        local index::Int32 = (0 % Int32)
         local size::Int32 = jLength(string)
         while index < size
             index = jIndexOf(string, this.sep, index)
-            if index != -Int32(1)
+            if index != -(1 % Int32)
                 local end_::Int32 = jIndexOf(string, this.endSep, index + jLength(this.sep))
-                if end_ != -Int32(1)
-                    AllBinary.add(tokenList, jSubstring(string, index + jLength(this.sep), end_ - (jLength(this.endSep) - Int32(1))))
+                if end_ != -(1 % Int32)
+                    AllBinary.add(tokenList, jSubstring(string, index + jLength(this.sep), end_ - (jLength(this.endSep) - (1 % Int32))))
                     index = end_ + jLength(this.endSep)
                 else
                     nothing
@@ -81,12 +86,12 @@ function getInsideSep(this::Tokenizer, string)
 end
 
 
-function getTokensFromString(this::Tokenizer, string, tokenVector)
-        local index::Int32 = Int32(0)
-        local end_::Int32 = Int32(0)
+function getTokensFromString(this::Tokenizer, string, tokenVector::jOverloadType(:BasicArrayList))
+        local index::Int32 = (0 % Int32)
+        local end_::Int32 = (0 % Int32)
         while index < jLength(string)
             end_ = jIndexOf(string, this.sep, index)
-            if end_ != -Int32(1)
+            if end_ != -(1 % Int32)
                 AllBinary.add(tokenVector, jSubstring(string, index, end_))
                 index = end_ + jLength(this.sep)
             else
@@ -98,19 +103,19 @@ function getTokensFromString(this::Tokenizer, string, tokenVector)
 end
 
 
-function getTokens(this::Tokenizer, stringVector)
+function getTokens(this::Tokenizer, stringVector::jOverloadType(:BasicArrayList))
         local tokenHashtable = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
         local string = AllBinary.getInstance(StringUtil).EMPTY_STRING
-        local end_::Int32 = Int32(0)
+        local end_::Int32 = (0 % Int32)
         local size::Int32 = AllBinary.size(stringVector)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             string = (stringVector.objectArray[index + 1])
             end_ = jIndexOf(string, this.sep)
-            if end_ >= Int32(0)
-                AllBinary.put(tokenHashtable, jSubstring(string, Int32(0), end_), jSubstring(string, end_ + Int32(1), jLength(string)))
+            if end_ >= (0 % Int32)
+                AllBinary.put(tokenHashtable, jSubstring(string, (0 % Int32), end_), jSubstring(string, end_ + (1 % Int32), jLength(string)))
             end
             finally
                 index += Int32(1)

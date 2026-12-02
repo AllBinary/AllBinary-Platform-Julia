@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.animation.special.SpecialAnimation
+# java-import org.allbinary.media.ScaleProperties
+# java-interfaces NullSpecialAnimationFactory AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface
 
 mutable struct NullSpecialAnimationFactory <: JObject
     NullSpecialAnimationFactory() = new()
@@ -24,7 +27,7 @@ const NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYSet = Ref(false)
 function staticGet_NULL_SPECIAL_ANIMATION_FACTORY(::Type{NullSpecialAnimationFactory})
     if !NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYSet[]
         NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYSet[] = true
-        NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYValue[] = newNullSpecialAnimationFactory()
+        NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYValue[] = AllBinary.newNullSpecialAnimationFactory()
     end
     NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYValue[]
 end
@@ -45,6 +48,7 @@ function initNullSpecialAnimationFactory(this::NullSpecialAnimationFactory)
 end
 
 function newNullSpecialAnimationFactory()
+    initializeJavaClass(NullSpecialAnimationFactory)
     this = NullSpecialAnimationFactory()
     initNullSpecialAnimationFactory(this)
     this
@@ -61,12 +65,12 @@ function getInstance(this::NullSpecialAnimationFactory, instanceId)
 end
 
 
-function getInstanceAnimation(this::NullSpecialAnimationFactory, animationInterface)
+function getInstanceAnimation(this::NullSpecialAnimationFactory, animationInterface::jOverloadType(:Animation))
         return AllBinary.getInstance(SpecialAnimation)
 end
 
 
-function setInitialScale(this::NullSpecialAnimationFactory, scaleProperties)
+function setInitialScale(this::NullSpecialAnimationFactory, scaleProperties::jOverloadType(:ScaleProperties))
         nothing
         nothing
 end

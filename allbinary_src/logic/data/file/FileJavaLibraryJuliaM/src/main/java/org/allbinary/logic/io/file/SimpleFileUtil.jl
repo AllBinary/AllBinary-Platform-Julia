@@ -14,6 +14,21 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
+# java-import java.io.ByteArrayOutputStream
+# java-import java.io.InputStream
+# java-import java.io.OutputStream
+# java-import java.io.Reader
+# java-import java.io.Writer
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.io.NullOutputStream
+# java-import org.allbinary.logic.io.NullReader
+# java-import org.allbinary.logic.io.NullWriter
+# java-import org.allbinary.logic.io.StreamUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct SimpleFileUtil <: JObject
     logUtil::Any
@@ -22,7 +37,7 @@ mutable struct SimpleFileUtil <: JObject
     commonStrings::Any
     nullUtil::Any
     streamUtil::Any
-    SimpleFileUtil() = new()
+    SimpleFileUtil() = new(nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const SimpleFileUtil_instanceValue = Ref{Any}(nothing)
@@ -30,7 +45,7 @@ const SimpleFileUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{SimpleFileUtil})
     if !SimpleFileUtil_instanceSet[]
         SimpleFileUtil_instanceSet[] = true
-        SimpleFileUtil_instanceValue[] = newSimpleFileUtil()
+        SimpleFileUtil_instanceValue[] = AllBinary.newSimpleFileUtil()
     end
     SimpleFileUtil_instanceValue[]
 end
@@ -40,12 +55,6 @@ function staticSet_instance(::Type{SimpleFileUtil}, value)
 end
 
 function initFieldsSimpleFileUtil(this::SimpleFileUtil)
-    this.logUtil = nothing
-    this.NULL_WRITER = nothing
-    this.NULL_READER = nothing
-    this.commonStrings = nothing
-    this.nullUtil = nothing
-    this.streamUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.NULL_WRITER = AllBinary.nullWriter(SimpleFileUtil)
     this.NULL_READER = AllBinary.nullReader(SimpleFileUtil)
@@ -86,19 +95,19 @@ function nullReader(::Type{SimpleFileUtil})
 end
 
 
-function loadFileAsList(this::SimpleFileUtil, inputStream, max, byteArray1)
-        return AllBinary.loadFileAsListReturnLine(this, inputStream, max, byteArray1, Int32(0))
+function loadFileAsList(this::SimpleFileUtil, inputStream::jOverloadType(:InputStream), max, byteArray1)
+        return AllBinary.loadFileAsListReturnLine(this, inputStream, max, byteArray1, (0 % Int32))
 end
 
 
-function loadFileAsListReturnLine(this::SimpleFileUtil, inputStream, max, byteArray1, includeReturnLine)
-        local stringList = newBasicArrayListD()
+function loadFileAsListReturnLine(this::SimpleFileUtil, inputStream::jOverloadType(:InputStream), max, byteArray1, includeReturnLine)
+        local stringList = AllBinary.newBasicArrayListD()
         if inputStream === nothing
             return stringList
         end
         local byteArray = this.nullUtil.NULL_BYTE_ARRAY
         try
-            local outputStream2 = newByteArrayOutputStream(max)
+            local outputStream2 = AllBinary.newByteArrayOutputStream(max)
             byteArray = AllBinary.getByteArray(this.streamUtil, inputStream, outputStream2, byteArray1)
             AllBinary.close(this.streamUtil, inputStream)
         catch e
@@ -109,19 +118,19 @@ function loadFileAsListReturnLine(this::SimpleFileUtil, inputStream, max, byteAr
             return stringList
         end
         local size::Int32 = jArrayLength(byteArray)
-        local index::Int32 = Int32(0)
+        local index::Int32 = (0 % Int32)
         local startIndex::Int32 = Int32(0)
-        local returnLine::Int32 = Int32(0)
+        local returnLine::Int32 = (0 % Int32)
         while index < size
             startIndex = index
-            while index < size - Int32(1) && byteArray[index + 1] != ((UInt16('\n')) % Int8)
+            while index < size - (1 % Int32) && byteArray[index + 1] != jNarrow(Int8, UInt16('\n'))
                 index += Int32(1)
             end
-            if includeReturnLine == Int32(0)
-                if index > Int32(0) && byteArray[index - Int32(1) + 1] == ((UInt16('\r')) % Int8)
-                    returnLine = Int32(1)
+            if includeReturnLine == (0 % Int32)
+                if index > (0 % Int32) && byteArray[index - (1 % Int32) + 1] == jNarrow(Int8, UInt16('\r'))
+                    returnLine = (1 % Int32)
                 else
-                    returnLine = Int32(0)
+                    returnLine = (0 % Int32)
                 end
             end
             local s = jFromChars(byteArray, startIndex, (index + includeReturnLine - returnLine - startIndex))
@@ -133,10 +142,10 @@ end
 
 
 function createStringFromArrayOfStrings(this::SimpleFileUtil, stringArray)
-        local stringMaker = newStringMaker()
+        local stringMaker = AllBinary.newStringMaker()
         local size::Int32 = jArrayLength(stringArray)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             AllBinary.append(stringMaker, stringArray[index + 1])

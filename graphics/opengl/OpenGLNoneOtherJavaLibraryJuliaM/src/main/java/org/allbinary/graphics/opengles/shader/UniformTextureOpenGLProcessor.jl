@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
+# java-import javax.microedition.khronos.opengles.GL10
 
 # extends OpenGLObject3dProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct UniformTextureOpenGLProcessor <: JObject
@@ -26,21 +27,22 @@ function initFieldsUniformTextureOpenGLProcessor(this::UniformTextureOpenGLProce
 end
 
 
-function initUniformTextureOpenGLProcessor(this::UniformTextureOpenGLProcessor, shaderComposite, handleIndex)
-        initOpenGLObject3dProcessor(this)
+function initUniformTextureOpenGLProcessor(this::UniformTextureOpenGLProcessor, shaderComposite::jOverloadType(:ShaderComposite), handleIndex)
+        jInitBase(:OpenGLObject3dProcessor, this)
         initFieldsUniformTextureOpenGLProcessor(this)
         nothing
         nothing
 end
 
-function newUniformTextureOpenGLProcessor(shaderComposite, handleIndex)
+function newUniformTextureOpenGLProcessor(shaderComposite::jOverloadType(:ShaderComposite), handleIndex)
+    initializeJavaClass(UniformTextureOpenGLProcessor)
     this = UniformTextureOpenGLProcessor()
     initUniformTextureOpenGLProcessor(this, shaderComposite, handleIndex)
     this
 end
 
 
-function process(this::UniformTextureOpenGLProcessor, gl, unused, index)
+function process(this::UniformTextureOpenGLProcessor, gl::jOverloadType(:GL10), unused, index)
         nothing
         nothing
 end

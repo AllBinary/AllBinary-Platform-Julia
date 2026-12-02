@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.life
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerFactoryInterface
+# java-interfaces LifeLayerFactory AllBinaryLayerFactoryInterface
 
 mutable struct LifeLayerFactory <: JObject
     LifeLayerFactory() = new()
@@ -36,6 +39,6 @@ end
 
 
 function getInstance(this::LifeLayerFactory)
-        return newLifeLayer()
+        return AllBinary.newLifeLayer()
 end
 

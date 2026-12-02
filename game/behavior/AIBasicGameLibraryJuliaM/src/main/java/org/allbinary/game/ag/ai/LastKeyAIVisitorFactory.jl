@@ -24,7 +24,7 @@ const LastKeyAIVisitorFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{LastKeyAIVisitorFactory})
     if !LastKeyAIVisitorFactory_instanceSet[]
         LastKeyAIVisitorFactory_instanceSet[] = true
-        LastKeyAIVisitorFactory_instanceValue[] = newLastKeyAIVisitor()
+        LastKeyAIVisitorFactory_instanceValue[] = AllBinary.newLastKeyAIVisitor()
     end
     LastKeyAIVisitorFactory_instanceValue[]
 end

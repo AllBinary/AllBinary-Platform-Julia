@@ -14,43 +14,45 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.paint
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.Animation
 
 # extends InitUpdatePaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AnimationCompositePaintable <: JObject
     animationInterface::Any
-    AnimationCompositePaintable() = new()
+    AnimationCompositePaintable() = new(nothing)
 end
 
 
 function initFieldsAnimationCompositePaintable(this::AnimationCompositePaintable)
-    this.animationInterface = nothing
     
     nothing
 end
 
 
-function initAnimationCompositePaintable(this::AnimationCompositePaintable, animationInterface)
-        initInitUpdatePaintable(this)
+function initAnimationCompositePaintable(this::AnimationCompositePaintable, animationInterface::jOverloadType(:Animation))
+        jInitBase(:InitUpdatePaintable, this)
         initFieldsAnimationCompositePaintable(this)
         this.animationInterface = animationInterface
         nothing
 end
 
-function newAnimationCompositePaintable(animationInterface)
+function newAnimationCompositePaintable(animationInterface::jOverloadType(:Animation))
+    initializeJavaClass(AnimationCompositePaintable)
     this = AnimationCompositePaintable()
     initAnimationCompositePaintable(this, animationInterface)
     this
 end
 
 
-function paint(this::AnimationCompositePaintable, graphics)
-        AllBinary.paintXY(this.animationInterface, graphics, Int32(0), Int32(0))
+function paint(this::AnimationCompositePaintable, graphics::jOverloadType(:Graphics))
+        AllBinary.paintXY(this.animationInterface, graphics, (0 % Int32), (0 % Int32))
         nothing
 end
 
 
-function paintThreed(this::AnimationCompositePaintable, graphics)
-        AllBinary.paintThreedXYZ(this.animationInterface, graphics, Int32(0), Int32(0), Int32(0))
+function paintThreed(this::AnimationCompositePaintable, graphics::jOverloadType(:Graphics))
+        AllBinary.paintThreedXYZ(this.animationInterface, graphics, (0 % Int32), (0 % Int32), (0 % Int32))
         nothing
 end
 

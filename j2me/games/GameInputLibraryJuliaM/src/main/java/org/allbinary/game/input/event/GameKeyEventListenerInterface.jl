@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.event
+# java-interfaces GameKeyEventListenerInterface DownGameKeyEventListenerInterface UpGameKeyEventListenerInterface PressGameKeyEventListenerInterface
 
 # Java interface GameKeyEventListenerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type GameKeyEventListenerInterface <: JObject end

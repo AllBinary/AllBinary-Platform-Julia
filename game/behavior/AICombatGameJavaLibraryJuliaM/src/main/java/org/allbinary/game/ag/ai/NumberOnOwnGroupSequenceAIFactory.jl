@@ -14,15 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import org.allbinary.ai.ArtificialIntelligenceInterface
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct NumberOnOwnGroupSequenceAIFactory <: JObject
     logUtil::Any
-    NumberOnOwnGroupSequenceAIFactory() = new()
+    NumberOnOwnGroupSequenceAIFactory() = new(nothing)
 end
 
 
 function initFieldsNumberOnOwnGroupSequenceAIFactory(this::NumberOnOwnGroupSequenceAIFactory)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
@@ -38,11 +46,11 @@ function newNumberOnOwnGroupSequenceAIFactory()
 end
 
 
-function getInstance(this::NumberOnOwnGroupSequenceAIFactory, hashtable, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
+function getInstance(this::NumberOnOwnGroupSequenceAIFactory, hashtable::jOverloadType(:ABHashtable), artificialIntelligenceInterface, ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
         local integerArray = AllBinary.getInstance(NumberInSameGroupSequence).NUMBER_ON_SAME_TEAM_SEQUENCE
-        local list = newBasicArrayListD()
+        local list = AllBinary.newBasicArrayListD()
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < jArrayLength(integerArray)
             try
             local integerCanBeNull = AllBinary.get(hashtable, (integerArray[index + 1]))
@@ -55,7 +63,7 @@ function getInstance(this::NumberOnOwnGroupSequenceAIFactory, hashtable, artific
             end
             end
         end
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "Total AI Properties: ")
         AllBinary.appendint(stringBuffer, AllBinary.size(list))
         AllBinary.append(stringBuffer, " == Total AI: ")
@@ -63,15 +71,15 @@ function getInstance(this::NumberOnOwnGroupSequenceAIFactory, hashtable, artific
         AllBinary.append(stringBuffer, " + 1")
         local commonStrings = AllBinary.getInstance(CommonStrings)
         AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, commonStrings.GET_INSTANCE)
-        if jArrayLength(artificialIntelligenceInterface) - Int32(1) > AllBinary.size(list)
+        if jArrayLength(artificialIntelligenceInterface) - (1 % Int32) > AllBinary.size(list)
             throw(jNewException("Exception", "Not enough AI properties."))
         end
-        if jArrayLength(artificialIntelligenceInterface) - Int32(1) < AllBinary.size(list)
+        if jArrayLength(artificialIntelligenceInterface) - (1 % Int32) < AllBinary.size(list)
             throw(jNewException("Exception", "Too Many AI properties."))
         end
         local numberOnSameTeam = jNewArray(Int32, AllBinary.size(list), nothing)
         let
-            index = Int32(0)
+            index = (0 % Int32)
             while index < jArrayLength(numberOnSameTeam)
             try
             numberOnSameTeam[index + 1] = (list.objectArray[index + 1])
@@ -80,6 +88,6 @@ function getInstance(this::NumberOnOwnGroupSequenceAIFactory, hashtable, artific
             end
             end
         end
-        return newNumberOnOwnGroupSequenceAI(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
+        return AllBinary.newNumberOnOwnGroupSequenceAI(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
 end
 

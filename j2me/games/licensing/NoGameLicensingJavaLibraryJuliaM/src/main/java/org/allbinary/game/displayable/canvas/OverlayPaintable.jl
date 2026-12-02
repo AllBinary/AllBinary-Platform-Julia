@@ -14,29 +14,33 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.paint.InitUpdatePaintable
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 # extends InitUpdatePaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OverlayPaintable <: JObject
     logUtil::Any
-    OverlayPaintable() = new()
+    OverlayPaintable() = new(nothing)
 end
 
 
 function initFieldsOverlayPaintable(this::OverlayPaintable)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
 
 
 function initOverlayPaintable(this::OverlayPaintable)
-        initInitUpdatePaintable(this)
+        jInitBase(:InitUpdatePaintable, this)
         initFieldsOverlayPaintable(this)
         nothing
         nothing
 end
 
 function newOverlayPaintable()
+    initializeJavaClass(OverlayPaintable)
     this = OverlayPaintable()
     initOverlayPaintable(this)
     this
@@ -54,7 +58,7 @@ function update(this::OverlayPaintable)
 end
 
 
-function paint(this::OverlayPaintable, graphics)
+function paint(this::OverlayPaintable, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

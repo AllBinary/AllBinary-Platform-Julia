@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media
+# java-import org.allbinary.game.configuration.GameConfigurationCentral
 
 # extends AllBinaryVibrationME: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AllBinaryVibration <: JObject
@@ -40,13 +41,14 @@ end
 
 
 function initAllBinaryVibration(this::AllBinaryVibration)
-        initAllBinaryVibrationME(this)
+        jInitBase(:AllBinaryVibrationME, this)
         initFieldsAllBinaryVibration(this)
         nothing
         nothing
 end
 
 function newAllBinaryVibration()
+    initializeJavaClass(AllBinaryVibration)
     this = AllBinaryVibration()
     initAllBinaryVibration(this)
     this
@@ -59,10 +61,10 @@ end
 
 
 function init(::Type{AllBinaryVibration})
-        if AllBinary.intValue(AllBinary.getValue(AllBinary.getInstance(GameConfigurationCentral).VIBRATION)) == Int32(0)
+        if AllBinary.intValue(AllBinary.getValue(AllBinary.getInstance(GameConfigurationCentral).VIBRATION)) == (0 % Int32)
             staticSet_VIBRATION(AllBinaryVibration, staticGet_NO_VIBRATION(AllBinaryNoVibration))
         else
-            staticSet_VIBRATION(AllBinaryVibration, newAllBinaryVibration())
+            staticSet_VIBRATION(AllBinaryVibration, AllBinary.newAllBinaryVibration())
         end
         nothing
 end

@@ -17,12 +17,11 @@
 
 mutable struct GLHolder <: JObject
     isCreated::Bool
-    GLHolder() = new()
+    GLHolder() = new(false)
 end
 
 
 function initFieldsGLHolder(this::GLHolder)
-    this.isCreated = false
     this.isCreated = true
     nothing
 end
@@ -35,6 +34,7 @@ function initGLHolder(this::GLHolder)
 end
 
 function newGLHolder()
+    initializeJavaClass(GLHolder)
     this = GLHolder()
     initGLHolder(this)
     this

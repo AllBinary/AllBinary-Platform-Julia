@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.health
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerFactoryInterface
+# java-interfaces HealLayerFactory AllBinaryLayerFactoryInterface
 
 mutable struct HealLayerFactory <: JObject
     HealLayerFactory() = new()
@@ -36,6 +39,6 @@ end
 
 
 function getInstance(this::HealLayerFactory)
-        return newHealLayer()
+        return AllBinary.newHealLayer()
 end
 

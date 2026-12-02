@@ -26,7 +26,7 @@ const SelectSound_soundInterfaceSet = Ref(false)
 function staticGet_soundInterface(::Type{SelectSound})
     if !SelectSound_soundInterfaceSet[]
         SelectSound_soundInterfaceSet[] = true
-        SelectSound_soundInterfaceValue[] = newSelectSound()
+        SelectSound_soundInterfaceValue[] = AllBinary.newSelectSound()
     end
     SelectSound_soundInterfaceValue[]
 end
@@ -41,11 +41,12 @@ end
 
 
 function initSelectSound(this::SelectSound)
-        initCompositeSound(this, "resource:/wav/select.wav")
+        jInitBase(:CompositeSound, this, "resource:/wav/select.wav")
         nothing
 end
 
 function newSelectSound()
+    initializeJavaClass(SelectSound)
     this = SelectSound()
     initSelectSound(this)
     this

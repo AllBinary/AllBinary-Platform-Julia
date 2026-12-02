@@ -14,10 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.math
+# java-import org.allbinary.logic.math.MathUtil
 
 mutable struct DistanceUtil <: JObject
     mathUtil::Any
-    DistanceUtil() = new()
+    DistanceUtil() = new(nothing)
 end
 
 const DistanceUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +26,7 @@ const DistanceUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{DistanceUtil})
     if !DistanceUtil_instanceSet[]
         DistanceUtil_instanceSet[] = true
-        DistanceUtil_instanceValue[] = newDistanceUtil()
+        DistanceUtil_instanceValue[] = AllBinary.newDistanceUtil()
     end
     DistanceUtil_instanceValue[]
 end
@@ -35,7 +36,6 @@ function staticSet_instance(::Type{DistanceUtil}, value)
 end
 
 function initFieldsDistanceUtil(this::DistanceUtil)
-    this.mathUtil = nothing
     this.mathUtil = AllBinary.getInstance(MathUtil)
     nothing
 end
@@ -59,6 +59,6 @@ end
 function getDistance(this::DistanceUtil, x1, y1, x2, y2)
         local dx::Int32 = x1 - x2
         local dy::Int32 = y1 - y2
-        return ((AllBinary.sqrt(this.mathUtil, (dx * dx) + (dy * dy))) % Int32)
+        return jNarrow(Int32, AllBinary.sqrt(this.mathUtil, (dx * dx) + (dy * dy)))
 end
 

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
+# java-import org.allbinary.input.motion.gesture.configuration.MotionGestureConfiguration
+# java-import org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory
 
 mutable struct MotionGestureReceiveInterfaceFactory <: JObject
     MotionGestureReceiveInterfaceFactory() = new()
@@ -38,9 +40,9 @@ end
 function getInstance(::Type{MotionGestureReceiveInterfaceFactory})
         local configuration = AllBinary.getInstance(MotionGestureConfigurationFactory)
         if !AllBinary.isExecutingActionsAllowed(configuration)
-            return newNullCompleteMotionGestureReceiver()
+            return AllBinary.newNullCompleteMotionGestureReceiver()
         else
-            return newResolveCompleteMotionGestureListener()
+            return AllBinary.newResolveCompleteMotionGestureListener()
         end
 end
 

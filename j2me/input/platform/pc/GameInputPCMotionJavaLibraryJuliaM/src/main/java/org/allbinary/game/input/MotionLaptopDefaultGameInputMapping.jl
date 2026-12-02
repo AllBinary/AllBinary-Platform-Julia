@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.configuration.persistance.GamePersistanceStrings
+# java-import org.allbinary.game.input.mapping.InputToGameKeyMapping
+# java-import org.allbinary.game.input.mapping.PersistentInputMapping
+# java-import org.allbinary.input.motion.button.BasicTouchInputFactory
+# java-import org.allbinary.input.motion.gesture.TouchMotionGestureFactory
 
 # extends PersistentInputMapping: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MotionLaptopDefaultGameInputMapping <: JObject
@@ -27,7 +32,7 @@ end
 
 
 function initMotionLaptopDefaultGameInputMapping(this::MotionLaptopDefaultGameInputMapping)
-        initPersistentInputMapping(this, AllBinary.getInstance(GamePersistanceStrings).DEFAULT_INPUT_MAPPING_RECORD_ID)
+        jInitBase(:PersistentInputMapping, this, AllBinary.getInstance(GamePersistanceStrings).DEFAULT_INPUT_MAPPING_RECORD_ID)
         local pcKeyFactory = AllBinary.getInstance(PCKeyFactory)
         local inputToGameKeyMapping = AllBinary.getInputMapping(this)
         local gameKeyFactory = AllBinary.getInstance(GameKeyFactory)
@@ -97,6 +102,7 @@ function initMotionLaptopDefaultGameInputMapping(this::MotionLaptopDefaultGameIn
 end
 
 function newMotionLaptopDefaultGameInputMapping()
+    initializeJavaClass(MotionLaptopDefaultGameInputMapping)
     this = MotionLaptopDefaultGameInputMapping()
     initMotionLaptopDefaultGameInputMapping(this)
     this

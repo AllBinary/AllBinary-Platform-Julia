@@ -14,10 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.string.CommonStrings
+# java-import org.eclipse.swt.graphics.Resource
+# java-import org.microemu.device.swt.SwtMutableImage
 
 mutable struct DisposalUtil <: JObject
     commonStrings::Any
-    DisposalUtil() = new()
+    DisposalUtil() = new(nothing)
 end
 
 const DisposalUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +29,7 @@ const DisposalUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{DisposalUtil})
     if !DisposalUtil_instanceSet[]
         DisposalUtil_instanceSet[] = true
-        DisposalUtil_instanceValue[] = newDisposalUtil()
+        DisposalUtil_instanceValue[] = AllBinary.newDisposalUtil()
     end
     DisposalUtil_instanceValue[]
 end
@@ -35,7 +39,6 @@ function staticSet_instance(::Type{DisposalUtil}, value)
 end
 
 function initFieldsDisposalUtil(this::DisposalUtil)
-    this.commonStrings = nothing
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     nothing
 end
@@ -56,7 +59,7 @@ function getInstance(::Type{DisposalUtil})
 end
 
 
-function disposeImage(this::DisposalUtil, image)
+function disposeImage(this::DisposalUtil, image::jOverloadType(:Image))
         if image === nothing
             return
         end
@@ -70,7 +73,7 @@ function disposeImage(this::DisposalUtil, image)
 end
 
 
-function disposeResource(this::DisposalUtil, resource)
+function disposeResource(this::DisposalUtil, resource::jOverloadType(:Resource))
         if !AllBinary.isDisposed(resource)
             Base.println(jstr(this.commonStrings.CLOSE))
             AllBinary.dispose(resource)

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
+# java-interfaces LockedUtil LockedUtilInterface
 
 mutable struct LockedUtil <: JObject
     LockedUtil() = new()
@@ -24,7 +25,7 @@ const LockedUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{LockedUtil})
     if !LockedUtil_instanceSet[]
         LockedUtil_instanceSet[] = true
-        LockedUtil_instanceValue[] = newLockedUtil()
+        LockedUtil_instanceValue[] = AllBinary.newLockedUtil()
     end
     LockedUtil_instanceValue[]
 end
@@ -58,7 +59,7 @@ function isLocked(this::LockedUtil)
 end
 
 
-function isLockedFeature(this::LockedUtil, lockableFeatrue)
+function isLockedFeature(this::LockedUtil, lockableFeatrue::jOverloadType(:LockableFeature))
         return true
 end
 

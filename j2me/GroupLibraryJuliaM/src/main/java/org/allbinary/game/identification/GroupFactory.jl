@@ -14,13 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.identification
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct GroupFactory <: JObject
     logUtil::Any
     NULL_GROUP_ARRAY::Any
     list::Any
     index::Int32
-    GroupFactory() = new()
+    GroupFactory() = new(nothing, nothing, nothing, Int32(0))
 end
 
 const GroupFactory_instanceValue = Ref{Any}(nothing)
@@ -28,7 +33,7 @@ const GroupFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GroupFactory})
     if !GroupFactory_instanceSet[]
         GroupFactory_instanceSet[] = true
-        GroupFactory_instanceValue[] = newGroupFactory()
+        GroupFactory_instanceValue[] = AllBinary.newGroupFactory()
     end
     GroupFactory_instanceValue[]
 end
@@ -38,14 +43,10 @@ function staticSet_instance(::Type{GroupFactory}, value)
 end
 
 function initFieldsGroupFactory(this::GroupFactory)
-    this.logUtil = nothing
-    this.NULL_GROUP_ARRAY = nothing
-    this.list = nothing
-    this.index = Int32(0)
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.NULL_GROUP_ARRAY = jNewArray(Any, Int32(0), nothing)
-    this.list = newBasicArrayListD()
-    this.index = Int32(0)
+    this.NULL_GROUP_ARRAY = jNewArray(Any, (0 % Int32), nothing)
+    this.list = AllBinary.newBasicArrayListD()
+    this.index = (0 % Int32)
     nothing
 end
 
@@ -80,22 +81,22 @@ end
 
 
 function init(this::GroupFactory, groups, nameArray)
-        local stringMaker = newStringMaker()
+        local stringMaker = AllBinary.newStringMaker()
         local stringUtil = AllBinary.getInstance(StringUtil)
         local TEAM = "Team "
         AllBinary.clear(this.list)
-        this.index = Int32(0)
+        this.index = (0 % Int32)
         local size::Int32 = AllBinary.size(this.list)
         local name = nothing
-        while size < ((groups) % Int32)
+        while size < jNarrow(Int32, groups)
             name = stringUtil.EMPTY_STRING
             if size < jArrayLength(nameArray)
                 name = nameArray[size + 1]
             else
-                AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+                AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
                 name = AllBinary.toString(AllBinary.appendint(AllBinary.append(stringMaker, TEAM), size))
             end
-            AllBinary.add(this.list, newGroup(name, (((size + Int32(3))) % Int16)))
+            AllBinary.add(this.list, AllBinary.newGroup(name, jNarrow(Int16, (size + (3 % Int32)))))
             size += Int32(1)
         end
         nothing

@@ -14,11 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.touch.action
+# java-import org.allbinary.game.input.GameKey
+# java-import org.allbinary.game.input.GameKeyFactory
+# java-import org.allbinary.game.input.PlatformInputMappingFactory
+# java-import org.allbinary.game.input.event.GameKeyEventFactory
+# java-import org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent
+# java-import org.allbinary.input.motion.gesture.TouchMotionGestureFactory
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.string.CommonStrings
 
 # extends GameKeyCompleteMotionGestureInputEvent: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ReleaseTouchInputToGameKeyEventAction <: JObject
     NONE::Any
-    ReleaseTouchInputToGameKeyEventAction() = new()
+    ReleaseTouchInputToGameKeyEventAction() = new(nothing)
 end
 
 const ReleaseTouchInputToGameKeyEventAction_instanceValue = Ref{Any}(nothing)
@@ -36,7 +44,6 @@ function staticSet_instance(::Type{ReleaseTouchInputToGameKeyEventAction}, value
 end
 
 function initFieldsReleaseTouchInputToGameKeyEventAction(this::ReleaseTouchInputToGameKeyEventAction)
-    this.NONE = nothing
     this.NONE = AllBinary.getInstance(GameKeyFactory).NONE
     nothing
 end
@@ -44,14 +51,14 @@ end
 
 function getInstance(::Type{ReleaseTouchInputToGameKeyEventAction})
         if staticGet_instance(ReleaseTouchInputToGameKeyEventAction) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(ReleaseTouchInputToGameKeyEventAction, newReleaseTouchInputToGameKeyEventAction())
+            staticSet_instance(ReleaseTouchInputToGameKeyEventAction, AllBinary.newReleaseTouchInputToGameKeyEventAction())
         end
         return (staticGet_instance(ReleaseTouchInputToGameKeyEventAction))
 end
 
 
 function initReleaseTouchInputToGameKeyEventAction(this::ReleaseTouchInputToGameKeyEventAction)
-        initGameKeyCompleteMotionGestureInputEvent(this, "Release Action", AllBinary.getInstance(TouchMotionGestureFactory).RELEASED, AllBinary.getInputMapping(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))))
+        jInitBase(:GameKeyCompleteMotionGestureInputEvent, this, "Release Action", AllBinary.getInstance(TouchMotionGestureFactory).RELEASED, AllBinary.getInputMapping(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))))
         initFieldsReleaseTouchInputToGameKeyEventAction(this)
         try
             AllBinary.setGameKey(this, this.NONE)
@@ -64,6 +71,7 @@ function initReleaseTouchInputToGameKeyEventAction(this::ReleaseTouchInputToGame
 end
 
 function newReleaseTouchInputToGameKeyEventAction()
+    initializeJavaClass(ReleaseTouchInputToGameKeyEventAction)
     this = ReleaseTouchInputToGameKeyEventAction()
     initReleaseTouchInputToGameKeyEventAction(this)
     this

@@ -24,7 +24,7 @@ const ProgressEndListener_instanceSet = Ref(false)
 function staticGet_instance(::Type{ProgressEndListener})
     if !ProgressEndListener_instanceSet[]
         ProgressEndListener_instanceSet[] = true
-        ProgressEndListener_instanceValue[] = newProgressEndListener()
+        ProgressEndListener_instanceValue[] = AllBinary.newProgressEndListener()
     end
     ProgressEndListener_instanceValue[]
 end

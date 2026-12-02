@@ -14,20 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.canvas.Processor
+# java-import org.allbinary.game.score.HighScores
+# java-import org.allbinary.game.score.HighScoresHelperBase
+# java-import org.allbinary.game.score.NullHighScoresSingletonFactory
+# java-import org.allbinary.game.state.GameStateFactory
+# java-import org.allbinary.graphics.paint.NullPaintable
 
 # extends Processor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct EndGameProcessor <: JObject
     gameStateFactory::Any
     gameCanvas::Any
     WAIT::Int64
-    EndGameProcessor() = new()
+    EndGameProcessor() = new(nothing, nothing, Int64(0))
 end
 
 
 function initFieldsEndGameProcessor(this::EndGameProcessor)
-    this.gameStateFactory = nothing
-    this.gameCanvas = nothing
-    this.WAIT = Int64(0)
     this.gameStateFactory = AllBinary.getInstance(GameStateFactory)
     
     this.WAIT = Int64(5000)
@@ -35,14 +38,15 @@ function initFieldsEndGameProcessor(this::EndGameProcessor)
 end
 
 
-function initEndGameProcessor(this::EndGameProcessor, gameCanvas)
-        initProcessor(this)
+function initEndGameProcessor(this::EndGameProcessor, gameCanvas::jOverloadType(:AllBinaryGameCanvas))
+        jInitBase(:Processor, this)
         initFieldsEndGameProcessor(this)
         this.gameCanvas = gameCanvas
         nothing
 end
 
-function newEndGameProcessor(gameCanvas)
+function newEndGameProcessor(gameCanvas::jOverloadType(:AllBinaryGameCanvas))
+    initializeJavaClass(EndGameProcessor)
     this = EndGameProcessor()
     initEndGameProcessor(this, gameCanvas)
     this

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.sequence
+# java-import org.allbinary.ai.ArtificialIntelligenceInterface
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
 
 mutable struct NumberLayersSequenceAIFactory <: JObject
     NumberLayersSequenceAIFactory() = new()
@@ -35,7 +38,7 @@ function newNumberLayersSequenceAIFactory()
 end
 
 
-function getInstance(this::NumberLayersSequenceAIFactory, numberOfEnemiesLeft, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
-        return newNumberLayersSequenceAI(numberOfEnemiesLeft, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
+function getInstance(this::NumberLayersSequenceAIFactory, numberOfEnemiesLeft, artificialIntelligenceInterface, ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        return AllBinary.newNumberLayersSequenceAI(numberOfEnemiesLeft, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
 end
 

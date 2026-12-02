@@ -32,6 +32,7 @@ function initShakeEvent(this::ShakeEvent)
 end
 
 function newShakeEvent()
+    initializeJavaClass(ShakeEvent)
     this = ShakeEvent()
     initShakeEvent(this)
     this

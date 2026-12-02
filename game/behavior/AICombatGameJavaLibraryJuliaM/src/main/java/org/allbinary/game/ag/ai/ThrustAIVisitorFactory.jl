@@ -24,7 +24,7 @@ const ThrustAIVisitorFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ThrustAIVisitorFactory})
     if !ThrustAIVisitorFactory_instanceSet[]
         ThrustAIVisitorFactory_instanceSet[] = true
-        ThrustAIVisitorFactory_instanceValue[] = newThrustAIVisitor()
+        ThrustAIVisitorFactory_instanceValue[] = AllBinary.newThrustAIVisitor()
     end
     ThrustAIVisitorFactory_instanceValue[]
 end

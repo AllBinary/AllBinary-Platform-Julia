@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListUtil
 
 mutable struct CanvasStrings <: JObject
     CONSTRUCTOR::Any
@@ -34,7 +36,7 @@ mutable struct CanvasStrings <: JObject
     OBJ_MODEL::Any
     MD2_MODEL::Any
     _PNG::Any
-    CanvasStrings() = new()
+    CanvasStrings() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const CanvasStrings_instanceValue = Ref{Any}(nothing)
@@ -42,7 +44,7 @@ const CanvasStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{CanvasStrings})
     if !CanvasStrings_instanceSet[]
         CanvasStrings_instanceSet[] = true
-        CanvasStrings_instanceValue[] = newCanvasStrings()
+        CanvasStrings_instanceValue[] = AllBinary.newCanvasStrings()
     end
     CanvasStrings_instanceValue[]
 end
@@ -52,24 +54,6 @@ function staticSet_instance(::Type{CanvasStrings}, value)
 end
 
 function initFieldsCanvasStrings(this::CanvasStrings)
-    this.CONSTRUCTOR = nothing
-    this.PAUSE = nothing
-    this.UN_PAUSE = nothing
-    this.SET_FULL_SCREEN_MODE = nothing
-    this.SIZE_CHANGED = nothing
-    this.SCALED_IMAGES = nothing
-    this.PAINT = nothing
-    this.ON_DISPLAY_CHANGE_EVENT = nothing
-    this.UPDATE_MEASUREMENT = nothing
-    this.FD_WIDTH = nothing
-    this.FD_HEIGHT = nothing
-    this.EMPTY_CHILD_NAME_LIST = nothing
-    this.ABOUT = nothing
-    this.OPTIONS = nothing
-    this.FONT_ATLAS = nothing
-    this.OBJ_MODEL = nothing
-    this.MD2_MODEL = nothing
-    this._PNG = nothing
     this.CONSTRUCTOR = "MyCanvas::MyCanvas"
     this.PAUSE = "MyCanvas::pause"
     this.UN_PAUSE = "MyCanvas::unPause"

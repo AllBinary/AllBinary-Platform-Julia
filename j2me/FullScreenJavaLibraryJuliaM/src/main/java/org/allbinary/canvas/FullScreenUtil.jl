@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.MainFeatureFactory
+# java-import javax.microedition.lcdui.CommandListener
 
 mutable struct FullScreenUtil <: JObject
     FullScreenUtil() = new()
@@ -24,7 +28,7 @@ const FullScreenUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{FullScreenUtil})
     if !FullScreenUtil_instanceSet[]
         FullScreenUtil_instanceSet[] = true
-        FullScreenUtil_instanceValue[] = newFullScreenUtil()
+        FullScreenUtil_instanceValue[] = AllBinary.newFullScreenUtil()
     end
     FullScreenUtil_instanceValue[]
 end
@@ -53,8 +57,8 @@ function getInstance(::Type{FullScreenUtil})
 end
 
 
-function initOnRun(this::FullScreenUtil, fullScreenInterface, commandListener)
-        AllBinary.waitOnNotify(((fullScreenInterface)), Int32(0))
+function initOnRun(this::FullScreenUtil, fullScreenInterface::jOverloadType(:Canvas), commandListener::jOverloadType(:CommandListener))
+        AllBinary.waitOnNotify(((fullScreenInterface)), (0 % Int32))
         if commandListener !== nothing
             AllBinary.init(this, fullScreenInterface)
         end
@@ -62,7 +66,7 @@ function initOnRun(this::FullScreenUtil, fullScreenInterface, commandListener)
 end
 
 
-function init(this::FullScreenUtil, fullScreenInterface)
+function init(this::FullScreenUtil, fullScreenInterface::jOverloadType(:Canvas))
         local mainFeatureFactory = AllBinary.getInstance(MainFeatureFactory)
         local features = AllBinary.getInstance(Features)
         if AllBinary.isFeature(features, mainFeatureFactory.FULL_SCREEN)
@@ -84,7 +88,7 @@ function isScreenChange(this::FullScreenUtil, isFullScreen)
 end
 
 
-function isScreenChangeCanvas(this::FullScreenUtil, fullScreenInterface)
+function isScreenChangeCanvas(this::FullScreenUtil, fullScreenInterface::jOverloadType(:Canvas))
         return AllBinary.isScreenChange(this, AllBinary.isFullScreenMode(fullScreenInterface))
 end
 

@@ -14,11 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.canvas
+# java-import javax.microedition.lcdui.Canvas
+# java-import javax.microedition.lcdui.NullCanvas
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
 
 mutable struct ABToGBUtil <: JObject
     abCanvas::Any
     allBinaryGameLayerManager::Any
-    ABToGBUtil() = new()
+    ABToGBUtil() = new(nothing, nothing)
 end
 
 const ABToGBUtil_instanceValue = Ref{Any}(nothing)
@@ -26,7 +29,7 @@ const ABToGBUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ABToGBUtil})
     if !ABToGBUtil_instanceSet[]
         ABToGBUtil_instanceSet[] = true
-        ABToGBUtil_instanceValue[] = newABToGBUtil()
+        ABToGBUtil_instanceValue[] = AllBinary.newABToGBUtil()
     end
     ABToGBUtil_instanceValue[]
 end
@@ -36,8 +39,6 @@ function staticSet_instance(::Type{ABToGBUtil}, value)
 end
 
 function initFieldsABToGBUtil(this::ABToGBUtil)
-    this.abCanvas = nothing
-    this.allBinaryGameLayerManager = nothing
     this.abCanvas = staticGet_NULL_CANVAS(NullCanvas)
     this.allBinaryGameLayerManager = AllBinary.getNullInstance(AllBinaryGameLayerManager)
     nothing

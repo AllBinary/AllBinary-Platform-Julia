@@ -18,7 +18,7 @@
 # extends CollidableBaseBehaviorFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CollidableNeverCollideBehaviorFactory <: JObject
     instance::Any
-    CollidableNeverCollideBehaviorFactory() = new()
+    CollidableNeverCollideBehaviorFactory() = new(nothing)
 end
 
 const CollidableNeverCollideBehaviorFactory_instanceCValue = Ref{Any}(nothing)
@@ -26,7 +26,7 @@ const CollidableNeverCollideBehaviorFactory_instanceCSet = Ref(false)
 function staticGet_instanceC(::Type{CollidableNeverCollideBehaviorFactory})
     if !CollidableNeverCollideBehaviorFactory_instanceCSet[]
         CollidableNeverCollideBehaviorFactory_instanceCSet[] = true
-        CollidableNeverCollideBehaviorFactory_instanceCValue[] = newCollidableNeverCollideBehaviorFactory()
+        CollidableNeverCollideBehaviorFactory_instanceCValue[] = AllBinary.newCollidableNeverCollideBehaviorFactory()
     end
     CollidableNeverCollideBehaviorFactory_instanceCValue[]
 end
@@ -36,13 +36,12 @@ function staticSet_instanceC(::Type{CollidableNeverCollideBehaviorFactory}, valu
 end
 
 function initFieldsCollidableNeverCollideBehaviorFactory(this::CollidableNeverCollideBehaviorFactory)
-    this.instance = nothing
-    this.instance = newCollidableNeverCollideBehavior(false)
+    this.instance = AllBinary.newCollidableNeverCollideBehavior(false)
     nothing
 end
 
 function initCollidableNeverCollideBehaviorFactory(this::CollidableNeverCollideBehaviorFactory)
-    initCollidableBaseBehaviorFactory(this)
+    jInitBase(:CollidableBaseBehaviorFactory, this)
     initFieldsCollidableNeverCollideBehaviorFactory(this)
 end
 

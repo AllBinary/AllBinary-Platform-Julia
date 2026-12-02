@@ -14,13 +14,24 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os
+# java-import org.allbinary.logic.communication.log.Log
+# java-import org.allbinary.logic.communication.log.LogFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+# java-import org.allbinary.logic.communication.log.config.type.LogConfigTypes
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.system.os.linux.LinuxOperatingSystemFactory
+# java-import org.allbinary.logic.system.os.solaris.SolarisOperatingSystemFactory
+# java-import org.allbinary.logic.system.os.windows.WindowsOperatingSystemFactory
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct OperatingSystemFactory <: JObject
     logUtil::Any
     commonStrings::Any
     genericOperatingSystem::Any
     hasDetected::Bool
-    OperatingSystemFactory() = new()
+    OperatingSystemFactory() = new(nothing, nothing, nothing, false)
 end
 
 const OperatingSystemFactory_instanceValue = Ref{Any}(nothing)
@@ -28,7 +39,7 @@ const OperatingSystemFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{OperatingSystemFactory})
     if !OperatingSystemFactory_instanceSet[]
         OperatingSystemFactory_instanceSet[] = true
-        OperatingSystemFactory_instanceValue[] = newOperatingSystemFactory()
+        OperatingSystemFactory_instanceValue[] = AllBinary.newOperatingSystemFactory()
     end
     OperatingSystemFactory_instanceValue[]
 end
@@ -38,10 +49,6 @@ function staticSet_instance(::Type{OperatingSystemFactory}, value)
 end
 
 function initFieldsOperatingSystemFactory(this::OperatingSystemFactory)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.genericOperatingSystem = nothing
-    this.hasDetected = false
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.genericOperatingSystem = staticGet_NO_OPERATING_SYSTEM(NoOperatingSystem)
@@ -62,6 +69,7 @@ function initOperatingSystemFactory(this::OperatingSystemFactory)
 end
 
 function newOperatingSystemFactory()
+    initializeJavaClass(OperatingSystemFactory)
     this = OperatingSystemFactory()
     initOperatingSystemFactory(this)
     this
@@ -69,6 +77,9 @@ end
 
 
 function getOperatingSystemInstance(this::OperatingSystemFactory)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         try
             local operatingSystems = AllBinary.getInstance(OperatingSystems)
             local systemProperties = AllBinary.getInstance(SystemProperties)
@@ -78,25 +89,25 @@ function getOperatingSystemInstance(this::OperatingSystemFactory)
             if !this.hasDetected
                 AllBinary.putF(this.logUtil, jstr("osName: ") * jstr(osName), this, this.commonStrings.GET_INSTANCE)
                 this.hasDetected = true
-                if jIndexOf(osName, operatingSystems.LINUX) >= Int32(0)
+                if jIndexOf(osName, operatingSystems.LINUX) >= (0 % Int32)
                     if AllBinary.contains(staticGet_LOGGING(LogConfigTypes), AllBinary.getInstance(LogConfigTypeFactory).FACTORYERROR)
                         AllBinary.putF(this.logUtil, "Found a Linux OS", this, this.commonStrings.GET_INSTANCE)
                     end
                     this.genericOperatingSystem = AllBinary.getOperatingSystemInstance(AllBinary.getInstance(LinuxOperatingSystemFactory))
-                elseif jIndexOf(osName, operatingSystems.WINDOWS) >= Int32(0)
+                elseif jIndexOf(osName, operatingSystems.WINDOWS) >= (0 % Int32)
                     if AllBinary.contains(staticGet_LOGGING(LogConfigTypes), AllBinary.getInstance(LogConfigTypeFactory).FACTORYERROR)
                         AllBinary.putF(this.logUtil, "Found a Windows OS", this, this.commonStrings.GET_INSTANCE)
                     end
                     this.genericOperatingSystem = AllBinary.getOperatingSystemInstance(AllBinary.getInstance(WindowsOperatingSystemFactory))
-                elseif jIndexOf(osName, operatingSystems.SOLARIS) >= Int32(0)
+                elseif jIndexOf(osName, operatingSystems.SOLARIS) >= (0 % Int32)
                     if AllBinary.contains(staticGet_LOGGING(LogConfigTypes), AllBinary.getInstance(LogConfigTypeFactory).FACTORYERROR)
                         AllBinary.putF(this.logUtil, "Found a Solaris OS", this, this.commonStrings.GET_INSTANCE)
                     end
                     this.genericOperatingSystem = AllBinary.getOperatingSystemInstance(AllBinary.getInstance(SolarisOperatingSystemFactory))
                 else
-                    throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "OS Not Supported: "), osName))))
+                    throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "OS Not Supported: "), osName))))
                 end
-                local log = AllBinary.getInstanceF(LogFactory, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "OperatingSystem Info: "), AllBinary.toString(AllBinary.getInstance(StringUtil), this.genericOperatingSystem))), this, this.commonStrings.GET_INSTANCE)
+                local log = AllBinary.getInstanceF(LogFactory, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "OperatingSystem Info: "), AllBinary.toString(AllBinary.getInstance(StringUtil), this.genericOperatingSystem))), this, this.commonStrings.GET_INSTANCE)
                 Base.println(jstr(AllBinary.toString(log)))
                 AllBinary.putL(this.logUtil, log)
             end
@@ -107,5 +118,9 @@ function getOperatingSystemInstance(this::OperatingSystemFactory)
             end
             return staticGet_NO_OPERATING_SYSTEM(NoOperatingSystem)
         end
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

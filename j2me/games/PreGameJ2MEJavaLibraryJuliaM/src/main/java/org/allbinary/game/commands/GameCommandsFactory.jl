@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.commands
+# java-import javax.microedition.lcdui.Command
+# java-import org.allbinary.graphics.displayable.CanvasStrings
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct GameCommandsFactory <: JObject
     TOGGLE_FULLSCREEN::Any
@@ -43,7 +48,7 @@ mutable struct GameCommandsFactory <: JObject
     SELECT_COMMAND::Any
     FEATURE_UPDATE::Any
     BUY_COMMAND::Any
-    GameCommandsFactory() = new()
+    GameCommandsFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const GameCommandsFactory_instanceValue = Ref{Any}(nothing)
@@ -61,67 +66,40 @@ function staticSet_instance(::Type{GameCommandsFactory}, value)
 end
 
 function initFieldsGameCommandsFactory(this::GameCommandsFactory)
-    this.TOGGLE_FULLSCREEN = nothing
-    this.TOGGLE_KEYBOARD = nothing
-    this.SET_MENU_DISPLAYABLE = nothing
-    this.APPLICATION_UPDATE = nothing
-    this.DISPLAY_ABOUT = nothing
-    this.OPEN_WEB_URL = nothing
-    this.CLOSE_OPTIONS = nothing
-    this.DISPLAY_OPTIONS = nothing
-    this.START_TRACE = nothing
-    this.STOP_TRACE = nothing
-    this.DEFAULT_OPTIONS = nothing
-    this.SHOW_GAME_CANVAS = nothing
-    this.CLOSE_AND_SHOW_GAME_CANVAS = nothing
-    this.QUIT_COMMAND = nothing
-    this.RESTART_COMMAND = nothing
-    this.DISPLAY_SAVE_FORM = nothing
-    this.SAVE = nothing
-    this.DISPLAY_LOAD_FORM = nothing
-    this.LOAD_FILE = nothing
-    this.DELETE_FILE = nothing
-    this.EXIT_COMMAND = nothing
-    this.EXIT_WITHOUT_PROGRESS_COMMAND = nothing
-    this.START_COMMAND = nothing
-    this.CONTINUE_COMMAND = nothing
-    this.SELECT_COMMAND = nothing
-    this.FEATURE_UPDATE = nothing
-    this.BUY_COMMAND = nothing
-    this.TOGGLE_FULLSCREEN = newCommand("Toggle FullScreen", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.TOGGLE_KEYBOARD = newCommand("Keyboard", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.SET_MENU_DISPLAYABLE = newCommand("Set Menu Displayable", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.APPLICATION_UPDATE = newCommand(AllBinary.getInstance(CommonStrings).UPDATE, AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.DISPLAY_ABOUT = newCommand(AllBinary.getInstance(CanvasStrings).ABOUT, AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(2))
-    this.OPEN_WEB_URL = newCommand("Open Web URL", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(2))
-    this.CLOSE_OPTIONS = newCommand("Back", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.DISPLAY_OPTIONS = newCommand(AllBinary.getInstance(CanvasStrings).OPTIONS, AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(2))
-    this.START_TRACE = newCommand("Start Trace", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.STOP_TRACE = newCommand("Stop Trace", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.DEFAULT_OPTIONS = newCommand("Default", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.SHOW_GAME_CANVAS = newCommand("Back to Game", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.CLOSE_AND_SHOW_GAME_CANVAS = newCommand("Back", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.QUIT_COMMAND = newCommand("Quit", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_STOP(Command), Int32(1))
-    this.RESTART_COMMAND = newCommand("Restart", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(0))
-    this.DISPLAY_SAVE_FORM = newCommand("Save To", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(3))
-    this.SAVE = newCommand("Save", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(3))
-    this.DISPLAY_LOAD_FORM = newCommand("Load", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(3))
-    this.LOAD_FILE = newCommand("Load File", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(3))
-    this.DELETE_FILE = newCommand("Delete File", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.EXIT_COMMAND = newCommand("Exit", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_EXIT(Command), Int32(2))
-    this.EXIT_WITHOUT_PROGRESS_COMMAND = newCommand("Exit Without Progress", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_EXIT(Command), Int32(2))
-    this.START_COMMAND = newCommand(AllBinary.getInstance(CommonStrings).START, AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.CONTINUE_COMMAND = newCommand("Continue", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.SELECT_COMMAND = newCommand("Select", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.FEATURE_UPDATE = newCommand("Feature Update", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
-    this.BUY_COMMAND = newCommand("BUY", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(1))
+    this.TOGGLE_FULLSCREEN = AllBinary.newCommand("Toggle FullScreen", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.TOGGLE_KEYBOARD = AllBinary.newCommand("Keyboard", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.SET_MENU_DISPLAYABLE = AllBinary.newCommand("Set Menu Displayable", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.APPLICATION_UPDATE = AllBinary.newCommand(AllBinary.getInstance(CommonStrings).UPDATE, AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.DISPLAY_ABOUT = AllBinary.newCommand(AllBinary.getInstance(CanvasStrings).ABOUT, AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (2 % Int32))
+    this.OPEN_WEB_URL = AllBinary.newCommand("Open Web URL", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (2 % Int32))
+    this.CLOSE_OPTIONS = AllBinary.newCommand("Back", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.DISPLAY_OPTIONS = AllBinary.newCommand(AllBinary.getInstance(CanvasStrings).OPTIONS, AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (2 % Int32))
+    this.START_TRACE = AllBinary.newCommand("Start Trace", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.STOP_TRACE = AllBinary.newCommand("Stop Trace", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.DEFAULT_OPTIONS = AllBinary.newCommand("Default", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.SHOW_GAME_CANVAS = AllBinary.newCommand("Back to Game", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.CLOSE_AND_SHOW_GAME_CANVAS = AllBinary.newCommand("Back", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.QUIT_COMMAND = AllBinary.newCommand("Quit", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_STOP(Command), (1 % Int32))
+    this.RESTART_COMMAND = AllBinary.newCommand("Restart", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (0 % Int32))
+    this.DISPLAY_SAVE_FORM = AllBinary.newCommand("Save To", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (3 % Int32))
+    this.SAVE = AllBinary.newCommand("Save", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (3 % Int32))
+    this.DISPLAY_LOAD_FORM = AllBinary.newCommand("Load", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (3 % Int32))
+    this.LOAD_FILE = AllBinary.newCommand("Load File", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (3 % Int32))
+    this.DELETE_FILE = AllBinary.newCommand("Delete File", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.EXIT_COMMAND = AllBinary.newCommand("Exit", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_EXIT(Command), (2 % Int32))
+    this.EXIT_WITHOUT_PROGRESS_COMMAND = AllBinary.newCommand("Exit Without Progress", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_EXIT(Command), (2 % Int32))
+    this.START_COMMAND = AllBinary.newCommand(AllBinary.getInstance(CommonStrings).START, AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.CONTINUE_COMMAND = AllBinary.newCommand("Continue", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.SELECT_COMMAND = AllBinary.newCommand("Select", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.FEATURE_UPDATE = AllBinary.newCommand("Feature Update", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
+    this.BUY_COMMAND = AllBinary.newCommand("BUY", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (1 % Int32))
     nothing
 end
 
 
 function getInstance(::Type{GameCommandsFactory})
         if staticGet_instance(GameCommandsFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(GameCommandsFactory, newGameCommandsFactory())
+            staticSet_instance(GameCommandsFactory, AllBinary.newGameCommandsFactory())
         end
         return (staticGet_instance(GameCommandsFactory))
 end
@@ -134,6 +112,7 @@ function initGameCommandsFactory(this::GameCommandsFactory)
 end
 
 function newGameCommandsFactory()
+    initializeJavaClass(GameCommandsFactory)
     this = GameCommandsFactory()
     initGameCommandsFactory(this)
     this

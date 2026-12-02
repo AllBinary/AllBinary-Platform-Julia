@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.midlet
+# java-import javax.microedition.lcdui.NullCanvas
+# java-import org.allbinary.canvas.Processor
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces ExitRunnable Runnable
 
 mutable struct ExitRunnable <: JObject
     logUtil::Any
@@ -21,16 +26,11 @@ mutable struct ExitRunnable <: JObject
     midlet::Any
     processor::Any
     isProgress::Bool
-    ExitRunnable() = new()
+    ExitRunnable() = new(nothing, nothing, nothing, nothing, false)
 end
 
 
 function initFieldsExitRunnable(this::ExitRunnable)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.midlet = nothing
-    this.processor = nothing
-    this.isProgress = false
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     
@@ -40,7 +40,7 @@ function initFieldsExitRunnable(this::ExitRunnable)
 end
 
 
-function initExitRunnable(this::ExitRunnable, midlet, processor, isProgress)
+function initExitRunnable(this::ExitRunnable, midlet::jOverloadType(:AllBinaryMidlet), processor::jOverloadType(:Processor), isProgress)
         initFieldsExitRunnable(this)
         this.midlet = midlet
         this.isProgress = isProgress
@@ -48,7 +48,8 @@ function initExitRunnable(this::ExitRunnable, midlet, processor, isProgress)
         nothing
 end
 
-function newExitRunnable(midlet, processor, isProgress)
+function newExitRunnable(midlet::jOverloadType(:AllBinaryMidlet), processor::jOverloadType(:Processor), isProgress)
+    initializeJavaClass(ExitRunnable)
     this = ExitRunnable()
     initExitRunnable(this, midlet, processor, isProgress)
     this

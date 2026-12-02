@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+# java-import javax.microedition.khronos.opengles.GL10
 
 mutable struct OpenGLESImageDraw <: JObject
     OpenGLESImageDraw() = new()
@@ -24,7 +25,7 @@ const OpenGLESImageDraw_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLESImageDraw})
     if !OpenGLESImageDraw_instanceSet[]
         OpenGLESImageDraw_instanceSet[] = true
-        OpenGLESImageDraw_instanceValue[] = newOpenGLESImageDraw()
+        OpenGLESImageDraw_instanceValue[] = AllBinary.newOpenGLESImageDraw()
     end
     OpenGLESImageDraw_instanceValue[]
 end
@@ -53,13 +54,13 @@ function getInstance(::Type{OpenGLESImageDraw})
 end
 
 
-function drawRegion(this::OpenGLESImageDraw, gl, viewHeight, x_src, y_src, width, height, x, y, z)
+function drawRegion(this::OpenGLESImageDraw, gl::jOverloadType(:GL10), viewHeight, x_src, y_src, width, height, x, y, z)
         nothing
         nothing
 end
 
 
-function draw(this::OpenGLESImageDraw, gl, x, y, z)
+function draw(this::OpenGLESImageDraw, gl::jOverloadType(:GL10), x, y, z)
         nothing
         nothing
 end

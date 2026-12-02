@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.ai
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.LayerProcessor
 
 # extends LayerProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer <: JObject
@@ -27,25 +31,26 @@ end
 
 
 function initOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer(this::OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer)
-        initLayerProcessor(this, newOptimizedArtificialIntelligenceLayerManager())
+        jInitBase(:LayerProcessor, this, AllBinary.newOptimizedArtificialIntelligenceLayerManager())
         nothing
 end
 
 function newOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer()
+    initializeJavaClass(OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer)
     this = OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer()
     initOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer(this)
     this
 end
 
 
-function processAt(this::OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer, allBinaryLayerManager, layerInterface, index)
+function processAt(this::OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager), layerInterface::jOverloadType(:AllBinaryLayer), index)
         local artificialIntelligenceCompositeInterface = (layerInterface)
         AllBinary.processAI(AllBinary.getArtificialIntelligenceInterface(artificialIntelligenceCompositeInterface), allBinaryLayerManager)
         nothing
 end
 
 
-function isProcessorLayer(this::OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer, layerInterface)
+function isProcessorLayer(this::OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer, layerInterface::jOverloadType(:AllBinaryLayer))
         if AllBinary.implmentsArtificialIntelligenceCompositeInterface(layerInterface)
             return true
         else

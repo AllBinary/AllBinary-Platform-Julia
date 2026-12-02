@@ -14,12 +14,22 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.weapon
+# java-import org.allbinary.game.collision.CollidableHelperFactory
+# java-import org.allbinary.game.collision.CollidableInterfaceCompositeInterface
+# java-import org.allbinary.game.collision.CollisionHelper
+# java-import org.allbinary.game.collision.CollisionType
+# java-import org.allbinary.game.collision.CollisionTypeFactory
+# java-import org.allbinary.game.combat.damage.DamageableInterface
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
+# java-import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.NullUtil
 
 # extends CollidableDestroyableDamageableBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CollidableWeaponBehavior <: JObject
     collided::Bool
     collisionHelper::Any
-    CollidableWeaponBehavior() = new()
+    CollidableWeaponBehavior() = new(false, nothing)
 end
 
 const CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORValue = Ref{Any}(nothing)
@@ -37,9 +47,7 @@ function staticSet_NULL_COLLIDABLE_WEAPON_BEHAVIOR(::Type{CollidableWeaponBehavi
 end
 
 function initFieldsCollidableWeaponBehavior(this::CollidableWeaponBehavior)
-    this.collided = false
-    this.collisionHelper = nothing
-    this.collided = false
+    
     
     nothing
 end
@@ -47,14 +55,14 @@ end
 
 function getNullInstance(::Type{CollidableWeaponBehavior})
         if staticGet_NULL_COLLIDABLE_WEAPON_BEHAVIOR(CollidableWeaponBehavior) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_NULL_COLLIDABLE_WEAPON_BEHAVIOR(CollidableWeaponBehavior, newCollidableWeaponBehavior(false))
+            staticSet_NULL_COLLIDABLE_WEAPON_BEHAVIOR(CollidableWeaponBehavior, AllBinary.newCollidableWeaponBehavior(false))
         end
         return (staticGet_NULL_COLLIDABLE_WEAPON_BEHAVIOR(CollidableWeaponBehavior))
 end
 
 
 function initCollidableWeaponBehavior(this::CollidableWeaponBehavior, collidable)
-        initCollidableDestroyableDamageableBehavior(this, collidable)
+        jInitBase(:CollidableDestroyableDamageableBehavior, this, collidable)
         initFieldsCollidableWeaponBehavior(this)
         AllBinary.setCollided(this, false)
         AllBinary.setCollidable(this, true)
@@ -63,40 +71,41 @@ function initCollidableWeaponBehavior(this::CollidableWeaponBehavior, collidable
 end
 
 function newCollidableWeaponBehavior(collidable)
+    initializeJavaClass(CollidableWeaponBehavior)
     this = CollidableWeaponBehavior()
     initCollidableWeaponBehavior(this, collidable)
     this
 end
 
 
-function init(this::CollidableWeaponBehavior, sourceLayerInterface)
+function init(this::CollidableWeaponBehavior, sourceLayerInterface::jOverloadType(:AllBinaryLayer))
         AllBinary.setCollided(this, false)
         AllBinary.setOwnerLayerInterface(this.collisionHelper, sourceLayerInterface)
         nothing
 end
 
 
-function isCollision(this::CollidableWeaponBehavior, ownerLayer, collisionLayer)
+function isCollision(this::CollidableWeaponBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collisionLayer::jOverloadType(:CollidableCompositeLayer))
         if AllBinary.isCollidable(this.collisionHelper, collisionLayer)
-            if AllBinary.getGroupInterface(ownerLayer)[Int32(0) + 1] != AllBinary.getGroupInterface(collisionLayer)[Int32(0) + 1]
-                return AllBinary.isCollision(this, ownerLayer, collisionLayer)
+            if AllBinary.getGroupInterface(ownerLayer)[(0 % Int32) + 1] != AllBinary.getGroupInterface(collisionLayer)[(0 % Int32) + 1]
+                return jSuperInvoke(AllBinary.isCollision, CollidableDestroyableDamageableBehavior, this, ownerLayer, collisionLayer)
             end
         end
         return false
 end
 
 
-function collide(this::CollidableWeaponBehavior, ownerLayer, collisionLayer)
-        AllBinary.collide(this, ownerLayer, collisionLayer)
+function collide(this::CollidableWeaponBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collisionLayer::jOverloadType(:CollidableCompositeLayer))
+        jSuperInvoke(AllBinary.collide, CollidableDestroyableDamageableBehavior, this, ownerLayer, collisionLayer)
         this.collided = true
         nothing
 end
 
 
-function isCollisionInterface(this::CollidableWeaponBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function isCollisionInterface(this::CollidableWeaponBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableInterfaceCompositeInterface))
         if AllBinary.isCollidable(this.collisionHelper, (collidableInterfaceCompositeInterface))
             local layerInterface = (collidableInterfaceCompositeInterface)
-            if AllBinary.getGroupInterface(ownerLayer)[Int32(0) + 1] != AllBinary.getGroupInterface(layerInterface)[Int32(0) + 1]
+            if AllBinary.getGroupInterface(ownerLayer)[(0 % Int32) + 1] != AllBinary.getGroupInterface(layerInterface)[(0 % Int32) + 1]
                 if AllBinary.isCollision(this.layerCollisionUtil, ownerLayer, layerInterface)
                     return true
                 end
@@ -106,7 +115,7 @@ function isCollisionInterface(this::CollidableWeaponBehavior, ownerLayer, collid
 end
 
 
-function collideInterface(this::CollidableWeaponBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function collideInterface(this::CollidableWeaponBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableInterfaceCompositeInterface))
         local ownerDamageableInterface = (ownerLayer)
         local damageableInterface = (collidableInterfaceCompositeInterface)
         AllBinary.process(this.damageUtil, ownerDamageableInterface, damageableInterface)
@@ -115,7 +124,7 @@ function collideInterface(this::CollidableWeaponBehavior, ownerLayer, collidable
 end
 
 
-function getCollisionTypeWith(this::CollidableWeaponBehavior, layerInterface)
+function getCollisionTypeWith(this::CollidableWeaponBehavior, layerInterface::jOverloadType(:AllBinaryLayer))
         return AllBinary.getInstance(CollisionTypeFactory).COLLISION
 end
 

@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.emulator.swt
+# java-import org.allbinary.thread.NullRunnable
+# java-import org.eclipse.swt.widgets.Display
 
 mutable struct SWTProcessor <: JObject
     runnable::Any
-    SWTProcessor() = new()
+    SWTProcessor() = new(nothing)
 end
 
 const SWTProcessor_instanceValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const SWTProcessor_instanceSet = Ref(false)
 function staticGet_instance(::Type{SWTProcessor})
     if !SWTProcessor_instanceSet[]
         SWTProcessor_instanceSet[] = true
-        SWTProcessor_instanceValue[] = newSWTProcessor()
+        SWTProcessor_instanceValue[] = AllBinary.newSWTProcessor()
     end
     SWTProcessor_instanceValue[]
 end
@@ -35,7 +37,6 @@ function staticSet_instance(::Type{SWTProcessor}, value)
 end
 
 function initFieldsSWTProcessor(this::SWTProcessor)
-    this.runnable = nothing
     this.runnable = AllBinary.getInstance(NullRunnable)
     nothing
 end
@@ -53,13 +54,14 @@ function initSWTProcessor(this::SWTProcessor)
 end
 
 function newSWTProcessor()
+    initializeJavaClass(SWTProcessor)
     this = SWTProcessor()
     initSWTProcessor(this)
     this
 end
 
 
-function process(this::SWTProcessor, display)
+function process(this::SWTProcessor, display::jOverloadType(:Display))
         AllBinary.sleep(display)
         nothing
 end

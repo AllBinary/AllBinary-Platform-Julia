@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+# java-import javax.microedition.khronos.opengles.GL10
 
 mutable struct OpenGLESImageTranslate <: JObject
     OpenGLESImageTranslate() = new()
@@ -24,7 +25,7 @@ const OpenGLESImageTranslate_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLESImageTranslate})
     if !OpenGLESImageTranslate_instanceSet[]
         OpenGLESImageTranslate_instanceSet[] = true
-        OpenGLESImageTranslate_instanceValue[] = newOpenGLESImageTranslate()
+        OpenGLESImageTranslate_instanceValue[] = AllBinary.newOpenGLESImageTranslate()
     end
     OpenGLESImageTranslate_instanceValue[]
 end
@@ -53,13 +54,13 @@ function getInstance(::Type{OpenGLESImageTranslate})
 end
 
 
-function translate(this::OpenGLESImageTranslate, gl, openGLESImage, x, y)
+function translate(this::OpenGLESImageTranslate, gl::jOverloadType(:GL10), openGLESImage::jOverloadType(:OpenGLESImage), x, y)
         AllBinary.translate(openGLESImage.imageProcessor, gl, x, y)
         nothing
 end
 
 
-function translate2(this::OpenGLESImageTranslate, gl, openGLESImage)
+function translate2(this::OpenGLESImageTranslate, gl::jOverloadType(:GL10), openGLESImage::jOverloadType(:OpenGLESImage))
         nothing
         nothing
 end

@@ -17,7 +17,7 @@
 
 mutable struct HealthResources <: JObject
     RESOURCE::Any
-    HealthResources() = new()
+    HealthResources() = new(nothing)
 end
 
 const HealthResources_SINGLETONValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const HealthResources_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{HealthResources})
     if !HealthResources_SINGLETONSet[]
         HealthResources_SINGLETONSet[] = true
-        HealthResources_SINGLETONValue[] = newHealthResources()
+        HealthResources_SINGLETONValue[] = AllBinary.newHealthResources()
     end
     HealthResources_SINGLETONValue[]
 end
@@ -35,7 +35,6 @@ function staticSet_SINGLETON(::Type{HealthResources}, value)
 end
 
 function initFieldsHealthResources(this::HealthResources)
-    this.RESOURCE = nothing
     this.RESOURCE = "health_drop_20_by_20.png"
     nothing
 end
@@ -48,6 +47,7 @@ function initHealthResources(this::HealthResources)
 end
 
 function newHealthResources()
+    initializeJavaClass(HealthResources)
     this = HealthResources()
     initHealthResources(this)
     this

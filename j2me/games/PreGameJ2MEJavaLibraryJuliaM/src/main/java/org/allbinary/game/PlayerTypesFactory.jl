@@ -19,7 +19,7 @@ mutable struct PlayerTypesFactory <: JObject
     PLAYER_TYPE_ONE::Any
     PLAYER_TYPE_TWO::Any
     PLAYER_TYPE_THREE::Any
-    PlayerTypesFactory() = new()
+    PlayerTypesFactory() = new(nothing, nothing, nothing)
 end
 
 const PlayerTypesFactory_SINGLETONValue = Ref{Any}(nothing)
@@ -27,7 +27,7 @@ const PlayerTypesFactory_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{PlayerTypesFactory})
     if !PlayerTypesFactory_SINGLETONSet[]
         PlayerTypesFactory_SINGLETONSet[] = true
-        PlayerTypesFactory_SINGLETONValue[] = newPlayerTypesFactory()
+        PlayerTypesFactory_SINGLETONValue[] = AllBinary.newPlayerTypesFactory()
     end
     PlayerTypesFactory_SINGLETONValue[]
 end
@@ -37,12 +37,9 @@ function staticSet_SINGLETON(::Type{PlayerTypesFactory}, value)
 end
 
 function initFieldsPlayerTypesFactory(this::PlayerTypesFactory)
-    this.PLAYER_TYPE_ONE = nothing
-    this.PLAYER_TYPE_TWO = nothing
-    this.PLAYER_TYPE_THREE = nothing
-    this.PLAYER_TYPE_ONE = newPlayerType("Player Type One", Int32(0))
-    this.PLAYER_TYPE_TWO = newPlayerType("Player Type Two", Int32(1))
-    this.PLAYER_TYPE_THREE = newPlayerType("Player Type Three", Int32(2))
+    this.PLAYER_TYPE_ONE = AllBinary.newPlayerType("Player Type One", (0 % Int32))
+    this.PLAYER_TYPE_TWO = AllBinary.newPlayerType("Player Type Two", (1 % Int32))
+    this.PLAYER_TYPE_THREE = AllBinary.newPlayerType("Player Type Three", (2 % Int32))
     nothing
 end
 

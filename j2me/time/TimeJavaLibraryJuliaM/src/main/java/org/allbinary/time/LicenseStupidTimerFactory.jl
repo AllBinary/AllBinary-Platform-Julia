@@ -24,7 +24,7 @@ const LicenseStupidTimerFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{LicenseStupidTimerFactory})
     if !LicenseStupidTimerFactory_instanceSet[]
         LicenseStupidTimerFactory_instanceSet[] = true
-        LicenseStupidTimerFactory_instanceValue[] = newStupidTimer()
+        LicenseStupidTimerFactory_instanceValue[] = AllBinary.newStupidTimer()
     end
     LicenseStupidTimerFactory_instanceValue[]
 end

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.platform.graphics
+# java-import javax.microedition.lcdui.Image
 
 mutable struct PlatformBitmapBaseFactory <: JObject
     PlatformBitmapBaseFactory() = new()
@@ -24,7 +25,7 @@ const PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORYSet = Ref(false
 function staticGet_NULL_PLATFORM_BITMAP_BASE_FACTORY(::Type{PlatformBitmapBaseFactory})
     if !PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORYSet[]
         PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORYSet[] = true
-        PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORYValue[] = newPlatformBitmapBaseFactory()
+        PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORYValue[] = AllBinary.newPlatformBitmapBaseFactory()
     end
     PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORYValue[]
 end
@@ -48,7 +49,7 @@ function newPlatformBitmapBaseFactory()
 end
 
 
-function createBitmap(this::PlatformBitmapBaseFactory, image)
+function createBitmap(this::PlatformBitmapBaseFactory, image::jOverloadType(:Image))
         return staticGet_NULL_PLATFORM_BITMAP_BASE(PlatformBitmapBase)
 end
 

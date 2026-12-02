@@ -25,7 +25,7 @@ const LayerManagerNoDebug_instanceSet = Ref(false)
 function staticGet_instance(::Type{LayerManagerNoDebug})
     if !LayerManagerNoDebug_instanceSet[]
         LayerManagerNoDebug_instanceSet[] = true
-        LayerManagerNoDebug_instanceValue[] = newLayerManagerNoDebug()
+        LayerManagerNoDebug_instanceValue[] = AllBinary.newLayerManagerNoDebug()
     end
     LayerManagerNoDebug_instanceValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsLayerManagerNoDebug(this::LayerManagerNoDebug)
 end
 
 function initLayerManagerNoDebug(this::LayerManagerNoDebug)
-    initLayerManagerLoggingBase(this)
+    jInitBase(:LayerManagerLoggingBase, this)
     initFieldsLayerManagerNoDebug(this)
 end
 

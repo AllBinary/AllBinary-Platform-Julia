@@ -14,6 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.direction.Direction
+# java-import org.allbinary.direction.DirectionUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.math.Angle
+# java-import org.allbinary.math.AngleInfo
+# java-import org.allbinary.math.FrameUtil
+# java-import org.allbinary.util.CircularIndexUtil
+# java-interfaces RotationAnimation RotationAnimationInterface
 
 # extends IndexedAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RotationAnimation <: JObject
@@ -21,15 +29,11 @@ mutable struct RotationAnimation <: JObject
     directionUtil::Any
     angleInfo::Any
     circularIndexUtil::Any
-    RotationAnimation() = new()
+    RotationAnimation() = new(nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsRotationAnimation(this::RotationAnimation)
-    this.frameUtil = nothing
-    this.directionUtil = nothing
-    this.angleInfo = nothing
-    this.circularIndexUtil = nothing
     this.frameUtil = AllBinary.getInstance(FrameUtil)
     this.directionUtil = AllBinary.getInstance(DirectionUtil)
     
@@ -38,15 +42,16 @@ function initFieldsRotationAnimation(this::RotationAnimation)
 end
 
 
-function initRotationAnimation(this::RotationAnimation, angleInfo, circularIndexUtil, animationBehavior)
-        initIndexedAnimation(this, animationBehavior)
+function initRotationAnimation(this::RotationAnimation, angleInfo::jOverloadType(:AngleInfo), circularIndexUtil::jOverloadType(:CircularIndexUtil), animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:IndexedAnimation, this, animationBehavior)
         initFieldsRotationAnimation(this)
         this.angleInfo = angleInfo
         this.circularIndexUtil = circularIndexUtil
         nothing
 end
 
-function newRotationAnimation(angleInfo, circularIndexUtil, animationBehavior)
+function newRotationAnimation(angleInfo::jOverloadType(:AngleInfo), circularIndexUtil::jOverloadType(:CircularIndexUtil), animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(RotationAnimation)
     this = RotationAnimation()
     initRotationAnimation(this, angleInfo, circularIndexUtil, animationBehavior)
     this
@@ -97,27 +102,27 @@ function setFrame(this::RotationAnimation, index)
 end
 
 
-function setFrameByDirection(this::RotationAnimation, direction)
+function setFrameByDirection(this::RotationAnimation, direction::jOverloadType(:Direction))
         local angle = AllBinary.getFrameAngle(this.directionUtil, direction)
         AllBinary.adjustFrameToAngle(this, angle)
         nothing
 end
 
 
-function setFrameToAngle(this::RotationAnimation, angle)
+function setFrameToAngle(this::RotationAnimation, angle::jOverloadType(:Angle))
         AllBinary.adjustFrameToAngle(this, angle)
         nothing
 end
 
 
-function adjustFrameToAngle(this::RotationAnimation, angle)
+function adjustFrameToAngle(this::RotationAnimation, angle::jOverloadType(:Angle))
         AllBinary.adjustFrame(this, AllBinary.getValue(angle))
         nothing
 end
 
 
 function adjustFrame(this::RotationAnimation, angle)
-        AllBinary.setFrame(this, AllBinary.getFrameForAngle(this.frameUtil, angle, ((AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(this.angleInfo))) % Int32)))
+        AllBinary.setFrame(this, AllBinary.getFrameForAngle(this.frameUtil, angle, jNarrow(Int32, AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(this.angleInfo)))))
         nothing
 end
 
@@ -138,6 +143,6 @@ end
 
 
 function toString(this::RotationAnimation)
-        return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.toString(this)), "circularIndexUtil: "), AllBinary.toString(this.circularIndexUtil)), "angleInfo: "), AllBinary.toString(this.angleInfo)))
+        return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), jSuperInvoke(AllBinary.toString, IndexedAnimation, this)), "circularIndexUtil: "), AllBinary.toString(this.circularIndexUtil)), "angleInfo: "), AllBinary.toString(this.angleInfo)))
 end
 

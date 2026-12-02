@@ -25,7 +25,7 @@ const AllBinaryNoVibration_NO_VIBRATIONSet = Ref(false)
 function staticGet_NO_VIBRATION(::Type{AllBinaryNoVibration})
     if !AllBinaryNoVibration_NO_VIBRATIONSet[]
         AllBinaryNoVibration_NO_VIBRATIONSet[] = true
-        AllBinaryNoVibration_NO_VIBRATIONValue[] = newAllBinaryNoVibration()
+        AllBinaryNoVibration_NO_VIBRATIONValue[] = AllBinary.newAllBinaryNoVibration()
     end
     AllBinaryNoVibration_NO_VIBRATIONValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsAllBinaryNoVibration(this::AllBinaryNoVibration)
 end
 
 function initAllBinaryNoVibration(this::AllBinaryNoVibration)
-    initAllBinaryVibrationME(this)
+    jInitBase(:AllBinaryVibrationME, this)
     initFieldsAllBinaryNoVibration(this)
 end
 

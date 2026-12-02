@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.role
+# java-import java.io.Serializable
+# java-interfaces BasicUserRole Serializable
 
 mutable struct BasicUserRole <: JObject
     m_int_RoleId::Int32
@@ -21,16 +23,11 @@ mutable struct BasicUserRole <: JObject
     displayValue::Any
     sessionTimeout::Int64
     sessionInactivityTimeout::Int64
-    BasicUserRole() = new()
+    BasicUserRole() = new(Int32(0), nothing, nothing, Int64(0), Int64(0))
 end
 
 
 function initFieldsBasicUserRole(this::BasicUserRole)
-    this.m_int_RoleId = Int32(0)
-    this.role = nothing
-    this.displayValue = nothing
-    this.sessionTimeout = Int64(0)
-    this.sessionInactivityTimeout = Int64(0)
     
     
     
@@ -41,11 +38,12 @@ end
 
 
 function initBasicUserRole(this::BasicUserRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
-        initBasicUserRole(this, aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
+        jInitBase(:BasicUserRole, this, aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
         nothing
 end
 
 function newBasicUserRole(aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
+    initializeJavaClass(BasicUserRole)
     this = BasicUserRole()
     initBasicUserRole(this, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
     this
@@ -64,6 +62,7 @@ function initBasicUserRole(this::BasicUserRole, aRole, aDisplayValue, a_int_Role
 end
 
 function newBasicUserRole(aRole, aDisplayValue, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
+    initializeJavaClass(BasicUserRole)
     this = BasicUserRole()
     initBasicUserRole(this, aRole, aDisplayValue, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
     this
@@ -90,7 +89,7 @@ function getSessionInactivityTimeout(this::BasicUserRole)
 end
 
 
-function equals(this::BasicUserRole, basicUserRole)
+function equals(this::BasicUserRole, basicUserRole::jOverloadType(:BasicUserRole))
         if AllBinary.getRoleId(this) == AllBinary.getRoleId(basicUserRole)
             return true
         end

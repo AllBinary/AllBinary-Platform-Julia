@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.pipeline
+# java-import org.allbinary.game.rand.MyRandomFactory
+# java-import org.allbinary.util.BasicArrayList
 
 mutable struct RandomTranslation <: JObject
     RandomTranslation() = new()
@@ -35,11 +37,11 @@ function newRandomTranslation()
 end
 
 
-function getInstance(::Type{RandomTranslation}, vector, howMuch)
+function getInstance(::Type{RandomTranslation}, vector::jOverloadType(:BasicArrayList), howMuch)
         local myRandomFactory = AllBinary.getInstance(MyRandomFactory)
         local x::Int32 = -AllBinary.getNextInt(myRandomFactory, howMuch)
         local y::Int32 = AllBinary.getNextInt(myRandomFactory, howMuch)
-        local graphicsPipe = newBasicGraphicsPipeline(vector)
+        local graphicsPipe = AllBinary.newBasicGraphicsPipeline(vector)
         AllBinary.createMatrix(graphicsPipe)
         AllBinary.translate(graphicsPipe, x, y)
         return AllBinary.getMatrix(graphicsPipe)

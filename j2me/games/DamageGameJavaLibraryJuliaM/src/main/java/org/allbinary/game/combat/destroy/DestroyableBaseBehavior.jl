@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.destroy
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces DestroyableBaseBehavior DestroyableInterface
 
 mutable struct DestroyableBaseBehavior <: JObject
     DestroyableBaseBehavior() = new()
@@ -24,7 +26,7 @@ const DestroyableBaseBehavior_instanceSet = Ref(false)
 function staticGet_instance(::Type{DestroyableBaseBehavior})
     if !DestroyableBaseBehavior_instanceSet[]
         DestroyableBaseBehavior_instanceSet[] = true
-        DestroyableBaseBehavior_instanceValue[] = newDestroyableBaseBehavior()
+        DestroyableBaseBehavior_instanceValue[] = AllBinary.newDestroyableBaseBehavior()
     end
     DestroyableBaseBehavior_instanceValue[]
 end
@@ -54,7 +56,7 @@ end
 
 
 function getName(this::DestroyableBaseBehavior)
-        return jClassName(this)
+        return getName(getClass(this))
 end
 
 

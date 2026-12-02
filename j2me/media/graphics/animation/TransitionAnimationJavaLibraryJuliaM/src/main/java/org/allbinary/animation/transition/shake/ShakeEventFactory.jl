@@ -20,7 +20,7 @@ mutable struct ShakeEventFactory <: JObject
     SMALL::Any
     MEDIUM::Any
     LARGE::Any
-    ShakeEventFactory() = new()
+    ShakeEventFactory() = new(nothing, nothing, nothing, nothing)
 end
 
 const ShakeEventFactory_instanceValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const ShakeEventFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ShakeEventFactory})
     if !ShakeEventFactory_instanceSet[]
         ShakeEventFactory_instanceSet[] = true
-        ShakeEventFactory_instanceValue[] = newShakeEventFactory()
+        ShakeEventFactory_instanceValue[] = AllBinary.newShakeEventFactory()
     end
     ShakeEventFactory_instanceValue[]
 end
@@ -38,14 +38,10 @@ function staticSet_instance(::Type{ShakeEventFactory}, value)
 end
 
 function initFieldsShakeEventFactory(this::ShakeEventFactory)
-    this.MICRO = nothing
-    this.SMALL = nothing
-    this.MEDIUM = nothing
-    this.LARGE = nothing
-    this.MICRO = newShakeEvent()
-    this.SMALL = newShakeEvent()
-    this.MEDIUM = newShakeEvent()
-    this.LARGE = newShakeEvent()
+    this.MICRO = AllBinary.newShakeEvent()
+    this.SMALL = AllBinary.newShakeEvent()
+    this.MEDIUM = AllBinary.newShakeEvent()
+    this.LARGE = AllBinary.newShakeEvent()
     nothing
 end
 

@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.displayable.CanvasStrings
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct Layer <: JObject
     logUtil::Any
@@ -23,7 +29,7 @@ mutable struct Layer <: JObject
     width::Int32
     height::Int32
     visible::Bool
-    Layer() = new()
+    Layer() = new(nothing, Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), false)
 end
 
 const Layer_IDValue = Ref{Any}(nothing)
@@ -31,7 +37,7 @@ const Layer_IDSet = Ref(false)
 function staticGet_ID(::Type{Layer})
     if !Layer_IDSet[]
         Layer_IDSet[] = true
-        Layer_IDValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0))
+        Layer_IDValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (0 % Int32))
     end
     Layer_IDValue[]
 end
@@ -41,19 +47,12 @@ function staticSet_ID(::Type{Layer}, value)
 end
 
 function initFieldsLayer(this::Layer)
-    this.logUtil = nothing
-    this.x = Int32(0)
-    this.y = Int32(0)
-    this.z = Int32(0)
-    this.width = Int32(0)
-    this.height = Int32(0)
-    this.visible = false
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.x = Int32(0)
-    this.y = Int32(0)
-    this.z = Int32(3)
-    this.width = Int32(0)
-    this.height = Int32(0)
+    
+    
+    this.z = (3 % Int32)
+    
+    
     this.visible = true
     nothing
 end
@@ -67,6 +66,7 @@ function initLayer(this::Layer, width, height)
 end
 
 function newLayer(width, height)
+    initializeJavaClass(Layer)
     this = Layer()
     initLayer(this, width, height)
     this
@@ -137,7 +137,7 @@ function isVisible(this::Layer)
 end
 
 
-function paint(this::Layer, graphics)
+function paint(this::Layer, graphics::jOverloadType(:Graphics))
         local commonStrings = AllBinary.getInstance(CommonStrings)
         local canvasStrings = AllBinary.getInstance(CanvasStrings)
         AllBinary.putF(this.logUtil, commonStrings.NOT_IMPLEMENTED, this, canvasStrings.PAINT)
@@ -146,7 +146,7 @@ end
 
 
 function setLayerWidth(this::Layer, width)
-        if width < Int32(0)
+        if width < (0 % Int32)
             throw(jNewException("IllegalArgumentException", ""))
         end
         this.width = width
@@ -155,7 +155,7 @@ end
 
 
 function setLayerHeight(this::Layer, height)
-        if height < Int32(0)
+        if height < (0 % Int32)
             throw(jNewException("IllegalArgumentException", ""))
         end
         this.height = height
@@ -163,7 +163,7 @@ function setLayerHeight(this::Layer, height)
 end
 
 
-function toStringAppend(this::Layer, stringBuffer)
+function toStringAppend(this::Layer, stringBuffer::jOverloadType(:StringMaker))
         nothing
         nothing
 end

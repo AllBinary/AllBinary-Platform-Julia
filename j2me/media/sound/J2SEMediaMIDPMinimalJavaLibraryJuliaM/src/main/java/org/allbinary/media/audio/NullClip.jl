@@ -14,6 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import java.io.IOException
+# java-import javax.sound.sampled.AudioFormat
+# java-import javax.sound.sampled.AudioInputStream
+# java-import javax.sound.sampled.BooleanControl
+# java-import javax.sound.sampled.Clip
+# java-import javax.sound.sampled.Control
+# java-import javax.sound.sampled.Control.Type
+# java-import javax.sound.sampled.DataLine.Info
+# java-import javax.sound.sampled.LineListener
+# java-import javax.sound.sampled.LineUnavailableException
+# java-interfaces NullClip Clip
 
 mutable struct NullClip <: JObject
     NullClip() = new()
@@ -24,7 +35,7 @@ const NullClip_NULL_CONTROLSet = Ref(false)
 function staticGet_NULL_CONTROL(::Type{NullClip})
     if !NullClip_NULL_CONTROLSet[]
         NullClip_NULL_CONTROLSet[] = true
-        NullClip_NULL_CONTROLValue[] = newNullJ2SEControl(staticGet_Type(BooleanControl).MUTE)
+        NullClip_NULL_CONTROLValue[] = AllBinary.newNullJ2SEControl(staticGet_Type(BooleanControl).MUTE)
     end
     NullClip_NULL_CONTROLValue[]
 end
@@ -48,20 +59,20 @@ function newNullClip()
 end
 
 
-function open(this::NullClip, format, data, offset, bufferSize)
+function open(this::NullClip, format::jOverloadType(:AudioFormat), data, offset, bufferSize)
         nothing
         nothing
 end
 
 
-function open(this::NullClip, stream)
+function open(this::NullClip, stream::jOverloadType(:AudioInputStream))
         nothing
         nothing
 end
 
 
 function getFrameLength(this::NullClip)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
@@ -134,27 +145,27 @@ end
 
 
 function getBufferSize(this::NullClip)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
 function available(this::NullClip)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
 function getFramePosition(this::NullClip)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
 function getLongFramePosition(this::NullClip)
-        return Int64(0)
+        return (0 % Int64)
 end
 
 
 function getMicrosecondPosition(this::NullClip)
-        return Int64(0)
+        return (0 % Int64)
 end
 
 
@@ -164,7 +175,7 @@ end
 
 
 function getLineInfo(this::NullClip)
-        return newInfo(jClassName(this), staticGet_NULL_AUDIO_FORMAT(NullAudioFormat))
+        return AllBinary.newInfo(getClass(this), staticGet_NULL_AUDIO_FORMAT(NullAudioFormat))
 end
 
 
@@ -186,27 +197,27 @@ end
 
 
 function getControls(this::NullClip)
-        return jNewArray(Any, Int32(0), nothing)
+        return jNewArray(Any, (0 % Int32), nothing)
 end
 
 
-function isControlSupported(this::NullClip, control)
+function isControlSupported(this::NullClip, control::jOverloadType(:Type))
         return false
 end
 
 
-function getControl(this::NullClip, control)
+function getControl(this::NullClip, control::jOverloadType(:Type))
         return staticGet_NULL_CONTROL(NullClip)
 end
 
 
-function addLineListener(this::NullClip, listener)
+function addLineListener(this::NullClip, listener::jOverloadType(:LineListener))
         nothing
         nothing
 end
 
 
-function removeLineListener(this::NullClip, listener)
+function removeLineListener(this::NullClip, listener::jOverloadType(:LineListener))
         nothing
         nothing
 end

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image
+# java-import java.io.InputStream
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.MIDPUtil
 
 #ImageCacheBaseJavaLibrary - J2ME
 mutable struct ImageFactory <: JObject
@@ -25,7 +28,7 @@ const ImageFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ImageFactory})
     if !ImageFactory_instanceSet[]
         ImageFactory_instanceSet[] = true
-        ImageFactory_instanceValue[] = newImageFactory()
+        ImageFactory_instanceValue[] = AllBinary.newImageFactory()
     end
     ImageFactory_instanceValue[]
 end
@@ -64,13 +67,13 @@ function createImage(this::ImageFactory, caller, width, height)
 end
 
 
-function createImageFromInputStream(this::ImageFactory, key, inputStream)
+function createImageFromInputStream(this::ImageFactory, key, inputStream::jOverloadType(:InputStream))
         local image = AllBinary.createImageFromInputStream(AllBinary.getInstance(MIDPUtil), inputStream)
         return image
 end
 
 
-function createImageFromInputStream(this::ImageFactory, inputStream)
+function createImageFromInputStream(this::ImageFactory, inputStream::jOverloadType(:InputStream))
         return AllBinary.createImageFromInputStream(AllBinary.getInstance(MIDPUtil), inputStream)
 end
 

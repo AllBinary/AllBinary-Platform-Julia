@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.layer.AllBinaryLayerManager
 
 mutable struct GameInputProcessor <: JObject
     GameInputProcessor() = new()
@@ -24,7 +26,7 @@ const GameInputProcessor_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameInputProcessor})
     if !GameInputProcessor_instanceSet[]
         GameInputProcessor_instanceSet[] = true
-        GameInputProcessor_instanceValue[] = newGameInputProcessor()
+        GameInputProcessor_instanceValue[] = AllBinary.newGameInputProcessor()
     end
     GameInputProcessor_instanceValue[]
 end
@@ -50,37 +52,38 @@ function initGameInputProcessor(this::GameInputProcessor)
 end
 
 function newGameInputProcessor()
+    initializeJavaClass(GameInputProcessor)
     this = GameInputProcessor()
     initGameInputProcessor(this)
     this
 end
 
 
-function processEvent(this::GameInputProcessor, allbinaryLayerManager, gameKeyEvent)
+function processEvent(this::GameInputProcessor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function processReleasedEvent(this::GameInputProcessor, allbinaryLayerManager, gameKeyEvent)
+function processReleasedEvent(this::GameInputProcessor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function processAnalog(this::GameInputProcessor, allbinaryLayerManager, gameKeyEvent, analogValue)
+function processAnalog(this::GameInputProcessor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent), analogValue)
         nothing
         nothing
 end
 
 
-function process(this::GameInputProcessor, allbinaryLayerManager, keyAsInteger)
+function process(this::GameInputProcessor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), keyAsInteger::jOverloadType(:Integer))
         nothing
         nothing
 end
 
 
-function processReleased(this::GameInputProcessor, allbinaryLayerManager, keyAsInteger)
+function processReleased(this::GameInputProcessor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), keyAsInteger::jOverloadType(:Integer))
         nothing
         nothing
 end

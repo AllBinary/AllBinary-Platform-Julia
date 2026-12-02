@@ -14,11 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.motion.action
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct GameKeyCompleteMotionGestureInputEventFactory <: JObject
     logUtil::Any
     eventList::Any
-    GameKeyCompleteMotionGestureInputEventFactory() = new()
+    GameKeyCompleteMotionGestureInputEventFactory() = new(nothing, nothing)
 end
 
 const GameKeyCompleteMotionGestureInputEventFactory_SINGLETONValue = Ref{Any}(nothing)
@@ -26,7 +31,7 @@ const GameKeyCompleteMotionGestureInputEventFactory_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{GameKeyCompleteMotionGestureInputEventFactory})
     if !GameKeyCompleteMotionGestureInputEventFactory_SINGLETONSet[]
         GameKeyCompleteMotionGestureInputEventFactory_SINGLETONSet[] = true
-        GameKeyCompleteMotionGestureInputEventFactory_SINGLETONValue[] = newGameKeyCompleteMotionGestureInputEventFactory()
+        GameKeyCompleteMotionGestureInputEventFactory_SINGLETONValue[] = AllBinary.newGameKeyCompleteMotionGestureInputEventFactory()
     end
     GameKeyCompleteMotionGestureInputEventFactory_SINGLETONValue[]
 end
@@ -36,10 +41,8 @@ function staticSet_SINGLETON(::Type{GameKeyCompleteMotionGestureInputEventFactor
 end
 
 function initFieldsGameKeyCompleteMotionGestureInputEventFactory(this::GameKeyCompleteMotionGestureInputEventFactory)
-    this.logUtil = nothing
-    this.eventList = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.eventList = newBasicArrayListD()
+    this.eventList = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -59,17 +62,17 @@ function getInstance(::Type{GameKeyCompleteMotionGestureInputEventFactory})
 end
 
 
-function add(this::GameKeyCompleteMotionGestureInputEventFactory, gameKeyCompleteMotionGestureInputEvent)
+function add(this::GameKeyCompleteMotionGestureInputEventFactory, gameKeyCompleteMotionGestureInputEvent::jOverloadType(:GameKeyCompleteMotionGestureInputEvent))
         AllBinary.add(this.eventList, gameKeyCompleteMotionGestureInputEvent)
         nothing
 end
 
 
 function updateAll(this::GameKeyCompleteMotionGestureInputEventFactory)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonLabels).START_LABEL), AllBinary.size(this.eventList))), this, "updateAll")
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), AllBinary.getInstance(CommonLabels).START_LABEL), AllBinary.size(this.eventList))), this, "updateAll")
         let
-            local index::Int32 = AllBinary.size(this.eventList) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = AllBinary.size(this.eventList) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             local gameKeyCompleteMotionGestureInputEvent = (this.eventList.objectArray[index + 1])
             AllBinary.update(gameKeyCompleteMotionGestureInputEvent)

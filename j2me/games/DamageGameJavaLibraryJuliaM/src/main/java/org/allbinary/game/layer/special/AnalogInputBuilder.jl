@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.special
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.game.input.GameInputProcessor
 
 mutable struct AnalogInputBuilder <: JObject
     AnalogInputBuilder() = new()
@@ -24,7 +26,7 @@ const AnalogInputBuilder_instanceSet = Ref(false)
 function staticGet_instance(::Type{AnalogInputBuilder})
     if !AnalogInputBuilder_instanceSet[]
         AnalogInputBuilder_instanceSet[] = true
-        AnalogInputBuilder_instanceValue[] = newAnalogInputBuilder()
+        AnalogInputBuilder_instanceValue[] = AllBinary.newAnalogInputBuilder()
     end
     AnalogInputBuilder_instanceValue[]
 end
@@ -53,24 +55,24 @@ function getInstance(::Type{AnalogInputBuilder})
 end
 
 
-function disable(this::AnalogInputBuilder, inputProcessorArray, collidableDestroyableDamageableLayer)
-        inputProcessorArray[staticGet_UP(Canvas) + 1] = newSpecialUpGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[staticGet_DOWN(Canvas) + 1] = newSpecialDownGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[staticGet_RIGHT(Canvas) + 1] = newSpecialRightGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[staticGet_LEFT(Canvas) + 1] = newSpecialLeftGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[staticGet_KEY_NUM0(Canvas) + 1] = newSpecial1GameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[staticGet_KEY_NUM5(Canvas) + 1] = newSpecial3GameInputProcessor(collidableDestroyableDamageableLayer)
+function disable(this::AnalogInputBuilder, inputProcessorArray, collidableDestroyableDamageableLayer::jOverloadType(:CollidableDestroyableDamageableLayer))
+        inputProcessorArray[staticGet_UP(Canvas) + 1] = AllBinary.newSpecialUpGameInputProcessor(collidableDestroyableDamageableLayer)
+        inputProcessorArray[staticGet_DOWN(Canvas) + 1] = AllBinary.newSpecialDownGameInputProcessor(collidableDestroyableDamageableLayer)
+        inputProcessorArray[staticGet_RIGHT(Canvas) + 1] = AllBinary.newSpecialRightGameInputProcessor(collidableDestroyableDamageableLayer)
+        inputProcessorArray[staticGet_LEFT(Canvas) + 1] = AllBinary.newSpecialLeftGameInputProcessor(collidableDestroyableDamageableLayer)
+        inputProcessorArray[staticGet_KEY_NUM0(Canvas) + 1] = AllBinary.newSpecial1GameInputProcessor(collidableDestroyableDamageableLayer)
+        inputProcessorArray[staticGet_KEY_NUM5(Canvas) + 1] = AllBinary.newSpecial3GameInputProcessor(collidableDestroyableDamageableLayer)
         nothing
 end
 
 
-function enable(this::AnalogInputBuilder, inputProcessorArray, collidableDestroyableDamageableLayer)
-        inputProcessorArray[staticGet_UP(Canvas) + 1] = newSpecialAnalogUpGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[staticGet_DOWN(Canvas) + 1] = newSpecialAnalogDownGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[staticGet_RIGHT(Canvas) + 1] = newSpecialAnalogRightGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[staticGet_LEFT(Canvas) + 1] = newSpecialAnalogLeftGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[staticGet_KEY_NUM0(Canvas) + 1] = newSpecialAnalogLeftTriggerGameInputProcessor(collidableDestroyableDamageableLayer)
-        inputProcessorArray[staticGet_KEY_NUM5(Canvas) + 1] = newSpecialAnalogRightTriggerGameInputProcessor(collidableDestroyableDamageableLayer)
+function enable(this::AnalogInputBuilder, inputProcessorArray, collidableDestroyableDamageableLayer::jOverloadType(:CollidableDestroyableDamageableLayer))
+        inputProcessorArray[staticGet_UP(Canvas) + 1] = AllBinary.newSpecialAnalogUpGameInputProcessor(collidableDestroyableDamageableLayer)
+        inputProcessorArray[staticGet_DOWN(Canvas) + 1] = AllBinary.newSpecialAnalogDownGameInputProcessor(collidableDestroyableDamageableLayer)
+        inputProcessorArray[staticGet_RIGHT(Canvas) + 1] = AllBinary.newSpecialAnalogRightGameInputProcessor(collidableDestroyableDamageableLayer)
+        inputProcessorArray[staticGet_LEFT(Canvas) + 1] = AllBinary.newSpecialAnalogLeftGameInputProcessor(collidableDestroyableDamageableLayer)
+        inputProcessorArray[staticGet_KEY_NUM0(Canvas) + 1] = AllBinary.newSpecialAnalogLeftTriggerGameInputProcessor(collidableDestroyableDamageableLayer)
+        inputProcessorArray[staticGet_KEY_NUM5(Canvas) + 1] = AllBinary.newSpecialAnalogRightTriggerGameInputProcessor(collidableDestroyableDamageableLayer)
         nothing
 end
 

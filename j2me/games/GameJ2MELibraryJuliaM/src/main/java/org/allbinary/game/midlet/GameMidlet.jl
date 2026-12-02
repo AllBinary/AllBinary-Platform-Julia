@@ -14,6 +14,96 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
+# java-import java.util.Enumeration
+# java-import javax.microedition.lcdui.Canvas
+# java-import javax.microedition.lcdui.Command
+# java-import javax.microedition.lcdui.CommandListener
+# java-import javax.microedition.lcdui.Displayable
+# java-import javax.microedition.lcdui.NullCanvas
+# java-import javax.microedition.midlet.MIDletStateChangeException
+# java-import org.allbinary.J2MEUtil
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.business.advertisement.GameAdStateFactory
+# java-import org.allbinary.canvas.FullScreenUtil
+# java-import org.allbinary.canvas.GameStatisticsFactory
+# java-import org.allbinary.debug.DebugFactory
+# java-import org.allbinary.debug.DebugInterface
+# java-import org.allbinary.game.GameAdState
+# java-import org.allbinary.game.GameInfo
+# java-import org.allbinary.game.GameMode
+# java-import org.allbinary.game.GameStrings
+# java-import org.allbinary.game.GameTypeFactory
+# java-import org.allbinary.game.PlayerTypesFactory
+# java-import org.allbinary.game.commands.GameCommandsFactory
+# java-import org.allbinary.game.configuration.GameOptionsForm
+# java-import org.allbinary.game.configuration.GameOptionsFormFactory
+# java-import org.allbinary.game.configuration.InGameFeatures
+# java-import org.allbinary.game.configuration.InGameOptionsForm
+# java-import org.allbinary.game.configuration.InGameOptionsFormFactory
+# java-import org.allbinary.game.configuration.LoadGameForm
+# java-import org.allbinary.game.configuration.event.ChangedGameFeatureListener
+# java-import org.allbinary.game.configuration.event.GameFeatureEventHandler
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.GameFeatureFormUtil
+# java-import org.allbinary.game.configuration.feature.MainFeatureFactory
+# java-import org.allbinary.game.configuration.persistance.GamePersistanceSingleton
+# java-import org.allbinary.game.configuration.persistance.KeyValuePersistance
+# java-import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas
+# java-import org.allbinary.game.displayable.canvas.BasicPaintablesCanvas
+# java-import org.allbinary.game.displayable.canvas.DemoCanvas
+# java-import org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface
+# java-import org.allbinary.game.displayable.canvas.GameEventHandlerUtil
+# java-import org.allbinary.game.displayable.canvas.GameInputMappingCanvas
+# java-import org.allbinary.game.displayable.canvas.GameInputMappingInstructionsCanvas
+# java-import org.allbinary.game.displayable.canvas.MenuListener
+# java-import org.allbinary.game.displayable.canvas.NullGameCanvasRunnable
+# java-import org.allbinary.game.input.TextNotificationUtil
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
+# java-import org.allbinary.game.layer.hud.event.GameNotificationEventHandler
+# java-import org.allbinary.game.paint.help.HelpPaintable
+# java-import org.allbinary.game.score.HighScoreCommands
+# java-import org.allbinary.game.score.HighScoreCommandsFactory
+# java-import org.allbinary.game.score.displayable.HighScoreTextBox
+# java-import org.allbinary.game.score.displayable.HighScoreUtil
+# java-import org.allbinary.game.score.displayable.HighScoresCanvas
+# java-import org.allbinary.game.state.GameStateFactory
+# java-import org.allbinary.graphics.ResizableListenerHandler
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.graphics.color.ColorChangeEventHandler
+# java-import org.allbinary.graphics.displayable.CanvasStrings
+# java-import org.allbinary.graphics.displayable.MyCanvas
+# java-import org.allbinary.graphics.displayable.command.MyCommandsFactory
+# java-import org.allbinary.graphics.displayable.screen.AboutCommandProcessor
+# java-import org.allbinary.graphics.displayable.screen.AboutPaintableFactory
+# java-import org.allbinary.graphics.displayable.screen.CommandForm
+# java-import org.allbinary.graphics.displayable.screen.WebCommandProcessor
+# java-import org.allbinary.input.AllBinarySensorManager
+# java-import org.allbinary.input.event.VirtualKeyboardEventHandler
+# java-import org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.system.security.licensing.ClientInformationFactory
+# java-import org.allbinary.logic.system.security.licensing.InApplicationPurchaseFactory
+# java-import org.allbinary.logic.system.security.licensing.LockableFeature
+# java-import org.allbinary.logic.system.security.licensing.LockableFeatureFactory
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.media.audio.AllBinaryMediaManager
+# java-import org.allbinary.midlet.MidletStrings
+# java-import org.allbinary.midlet.ProgressMidlet
+# java-import org.allbinary.thread.NullThread
+# java-import org.allbinary.thread.ThreadFactoryUtil
+# java-import org.allbinary.thread.ThreadUtil
+# java-import org.allbinary.time.TimeDelayHelper
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.EnumerationUtil
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces GameMidlet CommandListener
 
 # extends ProgressMidlet: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameMidlet <: JObject
@@ -45,39 +135,11 @@ mutable struct GameMidlet <: JObject
     isFullScreen::Bool
     resized::Bool
     startedBefore::Bool
-    GameMidlet() = new()
+    GameMidlet() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, false, false, false)
 end
 
 
 function initFieldsGameMidlet(this::GameMidlet)
-    this.enumerationUtil = nothing
-    this.basicColorFactory = nothing
-    this.features = nothing
-    this.midletStrings = nothing
-    this.myCommandsFactory = nothing
-    this.gameStrings = nothing
-    this.gameAdStateFactory = nothing
-    this.gameStateFactory = nothing
-    this.tsUtil = nothing
-    this.DISPLAYABLE = nothing
-    this.COMMAND_NAME = nothing
-    this.NO_COMMAND = nothing
-    this.NO_DISPLAYABLE = nothing
-    this.COMMAND_ACTION = nothing
-    this.PAUSE_APP_BACKGROUND = nothing
-    this.UN_PAUSE_APP_BACKGROUND = nothing
-    this.aboutCommandProcessor = nothing
-    this.webCommandProcessor = nothing
-    this.gameMidletStateFactory = nothing
-    this.gameStartTimeHelper = nothing
-    this.fullScreenUtil = nothing
-    this.debugInterface = nothing
-    this.allbinaryGameCanvasRunnableInterface = nothing
-    this.thread = nothing
-    this.loadGameForm = nothing
-    this.isFullScreen = false
-    this.resized = false
-    this.startedBefore = false
     this.enumerationUtil = AllBinary.getInstance(EnumerationUtil)
     this.basicColorFactory = AllBinary.getInstance(BasicColorFactory)
     this.features = AllBinary.getInstance(Features)
@@ -91,29 +153,29 @@ function initFieldsGameMidlet(this::GameMidlet)
     this.COMMAND_NAME = "command Name/Label: "
     this.NO_COMMAND = "No Command"
     this.NO_DISPLAYABLE = "No Displayable"
-    this.COMMAND_ACTION = AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "GameMidlet::"), this.midletStrings.COMMAND_ACTION))
+    this.COMMAND_ACTION = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "GameMidlet::"), this.midletStrings.COMMAND_ACTION))
     this.PAUSE_APP_BACKGROUND = "pauseAppBackground"
     this.UN_PAUSE_APP_BACKGROUND = "unPauseAppBackground"
     this.aboutCommandProcessor = AllBinary.getInstance(AboutCommandProcessor)
     this.webCommandProcessor = AllBinary.getInstance(WebCommandProcessor)
     this.gameMidletStateFactory = AllBinary.getInstance(GameMidletStateFactory)
-    this.gameStartTimeHelper = newTimeDelayHelper(Int32(240))
+    this.gameStartTimeHelper = AllBinary.newTimeDelayHelper((240 % Int32))
     this.fullScreenUtil = AllBinary.getInstance(FullScreenUtil)
     
     this.allbinaryGameCanvasRunnableInterface = staticGet_NULL_GAME_CANVAS_RUNNABLE(NullGameCanvasRunnable)
     this.thread = staticGet_NULL_THREAD(NullThread)
     
-    this.isFullScreen = false
-    this.resized = false
+    
+    
     this.startedBefore = false
     nothing
 end
 
 
-function initGameMidlet(this::GameMidlet, clientInformationFactory)
-        initProgressMidlet(this, clientInformationFactory)
+function initGameMidlet(this::GameMidlet, clientInformationFactory::jOverloadType(:ClientInformationFactory))
+        jInitBase(:ProgressMidlet, this, clientInformationFactory)
         initFieldsGameMidlet(this)
-        AllBinary.initWithRange(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0x291), Int32(6))
+        AllBinary.initWithRange(AllBinary.getInstance(SmallIntegerSingletonFactory), (0x291 % Int32), (6 % Int32))
         this.loadGameForm = AllBinary.getNullCommandForm(CommandForm)
         local progressCanvas = AllBinary.getInstance(ProgressCanvasFactory)
         AllBinary.init(progressCanvas, this)
@@ -124,7 +186,8 @@ function initGameMidlet(this::GameMidlet, clientInformationFactory)
         nothing
 end
 
-function newGameMidlet(clientInformationFactory)
+function newGameMidlet(clientInformationFactory::jOverloadType(:ClientInformationFactory))
+    initializeJavaClass(GameMidlet)
     this = GameMidlet()
     initGameMidlet(this, clientInformationFactory)
     this
@@ -229,7 +292,7 @@ function destroyApp(this::GameMidlet, unconditional)
             else
                 AllBinary.putF(this.logUtil, "Midlet Managment Error: Midlet Should Only Be Destroyed Once", this, METHOD_NAME)
             end
-            AllBinary.destroyApp(this, true)
+            jSuperInvoke(AllBinary.destroyApp, ProgressMidlet, this, true)
             AllBinary.put(PreLogUtil, this.commonStrings.END, this, METHOD_NAME)
         catch e
             AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, METHOD_NAME, e)
@@ -266,7 +329,10 @@ function startApp(this::GameMidlet)
 end
 
 
-function commandAction(this::GameMidlet, command, displayable)
+function commandAction(this::GameMidlet, command::jOverloadType(:Command), displayable::jOverloadType(:Displayable))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         try
             local displayableAsString = this.NO_DISPLAYABLE
             if displayable !== nothing
@@ -276,7 +342,7 @@ function commandAction(this::GameMidlet, command, displayable)
             if command !== nothing
                 label = AllBinary.getLabel(command)
             end
-            AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), this.COMMAND_NAME), label), this.DISPLAYABLE), displayableAsString)), this, this.COMMAND_ACTION)
+            AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.COMMAND_NAME), label), this.DISPLAYABLE), displayableAsString)), this, this.COMMAND_ACTION)
             local gameCommandsFactory = AllBinary.getInstance(GameCommandsFactory)
             local allbinaryGameCanvasRunnableInterface = this.allbinaryGameCanvasRunnableInterface
             local gameCanvasRunnableInterface = allbinaryGameCanvasRunnableInterface
@@ -291,10 +357,10 @@ function commandAction(this::GameMidlet, command, displayable)
                 AllBinary.setDisplay(this, (gameCanvasRunnableInterface))
                 AllBinary.unPauseAppBackground(this, false)
             elseif command === gameCommandsFactory.EXIT_COMMAND
-                if AllBinary.size(AllBinary.getEventListenerInterfaceListP(AllBinary.getInstance(GameMidletEventHandler))) == Int32(0)
+                if AllBinary.size(AllBinary.getEventListenerInterfaceListP(AllBinary.getInstance(GameMidletEventHandler))) == (0 % Int32)
                     AllBinary.exitProgress(this, true)
                 end
-                AllBinary.fireEvent(AllBinary.getInstance(GameMidletEventHandler), newDemoGameMidletEvent(this, AllBinary.getInstance(DemoGameMidletStateFactory).NONE))
+                AllBinary.fireEvent(AllBinary.getInstance(GameMidletEventHandler), AllBinary.newDemoGameMidletEvent(this, AllBinary.getInstance(DemoGameMidletStateFactory).NONE))
             elseif command === gameCommandsFactory.EXIT_WITHOUT_PROGRESS_COMMAND
                 AllBinary.exitProgress(this, false)
             elseif command === gameCommandsFactory.START_COMMAND || command === gameCommandsFactory.RESTART_COMMAND || command === gameCommandsFactory.CONTINUE_COMMAND
@@ -316,8 +382,8 @@ function commandAction(this::GameMidlet, command, displayable)
             elseif command === gameCommandsFactory.BUY_COMMAND
                 local inApplicationPurchaseFactory = AllBinary.getInstance(InApplicationPurchaseFactory)
                 local list = AllBinary.getList(AllBinary.getInstance(LockableFeatureFactory))
-                local lockableFeature = (AllBinary.get(list, Int32(0)))
-                if AllBinary.size(list) > Int32(0) && !AllBinary.isPurchased(inApplicationPurchaseFactory, lockableFeature)
+                local lockableFeature = (AllBinary.get(list, (0 % Int32)))
+                if AllBinary.size(list) > (0 % Int32) && !AllBinary.isPurchased(inApplicationPurchaseFactory, lockableFeature)
                     AllBinary.purchase(inApplicationPurchaseFactory, lockableFeature)
                 else
                     AllBinary.fireSuccess(AllBinary.getInstance(TextNotificationUtil), "Already Purchased")
@@ -394,10 +460,10 @@ function commandAction(this::GameMidlet, command, displayable)
             elseif command === staticGet_DISPLAY(InGameOptionsForm)
                 AllBinary.pauseAppBackground(this, false)
                 local progressCanvas = AllBinary.getInstance(ProgressCanvasFactory)
-                AllBinary.addNormalPortion(progressCanvas, Int32(50), "In Game Options")
+                AllBinary.addNormalPortion(progressCanvas, (50 % Int32), "In Game Options")
                 layerManager = AllBinary.createGameLayerManager(this)
                 local inGameOptionsFormFactory = AllBinary.getInstance(InGameOptionsFormFactory)
-                AllBinary.init(inGameOptionsFormFactory, this, newInGameFeatures(), "Options In Game", AllBinary.getBackgroundBasicColor(layerManager), AllBinary.getForegroundBasicColor(layerManager))
+                AllBinary.init(inGameOptionsFormFactory, this, AllBinary.newInGameFeatures(), "Options In Game", AllBinary.getBackgroundBasicColor(layerManager), AllBinary.getForegroundBasicColor(layerManager))
                 inGameOptionsForm = AllBinary.get(inGameOptionsFormFactory)
                 AllBinary.setItemStateListener(inGameOptionsForm, allbinaryGameCanvasRunnableInterface)
                 AllBinary.commandAction(this, gameCommandsFactory.SET_MENU_DISPLAYABLE, inGameOptionsForm)
@@ -415,7 +481,7 @@ function commandAction(this::GameMidlet, command, displayable)
             elseif command === gameCommandsFactory.CLOSE_OPTIONS
                 AllBinary.fireEvent(AllBinary.getInstance(ResizableListenerHandler), false)
                 AllBinary.commandAction(this, gameCommandsFactory.CLOSE_AND_SHOW_GAME_CANVAS, displayable)
-                local stringBuffer = newStringMaker()
+                local stringBuffer = AllBinary.newStringMaker()
                 AllBinary.append(stringBuffer, "Close isFullScreen/change: ")
                 AllBinary.appendboolean(stringBuffer, this.isFullScreen)
                 AllBinary.appendboolean(stringBuffer, AllBinary.isScreenChange(this.fullScreenUtil, this.isFullScreen))
@@ -433,7 +499,7 @@ function commandAction(this::GameMidlet, command, displayable)
                 AllBinary.loadAll(keyValuePersistance, this.abeClientInformation)
                 if AllBinary.getLoadGameForm(this) === AllBinary.getNullCommandForm(CommandForm)
                     local layerManager = AllBinary.createGameLayerManager(this)
-                    AllBinary.setLoadGameForm(this, newLoadGameForm(this, "Load Game", AllBinary.getBackgroundBasicColor(layerManager), AllBinary.getForegroundBasicColor(layerManager)))
+                    AllBinary.setLoadGameForm(this, AllBinary.newLoadGameForm(this, "Load Game", AllBinary.getBackgroundBasicColor(layerManager), AllBinary.getForegroundBasicColor(layerManager)))
                 else
                     AllBinary.update(AllBinary.getLoadGameForm(this))
                 end
@@ -441,7 +507,7 @@ function commandAction(this::GameMidlet, command, displayable)
             elseif command === gameCommandsFactory.LOAD_FILE
                 loadGameForm = (AllBinary.getLoadGameForm(this))
                 index = AllBinary.getSelectedId(loadGameForm)
-                if index != -Int32(1)
+                if index != -(1 % Int32)
                     keyValuePersistance = AllBinary.getInstance(GamePersistanceSingleton)
                     AllBinary.setStartStateHashtable(this, AllBinary.get(keyValuePersistance, index))
                     local menuListener = AllBinary.getLoadGameForm(this)
@@ -453,11 +519,11 @@ function commandAction(this::GameMidlet, command, displayable)
             elseif command === gameCommandsFactory.DELETE_FILE
                 local loadGameForm = (AllBinary.getLoadGameForm(this))
                 local index::Int32 = AllBinary.getSelectedText(loadGameForm)
-                if index != -Int32(1)
+                if index != -(1 % Int32)
                     keyValuePersistance = AllBinary.getInstance(GamePersistanceSingleton)
                     AllBinary.delete(keyValuePersistance, this.abeClientInformation, index)
                     AllBinary.clear(keyValuePersistance)
-                    AllBinary.loadAllSize(keyValuePersistance, this.abeClientInformation, Int32(1))
+                    AllBinary.loadAllSize(keyValuePersistance, this.abeClientInformation, (1 % Int32))
                     AllBinary.update(AllBinary.getLoadGameForm(this))
                 end
             elseif command === gameCommandsFactory.SAVE
@@ -480,7 +546,7 @@ function commandAction(this::GameMidlet, command, displayable)
             elseif command === gameCommandsFactory.TOGGLE_KEYBOARD
                 local virtualKeyboardEventHandler = AllBinary.getInstance(VirtualKeyboardEventHandler)
                 AllBinary.fireEvent(virtualKeyboardEventHandler, virtualKeyboardEventHandler.SHOW_EVENT)
-            elseif AllBinary.compareTo(this.tsUtil, AllBinary.getLabel(command), AllBinary.getLabel(gameCommandsFactory.TOGGLE_FULLSCREEN)) == Int32(0)
+            elseif AllBinary.compareTo(this.tsUtil, AllBinary.getLabel(command), AllBinary.getLabel(gameCommandsFactory.TOGGLE_FULLSCREEN)) == (0 % Int32)
                 local mainFeatureFactory = AllBinary.getInstance(MainFeatureFactory)
                 local isFullScreen::Bool = AllBinary.isFeature(this.features, mainFeatureFactory.FULL_SCREEN)
                 if isFullScreen
@@ -491,12 +557,16 @@ function commandAction(this::GameMidlet, command, displayable)
                 AllBinary.updateFullScreen(this)
             end
         catch e
-            AllBinary.put(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.commonStrings.EXCEPTION_LABEL), AllBinary.getLabel(command))), this, this.midletStrings.COMMAND_ACTION, e)
+            AllBinary.put(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.commonStrings.EXCEPTION_LABEL), AllBinary.getLabel(command))), this, this.midletStrings.COMMAND_ACTION, e)
             if command !== AllBinary.getInstance(GameCommandsFactory).EXIT_COMMAND
                 AllBinary.exitProgress(this, false)
             end
         end
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
@@ -512,24 +582,24 @@ function updateFullScreen(this::GameMidlet)
 end
 
 
-function onEvent(this::GameMidlet, eventObject)
+function onEvent(this::GameMidlet, eventObject::jOverloadType(:AllBinaryEventObject))
         AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
         nothing
 end
 
 
 function getInputMappingInstructionsCanvas(this::GameMidlet)
-        return newGameInputMappingInstructionsCanvas(this, AllBinary.createGameLayerManager(this))
+        return AllBinary.newGameInputMappingInstructionsCanvas(this, AllBinary.createGameLayerManager(this))
 end
 
 
 function getInputMappingCanvas(this::GameMidlet)
-        return newGameInputMappingCanvas(this.abeClientInformation, this, AllBinary.createGameLayerManager(this), AllBinary.getHelpPaintable(this))
+        return AllBinary.newGameInputMappingCanvas(this.abeClientInformation, this, AllBinary.createGameLayerManager(this), AllBinary.getHelpPaintable(this))
 end
 
 
 function getAboutCanvas(this::GameMidlet)
-        return newBasicPaintablesCanvas(this, AllBinary.getInstance(CanvasStrings).ABOUT, AllBinary.createGameLayerManager(this), AllBinary.getInstance(AboutPaintableFactory).paintableArray)
+        return AllBinary.newBasicPaintablesCanvas(this, AllBinary.getInstance(CanvasStrings).ABOUT, AllBinary.createGameLayerManager(this), AllBinary.getInstance(AboutPaintableFactory).paintableArray)
 end
 
 
@@ -546,7 +616,7 @@ end
 function startGameCanvasRunnableInterface(this::GameMidlet)
         local threadFactoryUtil = AllBinary.getInstance(ThreadFactoryUtil)
         this.thread = AllBinary.getInstanceGameCanvasRunnable(threadFactoryUtil, this.allbinaryGameCanvasRunnableInterface)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Thread Priority: "), ((AllBinary.getPriority(this.thread)) % Int32))), this, "startGameCanvasRunnableInterface")
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "Thread Priority: "), jNarrow(Int32, AllBinary.getPriority(this.thread)))), this, "startGameCanvasRunnableInterface")
         AllBinary.setThread(this.allbinaryGameCanvasRunnableInterface, this.thread)
         AllBinary.start(threadFactoryUtil, this.thread)
         nothing
@@ -560,7 +630,7 @@ function stopGameCanvasRunnableInterface(this::GameMidlet)
         AllBinary.removeAllListeners(GameEventHandlerUtil)
         local gameCanvasRunnableInterface = this.allbinaryGameCanvasRunnableInterface
         if gameCanvasRunnableInterface !== staticGet_NULL_GAME_CANVAS_RUNNABLE(NullGameCanvasRunnable)
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Set Running False: "), AllBinary.toString(gameCanvasRunnableInterface))), this, this.gameStrings.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Set Running False: "), AllBinary.toString(gameCanvasRunnableInterface))), this, this.gameStrings.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
             AllBinary.setRunning(gameCanvasRunnableInterface, false)
         else
             AllBinary.putF(this.logUtil, "StopGame - Could Not Stop", this, this.gameStrings.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
@@ -568,9 +638,9 @@ function stopGameCanvasRunnableInterface(this::GameMidlet)
         AllBinary.join(AllBinary.getInstance(ThreadUtil), this.thread)
         local progressCanvas = AllBinary.getInstance(ProgressCanvasFactory)
         if AllBinary.isFeature(this.features, AllBinary.getInstance(MainFeatureFactory).LOAD_ALL)
-            AllBinary.addNormalPortion(progressCanvas, Int32(50), "Stopped Game Runnable")
+            AllBinary.addNormalPortion(progressCanvas, (50 % Int32), "Stopped Game Runnable")
         else
-            AllBinary.addNormalPortion(progressCanvas, Int32(50), "Stopped Main Runnable")
+            AllBinary.addNormalPortion(progressCanvas, (50 % Int32), "Stopped Main Runnable")
         end
         AllBinary.putF(this.logUtil, this.commonStrings.END, this, this.gameStrings.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
         nothing
@@ -582,15 +652,15 @@ function getGameCanvasRunnableInterface(this::GameMidlet)
 end
 
 
-function setGameCanvasRunnableInterface(this::GameMidlet, gameCanvasRunnableInterface)
+function setGameCanvasRunnableInterface(this::GameMidlet, gameCanvasRunnableInterface::jOverloadType(:GameCanvasRunnableInterface))
         this.allbinaryGameCanvasRunnableInterface = gameCanvasRunnableInterface
         nothing
 end
 
 
 function createGameLayerManager(this::GameMidlet)
-        local gameInfo = newGameInfo(AllBinary.getInstance(GameTypeFactory).SINGLE_PLAYER, staticGet_SERVER(GameMode), AllBinary.getInstance(PlayerTypesFactory).PLAYER_TYPE_ONE, Int32(1), Int32(1))
-        return newAllBinaryGameLayerManager(this.basicColorFactory.BLACK, this.basicColorFactory.WHITE, gameInfo)
+        local gameInfo = AllBinary.newGameInfo(AllBinary.getInstance(GameTypeFactory).SINGLE_PLAYER, staticGet_SERVER(GameMode), AllBinary.getInstance(PlayerTypesFactory).PLAYER_TYPE_ONE, (1 % Int32), (1 % Int32))
+        return AllBinary.newAllBinaryGameLayerManager(this.basicColorFactory.BLACK, this.basicColorFactory.WHITE, gameInfo)
 end
 
 
@@ -624,7 +694,7 @@ function getCurrentStateHashtable(this::GameMidlet)
 end
 
 
-function setLoadGameForm(this::GameMidlet, loadGameForm)
+function setLoadGameForm(this::GameMidlet, loadGameForm::jOverloadType(:LoadGameForm))
         this.loadGameForm = loadGameForm
         nothing
 end

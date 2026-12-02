@@ -14,19 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonSeps
 
 mutable struct Rectangle <: JObject
     point::Any
     width::Int32
     height::Int32
-    Rectangle() = new()
+    Rectangle() = new(nothing, Int32(0), Int32(0))
 end
 
 
 function initFieldsRectangle(this::Rectangle)
-    this.point = nothing
-    this.width = Int32(0)
-    this.height = Int32(0)
     
     
     
@@ -34,7 +34,7 @@ function initFieldsRectangle(this::Rectangle)
 end
 
 
-function initRectangle(this::Rectangle, point, width, height)
+function initRectangle(this::Rectangle, point::jOverloadType(:GPoint), width, height)
         initFieldsRectangle(this)
         this.point = point
         this.width = width
@@ -42,7 +42,8 @@ function initRectangle(this::Rectangle, point, width, height)
         nothing
 end
 
-function newRectangle(point, width, height)
+function newRectangle(point::jOverloadType(:GPoint), width, height)
+    initializeJavaClass(Rectangle)
     this = Rectangle()
     initRectangle(this, point, width, height)
     this
@@ -54,19 +55,19 @@ function getPoint(this::Rectangle)
 end
 
 
-function setPoint(this::Rectangle, point)
+function setPoint(this::Rectangle, point::jOverloadType(:GPoint))
         this.point = point
         nothing
 end
 
 
 function getMaxX(this::Rectangle)
-        return AllBinary.getX(this.point) + this.width
+        return jAdd(AllBinary.getX(this.point), this.width)
 end
 
 
 function getMaxY(this::Rectangle)
-        return AllBinary.getY(this.point) + this.height
+        return jAdd(AllBinary.getY(this.point), this.height)
 end
 
 
@@ -93,7 +94,7 @@ end
 
 
 function toString(this::Rectangle)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getPoint(this)))
         AllBinary.append(stringBuffer, AllBinary.getInstance(CommonSeps).SPACE)
         AllBinary.append(stringBuffer, AllBinary.getInstance(CommonLabels).WIDTH_LABEL)

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.util
+# java-import java.util.PriorityQueue
 
 # extends PriorityQueue: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ABPriorityQueue <: JObject
@@ -26,7 +27,7 @@ function initFieldsABPriorityQueue(this::ABPriorityQueue)
 end
 
 function initABPriorityQueue(this::ABPriorityQueue)
-    initPriorityQueue(this)
+    jInitBase(:PriorityQueue, this)
     initFieldsABPriorityQueue(this)
 end
 

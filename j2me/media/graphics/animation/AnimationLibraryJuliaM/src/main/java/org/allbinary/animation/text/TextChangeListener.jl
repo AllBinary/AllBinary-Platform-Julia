@@ -24,7 +24,7 @@ const TextChangeListener_instanceSet = Ref(false)
 function staticGet_instance(::Type{TextChangeListener})
     if !TextChangeListener_instanceSet[]
         TextChangeListener_instanceSet[] = true
-        TextChangeListener_instanceValue[] = newTextChangeListener()
+        TextChangeListener_instanceValue[] = AllBinary.newTextChangeListener()
     end
     TextChangeListener_instanceValue[]
 end

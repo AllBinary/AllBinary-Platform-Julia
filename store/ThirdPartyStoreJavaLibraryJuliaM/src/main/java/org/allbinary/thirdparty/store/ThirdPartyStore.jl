@@ -14,18 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.thirdparty.store
+# java-import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 
 mutable struct ThirdPartyStore <: JObject
     authorized::Bool
     name::Any
-    ThirdPartyStore() = new()
+    ThirdPartyStore() = new(false, nothing)
 end
 
 
 function initFieldsThirdPartyStore(this::ThirdPartyStore)
-    this.authorized = false
-    this.name = nothing
-    this.authorized = false
+    
     
     nothing
 end
@@ -38,13 +37,14 @@ function initThirdPartyStore(this::ThirdPartyStore, name)
 end
 
 function newThirdPartyStore(name)
+    initializeJavaClass(ThirdPartyStore)
     this = ThirdPartyStore()
     initThirdPartyStore(this, name)
     this
 end
 
 
-function authorize(this::ThirdPartyStore, clientInformationInterface)
+function authorize(this::ThirdPartyStore, clientInformationInterface::jOverloadType(:AbeClientInformationInterface))
         nothing
         nothing
 end

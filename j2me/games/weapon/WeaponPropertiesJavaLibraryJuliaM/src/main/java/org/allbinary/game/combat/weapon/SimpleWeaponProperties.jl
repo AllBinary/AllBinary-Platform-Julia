@@ -19,17 +19,14 @@ mutable struct SimpleWeaponProperties <: JObject
     damage::Int32
     dissipation::Int16
     range::Int32
-    SimpleWeaponProperties() = new()
+    SimpleWeaponProperties() = new(Int32(0), Int16(0), Int32(0))
 end
 
 
 function initFieldsSimpleWeaponProperties(this::SimpleWeaponProperties)
-    this.damage = Int32(0)
-    this.dissipation = Int16(0)
-    this.range = Int32(0)
-    this.damage = Int32(0)
-    this.dissipation = Int16(0)
-    this.range = Int32(0)
+    
+    
+    
     nothing
 end
 
@@ -44,7 +41,7 @@ function newSimpleWeaponProperties()
 end
 
 
-function set(this::SimpleWeaponProperties, simpleWeaponProperties)
+function set(this::SimpleWeaponProperties, simpleWeaponProperties::jOverloadType(:SimpleWeaponProperties))
         AllBinary.setDamage(this, AllBinary.getDamage(simpleWeaponProperties))
         AllBinary.setDissipation(this, AllBinary.getDissipation(simpleWeaponProperties))
         AllBinary.setRange(this, AllBinary.getRange(simpleWeaponProperties))

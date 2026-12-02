@@ -27,11 +27,12 @@ end
 
 
 function initGameFeature(this::GameFeature, name)
-        initFeature(this, name)
+        jInitBase(:Feature, this, name)
         nothing
 end
 
 function newGameFeature(name)
+    initializeJavaClass(GameFeature)
     this = GameFeature()
     initGameFeature(this, name)
     this

@@ -14,13 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.pipeline.RandomRotationFactory
+# java-import org.allbinary.graphics.pipeline.RandomTranslation
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.util.BasicArrayListS
 
 mutable struct VectorExplosionGenerator <: JObject
     RANDOM::Any
     ROTATION::Any
     vectorAnimationUtil::Any
     randomRotationFactory::Any
-    VectorExplosionGenerator() = new()
+    VectorExplosionGenerator() = new(nothing, nothing, nothing, nothing)
 end
 
 const VectorExplosionGenerator_instanceValue = Ref{Any}(nothing)
@@ -28,7 +35,7 @@ const VectorExplosionGenerator_instanceSet = Ref(false)
 function staticGet_instance(::Type{VectorExplosionGenerator})
     if !VectorExplosionGenerator_instanceSet[]
         VectorExplosionGenerator_instanceSet[] = true
-        VectorExplosionGenerator_instanceValue[] = newVectorExplosionGenerator()
+        VectorExplosionGenerator_instanceValue[] = AllBinary.newVectorExplosionGenerator()
     end
     VectorExplosionGenerator_instanceValue[]
 end
@@ -38,12 +45,8 @@ function staticSet_instance(::Type{VectorExplosionGenerator}, value)
 end
 
 function initFieldsVectorExplosionGenerator(this::VectorExplosionGenerator)
-    this.RANDOM = nothing
-    this.ROTATION = nothing
-    this.vectorAnimationUtil = nothing
-    this.randomRotationFactory = nothing
-    this.RANDOM = newVectorExplosionType()
-    this.ROTATION = newVectorExplosionType()
+    this.RANDOM = AllBinary.newVectorExplosionType()
+    this.ROTATION = AllBinary.newVectorExplosionType()
     this.vectorAnimationUtil = AllBinary.getInstance(VectorAnimationUtil)
     this.randomRotationFactory = AllBinary.getInstance(RandomRotationFactory)
     nothing
@@ -62,23 +65,24 @@ function initVectorExplosionGenerator(this::VectorExplosionGenerator)
 end
 
 function newVectorExplosionGenerator()
+    initializeJavaClass(VectorExplosionGenerator)
     this = VectorExplosionGenerator()
     initVectorExplosionGenerator(this)
     this
 end
 
 
-function createList(this::VectorExplosionGenerator, list, howMuch, type_)
+function createList(this::VectorExplosionGenerator, list::jOverloadType(:BasicArrayList), howMuch, type_::jOverloadType(:VectorExplosionType))
         local point = nothing
         local size::Int32 = AllBinary.size(list)
-        local points = jNewArrayOf(Vector{Int32}, size, () -> jNewArray(Int32, Int32(2), Int32(0)))
+        local points = jNewArrayOf(Vector{Int32}, size, () -> jNewArray(Int32, (2 % Int32), Int32(0)))
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             point = (list.objectArray[index + 1])
-            points[index + 1][Int32(0) + 1] = AllBinary.getX(point)
-            points[index + 1][Int32(1) + 1] = AllBinary.getY(point)
+            points[index + 1][(0 % Int32) + 1] = AllBinary.getX(point)
+            points[index + 1][(1 % Int32) + 1] = AllBinary.getY(point)
             finally
                 index += Int32(1)
             end
@@ -88,19 +92,19 @@ function createList(this::VectorExplosionGenerator, list, howMuch, type_)
 end
 
 
-function getInstance(this::VectorExplosionGenerator, points, howMuch, type_)
+function getInstance(this::VectorExplosionGenerator, points, howMuch, type_::jOverloadType(:VectorExplosionType))
         local pointsBasicArrayList = AllBinary.getInstanceStartFrame(this, points, howMuch, type_, true)
-        local tempBasicArrayList = (pointsBasicArrayList.objectArray[Int32(0) + 1])
+        local tempBasicArrayList = (pointsBasicArrayList.objectArray[(0 % Int32) + 1])
         local newPoints = AllBinary.toAnimationArrayFromListOfPointListWithPointsPerFrame(this.vectorAnimationUtil, pointsBasicArrayList, AllBinary.size(tempBasicArrayList))
         return newPoints
 end
 
 
-function getInstanceStartFrame(this::VectorExplosionGenerator, points, howMuch, type_, startFrame)
+function getInstanceStartFrame(this::VectorExplosionGenerator, points, howMuch, type_::jOverloadType(:VectorExplosionType), startFrame)
         try
-            local pointsBasicArrayList = newBasicArrayListS(howMuch)
+            local pointsBasicArrayList = AllBinary.newBasicArrayListS(howMuch)
             AllBinary.add(pointsBasicArrayList, AllBinary.createPointsBasicArrayList(this, points))
-            local frameIndex::Int32 = Int32(0)
+            local frameIndex::Int32 = (0 % Int32)
             local tempBasicArrayList = nothing
             local pointBasicArrayList = nothing
             while frameIndex < howMuch
@@ -110,7 +114,7 @@ function getInstanceStartFrame(this::VectorExplosionGenerator, points, howMuch, 
                 frameIndex += Int32(1)
             end
             if !startFrame
-                AllBinary.removeAt(pointsBasicArrayList, Int32(0))
+                AllBinary.removeAt(pointsBasicArrayList, (0 % Int32))
             end
             return pointsBasicArrayList
         catch e
@@ -119,13 +123,13 @@ function getInstanceStartFrame(this::VectorExplosionGenerator, points, howMuch, 
 end
 
 
-function createListFromPoints(this::VectorExplosionGenerator, tempBasicArrayList, points, howMuch, type_)
-        local index::Int32 = Int32(0)
-        local pointBasicArrayList = newBasicArrayListD()
+function createListFromPoints(this::VectorExplosionGenerator, tempBasicArrayList::jOverloadType(:BasicArrayList), points, howMuch, type_::jOverloadType(:VectorExplosionType))
+        local index::Int32 = (0 % Int32)
+        local pointBasicArrayList = AllBinary.newBasicArrayListD()
         local sectionBasicArrayList = nothing
         while index < jArrayLength(points)
-            sectionBasicArrayList = newBasicArrayListD()
-            while points[index + 1][Int32(0) + 1] != Int32(1000)
+            sectionBasicArrayList = AllBinary.newBasicArrayListD()
+            while points[index + 1][(0 % Int32) + 1] != (1000 % Int32)
                 AllBinary.add(sectionBasicArrayList, tempBasicArrayList.objectArray[index + 1])
                 index += Int32(1)
                 if index >= jArrayLength(points)
@@ -138,7 +142,7 @@ function createListFromPoints(this::VectorExplosionGenerator, tempBasicArrayList
             end
             local size::Int32 = AllBinary.size(sectionBasicArrayList)
             let
-                local index2::Int32 = Int32(0)
+                local index2::Int32 = (0 % Int32)
                 while index2 < size
                 try
                 AllBinary.add(pointBasicArrayList, sectionBasicArrayList.objectArray[index2 + 1])
@@ -149,7 +153,7 @@ function createListFromPoints(this::VectorExplosionGenerator, tempBasicArrayList
             end
             if index >= jArrayLength(points)
                 break
-            elseif points[index + 1][Int32(0) + 1] == Int32(1000)
+            elseif points[index + 1][(0 % Int32) + 1] == (1000 % Int32)
                 AllBinary.add(pointBasicArrayList, tempBasicArrayList.objectArray[index + 1])
                 index += Int32(1)
             end
@@ -159,16 +163,16 @@ end
 
 
 function createPointsBasicArrayList(this::VectorExplosionGenerator, points)
-        if jArrayLength(points) == Int32(0)
+        if jArrayLength(points) == (0 % Int32)
             throw(jNewException("Exception", "Not Points Provided"))
         end
-        local firstPointBasicArrayList = newBasicArrayListS(jArrayLength(points))
+        local firstPointBasicArrayList = AllBinary.newBasicArrayListS(jArrayLength(points))
         local pointFactory = AllBinary.getInstance(PointFactory)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < jArrayLength(points)
             try
-            AllBinary.add(firstPointBasicArrayList, AllBinary.createXY(pointFactory, points[index + 1][Int32(0) + 1], points[index + 1][Int32(1) + 1]))
+            AllBinary.add(firstPointBasicArrayList, AllBinary.createXY(pointFactory, points[index + 1][(0 % Int32) + 1], points[index + 1][(1 % Int32) + 1]))
             finally
                 index += Int32(1)
             end

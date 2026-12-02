@@ -14,29 +14,30 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.canvas.Processor
 
 # extends Processor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct EndLevelIntermissionProcessor <: JObject
     gameCanvas::Any
-    EndLevelIntermissionProcessor() = new()
+    EndLevelIntermissionProcessor() = new(nothing)
 end
 
 
 function initFieldsEndLevelIntermissionProcessor(this::EndLevelIntermissionProcessor)
-    this.gameCanvas = nothing
     
     nothing
 end
 
 
-function initEndLevelIntermissionProcessor(this::EndLevelIntermissionProcessor, gameCanvas)
-        initProcessor(this)
+function initEndLevelIntermissionProcessor(this::EndLevelIntermissionProcessor, gameCanvas::jOverloadType(:AllBinaryGameCanvas))
+        jInitBase(:Processor, this)
         initFieldsEndLevelIntermissionProcessor(this)
         this.gameCanvas = gameCanvas
         nothing
 end
 
-function newEndLevelIntermissionProcessor(gameCanvas)
+function newEndLevelIntermissionProcessor(gameCanvas::jOverloadType(:AllBinaryGameCanvas))
+    initializeJavaClass(EndLevelIntermissionProcessor)
     this = EndLevelIntermissionProcessor()
     initEndLevelIntermissionProcessor(this, gameCanvas)
     this

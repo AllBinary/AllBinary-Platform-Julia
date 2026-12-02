@@ -24,7 +24,7 @@ const NullOpenGLTextureProcessor_instanceSet = Ref(false)
 function staticGet_instance(::Type{NullOpenGLTextureProcessor})
     if !NullOpenGLTextureProcessor_instanceSet[]
         NullOpenGLTextureProcessor_instanceSet[] = true
-        NullOpenGLTextureProcessor_instanceValue[] = newOpenGLObject3dProcessor()
+        NullOpenGLTextureProcessor_instanceValue[] = AllBinary.newOpenGLObject3dProcessor()
     end
     NullOpenGLTextureProcessor_instanceValue[]
 end

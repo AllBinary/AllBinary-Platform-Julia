@@ -18,7 +18,7 @@
 mutable struct RendererStateFactory <: JObject
     loaded::Bool
     surfaceChanged::Bool
-    RendererStateFactory() = new()
+    RendererStateFactory() = new(false, false)
 end
 
 const RendererStateFactory_instanceValue = Ref{Any}(nothing)
@@ -26,7 +26,7 @@ const RendererStateFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{RendererStateFactory})
     if !RendererStateFactory_instanceSet[]
         RendererStateFactory_instanceSet[] = true
-        RendererStateFactory_instanceValue[] = newRendererStateFactory()
+        RendererStateFactory_instanceValue[] = AllBinary.newRendererStateFactory()
     end
     RendererStateFactory_instanceValue[]
 end
@@ -36,8 +36,6 @@ function staticSet_instance(::Type{RendererStateFactory}, value)
 end
 
 function initFieldsRendererStateFactory(this::RendererStateFactory)
-    this.loaded = false
-    this.surfaceChanged = false
     this.loaded = false
     this.surfaceChanged = false
     nothing

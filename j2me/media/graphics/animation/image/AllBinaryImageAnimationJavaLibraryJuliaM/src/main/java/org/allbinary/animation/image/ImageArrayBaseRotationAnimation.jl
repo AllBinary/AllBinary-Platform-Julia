@@ -14,6 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.NullImage
+# java-import org.allbinary.DisposalUtil
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.RotationAnimation
+# java-import org.allbinary.graphics.Anchor
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
+# java-import org.allbinary.math.AngleInfo
+# java-import org.allbinary.media.image.ImageModifierUtil
+# java-import org.allbinary.util.CircularIndexUtil
 
 # extends RotationAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ImageArrayBaseRotationAnimation <: JObject
@@ -23,29 +34,23 @@ mutable struct ImageArrayBaseRotationAnimation <: JObject
     currentImage::Any
     totalFrames::Int32
     anchor::Int32
-    ImageArrayBaseRotationAnimation() = new()
+    ImageArrayBaseRotationAnimation() = new(nothing, nothing, nothing, nothing, Int32(0), Int32(0))
 end
 
 
 function initFieldsImageArrayBaseRotationAnimation(this::ImageArrayBaseRotationAnimation)
-    this.imageModifierUtil = nothing
-    this.originalImageArray = nothing
-    this.imageArray = nothing
-    this.currentImage = nothing
-    this.totalFrames = Int32(0)
-    this.anchor = Int32(0)
     this.imageModifierUtil = AllBinary.getInstanceOrCreate(ImageModifierUtil)
     
     this.imageArray = staticGet_NULL_IMAGE_ARRAY(NullImage)
     
-    this.totalFrames = Int32(0)
+    
     this.anchor = staticGet_TOP_LEFT(Anchor)
     nothing
 end
 
 
-function initImageArrayBaseRotationAnimation(this::ImageArrayBaseRotationAnimation, originalImageArray, angleInfo, animationBehavior)
-        initRotationAnimation(this, angleInfo, AllBinary.createInstance(CircularIndexUtil, Int32(360) ÷ AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(angleInfo))), animationBehavior)
+function initImageArrayBaseRotationAnimation(this::ImageArrayBaseRotationAnimation, originalImageArray, angleInfo::jOverloadType(:AngleInfo), animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:RotationAnimation, this, angleInfo, AllBinary.createInstance(CircularIndexUtil, jDivide((360 % Int32), AllBinary.getAngleIncrement(AllBinary.getAngleIncrementInfo(angleInfo)))), animationBehavior)
         initFieldsImageArrayBaseRotationAnimation(this)
         this.originalImageArray = originalImageArray
         AllBinary.setImageArray(this, AllBinary.getImageArray(this.imageModifierUtil, originalImageArray))
@@ -53,7 +58,8 @@ function initImageArrayBaseRotationAnimation(this::ImageArrayBaseRotationAnimati
         nothing
 end
 
-function newImageArrayBaseRotationAnimation(originalImageArray, angleInfo, animationBehavior)
+function newImageArrayBaseRotationAnimation(originalImageArray, angleInfo::jOverloadType(:AngleInfo), animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(ImageArrayBaseRotationAnimation)
     this = ImageArrayBaseRotationAnimation()
     initImageArrayBaseRotationAnimation(this, originalImageArray, angleInfo, animationBehavior)
     this
@@ -67,7 +73,7 @@ end
 
 function setAlpha(this::ImageArrayBaseRotationAnimation, alpha)
         if this.alphaP != alpha
-            AllBinary.setAlpha(this, alpha)
+            jSuperInvoke(AllBinary.setAlpha, RotationAnimation, this, alpha)
             AllBinary.reset(this.imageModifierUtil)
             local index::Int32 = AllBinary.getIndex(this.circularIndexUtil)
             AllBinary.setAlpha(this.imageModifierUtil, this.originalImageArray[index + 1], this.imageArray[index + 1], index, this.alphaP)
@@ -77,7 +83,7 @@ end
 
 
 function nextRotation(this::ImageArrayBaseRotationAnimation)
-        AllBinary.nextRotation(this)
+        jSuperInvoke(AllBinary.nextRotation, RotationAnimation, this)
         local index::Int32 = AllBinary.getIndex(this.circularIndexUtil)
         AllBinary.setAlpha(this.imageModifierUtil, this.originalImageArray[index + 1], this.imageArray[index + 1], index, this.alphaP)
         this.currentImage = this.imageArray[index + 1]
@@ -86,7 +92,7 @@ end
 
 
 function previousRotation(this::ImageArrayBaseRotationAnimation)
-        AllBinary.previousRotation(this)
+        jSuperInvoke(AllBinary.previousRotation, RotationAnimation, this)
         local index::Int32 = AllBinary.getIndex(this.circularIndexUtil)
         AllBinary.setAlpha(this.imageModifierUtil, this.originalImageArray[index + 1], this.imageArray[index + 1], index, this.alphaP)
         this.currentImage = this.imageArray[index + 1]
@@ -95,7 +101,7 @@ end
 
 
 function setFrame(this::ImageArrayBaseRotationAnimation, index2)
-        AllBinary.setFrame(this, index2)
+        jSuperInvoke(AllBinary.setFrame, RotationAnimation, this, index2)
         local index::Int32 = AllBinary.getIndex(this.circularIndexUtil)
         AllBinary.setAlpha(this.imageModifierUtil, this.originalImageArray[index + 1], this.imageArray[index + 1], index, this.alphaP)
         this.currentImage = this.imageArray[index + 1]
@@ -122,7 +128,7 @@ function setImageArray(this::ImageArrayBaseRotationAnimation, imageArray)
 end
 
 
-function paintXY(this::ImageArrayBaseRotationAnimation, graphics, x, y)
+function paintXY(this::ImageArrayBaseRotationAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.drawImage(graphics, this.currentImage, x, y, this.anchor)
         nothing
 end
@@ -132,7 +138,7 @@ function close(this::ImageArrayBaseRotationAnimation)
         local disposalUtil = AllBinary.getInstance(DisposalUtil)
         local size2::Int32 = jArrayLength(this.imageArray)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size2
             try
             AllBinary.disposeImage(disposalUtil, this.imageArray[index + 1])
@@ -143,7 +149,7 @@ function close(this::ImageArrayBaseRotationAnimation)
         end
         local size::Int32 = jArrayLength(this.originalImageArray)
         let
-            index = Int32(0)
+            index = (0 % Int32)
             while index < size
             try
             AllBinary.disposeImage(disposalUtil, this.originalImageArray[index + 1])
@@ -161,7 +167,7 @@ function finalize(this::ImageArrayBaseRotationAnimation)
         local disposalUtil = AllBinary.getInstance(DisposalUtil)
         local size2::Int32 = jArrayLength(this.imageArray)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size2
             try
             AllBinary.disposeImage(disposalUtil, this.imageArray[index + 1])
@@ -172,7 +178,7 @@ function finalize(this::ImageArrayBaseRotationAnimation)
         end
         local size::Int32 = jArrayLength(this.originalImageArray)
         let
-            index = Int32(0)
+            index = (0 % Int32)
             while index < size
             try
             AllBinary.disposeImage(disposalUtil, this.originalImageArray[index + 1])

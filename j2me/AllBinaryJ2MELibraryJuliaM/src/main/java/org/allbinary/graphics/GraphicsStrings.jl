@@ -24,7 +24,7 @@ mutable struct GraphicsStrings <: JObject
     HTML::Any
     WIDTH::Any
     HEIGHT::Any
-    GraphicsStrings() = new()
+    GraphicsStrings() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const GraphicsStrings_instanceValue = Ref{Any}(nothing)
@@ -32,7 +32,7 @@ const GraphicsStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{GraphicsStrings})
     if !GraphicsStrings_instanceSet[]
         GraphicsStrings_instanceSet[] = true
-        GraphicsStrings_instanceValue[] = newGraphicsStrings()
+        GraphicsStrings_instanceValue[] = AllBinary.newGraphicsStrings()
     end
     GraphicsStrings_instanceValue[]
 end
@@ -42,14 +42,6 @@ function staticSet_instance(::Type{GraphicsStrings}, value)
 end
 
 function initFieldsGraphicsStrings(this::GraphicsStrings)
-    this.ANIMATION = nothing
-    this.ANGLE = nothing
-    this.MOVEMENT_ANGLE = nothing
-    this.ROTATION = nothing
-    this.OPACITY = nothing
-    this.HTML = nothing
-    this.WIDTH = nothing
-    this.HEIGHT = nothing
     this.ANIMATION = "animation"
     this.ANGLE = "angle"
     this.MOVEMENT_ANGLE = "movement_angle"

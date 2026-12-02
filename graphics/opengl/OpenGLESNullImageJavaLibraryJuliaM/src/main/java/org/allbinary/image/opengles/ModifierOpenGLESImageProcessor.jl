@@ -25,7 +25,7 @@ const ModifierOpenGLESImageProcessor_instanceCSet = Ref(false)
 function staticGet_instanceC(::Type{ModifierOpenGLESImageProcessor})
     if !ModifierOpenGLESImageProcessor_instanceCSet[]
         ModifierOpenGLESImageProcessor_instanceCSet[] = true
-        ModifierOpenGLESImageProcessor_instanceCValue[] = newModifierOpenGLESImageProcessor()
+        ModifierOpenGLESImageProcessor_instanceCValue[] = AllBinary.newModifierOpenGLESImageProcessor()
     end
     ModifierOpenGLESImageProcessor_instanceCValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsModifierOpenGLESImageProcessor(this::ModifierOpenGLESImagePro
 end
 
 function initModifierOpenGLESImageProcessor(this::ModifierOpenGLESImageProcessor)
-    initOpenGLESImageProcessor(this)
+    jInitBase(:OpenGLESImageProcessor, this)
     initFieldsModifierOpenGLESImageProcessor(this)
 end
 

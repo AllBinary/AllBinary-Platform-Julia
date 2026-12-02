@@ -14,11 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
+# java-import javax.microedition.lcdui.CommandListener
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.displayable.screen.CommandForm
+# java-import org.allbinary.init.Init
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct InGameOptionsFormFactory <: JObject
     logUtil::Any
     SINGLETON::Any
-    InGameOptionsFormFactory() = new()
+    InGameOptionsFormFactory() = new(nothing, nothing)
 end
 
 const InGameOptionsFormFactory_instanceValue = Ref{Any}(nothing)
@@ -36,8 +43,6 @@ function staticSet_instance(::Type{InGameOptionsFormFactory}, value)
 end
 
 function initFieldsInGameOptionsFormFactory(this::InGameOptionsFormFactory)
-    this.logUtil = nothing
-    this.SINGLETON = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.SINGLETON = AllBinary.getNullCommandForm(CommandForm)
     nothing
@@ -56,17 +61,17 @@ end
 
 function getInstance(::Type{InGameOptionsFormFactory})
         if staticGet_instance(InGameOptionsFormFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(InGameOptionsFormFactory, newInGameOptionsFormFactory())
+            staticSet_instance(InGameOptionsFormFactory, AllBinary.newInGameOptionsFormFactory())
         end
         return (staticGet_instance(InGameOptionsFormFactory))
 end
 
 
-function init(this::InGameOptionsFormFactory, commandListener, initInterface, title, backgrounBasicColor, foregroundBasicColor)
+function init(this::InGameOptionsFormFactory, commandListener::jOverloadType(:CommandListener), initInterface::jOverloadType(:Init), title, backgrounBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
         try
             if this.SINGLETON === AllBinary.getNullCommandForm(CommandForm)
                 AllBinary.init(initInterface)
-                this.SINGLETON = newInGameOptionsForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+                this.SINGLETON = AllBinary.newInGameOptionsForm(commandListener, title, backgrounBasicColor, foregroundBasicColor)
             end
         catch e
             local commonStrings = AllBinary.getInstance(CommonStrings)

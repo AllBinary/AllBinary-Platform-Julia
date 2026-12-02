@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.tick
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.LayerProcessor
 
 # extends LayerProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TickableLayerProcessor <: JObject
@@ -27,25 +30,26 @@ end
 
 
 function initTickableLayerProcessor(this::TickableLayerProcessor)
-        initLayerProcessor(this, newTickableLayerManager())
+        jInitBase(:LayerProcessor, this, AllBinary.newTickableLayerManager())
         nothing
 end
 
 function newTickableLayerProcessor()
+    initializeJavaClass(TickableLayerProcessor)
     this = TickableLayerProcessor()
     initTickableLayerProcessor(this)
     this
 end
 
 
-function processAt(this::TickableLayerProcessor, allBinaryLayerManager, layerInterface, index)
+function processAt(this::TickableLayerProcessor, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager), layerInterface::jOverloadType(:AllBinaryLayer), index)
         local tickableInterface = (layerInterface)
         AllBinary.processTick(tickableInterface, allBinaryLayerManager)
         nothing
 end
 
 
-function isProcessorLayer(this::TickableLayerProcessor, layerInterface)
+function isProcessorLayer(this::TickableLayerProcessor, layerInterface::jOverloadType(:AllBinaryLayer))
         if AllBinary.implmentsTickableInterface(layerInterface)
             return true
         else

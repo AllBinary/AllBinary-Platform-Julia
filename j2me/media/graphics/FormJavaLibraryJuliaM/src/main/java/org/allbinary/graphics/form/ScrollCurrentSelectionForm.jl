@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.canvas.Processor
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.font.MyFontProcessor
+# java-import org.allbinary.graphics.font.UpdateMyFontInterface
+# java-import org.allbinary.graphics.font.UpdateMyFontProcessor
+# java-import org.allbinary.graphics.form.item.ABCustomItem
+# java-interfaces ScrollCurrentSelectionForm UpdateMyFontInterface
 
 # extends ScrollSelectionForm: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ScrollCurrentSelectionForm <: JObject
@@ -25,57 +34,50 @@ mutable struct ScrollCurrentSelectionForm <: JObject
     dx::Int32
     dy::Int32
     maxWidth::Int32
-    ScrollCurrentSelectionForm() = new()
+    ScrollCurrentSelectionForm() = new(false, nothing, nothing, nothing, nothing, Int32(0), Int32(0), Int32(0))
 end
 
 
 function initFieldsScrollCurrentSelectionForm(this::ScrollCurrentSelectionForm)
-    this.moveForSmallScreen = false
-    this.updateMyFontProcessor = nothing
-    this.myFontProcessor = nothing
-    this.processor = nothing
-    this.preItemIndexDx = nothing
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.maxWidth = Int32(0)
     
-    this.updateMyFontProcessor = newUpdateMyFontProcessor(this)
+    this.updateMyFontProcessor = AllBinary.newUpdateMyFontProcessor(this)
     this.myFontProcessor = this.updateMyFontProcessor
     this.processor = AllBinary.getInstance(Processor)
     this.preItemIndexDx = AllBinary.getInstance(ItemIndexDx)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.maxWidth = Int32(0)
+    
+    
+    this.maxWidth = (0 % Int32)
     nothing
 end
 
 
-function initScrollCurrentSelectionForm(this::ScrollCurrentSelectionForm, title, items, formPaintableFactory, border, adjustedExtraBorder, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
-        initScrollSelectionForm(this, title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor)
+function initScrollCurrentSelectionForm(this::ScrollCurrentSelectionForm, title, items, formPaintableFactory::jOverloadType(:ItemPaintableFactory), border, adjustedExtraBorder, moveForSmallScreen, backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+        jInitBase(:ScrollSelectionForm, this, title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor)
         initFieldsScrollCurrentSelectionForm(this)
         this.moveForSmallScreen = moveForSmallScreen
         nothing
 end
 
-function newScrollCurrentSelectionForm(title, items, formPaintableFactory, border, adjustedExtraBorder, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
+function newScrollCurrentSelectionForm(title, items, formPaintableFactory::jOverloadType(:ItemPaintableFactory), border, adjustedExtraBorder, moveForSmallScreen, backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(ScrollCurrentSelectionForm)
     this = ScrollCurrentSelectionForm()
     initScrollCurrentSelectionForm(this, title, items, formPaintableFactory, border, adjustedExtraBorder, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
     this
 end
 
 
-function init(this::ScrollCurrentSelectionForm, rectangle, formType)
-        AllBinary.init(this, rectangle, formType)
+function init(this::ScrollCurrentSelectionForm, rectangle::jOverloadType(:Rectangle), formType::jOverloadType(:FormType))
+        jSuperInvoke(AllBinary.init, ScrollSelectionForm, this, rectangle, formType)
         local formTypeFactory = AllBinary.getInstance(FormTypeFactory)
         if formType === formTypeFactory.TEMP_HORIZONTAL_FORM
-            this.processor = newTempHorizontalFormProcessor(this)
-            this.preItemIndexDx = newTempHorizontalItemIndexDx(this)
+            this.processor = AllBinary.newTempHorizontalFormProcessor(this)
+            this.preItemIndexDx = AllBinary.newTempHorizontalItemIndexDx(this)
         elseif formType === formTypeFactory.HORIZONTAL_FORM
-            this.processor = newHorizontalFormProcessor(this)
-            this.preItemIndexDx = newHorizontalItemIndexDx(this)
+            this.processor = AllBinary.newHorizontalFormProcessor(this)
+            this.preItemIndexDx = AllBinary.newHorizontalItemIndexDx(this)
         elseif formType === formTypeFactory.VERTICAL_CENTER_FORM
-            this.processor = newVerticalFormProcessor(this)
-            this.preItemIndexDx = newVerticalItemIndexDx(this)
+            this.processor = AllBinary.newVerticalFormProcessor(this)
+            this.preItemIndexDx = AllBinary.newVerticalItemIndexDx(this)
         elseif formType === formTypeFactory.NULL_FORM_TYPE
             nothing
         else
@@ -86,14 +88,14 @@ function init(this::ScrollCurrentSelectionForm, rectangle, formType)
 end
 
 
-function updateMeasurement(this::ScrollCurrentSelectionForm, graphics)
+function updateMeasurement(this::ScrollCurrentSelectionForm, graphics::jOverloadType(:Graphics))
         this.myFontProcessor = AllBinary.getInstance(MyFontProcessor)
         nothing
 end
 
 
 function processTempHorizontalForm(this::ScrollCurrentSelectionForm)
-        this.dx = this.x - Int32(30) + (AllBinary.getWidth(this.rectangle) >> Int32(1))
+        this.dx = jAdd(this.x - (30 % Int32), (AllBinary.getWidth(this.rectangle) >> (1 % Int32)))
         this.dy = this.y
         nothing
 end
@@ -101,23 +103,23 @@ end
 
 function processHorizontalForm(this::ScrollCurrentSelectionForm)
         local size::Int32 = AllBinary.size(this)
-        local totalWidth::Int32 = Int32(0)
+        local totalWidth::Int32 = (0 % Int32)
         local item = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             item = AllBinary.get(this, index)
-            totalWidth += AllBinary.getMinimumWidth(item) + this.border
+            totalWidth += jAdd(AllBinary.getMinimumWidth(item), this.border)
             finally
                 index += Int32(1)
             end
             end
         end
-        this.dx = this.x + (AllBinary.getWidth(this.rectangle) >> Int32(1)) - (totalWidth >> Int32(1))
-        this.dy = this.y + (AllBinary.getHeight(this.rectangle) >> Int32(1))
+        this.dx = jAdd(this.x, (AllBinary.getWidth(this.rectangle) >> (1 % Int32))) - (totalWidth >> (1 % Int32))
+        this.dy = jAdd(this.y, (AllBinary.getHeight(this.rectangle) >> (1 % Int32)))
         if this.moveForSmallScreen
-            local maxTitleHeight::Int32 = Int32(175)
+            local maxTitleHeight::Int32 = (175 % Int32)
             if this.dy < maxTitleHeight
                 this.dy = maxTitleHeight
             end
@@ -127,28 +129,28 @@ end
 
 
 function processVerticalForm(this::ScrollCurrentSelectionForm)
-        local totalHeight::Int32 = Int32(0)
+        local totalHeight::Int32 = (0 % Int32)
         local size::Int32 = AllBinary.size(this)
         local item2 = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             item2 = AllBinary.get(this, index)
             if this.maxWidth < AllBinary.getMinimumWidth(item2)
                 this.maxWidth = AllBinary.getMinimumWidth(item2)
             end
-            totalHeight += AllBinary.getMinimumHeight(item2) + this.border
+            totalHeight += jAdd(AllBinary.getMinimumHeight(item2), this.border)
             finally
                 index += Int32(1)
             end
             end
         end
-        this.dx = ((AllBinary.getWidth(this.rectangle) - this.maxWidth) ÷ Int32(2))
-        if AllBinary.size(this) > Int32(0)
-            this.dy = this.y + ((AllBinary.getHeight(this.rectangle) - totalHeight) ÷ Int32(2))
+        this.dx = (jDivide((AllBinary.getWidth(this.rectangle) - this.maxWidth), (2 % Int32)))
+        if AllBinary.size(this) > (0 % Int32)
+            this.dy = jAdd(this.y, (jDivide((AllBinary.getHeight(this.rectangle) - totalHeight), (2 % Int32))))
             if this.moveForSmallScreen
-                local maxTitleHeight::Int32 = Int32(175)
+                local maxTitleHeight::Int32 = (175 % Int32)
                 if this.dy < maxTitleHeight
                     this.dy = maxTitleHeight
                 end
@@ -160,23 +162,23 @@ function processVerticalForm(this::ScrollCurrentSelectionForm)
 end
 
 
-function getXTempHorizontalForm(this::ScrollCurrentSelectionForm, index, item, dx, dy)
+function getXTempHorizontalForm(this::ScrollCurrentSelectionForm, index, item::jOverloadType(:ABCustomItem), dx, dy)
         return AllBinary.getDiffX(this, item)
 end
 
 
-function getXHorizontalForm(this::ScrollCurrentSelectionForm, index, item, dx, dy)
-        return Int32(0)
+function getXHorizontalForm(this::ScrollCurrentSelectionForm, index, item::jOverloadType(:ABCustomItem), dx, dy)
+        return (0 % Int32)
 end
 
 
-function getXVerticalForm(this::ScrollCurrentSelectionForm, index, item, dx, dy)
-        return AllBinary.getDiffX(this, item) + this.halfBorder
+function getXVerticalForm(this::ScrollCurrentSelectionForm, index, item::jOverloadType(:ABCustomItem), dx, dy)
+        return jAdd(AllBinary.getDiffX(this, item), this.halfBorder)
 end
 
 
-function getDiffX(this::ScrollCurrentSelectionForm, item)
-        return ((this.maxWidth - AllBinary.getMinimumWidth(item)) >> Int32(1))
+function getDiffX(this::ScrollCurrentSelectionForm, item::jOverloadType(:ABCustomItem))
+        return ((this.maxWidth - AllBinary.getMinimumWidth(item)) >> (1 % Int32))
 end
 
 
@@ -190,17 +192,17 @@ function getDy(this::ScrollCurrentSelectionForm)
 end
 
 
-function paint(this::ScrollCurrentSelectionForm, graphics)
+function paint(this::ScrollCurrentSelectionForm, graphics::jOverloadType(:Graphics))
         try
             AllBinary.process(this.processor)
-            local delta::Int32 = Int32(0)
+            local delta::Int32 = (0 % Int32)
             local deltaX::Int32 = AllBinary.getDx(this)
             local deltaY::Int32 = AllBinary.getDy(this)
             local size::Int32 = AllBinary.size(this)
             local formTypeFactory = AllBinary.getInstance(FormTypeFactory)
             local item = nothing
             let
-                local index::Int32 = Int32(0)
+                local index::Int32 = (0 % Int32)
                 while index < size
                 try
                 item = AllBinary.get(this, index)

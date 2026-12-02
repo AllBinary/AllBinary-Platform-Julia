@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
+# java-import org.allbinary.graphics.opengles.NullOpenGLProcessorFactory
+# java-import org.allbinary.graphics.opengles.OpenGLProcessor
 
 # extends ShaderComposite: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PlatformShaderComposite <: JObject
@@ -26,12 +28,13 @@ function initFieldsPlatformShaderComposite(this::PlatformShaderComposite)
 end
 
 
-function initPlatformShaderComposite(this::PlatformShaderComposite, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor)
-        initShaderComposite(this, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, AllBinary.getInstance(NullOpenGLProcessorFactory))
+function initPlatformShaderComposite(this::PlatformShaderComposite, requiresOpenGLVersion, shaderArray, compositeShaderUpdater::jOverloadType(:CompositeShaderUpdater), shaderInitializer::jOverloadType(:ShaderInitializer), modelViewProjection::jOverloadType(:ModelViewProjection), colorOpenGLProcessor::jOverloadType(:OpenGLProcessor), vertexOpenGLProcessor::jOverloadType(:OpenGLProcessor))
+        jInitBase(:ShaderComposite, this, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, AllBinary.getInstance(NullOpenGLProcessorFactory))
         nothing
 end
 
-function newPlatformShaderComposite(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor)
+function newPlatformShaderComposite(requiresOpenGLVersion, shaderArray, compositeShaderUpdater::jOverloadType(:CompositeShaderUpdater), shaderInitializer::jOverloadType(:ShaderInitializer), modelViewProjection::jOverloadType(:ModelViewProjection), colorOpenGLProcessor::jOverloadType(:OpenGLProcessor), vertexOpenGLProcessor::jOverloadType(:OpenGLProcessor))
+    initializeJavaClass(PlatformShaderComposite)
     this = PlatformShaderComposite()
     initPlatformShaderComposite(this, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor)
     this

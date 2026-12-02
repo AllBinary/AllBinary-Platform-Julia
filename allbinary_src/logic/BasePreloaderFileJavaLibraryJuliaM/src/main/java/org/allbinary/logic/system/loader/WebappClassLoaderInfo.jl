@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.loader
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct WebappClassLoaderInfo <: JObject
     WebappClassLoaderInfo() = new()
@@ -45,19 +46,34 @@ function initWebappClassLoaderInfo(this::WebappClassLoaderInfo)
 end
 
 function newWebappClassLoaderInfo()
+    initializeJavaClass(WebappClassLoaderInfo)
     this = WebappClassLoaderInfo()
     initWebappClassLoaderInfo(this)
     this
 end
 
 
-function setLoader(::Type{WebappClassLoaderInfo}, classLoader)
+function setLoader(::Type{WebappClassLoaderInfo}, classLoader::jOverloadType(:ClassLoader))
+    let jLock = jMonitor(WebappClassLoaderInfo).lock
+        Base.lock(jLock)
+        try
         staticSet_classLoader(WebappClassLoaderInfo, classLoader)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function getLoader(::Type{WebappClassLoaderInfo})
+    let jLock = jMonitor(WebappClassLoaderInfo).lock
+        Base.lock(jLock)
+        try
         return (staticGet_classLoader(WebappClassLoaderInfo))
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

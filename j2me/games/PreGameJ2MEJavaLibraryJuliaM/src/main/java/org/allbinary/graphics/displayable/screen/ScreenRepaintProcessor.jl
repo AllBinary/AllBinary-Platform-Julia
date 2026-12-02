@@ -14,29 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
+# java-import javax.microedition.lcdui.Displayable
+# java-import org.allbinary.canvas.Processor
 
 # extends Processor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ScreenRepaintProcessor <: JObject
     displayable::Any
-    ScreenRepaintProcessor() = new()
+    ScreenRepaintProcessor() = new(nothing)
 end
 
 
 function initFieldsScreenRepaintProcessor(this::ScreenRepaintProcessor)
-    this.displayable = nothing
     
     nothing
 end
 
 
-function initScreenRepaintProcessor(this::ScreenRepaintProcessor, displayable)
-        initProcessor(this)
+function initScreenRepaintProcessor(this::ScreenRepaintProcessor, displayable::jOverloadType(:Displayable))
+        jInitBase(:Processor, this)
         initFieldsScreenRepaintProcessor(this)
         this.displayable = displayable
         nothing
 end
 
-function newScreenRepaintProcessor(displayable)
+function newScreenRepaintProcessor(displayable::jOverloadType(:Displayable))
+    initializeJavaClass(ScreenRepaintProcessor)
     this = ScreenRepaintProcessor()
     initScreenRepaintProcessor(this, displayable)
     this

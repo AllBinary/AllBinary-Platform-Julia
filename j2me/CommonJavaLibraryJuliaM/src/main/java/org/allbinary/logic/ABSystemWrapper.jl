@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic
+# java-import jsinterop.annotations.JsType
 
 mutable struct ABSystemWrapper <: JObject
     ABSystemWrapper() = new()
@@ -24,7 +25,7 @@ const ABSystemWrapper_instanceSet = Ref(false)
 function staticGet_instance(::Type{ABSystemWrapper})
     if !ABSystemWrapper_instanceSet[]
         ABSystemWrapper_instanceSet[] = true
-        ABSystemWrapper_instanceValue[] = newABSystemWrapper()
+        ABSystemWrapper_instanceValue[] = AllBinary.newABSystemWrapper()
     end
     ABSystemWrapper_instanceValue[]
 end

@@ -14,40 +14,43 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.physics.movement
+# java-import org.allbinary.game.layer.AllBinaryGameLayer
+# java-import org.allbinary.game.physics.acceleration.GravityUtil
+# java-import org.allbinary.game.physics.velocity.VelocityProperties
+# java-import org.allbinary.logic.math.BasicDecimal
 
 # extends BasicConstantVelocityMovement: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CustomGravityConstantVelocityMovement <: JObject
     customGravity::Int32
     gravityUtil::Any
-    CustomGravityConstantVelocityMovement() = new()
+    CustomGravityConstantVelocityMovement() = new(Int32(0), nothing)
 end
 
 
 function initFieldsCustomGravityConstantVelocityMovement(this::CustomGravityConstantVelocityMovement)
-    this.customGravity = Int32(0)
-    this.gravityUtil = nothing
     
     this.gravityUtil = AllBinary.getInstance(GravityUtil)
     nothing
 end
 
 
-function initCustomGravityConstantVelocityMovement(this::CustomGravityConstantVelocityMovement, speedBasicDecimal, customGravity)
-        initBasicConstantVelocityMovement(this, speedBasicDecimal, newVelocityProperties(((AllBinary.getUnscaled(speedBasicDecimal)) % Int32), ((AllBinary.getUnscaled(speedBasicDecimal)) % Int32)))
+function initCustomGravityConstantVelocityMovement(this::CustomGravityConstantVelocityMovement, speedBasicDecimal::jOverloadType(:BasicDecimal), customGravity)
+        jInitBase(:BasicConstantVelocityMovement, this, speedBasicDecimal, AllBinary.newVelocityProperties(jNarrow(Int32, AllBinary.getUnscaled(speedBasicDecimal)), jNarrow(Int32, AllBinary.getUnscaled(speedBasicDecimal))))
         initFieldsCustomGravityConstantVelocityMovement(this)
         this.customGravity = customGravity
         nothing
 end
 
-function newCustomGravityConstantVelocityMovement(speedBasicDecimal, customGravity)
+function newCustomGravityConstantVelocityMovement(speedBasicDecimal::jOverloadType(:BasicDecimal), customGravity)
+    initializeJavaClass(CustomGravityConstantVelocityMovement)
     this = CustomGravityConstantVelocityMovement()
     initCustomGravityConstantVelocityMovement(this, speedBasicDecimal, customGravity)
     this
 end
 
 
-function process(this::CustomGravityConstantVelocityMovement, layer)
-        AllBinary.process(this, layer)
+function process(this::CustomGravityConstantVelocityMovement, layer::jOverloadType(:AllBinaryGameLayer))
+        jSuperInvoke(AllBinary.process, BasicConstantVelocityMovement, this, layer)
         AllBinary.process(this.gravityUtil, AllBinary.getVelocityProperties(this), this.customGravity)
         local velocityProperties = (AllBinary.getVelocityProperties(this))
         AllBinary.limitMaxYForwardVelocity(velocityProperties)

@@ -14,11 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.sequence
+# java-import org.allbinary.ai.ArtificialIntelligence
+# java-import org.allbinary.ai.ArtificialIntelligenceInterface
+# java-import org.allbinary.ai.ArtificialIntelligenceTransitionInterface
+# java-import org.allbinary.game.ag.ai.ArrayAI
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
 
 # extends ArrayAI: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SequenceAI <: JObject
     index::Int32
-    SequenceAI() = new()
+    SequenceAI() = new(Int32(0))
 end
 
 const SequenceAI_SEQUENCE_AIValue = Ref{Any}(nothing)
@@ -36,26 +45,26 @@ function staticSet_SEQUENCE_AI(::Type{SequenceAI}, value)
 end
 
 function initFieldsSequenceAI(this::SequenceAI)
-    this.index = Int32(0)
-    this.index = Int32(0)
+    
     nothing
 end
 
 
-function initSequenceAI(this::SequenceAI, artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)
-        initArrayAI(this, artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)
+function initSequenceAI(this::SequenceAI, artificialIntelligenceInterfaceArray, ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        jInitBase(:ArrayAI, this, artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)
         initFieldsSequenceAI(this)
         nothing
 end
 
-function newSequenceAI(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)
+function newSequenceAI(artificialIntelligenceInterfaceArray, ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+    initializeJavaClass(SequenceAI)
     this = SequenceAI()
     initSequenceAI(this, artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)
     this
 end
 
 
-function processAI(this::SequenceAI, allBinaryLayerManager)
+function processAI(this::SequenceAI, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         AllBinary.processAI(AllBinary.getArtificialIntelligenceInterface(this)[this.index + 1], allBinaryLayerManager)
         nothing
 end
@@ -94,8 +103,8 @@ end
 
 
 function toString(this::SequenceAI)
-        local stringBuffer = newStringMaker()
-        AllBinary.append(stringBuffer, AllBinary.toString(this))
+        local stringBuffer = AllBinary.newStringMaker()
+        AllBinary.append(stringBuffer, jSuperInvoke(AllBinary.toString, ArrayAI, this))
         AllBinary.append(stringBuffer, " Selected AI: ")
         AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), AllBinary.getSelectedArtificialIntelligenceInterface(this)))
         return AllBinary.toString(stringBuffer)

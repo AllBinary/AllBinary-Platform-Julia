@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
+# java-import java.io.File
 
 mutable struct AbFileNativeUtil <: JObject
     AbFileNativeUtil() = new()
@@ -35,7 +36,7 @@ function newAbFileNativeUtil()
 end
 
 
-function get(::Type{AbFileNativeUtil}, file)
+function get(::Type{AbFileNativeUtil}, file::jOverloadType(:AbFile))
         return AllBinary.getFile(file)
 end
 

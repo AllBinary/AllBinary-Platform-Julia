@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.media.ScaleProperties
+# java-interfaces NullIndexedAnimationFactory AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface
 
 mutable struct NullIndexedAnimationFactory <: JObject
     NULL_ANIMATION::Any
-    NullIndexedAnimationFactory() = new()
+    NullIndexedAnimationFactory() = new(nothing)
 end
 
 const NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYSet = Ref(false)
 function staticGet_NULL_INDEXED_ANIMATION_ARRAY(::Type{NullIndexedAnimationFactory})
     if !NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYSet[]
         NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYSet[] = true
-        NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYValue[] = jNewArray(Any, Int32(0), nothing)
+        NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYValue[] = jNewArray(Any, (0 % Int32), nothing)
     end
     NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYValue[]
 end
@@ -38,7 +40,7 @@ const NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYSet = Ref(false)
 function staticGet_NULL_INDEXED_ANIMATION_FACTORY(::Type{NullIndexedAnimationFactory})
     if !NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYSet[]
         NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYSet[] = true
-        NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYValue[] = newNullIndexedAnimationFactory()
+        NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYValue[] = AllBinary.newNullIndexedAnimationFactory()
     end
     NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYValue[]
 end
@@ -48,8 +50,7 @@ function staticSet_NULL_INDEXED_ANIMATION_FACTORY(::Type{NullIndexedAnimationFac
 end
 
 function initFieldsNullIndexedAnimationFactory(this::NullIndexedAnimationFactory)
-    this.NULL_ANIMATION = nothing
-    this.NULL_ANIMATION = newNullIndexedAnimationInner()
+    this.NULL_ANIMATION = AllBinary.newNullIndexedAnimationInner()
     nothing
 end
 
@@ -61,6 +62,7 @@ function initNullIndexedAnimationFactory(this::NullIndexedAnimationFactory)
 end
 
 function newNullIndexedAnimationFactory()
+    initializeJavaClass(NullIndexedAnimationFactory)
     this = NullIndexedAnimationFactory()
     initNullIndexedAnimationFactory(this)
     this
@@ -77,12 +79,12 @@ function getInstance(this::NullIndexedAnimationFactory, instanceId)
 end
 
 
-function getInstanceAnimation(this::NullIndexedAnimationFactory, animationInterface)
+function getInstanceAnimation(this::NullIndexedAnimationFactory, animationInterface::jOverloadType(:Animation))
         return this.NULL_ANIMATION
 end
 
 
-function setInitialScale(this::NullIndexedAnimationFactory, scaleProperties)
+function setInitialScale(this::NullIndexedAnimationFactory, scaleProperties::jOverloadType(:ScaleProperties))
         nothing
         nothing
 end

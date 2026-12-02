@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.NamedInterface
+# java-interfaces GameInputInterface NamedInterface
 
 # Java interface GameInputInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type GameInputInterface <: JObject end

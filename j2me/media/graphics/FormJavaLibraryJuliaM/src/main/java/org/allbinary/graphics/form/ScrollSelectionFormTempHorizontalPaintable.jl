@@ -14,36 +14,38 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.form.item.ABCustomItem
 
 # extends ItemIndexPaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ScrollSelectionFormTempHorizontalPaintable <: JObject
     scrollSelectionForm::Any
-    ScrollSelectionFormTempHorizontalPaintable() = new()
+    ScrollSelectionFormTempHorizontalPaintable() = new(nothing)
 end
 
 
 function initFieldsScrollSelectionFormTempHorizontalPaintable(this::ScrollSelectionFormTempHorizontalPaintable)
-    this.scrollSelectionForm = nothing
     
     nothing
 end
 
 
-function initScrollSelectionFormTempHorizontalPaintable(this::ScrollSelectionFormTempHorizontalPaintable, scrollSelectionForm)
-        initItemIndexPaintable(this)
+function initScrollSelectionFormTempHorizontalPaintable(this::ScrollSelectionFormTempHorizontalPaintable, scrollSelectionForm::jOverloadType(:ScrollSelectionForm))
+        jInitBase(:ItemIndexPaintable, this)
         initFieldsScrollSelectionFormTempHorizontalPaintable(this)
         this.scrollSelectionForm = scrollSelectionForm
         nothing
 end
 
-function newScrollSelectionFormTempHorizontalPaintable(scrollSelectionForm)
+function newScrollSelectionFormTempHorizontalPaintable(scrollSelectionForm::jOverloadType(:ScrollSelectionForm))
+    initializeJavaClass(ScrollSelectionFormTempHorizontalPaintable)
     this = ScrollSelectionFormTempHorizontalPaintable()
     initScrollSelectionFormTempHorizontalPaintable(this, scrollSelectionForm)
     this
 end
 
 
-function paint(this::ScrollSelectionFormTempHorizontalPaintable, graphics, index, item, dx, dy)
+function paint(this::ScrollSelectionFormTempHorizontalPaintable, graphics::jOverloadType(:Graphics), index, item::jOverloadType(:ABCustomItem), dx, dy)
         return AllBinary.paintItemTempHorizontal(this.scrollSelectionForm, graphics, index, item, dx, dy)
 end
 

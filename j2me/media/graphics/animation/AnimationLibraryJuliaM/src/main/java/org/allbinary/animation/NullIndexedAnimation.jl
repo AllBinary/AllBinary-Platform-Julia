@@ -12,12 +12,13 @@ function initFieldsNullIndexedAnimation(this::NullIndexedAnimation)
 end
 
 
-function initNullIndexedAnimation(this::NullIndexedAnimation, animationBehavior)
-        initIndexedAnimation(this, animationBehavior)
+function initNullIndexedAnimation(this::NullIndexedAnimation, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:IndexedAnimation, this, animationBehavior)
         nothing
 end
 
-function newNullIndexedAnimation(animationBehavior)
+function newNullIndexedAnimation(animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(NullIndexedAnimation)
     this = NullIndexedAnimation()
     initNullIndexedAnimation(this, animationBehavior)
     this
@@ -25,6 +26,6 @@ end
 
 
 function getAnimationSize(this::NullIndexedAnimation)
-        return Int32(0)
+        return (0 % Int32)
 end
 

@@ -14,12 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.life
+# java-interfaces Life LifeInterface
 
 mutable struct Life <: JObject
     lives::Int16
     startLives::Int16
     maxlives::Int16
-    Life() = new()
+    Life() = new(Int16(0), Int16(0), Int16(0))
 end
 
 const Life_NO_LIFEValue = Ref{Any}(nothing)
@@ -37,9 +38,6 @@ function staticSet_NO_LIFE(::Type{Life}, value)
 end
 
 function initFieldsLife(this::Life)
-    this.lives = Int16(0)
-    this.startLives = Int16(0)
-    this.maxlives = Int16(0)
     
     
     
@@ -49,7 +47,7 @@ end
 
 function createLife(::Type{Life})
         try
-            return newLife(((Int32(0)) % Int16), ((Int32(0)) % Int16))
+            return AllBinary.newLife(jNarrow(Int16, (0 % Int32)), jNarrow(Int16, (0 % Int32)))
         catch e
             throw(jNewException("RuntimeException", ""))
         end
@@ -68,6 +66,7 @@ function initLife(this::Life, lives, maxlives)
 end
 
 function newLife(lives, maxlives)
+    initializeJavaClass(Life)
     this = Life()
     initLife(this, lives, maxlives)
     this
@@ -93,8 +92,8 @@ end
 
 function add(this::Life, lives)
         if !AllBinary.reachedLimit(this)
-            if this.lives + lives <= ((AllBinary.getMaxlives(this)) % Int32)
-                this.lives = (((this.lives + lives)) % Int16)
+            if this.lives + lives <= jNarrow(Int32, AllBinary.getMaxlives(this))
+                this.lives = jNarrow(Int16, (this.lives + lives))
             else
                 this.lives = AllBinary.getMaxlives(this)
             end
@@ -104,7 +103,7 @@ end
 
 
 function isAlive(this::Life)
-        if ((this.lives) % Int32) <= Int32(0)
+        if jNarrow(Int32, this.lives) <= (0 % Int32)
             return false
         else
             return true
@@ -118,7 +117,7 @@ end
 
 
 function reachedLimit(this::Life)
-        if this.lives > this.maxlives || ((this.lives) % Int32) < Int32(0)
+        if this.lives > this.maxlives || jNarrow(Int32, this.lives) < (0 % Int32)
             return true
         else
             return false
@@ -128,10 +127,10 @@ end
 
 function deaths(this::Life, lives)
         if !AllBinary.reachedLimit(this)
-            if this.lives - lives >= Int32(0)
-                this.lives = (((this.lives - lives)) % Int16)
+            if this.lives - lives >= (0 % Int32)
+                this.lives = jNarrow(Int16, (this.lives - lives))
             else
-                this.lives = Int32(0)
+                this.lives = (0 % Int32)
             end
         end
         nothing

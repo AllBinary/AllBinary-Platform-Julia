@@ -14,36 +14,38 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.form.item.ABCustomItem
 
 # extends ItemIndexPaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ScrollSelectionFormVerticalPaintable <: JObject
     scrollSelectionForm::Any
-    ScrollSelectionFormVerticalPaintable() = new()
+    ScrollSelectionFormVerticalPaintable() = new(nothing)
 end
 
 
 function initFieldsScrollSelectionFormVerticalPaintable(this::ScrollSelectionFormVerticalPaintable)
-    this.scrollSelectionForm = nothing
     
     nothing
 end
 
 
-function initScrollSelectionFormVerticalPaintable(this::ScrollSelectionFormVerticalPaintable, scrollSelectionForm)
-        initItemIndexPaintable(this)
+function initScrollSelectionFormVerticalPaintable(this::ScrollSelectionFormVerticalPaintable, scrollSelectionForm::jOverloadType(:ScrollSelectionForm))
+        jInitBase(:ItemIndexPaintable, this)
         initFieldsScrollSelectionFormVerticalPaintable(this)
         this.scrollSelectionForm = scrollSelectionForm
         nothing
 end
 
-function newScrollSelectionFormVerticalPaintable(scrollSelectionForm)
+function newScrollSelectionFormVerticalPaintable(scrollSelectionForm::jOverloadType(:ScrollSelectionForm))
+    initializeJavaClass(ScrollSelectionFormVerticalPaintable)
     this = ScrollSelectionFormVerticalPaintable()
     initScrollSelectionFormVerticalPaintable(this, scrollSelectionForm)
     this
 end
 
 
-function paint(this::ScrollSelectionFormVerticalPaintable, graphics, index, item, dx, dy)
+function paint(this::ScrollSelectionFormVerticalPaintable, graphics::jOverloadType(:Graphics), index, item::jOverloadType(:ABCustomItem), dx, dy)
         return AllBinary.paintItemVertical(this.scrollSelectionForm, graphics, index, item, dx, dy)
 end
 

@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.special
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-interfaces SpecialGameInput SpecialGameInputInterface
 
 mutable struct SpecialGameInput <: JObject
     SpecialGameInput() = new()
@@ -71,49 +75,49 @@ function strafeRight(this::SpecialGameInput)
 end
 
 
-function fire(this::SpecialGameInput, layerManager, gameKeyEvent)
+function fire(this::SpecialGameInput, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function special1(this::SpecialGameInput, layerManager, gameKeyEvent)
+function special1(this::SpecialGameInput, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function special2(this::SpecialGameInput, layerManager, gameKeyEvent)
+function special2(this::SpecialGameInput, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function special3(this::SpecialGameInput, layerManager, gameKeyEvent)
+function special3(this::SpecialGameInput, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function special4(this::SpecialGameInput, layerManager, gameKeyEvent)
+function special4(this::SpecialGameInput, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function special5(this::SpecialGameInput, layerManager, gameKeyEvent)
+function special5(this::SpecialGameInput, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function paint(this::SpecialGameInput, graphics)
+function paint(this::SpecialGameInput, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
 
 
-function paintThreed(this::SpecialGameInput, graphics)
+function paintThreed(this::SpecialGameInput, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.device
+# java-import javax.microedition.khronos.opengles.GL10
 
 mutable struct LoadTextures <: JObject
     LoadTextures() = new()
@@ -35,7 +36,7 @@ function newLoadTextures()
 end
 
 
-function load(this::LoadTextures, gl)
+function load(this::LoadTextures, gl::jOverloadType(:GL10))
         nothing
         nothing
 end

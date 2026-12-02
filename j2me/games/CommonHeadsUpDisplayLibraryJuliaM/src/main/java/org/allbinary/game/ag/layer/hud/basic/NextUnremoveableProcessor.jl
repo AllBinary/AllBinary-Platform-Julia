@@ -14,29 +14,30 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic
+# java-import org.allbinary.canvas.Processor
 
 # extends Processor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NextUnremoveableProcessor <: JObject
     updateMeasurementProcessor::Any
-    NextUnremoveableProcessor() = new()
+    NextUnremoveableProcessor() = new(nothing)
 end
 
 
 function initFieldsNextUnremoveableProcessor(this::NextUnremoveableProcessor)
-    this.updateMeasurementProcessor = nothing
     
     nothing
 end
 
 
-function initNextUnremoveableProcessor(this::NextUnremoveableProcessor, updateMeasurementProcessor)
-        initProcessor(this)
+function initNextUnremoveableProcessor(this::NextUnremoveableProcessor, updateMeasurementProcessor::jOverloadType(:PlayerGameNotificationHud))
+        jInitBase(:Processor, this)
         initFieldsNextUnremoveableProcessor(this)
         this.updateMeasurementProcessor = updateMeasurementProcessor
         nothing
 end
 
-function newNextUnremoveableProcessor(updateMeasurementProcessor)
+function newNextUnremoveableProcessor(updateMeasurementProcessor::jOverloadType(:PlayerGameNotificationHud))
+    initializeJavaClass(NextUnremoveableProcessor)
     this = NextUnremoveableProcessor()
     initNextUnremoveableProcessor(this, updateMeasurementProcessor)
     this

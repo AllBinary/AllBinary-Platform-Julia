@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.paint
+# java-import javax.microedition.lcdui.Graphics
+# java-interfaces LocationPaintable LocationPaintableInterface
 
 mutable struct LocationPaintable <: JObject
     LocationPaintable() = new()
@@ -24,7 +26,7 @@ const LocationPaintable_instanceSet = Ref(false)
 function staticGet_instance(::Type{LocationPaintable})
     if !LocationPaintable_instanceSet[]
         LocationPaintable_instanceSet[] = true
-        LocationPaintable_instanceValue[] = newLocationPaintable()
+        LocationPaintable_instanceValue[] = AllBinary.newLocationPaintable()
     end
     LocationPaintable_instanceValue[]
 end
@@ -53,7 +55,7 @@ function getInstance(::Type{LocationPaintable})
 end
 
 
-function paintXY(this::LocationPaintable, graphics, x, y)
+function paintXY(this::LocationPaintable, graphics::jOverloadType(:Graphics), x, y)
         nothing
         nothing
 end

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import org.allbinary.logic.string.StringUtil
 
 # extends Sound: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NoSound <: JObject
@@ -25,7 +26,7 @@ const NoSound_instanceSet = Ref(false)
 function staticGet_instance(::Type{NoSound})
     if !NoSound_instanceSet[]
         NoSound_instanceSet[] = true
-        NoSound_instanceValue[] = newNoSound()
+        NoSound_instanceValue[] = AllBinary.newNoSound()
     end
     NoSound_instanceValue[]
 end
@@ -45,12 +46,13 @@ end
 
 
 function initNoSound(this::NoSound)
-        initSound(this, AllBinary.getInstance(StringUtil).EMPTY_STRING)
+        jInitBase(:Sound, this, AllBinary.getInstance(StringUtil).EMPTY_STRING)
         AllBinary.setPlayerP(this, staticGet_NO_PLAYER(NoPlayer))
         nothing
 end
 
 function newNoSound()
+    initializeJavaClass(NoSound)
     this = NoSound()
     initNoSound(this)
     this

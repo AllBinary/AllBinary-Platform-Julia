@@ -14,40 +14,41 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.paint.Paintable
 
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MainGameDemoStatePaintable <: JObject
     ownershipPaintableInterface::Any
     menuPaintableInterface::Any
-    MainGameDemoStatePaintable() = new()
+    MainGameDemoStatePaintable() = new(nothing, nothing)
 end
 
 
 function initFieldsMainGameDemoStatePaintable(this::MainGameDemoStatePaintable)
-    this.ownershipPaintableInterface = nothing
-    this.menuPaintableInterface = nothing
     
     
     nothing
 end
 
 
-function initMainGameDemoStatePaintable(this::MainGameDemoStatePaintable, ownershipPaintableInterface, menuPaintableInterface)
-        initPaintable(this)
+function initMainGameDemoStatePaintable(this::MainGameDemoStatePaintable, ownershipPaintableInterface::jOverloadType(:Paintable), menuPaintableInterface::jOverloadType(:Paintable))
+        jInitBase(:Paintable, this)
         initFieldsMainGameDemoStatePaintable(this)
         this.ownershipPaintableInterface = ownershipPaintableInterface
         this.menuPaintableInterface = menuPaintableInterface
         nothing
 end
 
-function newMainGameDemoStatePaintable(ownershipPaintableInterface, menuPaintableInterface)
+function newMainGameDemoStatePaintable(ownershipPaintableInterface::jOverloadType(:Paintable), menuPaintableInterface::jOverloadType(:Paintable))
+    initializeJavaClass(MainGameDemoStatePaintable)
     this = MainGameDemoStatePaintable()
     initMainGameDemoStatePaintable(this, ownershipPaintableInterface, menuPaintableInterface)
     this
 end
 
 
-function paint(this::MainGameDemoStatePaintable, graphics)
+function paint(this::MainGameDemoStatePaintable, graphics::jOverloadType(:Graphics))
         AllBinary.paint(this.menuPaintableInterface, graphics)
         AllBinary.paint(this.ownershipPaintableInterface, graphics)
         nothing

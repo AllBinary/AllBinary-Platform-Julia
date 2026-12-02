@@ -20,7 +20,7 @@ mutable struct EventStrings <: JObject
     TOTAL_LISTENERS::Any
     LISTENER_LABEL::Any
     FIRE_EVENT::Any
-    EventStrings() = new()
+    EventStrings() = new(nothing, nothing, nothing, nothing)
 end
 
 const EventStrings_instanceValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const EventStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{EventStrings})
     if !EventStrings_instanceSet[]
         EventStrings_instanceSet[] = true
-        EventStrings_instanceValue[] = newEventStrings()
+        EventStrings_instanceValue[] = AllBinary.newEventStrings()
     end
     EventStrings_instanceValue[]
 end
@@ -38,10 +38,6 @@ function staticSet_instance(::Type{EventStrings}, value)
 end
 
 function initFieldsEventStrings(this::EventStrings)
-    this.PERFORMANCE_MESSAGE = nothing
-    this.TOTAL_LISTENERS = nothing
-    this.LISTENER_LABEL = nothing
-    this.FIRE_EVENT = nothing
     this.PERFORMANCE_MESSAGE = "Use Custom onEvent Methods for needed optimization"
     this.TOTAL_LISTENERS = "Total Listeners: "
     this.LISTENER_LABEL = " Listener: "

@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.text
+# java-import javax.microedition.lcdui.CommandListener
+# java-import javax.microedition.lcdui.Font
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.form.item.CustomTextBox
 
 # extends CustomTextBox: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CustomTextBox2 <: JObject
@@ -26,13 +30,14 @@ function initFieldsCustomTextBox2(this::CustomTextBox2)
 end
 
 
-function initCustomTextBox2(this::CustomTextBox2, cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
-        initCustomTextBox(this, cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
+function initCustomTextBox2(this::CustomTextBox2, cmdListener::jOverloadType(:CommandListener), label, text, maxSize, constraints, font::jOverloadType(:Font), backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+        jInitBase(:CustomTextBox, this, cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
         AllBinary.setFocus(AllBinary.getTextFieldItem(this), true)
         nothing
 end
 
-function newCustomTextBox2(cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
+function newCustomTextBox2(cmdListener::jOverloadType(:CommandListener), label, text, maxSize, constraints, font::jOverloadType(:Font), backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(CustomTextBox2)
     this = CustomTextBox2()
     initCustomTextBox2(this, cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
     this

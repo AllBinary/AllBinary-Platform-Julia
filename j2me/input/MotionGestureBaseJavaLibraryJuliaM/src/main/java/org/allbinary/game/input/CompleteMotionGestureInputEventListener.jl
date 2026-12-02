@@ -1,5 +1,7 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-interfaces CompleteMotionGestureInputEventListener CompleteMotionGestureInputEventListenerInterface
 
 mutable struct CompleteMotionGestureInputEventListener <: JObject
     CompleteMotionGestureInputEventListener() = new()
@@ -21,13 +23,13 @@ function newCompleteMotionGestureInputEventListener()
 end
 
 
-function onEvent(this::CompleteMotionGestureInputEventListener, eventObject)
+function onEvent(this::CompleteMotionGestureInputEventListener, eventObject::jOverloadType(:AllBinaryEventObject))
         nothing
         nothing
 end
 
 
-function onCompleteMotionGestureInputEvent(this::CompleteMotionGestureInputEventListener, completeMotionGestureInputEvent)
+function onCompleteMotionGestureInputEvent(this::CompleteMotionGestureInputEventListener, completeMotionGestureInputEvent::jOverloadType(:CompleteMotionGestureInputEvent))
         nothing
         nothing
 end

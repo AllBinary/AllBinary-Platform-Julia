@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import org.allbinary.ai.ArtificialIntelligence
+# java-import org.allbinary.layer.AllBinaryLayerManager
 
 # extends ArtificialIntelligence: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullAI <: JObject
@@ -27,20 +29,21 @@ end
 
 
 function initNullAI(this::NullAI)
-        initArtificialIntelligence(this)
+        jInitBase(:ArtificialIntelligence, this)
         initFieldsNullAI(this)
         nothing
         nothing
 end
 
 function newNullAI()
+    initializeJavaClass(NullAI)
     this = NullAI()
     initNullAI(this)
     this
 end
 
 
-function processAI(this::NullAI, allBinaryLayerManager)
+function processAI(this::NullAI, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         nothing
         nothing
 end

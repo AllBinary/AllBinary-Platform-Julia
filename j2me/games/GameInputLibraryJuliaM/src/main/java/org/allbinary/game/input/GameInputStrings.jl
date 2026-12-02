@@ -32,7 +32,7 @@ mutable struct GameInputStrings <: JObject
     UDPATE_CURRENT_TOUCH_INPUT_FACTORY::Any
     ENABLE_PLAYER_GAME_INPUTS::Any
     ENABLE_PLAYER_GAME_INPUT::Any
-    GameInputStrings() = new()
+    GameInputStrings() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const GameInputStrings_instanceValue = Ref{Any}(nothing)
@@ -40,7 +40,7 @@ const GameInputStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameInputStrings})
     if !GameInputStrings_instanceSet[]
         GameInputStrings_instanceSet[] = true
-        GameInputStrings_instanceValue[] = newGameInputStrings()
+        GameInputStrings_instanceValue[] = AllBinary.newGameInputStrings()
     end
     GameInputStrings_instanceValue[]
 end
@@ -50,22 +50,6 @@ function staticSet_instance(::Type{GameInputStrings}, value)
 end
 
 function initFieldsGameInputStrings(this::GameInputStrings)
-    this.PROCESS_INPUT = nothing
-    this.KEY_PRESSED = nothing
-    this.KEY_RELEASED = nothing
-    this.KEY_REPEATED = nothing
-    this.ON_PRESS_GAME_KEY = nothing
-    this.ON_DOWN_GAME_KEY = nothing
-    this.ON_UP_GAME_KEY = nothing
-    this.NO_KEY = nothing
-    this.ADD_KEY_EVENT = nothing
-    this.REMOVE_KEY_EVENT = nothing
-    this.STRAFE_LEFT = nothing
-    this.STRAFE_RIGHT = nothing
-    this.PROCESS_MOTION_INPUT = nothing
-    this.UDPATE_CURRENT_TOUCH_INPUT_FACTORY = nothing
-    this.ENABLE_PLAYER_GAME_INPUTS = nothing
-    this.ENABLE_PLAYER_GAME_INPUT = nothing
     this.PROCESS_INPUT = "processInput"
     this.KEY_PRESSED = "keyPressed"
     this.KEY_RELEASED = "keyReleased"

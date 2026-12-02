@@ -14,21 +14,22 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
+# java-import org.allbinary.game.rand.MyRandomFactory
+# java-import org.allbinary.logic.system.security.licensing.LockedUtil
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct Advertisements <: JObject
     bannerList::Any
     pageList::Any
     myRandomFactory::Any
-    Advertisements() = new()
+    Advertisements() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsAdvertisements(this::Advertisements)
-    this.bannerList = nothing
-    this.pageList = nothing
-    this.myRandomFactory = nothing
-    this.bannerList = newBasicArrayListD()
-    this.pageList = newBasicArrayListD()
+    this.bannerList = AllBinary.newBasicArrayListD()
+    this.pageList = AllBinary.newBasicArrayListD()
     this.myRandomFactory = AllBinary.getInstance(MyRandomFactory)
     nothing
 end
@@ -44,7 +45,7 @@ function newAdvertisements()
 end
 
 
-function addPage(this::Advertisements, advertisementProcessorInterface)
+function addPage(this::Advertisements, advertisementProcessorInterface::jOverloadType(:AdvertisementProcessorInterface))
         if !AllBinary.contains(this.pageList, advertisementProcessorInterface)
             AllBinary.add(this.pageList, advertisementProcessorInterface)
         end
@@ -54,7 +55,7 @@ end
 
 function startRandomPage(this::Advertisements)
         local size::Int32 = AllBinary.size(this.pageList)
-        if size > Int32(0)
+        if size > (0 % Int32)
             local random::Int32 = AllBinary.getAbsoluteNextInt(this.myRandomFactory, size)
             local advertisementProcessorInterface = (this.pageList.objectArray[random + 1])
             AllBinary.start(advertisementProcessorInterface)
@@ -66,7 +67,7 @@ end
 function processRandomPage(this::Advertisements)
         if AllBinary.isLocked(AllBinary.getInstance(LockedUtil))
             local size::Int32 = AllBinary.size(this.pageList)
-            if size > Int32(0)
+            if size > (0 % Int32)
                 local random::Int32 = AllBinary.getAbsoluteNextInt(this.myRandomFactory, size)
                 local advertisementProcessorInterface = (this.pageList.objectArray[random + 1])
                 AllBinary.process(advertisementProcessorInterface)
@@ -79,7 +80,7 @@ end
 function stopAllPage(this::Advertisements)
         let
             local index::Int32 = AllBinary.size(this.pageList)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             local advertisementProcessorInterface = (this.pageList.objectArray[index + 1])
             AllBinary.stop(advertisementProcessorInterface)
@@ -91,7 +92,7 @@ function stopAllPage(this::Advertisements)
 end
 
 
-function addBanner(this::Advertisements, advertisementProcessorInterface)
+function addBanner(this::Advertisements, advertisementProcessorInterface::jOverloadType(:AdvertisementProcessorInterface))
         if !AllBinary.contains(this.bannerList, advertisementProcessorInterface)
             AllBinary.add(this.bannerList, advertisementProcessorInterface)
         end
@@ -102,7 +103,7 @@ end
 function startAll(this::Advertisements)
         let
             local index::Int32 = AllBinary.size(this.bannerList)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             local advertisementProcessorInterface = (this.bannerList.objectArray[index + 1])
             AllBinary.start(advertisementProcessorInterface)
@@ -117,7 +118,7 @@ end
 function stopAllBanner(this::Advertisements)
         let
             local index::Int32 = AllBinary.size(this.bannerList)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             local advertisementProcessorInterface = (this.bannerList.objectArray[index + 1])
             AllBinary.stop(advertisementProcessorInterface)

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion.event
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces AnalogControllerConfigurationEventListenerInterface EventListenerInterface
 
 # Java interface AnalogControllerConfigurationEventListenerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type AnalogControllerConfigurationEventListenerInterface <: JObject end

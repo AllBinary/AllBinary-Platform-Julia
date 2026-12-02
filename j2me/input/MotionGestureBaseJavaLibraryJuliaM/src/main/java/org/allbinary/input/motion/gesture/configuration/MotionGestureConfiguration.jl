@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.configuration
+# java-import org.allbinary.game.input.CompleteMotionGestureInputEvent
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.input.motion.gesture.MotionGestureToMotionGestureActionAssociation
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct MotionGestureConfiguration <: JObject
     diagonalMotionGestureAllowed::Bool
@@ -24,27 +31,19 @@ mutable struct MotionGestureConfiguration <: JObject
     executingActions::Bool
     mouseButtonMask::Int32
     activeCommands::Any
-    MotionGestureConfiguration() = new()
+    MotionGestureConfiguration() = new(false, Int32(0), Int32(0), nothing, nothing, false, Int32(0), nothing)
 end
 
 
 function initFieldsMotionGestureConfiguration(this::MotionGestureConfiguration)
-    this.diagonalMotionGestureAllowed = false
-    this.diagonalTolerance = Int32(0)
-    this.minimumMotionGesture = Int32(0)
-    this.button = nothing
-    this.color = nothing
-    this.executingActions = false
-    this.mouseButtonMask = Int32(0)
-    this.activeCommands = nothing
     this.diagonalMotionGestureAllowed = true
-    this.diagonalTolerance = Int32(7)
-    this.minimumMotionGesture = Int32(9)
+    this.diagonalTolerance = (7 % Int32)
+    this.minimumMotionGesture = (9 % Int32)
     this.button = AllBinary.getInstance(StringUtil).EMPTY_STRING
     this.color = AllBinary.getInstance(BasicColorFactory).BLUE
     this.executingActions = true
-    this.mouseButtonMask = Int32(0)
-    this.activeCommands = newBasicArrayListD()
+    this.mouseButtonMask = (0 % Int32)
+    this.activeCommands = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -56,14 +55,15 @@ function initMotionGestureConfiguration(this::MotionGestureConfiguration)
 end
 
 function newMotionGestureConfiguration()
+    initializeJavaClass(MotionGestureConfiguration)
     this = MotionGestureConfiguration()
     initMotionGestureConfiguration(this)
     this
 end
 
 
-function addMotionGestureAction(this::MotionGestureConfiguration, list, commandAction)
-        AllBinary.add(this.activeCommands, newMotionGestureToMotionGestureActionAssociation(list, commandAction))
+function addMotionGestureAction(this::MotionGestureConfiguration, list::jOverloadType(:BasicArrayList), commandAction::jOverloadType(:CompleteMotionGestureInputEvent))
+        AllBinary.add(this.activeCommands, AllBinary.newMotionGestureToMotionGestureActionAssociation(list, commandAction))
         nothing
 end
 
@@ -139,7 +139,7 @@ function getColor(this::MotionGestureConfiguration)
 end
 
 
-function setColor(this::MotionGestureConfiguration, color)
+function setColor(this::MotionGestureConfiguration, color::jOverloadType(:BasicColor))
         this.color = color
         nothing
 end

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.debug
+# java-interfaces NoDebug DebugInterface
 
 mutable struct NoDebug <: JObject
     NoDebug() = new()
@@ -24,7 +25,7 @@ const NoDebug_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{NoDebug})
     if !NoDebug_SINGLETONSet[]
         NoDebug_SINGLETONSet[] = true
-        NoDebug_SINGLETONValue[] = newNoDebug()
+        NoDebug_SINGLETONValue[] = AllBinary.newNoDebug()
     end
     NoDebug_SINGLETONValue[]
 end

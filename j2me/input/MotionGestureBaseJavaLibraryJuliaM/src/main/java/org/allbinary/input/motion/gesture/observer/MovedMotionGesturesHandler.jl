@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MovedMotionGesturesHandler <: JObject
@@ -25,7 +28,7 @@ const MovedMotionGesturesHandler_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{MovedMotionGesturesHandler})
     if !MovedMotionGesturesHandler_SINGLETONSet[]
         MovedMotionGesturesHandler_SINGLETONSet[] = true
-        MovedMotionGesturesHandler_SINGLETONValue[] = newMovedMotionGesturesHandler()
+        MovedMotionGesturesHandler_SINGLETONValue[] = AllBinary.newMovedMotionGesturesHandler()
     end
     MovedMotionGesturesHandler_SINGLETONValue[]
 end
@@ -45,20 +48,21 @@ end
 
 
 function initMovedMotionGesturesHandler(this::MovedMotionGesturesHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsMovedMotionGesturesHandler(this)
         nothing
         nothing
 end
 
 function newMovedMotionGesturesHandler()
+    initializeJavaClass(MovedMotionGesturesHandler)
     this = MovedMotionGesturesHandler()
     initMovedMotionGesturesHandler(this)
     this
 end
 
 
-function process(this::MovedMotionGesturesHandler, eventObject, eventListenerInterface)
+function process(this::MovedMotionGesturesHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local baseMotionGestureEventListener = (eventListenerInterface)
         AllBinary.onMotionGestureEvent(baseMotionGestureEventListener, (eventObject))
         nothing

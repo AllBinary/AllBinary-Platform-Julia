@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.path
+# java-import org.allbinary.logic.io.file.FilePathData
+# java-import org.allbinary.logic.io.file.FilePathUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.string.StringValidationUtil
+# java-import org.allbinary.string.CommonSeps
 
 mutable struct AbPath <: JObject
     commonSeps::Any
@@ -25,7 +31,7 @@ mutable struct AbPath <: JObject
     nameP::Any
     hasSchemaP::Bool
     numberOfSeps::Int32
-    AbPath() = new()
+    AbPath() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, false, Int32(0))
 end
 
 const AbPath_NETWORK_SEPValue = Ref{Any}(nothing)
@@ -43,15 +49,6 @@ function staticSet_NETWORK_SEP(::Type{AbPath}, value)
 end
 
 function initFieldsAbPath(this::AbPath)
-    this.commonSeps = nothing
-    this.abPathData = nothing
-    this.abPathUtil = nothing
-    this.EMPTY_STRING = nothing
-    this.schema = nothing
-    this.path = nothing
-    this.nameP = nothing
-    this.hasSchemaP = false
-    this.numberOfSeps = Int32(0)
     this.commonSeps = AllBinary.getInstance(CommonSeps)
     this.abPathData = AllBinary.getInstance(AbPathData)
     this.abPathUtil = AllBinary.getInstance(PathUtil)
@@ -60,7 +57,7 @@ function initFieldsAbPath(this::AbPath)
     this.path = this.EMPTY_STRING
     this.nameP = this.EMPTY_STRING
     this.hasSchemaP = false
-    this.numberOfSeps = Int32(0)
+    this.numberOfSeps = (0 % Int32)
     nothing
 end
 
@@ -68,7 +65,7 @@ end
 function createAbPath(::Type{AbPath})
         try
             local EMPTY_STRING = AllBinary.getInstance(StringUtil).EMPTY_STRING
-            return newAbPath(EMPTY_STRING, EMPTY_STRING)
+            return AllBinary.newAbPath(EMPTY_STRING, EMPTY_STRING)
         catch ex
             throw(jNewException("RuntimeException", ""))
         end
@@ -92,6 +89,7 @@ function initAbPath(this::AbPath, aPath, name)
 end
 
 function newAbPath(aPath, name)
+    initializeJavaClass(AbPath)
     this = AbPath()
     initAbPath(this, aPath, name)
     this
@@ -108,9 +106,9 @@ end
 
 function getSchema(this::AbPath, aPath)
         local beginIndex::Int32 = jIndexOf(aPath, this.commonSeps.COLON)
-        if beginIndex >= Int32(0)
+        if beginIndex >= (0 % Int32)
             this.hasSchemaP = true
-            return jSubstring(aPath, Int32(0), beginIndex)
+            return jSubstring(aPath, (0 % Int32), beginIndex)
         end
         this.hasSchemaP = false
         return this.EMPTY_STRING
@@ -129,12 +127,12 @@ function getPathFromPath(this::AbPath, aPath)
             tempPath = AllBinary.adjustStart(this.abPathUtil, tempPath)
         else
             local beginIndex::Int32 = jIndexOf(tempPath, this.commonSeps.COLON)
-            if beginIndex >= Int32(0)
+            if beginIndex >= (0 % Int32)
                 beginIndex += Int32(1)
                 while jCharAt(tempPath, beginIndex) == this.abPathData.SEPARATORCHAR || jCharAt(tempPath, beginIndex) == filePathData.SEPARATORCHAR
                     beginIndex += Int32(1)
                     this.numberOfSeps += Int32(1)
-                    if this.numberOfSeps > Int32(2)
+                    if this.numberOfSeps > (2 % Int32)
                         throw(jNewException("Exception", "Should Not Have More Than Two Seps"))
                     end
                 end
@@ -157,7 +155,7 @@ end
 
 
 function toString(this::AbPath)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         if AllBinary.hasSchema(this)
             AllBinary.append(stringBuffer, this.schema)
             AllBinary.append(stringBuffer, staticGet_NETWORK_SEP(AbPath))
@@ -171,7 +169,7 @@ end
 function toFileSystemString(this::AbPath)
         if AllBinary.hasSchema(this)
             local filePathData = AllBinary.getInstance(FilePathData)
-            local stringBuffer = newStringMaker()
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, this.schema)
             AllBinary.append(stringBuffer, this.commonSeps.COLON)
             AllBinary.append(stringBuffer, filePathData.PATH_START)

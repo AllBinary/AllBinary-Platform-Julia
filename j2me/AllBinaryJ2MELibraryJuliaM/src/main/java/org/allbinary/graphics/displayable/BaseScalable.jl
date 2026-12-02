@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable
+# java-interfaces BaseScalable ScalableListener
 
 mutable struct BaseScalable <: JObject
     BaseScalable() = new()
@@ -41,12 +42,12 @@ end
 
 
 function getLeft(this::BaseScalable, xOffset)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 
 function getTop(this::BaseScalable, yOffset)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 

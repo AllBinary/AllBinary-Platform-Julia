@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+# java-import org.allbinary.layer.event.LayerManagerEvent
+# java-import org.allbinary.layer.event.LayerManagerEventHandler
 
 # extends LayerManager: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AllBinaryLayerManager <: JObject
@@ -21,30 +23,27 @@ mutable struct AllBinaryLayerManager <: JObject
     createLayerManagerEvent::Any
     deleteLayerManagerEvent::Any
     basicLayerProcessorArray::Any
-    AllBinaryLayerManager() = new()
+    AllBinaryLayerManager() = new(nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsAllBinaryLayerManager(this::AllBinaryLayerManager)
-    this.layerManagerEventHandler = nothing
-    this.createLayerManagerEvent = nothing
-    this.deleteLayerManagerEvent = nothing
-    this.basicLayerProcessorArray = nothing
     this.layerManagerEventHandler = AllBinary.getInstance(LayerManagerEventHandler)
-    this.createLayerManagerEvent = newLayerManagerEvent(this, this.layerManagerEventHandler.CREATE)
-    this.deleteLayerManagerEvent = newLayerManagerEvent(this, this.layerManagerEventHandler.DELETE)
-    this.basicLayerProcessorArray = jNewArray(Any, Int32(0), nothing)
+    this.createLayerManagerEvent = AllBinary.newLayerManagerEvent(this, this.layerManagerEventHandler.CREATE)
+    this.deleteLayerManagerEvent = AllBinary.newLayerManagerEvent(this, this.layerManagerEventHandler.DELETE)
+    this.basicLayerProcessorArray = jNewArray(Any, (0 % Int32), nothing)
     nothing
 end
 
 
 function initAllBinaryLayerManager(this::AllBinaryLayerManager)
-        initLayerManager(this, AllBinary.getInstance(LayerManagerNoDebug))
+        jInitBase(:LayerManager, this, AllBinary.getInstance(LayerManagerNoDebug))
         initFieldsAllBinaryLayerManager(this)
         nothing
 end
 
 function newAllBinaryLayerManager()
+    initializeJavaClass(AllBinaryLayerManager)
     this = AllBinaryLayerManager()
     initAllBinaryLayerManager(this)
     this
@@ -65,7 +64,7 @@ end
 function log(this::AllBinaryLayerManager)
         local size::Int32 = jArrayLength(this.basicLayerProcessorArray)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             local layerProcessorInterface = this.basicLayerProcessorArray[index + 1]
@@ -78,31 +77,31 @@ function log(this::AllBinaryLayerManager)
 end
 
 
-function append(this::AllBinaryLayerManager, layerInterface)
+function append(this::AllBinaryLayerManager, layerInterface::jOverloadType(:AllBinaryLayer))
         if !AllBinary.contains(this, layerInterface)
             AllBinary.appendProcessors(this, layerInterface)
-            AllBinary.append(this, layerInterface)
+            jSuperInvoke(AllBinary.append, LayerManager, this, layerInterface)
         end
         nothing
 end
 
 
-function appendAt(this::AllBinaryLayerManager, layerInterface, index)
+function appendAt(this::AllBinaryLayerManager, layerInterface::jOverloadType(:AllBinaryLayer), index)
         if !AllBinary.contains(this, layerInterface)
             AllBinary.appendProcessors(this, layerInterface)
-            AllBinary.appendAt(this, layerInterface, index)
+            jSuperInvoke(AllBinary.appendAt, LayerManager, this, layerInterface, index)
         end
         nothing
 end
 
 
-function appendProcessors(this::AllBinaryLayerManager, layerInterface)
+function appendProcessors(this::AllBinaryLayerManager, layerInterface::jOverloadType(:AllBinaryLayer))
         AllBinary.setLayerInterface(this.createLayerManagerEvent, layerInterface)
         AllBinary.fireEvent(this.layerManagerEventHandler, this.createLayerManagerEvent)
         local layerProcessorInterface = nothing
         let
             local index::Int32 = jArrayLength(this.basicLayerProcessorArray)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             layerProcessorInterface = this.basicLayerProcessorArray[index + 1]
             if AllBinary.isProcessorLayer(layerProcessorInterface, layerInterface)
@@ -116,13 +115,16 @@ function appendProcessors(this::AllBinaryLayerManager, layerInterface)
 end
 
 
-function remove(this::AllBinaryLayerManager, layerInterface)
+function remove(this::AllBinaryLayerManager, layerInterface::jOverloadType(:AllBinaryLayer))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         AllBinary.setLayerInterface(this.deleteLayerManagerEvent, layerInterface)
         AllBinary.fireDeleteEvent(this.layerManagerEventHandler, this.deleteLayerManagerEvent)
         local layerProcessorInterface = nothing
         let
             local index::Int32 = jArrayLength(this.basicLayerProcessorArray)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             layerProcessorInterface = this.basicLayerProcessorArray[index + 1]
             AllBinary.remove(AllBinary.getLayerManager(layerProcessorInterface), layerInterface)
@@ -130,8 +132,12 @@ function remove(this::AllBinaryLayerManager, layerInterface)
             end
             end
         end
-        AllBinary.remove(this, layerInterface)
+        jSuperInvoke(AllBinary.remove, LayerManager, this, layerInterface)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
@@ -139,7 +145,7 @@ function process(this::AllBinaryLayerManager)
         local layerProcessorInterface = nothing
         local size::Int32 = jArrayLength(this.basicLayerProcessorArray)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             layerProcessorInterface = this.basicLayerProcessorArray[index + 1]
@@ -157,7 +163,7 @@ function cleanup(this::AllBinaryLayerManager)
         local layerProcessorInterface = nothing
         local size::Int32 = jArrayLength(this.basicLayerProcessorArray)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             layerProcessorInterface = this.basicLayerProcessorArray[index + 1]
@@ -167,7 +173,7 @@ function cleanup(this::AllBinaryLayerManager)
             end
             end
         end
-        AllBinary.cleanup(this)
+        jSuperInvoke(AllBinary.cleanup, LayerManager, this)
         nothing
 end
 

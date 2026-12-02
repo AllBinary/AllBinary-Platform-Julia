@@ -27,7 +27,7 @@ mutable struct PersistanceStrings <: JObject
     ERROR_LOADING_ID::Any
     ID::Any
     GAME_ACTION_INPUT::Any
-    PersistanceStrings() = new()
+    PersistanceStrings() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const PersistanceStrings_instanceValue = Ref{Any}(nothing)
@@ -35,7 +35,7 @@ const PersistanceStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{PersistanceStrings})
     if !PersistanceStrings_instanceSet[]
         PersistanceStrings_instanceSet[] = true
-        PersistanceStrings_instanceValue[] = newPersistanceStrings()
+        PersistanceStrings_instanceValue[] = AllBinary.newPersistanceStrings()
     end
     PersistanceStrings_instanceValue[]
 end
@@ -45,17 +45,6 @@ function staticSet_instance(::Type{PersistanceStrings}, value)
 end
 
 function initFieldsPersistanceStrings(this::PersistanceStrings)
-    this.SAVING = nothing
-    this.NUMBER_OF_RECORDS = nothing
-    this.LOADING_ID = nothing
-    this.LOAD_ALL = nothing
-    this.DELETING_WITH_ID = nothing
-    this.CLOSING_RECORDSTORE = nothing
-    this.NOT_SAVING = nothing
-    this.ERROR_LOADING = nothing
-    this.ERROR_LOADING_ID = nothing
-    this.ID = nothing
-    this.GAME_ACTION_INPUT = nothing
     this.SAVING = "Saving: "
     this.NUMBER_OF_RECORDS = "Number of records: "
     this.LOADING_ID = "Loading data with id: "

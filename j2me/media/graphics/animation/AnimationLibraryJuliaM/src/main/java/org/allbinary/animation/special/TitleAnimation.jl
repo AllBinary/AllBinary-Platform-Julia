@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.special
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.animation.IndexedAnimationBehavior
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.logic.ABSystemWrapper
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
 
 # extends SpecialAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TitleAnimation <: JObject
@@ -31,29 +40,15 @@ mutable struct TitleAnimation <: JObject
     lastFrameStartTime::Int64
     displayInfoSingleton::Any
     CLEAR_COLOR::Any
-    TitleAnimation() = new()
+    TitleAnimation() = new(nothing, 0.0f0, 0.0f0, 0.0f0, nothing, nothing, nothing, Int32(0), nothing, Int32(0), Int32(0), Int64(0), nothing, nothing)
 end
 
 
 function initFieldsTitleAnimation(this::TitleAnimation)
-    this.systemWrapper = nothing
-    this.deltaX = 0.0f0
-    this.deltaY = 0.0f0
-    this.deltaZ = 0.0f0
-    this.basicColorArray = nothing
-    this.dxArray = nothing
-    this.dyArray = nothing
-    this.widthP = Int32(0)
-    this.animationInterfaceArray = nothing
-    this.sizeP = Int32(0)
-    this.y = Int32(0)
-    this.lastFrameStartTime = Int64(0)
-    this.displayInfoSingleton = nothing
-    this.CLEAR_COLOR = nothing
     this.systemWrapper = AllBinary.getInstance(ABSystemWrapper)
-    this.deltaX = 0.0f0
-    this.deltaY = 0.0f0
-    this.deltaZ = 0.0f0
+    
+    
+    
     
     
     
@@ -69,12 +64,12 @@ end
 
 
 function createAnimation(::Type{TitleAnimation}, animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width)
-        return newTitleAnimation(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, newIndexedAnimationBehavior(Int32(1), Int32(250)))
+        return AllBinary.newTitleAnimation(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, AllBinary.newIndexedAnimationBehavior((1 % Int32), (250 % Int32)))
 end
 
 
-function initTitleAnimation(this::TitleAnimation, animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, animationBehavior)
-        initSpecialAnimation(this, animationBehavior)
+function initTitleAnimation(this::TitleAnimation, animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:SpecialAnimation, this, animationBehavior)
         initFieldsTitleAnimation(this)
         this.lastFrameStartTime = AllBinary.currentTimeMillis(this.systemWrapper)
         this.animationInterfaceArray = animationInterfaceArray
@@ -88,7 +83,8 @@ function initTitleAnimation(this::TitleAnimation, animationInterfaceArray, basic
         nothing
 end
 
-function newTitleAnimation(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, animationBehavior)
+function newTitleAnimation(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(TitleAnimation)
     this = TitleAnimation()
     initTitleAnimation(this, animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, animationBehavior)
     this
@@ -103,7 +99,7 @@ function nextFrame(this::TitleAnimation)
             AllBinary.previousFrame(this)
             this.lastFrameStartTime = currentTime
         end
-        if AllBinary.getFrame(this.animationInterfaceArray[Int32(0) + 1]) == Int32(0)
+        if AllBinary.getFrame(this.animationInterfaceArray[(0 % Int32) + 1]) == (0 % Int32)
             indexedAnimationBehavior.loopIndex += 1
         end
         nothing
@@ -112,7 +108,7 @@ end
 
 function isComplete(this::TitleAnimation)
         local indexedAnimationBehavior = (AllBinary.getAnimationBehavior(this))
-        if indexedAnimationBehavior.loopTotal == -Int32(1) || indexedAnimationBehavior.loopIndex < indexedAnimationBehavior.loopTotal || AllBinary.getFrame(this) != Int32(0)
+        if indexedAnimationBehavior.loopTotal == -(1 % Int32) || indexedAnimationBehavior.loopIndex < indexedAnimationBehavior.loopTotal || AllBinary.getFrame(this) != (0 % Int32)
             return false
         else
             return true
@@ -132,18 +128,18 @@ end
 
 
 function getSize(this::TitleAnimation)
-        return AllBinary.getSize(this.animationInterfaceArray[Int32(0) + 1])
+        return AllBinary.getSize(this.animationInterfaceArray[(0 % Int32) + 1])
 end
 
 
 function getFrame(this::TitleAnimation)
-        return AllBinary.getFrame(this.animationInterfaceArray[Int32(0) + 1])
+        return AllBinary.getFrame(this.animationInterfaceArray[(0 % Int32) + 1])
 end
 
 
 function setFrame(this::TitleAnimation, frame)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < this.sizeP
             try
             AllBinary.setFrame(this.animationInterfaceArray[index + 1], frame)
@@ -157,7 +153,7 @@ end
 
 
 function setLastFrame(this::TitleAnimation)
-        AllBinary.setFrame(this, AllBinary.getSize(this) - Int32(1))
+        AllBinary.setFrame(this, AllBinary.getSize(this) - (1 % Int32))
         nothing
 end
 
@@ -172,7 +168,7 @@ end
 
 function previousFrame(this::TitleAnimation)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < this.sizeP
             try
             AllBinary.previousFrame(this.animationInterfaceArray[index + 1])
@@ -185,22 +181,22 @@ function previousFrame(this::TitleAnimation)
 end
 
 
-function paintFrameXY(this::TitleAnimation, graphics, frame, x, y)
+function paintFrameXY(this::TitleAnimation, graphics::jOverloadType(:Graphics), frame, x, y)
         AllBinary.setFrame(this, frame)
         AllBinary.paintXY(this, graphics, x, y)
         nothing
 end
 
 
-function paintXY(this::TitleAnimation, graphics, ax, ay)
-        local x::Int32 = Int32(0)
+function paintXY(this::TitleAnimation, graphics::jOverloadType(:Graphics), ax, ay)
+        local x::Int32 = (0 % Int32)
         if this.widthP != staticGet_MIN_VALUE(Integer)
-            x = ((AllBinary.getLastWidth(this.displayInfoSingleton) - this.widthP) ÷ Int32(2))
+            x = (jDivide((AllBinary.getLastWidth(this.displayInfoSingleton) - this.widthP), (2 % Int32)))
         end
         local deltaX::Int32 = Int32(0)
         local deltaY::Int32 = Int32(0)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < this.sizeP
             try
             deltaX = this.dxArray[index + 1] + x

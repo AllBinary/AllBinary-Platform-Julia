@@ -14,10 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.image.AnimationFactoryInitializationVisitor
+# java-import org.allbinary.animation.image.BaseImageAnimationFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.media.ScaleProperties
+# java-import org.allbinary.media.image.ImageJ2MEScaleUtil
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct AnimationFactoryImageScaleUtil <: JObject
     imageScaleUtil::Any
-    AnimationFactoryImageScaleUtil() = new()
+    AnimationFactoryImageScaleUtil() = new(nothing)
 end
 
 const AnimationFactoryImageScaleUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +34,7 @@ const AnimationFactoryImageScaleUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{AnimationFactoryImageScaleUtil})
     if !AnimationFactoryImageScaleUtil_instanceSet[]
         AnimationFactoryImageScaleUtil_instanceSet[] = true
-        AnimationFactoryImageScaleUtil_instanceValue[] = newAnimationFactoryImageScaleUtil()
+        AnimationFactoryImageScaleUtil_instanceValue[] = AllBinary.newAnimationFactoryImageScaleUtil()
     end
     AnimationFactoryImageScaleUtil_instanceValue[]
 end
@@ -35,7 +44,6 @@ function staticSet_instance(::Type{AnimationFactoryImageScaleUtil}, value)
 end
 
 function initFieldsAnimationFactoryImageScaleUtil(this::AnimationFactoryImageScaleUtil)
-    this.imageScaleUtil = nothing
     this.imageScaleUtil = AllBinary.getInstance(ImageJ2MEScaleUtil)
     nothing
 end
@@ -56,11 +64,11 @@ function getInstance(::Type{AnimationFactoryImageScaleUtil})
 end
 
 
-function createImage(this::AnimationFactoryImageScaleUtil, image, width, height, scaleWidth, scaleHeight)
+function createImage(this::AnimationFactoryImageScaleUtil, image::jOverloadType(:Image), width, height, scaleWidth, scaleHeight)
         local scaledImage = nothing
-        if scaleWidth != Int32(0) && scaleHeight != Int32(0)
-            local scaleX::Float32 = (Float32(scaleWidth)) / (Float32(width))
-            local scaleY::Float32 = (Float32(scaleHeight)) / (Float32(height))
+        if scaleWidth != (0 % Int32) && scaleHeight != (0 % Int32)
+            local scaleX::Float32 = jDivide((Float32(scaleWidth)), (Float32(width)))
+            local scaleY::Float32 = jDivide((Float32(scaleHeight)), (Float32(height)))
             if (scaleX == 1.0f0 && scaleY == 1.0f0) || (scaleX == 0.0f0 || scaleY == 0.0f0)
                 scaledImage = image
             else
@@ -75,17 +83,17 @@ function createImage(this::AnimationFactoryImageScaleUtil, image, width, height,
 end
 
 
-function processAdjust(this::AnimationFactoryImageScaleUtil, baseImageAnimationFactory)
+function processAdjust(this::AnimationFactoryImageScaleUtil, baseImageAnimationFactory::jOverloadType(:BaseImageAnimationFactory))
         local scaleProperties = AllBinary.getScalePropertiesP(baseImageAnimationFactory)
-        if scaleProperties.scaleWidth != Int32(0) && scaleProperties.scaleHeight != Int32(0)
+        if scaleProperties.scaleWidth != (0 % Int32) && scaleProperties.scaleHeight != (0 % Int32)
             local animationFactoryInitializationVisitor = AllBinary.getAnimationFactoryInitializationVisitorP(baseImageAnimationFactory)
-            local scaleX::Float32 = (Float32(scaleProperties.scaleWidth)) / (Float32(animationFactoryInitializationVisitor.width))
-            local scaleY::Float32 = (Float32(scaleProperties.scaleHeight)) / (Float32(animationFactoryInitializationVisitor.height))
+            local scaleX::Float32 = jDivide((Float32(scaleProperties.scaleWidth)), (Float32(animationFactoryInitializationVisitor.width)))
+            local scaleY::Float32 = jDivide((Float32(scaleProperties.scaleHeight)), (Float32(animationFactoryInitializationVisitor.height)))
             if (scaleX == 1.0f0 && scaleY == 1.0f0) || (scaleX == 0.0f0 || scaleY == 0.0f0)
                 nothing
             else
-                animationFactoryInitializationVisitor.dx = (((animationFactoryInitializationVisitor.originalDx * scaleX)) % Int32)
-                animationFactoryInitializationVisitor.dy = (((animationFactoryInitializationVisitor.originalDy * scaleY)) % Int32)
+                animationFactoryInitializationVisitor.dx = jNarrow(Int32, (animationFactoryInitializationVisitor.originalDx * scaleX))
+                animationFactoryInitializationVisitor.dy = jNarrow(Int32, (animationFactoryInitializationVisitor.originalDy * scaleY))
             end
         else
             nothing

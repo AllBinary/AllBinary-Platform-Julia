@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.logic.system.os.GenericOperatingSystem
+# java-import org.allbinary.logic.system.os.OperatingSystemFactory
 
 mutable struct ColorFillPaintableFactory <: JObject
     ColorFillPaintableFactory() = new()
@@ -24,7 +27,7 @@ const ColorFillPaintableFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ColorFillPaintableFactory})
     if !ColorFillPaintableFactory_instanceSet[]
         ColorFillPaintableFactory_instanceSet[] = true
-        ColorFillPaintableFactory_instanceValue[] = newColorFillPaintableFactory()
+        ColorFillPaintableFactory_instanceValue[] = AllBinary.newColorFillPaintableFactory()
     end
     ColorFillPaintableFactory_instanceValue[]
 end
@@ -53,12 +56,12 @@ function getInstance(::Type{ColorFillPaintableFactory})
 end
 
 
-function getInstance(this::ColorFillPaintableFactory, basicColor, forThreedCanvas)
+function getInstance(this::ColorFillPaintableFactory, basicColor::jOverloadType(:BasicColor), forThreedCanvas)
         local operatingSystem = AllBinary.getOperatingSystemInstance(AllBinary.getInstance(OperatingSystemFactory))
         if AllBinary.isOverScan(operatingSystem)
-            return newOverScanColorFillPaintable(basicColor)
+            return AllBinary.newOverScanColorFillPaintable(basicColor)
         else
-            return newColorFillPaintable(basicColor)
+            return AllBinary.newColorFillPaintable(basicColor)
         end
 end
 

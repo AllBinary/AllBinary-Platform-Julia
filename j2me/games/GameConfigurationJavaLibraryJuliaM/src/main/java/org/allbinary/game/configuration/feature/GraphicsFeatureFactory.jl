@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.feature
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct GraphicsFeatureFactory <: JObject
     NONE::Any
@@ -25,7 +26,7 @@ mutable struct GraphicsFeatureFactory <: JObject
     SPRITE_FULL_GRAPHICS::Any
     VECTOR_GRAPHICS::Any
     VECTOR_TO_IMAGE_GRAPHICS::Any
-    GraphicsFeatureFactory() = new()
+    GraphicsFeatureFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const GraphicsFeatureFactory_instanceValue = Ref{Any}(nothing)
@@ -33,7 +34,7 @@ const GraphicsFeatureFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GraphicsFeatureFactory})
     if !GraphicsFeatureFactory_instanceSet[]
         GraphicsFeatureFactory_instanceSet[] = true
-        GraphicsFeatureFactory_instanceValue[] = newGraphicsFeatureFactory()
+        GraphicsFeatureFactory_instanceValue[] = AllBinary.newGraphicsFeatureFactory()
     end
     GraphicsFeatureFactory_instanceValue[]
 end
@@ -43,24 +44,15 @@ function staticSet_instance(::Type{GraphicsFeatureFactory}, value)
 end
 
 function initFieldsGraphicsFeatureFactory(this::GraphicsFeatureFactory)
-    this.NONE = nothing
-    this.TRANSPARENT_IMAGE_CREATION = nothing
-    this.IMAGE_GRAPHICS = nothing
-    this.IMAGE_ROTATION_ON_THE_FLY = nothing
-    this.IMAGE_TO_ARRAY_GRAPHICS = nothing
-    this.SPRITE_QUARTER_ROTATION_GRAPHICS = nothing
-    this.SPRITE_FULL_GRAPHICS = nothing
-    this.VECTOR_GRAPHICS = nothing
-    this.VECTOR_TO_IMAGE_GRAPHICS = nothing
-    this.NONE = newGraphicsFeature(AllBinary.getInstance(StringUtil).NULL_STRING)
-    this.TRANSPARENT_IMAGE_CREATION = newGraphicsFeature("Transparent Image Creation")
-    this.IMAGE_GRAPHICS = newGraphicsFeature("Image Graphics")
-    this.IMAGE_ROTATION_ON_THE_FLY = newGraphicsFeature("Image Rotated On The Fly")
-    this.IMAGE_TO_ARRAY_GRAPHICS = newGraphicsFeature("Image To Array Graphics")
-    this.SPRITE_QUARTER_ROTATION_GRAPHICS = newGraphicsFeature("Sprite Quarter Rotation Graphics")
-    this.SPRITE_FULL_GRAPHICS = newGraphicsFeature("Sprite Full Rotation Graphics")
-    this.VECTOR_GRAPHICS = newGraphicsFeature("BasicArrayList Graphics")
-    this.VECTOR_TO_IMAGE_GRAPHICS = newGraphicsFeature("BasicArrayList To Image Graphics")
+    this.NONE = AllBinary.newGraphicsFeature(AllBinary.getInstance(StringUtil).NULL_STRING)
+    this.TRANSPARENT_IMAGE_CREATION = AllBinary.newGraphicsFeature("Transparent Image Creation")
+    this.IMAGE_GRAPHICS = AllBinary.newGraphicsFeature("Image Graphics")
+    this.IMAGE_ROTATION_ON_THE_FLY = AllBinary.newGraphicsFeature("Image Rotated On The Fly")
+    this.IMAGE_TO_ARRAY_GRAPHICS = AllBinary.newGraphicsFeature("Image To Array Graphics")
+    this.SPRITE_QUARTER_ROTATION_GRAPHICS = AllBinary.newGraphicsFeature("Sprite Quarter Rotation Graphics")
+    this.SPRITE_FULL_GRAPHICS = AllBinary.newGraphicsFeature("Sprite Full Rotation Graphics")
+    this.VECTOR_GRAPHICS = AllBinary.newGraphicsFeature("BasicArrayList Graphics")
+    this.VECTOR_TO_IMAGE_GRAPHICS = AllBinary.newGraphicsFeature("BasicArrayList To Image Graphics")
     nothing
 end
 
@@ -77,6 +69,7 @@ function initGraphicsFeatureFactory(this::GraphicsFeatureFactory)
 end
 
 function newGraphicsFeatureFactory()
+    initializeJavaClass(GraphicsFeatureFactory)
     this = GraphicsFeatureFactory()
     initGraphicsFeatureFactory(this)
     this

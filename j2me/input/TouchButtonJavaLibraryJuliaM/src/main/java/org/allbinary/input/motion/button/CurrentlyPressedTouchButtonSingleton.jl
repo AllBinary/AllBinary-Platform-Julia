@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct CurrentlyPressedTouchButtonSingleton <: JObject
     list::Any
-    CurrentlyPressedTouchButtonSingleton() = new()
+    CurrentlyPressedTouchButtonSingleton() = new(nothing)
 end
 
 const CurrentlyPressedTouchButtonSingleton_instanceValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const CurrentlyPressedTouchButtonSingleton_instanceSet = Ref(false)
 function staticGet_instance(::Type{CurrentlyPressedTouchButtonSingleton})
     if !CurrentlyPressedTouchButtonSingleton_instanceSet[]
         CurrentlyPressedTouchButtonSingleton_instanceSet[] = true
-        CurrentlyPressedTouchButtonSingleton_instanceValue[] = newCurrentlyPressedTouchButtonSingleton()
+        CurrentlyPressedTouchButtonSingleton_instanceValue[] = AllBinary.newCurrentlyPressedTouchButtonSingleton()
     end
     CurrentlyPressedTouchButtonSingleton_instanceValue[]
 end
@@ -35,8 +37,7 @@ function staticSet_instance(::Type{CurrentlyPressedTouchButtonSingleton}, value)
 end
 
 function initFieldsCurrentlyPressedTouchButtonSingleton(this::CurrentlyPressedTouchButtonSingleton)
-    this.list = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -53,6 +54,7 @@ function initCurrentlyPressedTouchButtonSingleton(this::CurrentlyPressedTouchBut
 end
 
 function newCurrentlyPressedTouchButtonSingleton()
+    initializeJavaClass(CurrentlyPressedTouchButtonSingleton)
     this = CurrentlyPressedTouchButtonSingleton()
     initCurrentlyPressedTouchButtonSingleton(this)
     this
@@ -69,7 +71,7 @@ function removeAt(this::CurrentlyPressedTouchButtonSingleton, index)
 end
 
 
-function remove(this::CurrentlyPressedTouchButtonSingleton, touchButtonInput)
+function remove(this::CurrentlyPressedTouchButtonSingleton, touchButtonInput::jOverloadType(:TouchButtonInput))
         return AllBinary.remove(this.list, touchButtonInput)
 end
 
@@ -79,12 +81,12 @@ function get(this::CurrentlyPressedTouchButtonSingleton, index)
 end
 
 
-function contains(this::CurrentlyPressedTouchButtonSingleton, touchButtonInput)
+function contains(this::CurrentlyPressedTouchButtonSingleton, touchButtonInput::jOverloadType(:TouchButtonInput))
         return AllBinary.contains(this.list, touchButtonInput)
 end
 
 
-function add(this::CurrentlyPressedTouchButtonSingleton, touchButtonInput)
+function add(this::CurrentlyPressedTouchButtonSingleton, touchButtonInput::jOverloadType(:TouchButtonInput))
         AllBinary.add(this.list, touchButtonInput)
         nothing
 end

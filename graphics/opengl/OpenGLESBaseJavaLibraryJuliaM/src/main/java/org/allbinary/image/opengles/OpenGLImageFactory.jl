@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.platform.graphics.PlatformBitmapBaseFactory
+# java-import org.allbinary.platform.opengles.PlatformTextureBaseFactory
 
 mutable struct OpenGLImageFactory <: JObject
     OpenGLImageFactory() = new()
@@ -24,7 +27,7 @@ const OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORYSet = Ref(false)
 function staticGet_NULL_OPENGL_IMAGE_FACTORY(::Type{OpenGLImageFactory})
     if !OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORYSet[]
         OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORYSet[] = true
-        OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORYValue[] = newOpenGLImageFactory()
+        OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORYValue[] = AllBinary.newOpenGLImageFactory()
     end
     OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORYValue[]
 end
@@ -48,7 +51,7 @@ function newOpenGLImageFactory()
 end
 
 
-function getInstance(this::OpenGLImageFactory, image, bitmapFactory, textureFactory)
+function getInstance(this::OpenGLImageFactory, image::jOverloadType(:Image), bitmapFactory::jOverloadType(:PlatformBitmapBaseFactory), textureFactory::jOverloadType(:PlatformTextureBaseFactory))
         throw(jNewException("RuntimeException", ""))
 end
 

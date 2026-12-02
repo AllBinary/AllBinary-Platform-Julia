@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+# java-import javax.microedition.khronos.opengles.GL10
 
 # extends OpenGLESImageTranslate: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OpenGLESDeviceImageTranslate <: JObject
@@ -21,7 +22,7 @@ mutable struct OpenGLESDeviceImageTranslate <: JObject
     translateY::Float32
     translateX2::Float32
     translateY2::Float32
-    OpenGLESDeviceImageTranslate() = new()
+    OpenGLESDeviceImageTranslate() = new(0.0f0, 0.0f0, 0.0f0, 0.0f0)
 end
 
 
@@ -30,15 +31,11 @@ function initFieldsOpenGLESDeviceImageTranslate(this::OpenGLESDeviceImageTransla
     this.translateY = 0.0f0
     this.translateX2 = 0.0f0
     this.translateY2 = 0.0f0
-    this.translateX = 0.0f0
-    this.translateY = 0.0f0
-    this.translateX2 = 0.0f0
-    this.translateY2 = 0.0f0
     nothing
 end
 
 function initOpenGLESDeviceImageTranslate(this::OpenGLESDeviceImageTranslate)
-    initOpenGLESImageTranslate(this)
+    jInitBase(:OpenGLESImageTranslate, this)
     initFieldsOpenGLESDeviceImageTranslate(this)
 end
 
@@ -49,13 +46,13 @@ function newOpenGLESDeviceImageTranslate()
 end
 
 
-function translate(this::OpenGLESDeviceImageTranslate, gl, openGLESImage, x, y)
-        AllBinary.translate(openGLESImage.imageProcessor, gl, this.translateX + (openGLESImage.openGLESImageProperties.scaleX * x), this.translateY + (openGLESImage.openGLESImageProperties.scaleY * y))
+function translate(this::OpenGLESDeviceImageTranslate, gl::jOverloadType(:GL10), openGLESImage::jOverloadType(:OpenGLESImage), x, y)
+        AllBinary.translate(openGLESImage.imageProcessor, gl, jAdd(this.translateX, (openGLESImage.openGLESImageProperties.scaleX * x)), jAdd(this.translateY, (openGLESImage.openGLESImageProperties.scaleY * y)))
         nothing
 end
 
 
-function translate2(this::OpenGLESDeviceImageTranslate, gl, openGLESImage)
+function translate2(this::OpenGLESDeviceImageTranslate, gl::jOverloadType(:GL10), openGLESImage::jOverloadType(:OpenGLESImage))
         AllBinary.translate(openGLESImage.imageProcessor, gl, this.translateX2, this.translateY2)
         nothing
 end

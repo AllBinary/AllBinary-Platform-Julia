@@ -1,9 +1,10 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
+# java-import jsinterop.annotations.JsType
 
 mutable struct MathUtil <: JObject
     ACCURACY::Int32
-    MathUtil() = new()
+    MathUtil() = new(Int32(0))
 end
 
 const MathUtil_instanceValue = Ref{Any}(nothing)
@@ -11,7 +12,7 @@ const MathUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{MathUtil})
     if !MathUtil_instanceSet[]
         MathUtil_instanceSet[] = true
-        MathUtil_instanceValue[] = newMathUtil()
+        MathUtil_instanceValue[] = AllBinary.newMathUtil()
     end
     MathUtil_instanceValue[]
 end
@@ -21,8 +22,7 @@ function staticSet_instance(::Type{MathUtil}, value)
 end
 
 function initFieldsMathUtil(this::MathUtil)
-    this.ACCURACY = Int32(0)
-    this.ACCURACY = Int32(100)
+    this.ACCURACY = (100 % Int32)
     nothing
 end
 
@@ -43,9 +43,9 @@ end
 
 
 function getTotalDigits(this::MathUtil, digits)
-        local total::Int32 = Int32(0)
-        while digits > Int32(0)
-            digits = digits ÷ Int32(10)
+        local total::Int32 = (0 % Int32)
+        while digits > (0 % Int32)
+            digits = jDivide(digits, (10 % Int32))
             total += Int32(1)
         end
         return total
@@ -53,14 +53,14 @@ end
 
 
 function sqrt(this::MathUtil, value)
-        if value <= Int32(1)
+        if value <= (1 % Int32)
             return value
         end
-        local accumulated::Int32 = value >> Int32(1)
-        local result::Int32 = (accumulated + (value ÷ accumulated)) >> Int32(1)
+        local accumulated::Int32 = value >> (1 % Int32)
+        local result::Int32 = (accumulated + (jDivide(value, accumulated))) >> (1 % Int32)
         while true
             accumulated = result
-            result = (accumulated + (value ÷ accumulated)) >> Int32(1)
+            result = (accumulated + (jDivide(value, accumulated))) >> (1 % Int32)
             accumulated > result || break
         end
         return accumulated
@@ -68,18 +68,18 @@ end
 
 
 function sqrtd(this::MathUtil, x)
-        if x == Int32(0)
+        if x == (0 % Int32)
             return Float64(0.0f0)
         end
-        if x < Int32(0)
+        if x < (0 % Int32)
             return Float64(-1.0f0)
         end
         local result::Float64 = Float64(x)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < this.ACCURACY
             try
-            result = (result + (Float64(x) ÷ result)) ÷ 2.0
+            result = jDivide((jAdd(result, (jDivide(Float64(x), result)))), 2.0)
             finally
                 index += Int32(1)
             end
@@ -90,7 +90,7 @@ end
 
 
 function abs(this::MathUtil, value)
-        return ((value < Int32(0)) ? -value : value)
+        return ((value < (0 % Int32)) ? -value : value)
 end
 
 

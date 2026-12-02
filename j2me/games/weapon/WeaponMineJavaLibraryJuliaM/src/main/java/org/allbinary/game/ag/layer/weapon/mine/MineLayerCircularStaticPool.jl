@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.weapon.mine
+# java-import org.allbinary.game.layer.weapon.WeaponLayerCircularPool
+# java-import org.allbinary.view.ViewPositionFactoryInterface
 
 mutable struct MineLayerCircularStaticPool <: JObject
     MineLayerCircularStaticPool() = new()
@@ -24,7 +26,7 @@ const MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLSet = Ref(fal
 function staticGet_WEAPON_LAYER_CIRCULAR_STATIC_POOL(::Type{MineLayerCircularStaticPool})
     if !MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLSet[]
         MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLSet[] = true
-        MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLValue[] = newWeaponLayerCircularPool()
+        MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLValue[] = AllBinary.newWeaponLayerCircularPool()
     end
     MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLValue[]
 end
@@ -48,9 +50,9 @@ function newMineLayerCircularStaticPool()
 end
 
 
-function init(::Type{MineLayerCircularStaticPool}, viewPositionFactoryInterface)
+function init(::Type{MineLayerCircularStaticPool}, viewPositionFactoryInterface::jOverloadType(:ViewPositionFactoryInterface))
         AllBinary.init(MineCountedPickedUpLayerInterfaceFactory)
-        AllBinary.initAllBinaryLayerCircularPool(staticGet_WEAPON_LAYER_CIRCULAR_STATIC_POOL(MineLayerCircularStaticPool), newMineLayerFactory(viewPositionFactoryInterface), Int32(20))
+        AllBinary.initAllBinaryLayerCircularPool(staticGet_WEAPON_LAYER_CIRCULAR_STATIC_POOL(MineLayerCircularStaticPool), AllBinary.newMineLayerFactory(viewPositionFactoryInterface), (20 % Int32))
         nothing
 end
 

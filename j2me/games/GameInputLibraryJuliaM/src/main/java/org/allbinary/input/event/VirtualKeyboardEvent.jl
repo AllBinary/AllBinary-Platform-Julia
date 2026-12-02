@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct VirtualKeyboardEvent <: JObject
@@ -27,11 +28,12 @@ end
 
 
 function initVirtualKeyboardEvent(this::VirtualKeyboardEvent, anyType)
-        initAllBinaryEventObject(this, anyType)
+        jInitBase(:AllBinaryEventObject, this, anyType)
         nothing
 end
 
 function newVirtualKeyboardEvent(anyType)
+    initializeJavaClass(VirtualKeyboardEvent)
     this = VirtualKeyboardEvent()
     initVirtualKeyboardEvent(this, anyType)
     this

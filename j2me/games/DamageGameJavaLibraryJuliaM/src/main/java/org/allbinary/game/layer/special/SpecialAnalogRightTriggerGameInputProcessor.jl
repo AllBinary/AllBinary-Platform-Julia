@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.special
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.layer.AllBinaryLayerManager
 
 # extends SpecialGameInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SpecialAnalogRightTriggerGameInputProcessor <: JObject
@@ -26,19 +28,20 @@ function initFieldsSpecialAnalogRightTriggerGameInputProcessor(this::SpecialAnal
 end
 
 
-function initSpecialAnalogRightTriggerGameInputProcessor(this::SpecialAnalogRightTriggerGameInputProcessor, collidableDestroyableDamageableLayer)
-        initSpecialGameInputProcessor(this, collidableDestroyableDamageableLayer)
+function initSpecialAnalogRightTriggerGameInputProcessor(this::SpecialAnalogRightTriggerGameInputProcessor, collidableDestroyableDamageableLayer::jOverloadType(:CollidableDestroyableDamageableLayer))
+        jInitBase(:SpecialGameInputProcessor, this, collidableDestroyableDamageableLayer)
         nothing
 end
 
-function newSpecialAnalogRightTriggerGameInputProcessor(collidableDestroyableDamageableLayer)
+function newSpecialAnalogRightTriggerGameInputProcessor(collidableDestroyableDamageableLayer::jOverloadType(:CollidableDestroyableDamageableLayer))
+    initializeJavaClass(SpecialAnalogRightTriggerGameInputProcessor)
     this = SpecialAnalogRightTriggerGameInputProcessor()
     initSpecialAnalogRightTriggerGameInputProcessor(this, collidableDestroyableDamageableLayer)
     this
 end
 
 
-function processAnalog(this::SpecialAnalogRightTriggerGameInputProcessor, allbinaryLayerManager, gameKeyEvent, yAnalogValue)
+function processAnalog(this::SpecialAnalogRightTriggerGameInputProcessor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent), yAnalogValue)
         AllBinary.rightTrigger(this.collidableDestroyableDamageableLayer, allbinaryLayerManager, gameKeyEvent, yAnalogValue)
         nothing
 end

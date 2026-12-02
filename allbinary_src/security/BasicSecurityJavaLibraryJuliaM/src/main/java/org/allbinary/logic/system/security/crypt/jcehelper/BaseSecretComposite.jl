@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt.jcehelper
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct BaseSecretComposite <: JObject
     BaseSecretComposite() = new()
@@ -24,7 +25,7 @@ const BaseSecretComposite_NULL_SECRET_COMPOSITESet = Ref(false)
 function staticGet_NULL_SECRET_COMPOSITE(::Type{BaseSecretComposite})
     if !BaseSecretComposite_NULL_SECRET_COMPOSITESet[]
         BaseSecretComposite_NULL_SECRET_COMPOSITESet[] = true
-        BaseSecretComposite_NULL_SECRET_COMPOSITEValue[] = newBaseSecretComposite()
+        BaseSecretComposite_NULL_SECRET_COMPOSITEValue[] = AllBinary.newBaseSecretComposite()
     end
     BaseSecretComposite_NULL_SECRET_COMPOSITEValue[]
 end

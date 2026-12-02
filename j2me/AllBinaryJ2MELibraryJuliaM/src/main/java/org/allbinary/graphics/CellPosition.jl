@@ -14,20 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
+# java-import org.allbinary.graph.V
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonSeps
 
 # extends V: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CellPosition <: JObject
     id::Int32
     column::Int32
     row::Int32
-    CellPosition() = new()
+    CellPosition() = new(Int32(0), Int32(0), Int32(0))
 end
 
 
 function initFieldsCellPosition(this::CellPosition)
-    this.id = Int32(0)
-    this.column = Int32(0)
-    this.row = Int32(0)
     
     
     
@@ -36,7 +36,7 @@ end
 
 
 function initCellPosition(this::CellPosition, column, row, columns, rows)
-        initV(this)
+        jInitBase(:V, this)
         initFieldsCellPosition(this)
         this.column = column
         this.row = row
@@ -45,6 +45,7 @@ function initCellPosition(this::CellPosition, column, row, columns, rows)
 end
 
 function newCellPosition(column, row, columns, rows)
+    initializeJavaClass(CellPosition)
     this = CellPosition()
     initCellPosition(this, column, row, columns, rows)
     this
@@ -66,13 +67,13 @@ function toString(this::CellPosition)
 end
 
 
-function toStringCellPosition(::Type{CellPosition}, basicGeographicMapCellPosition)
+function toStringCellPosition(::Type{CellPosition}, basicGeographicMapCellPosition::jOverloadType(:CellPosition))
         return AllBinary.toStringColRow(CellPosition, AllBinary.getColumn(basicGeographicMapCellPosition), AllBinary.getRow(basicGeographicMapCellPosition))
 end
 
 
 function toStringColRow(::Type{CellPosition}, i_column, i_row)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         local commonSeps = AllBinary.getInstance(CommonSeps)
         AllBinary.append(stringBuffer, commonSeps.PARENTHESIS_OPEN)
         AllBinary.appendint(stringBuffer, i_column)

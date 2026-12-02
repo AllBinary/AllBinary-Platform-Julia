@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.event
+# java-interfaces NullEventListener EventListenerInterface
 
 mutable struct NullEventListener <: JObject
     NullEventListener() = new()
@@ -24,7 +25,7 @@ const NullEventListener_NULL_EVENT_LISTENERSet = Ref(false)
 function staticGet_NULL_EVENT_LISTENER(::Type{NullEventListener})
     if !NullEventListener_NULL_EVENT_LISTENERSet[]
         NullEventListener_NULL_EVENT_LISTENERSet[] = true
-        NullEventListener_NULL_EVENT_LISTENERValue[] = newNullEventListener()
+        NullEventListener_NULL_EVENT_LISTENERValue[] = AllBinary.newNullEventListener()
     end
     NullEventListener_NULL_EVENT_LISTENERValue[]
 end
@@ -48,7 +49,7 @@ function newNullEventListener()
 end
 
 
-function onEvent(this::NullEventListener, eventObject)
+function onEvent(this::NullEventListener, eventObject::jOverloadType(:AllBinaryEventObject))
         nothing
         nothing
 end

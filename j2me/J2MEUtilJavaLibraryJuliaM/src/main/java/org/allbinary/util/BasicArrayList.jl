@@ -1,12 +1,19 @@
 # Generated Code Do Not Modify
 # package org.allbinary.util
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonSeps
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
+# java-import jsinterop.annotations.JsProperty
 
 #This is a very fast and simple resizable list.
 mutable struct BasicArrayList <: JObject
     arrayUtil::Any
     objectArray::Any
     currentIndex::Int32
-    BasicArrayList() = new()
+    BasicArrayList() = new(nothing, nothing, Int32(0))
 end
 
 const BasicArrayList_SIZEValue = Ref{Any}(nothing)
@@ -24,12 +31,9 @@ function staticSet_SIZE(::Type{BasicArrayList}, value)
 end
 
 function initFieldsBasicArrayList(this::BasicArrayList)
-    this.arrayUtil = nothing
-    this.objectArray = nothing
-    this.currentIndex = Int32(0)
     this.arrayUtil = AllBinary.getInstance(ArrayUtil)
     
-    this.currentIndex = Int32(0)
+    this.currentIndex = (0 % Int32)
     nothing
 end
 
@@ -41,6 +45,7 @@ function initBasicArrayList(this::BasicArrayList, objectArray)
 end
 
 function newBasicArrayList(objectArray)
+    initializeJavaClass(BasicArrayList)
     this = BasicArrayList()
     initBasicArrayList(this, objectArray)
     this
@@ -48,16 +53,16 @@ end
 
 
 function addAt(this::BasicArrayList, index, element)
-        if index > this.currentIndex || index < Int32(0)
-            local stringBuffer = newStringMaker()
+        if index > this.currentIndex || index < (0 % Int32)
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, AllBinary.getInstance(CommonLabels).INDEX_LABEL)
             AllBinary.appendint(stringBuffer, index)
             AllBinary.append(stringBuffer, staticGet_SIZE(BasicArrayList))
             AllBinary.appendint(stringBuffer, this.currentIndex)
             throw(jNewException("IndexOutOfBoundsException", AllBinary.toString(stringBuffer)))
         end
-        AllBinary.ensureCapacity(this, this.currentIndex + Int32(1))
-        jArraycopy(this.objectArray, index, this.objectArray, index + Int32(1), this.currentIndex - index)
+        AllBinary.ensureCapacity(this, this.currentIndex + (1 % Int32))
+        jArraycopy(this.objectArray, index, this.objectArray, index + (1 % Int32), this.currentIndex - index)
         this.objectArray[index + 1] = element
         this.currentIndex += Int32(1)
         nothing
@@ -65,7 +70,7 @@ end
 
 
 function add(this::BasicArrayList, anyType)
-        AllBinary.ensureCapacity(this, this.currentIndex + Int32(1))
+        AllBinary.ensureCapacity(this, this.currentIndex + (1 % Int32))
         this.objectArray[(let old = this.currentIndex; this.currentIndex += Int32(1); old end) + 1] = anyType
         return true
 end
@@ -73,7 +78,7 @@ end
 
 function removeAt(this::BasicArrayList, index)
         if index >= this.currentIndex
-            local stringBuffer = newStringMaker()
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, AllBinary.getInstance(CommonLabels).INDEX_LABEL)
             AllBinary.appendint(stringBuffer, index)
             AllBinary.append(stringBuffer, staticGet_SIZE(BasicArrayList))
@@ -81,9 +86,9 @@ function removeAt(this::BasicArrayList, index)
             throw(jNewException("IndexOutOfBoundsException", AllBinary.toString(stringBuffer)))
         end
         local oldValue = this.objectArray[index + 1]
-        local numMoved::Int32 = this.currentIndex - index - Int32(1)
-        if numMoved > Int32(0)
-            jArraycopy(this.objectArray, index + Int32(1), this.objectArray, index, numMoved)
+        local numMoved::Int32 = this.currentIndex - index - (1 % Int32)
+        if numMoved > (0 % Int32)
+            jArraycopy(this.objectArray, index + (1 % Int32), this.objectArray, index, numMoved)
         end
         this.objectArray[(this.currentIndex -= Int32(1)) + 1] = nothing
         return oldValue
@@ -93,13 +98,13 @@ end
 function remove(this::BasicArrayList, anyType)
         if anyType === nothing
             let
-                index = Int32(0)
+                index = (0 % Int32)
                 while index < this.currentIndex
                 try
                 if this.objectArray[index + 1] === nothing
-                    numMoved = this.currentIndex - index - Int32(1)
-                    if numMoved > Int32(0)
-                        jArraycopy(this.objectArray, index + Int32(1), this.objectArray, index, numMoved)
+                    numMoved = this.currentIndex - index - (1 % Int32)
+                    if numMoved > (0 % Int32)
+                        jArraycopy(this.objectArray, index + (1 % Int32), this.objectArray, index, numMoved)
                     end
                     this.objectArray[(this.currentIndex -= Int32(1)) + 1] = nothing
                     return true
@@ -111,13 +116,13 @@ function remove(this::BasicArrayList, anyType)
             end
         else
             let
-                local index::Int32 = Int32(0)
+                local index::Int32 = (0 % Int32)
                 while index < this.currentIndex
                 try
                 if anyType === this.objectArray[index + 1] || AllBinary.equals(anyType, this.objectArray[index + 1])
-                    local numMoved::Int32 = this.currentIndex - index - Int32(1)
-                    if numMoved > Int32(0)
-                        jArraycopy(this.objectArray, index + Int32(1), this.objectArray, index, numMoved)
+                    local numMoved::Int32 = this.currentIndex - index - (1 % Int32)
+                    if numMoved > (0 % Int32)
+                        jArraycopy(this.objectArray, index + (1 % Int32), this.objectArray, index, numMoved)
                     end
                     this.objectArray[(this.currentIndex -= Int32(1)) + 1] = nothing
                     return true
@@ -132,11 +137,11 @@ function remove(this::BasicArrayList, anyType)
 end
 
 
-function removeAll2(this::BasicArrayList, list)
+function removeAll2(this::BasicArrayList, list::jOverloadType(:BasicArrayList))
         local result::Bool = true
         local size::Int32 = AllBinary.size(list)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             if AllBinary.remove(this, AllBinary.get(list, index))
@@ -153,11 +158,11 @@ function removeAll2(this::BasicArrayList, list)
 end
 
 
-function addAll2(this::BasicArrayList, list)
-        AllBinary.ensureCapacity(this, this.currentIndex + list.currentIndex)
+function addAll2(this::BasicArrayList, list::jOverloadType(:BasicArrayList))
+        AllBinary.ensureCapacity(this, jAdd(this.currentIndex, list.currentIndex))
         local listSize::Int32 = list.currentIndex
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < listSize
             try
             this.objectArray[(let old = this.currentIndex; this.currentIndex += Int32(1); old end) + 1] = list.objectArray[index + 1]
@@ -170,7 +175,7 @@ function addAll2(this::BasicArrayList, list)
 end
 
 
-function addAllList(this::BasicArrayList, list)
+function addAllList(this::BasicArrayList, list::jOverloadType(:BasicArrayList))
         local newObjectArray = AllBinary.toArray(list)
         return AllBinary.addAll(this, newObjectArray)
 end
@@ -179,16 +184,16 @@ end
 function addAll(this::BasicArrayList, newObjectArray)
         local numSize::Int32 = jArrayLength(newObjectArray)
         AllBinary.ensureCapacity(this, this.currentIndex + numSize)
-        jArraycopy(newObjectArray, Int32(0), this.objectArray, this.currentIndex, numSize)
+        jArraycopy(newObjectArray, (0 % Int32), this.objectArray, this.currentIndex, numSize)
         this.currentIndex += numSize
-        return numSize != Int32(0)
+        return numSize != (0 % Int32)
 end
 
 
 function ensureCapacity(this::BasicArrayList, minSize)
         local oldCapacity::Int32 = jArrayLength(this.objectArray)
         if minSize > oldCapacity
-            local newCapacity::Int32 = ((oldCapacity * Int32(3)) >> Int32(1)) + Int32(1)
+            local newCapacity::Int32 = ((oldCapacity * (3 % Int32)) >> (1 % Int32)) + (1 % Int32)
             if newCapacity < minSize
                 newCapacity = minSize
             end
@@ -210,7 +215,7 @@ end
 function indexOf(this::BasicArrayList, anyType)
         if anyType === nothing
             let
-                i = Int32(0)
+                i = (0 % Int32)
                 while i < this.currentIndex
                 try
                 if this.objectArray[i + 1] === nothing
@@ -223,7 +228,7 @@ function indexOf(this::BasicArrayList, anyType)
             end
         else
             let
-                local i::Int32 = Int32(0)
+                local i::Int32 = (0 % Int32)
                 while i < this.currentIndex
                 try
                 if AllBinary.equals(anyType, this.objectArray[i + 1])
@@ -235,15 +240,15 @@ function indexOf(this::BasicArrayList, anyType)
                 end
             end
         end
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 
 function lastIndexOf(this::BasicArrayList, anyType)
         if anyType === nothing
             let
-                i = this.currentIndex - Int32(1)
-                while i >= Int32(0)
+                i = this.currentIndex - (1 % Int32)
+                while i >= (0 % Int32)
                 try
                 if this.objectArray[i + 1] === nothing
                     return i
@@ -255,8 +260,8 @@ function lastIndexOf(this::BasicArrayList, anyType)
             end
         else
             let
-                local i::Int32 = this.currentIndex - Int32(1)
-                while i >= Int32(0)
+                local i::Int32 = this.currentIndex - (1 % Int32)
+                while i >= (0 % Int32)
                 try
                 if AllBinary.equals(anyType, this.objectArray[i + 1])
                     return i
@@ -267,13 +272,13 @@ function lastIndexOf(this::BasicArrayList, anyType)
                 end
             end
         end
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 
 function get(this::BasicArrayList, index)
         if index >= this.currentIndex
-            local stringBuffer = newStringMaker()
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, AllBinary.getInstance(CommonLabels).INDEX_LABEL)
             AllBinary.appendint(stringBuffer, index)
             AllBinary.append(stringBuffer, staticGet_SIZE(BasicArrayList))
@@ -286,7 +291,7 @@ end
 
 function set(this::BasicArrayList, index, element)
         if index >= this.currentIndex
-            local stringBuffer = newStringMaker()
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, AllBinary.getInstance(CommonLabels).INDEX_LABEL)
             AllBinary.appendint(stringBuffer, index)
             AllBinary.append(stringBuffer, staticGet_SIZE(BasicArrayList))
@@ -301,7 +306,7 @@ end
 
 function clear(this::BasicArrayList)
         let
-            local i::Int32 = Int32(0)
+            local i::Int32 = (0 % Int32)
             while i < this.currentIndex
             try
             this.objectArray[i + 1] = nothing
@@ -310,7 +315,7 @@ function clear(this::BasicArrayList)
             end
             end
         end
-        this.currentIndex = Int32(0)
+        this.currentIndex = (0 % Int32)
         nothing
 end
 
@@ -321,12 +326,12 @@ end
 
 
 function isEmpty(this::BasicArrayList)
-        return this.currentIndex == Int32(0)
+        return this.currentIndex == (0 % Int32)
 end
 
 
 function contains(this::BasicArrayList, anyType)
-        return AllBinary.indexOf(this, anyType) >= Int32(0)
+        return AllBinary.indexOf(this, anyType) >= (0 % Int32)
 end
 
 
@@ -337,9 +342,9 @@ end
 
 function toArrayType(this::BasicArrayList, objectArray)
         if jArrayLength(objectArray) < this.currentIndex
-            return AllBinary.copyOfType(this.arrayUtil, this.objectArray, this.currentIndex, jClassName(objectArray))
+            return AllBinary.copyOfType(this.arrayUtil, this.objectArray, this.currentIndex, getClass(objectArray))
         end
-        jArraycopy(this.objectArray, Int32(0), objectArray, Int32(0), this.currentIndex)
+        jArraycopy(this.objectArray, (0 % Int32), objectArray, (0 % Int32), this.currentIndex)
         if jArrayLength(objectArray) > this.currentIndex
             objectArray[this.currentIndex + 1] = nothing
         end
@@ -349,10 +354,10 @@ end
 
 function clone(this::BasicArrayList)
         local size::Int32 = AllBinary.size(this)
-        local list = newBasicArrayListS(size)
+        local list = AllBinary.newBasicArrayListS(size)
         local anyType = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             anyType = this.objectArray[index + 1]
@@ -368,9 +373,9 @@ end
 
 function toString(this::BasicArrayList)
         local COMMA_SEP = AllBinary.getInstance(CommonSeps).COMMA_SEP
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < this.currentIndex
             try
             AllBinary.append(stringBuffer, AllBinary.toString(this.objectArray[index + 1]))

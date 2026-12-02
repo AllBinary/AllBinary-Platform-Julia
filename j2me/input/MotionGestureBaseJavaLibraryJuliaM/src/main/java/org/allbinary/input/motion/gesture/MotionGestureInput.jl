@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture
+# java-import org.allbinary.game.input.Input
+# java-import org.allbinary.game.input.InputFactory
 
 # extends Input: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MotionGestureInput <: JObject
@@ -27,13 +29,14 @@ end
 
 
 function initMotionGestureInput(this::MotionGestureInput, id, name)
-        initInput(this, id, name)
+        jInitBase(:Input, this, id, name)
         local inputFactory = AllBinary.getInstance(InputFactory)
         AllBinary.add(inputFactory, AllBinary.getId(this), this)
         nothing
 end
 
 function newMotionGestureInput(id, name)
+    initializeJavaClass(MotionGestureInput)
     this = MotionGestureInput()
     initMotionGestureInput(this, id, name)
     this

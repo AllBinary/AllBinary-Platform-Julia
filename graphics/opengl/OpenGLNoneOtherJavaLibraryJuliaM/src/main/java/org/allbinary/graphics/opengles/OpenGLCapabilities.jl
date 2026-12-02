@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct OpenGLCapabilities <: JObject
     CUSTOM_GL_SURFACE_VIEW::Bool
@@ -28,7 +29,7 @@ mutable struct OpenGLCapabilities <: JObject
     shaderVersion::Int32
     glInstanceVersion::Any
     maxTextureSize::Int32
-    OpenGLCapabilities() = new()
+    OpenGLCapabilities() = new(false, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, Int32(0), nothing, Int32(0))
 end
 
 const OpenGLCapabilities_instanceValue = Ref{Any}(nothing)
@@ -36,7 +37,7 @@ const OpenGLCapabilities_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLCapabilities})
     if !OpenGLCapabilities_instanceSet[]
         OpenGLCapabilities_instanceSet[] = true
-        OpenGLCapabilities_instanceValue[] = newOpenGLCapabilities()
+        OpenGLCapabilities_instanceValue[] = AllBinary.newOpenGLCapabilities()
     end
     OpenGLCapabilities_instanceValue[]
 end
@@ -46,18 +47,6 @@ function staticSet_instance(::Type{OpenGLCapabilities}, value)
 end
 
 function initFieldsOpenGLCapabilities(this::OpenGLCapabilities)
-    this.CUSTOM_GL_SURFACE_VIEW = false
-    this.VERSION_1_0 = nothing
-    this.VERSION_1_1 = nothing
-    this.VERSION_2_0 = nothing
-    this.VERSION_3_0 = nothing
-    this.VERSION_3_1 = nothing
-    this.VERSION_3_2 = nothing
-    this.VERSION_HIGHER_THAN_EXISTS = nothing
-    this.glVersion = nothing
-    this.shaderVersion = Int32(0)
-    this.glInstanceVersion = nothing
-    this.maxTextureSize = Int32(0)
     this.CUSTOM_GL_SURFACE_VIEW = true
     this.VERSION_1_0 = "1.0"
     this.VERSION_1_1 = "1.1"
@@ -67,9 +56,9 @@ function initFieldsOpenGLCapabilities(this::OpenGLCapabilities)
     this.VERSION_3_2 = "3.2"
     this.VERSION_HIGHER_THAN_EXISTS = "999.999"
     this.glVersion = AllBinary.getInstance(StringUtil).EMPTY_STRING
-    this.shaderVersion = Int32(0)
+    this.shaderVersion = (0 % Int32)
     this.glInstanceVersion = AllBinary.getInstance(StringUtil).EMPTY_STRING
-    this.maxTextureSize = Int32(64)
+    this.maxTextureSize = (64 % Int32)
     nothing
 end
 
@@ -86,6 +75,7 @@ function initOpenGLCapabilities(this::OpenGLCapabilities)
 end
 
 function newOpenGLCapabilities()
+    initializeJavaClass(OpenGLCapabilities)
     this = OpenGLCapabilities()
     initOpenGLCapabilities(this)
     this

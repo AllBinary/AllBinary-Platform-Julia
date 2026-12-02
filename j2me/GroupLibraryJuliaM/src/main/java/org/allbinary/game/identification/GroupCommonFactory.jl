@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.identification
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
 
 mutable struct GroupCommonFactory <: JObject
     ID::Any
@@ -21,7 +23,7 @@ mutable struct GroupCommonFactory <: JObject
     ID_LABEL::Any
     ADDING_LABEL::Any
     TO_LABEL::Any
-    GroupCommonFactory() = new()
+    GroupCommonFactory() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 const GroupCommonFactory_instanceValue = Ref{Any}(nothing)
@@ -39,12 +41,7 @@ function staticSet_instance(::Type{GroupCommonFactory}, value)
 end
 
 function initFieldsGroupCommonFactory(this::GroupCommonFactory)
-    this.ID = nothing
-    this.GROUP_NAME_LABEL = nothing
-    this.ID_LABEL = nothing
-    this.ADDING_LABEL = nothing
-    this.TO_LABEL = nothing
-    this.ID = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(10))
+    this.ID = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (10 % Int32))
     this.GROUP_NAME_LABEL = "Group Name: "
     this.ID_LABEL = " Id: "
     this.ADDING_LABEL = "Adding: "
@@ -65,7 +62,7 @@ end
 
 function getInstance(::Type{GroupCommonFactory})
         if staticGet_instance(GroupCommonFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(GroupCommonFactory, newGroupCommonFactory())
+            staticSet_instance(GroupCommonFactory, AllBinary.newGroupCommonFactory())
         end
         return (staticGet_instance(GroupCommonFactory))
 end

@@ -18,7 +18,7 @@
 # extends CollidableBaseBehaviorFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CollidableAlwaysPickupNeverCollideBehaviorFactory <: JObject
     instance::Any
-    CollidableAlwaysPickupNeverCollideBehaviorFactory() = new()
+    CollidableAlwaysPickupNeverCollideBehaviorFactory() = new(nothing)
 end
 
 const CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCValue = Ref{Any}(nothing)
@@ -26,7 +26,7 @@ const CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCSet = Ref(false
 function staticGet_instanceC(::Type{CollidableAlwaysPickupNeverCollideBehaviorFactory})
     if !CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCSet[]
         CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCSet[] = true
-        CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCValue[] = newCollidableAlwaysPickupNeverCollideBehaviorFactory()
+        CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCValue[] = AllBinary.newCollidableAlwaysPickupNeverCollideBehaviorFactory()
     end
     CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCValue[]
 end
@@ -36,13 +36,12 @@ function staticSet_instanceC(::Type{CollidableAlwaysPickupNeverCollideBehaviorFa
 end
 
 function initFieldsCollidableAlwaysPickupNeverCollideBehaviorFactory(this::CollidableAlwaysPickupNeverCollideBehaviorFactory)
-    this.instance = nothing
-    this.instance = newCollidableAlwaysPickupNeverCollideBehavior()
+    this.instance = AllBinary.newCollidableAlwaysPickupNeverCollideBehavior()
     nothing
 end
 
 function initCollidableAlwaysPickupNeverCollideBehaviorFactory(this::CollidableAlwaysPickupNeverCollideBehaviorFactory)
-    initCollidableBaseBehaviorFactory(this)
+    jInitBase(:CollidableBaseBehaviorFactory, this)
     initFieldsCollidableAlwaysPickupNeverCollideBehaviorFactory(this)
 end
 

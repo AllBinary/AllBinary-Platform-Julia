@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.health
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.health.HealthInterface
+# java-import org.allbinary.game.health.HealthVisitorInterface
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.view.ViewPosition
+# java-interfaces HealLayer HealthVisitorInterface
 
 # extends AllBinaryLayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HealLayer <: JObject
@@ -27,24 +36,25 @@ end
 
 
 function initHealLayer(this::HealLayer)
-        initAllBinaryLayer(this, AllBinary.getInstance(StringUtil).EMPTY_STRING, newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, Int32(0), Int32(0)), AllBinary.getInstanceD(ViewPosition))
+        jInitBase(:AllBinaryLayer, this, AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, (0 % Int32), (0 % Int32)), AllBinary.getInstanceD(ViewPosition))
         nothing
 end
 
 function newHealLayer()
+    initializeJavaClass(HealLayer)
     this = HealLayer()
     initHealLayer(this)
     this
 end
 
 
-function paint(this::HealLayer, graphics)
+function paint(this::HealLayer, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
 
 
-function visit(this::HealLayer, healthInterface)
+function visit(this::HealLayer, healthInterface::jOverloadType(:HealthInterface))
         if AllBinary.isAlive(healthInterface)
             AllBinary.healMax(healthInterface)
         else

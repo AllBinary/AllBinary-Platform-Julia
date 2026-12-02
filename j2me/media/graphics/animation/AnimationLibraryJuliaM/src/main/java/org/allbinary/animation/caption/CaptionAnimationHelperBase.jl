@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.caption
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.graphics.color.BasicColor
 
 # extends Animation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CaptionAnimationHelperBase <: JObject
@@ -25,7 +28,7 @@ const CaptionAnimationHelperBase_INSTANCESet = Ref(false)
 function staticGet_INSTANCE(::Type{CaptionAnimationHelperBase})
     if !CaptionAnimationHelperBase_INSTANCESet[]
         CaptionAnimationHelperBase_INSTANCESet[] = true
-        CaptionAnimationHelperBase_INSTANCEValue[] = newCaptionAnimationHelperBase()
+        CaptionAnimationHelperBase_INSTANCEValue[] = AllBinary.newCaptionAnimationHelperBase()
     end
     CaptionAnimationHelperBase_INSTANCEValue[]
 end
@@ -39,7 +42,7 @@ function initFieldsCaptionAnimationHelperBase(this::CaptionAnimationHelperBase)
 end
 
 function initCaptionAnimationHelperBase(this::CaptionAnimationHelperBase)
-    initAnimation(this)
+    jInitBase(:Animation, this)
     initFieldsCaptionAnimationHelperBase(this)
 end
 
@@ -61,13 +64,13 @@ function tick(this::CaptionAnimationHelperBase)
 end
 
 
-function update(this::CaptionAnimationHelperBase, message, basicColor)
+function update(this::CaptionAnimationHelperBase, message, basicColor::jOverloadType(:BasicColor))
         nothing
         nothing
 end
 
 
-function paintXY(this::CaptionAnimationHelperBase, graphics, x, y)
+function paintXY(this::CaptionAnimationHelperBase, graphics::jOverloadType(:Graphics), x, y)
         nothing
         nothing
 end

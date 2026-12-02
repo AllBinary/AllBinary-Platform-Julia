@@ -14,13 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LayerManagerEventHandler <: JObject
     list::Any
     CREATE::Any
     DELETE::Any
-    LayerManagerEventHandler() = new()
+    LayerManagerEventHandler() = new(nothing, nothing, nothing)
 end
 
 const LayerManagerEventHandler_instanceValue = Ref{Any}(nothing)
@@ -28,7 +34,7 @@ const LayerManagerEventHandler_instanceSet = Ref(false)
 function staticGet_instance(::Type{LayerManagerEventHandler})
     if !LayerManagerEventHandler_instanceSet[]
         LayerManagerEventHandler_instanceSet[] = true
-        LayerManagerEventHandler_instanceValue[] = newLayerManagerEventHandler()
+        LayerManagerEventHandler_instanceValue[] = AllBinary.newLayerManagerEventHandler()
     end
     LayerManagerEventHandler_instanceValue[]
 end
@@ -38,10 +44,7 @@ function staticSet_instance(::Type{LayerManagerEventHandler}, value)
 end
 
 function initFieldsLayerManagerEventHandler(this::LayerManagerEventHandler)
-    this.list = nothing
-    this.CREATE = nothing
-    this.DELETE = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     this.CREATE = "Create"
     this.DELETE = "Delete"
     nothing
@@ -54,20 +57,21 @@ end
 
 
 function initLayerManagerEventHandler(this::LayerManagerEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsLayerManagerEventHandler(this)
         nothing
         nothing
 end
 
 function newLayerManagerEventHandler()
+    initializeJavaClass(LayerManagerEventHandler)
     this = LayerManagerEventHandler()
     initLayerManagerEventHandler(this)
     this
 end
 
 
-function addListener(this::LayerManagerEventHandler, layerManagerEventListener)
+function addListener(this::LayerManagerEventHandler, layerManagerEventListener::jOverloadType(:LayerManagerEventListener))
         if !AllBinary.contains(this.list, layerManagerEventListener)
             AllBinary.add(this.list, layerManagerEventListener)
         end
@@ -77,22 +81,22 @@ end
 
 function removeAllListeners(this::LayerManagerEventHandler)
         AllBinary.clear(this.list)
-        AllBinary.removeAllListeners(this)
+        jSuperInvoke(AllBinary.removeAllListeners, BasicEventHandler, this)
         nothing
 end
 
 
-function removeListener(this::LayerManagerEventHandler, eventListenerInterface)
+function removeListener(this::LayerManagerEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
         AllBinary.remove(this.list, eventListenerInterface)
-        AllBinary.removeListener(this, eventListenerInterface)
+        jSuperInvoke(AllBinary.removeListener, BasicEventHandler, this, eventListenerInterface)
         nothing
 end
 
 
-function fireEvent(this::LayerManagerEventHandler, eventObject)
+function fireEvent(this::LayerManagerEventHandler, eventObject::jOverloadType(:AllBinaryEventObject))
         let
             local index::Int32 = AllBinary.size(this.list)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             try
                 local layerManagerEventListener = (this.list.objectArray[index + 1])
@@ -104,15 +108,18 @@ function fireEvent(this::LayerManagerEventHandler, eventObject)
             end
             end
         end
-        AllBinary.fireEvent(this, eventObject)
+        jSuperInvoke(AllBinary.fireEvent, BasicEventHandler, this, eventObject)
         nothing
 end
 
 
-function fireDeleteEvent(this::LayerManagerEventHandler, eventObject)
+function fireDeleteEvent(this::LayerManagerEventHandler, eventObject::jOverloadType(:AllBinaryEventObject))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         let
             local index::Int32 = AllBinary.size(this.list)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             try
                 local layerManagerEventListener = (this.list.objectArray[index + 1])
@@ -127,7 +134,7 @@ function fireDeleteEvent(this::LayerManagerEventHandler, eventObject)
         local eventListenerInterfaceList = this.eventListenerInterfaceList
         local eventListenerInterface = nothing
         local layerManagerEventListenerInterface = nothing
-        local listenerIndex::Int32 = Int32(0)
+        local listenerIndex::Int32 = (0 % Int32)
         while listenerIndex < AllBinary.size(eventListenerInterfaceList)
             try
                 eventListenerInterface = (eventListenerInterfaceList.objectArray[listenerIndex + 1])
@@ -139,10 +146,14 @@ function fireDeleteEvent(this::LayerManagerEventHandler, eventObject)
             listenerIndex += Int32(1)
         end
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function process(this::LayerManagerEventHandler, eventObject, eventListenerInterface)
+function process(this::LayerManagerEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local layerManagerEventListenerInterface = ((eventListenerInterface))
         AllBinary.onCreateLayerManagerEvent(layerManagerEventListenerInterface, (eventObject))
         nothing

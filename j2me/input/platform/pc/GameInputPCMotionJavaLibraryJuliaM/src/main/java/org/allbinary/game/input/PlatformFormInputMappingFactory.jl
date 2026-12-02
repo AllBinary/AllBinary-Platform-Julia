@@ -14,11 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.input.mapping.InputToGameKeyMapping
+# java-import org.allbinary.input.motion.button.BasicTouchInputFactory
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct PlatformFormInputMappingFactory <: JObject
     logUtil::Any
     inputToGameKeyMapping::Any
-    PlatformFormInputMappingFactory() = new()
+    PlatformFormInputMappingFactory() = new(nothing, nothing)
 end
 
 const PlatformFormInputMappingFactory_instanceValue = Ref{Any}(nothing)
@@ -36,8 +41,6 @@ function staticSet_instance(::Type{PlatformFormInputMappingFactory}, value)
 end
 
 function initFieldsPlatformFormInputMappingFactory(this::PlatformFormInputMappingFactory)
-    this.logUtil = nothing
-    this.inputToGameKeyMapping = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.inputToGameKeyMapping = AllBinary.getNullInstance(InputToGameKeyMapping)
     nothing
@@ -56,7 +59,7 @@ end
 
 function getInstance(::Type{PlatformFormInputMappingFactory})
         if staticGet_instance(PlatformFormInputMappingFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(PlatformFormInputMappingFactory, newPlatformFormInputMappingFactory())
+            staticSet_instance(PlatformFormInputMappingFactory, AllBinary.newPlatformFormInputMappingFactory())
         end
         return (staticGet_instance(PlatformFormInputMappingFactory))
 end
@@ -66,7 +69,7 @@ function getOrCreate(this::PlatformFormInputMappingFactory)
         try
             if this.inputToGameKeyMapping === AllBinary.getNullInstance(InputToGameKeyMapping)
                 local pcKeyFactory = AllBinary.getInstance(PCKeyFactory)
-                local inputToGameKeyMapping = newInputToGameKeyMapping()
+                local inputToGameKeyMapping = AllBinary.newInputToGameKeyMapping()
                 local gameKeyFactory = AllBinary.getInstance(GameKeyFactory)
                 local basicTouchInputFactory = AllBinary.getInstance(BasicTouchInputFactory)
                 AllBinary.add(inputToGameKeyMapping, gameKeyFactory.UP, pcKeyFactory.DPAD_UP)

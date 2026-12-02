@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct LockableFeatureFactory <: JObject
     list::Any
-    LockableFeatureFactory() = new()
+    LockableFeatureFactory() = new(nothing)
 end
 
 const LockableFeatureFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const LockableFeatureFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{LockableFeatureFactory})
     if !LockableFeatureFactory_instanceSet[]
         LockableFeatureFactory_instanceSet[] = true
-        LockableFeatureFactory_instanceValue[] = newLockableFeatureFactory()
+        LockableFeatureFactory_instanceValue[] = AllBinary.newLockableFeatureFactory()
     end
     LockableFeatureFactory_instanceValue[]
 end
@@ -35,8 +37,7 @@ function staticSet_instance(::Type{LockableFeatureFactory}, value)
 end
 
 function initFieldsLockableFeatureFactory(this::LockableFeatureFactory)
-    this.list = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 

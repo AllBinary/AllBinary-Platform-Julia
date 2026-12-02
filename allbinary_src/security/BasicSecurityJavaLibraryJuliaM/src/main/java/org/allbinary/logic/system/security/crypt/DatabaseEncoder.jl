@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.string.tokens.Tokenizer
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct DatabaseEncoder <: JObject
     DatabaseEncoder() = new()
@@ -32,6 +41,7 @@ function initDatabaseEncoder(this::DatabaseEncoder)
 end
 
 function newDatabaseEncoder()
+    initializeJavaClass(DatabaseEncoder)
     this = DatabaseEncoder()
     initDatabaseEncoder(this)
     this
@@ -41,13 +51,13 @@ end
 function encode(::Type{DatabaseEncoder}, value)
         try
             local array = value
-            local stringBuffer = newStringMaker()
+            local stringBuffer = AllBinary.newStringMaker()
             let
-                local index::Int32 = Int32(0)
+                local index::Int32 = (0 % Int32)
                 while index < jArrayLength(array)
                 try
                 AllBinary.append(stringBuffer, AllBinary.toString(array[index + 1]))
-                if index < jArrayLength(array) - Int32(1)
+                if index < jArrayLength(array) - (1 % Int32)
                     AllBinary.append(stringBuffer, AllBinary.getInstance(CommonSeps).SPACE)
                 end
                 finally
@@ -66,13 +76,13 @@ end
 
 function decode(::Type{DatabaseEncoder}, value)
         try
-            local tokenizer = newTokenizer(AllBinary.getInstance(CommonSeps).SPACE)
-            local vector = AllBinary.getTokensFromString(tokenizer, value, newBasicArrayListD())
+            local tokenizer = AllBinary.newTokenizer(AllBinary.getInstance(CommonSeps).SPACE)
+            local vector = AllBinary.getTokensFromString(tokenizer, value, AllBinary.newBasicArrayListD())
             local size::Int32 = AllBinary.size(vector)
             local decode = jNewArray(Int8, size, Int8(0))
             local byteOfData = nothing
             let
-                local index::Int32 = Int32(0)
+                local index::Int32 = (0 % Int32)
                 while index < size
                 try
                 byteOfData = (vector.objectArray[index + 1])

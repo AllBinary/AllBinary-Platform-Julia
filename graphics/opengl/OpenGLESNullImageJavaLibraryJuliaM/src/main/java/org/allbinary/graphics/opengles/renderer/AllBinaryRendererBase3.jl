@@ -14,16 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.renderer
+# java-import javax.microedition.khronos.opengles.GL10
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.image.opengles.OpenGLESImage
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct AllBinaryRendererBase3 <: JObject
     list::Any
-    AllBinaryRendererBase3() = new()
+    AllBinaryRendererBase3() = new(nothing)
 end
 
 
 function initFieldsAllBinaryRendererBase3(this::AllBinaryRendererBase3)
-    this.list = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -38,9 +42,9 @@ function newAllBinaryRendererBase3()
 end
 
 
-function update(this::AllBinaryRendererBase3, gl)
-        while AllBinary.size(this.list) > Int32(0)
-            local openGLESImage = (AllBinary.removeAt(this.list, Int32(0)))
+function update(this::AllBinaryRendererBase3, gl::jOverloadType(:GL10))
+        while AllBinary.size(this.list) > (0 % Int32)
+            local openGLESImage = (AllBinary.removeAt(this.list, (0 % Int32)))
             if openGLESImage !== nothing
                 AllBinary.set(openGLESImage, gl)
             end
@@ -49,7 +53,7 @@ function update(this::AllBinaryRendererBase3, gl)
 end
 
 
-function add(this::AllBinaryRendererBase3, image)
+function add(this::AllBinaryRendererBase3, image::jOverloadType(:Image))
         AllBinary.add(this.list, image)
         nothing
 end

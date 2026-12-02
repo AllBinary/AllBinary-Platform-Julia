@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-interfaces HighScores HighScoresInterface
 
 mutable struct HighScores <: JObject
     orderedHighScoresList::Any
@@ -21,17 +27,12 @@ mutable struct HighScores <: JObject
     heading::Any
     columnOneHeading::Any
     columnTwoHeading::Any
-    HighScores() = new()
+    HighScores() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsHighScores(this::HighScores)
-    this.orderedHighScoresList = nothing
-    this.name = nothing
-    this.heading = nothing
-    this.columnOneHeading = nothing
-    this.columnTwoHeading = nothing
-    this.orderedHighScoresList = newBasicArrayListD()
+    this.orderedHighScoresList = AllBinary.newBasicArrayListD()
     
     
     this.columnOneHeading = "Name"
@@ -49,13 +50,14 @@ function initHighScores(this::HighScores, name, heading, columnTwoHeading)
 end
 
 function newHighScores(name, heading, columnTwoHeading)
+    initializeJavaClass(HighScores)
     this = HighScores()
     initHighScores(this, name, heading, columnTwoHeading)
     this
 end
 
 
-function setList(this::HighScores, orderedHighScoresList)
+function setList(this::HighScores, orderedHighScoresList::jOverloadType(:BasicArrayList))
         this.orderedHighScoresList = orderedHighScoresList
         nothing
 end
@@ -76,7 +78,7 @@ function getTotal(this::HighScores)
 end
 
 
-function addHighScore(this::HighScores, newHighScore)
+function addHighScore(this::HighScores, newHighScore::jOverloadType(:HighScore))
         AllBinary.add(this.orderedHighScoresList, newHighScore)
         nothing
 end
@@ -97,13 +99,13 @@ function getColumnTwoHeading(this::HighScores)
 end
 
 
-function isBestScore(this::HighScores, newHighScore)
+function isBestScore(this::HighScores, newHighScore::jOverloadType(:HighScore))
         return false
 end
 
 
 function toString(this::HighScores)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "HighScores: ")
         AllBinary.append(stringBuffer, this.heading)
         AllBinary.append(stringBuffer, AllBinary.getInstance(CommonSeps).SPACE)

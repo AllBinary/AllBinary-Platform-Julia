@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.emulator.swt
+# java-import org.eclipse.swt.widgets.Display
 
 # extends SWTProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SWTRunnableProcessor <: JObject
@@ -25,7 +26,7 @@ const SWTRunnableProcessor_instanceRSet = Ref(false)
 function staticGet_instanceR(::Type{SWTRunnableProcessor})
     if !SWTRunnableProcessor_instanceRSet[]
         SWTRunnableProcessor_instanceRSet[] = true
-        SWTRunnableProcessor_instanceRValue[] = newSWTRunnableProcessor()
+        SWTRunnableProcessor_instanceRValue[] = AllBinary.newSWTRunnableProcessor()
     end
     SWTRunnableProcessor_instanceRValue[]
 end
@@ -45,20 +46,21 @@ end
 
 
 function initSWTRunnableProcessor(this::SWTRunnableProcessor)
-        initSWTProcessor(this)
+        jInitBase(:SWTProcessor, this)
         initFieldsSWTRunnableProcessor(this)
         nothing
         nothing
 end
 
 function newSWTRunnableProcessor()
+    initializeJavaClass(SWTRunnableProcessor)
     this = SWTRunnableProcessor()
     initSWTRunnableProcessor(this)
     this
 end
 
 
-function process(this::SWTRunnableProcessor, display)
+function process(this::SWTRunnableProcessor, display::jOverloadType(:Display))
         AllBinary.run(this.runnable)
         nothing
 end

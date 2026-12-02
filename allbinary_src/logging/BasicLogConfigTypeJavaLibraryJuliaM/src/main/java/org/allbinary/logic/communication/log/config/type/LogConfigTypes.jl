@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log.config.type
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct LogConfigTypes <: JObject
     LogConfigTypes() = new()
@@ -24,7 +26,7 @@ const LogConfigTypes_LOGGINGSet = Ref(false)
 function staticGet_LOGGING(::Type{LogConfigTypes})
     if !LogConfigTypes_LOGGINGSet[]
         LogConfigTypes_LOGGINGSet[] = true
-        LogConfigTypes_LOGGINGValue[] = newBasicArrayListD()
+        LogConfigTypes_LOGGINGValue[] = AllBinary.newBasicArrayListD()
     end
     LogConfigTypes_LOGGINGValue[]
 end
@@ -45,6 +47,7 @@ function initLogConfigTypes(this::LogConfigTypes)
 end
 
 function newLogConfigTypes()
+    initializeJavaClass(LogConfigTypes)
     this = LogConfigTypes()
     initLogConfigTypes(this)
     this

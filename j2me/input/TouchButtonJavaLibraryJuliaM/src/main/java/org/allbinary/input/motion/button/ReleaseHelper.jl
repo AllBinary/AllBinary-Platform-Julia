@@ -14,39 +14,40 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.game.input.event.GameKeyEvent
 
 mutable struct ReleaseHelper <: JObject
     touchButtonRecognizer::Any
-    ReleaseHelper() = new()
+    ReleaseHelper() = new(nothing)
 end
 
 
 function initFieldsReleaseHelper(this::ReleaseHelper)
-    this.touchButtonRecognizer = nothing
     
     nothing
 end
 
 
-function initReleaseHelper(this::ReleaseHelper, touchButtonRecognizer)
+function initReleaseHelper(this::ReleaseHelper, touchButtonRecognizer::jOverloadType(:TouchButtonRecognizer))
         initFieldsReleaseHelper(this)
         this.touchButtonRecognizer = touchButtonRecognizer
         nothing
 end
 
-function newReleaseHelper(touchButtonRecognizer)
+function newReleaseHelper(touchButtonRecognizer::jOverloadType(:TouchButtonRecognizer))
+    initializeJavaClass(ReleaseHelper)
     this = ReleaseHelper()
     initReleaseHelper(this, touchButtonRecognizer)
     this
 end
 
 
-function release(this::ReleaseHelper, touchButtonInput, deviceId)
+function release(this::ReleaseHelper, touchButtonInput::jOverloadType(:TouchButtonInput), deviceId)
         local nextTouchButtonInput = nothing
         local gameKeyEvent = nothing
         let
-            local index::Int32 = AllBinary.size(this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = AllBinary.size(this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             nextTouchButtonInput = AllBinary.get(this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton, index)
             gameKeyEvent = AllBinary.getGameKeyEvent(nextTouchButtonInput)

@@ -19,7 +19,7 @@ mutable struct LogConfigTypeFactory <: JObject
     NO_DESCRIPTION::Any
     OS::Any
     FACTORYERROR::Any
-    LogConfigTypeFactory() = new()
+    LogConfigTypeFactory() = new(nothing, nothing, nothing)
 end
 
 const LogConfigTypeFactory_instanceValue = Ref{Any}(nothing)
@@ -27,7 +27,7 @@ const LogConfigTypeFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{LogConfigTypeFactory})
     if !LogConfigTypeFactory_instanceSet[]
         LogConfigTypeFactory_instanceSet[] = true
-        LogConfigTypeFactory_instanceValue[] = newLogConfigTypeFactory()
+        LogConfigTypeFactory_instanceValue[] = AllBinary.newLogConfigTypeFactory()
     end
     LogConfigTypeFactory_instanceValue[]
 end
@@ -37,12 +37,9 @@ function staticSet_instance(::Type{LogConfigTypeFactory}, value)
 end
 
 function initFieldsLogConfigTypeFactory(this::LogConfigTypeFactory)
-    this.NO_DESCRIPTION = nothing
-    this.OS = nothing
-    this.FACTORYERROR = nothing
     this.NO_DESCRIPTION = "No Description"
-    this.OS = newLogConfigType("Operating System", this.NO_DESCRIPTION)
-    this.FACTORYERROR = newLogConfigType("Factory Error", this.NO_DESCRIPTION)
+    this.OS = AllBinary.newLogConfigType("Operating System", this.NO_DESCRIPTION)
+    this.FACTORYERROR = AllBinary.newLogConfigType("Factory Error", this.NO_DESCRIPTION)
     nothing
 end
 
@@ -60,6 +57,7 @@ function initLogConfigTypeFactory(this::LogConfigTypeFactory)
 end
 
 function newLogConfigTypeFactory()
+    initializeJavaClass(LogConfigTypeFactory)
     this = LogConfigTypeFactory()
     initLogConfigTypeFactory(this)
     this

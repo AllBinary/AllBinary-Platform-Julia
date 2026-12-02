@@ -14,13 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic
+# java-import org.allbinary.util.ABHashMap
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.ABStack
+# java-import org.allbinary.util.ABVector
 
 #ActualPlatform
 mutable struct StdUtil <: JObject
     EMPTY_VECTOR::Any
     NULL_TABLE::Any
     NULL_MAP::Any
-    StdUtil() = new()
+    StdUtil() = new(nothing, nothing, nothing)
 end
 
 const StdUtil_instanceValue = Ref{Any}(nothing)
@@ -28,7 +32,7 @@ const StdUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{StdUtil})
     if !StdUtil_instanceSet[]
         StdUtil_instanceSet[] = true
-        StdUtil_instanceValue[] = newStdUtil()
+        StdUtil_instanceValue[] = AllBinary.newStdUtil()
     end
     StdUtil_instanceValue[]
 end
@@ -38,9 +42,6 @@ function staticSet_instance(::Type{StdUtil}, value)
 end
 
 function initFieldsStdUtil(this::StdUtil)
-    this.EMPTY_VECTOR = nothing
-    this.NULL_TABLE = nothing
-    this.NULL_MAP = nothing
     this.EMPTY_VECTOR = AllBinary.createVector(this)
     this.NULL_TABLE = AllBinary.createHashtable(this)
     this.NULL_MAP = AllBinary.createHashMap(this)
@@ -64,21 +65,21 @@ end
 
 
 function createStack(this::StdUtil)
-        return newABStack()
+        return AllBinary.newABStack()
 end
 
 
 function createVector(this::StdUtil)
-        return newABVector()
+        return AllBinary.newABVector()
 end
 
 
 function createHashtable(this::StdUtil)
-        return newABHashtable()
+        return AllBinary.newABHashtable()
 end
 
 
 function createHashMap(this::StdUtil)
-        return newABHashMap()
+        return AllBinary.newABHashMap()
 end
 

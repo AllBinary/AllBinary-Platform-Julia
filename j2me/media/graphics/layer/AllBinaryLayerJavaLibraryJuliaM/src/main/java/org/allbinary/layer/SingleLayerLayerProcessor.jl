@@ -27,20 +27,21 @@ end
 
 
 function initSingleLayerLayerProcessor(this::SingleLayerLayerProcessor)
-        initLayerProcessor(this, newSingleLayerLayerManager())
+        jInitBase(:LayerProcessor, this, AllBinary.newSingleLayerLayerManager())
         nothing
 end
 
 function newSingleLayerLayerProcessor()
+    initializeJavaClass(SingleLayerLayerProcessor)
     this = SingleLayerLayerProcessor()
     initSingleLayerLayerProcessor(this)
     this
 end
 
 
-function process(this::SingleLayerLayerProcessor, allBinaryLayerManager)
+function process(this::SingleLayerLayerProcessor, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         local layerManager = AllBinary.getLayerManager(this)
-        AllBinary.processAt(this, allBinaryLayerManager, (AllBinary.getLayerAt(layerManager, Int32(0))), Int32(0))
+        AllBinary.processAt(this, allBinaryLayerManager, (AllBinary.getLayerAt(layerManager, (0 % Int32))), (0 % Int32))
         nothing
 end
 

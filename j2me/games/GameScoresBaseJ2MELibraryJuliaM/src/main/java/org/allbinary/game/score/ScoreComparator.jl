@@ -14,17 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import java.io.ByteArrayInputStream
+# java-import java.io.DataInputStream
+# java-import java.io.EOFException
+# java-import java.io.IOException
+# java-import javax.microedition.rms.RecordComparator
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces ScoreComparator RecordComparator
 
 mutable struct ScoreComparator <: JObject
     logUtil::Any
     isHighestBest::Bool
-    ScoreComparator() = new()
+    ScoreComparator() = new(nothing, false)
 end
 
 
 function initFieldsScoreComparator(this::ScoreComparator)
-    this.logUtil = nothing
-    this.isHighestBest = false
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     nothing
@@ -38,6 +44,7 @@ function initScoreComparator(this::ScoreComparator, isHighestBest)
 end
 
 function newScoreComparator(isHighestBest)
+    initializeJavaClass(ScoreComparator)
     this = ScoreComparator()
     initScoreComparator(this, isHighestBest)
     this
@@ -45,15 +52,15 @@ end
 
 
 function getBestScore(this::ScoreComparator)
-        return (this.isHighestBest ? staticGet_MAX_VALUE(Long) : Int32(0))
+        return (this.isHighestBest ? staticGet_MAX_VALUE(Long) : (0 % Int32))
 end
 
 
 function compare(this::ScoreComparator, recordOne, recordTwo)
-        local byteArrayInputStreamOne = newByteArrayInputStream(recordOne)
-        local inputStreamOne = newDataInputStream(byteArrayInputStreamOne)
-        local byteArrayInputStreamTwo = newByteArrayInputStream(recordTwo)
-        local inputStreamTwo = newDataInputStream(byteArrayInputStreamTwo)
+        local byteArrayInputStreamOne = AllBinary.newByteArrayInputStream(recordOne)
+        local inputStreamOne = AllBinary.newDataInputStream(byteArrayInputStreamOne)
+        local byteArrayInputStreamTwo = AllBinary.newByteArrayInputStream(recordTwo)
+        local inputStreamTwo = AllBinary.newDataInputStream(byteArrayInputStreamTwo)
         local scoreOne::Int64 = Int64(0)
         local scoreTwo::Int64 = Int64(0)
         try

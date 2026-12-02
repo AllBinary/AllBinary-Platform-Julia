@@ -22,7 +22,7 @@ mutable struct BooleanFactory <: JObject
     FALSE_STRING::Any
     YES::Any
     NO::Any
-    BooleanFactory() = new()
+    BooleanFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const BooleanFactory_instanceValue = Ref{Any}(nothing)
@@ -30,7 +30,7 @@ const BooleanFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{BooleanFactory})
     if !BooleanFactory_instanceSet[]
         BooleanFactory_instanceSet[] = true
-        BooleanFactory_instanceValue[] = newBooleanFactory()
+        BooleanFactory_instanceValue[] = AllBinary.newBooleanFactory()
     end
     BooleanFactory_instanceValue[]
 end
@@ -40,12 +40,6 @@ function staticSet_instance(::Type{BooleanFactory}, value)
 end
 
 function initFieldsBooleanFactory(this::BooleanFactory)
-    this.TRUE = nothing
-    this.FALSE = nothing
-    this.TRUE_STRING = nothing
-    this.FALSE_STRING = nothing
-    this.YES = nothing
-    this.NO = nothing
     this.TRUE = true
     this.FALSE = false
     this.TRUE_STRING = AllBinary.toString(this.TRUE)

@@ -20,7 +20,7 @@ mutable struct PointsResources <: JObject
     RESOURCE_2::Any
     RESOURCE_3::Any
     RESOURCE_4::Any
-    PointsResources() = new()
+    PointsResources() = new(nothing, nothing, nothing, nothing)
 end
 
 const PointsResources_SINGLETONValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const PointsResources_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{PointsResources})
     if !PointsResources_SINGLETONSet[]
         PointsResources_SINGLETONSet[] = true
-        PointsResources_SINGLETONValue[] = newPointsResources()
+        PointsResources_SINGLETONValue[] = AllBinary.newPointsResources()
     end
     PointsResources_SINGLETONValue[]
 end
@@ -38,10 +38,6 @@ function staticSet_SINGLETON(::Type{PointsResources}, value)
 end
 
 function initFieldsPointsResources(this::PointsResources)
-    this.RESOURCE = nothing
-    this.RESOURCE_2 = nothing
-    this.RESOURCE_3 = nothing
-    this.RESOURCE_4 = nothing
     this.RESOURCE = "points_drop_20_by_20.png"
     this.RESOURCE_2 = "points_2_drop_20_by_20.png"
     this.RESOURCE_3 = "points_3_drop_20_by_20.png"
@@ -57,6 +53,7 @@ function initPointsResources(this::PointsResources)
 end
 
 function newPointsResources()
+    initializeJavaClass(PointsResources)
     this = PointsResources()
     initPointsResources(this)
     this

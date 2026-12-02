@@ -24,7 +24,7 @@ const MineVectorData_pointsSet = Ref(false)
 function staticGet_points(::Type{MineVectorData})
     if !MineVectorData_pointsSet[]
         MineVectorData_pointsSet[] = true
-        MineVectorData_pointsValue[] = Vector{Vector{Int32}}[Vector{Int32}[Int32[Int32(10), Int32(5)], Int32[Int32(2), Int32(6)], Int32[Int32(1000), Int32(1000)], Int32[Int32(2), Int32(2)], Int32[Int32(10), Int32(9)], Int32[Int32(1000), Int32(1000)], Int32[Int32(10), Int32(2)], Int32[Int32(2), Int32(9)], Int32[Int32(1000), Int32(1000)], Int32[Int32(2), Int32(5)], Int32[Int32(10), Int32(6)], Int32[Int32(1000), Int32(1000)], Int32[Int32(7), Int32(9)], Int32[Int32(5), Int32(2)], Int32[Int32(1000), Int32(1000)], Int32[Int32(7), Int32(2)], Int32[Int32(5), Int32(9)], Int32[Int32(1000), Int32(1000)]]]
+        MineVectorData_pointsValue[] = Vector{Vector{Int32}}[Vector{Int32}[Int32[(10 % Int32), (5 % Int32)], Int32[(2 % Int32), (6 % Int32)], Int32[(1000 % Int32), (1000 % Int32)], Int32[(2 % Int32), (2 % Int32)], Int32[(10 % Int32), (9 % Int32)], Int32[(1000 % Int32), (1000 % Int32)], Int32[(10 % Int32), (2 % Int32)], Int32[(2 % Int32), (9 % Int32)], Int32[(1000 % Int32), (1000 % Int32)], Int32[(2 % Int32), (5 % Int32)], Int32[(10 % Int32), (6 % Int32)], Int32[(1000 % Int32), (1000 % Int32)], Int32[(7 % Int32), (9 % Int32)], Int32[(5 % Int32), (2 % Int32)], Int32[(1000 % Int32), (1000 % Int32)], Int32[(7 % Int32), (2 % Int32)], Int32[(5 % Int32), (9 % Int32)], Int32[(1000 % Int32), (1000 % Int32)]]]
     end
     MineVectorData_pointsValue[]
 end
@@ -45,6 +45,7 @@ function initMineVectorData(this::MineVectorData)
 end
 
 function newMineVectorData()
+    initializeJavaClass(MineVectorData)
     this = MineVectorData()
     initMineVectorData(this)
     this

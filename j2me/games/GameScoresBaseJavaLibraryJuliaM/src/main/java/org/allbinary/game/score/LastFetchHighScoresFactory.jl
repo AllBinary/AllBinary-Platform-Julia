@@ -14,10 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct LastFetchHighScoresFactory <: JObject
     highScoresArray::Any
-    LastFetchHighScoresFactory() = new()
+    LastFetchHighScoresFactory() = new(nothing)
 end
 
 const LastFetchHighScoresFactory_instanceValue = Ref{Any}(nothing)
@@ -35,7 +36,6 @@ function staticSet_instance(::Type{LastFetchHighScoresFactory}, value)
 end
 
 function initFieldsLastFetchHighScoresFactory(this::LastFetchHighScoresFactory)
-    this.highScoresArray = nothing
     this.highScoresArray = AllBinary.getInstance(NoHighScoresFactory).NO_HIGH_SCORES
     nothing
 end
@@ -53,7 +53,7 @@ end
 
 function getInstance(::Type{LastFetchHighScoresFactory})
         if staticGet_instance(LastFetchHighScoresFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(LastFetchHighScoresFactory, newLastFetchHighScoresFactory())
+            staticSet_instance(LastFetchHighScoresFactory, AllBinary.newLastFetchHighScoresFactory())
         end
         return (staticGet_instance(LastFetchHighScoresFactory))
 end

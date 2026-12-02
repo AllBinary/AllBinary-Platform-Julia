@@ -14,6 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
+# java-import org.allbinary.input.motion.gesture.MotionGestureInput
+# java-import org.allbinary.input.motion.gesture.TouchMotionGestureFactory
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-interfaces GameMotionGestureListener MotionGestureEventListener
 
 mutable struct GameMotionGestureListener <: JObject
     logUtil::Any
@@ -21,106 +32,102 @@ mutable struct GameMotionGestureListener <: JObject
     motionGestureCollection::Any
     touchGestureCollection::Any
     signed::Any
-    GameMotionGestureListener() = new()
+    GameMotionGestureListener() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsGameMotionGestureListener(this::GameMotionGestureListener)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.motionGestureCollection = nothing
-    this.touchGestureCollection = nothing
-    this.signed = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
-    this.motionGestureCollection = newBasicArrayListD()
-    this.touchGestureCollection = newBasicArrayListD()
+    this.motionGestureCollection = AllBinary.newBasicArrayListD()
+    this.touchGestureCollection = AllBinary.newBasicArrayListD()
     
     nothing
 end
 
 
-function initGameMotionGestureListener(this::GameMotionGestureListener, signed)
+function initGameMotionGestureListener(this::GameMotionGestureListener, signed::jOverloadType(:CompleteMotionGestureListenerInterface))
         initFieldsGameMotionGestureListener(this)
         AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         this.signed = signed
         nothing
 end
 
-function newGameMotionGestureListener(signed)
+function newGameMotionGestureListener(signed::jOverloadType(:CompleteMotionGestureListenerInterface))
+    initializeJavaClass(GameMotionGestureListener)
     this = GameMotionGestureListener()
     initGameMotionGestureListener(this, signed)
     this
 end
 
 
-function onEvent(this::GameMotionGestureListener, eventObject)
+function onEvent(this::GameMotionGestureListener, eventObject::jOverloadType(:AllBinaryEventObject))
         AllBinary.log(ForcedLogUtil, this.commonStrings.NOT_IMPLEMENTED, this)
         nothing
 end
 
 
-function onUpMotionGestureEvent(this::GameMotionGestureListener, ev)
+function onUpMotionGestureEvent(this::GameMotionGestureListener, ev::jOverloadType(:MotionGestureEvent))
         AllBinary.onMotionGestureEvent(this, ev)
         nothing
 end
 
 
-function onDownMotionGestureEvent(this::GameMotionGestureListener, ev)
+function onDownMotionGestureEvent(this::GameMotionGestureListener, ev::jOverloadType(:MotionGestureEvent))
         AllBinary.onMotionGestureEvent(this, ev)
         nothing
 end
 
 
-function onLeftMotionGestureEvent(this::GameMotionGestureListener, ev)
+function onLeftMotionGestureEvent(this::GameMotionGestureListener, ev::jOverloadType(:MotionGestureEvent))
         AllBinary.onMotionGestureEvent(this, ev)
         nothing
 end
 
 
-function onRightMotionGestureEvent(this::GameMotionGestureListener, ev)
+function onRightMotionGestureEvent(this::GameMotionGestureListener, ev::jOverloadType(:MotionGestureEvent))
         AllBinary.onMotionGestureEvent(this, ev)
         nothing
 end
 
 
-function onDiagonalDownRightMotionGestureEvent(this::GameMotionGestureListener, ev)
+function onDiagonalDownRightMotionGestureEvent(this::GameMotionGestureListener, ev::jOverloadType(:MotionGestureEvent))
         AllBinary.onMotionGestureEvent(this, ev)
         nothing
 end
 
 
-function onDiagonalDownLeftMotionGestureEvent(this::GameMotionGestureListener, ev)
+function onDiagonalDownLeftMotionGestureEvent(this::GameMotionGestureListener, ev::jOverloadType(:MotionGestureEvent))
         AllBinary.onMotionGestureEvent(this, ev)
         nothing
 end
 
 
-function onDiagonalUpRightMotionGestureEvent(this::GameMotionGestureListener, ev)
+function onDiagonalUpRightMotionGestureEvent(this::GameMotionGestureListener, ev::jOverloadType(:MotionGestureEvent))
         AllBinary.onMotionGestureEvent(this, ev)
         nothing
 end
 
 
-function onDiagonalUpLeftMotionGestureEvent(this::GameMotionGestureListener, ev)
+function onDiagonalUpLeftMotionGestureEvent(this::GameMotionGestureListener, ev::jOverloadType(:MotionGestureEvent))
         AllBinary.onMotionGestureEvent(this, ev)
         nothing
 end
 
 
-function onPressedMotionGestureEvent(this::GameMotionGestureListener, ev)
+function onPressedMotionGestureEvent(this::GameMotionGestureListener, ev::jOverloadType(:MotionGestureEvent))
         AllBinary.add(this.touchGestureCollection, AllBinary.getMotionGesture(ev))
         nothing
 end
 
 
-function released(this::GameMotionGestureListener, ev)
+function released(this::GameMotionGestureListener, ev::jOverloadType(:MotionGestureEvent))
         try
             AllBinary.add(this.touchGestureCollection, AllBinary.getMotionGesture(ev))
             AllBinary.onMotionGestureCompleted(this.signed, this.touchGestureCollection)
             AllBinary.clear(this.touchGestureCollection)
         catch e
-            local stringBuffer = newStringMaker()
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, this.commonStrings.EXCEPTION_LABEL)
             AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), AllBinary.getMotionGesture(ev)))
             AllBinary.put(this.logUtil, AllBinary.toString(stringBuffer), this, "release", e)
@@ -129,13 +136,13 @@ function released(this::GameMotionGestureListener, ev)
 end
 
 
-function onScrolledMotionGestureEvent(this::GameMotionGestureListener, motionGestureEvent)
+function onScrolledMotionGestureEvent(this::GameMotionGestureListener, motionGestureEvent::jOverloadType(:MotionGestureEvent))
         nothing
         nothing
 end
 
 
-function onMotionGestureEvent(this::GameMotionGestureListener, ev)
+function onMotionGestureEvent(this::GameMotionGestureListener, ev::jOverloadType(:MotionGestureEvent))
         try
             local motionGestureInput = AllBinary.getMotionGesture(ev)
             if motionGestureInput === AllBinary.getInstance(TouchMotionGestureFactory).PRESSED
@@ -149,7 +156,7 @@ function onMotionGestureEvent(this::GameMotionGestureListener, ev)
                 AllBinary.clear(this.touchGestureCollection)
             end
         catch e
-            local stringBuffer = newStringMaker()
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, this.commonStrings.EXCEPTION_LABEL)
             AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), AllBinary.getMotionGesture(ev)))
             AllBinary.put(this.logUtil, AllBinary.toString(stringBuffer), this, "onMotionGestureEvent", e)

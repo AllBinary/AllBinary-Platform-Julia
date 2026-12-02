@@ -14,10 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ai
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.util.BasicArrayListUtil
 
 mutable struct ArtificialIntelligenceInterfaceFactoryInterfaceFactory <: JObject
     list::Any
-    ArtificialIntelligenceInterfaceFactoryInterfaceFactory() = new()
+    ArtificialIntelligenceInterfaceFactoryInterfaceFactory() = new(nothing)
 end
 
 const ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONValue = Ref{Any}(nothing)
@@ -25,7 +29,7 @@ const ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONSet = Ref(
 function staticGet_SINGLETON(::Type{ArtificialIntelligenceInterfaceFactoryInterfaceFactory})
     if !ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONSet[]
         ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONSet[] = true
-        ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONValue[] = newArtificialIntelligenceInterfaceFactoryInterfaceFactory()
+        ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONValue[] = AllBinary.newArtificialIntelligenceInterfaceFactoryInterfaceFactory()
     end
     ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONValue[]
 end
@@ -35,7 +39,6 @@ function staticSet_SINGLETON(::Type{ArtificialIntelligenceInterfaceFactoryInterf
 end
 
 function initFieldsArtificialIntelligenceInterfaceFactoryInterfaceFactory(this::ArtificialIntelligenceInterfaceFactoryInterfaceFactory)
-    this.list = nothing
     this.list = AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
     nothing
 end
@@ -52,7 +55,7 @@ end
 
 
 function clear(this::ArtificialIntelligenceInterfaceFactoryInterfaceFactory)
-        this.list = newBasicArrayListD()
+        this.list = AllBinary.newBasicArrayListD()
         nothing
 end
 
@@ -62,15 +65,15 @@ function getInstance(::Type{ArtificialIntelligenceInterfaceFactoryInterfaceFacto
 end
 
 
-function getInstanceFromCollection(this::ArtificialIntelligenceInterfaceFactoryInterfaceFactory, hashtable)
+function getInstanceFromCollection(this::ArtificialIntelligenceInterfaceFactoryInterfaceFactory, hashtable::jOverloadType(:ABHashtable))
         local typeInteger = (AllBinary.get(hashtable, (staticGet_ID(BasicAI))))
         local type_::Int32 = AllBinary.intValue(typeInteger)
-        local artificialIntelligenceInterfaceFactoryInterface = (this.list.objectArray[type_ - Int32(1) + 1])
+        local artificialIntelligenceInterfaceFactoryInterface = (this.list.objectArray[type_ - (1 % Int32) + 1])
         return artificialIntelligenceInterfaceFactoryInterface
 end
 
 
-function add(this::ArtificialIntelligenceInterfaceFactoryInterfaceFactory, artificialIntelligenceInterfaceFactoryInterface)
+function add(this::ArtificialIntelligenceInterfaceFactoryInterfaceFactory, artificialIntelligenceInterfaceFactoryInterface::jOverloadType(:ArtificialIntelligenceInterfaceFactoryInterface))
         AllBinary.add(this.list, artificialIntelligenceInterfaceFactoryInterface)
         nothing
 end

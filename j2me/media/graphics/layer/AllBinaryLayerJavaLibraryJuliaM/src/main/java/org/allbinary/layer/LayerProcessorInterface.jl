@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+# java-interfaces LayerProcessorInterface BasicLayerProcessorInterface
 
 # Java interface LayerProcessorInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type LayerProcessorInterface <: JObject end

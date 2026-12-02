@@ -23,7 +23,7 @@ mutable struct ResourceLoadingLevelFactory <: JObject
     MAX_LEVEL::Any
     LOAD_ALL::Any
     RESOURCE_LOADING_LEVEL_ARRAY::Any
-    ResourceLoadingLevelFactory() = new()
+    ResourceLoadingLevelFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const ResourceLoadingLevelFactory_instanceValue = Ref{Any}(nothing)
@@ -31,7 +31,7 @@ const ResourceLoadingLevelFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ResourceLoadingLevelFactory})
     if !ResourceLoadingLevelFactory_instanceSet[]
         ResourceLoadingLevelFactory_instanceSet[] = true
-        ResourceLoadingLevelFactory_instanceValue[] = newResourceLoadingLevelFactory()
+        ResourceLoadingLevelFactory_instanceValue[] = AllBinary.newResourceLoadingLevelFactory()
     end
     ResourceLoadingLevelFactory_instanceValue[]
 end
@@ -41,19 +41,12 @@ function staticSet_instance(::Type{ResourceLoadingLevelFactory}, value)
 end
 
 function initFieldsResourceLoadingLevelFactory(this::ResourceLoadingLevelFactory)
-    this.LOAD_EARLY = nothing
-    this.LOAD_TOUCH = nothing
-    this.LOAD_GAME = nothing
-    this.LEVEL = nothing
-    this.MAX_LEVEL = nothing
-    this.LOAD_ALL = nothing
-    this.RESOURCE_LOADING_LEVEL_ARRAY = nothing
-    this.LOAD_EARLY = newResourceLoadingLevel("Load Early", staticGet_MAX_VALUE(Integer))
-    this.LOAD_TOUCH = newResourceLoadingLevel("Load Touch", staticGet_MAX_VALUE(Integer) - Int32(1))
-    this.LOAD_GAME = newResourceLoadingLevel("Load Game", staticGet_MAX_VALUE(Integer) - Int32(2))
-    this.LEVEL = newResourceLoadingLevel("Level", staticGet_MAX_VALUE(Integer) - Int32(99))
-    this.MAX_LEVEL = newResourceLoadingLevel("Max Level", staticGet_MAX_VALUE(Integer) - Int32(100))
-    this.LOAD_ALL = newResourceLoadingLevel("Load All", -Int32(1))
+    this.LOAD_EARLY = AllBinary.newResourceLoadingLevel("Load Early", staticGet_MAX_VALUE(Integer))
+    this.LOAD_TOUCH = AllBinary.newResourceLoadingLevel("Load Touch", staticGet_MAX_VALUE(Integer) - (1 % Int32))
+    this.LOAD_GAME = AllBinary.newResourceLoadingLevel("Load Game", staticGet_MAX_VALUE(Integer) - (2 % Int32))
+    this.LEVEL = AllBinary.newResourceLoadingLevel("Level", staticGet_MAX_VALUE(Integer) - (99 % Int32))
+    this.MAX_LEVEL = AllBinary.newResourceLoadingLevel("Max Level", staticGet_MAX_VALUE(Integer) - (100 % Int32))
+    this.LOAD_ALL = AllBinary.newResourceLoadingLevel("Load All", -(1 % Int32))
     this.RESOURCE_LOADING_LEVEL_ARRAY = Any[this.LOAD_ALL, this.MAX_LEVEL, this.LEVEL, this.LOAD_GAME, this.LOAD_TOUCH, this.LOAD_EARLY]
     nothing
 end
@@ -76,7 +69,7 @@ end
 
 function getLevelString(this::ResourceLoadingLevelFactory, level)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < jArrayLength(this.RESOURCE_LOADING_LEVEL_ARRAY)
             try
             if level == AllBinary.getLevel(this.RESOURCE_LOADING_LEVEL_ARRAY[index + 1])

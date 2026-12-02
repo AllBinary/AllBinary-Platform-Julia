@@ -27,11 +27,12 @@ end
 
 
 function initSensorFeature(this::SensorFeature, name)
-        initFeature(this, name)
+        jInitBase(:Feature, this, name)
         nothing
 end
 
 function newSensorFeature(name)
+    initializeJavaClass(SensorFeature)
     this = SensorFeature()
     initSensorFeature(this, name)
     this

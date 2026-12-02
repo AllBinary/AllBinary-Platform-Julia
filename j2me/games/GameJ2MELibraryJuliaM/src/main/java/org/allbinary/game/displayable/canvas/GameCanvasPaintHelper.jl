@@ -14,29 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.paint.ProcessPaintable
 
 # extends ProcessPaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameCanvasPaintHelper <: JObject
     gameCanvas::Any
-    GameCanvasPaintHelper() = new()
+    GameCanvasPaintHelper() = new(nothing)
 end
 
 
 function initFieldsGameCanvasPaintHelper(this::GameCanvasPaintHelper)
-    this.gameCanvas = nothing
     
     nothing
 end
 
 
-function initGameCanvasPaintHelper(this::GameCanvasPaintHelper, gameCanvas)
-        initProcessPaintable(this)
+function initGameCanvasPaintHelper(this::GameCanvasPaintHelper, gameCanvas::jOverloadType(:AllBinaryGameCanvas))
+        jInitBase(:ProcessPaintable, this)
         initFieldsGameCanvasPaintHelper(this)
         this.gameCanvas = gameCanvas
         nothing
 end
 
-function newGameCanvasPaintHelper(gameCanvas)
+function newGameCanvasPaintHelper(gameCanvas::jOverloadType(:AllBinaryGameCanvas))
+    initializeJavaClass(GameCanvasPaintHelper)
     this = GameCanvasPaintHelper()
     initGameCanvasPaintHelper(this, gameCanvas)
     this
@@ -49,7 +51,7 @@ function process(this::GameCanvasPaintHelper)
 end
 
 
-function paint(this::GameCanvasPaintHelper, graphics)
+function paint(this::GameCanvasPaintHelper, graphics::jOverloadType(:Graphics))
         AllBinary.draw(this.gameCanvas, graphics)
         nothing
 end

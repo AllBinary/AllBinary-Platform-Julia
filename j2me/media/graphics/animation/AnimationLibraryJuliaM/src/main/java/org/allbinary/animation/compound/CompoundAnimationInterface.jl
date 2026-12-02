@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.compound
+# java-import org.allbinary.animation.AnimationInterface
+# java-import org.allbinary.animation.IndexedAnimation
+# java-interfaces CompoundAnimationInterface AnimationInterface
 
 # Java interface CompoundAnimationInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type CompoundAnimationInterface <: JObject end

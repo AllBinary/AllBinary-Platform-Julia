@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.thirdparty.store
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 
 # extends ThirdPartyStore: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NoThirdPartyStore <: JObject
@@ -27,18 +29,19 @@ end
 
 
 function initNoThirdPartyStore(this::NoThirdPartyStore)
-        initThirdPartyStore(this, AllBinary.getInstance(StringUtil).EMPTY_STRING)
+        jInitBase(:ThirdPartyStore, this, AllBinary.getInstance(StringUtil).EMPTY_STRING)
         nothing
 end
 
 function newNoThirdPartyStore()
+    initializeJavaClass(NoThirdPartyStore)
     this = NoThirdPartyStore()
     initNoThirdPartyStore(this)
     this
 end
 
 
-function authorize(this::NoThirdPartyStore, clientInformationInterface)
+function authorize(this::NoThirdPartyStore, clientInformationInterface::jOverloadType(:AbeClientInformationInterface))
         AllBinary.setAuthorized(this, true)
         nothing
 end

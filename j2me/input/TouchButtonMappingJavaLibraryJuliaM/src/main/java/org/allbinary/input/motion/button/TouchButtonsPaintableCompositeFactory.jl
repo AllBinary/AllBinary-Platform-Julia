@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.game.input.mapping.InputMappingInterface
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.paint.ProcessPaintable
 
 mutable struct TouchButtonsPaintableCompositeFactory <: JObject
     TouchButtonsPaintableCompositeFactory() = new()
@@ -35,7 +38,7 @@ function newTouchButtonsPaintableCompositeFactory()
 end
 
 
-function getInstance(::Type{TouchButtonsPaintableCompositeFactory}, inputMappingInterface, basicColor)
-        return newTouchButtonsPaintableComposite(inputMappingInterface, basicColor)
+function getInstance(::Type{TouchButtonsPaintableCompositeFactory}, inputMappingInterface::jOverloadType(:InputMappingInterface), basicColor::jOverloadType(:BasicColor))
+        return AllBinary.newTouchButtonsPaintableComposite(inputMappingInterface, basicColor)
 end
 

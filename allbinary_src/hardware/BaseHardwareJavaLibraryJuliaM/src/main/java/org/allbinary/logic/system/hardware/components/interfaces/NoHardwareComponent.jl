@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.interfaces
+# java-import org.allbinary.logic.string.StringUtil
+# java-interfaces NoHardwareComponent HardwareComponentInterface
 
 mutable struct NoHardwareComponent <: JObject
     NoHardwareComponent() = new()
@@ -24,7 +26,7 @@ const NoHardwareComponent_instanceSet = Ref(false)
 function staticGet_instance(::Type{NoHardwareComponent})
     if !NoHardwareComponent_instanceSet[]
         NoHardwareComponent_instanceSet[] = true
-        NoHardwareComponent_instanceValue[] = newNoHardwareComponent()
+        NoHardwareComponent_instanceValue[] = AllBinary.newNoHardwareComponent()
     end
     NoHardwareComponent_instanceValue[]
 end
@@ -53,7 +55,7 @@ function getInstance(::Type{NoHardwareComponent})
 end
 
 
-function compareTo(this::NoHardwareComponent, componentInterface)
+function compareTo(this::NoHardwareComponent, componentInterface::jOverloadType(:HardwareComponentInterface))
         if this == componentInterface
             return true
         end

@@ -1,10 +1,13 @@
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
+# java-import org.allbinary.game.GameAdState
+# java-import org.allbinary.logic.system.SoftwareInformation
+# java-interfaces GameAdStateFactory GameAdStateFactoryInterface
 
 mutable struct GameAdStateFactory <: JObject
     gameAdStateArray::Any
     gameAdState::Any
-    GameAdStateFactory() = new()
+    GameAdStateFactory() = new(nothing, nothing)
 end
 
 const GameAdStateFactory_instanceValue = Ref{Any}(nothing)
@@ -12,7 +15,7 @@ const GameAdStateFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameAdStateFactory})
     if !GameAdStateFactory_instanceSet[]
         GameAdStateFactory_instanceSet[] = true
-        GameAdStateFactory_instanceValue[] = newGameAdStateFactory()
+        GameAdStateFactory_instanceValue[] = AllBinary.newGameAdStateFactory()
     end
     GameAdStateFactory_instanceValue[]
 end
@@ -22,10 +25,8 @@ function staticSet_instance(::Type{GameAdStateFactory}, value)
 end
 
 function initFieldsGameAdStateFactory(this::GameAdStateFactory)
-    this.gameAdStateArray = nothing
-    this.gameAdState = nothing
-    this.gameAdStateArray = Any[newGameAdState(newAppNameLicensingAdConfiguration())]
-    this.gameAdState = this.gameAdStateArray[Int32(0) + 1]
+    this.gameAdStateArray = Any[AllBinary.newGameAdState(AllBinary.newAppNameLicensingAdConfiguration())]
+    this.gameAdState = this.gameAdStateArray[(0 % Int32) + 1]
     nothing
 end
 
@@ -50,9 +51,9 @@ function getCurrentInstance(this::GameAdStateFactory)
 end
 
 
-function getInstanceForApp(this::GameAdStateFactory, softwareInformation)
-        this.gameAdState = this.gameAdStateArray[Int32(0) + 1]
-        return this.gameAdStateArray[Int32(0) + 1]
+function getInstanceForApp(this::GameAdStateFactory, softwareInformation::jOverloadType(:SoftwareInformation))
+        this.gameAdState = this.gameAdStateArray[(0 % Int32) + 1]
+        return this.gameAdStateArray[(0 % Int32) + 1]
 end
 
 

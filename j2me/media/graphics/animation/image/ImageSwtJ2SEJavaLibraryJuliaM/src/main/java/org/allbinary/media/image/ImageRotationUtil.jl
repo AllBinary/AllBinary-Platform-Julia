@@ -14,11 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureFactory
+# java-import org.allbinary.image.opengles.OpenGLESImage
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.eclipse.swt.graphics.GC
+# java-import org.microemu.device.swt.SwtImmutableImage
+# java-import org.microemu.device.swt.SwtMutableImage
 
 mutable struct ImageRotationUtil <: JObject
     imageSwtRotationUtil::Any
     features::Any
-    ImageRotationUtil() = new()
+    ImageRotationUtil() = new(nothing, nothing)
 end
 
 const ImageRotationUtil_instanceValue = Ref{Any}(nothing)
@@ -26,7 +34,7 @@ const ImageRotationUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ImageRotationUtil})
     if !ImageRotationUtil_instanceSet[]
         ImageRotationUtil_instanceSet[] = true
-        ImageRotationUtil_instanceValue[] = newImageRotationUtil()
+        ImageRotationUtil_instanceValue[] = AllBinary.newImageRotationUtil()
     end
     ImageRotationUtil_instanceValue[]
 end
@@ -36,8 +44,6 @@ function staticSet_instance(::Type{ImageRotationUtil}, value)
 end
 
 function initFieldsImageRotationUtil(this::ImageRotationUtil)
-    this.imageSwtRotationUtil = nothing
-    this.features = nothing
     this.imageSwtRotationUtil = AllBinary.getInstance(ImageSwtRotationUtil)
     this.features = AllBinary.getInstance(Features)
     nothing
@@ -56,13 +62,14 @@ function initImageRotationUtil(this::ImageRotationUtil)
 end
 
 function newImageRotationUtil()
+    initializeJavaClass(ImageRotationUtil)
     this = ImageRotationUtil()
     initImageRotationUtil(this)
     this
 end
 
 
-function rotateImage(this::ImageRotationUtil, originalImage, image, totalAngle)
+function rotateImage(this::ImageRotationUtil, originalImage::jOverloadType(:Image), image::jOverloadType(:Image), totalAngle)
         local originalImage2 = originalImage
         if AllBinary.isFeature(this.features, AllBinary.getInstance(OpenGLFeatureFactory).OPENGL)
             if AllBinary.getType(image) >= staticGet_TYPE(OpenGLESImage)
@@ -88,7 +95,7 @@ function rotateImage(this::ImageRotationUtil, originalImage, image, totalAngle)
 end
 
 
-function createRotatedImage(this::ImageRotationUtil, originalImage, rotationInDegrees)
+function createRotatedImage(this::ImageRotationUtil, originalImage::jOverloadType(:Image), rotationInDegrees)
         return originalImage
 end
 

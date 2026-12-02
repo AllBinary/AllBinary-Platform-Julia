@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.weapon
+# java-import org.allbinary.util.CircularIndexUtil
 
 mutable struct WeaponLayerArrayLayerCircularStaticPool <: JObject
     MAX::Int32
@@ -21,7 +22,7 @@ mutable struct WeaponLayerArrayLayerCircularStaticPool <: JObject
     WEAPONLAYER_ARRAY::Any
     TWO_WEAPONLAYER_ARRAY::Any
     THREE_WEAPONLAYER_ARRAY::Any
-    WeaponLayerArrayLayerCircularStaticPool() = new()
+    WeaponLayerArrayLayerCircularStaticPool() = new(Int32(0), nothing, nothing, nothing, nothing)
 end
 
 const WeaponLayerArrayLayerCircularStaticPool_instanceValue = Ref{Any}(nothing)
@@ -29,7 +30,7 @@ const WeaponLayerArrayLayerCircularStaticPool_instanceSet = Ref(false)
 function staticGet_instance(::Type{WeaponLayerArrayLayerCircularStaticPool})
     if !WeaponLayerArrayLayerCircularStaticPool_instanceSet[]
         WeaponLayerArrayLayerCircularStaticPool_instanceSet[] = true
-        WeaponLayerArrayLayerCircularStaticPool_instanceValue[] = newWeaponLayerArrayLayerCircularStaticPool()
+        WeaponLayerArrayLayerCircularStaticPool_instanceValue[] = AllBinary.newWeaponLayerArrayLayerCircularStaticPool()
     end
     WeaponLayerArrayLayerCircularStaticPool_instanceValue[]
 end
@@ -39,14 +40,9 @@ function staticSet_instance(::Type{WeaponLayerArrayLayerCircularStaticPool}, val
 end
 
 function initFieldsWeaponLayerArrayLayerCircularStaticPool(this::WeaponLayerArrayLayerCircularStaticPool)
-    this.MAX = Int32(0)
-    this.circularIndexUtil = nothing
-    this.WEAPONLAYER_ARRAY = nothing
-    this.TWO_WEAPONLAYER_ARRAY = nothing
-    this.THREE_WEAPONLAYER_ARRAY = nothing
-    this.MAX = Int32(5)
+    this.MAX = (5 % Int32)
     this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, this.MAX)
-    this.WEAPONLAYER_ARRAY = jNewArray(Any, this.MAX * Int32(2), nothing)
+    this.WEAPONLAYER_ARRAY = jNewArray(Any, this.MAX * (2 % Int32), nothing)
     this.TWO_WEAPONLAYER_ARRAY = jNewArray(Any, this.MAX, nothing)
     this.THREE_WEAPONLAYER_ARRAY = jNewArray(Any, this.MAX, nothing)
     nothing
@@ -70,12 +66,12 @@ end
 
 function init(this::WeaponLayerArrayLayerCircularStaticPool)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < this.MAX
             try
-            this.WEAPONLAYER_ARRAY[index + 1] = jNewArray(Any, Int32(1), nothing)
-            this.TWO_WEAPONLAYER_ARRAY[index + 1] = jNewArray(Any, Int32(2), nothing)
-            this.THREE_WEAPONLAYER_ARRAY[index + 1] = jNewArray(Any, Int32(3), nothing)
+            this.WEAPONLAYER_ARRAY[index + 1] = jNewArray(Any, (1 % Int32), nothing)
+            this.TWO_WEAPONLAYER_ARRAY[index + 1] = jNewArray(Any, (2 % Int32), nothing)
+            this.THREE_WEAPONLAYER_ARRAY[index + 1] = jNewArray(Any, (3 % Int32), nothing)
             finally
                 index += Int32(1)
             end
@@ -89,11 +85,11 @@ end
 
 
 function getWeaponLayerArrays(this::WeaponLayerArrayLayerCircularStaticPool, size)
-        if size == Int32(1)
+        if size == (1 % Int32)
             return this.WEAPONLAYER_ARRAY
-        elseif size == Int32(2)
+        elseif size == (2 % Int32)
             return this.TWO_WEAPONLAYER_ARRAY
-        elseif size == Int32(3)
+        elseif size == (3 % Int32)
             return this.THREE_WEAPONLAYER_ARRAY
         end
         throw(jNewException("RuntimeException", ""))

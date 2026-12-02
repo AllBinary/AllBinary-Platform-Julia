@@ -20,7 +20,7 @@ mutable struct LicenseInitInfoUtil <: JObject
     ABOUT::Any
     PRIVACY_POLICY::Any
     OFFICIAL_ALLBINARY_SERVICES_SERVER::Any
-    LicenseInitInfoUtil() = new()
+    LicenseInitInfoUtil() = new(nothing, nothing, nothing, nothing)
 end
 
 const LicenseInitInfoUtil_instanceValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const LicenseInitInfoUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{LicenseInitInfoUtil})
     if !LicenseInitInfoUtil_instanceSet[]
         LicenseInitInfoUtil_instanceSet[] = true
-        LicenseInitInfoUtil_instanceValue[] = newLicenseInitInfoUtil()
+        LicenseInitInfoUtil_instanceValue[] = AllBinary.newLicenseInitInfoUtil()
     end
     LicenseInitInfoUtil_instanceValue[]
 end
@@ -38,10 +38,6 @@ function staticSet_instance(::Type{LicenseInitInfoUtil}, value)
 end
 
 function initFieldsLicenseInitInfoUtil(this::LicenseInitInfoUtil)
-    this.INITFILENAME = nothing
-    this.ABOUT = nothing
-    this.PRIVACY_POLICY = nothing
-    this.OFFICIAL_ALLBINARY_SERVICES_SERVER = nothing
     this.INITFILENAME = "licenseinitdata.dat"
     this.ABOUT = "about"
     this.PRIVACY_POLICY = "privacy_policy"
@@ -56,8 +52,15 @@ end
 
 
 function setFilePath(this::LicenseInitInfoUtil, filePath)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         nothing
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
@@ -68,27 +71,49 @@ function initLicenseInitInfoUtil(this::LicenseInitInfoUtil)
 end
 
 function newLicenseInitInfoUtil()
+    initializeJavaClass(LicenseInitInfoUtil)
     this = LicenseInitInfoUtil()
     initLicenseInitInfoUtil(this)
     this
 end
 
 
-function write(this::LicenseInitInfoUtil, initData)
+function write(this::LicenseInitInfoUtil, initData::jOverloadType(:LicenseInitInfo))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         nothing
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function read(this::LicenseInitInfoUtil)
-        return AllBinary.readAgain(this, Int32(0))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
+        return AllBinary.readAgain(this, (0 % Int32))
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function readAgain(this::LicenseInitInfoUtil, initializeCounter)
-        local licenseInitInfo = newLicenseInitInfo()
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
+        local licenseInitInfo = AllBinary.newLicenseInitInfo()
         AllBinary.clearServers(licenseInitInfo)
         AllBinary.addServer(licenseInitInfo, this.OFFICIAL_ALLBINARY_SERVICES_SERVER)
         return licenseInitInfo
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

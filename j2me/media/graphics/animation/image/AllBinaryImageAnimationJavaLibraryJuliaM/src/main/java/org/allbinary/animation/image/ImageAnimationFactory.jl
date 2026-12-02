@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehaviorFactory
+# java-import org.allbinary.graphics.opengles.OpenGLUtil
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
 
 # extends BaseImageAnimationFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ImageAnimationFactory <: JObject
@@ -26,17 +31,18 @@ function initFieldsImageAnimationFactory(this::ImageAnimationFactory)
 end
 
 
-function createFactory(::Type{ImageAnimationFactory}, image)
-        return newImageAnimationFactory(image, AllBinary.getWidth(image), AllBinary.getHeight(image), Int32(0), Int32(0), AllBinary.getInstance(AnimationBehaviorFactory))
+function createFactory(::Type{ImageAnimationFactory}, image::jOverloadType(:Image))
+        return AllBinary.newImageAnimationFactory(image, AllBinary.getWidth(image), AllBinary.getHeight(image), (0 % Int32), (0 % Int32), AllBinary.getInstance(AnimationBehaviorFactory))
 end
 
 
-function initImageAnimationFactory(this::ImageAnimationFactory, image, width, height, dx, dy, animationBehaviorFactory)
-        initBaseImageAnimationFactory(this, image, AllBinary.getArrayInstance(PrimitiveIntUtil), width, height, dx, dy, animationBehaviorFactory)
+function initImageAnimationFactory(this::ImageAnimationFactory, image::jOverloadType(:Image), width, height, dx, dy, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        jInitBase(:BaseImageAnimationFactory, this, image, AllBinary.getArrayInstance(PrimitiveIntUtil), width, height, dx, dy, animationBehaviorFactory)
         nothing
 end
 
-function newImageAnimationFactory(image, width, height, dx, dy, animationBehaviorFactory)
+function newImageAnimationFactory(image::jOverloadType(:Image), width, height, dx, dy, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+    initializeJavaClass(ImageAnimationFactory)
     this = ImageAnimationFactory()
     initImageAnimationFactory(this, image, width, height, dx, dy, animationBehaviorFactory)
     this
@@ -47,11 +53,11 @@ function getInstance(this::ImageAnimationFactory, instanceId)
         local scaledImage = AllBinary.createImage(this.animationFactoryImageScaleUtil, AllBinary.getImage(this), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
         local openGLUtil = AllBinary.getInstance(OpenGLUtil)
         scaledImage = AllBinary.addImage(openGLUtil, scaledImage)
-        if this.animationFactoryInitializationVisitor.dx != Int32(0) || this.animationFactoryInitializationVisitor.dy != Int32(0)
+        if this.animationFactoryInitializationVisitor.dx != (0 % Int32) || this.animationFactoryInitializationVisitor.dy != (0 % Int32)
             AllBinary.processAdjust(this.animationFactoryImageScaleUtil, this)
-            return newAdjustedImageAnimation(scaledImage, this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+            return AllBinary.newAdjustedImageAnimation(scaledImage, this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
         else
-            return newImageAnimation(scaledImage, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+            return AllBinary.newImageAnimation(scaledImage, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
         end
 end
 

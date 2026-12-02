@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.path
+# java-import org.allbinary.logic.string.StringUtil
 
 # extends AbPath: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AbFilePath <: JObject
@@ -27,7 +28,7 @@ end
 
 
 function initAbFilePath(this::AbFilePath, aPath)
-        initAbPath(this, AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(StringUtil).EMPTY_STRING)
+        jInitBase(:AbPath, this, AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(StringUtil).EMPTY_STRING)
         local pathData = AllBinary.getInstance(AbPathData)
         local abPathUtil = AllBinary.getInstance(PathUtil)
         this.schema = AllBinary.getSchema(this, aPath)
@@ -37,6 +38,7 @@ function initAbFilePath(this::AbFilePath, aPath)
 end
 
 function newAbFilePath(aPath)
+    initializeJavaClass(AbFilePath)
     this = AbFilePath()
     initAbFilePath(this, aPath)
     this

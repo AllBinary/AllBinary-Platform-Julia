@@ -14,6 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.Anchor
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.graphics.font.MyFontProcessor
+# java-import org.allbinary.graphics.font.UpdateMyFontInterface
+# java-import org.allbinary.graphics.font.UpdateMyFontProcessor
+# java-import org.allbinary.graphics.paint.Paintable
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-interfaces OwnershipPaintable UpdateMyFontInterface
 
 #J2SEForJ2ME
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
@@ -27,62 +39,54 @@ mutable struct OwnershipPaintable <: JObject
     anchor::Int32
     COPYRIGHT_Y::Int32
     beginWidth::Int32
-    OwnershipPaintable() = new()
+    OwnershipPaintable() = new(nothing, nothing, nothing, nothing, nothing, Int32(0), Int32(0), Int32(0), Int32(0))
 end
 
 
 function initFieldsOwnershipPaintable(this::OwnershipPaintable)
-    this.logUtil = nothing
-    this.displayInfo = nothing
-    this.myFontProcessor = nothing
-    this.COPYRIGHT = nothing
-    this.basicColor = nothing
-    this.color = Int32(0)
-    this.anchor = Int32(0)
-    this.COPYRIGHT_Y = Int32(0)
-    this.beginWidth = Int32(0)
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.displayInfo = AllBinary.getInstance(DisplayInfoSingleton)
-    this.myFontProcessor = newUpdateMyFontProcessor(this)
+    this.myFontProcessor = AllBinary.newUpdateMyFontProcessor(this)
     this.COPYRIGHT = "AllBinary Copyright (c) 2011"
     this.basicColor = AllBinary.getInstance(BasicColorFactory).WHITE
     this.color = AllBinary.intValue(this.basicColor)
     this.anchor = staticGet_TOP_LEFT(Anchor)
-    this.COPYRIGHT_Y = Int32(0)
-    this.beginWidth = Int32(0)
+    
+    
     nothing
 end
 
 
 function getInstance(::Type{OwnershipPaintable})
-        return newOwnershipPaintable()
+        return AllBinary.newOwnershipPaintable()
 end
 
 
 function initOwnershipPaintable(this::OwnershipPaintable)
-        initPaintable(this)
+        jInitBase(:Paintable, this)
         initFieldsOwnershipPaintable(this)
         nothing
         nothing
 end
 
 function newOwnershipPaintable()
+    initializeJavaClass(OwnershipPaintable)
     this = OwnershipPaintable()
     initOwnershipPaintable(this)
     this
 end
 
 
-function updateMeasurement(this::OwnershipPaintable, graphics)
+function updateMeasurement(this::OwnershipPaintable, graphics::jOverloadType(:Graphics))
         local font = AllBinary.getFont(graphics)
-        this.COPYRIGHT_Y = Int32(2) * AllBinary.getHeight(font)
-        this.beginWidth = (AllBinary.stringWidth(font, this.COPYRIGHT) >> Int32(1))
+        this.COPYRIGHT_Y = (2 % Int32) * AllBinary.getHeight(font)
+        this.beginWidth = (AllBinary.stringWidth(font, this.COPYRIGHT) >> (1 % Int32))
         this.myFontProcessor = AllBinary.getInstance(MyFontProcessor)
         nothing
 end
 
 
-function setBasicColorP(this::OwnershipPaintable, basicColor)
+function setBasicColorP(this::OwnershipPaintable, basicColor::jOverloadType(:BasicColor))
         this.basicColor = basicColor
         this.color = AllBinary.intValue(basicColor)
         nothing
@@ -94,7 +98,7 @@ function getBasicColorP(this::OwnershipPaintable)
 end
 
 
-function paint(this::OwnershipPaintable, graphics)
+function paint(this::OwnershipPaintable, graphics::jOverloadType(:Graphics))
         AllBinary.process(this.myFontProcessor, graphics)
         AllBinary.setColor(graphics, this.color)
         local halfWidth::Int32 = AllBinary.getLastHalfWidth(this.displayInfo)

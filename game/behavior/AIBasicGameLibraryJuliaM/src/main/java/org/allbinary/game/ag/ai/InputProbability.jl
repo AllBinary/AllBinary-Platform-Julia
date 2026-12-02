@@ -14,13 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.time.TimeDelayHelper
+# java-import org.allbinary.util.ABHashtable
 
 mutable struct InputProbability <: JObject
     likelyhoodIntegerArray::Any
     repeatLikelyhoodIntegerArray::Any
     max::Int32
     timeDelayHelper::Any
-    InputProbability() = new()
+    InputProbability() = new(nothing, nothing, Int32(0), nothing)
 end
 
 const InputProbability_INPUT_PROBABILITYValue = Ref{Any}(nothing)
@@ -28,7 +32,7 @@ const InputProbability_INPUT_PROBABILITYSet = Ref(false)
 function staticGet_INPUT_PROBABILITY(::Type{InputProbability})
     if !InputProbability_INPUT_PROBABILITYSet[]
         InputProbability_INPUT_PROBABILITYSet[] = true
-        InputProbability_INPUT_PROBABILITYValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0))
+        InputProbability_INPUT_PROBABILITYValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (0 % Int32))
     end
     InputProbability_INPUT_PROBABILITYValue[]
 end
@@ -38,10 +42,6 @@ function staticSet_INPUT_PROBABILITY(::Type{InputProbability}, value)
 end
 
 function initFieldsInputProbability(this::InputProbability)
-    this.likelyhoodIntegerArray = nothing
-    this.repeatLikelyhoodIntegerArray = nothing
-    this.max = Int32(0)
-    this.timeDelayHelper = nothing
     
     
     
@@ -50,7 +50,7 @@ function initFieldsInputProbability(this::InputProbability)
 end
 
 
-function initInputProbability(this::InputProbability, likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, max, timeDelayHelper)
+function initInputProbability(this::InputProbability, likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, max, timeDelayHelper::jOverloadType(:TimeDelayHelper))
         initFieldsInputProbability(this)
         this.likelyhoodIntegerArray = likelyhoodIntegerArray
         this.repeatLikelyhoodIntegerArray = repeatLikelyhoodIntegerArray
@@ -59,7 +59,8 @@ function initInputProbability(this::InputProbability, likelyhoodIntegerArray, re
         nothing
 end
 
-function newInputProbability(likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, max, timeDelayHelper)
+function newInputProbability(likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, max, timeDelayHelper::jOverloadType(:TimeDelayHelper))
+    initializeJavaClass(InputProbability)
     this = InputProbability()
     initInputProbability(this, likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, max, timeDelayHelper)
     this

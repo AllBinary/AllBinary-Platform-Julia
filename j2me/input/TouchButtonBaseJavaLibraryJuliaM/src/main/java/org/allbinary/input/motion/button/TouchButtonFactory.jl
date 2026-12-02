@@ -14,13 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListUtil
 
 mutable struct TouchButtonFactory <: JObject
     LIST::Any
     list::Any
     savedList::Any
     saved::Bool
-    TouchButtonFactory() = new()
+    TouchButtonFactory() = new(nothing, nothing, nothing, false)
 end
 
 const TouchButtonFactory_SINGLETONValue = Ref{Any}(nothing)
@@ -28,7 +30,7 @@ const TouchButtonFactory_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{TouchButtonFactory})
     if !TouchButtonFactory_SINGLETONSet[]
         TouchButtonFactory_SINGLETONSet[] = true
-        TouchButtonFactory_SINGLETONValue[] = newTouchButtonFactory()
+        TouchButtonFactory_SINGLETONValue[] = AllBinary.newTouchButtonFactory()
     end
     TouchButtonFactory_SINGLETONValue[]
 end
@@ -38,10 +40,6 @@ function staticSet_SINGLETON(::Type{TouchButtonFactory}, value)
 end
 
 function initFieldsTouchButtonFactory(this::TouchButtonFactory)
-    this.LIST = nothing
-    this.list = nothing
-    this.savedList = nothing
-    this.saved = false
     this.LIST = AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
     this.list = this.LIST
     this.savedList = this.LIST
@@ -62,6 +60,7 @@ function initTouchButtonFactory(this::TouchButtonFactory)
 end
 
 function newTouchButtonFactory()
+    initializeJavaClass(TouchButtonFactory)
     this = TouchButtonFactory()
     initTouchButtonFactory(this)
     this
@@ -75,7 +74,10 @@ function defaultList(this::TouchButtonFactory)
 end
 
 
-function toggle(this::TouchButtonFactory, save, list)
+function toggle(this::TouchButtonFactory, save, list::jOverloadType(:BasicArrayList))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         if list !== AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))
             this.savedList = list
             if !this.saved
@@ -96,10 +98,14 @@ function toggle(this::TouchButtonFactory, save, list)
             end
         end
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function setList(this::TouchButtonFactory, list)
+function setList(this::TouchButtonFactory, list::jOverloadType(:BasicArrayList))
         if list === nothing
             throw(jNewException("Exception", "Null List"))
         end

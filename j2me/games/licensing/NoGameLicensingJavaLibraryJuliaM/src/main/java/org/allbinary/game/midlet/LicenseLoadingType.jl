@@ -32,6 +32,7 @@ function initLicenseLoadingType(this::LicenseLoadingType, name)
 end
 
 function newLicenseLoadingType(name)
+    initializeJavaClass(LicenseLoadingType)
     this = LicenseLoadingType()
     initLicenseLoadingType(this, name)
     this

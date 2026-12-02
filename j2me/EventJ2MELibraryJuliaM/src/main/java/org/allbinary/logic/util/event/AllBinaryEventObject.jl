@@ -14,10 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.event
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.logic.NullUtil
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
+# java-import jsinterop.annotations.JsProperty
 
 mutable struct AllBinaryEventObject <: JObject
     source::Any
-    AllBinaryEventObject() = new()
+    AllBinaryEventObject() = new(nothing)
 end
 
 const AllBinaryEventObject_NULL_EVENTValue = Ref{Any}(nothing)
@@ -25,7 +30,7 @@ const AllBinaryEventObject_NULL_EVENTSet = Ref(false)
 function staticGet_NULL_EVENT(::Type{AllBinaryEventObject})
     if !AllBinaryEventObject_NULL_EVENTSet[]
         AllBinaryEventObject_NULL_EVENTSet[] = true
-        AllBinaryEventObject_NULL_EVENTValue[] = newAllBinaryEventObject(AllBinary.getInstance(NullUtil).NULL_OBJECT)
+        AllBinaryEventObject_NULL_EVENTValue[] = AllBinary.newAllBinaryEventObject(AllBinary.getInstance(NullUtil).NULL_OBJECT)
     end
     AllBinaryEventObject_NULL_EVENTValue[]
 end
@@ -35,7 +40,6 @@ function staticSet_NULL_EVENT(::Type{AllBinaryEventObject}, value)
 end
 
 function initFieldsAllBinaryEventObject(this::AllBinaryEventObject)
-    this.source = nothing
     
     nothing
 end
@@ -48,6 +52,7 @@ function initAllBinaryEventObject(this::AllBinaryEventObject, anyType)
 end
 
 function newAllBinaryEventObject(anyType)
+    initializeJavaClass(AllBinaryEventObject)
     this = AllBinaryEventObject()
     initAllBinaryEventObject(this, anyType)
     this

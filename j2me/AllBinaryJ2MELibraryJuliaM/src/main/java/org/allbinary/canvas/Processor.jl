@@ -24,7 +24,7 @@ const Processor_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{Processor})
     if !Processor_SINGLETONSet[]
         Processor_SINGLETONSet[] = true
-        Processor_SINGLETONValue[] = newProcessor()
+        Processor_SINGLETONValue[] = AllBinary.newProcessor()
     end
     Processor_SINGLETONValue[]
 end

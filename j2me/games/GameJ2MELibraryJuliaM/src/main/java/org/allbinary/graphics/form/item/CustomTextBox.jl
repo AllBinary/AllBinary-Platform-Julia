@@ -14,36 +14,50 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
+# java-import javax.microedition.lcdui.CommandListener
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.J2MEUtil
+# java-import org.allbinary.game.displayable.canvas.GameCommandCanvas
+# java-import org.allbinary.game.input.Input
+# java-import org.allbinary.game.input.InputFactory
+# java-import org.allbinary.game.input.PlatformKeyFactory
+# java-import org.allbinary.game.input.event.RawKeyEventListener
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.form.item.validation.TextItemVisitor
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonSeps
+# java-interfaces CustomTextBox RawKeyEventListener
 
 # extends GameCommandCanvas: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CustomTextBox <: JObject
     textFieldItem::Any
     inputFactory::Any
-    CustomTextBox() = new()
+    CustomTextBox() = new(nothing, nothing)
 end
 
 
 function initFieldsCustomTextBox(this::CustomTextBox)
-    this.textFieldItem = nothing
-    this.inputFactory = nothing
     
     this.inputFactory = AllBinary.getInstance(InputFactory)
     nothing
 end
 
 
-function initCustomTextBox(this::CustomTextBox, cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
-        initGameCommandCanvas(this, cmdListener, label, backgroundBasicColor, foregroundBasicColor)
+function initCustomTextBox(this::CustomTextBox, cmdListener::jOverloadType(:CommandListener), label, text, maxSize, constraints, font::jOverloadType(:Font), backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+        jInitBase(:GameCommandCanvas, this, cmdListener, label, backgroundBasicColor, foregroundBasicColor)
         initFieldsCustomTextBox(this)
         local stringUtil = AllBinary.getInstance(StringUtil)
-        local textFieldItem = newABTextFieldItem(this, newTextItemVisitor(), stringUtil.EMPTY_STRING, stringUtil.EMPTY_STRING, maxSize, Int32(0), stringUtil.EMPTY_STRING, font, backgroundBasicColor, foregroundBasicColor)
+        local textFieldItem = AllBinary.newABTextFieldItem(this, AllBinary.newTextItemVisitor(), stringUtil.EMPTY_STRING, stringUtil.EMPTY_STRING, maxSize, (0 % Int32), stringUtil.EMPTY_STRING, font, backgroundBasicColor, foregroundBasicColor)
         AllBinary.setString(textFieldItem, text)
         this.textFieldItem = textFieldItem
         AllBinary.setTitle(this, label)
         nothing
 end
 
-function newCustomTextBox(cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
+function newCustomTextBox(cmdListener::jOverloadType(:CommandListener), label, text, maxSize, constraints, font::jOverloadType(:Font), backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(CustomTextBox)
     this = CustomTextBox()
     initCustomTextBox(this, cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
     this
@@ -57,33 +71,33 @@ end
 
 
 function onEventRaw(this::CustomTextBox, keyCode, deviceId, repeated)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), this.commonStrings.START), keyCode)), this, "onEvent")
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), this.commonStrings.START), keyCode)), this, "onEvent")
         AllBinary.keyPressedByDevice(this, keyCode, deviceId)
         nothing
 end
 
 
 function keyPressed(this::CustomTextBox, keyCode)
-        AllBinary.keyPressedByDevice(this, keyCode, Int32(0))
+        AllBinary.keyPressedByDevice(this, keyCode, (0 % Int32))
         nothing
 end
 
 
 function keyReleased(this::CustomTextBox, keyCode)
-        AllBinary.keyReleasedByDevice(this, keyCode, Int32(0))
+        AllBinary.keyReleasedByDevice(this, keyCode, (0 % Int32))
         nothing
 end
 
 
 function keyRepeated(this::CustomTextBox, keyCode)
-        AllBinary.keyRepeatedByDevice(this, keyCode, Int32(0))
+        AllBinary.keyRepeatedByDevice(this, keyCode, (0 % Int32))
         nothing
 end
 
 
 function keyPressedByDevice(this::CustomTextBox, keyCode, deviceId)
         try
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonSeps).SPACE), keyCode)), this, this.gameInputStrings.KEY_PRESSED)
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), AllBinary.getInstance(CommonSeps).SPACE), keyCode)), this, this.gameInputStrings.KEY_PRESSED)
             local platformKeyFactory = AllBinary.getInstance(PlatformKeyFactory)
             local input = AllBinary.getInstanceById(this.inputFactory, keyCode)
             if AllBinary.isSubmission(platformKeyFactory, input)
@@ -104,20 +118,20 @@ function keyReleasedByDevice(this::CustomTextBox, keyCode, deviceId)
 end
 
 
-function paint(this::CustomTextBox, graphics)
+function paint(this::CustomTextBox, graphics::jOverloadType(:Graphics))
         AllBinary.setColor(graphics, this.backgroundColor)
-        AllBinary.fillRect(graphics, Int32(0), Int32(0), AllBinary.getLastWidth(this.displayInfo), AllBinary.getLastHeight(this.displayInfo))
+        AllBinary.fillRect(graphics, (0 % Int32), (0 % Int32), AllBinary.getLastWidth(this.displayInfo), AllBinary.getLastHeight(this.displayInfo))
         AllBinary.setColor(graphics, this.foregroundColor)
         if !AllBinary.isJ2ME(J2MEUtil)
-            AllBinary.drawString(graphics, AllBinary.getTitle(this), Int32(8), Int32(1), Int32(0))
+            AllBinary.drawString(graphics, AllBinary.getTitle(this), (8 % Int32), (1 % Int32), (0 % Int32))
         end
-        AllBinary.paintXY(this, graphics, Int32(8), AllBinary.getHeight(AllBinary.getFont(graphics)) + Int32(2))
-        AllBinary.paint(this, graphics)
+        AllBinary.paintXY(this, graphics, (8 % Int32), jAdd(AllBinary.getHeight(AllBinary.getFont(graphics)), (2 % Int32)))
+        jSuperInvoke(AllBinary.paint, GameCommandCanvas, this, graphics)
         nothing
 end
 
 
-function paintXY(this::CustomTextBox, graphics, x, y)
+function paintXY(this::CustomTextBox, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.paintXY(this.textFieldItem, graphics, x, y)
         nothing
 end

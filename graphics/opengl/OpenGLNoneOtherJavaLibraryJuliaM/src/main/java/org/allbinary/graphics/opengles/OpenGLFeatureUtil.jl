@@ -24,7 +24,7 @@ const OpenGLFeatureUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLFeatureUtil})
     if !OpenGLFeatureUtil_instanceSet[]
         OpenGLFeatureUtil_instanceSet[] = true
-        OpenGLFeatureUtil_instanceValue[] = newOpenGLFeatureUtil()
+        OpenGLFeatureUtil_instanceValue[] = AllBinary.newOpenGLFeatureUtil()
     end
     OpenGLFeatureUtil_instanceValue[]
 end
@@ -50,6 +50,7 @@ function initOpenGLFeatureUtil(this::OpenGLFeatureUtil)
 end
 
 function newOpenGLFeatureUtil()
+    initializeJavaClass(OpenGLFeatureUtil)
     this = OpenGLFeatureUtil()
     initOpenGLFeatureUtil(this)
     this

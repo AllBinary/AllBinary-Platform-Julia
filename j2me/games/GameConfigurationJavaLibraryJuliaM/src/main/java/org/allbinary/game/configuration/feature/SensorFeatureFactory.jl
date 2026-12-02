@@ -24,7 +24,7 @@ mutable struct SensorFeatureFactory <: JObject
     YAW_MINUS_LEFT_PLUS_RIGHT::Any
     PITCH::Any
     ROLL::Any
-    SensorFeatureFactory() = new()
+    SensorFeatureFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const SensorFeatureFactory_instanceValue = Ref{Any}(nothing)
@@ -32,7 +32,7 @@ const SensorFeatureFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{SensorFeatureFactory})
     if !SensorFeatureFactory_instanceSet[]
         SensorFeatureFactory_instanceSet[] = true
-        SensorFeatureFactory_instanceValue[] = newSensorFeatureFactory()
+        SensorFeatureFactory_instanceValue[] = AllBinary.newSensorFeatureFactory()
     end
     SensorFeatureFactory_instanceValue[]
 end
@@ -42,22 +42,14 @@ function staticSet_instance(::Type{SensorFeatureFactory}, value)
 end
 
 function initFieldsSensorFeatureFactory(this::SensorFeatureFactory)
-    this.NO_ORIENTATION = nothing
-    this.ORIENTATION_SENSORS = nothing
-    this.SIMULATED_ORIENTATION_SENSORS = nothing
-    this.YAW = nothing
-    this.YAW_MINUS_RIGHT_PLUS_LEFT = nothing
-    this.YAW_MINUS_LEFT_PLUS_RIGHT = nothing
-    this.PITCH = nothing
-    this.ROLL = nothing
-    this.NO_ORIENTATION = newSensorFeature("No Orientation")
-    this.ORIENTATION_SENSORS = newSensorFeature("Orientation Sensors")
-    this.SIMULATED_ORIENTATION_SENSORS = newSensorFeature("Simulated Orientation Sensors")
-    this.YAW = newSensorFeature("Yaw")
-    this.YAW_MINUS_RIGHT_PLUS_LEFT = newSensorFeature("Yaw -Right +Left")
-    this.YAW_MINUS_LEFT_PLUS_RIGHT = newSensorFeature("Yaw -Left +Right ")
-    this.PITCH = newSensorFeature("Pitch")
-    this.ROLL = newSensorFeature("Roll")
+    this.NO_ORIENTATION = AllBinary.newSensorFeature("No Orientation")
+    this.ORIENTATION_SENSORS = AllBinary.newSensorFeature("Orientation Sensors")
+    this.SIMULATED_ORIENTATION_SENSORS = AllBinary.newSensorFeature("Simulated Orientation Sensors")
+    this.YAW = AllBinary.newSensorFeature("Yaw")
+    this.YAW_MINUS_RIGHT_PLUS_LEFT = AllBinary.newSensorFeature("Yaw -Right +Left")
+    this.YAW_MINUS_LEFT_PLUS_RIGHT = AllBinary.newSensorFeature("Yaw -Left +Right ")
+    this.PITCH = AllBinary.newSensorFeature("Pitch")
+    this.ROLL = AllBinary.newSensorFeature("Roll")
     nothing
 end
 
@@ -74,6 +66,7 @@ function initSensorFeatureFactory(this::SensorFeatureFactory)
 end
 
 function newSensorFeatureFactory()
+    initializeJavaClass(SensorFeatureFactory)
     this = SensorFeatureFactory()
     initSensorFeatureFactory(this)
     this

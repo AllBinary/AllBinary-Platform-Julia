@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.layer.NamedInterface
+# java-interfaces CompleteMotionGestureInputInterface NamedInterface
 
 # Java interface CompleteMotionGestureInputInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type CompleteMotionGestureInputInterface <: JObject end

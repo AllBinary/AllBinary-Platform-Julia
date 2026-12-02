@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.touch.action
+# java-import org.allbinary.game.input.PlatformInputMappingFactory
+# java-import org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent
+# java-import org.allbinary.input.motion.gesture.TouchMotionGestureFactory
+# java-import org.allbinary.logic.NullUtil
 
 # extends GameKeyCompleteMotionGestureInputEvent: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct UpTouchInputToGameKeyEventAction <: JObject
@@ -41,18 +45,19 @@ end
 
 function getInstance(::Type{UpTouchInputToGameKeyEventAction})
         if staticGet_instance(UpTouchInputToGameKeyEventAction) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(UpTouchInputToGameKeyEventAction, newUpTouchInputToGameKeyEventAction())
+            staticSet_instance(UpTouchInputToGameKeyEventAction, AllBinary.newUpTouchInputToGameKeyEventAction())
         end
         return (staticGet_instance(UpTouchInputToGameKeyEventAction))
 end
 
 
 function initUpTouchInputToGameKeyEventAction(this::UpTouchInputToGameKeyEventAction)
-        initGameKeyCompleteMotionGestureInputEvent(this, "Up Action", AllBinary.getInstance(TouchMotionGestureFactory).UP, AllBinary.getInputMapping(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))))
+        jInitBase(:GameKeyCompleteMotionGestureInputEvent, this, "Up Action", AllBinary.getInstance(TouchMotionGestureFactory).UP, AllBinary.getInputMapping(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))))
         nothing
 end
 
 function newUpTouchInputToGameKeyEventAction()
+    initializeJavaClass(UpTouchInputToGameKeyEventAction)
     this = UpTouchInputToGameKeyEventAction()
     initUpTouchInputToGameKeyEventAction(this)
     this

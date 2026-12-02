@@ -14,10 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.solaris
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
+# java-import org.allbinary.logic.communication.log.config.type.LogConfigTypes
+# java-import org.allbinary.logic.system.os.GenericOperatingSystem
+# java-import org.allbinary.logic.system.os.NoOperatingSystem
+# java-import org.allbinary.logic.system.os.OperatingSystems
+# java-import org.allbinary.logic.system.os.SystemProperties
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct SolarisOperatingSystemFactory <: JObject
     logUtil::Any
-    SolarisOperatingSystemFactory() = new()
+    SolarisOperatingSystemFactory() = new(nothing)
 end
 
 const SolarisOperatingSystemFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +33,7 @@ const SolarisOperatingSystemFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{SolarisOperatingSystemFactory})
     if !SolarisOperatingSystemFactory_instanceSet[]
         SolarisOperatingSystemFactory_instanceSet[] = true
-        SolarisOperatingSystemFactory_instanceValue[] = newSolarisOperatingSystemFactory()
+        SolarisOperatingSystemFactory_instanceValue[] = AllBinary.newSolarisOperatingSystemFactory()
     end
     SolarisOperatingSystemFactory_instanceValue[]
 end
@@ -35,7 +43,6 @@ function staticSet_instance(::Type{SolarisOperatingSystemFactory}, value)
 end
 
 function initFieldsSolarisOperatingSystemFactory(this::SolarisOperatingSystemFactory)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
@@ -53,6 +60,7 @@ function initSolarisOperatingSystemFactory(this::SolarisOperatingSystemFactory)
 end
 
 function newSolarisOperatingSystemFactory()
+    initializeJavaClass(SolarisOperatingSystemFactory)
     this = SolarisOperatingSystemFactory()
     initSolarisOperatingSystemFactory(this)
     this
@@ -64,11 +72,11 @@ function getOperatingSystemInstance(this::SolarisOperatingSystemFactory)
             local operatingSystems = AllBinary.getInstance(OperatingSystems)
             local osName = AllBinary.getName(AllBinary.getInstance(SystemProperties))
             local operatingSystemInterface = nothing
-            if jCompareTo(osName, operatingSystems.SOLARIS) == Int32(0)
-                operatingSystemInterface = newSolarisOS()
+            if jCompareTo(osName, operatingSystems.SOLARIS) == (0 % Int32)
+                operatingSystemInterface = AllBinary.newSolarisOS()
             else
                 if AllBinary.isUnknownSpecificOSAllowed(operatingSystems)
-                    operatingSystemInterface = newSolarisOS()
+                    operatingSystemInterface = AllBinary.newSolarisOS()
                 else
                     throw(jNewException("Exception", jstr("Specific Solaris OS Not Supported: ") * jstr(osName)))
                 end

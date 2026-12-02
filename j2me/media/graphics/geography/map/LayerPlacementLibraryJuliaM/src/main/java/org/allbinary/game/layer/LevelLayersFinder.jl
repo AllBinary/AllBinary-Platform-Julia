@@ -14,10 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import java.util.Enumeration
+# java-import org.allbinary.layer.Layer
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.util.EnumerationUtil
 
 mutable struct LevelLayersFinder <: JObject
     enumerationUtil::Any
-    LevelLayersFinder() = new()
+    LevelLayersFinder() = new(nothing)
 end
 
 const LevelLayersFinder_instanceValue = Ref{Any}(nothing)
@@ -25,7 +32,7 @@ const LevelLayersFinder_instanceSet = Ref(false)
 function staticGet_instance(::Type{LevelLayersFinder})
     if !LevelLayersFinder_instanceSet[]
         LevelLayersFinder_instanceSet[] = true
-        LevelLayersFinder_instanceValue[] = newLevelLayersFinder()
+        LevelLayersFinder_instanceValue[] = AllBinary.newLevelLayersFinder()
     end
     LevelLayersFinder_instanceValue[]
 end
@@ -35,7 +42,6 @@ function staticSet_instance(::Type{LevelLayersFinder}, value)
 end
 
 function initFieldsLevelLayersFinder(this::LevelLayersFinder)
-    this.enumerationUtil = nothing
     this.enumerationUtil = AllBinary.getInstance(EnumerationUtil)
     nothing
 end
@@ -56,9 +62,9 @@ function getInstance(::Type{LevelLayersFinder})
 end
 
 
-function get(this::LevelLayersFinder, hashtable)
+function get(this::LevelLayersFinder, hashtable::jOverloadType(:ABHashtable))
         local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
-        local list = newBasicArrayListD()
+        local list = AllBinary.newBasicArrayListD()
         local enumeration = AllBinary.keys(hashtable)
         local layerHashtableCanBeNull = nothing
         local integerCanBeNull = nothing

@@ -24,7 +24,7 @@ const LoadedShaderManager_instanceSet = Ref(false)
 function staticGet_instance(::Type{LoadedShaderManager})
     if !LoadedShaderManager_instanceSet[]
         LoadedShaderManager_instanceSet[] = true
-        LoadedShaderManager_instanceValue[] = newShaderManager(-Int32(1), -Int32(1))
+        LoadedShaderManager_instanceValue[] = AllBinary.newShaderManager(-(1 % Int32), -(1 % Int32))
     end
     LoadedShaderManager_instanceValue[]
 end

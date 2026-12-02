@@ -14,6 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint.help
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.Anchor
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.graphics.font.MyFontProcessor
+# java-import org.allbinary.graphics.font.UpdateMyFontInterface
+# java-import org.allbinary.graphics.font.UpdateMyFontProcessor
+# java-import org.allbinary.graphics.paint.Paintable
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-interfaces HelpPaintable UpdateMyFontInterface
 
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HelpPaintable <: JObject
@@ -27,60 +39,51 @@ mutable struct HelpPaintable <: JObject
     titleBeginWidth::Int32
     beginWidthArray::Any
     charHeight::Int32
-    HelpPaintable() = new()
+    HelpPaintable() = new(nothing, nothing, nothing, Int32(0), nothing, nothing, nothing, Int32(0), nothing, Int32(0))
 end
 
 
 function initFieldsHelpPaintable(this::HelpPaintable)
-    this.displayInfo = nothing
-    this.updateMyFontProcessor = nothing
-    this.myFontProcessor = nothing
-    this.anchor = Int32(0)
-    this.title = nothing
-    this.inputInfo = nothing
-    this.basicColor = nothing
-    this.titleBeginWidth = Int32(0)
-    this.beginWidthArray = nothing
-    this.charHeight = Int32(0)
     this.displayInfo = AllBinary.getInstance(DisplayInfoSingleton)
-    this.updateMyFontProcessor = newUpdateMyFontProcessor(this)
+    this.updateMyFontProcessor = AllBinary.newUpdateMyFontProcessor(this)
     this.myFontProcessor = this.updateMyFontProcessor
     this.anchor = staticGet_TOP_LEFT(Anchor)
     
     this.inputInfo = AllBinary.getArrayInstance(AllBinary.getInstance(StringUtil))
     
-    this.titleBeginWidth = Int32(0)
+    
     this.beginWidthArray = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY
-    this.charHeight = Int32(0)
+    
     nothing
 end
 
 
-function initHelpPaintable(this::HelpPaintable, title, backgroundBasicColor, basicColor)
-        initPaintable(this)
+function initHelpPaintable(this::HelpPaintable, title, backgroundBasicColor::jOverloadType(:BasicColor), basicColor::jOverloadType(:BasicColor))
+        jInitBase(:Paintable, this)
         initFieldsHelpPaintable(this)
         this.title = title
         this.basicColor = basicColor
         nothing
 end
 
-function newHelpPaintable(title, backgroundBasicColor, basicColor)
+function newHelpPaintable(title, backgroundBasicColor::jOverloadType(:BasicColor), basicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(HelpPaintable)
     this = HelpPaintable()
     initHelpPaintable(this, title, backgroundBasicColor, basicColor)
     this
 end
 
 
-function updateMeasurement(this::HelpPaintable, graphics)
+function updateMeasurement(this::HelpPaintable, graphics::jOverloadType(:Graphics))
         local font = AllBinary.getFont(graphics)
-        this.titleBeginWidth = (AllBinary.stringWidth(font, this.title) >> Int32(1))
+        this.titleBeginWidth = (AllBinary.stringWidth(font, this.title) >> (1 % Int32))
         this.charHeight = AllBinary.getHeight(font)
         local size::Int32 = jArrayLength(this.inputInfo)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
-            this.beginWidthArray[index + 1] = (AllBinary.stringWidth(font, this.inputInfo[index + 1]) >> Int32(1))
+            this.beginWidthArray[index + 1] = (AllBinary.stringWidth(font, this.inputInfo[index + 1]) >> (1 % Int32))
             finally
                 index += Int32(1)
             end
@@ -99,17 +102,17 @@ function setInputInfoP(this::HelpPaintable, inputInfo)
 end
 
 
-function paint(this::HelpPaintable, graphics)
+function paint(this::HelpPaintable, graphics::jOverloadType(:Graphics))
         AllBinary.process(this.myFontProcessor, graphics)
         local halfWidth::Int32 = AllBinary.getLastHalfWidth(this.displayInfo)
         AllBinary.setColor(graphics, AllBinary.intValue(this.basicColor))
         AllBinary.drawString(graphics, this.title, halfWidth - this.titleBeginWidth, this.charHeight, this.anchor)
         local size::Int32 = jArrayLength(this.inputInfo)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
-            AllBinary.drawString(graphics, this.inputInfo[index + 1], halfWidth - this.beginWidthArray[index + 1], (index + Int32(3)) * this.charHeight, this.anchor)
+            AllBinary.drawString(graphics, this.inputInfo[index + 1], halfWidth - this.beginWidthArray[index + 1], (index + (3 % Int32)) * this.charHeight, this.anchor)
             finally
                 index += Int32(1)
             end

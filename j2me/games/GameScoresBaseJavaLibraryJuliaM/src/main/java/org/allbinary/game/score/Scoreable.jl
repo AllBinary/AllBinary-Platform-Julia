@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-interfaces Scoreable ScoreableInterface
 
 mutable struct Scoreable <: JObject
     points::Int32
-    Scoreable() = new()
+    Scoreable() = new(Int32(0))
 end
 
 const Scoreable_IDValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const Scoreable_IDSet = Ref(false)
 function staticGet_ID(::Type{Scoreable})
     if !Scoreable_IDSet[]
         Scoreable_IDSet[] = true
-        Scoreable_IDValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(3))
+        Scoreable_IDValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (3 % Int32))
     end
     Scoreable_IDValue[]
 end
@@ -35,7 +37,6 @@ function staticSet_ID(::Type{Scoreable}, value)
 end
 
 function initFieldsScoreable(this::Scoreable)
-    this.points = Int32(0)
     
     nothing
 end
@@ -48,6 +49,7 @@ function initScoreable(this::Scoreable, points)
 end
 
 function newScoreable(points)
+    initializeJavaClass(Scoreable)
     this = Scoreable()
     initScoreable(this, points)
     this

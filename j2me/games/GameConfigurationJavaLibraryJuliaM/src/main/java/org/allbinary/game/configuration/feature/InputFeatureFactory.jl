@@ -21,7 +21,7 @@ mutable struct InputFeatureFactory <: JObject
     MULTI_KEY_PRESS::Any
     SINGLE_KEY_REPEAT_PRESS::Any
     SINGLE_KEY_PRESS::Any
-    InputFeatureFactory() = new()
+    InputFeatureFactory() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 const InputFeatureFactory_instanceValue = Ref{Any}(nothing)
@@ -29,7 +29,7 @@ const InputFeatureFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{InputFeatureFactory})
     if !InputFeatureFactory_instanceSet[]
         InputFeatureFactory_instanceSet[] = true
-        InputFeatureFactory_instanceValue[] = newInputFeatureFactory()
+        InputFeatureFactory_instanceValue[] = AllBinary.newInputFeatureFactory()
     end
     InputFeatureFactory_instanceValue[]
 end
@@ -39,16 +39,11 @@ function staticSet_instance(::Type{InputFeatureFactory}, value)
 end
 
 function initFieldsInputFeatureFactory(this::InputFeatureFactory)
-    this.REMOVE_DUPLICATE_KEY_PRESSES = nothing
-    this.INPUT_MAPPING = nothing
-    this.MULTI_KEY_PRESS = nothing
-    this.SINGLE_KEY_REPEAT_PRESS = nothing
-    this.SINGLE_KEY_PRESS = nothing
-    this.REMOVE_DUPLICATE_KEY_PRESSES = newInputFeature("Remove Duplicate Key Presses")
-    this.INPUT_MAPPING = newInputFeature("Input Mapping")
-    this.MULTI_KEY_PRESS = newInputFeature("Multi Key Press")
-    this.SINGLE_KEY_REPEAT_PRESS = newInputFeature("Single Key Repeat Press")
-    this.SINGLE_KEY_PRESS = newInputFeature("Single Key Press")
+    this.REMOVE_DUPLICATE_KEY_PRESSES = AllBinary.newInputFeature("Remove Duplicate Key Presses")
+    this.INPUT_MAPPING = AllBinary.newInputFeature("Input Mapping")
+    this.MULTI_KEY_PRESS = AllBinary.newInputFeature("Multi Key Press")
+    this.SINGLE_KEY_REPEAT_PRESS = AllBinary.newInputFeature("Single Key Repeat Press")
+    this.SINGLE_KEY_PRESS = AllBinary.newInputFeature("Single Key Press")
     nothing
 end
 
@@ -65,6 +60,7 @@ function initInputFeatureFactory(this::InputFeatureFactory)
 end
 
 function newInputFeatureFactory()
+    initializeJavaClass(InputFeatureFactory)
     this = InputFeatureFactory()
     initInputFeatureFactory(this)
     this

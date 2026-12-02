@@ -17,7 +17,7 @@
 
 mutable struct J2MEKeyFactory <: JObject
     gameKeyFactory::Any
-    J2MEKeyFactory() = new()
+    J2MEKeyFactory() = new(nothing)
 end
 
 const J2MEKeyFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const J2MEKeyFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{J2MEKeyFactory})
     if !J2MEKeyFactory_instanceSet[]
         J2MEKeyFactory_instanceSet[] = true
-        J2MEKeyFactory_instanceValue[] = newJ2MEKeyFactory()
+        J2MEKeyFactory_instanceValue[] = AllBinary.newJ2MEKeyFactory()
     end
     J2MEKeyFactory_instanceValue[]
 end
@@ -35,7 +35,6 @@ function staticSet_instance(::Type{J2MEKeyFactory}, value)
 end
 
 function initFieldsJ2MEKeyFactory(this::J2MEKeyFactory)
-    this.gameKeyFactory = nothing
     this.gameKeyFactory = AllBinary.getInstance(GameKeyFactory)
     nothing
 end
@@ -53,6 +52,7 @@ function initJ2MEKeyFactory(this::J2MEKeyFactory)
 end
 
 function newJ2MEKeyFactory()
+    initializeJavaClass(J2MEKeyFactory)
     this = J2MEKeyFactory()
     initJ2MEKeyFactory(this)
     this
@@ -64,7 +64,7 @@ function init(this::J2MEKeyFactory)
         local inputFactory = AllBinary.getInstance(InputFactory)
         let
             local index::Int32 = jArrayLength(gameKeyArray)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             AllBinary.add(inputFactory, AllBinary.getId(gameKeyArray[index + 1]), gameKeyArray[index + 1])
             finally
@@ -75,7 +75,7 @@ function init(this::J2MEKeyFactory)
 end
 
 
-function isSubmission(this::J2MEKeyFactory, input)
+function isSubmission(this::J2MEKeyFactory, input::jOverloadType(:Input))
         if input === this.gameKeyFactory.FIRE
             return true
         end
@@ -83,7 +83,7 @@ function isSubmission(this::J2MEKeyFactory, input)
 end
 
 
-function isDelete(this::J2MEKeyFactory, input)
+function isDelete(this::J2MEKeyFactory, input::jOverloadType(:Input))
         if input === this.gameKeyFactory.GAME_D
             return true
         end
@@ -91,12 +91,12 @@ function isDelete(this::J2MEKeyFactory, input)
 end
 
 
-function isBackSpace(this::J2MEKeyFactory, input)
+function isBackSpace(this::J2MEKeyFactory, input::jOverloadType(:Input))
         return false
 end
 
 
-function isUp(this::J2MEKeyFactory, input)
+function isUp(this::J2MEKeyFactory, input::jOverloadType(:Input))
         if input === this.gameKeyFactory.UP
             return true
         end
@@ -104,7 +104,7 @@ function isUp(this::J2MEKeyFactory, input)
 end
 
 
-function isDown(this::J2MEKeyFactory, input)
+function isDown(this::J2MEKeyFactory, input::jOverloadType(:Input))
         if input === this.gameKeyFactory.DOWN
             return true
         end
@@ -112,7 +112,7 @@ function isDown(this::J2MEKeyFactory, input)
 end
 
 
-function isLeft(this::J2MEKeyFactory, input)
+function isLeft(this::J2MEKeyFactory, input::jOverloadType(:Input))
         if input === this.gameKeyFactory.LEFT
             return true
         end
@@ -120,7 +120,7 @@ function isLeft(this::J2MEKeyFactory, input)
 end
 
 
-function isRight(this::J2MEKeyFactory, input)
+function isRight(this::J2MEKeyFactory, input::jOverloadType(:Input))
         if input === this.gameKeyFactory.RIGHT
             return true
         end
@@ -128,7 +128,7 @@ function isRight(this::J2MEKeyFactory, input)
 end
 
 
-function isEnter(this::J2MEKeyFactory, input)
+function isEnter(this::J2MEKeyFactory, input::jOverloadType(:Input))
         if input === this.gameKeyFactory.FIRE
             return true
         end

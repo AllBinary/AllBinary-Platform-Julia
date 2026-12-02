@@ -14,19 +14,25 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import java.util.Enumeration
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.LayerInterfaceFactory
+# java-import org.allbinary.layer.LayerInterfaceVisitor
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.EnumerationUtil
 
 mutable struct LayerPlacer <: JObject
     enumerationUtil::Any
     layerInterfaceVisitor::Any
     dimension::Any
-    LayerPlacer() = new()
+    LayerPlacer() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsLayerPlacer(this::LayerPlacer)
-    this.enumerationUtil = nothing
-    this.layerInterfaceVisitor = nothing
-    this.dimension = nothing
     this.enumerationUtil = AllBinary.getInstance(EnumerationUtil)
     
     
@@ -34,25 +40,26 @@ function initFieldsLayerPlacer(this::LayerPlacer)
 end
 
 
-function initLayerPlacer(this::LayerPlacer, layerInterfaceVisitor, dimension)
+function initLayerPlacer(this::LayerPlacer, layerInterfaceVisitor::jOverloadType(:LayerInterfaceVisitor), dimension::jOverloadType(:GPoint))
         initFieldsLayerPlacer(this)
         this.layerInterfaceVisitor = layerInterfaceVisitor
         this.dimension = dimension
         nothing
 end
 
-function newLayerPlacer(layerInterfaceVisitor, dimension)
+function newLayerPlacer(layerInterfaceVisitor::jOverloadType(:LayerInterfaceVisitor), dimension::jOverloadType(:GPoint))
+    initializeJavaClass(LayerPlacer)
     this = LayerPlacer()
     initLayerPlacer(this, layerInterfaceVisitor, dimension)
     this
 end
 
 
-function processList(this::LayerPlacer, list)
+function processList(this::LayerPlacer, list::jOverloadType(:BasicArrayList))
         local size::Int32 = AllBinary.size(list)
         local layerPlacementInterface = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             layerPlacementInterface = (list.objectArray[index + 1])
@@ -66,7 +73,7 @@ function processList(this::LayerPlacer, list)
 end
 
 
-function process(this::LayerPlacer, layerPlacementInterface)
+function process(this::LayerPlacer, layerPlacementInterface::jOverloadType(:LayerPlacementInterface))
         local relativePoint = AllBinary.getPoint(this, layerPlacementInterface)
         local layerInterfaceFactory = AllBinary.getInstance(LayerInterfaceFactory)
         local hashtable = AllBinary.getInstance(layerPlacementInterface)
@@ -80,9 +87,9 @@ function process(this::LayerPlacer, layerPlacementInterface)
         while AllBinary.hasMoreElements(this.enumerationUtil, enumeration)
             point = (AllBinary.nextElement(this.enumerationUtil, enumeration))
             layerHashtable = (AllBinary.get(hashtable, point))
-            x = AllBinary.getX(point) + AllBinary.getX(relativePoint)
-            y = AllBinary.getY(point) + AllBinary.getY(relativePoint)
-            z = AllBinary.getZ(point) + AllBinary.getZ(relativePoint)
+            x = jAdd(AllBinary.getX(point), AllBinary.getX(relativePoint))
+            y = jAdd(AllBinary.getY(point), AllBinary.getY(relativePoint))
+            z = jAdd(AllBinary.getZ(point), AllBinary.getZ(relativePoint))
             layerInterface = AllBinary.getNexInstance(layerInterfaceFactory, layerHashtable, x, y, z)
             AllBinary.visit(this.layerInterfaceVisitor, layerInterface)
         end
@@ -90,19 +97,19 @@ function process(this::LayerPlacer, layerPlacementInterface)
 end
 
 
-function getPoint(this::LayerPlacer, layerPlacementInterface)
+function getPoint(this::LayerPlacer, layerPlacementInterface::jOverloadType(:LayerPlacementInterface))
         local pointFactory = AllBinary.getInstance(PointFactory)
         local layerPlacementType = AllBinary.getLayerType(layerPlacementInterface)
         if layerPlacementType === AllBinary.getInstance(LayerPlacementTypeFactory).MAP
             width = AllBinary.getWidth(layerPlacementInterface)
             height = AllBinary.getHeight(layerPlacementInterface)
-            x = ((AllBinary.getX(this.dimension) - width) ÷ Int32(2))
-            y = ((AllBinary.getY(this.dimension) - height) ÷ Int32(2))
+            x = (jDivide((AllBinary.getX(this.dimension) - width), (2 % Int32)))
+            y = (jDivide((AllBinary.getY(this.dimension) - height), (2 % Int32)))
             return AllBinary.createXY(pointFactory, x, y)
         elseif layerPlacementType === AllBinary.getInstance(LayerPlacementTypeFactory).UP
             local width::Int32 = AllBinary.getWidth(layerPlacementInterface)
             local height::Int32 = AllBinary.getHeight(layerPlacementInterface)
-            local x::Int32 = ((AllBinary.getX(this.dimension) - width) ÷ Int32(2))
+            local x::Int32 = (jDivide((AllBinary.getX(this.dimension) - width), (2 % Int32)))
             local y::Int32 = -height
             return AllBinary.createXY(pointFactory, x, y)
         else

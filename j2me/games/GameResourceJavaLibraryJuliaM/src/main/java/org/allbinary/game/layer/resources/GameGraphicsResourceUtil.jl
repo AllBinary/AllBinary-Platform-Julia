@@ -14,13 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.resources
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.GraphicsFeature
+# java-import org.allbinary.game.configuration.feature.GraphicsFeatureFactory
+# java-import org.allbinary.graphics.displayable.CanvasStrings
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureUtil
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct GameGraphicsResourceUtil <: JObject
     logUtil::Any
     SPRITE::Any
     QUARTER::Any
     name::Any
-    GameGraphicsResourceUtil() = new()
+    GameGraphicsResourceUtil() = new(nothing, nothing, nothing, nothing)
 end
 
 const GameGraphicsResourceUtil_instanceValue = Ref{Any}(nothing)
@@ -38,10 +48,6 @@ function staticSet_instance(::Type{GameGraphicsResourceUtil}, value)
 end
 
 function initFieldsGameGraphicsResourceUtil(this::GameGraphicsResourceUtil)
-    this.logUtil = nothing
-    this.SPRITE = nothing
-    this.QUARTER = nothing
-    this.name = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.SPRITE = "_sprite"
     this.QUARTER = "_quarter"
@@ -52,7 +58,7 @@ end
 
 function getInstance(::Type{GameGraphicsResourceUtil})
         if staticGet_instance(GameGraphicsResourceUtil) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(GameGraphicsResourceUtil, newGameGraphicsResourceUtil())
+            staticSet_instance(GameGraphicsResourceUtil, AllBinary.newGameGraphicsResourceUtil())
         end
         return (staticGet_instance(GameGraphicsResourceUtil))
 end
@@ -70,6 +76,7 @@ function initGameGraphicsResourceUtil(this::GameGraphicsResourceUtil)
 end
 
 function newGameGraphicsResourceUtil()
+    initializeJavaClass(GameGraphicsResourceUtil)
     this = GameGraphicsResourceUtil()
     initGameGraphicsResourceUtil(this)
     this
@@ -93,10 +100,10 @@ function getString(this::GameGraphicsResourceUtil)
 end
 
 
-function getStringForFeature(this::GameGraphicsResourceUtil, graphicsFeature)
-        local stringBuffer = newStringMaker()
+function getStringForFeature(this::GameGraphicsResourceUtil, graphicsFeature::jOverloadType(:GraphicsFeature))
+        local stringBuffer = AllBinary.newStringMaker()
         local graphicsFeatureFactory = AllBinary.getInstance(GraphicsFeatureFactory)
-        AllBinary.delete(stringBuffer, Int32(0), AllBinary.length(stringBuffer))
+        AllBinary.delete(stringBuffer, (0 % Int32), AllBinary.length(stringBuffer))
         local features = AllBinary.getInstance(Features)
         if AllBinary.isFeature(features, graphicsFeatureFactory.VECTOR_GRAPHICS)
             nothing

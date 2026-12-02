@@ -20,7 +20,7 @@ mutable struct DemoGameMidletStateFactory <: JObject
     START_DEMO::Any
     START_GAME::Any
     START_INPUT_MAPPING::Any
-    DemoGameMidletStateFactory() = new()
+    DemoGameMidletStateFactory() = new(nothing, nothing, nothing, nothing)
 end
 
 const DemoGameMidletStateFactory_STATEValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const DemoGameMidletStateFactory_STATESet = Ref(false)
 function staticGet_STATE(::Type{DemoGameMidletStateFactory})
     if !DemoGameMidletStateFactory_STATESet[]
         DemoGameMidletStateFactory_STATESet[] = true
-        DemoGameMidletStateFactory_STATEValue[] = newDemoGameMidletStateFactory()
+        DemoGameMidletStateFactory_STATEValue[] = AllBinary.newDemoGameMidletStateFactory()
     end
     DemoGameMidletStateFactory_STATEValue[]
 end
@@ -38,14 +38,10 @@ function staticSet_STATE(::Type{DemoGameMidletStateFactory}, value)
 end
 
 function initFieldsDemoGameMidletStateFactory(this::DemoGameMidletStateFactory)
-    this.NONE = nothing
-    this.START_DEMO = nothing
-    this.START_GAME = nothing
-    this.START_INPUT_MAPPING = nothing
-    this.NONE = newDemoGameMidletState()
-    this.START_DEMO = newDemoGameMidletState()
-    this.START_GAME = newDemoGameMidletState()
-    this.START_INPUT_MAPPING = newDemoGameMidletState()
+    this.NONE = AllBinary.newDemoGameMidletState()
+    this.START_DEMO = AllBinary.newDemoGameMidletState()
+    this.START_GAME = AllBinary.newDemoGameMidletState()
+    this.START_INPUT_MAPPING = AllBinary.newDemoGameMidletState()
     nothing
 end
 
@@ -57,6 +53,7 @@ function initDemoGameMidletStateFactory(this::DemoGameMidletStateFactory)
 end
 
 function newDemoGameMidletStateFactory()
+    initializeJavaClass(DemoGameMidletStateFactory)
     this = DemoGameMidletStateFactory()
     initDemoGameMidletStateFactory(this)
     this

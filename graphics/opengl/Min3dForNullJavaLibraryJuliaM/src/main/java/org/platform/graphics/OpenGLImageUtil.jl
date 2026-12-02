@@ -1,5 +1,6 @@
 # Generated Code Do Not Modify
 # package org.platform.graphics
+# java-import org.allbinary.image.opengles.OpenGLImageUtilBase
 
 # extends OpenGLImageUtilBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OpenGLImageUtil <: JObject
@@ -11,7 +12,7 @@ const OpenGLImageUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLImageUtil})
     if !OpenGLImageUtil_instanceSet[]
         OpenGLImageUtil_instanceSet[] = true
-        OpenGLImageUtil_instanceValue[] = newOpenGLImageUtil()
+        OpenGLImageUtil_instanceValue[] = AllBinary.newOpenGLImageUtil()
     end
     OpenGLImageUtil_instanceValue[]
 end
@@ -25,7 +26,7 @@ function initFieldsOpenGLImageUtil(this::OpenGLImageUtil)
 end
 
 function initOpenGLImageUtil(this::OpenGLImageUtil)
-    initOpenGLImageUtilBase(this)
+    jInitBase(:OpenGLImageUtilBase, this)
     initFieldsOpenGLImageUtil(this)
 end
 

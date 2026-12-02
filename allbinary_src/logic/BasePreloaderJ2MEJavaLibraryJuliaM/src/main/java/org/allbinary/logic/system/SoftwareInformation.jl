@@ -14,19 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system
+# java-import org.allbinary.KotlinUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonSeps
 
 mutable struct SoftwareInformation <: JObject
     name::Any
     shortName::Any
     version::Any
-    SoftwareInformation() = new()
+    SoftwareInformation() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsSoftwareInformation(this::SoftwareInformation)
-    this.name = nothing
-    this.shortName = nothing
-    this.version = nothing
     
     
     
@@ -38,11 +38,12 @@ function initSoftwareInformation(this::SoftwareInformation, name, version, short
         initFieldsSoftwareInformation(this)
         this.name = name
         this.version = version
-        this.shortName = AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), shortName), AllBinary.getShortName(KotlinUtil)))
+        this.shortName = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), shortName), AllBinary.getShortName(KotlinUtil)))
         nothing
 end
 
 function newSoftwareInformation(name, version, shortName)
+    initializeJavaClass(SoftwareInformation)
     this = SoftwareInformation()
     initSoftwareInformation(this, name, version, shortName)
     this
@@ -67,7 +68,7 @@ end
 function toString(this::SoftwareInformation)
         local NAME = "Name: "
         local VERSION = "Version: "
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, NAME)
         AllBinary.append(stringBuffer, AllBinary.getName(this))
         AllBinary.append(stringBuffer, AllBinary.getInstance(CommonSeps).SPACE)

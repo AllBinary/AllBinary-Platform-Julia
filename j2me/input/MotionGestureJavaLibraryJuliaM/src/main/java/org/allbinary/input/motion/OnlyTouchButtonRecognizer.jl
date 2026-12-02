@@ -14,18 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion
+# java-import org.allbinary.input.motion.button.TouchButtonRecognizer
 
 # extends MotionRecognizer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OnlyTouchButtonRecognizer <: JObject
     touchButtonRecognizer::Any
     touchButtonProcessing::Bool
-    OnlyTouchButtonRecognizer() = new()
+    OnlyTouchButtonRecognizer() = new(nothing, false)
 end
 
 
 function initFieldsOnlyTouchButtonRecognizer(this::OnlyTouchButtonRecognizer)
-    this.touchButtonRecognizer = nothing
-    this.touchButtonProcessing = false
     
     this.touchButtonProcessing = false
     nothing
@@ -33,13 +32,14 @@ end
 
 
 function initOnlyTouchButtonRecognizer(this::OnlyTouchButtonRecognizer)
-        initMotionRecognizer(this)
+        jInitBase(:MotionRecognizer, this)
         initFieldsOnlyTouchButtonRecognizer(this)
-        this.touchButtonRecognizer = newTouchButtonRecognizer()
+        this.touchButtonRecognizer = AllBinary.newTouchButtonRecognizer()
         nothing
 end
 
 function newOnlyTouchButtonRecognizer()
+    initializeJavaClass(OnlyTouchButtonRecognizer)
     this = OnlyTouchButtonRecognizer()
     initOnlyTouchButtonRecognizer(this)
     this

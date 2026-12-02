@@ -22,7 +22,7 @@ mutable struct AudioContentTypeDataFactory <: JObject
     MIME_AUDIO_WAV::Any
     MIME_AUDIO_MIDI::Any
     MIME_AUDIO_SP_MIDI::Any
-    AudioContentTypeDataFactory() = new()
+    AudioContentTypeDataFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const AudioContentTypeDataFactory_instanceValue = Ref{Any}(nothing)
@@ -30,7 +30,7 @@ const AudioContentTypeDataFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{AudioContentTypeDataFactory})
     if !AudioContentTypeDataFactory_instanceSet[]
         AudioContentTypeDataFactory_instanceSet[] = true
-        AudioContentTypeDataFactory_instanceValue[] = newAudioContentTypeDataFactory()
+        AudioContentTypeDataFactory_instanceValue[] = AllBinary.newAudioContentTypeDataFactory()
     end
     AudioContentTypeDataFactory_instanceValue[]
 end
@@ -40,18 +40,12 @@ function staticSet_instance(::Type{AudioContentTypeDataFactory}, value)
 end
 
 function initFieldsAudioContentTypeDataFactory(this::AudioContentTypeDataFactory)
-    this.MIME_AUDIO_TONE = nothing
-    this.MIME_AUDIO_AMR = nothing
-    this.MIME_AUDIO_AMR_WB = nothing
-    this.MIME_AUDIO_WAV = nothing
-    this.MIME_AUDIO_MIDI = nothing
-    this.MIME_AUDIO_SP_MIDI = nothing
-    this.MIME_AUDIO_TONE = newAudioContentTypeData("audio/x-tone-seq")
-    this.MIME_AUDIO_AMR = newAudioContentTypeData("audio/amr")
-    this.MIME_AUDIO_AMR_WB = newAudioContentTypeData("audio/amr-wb")
-    this.MIME_AUDIO_WAV = newAudioContentTypeData("audio/x-wav")
-    this.MIME_AUDIO_MIDI = newAudioContentTypeData("audio/midi")
-    this.MIME_AUDIO_SP_MIDI = newAudioContentTypeData("audio/sp-midi")
+    this.MIME_AUDIO_TONE = AllBinary.newAudioContentTypeData("audio/x-tone-seq")
+    this.MIME_AUDIO_AMR = AllBinary.newAudioContentTypeData("audio/amr")
+    this.MIME_AUDIO_AMR_WB = AllBinary.newAudioContentTypeData("audio/amr-wb")
+    this.MIME_AUDIO_WAV = AllBinary.newAudioContentTypeData("audio/x-wav")
+    this.MIME_AUDIO_MIDI = AllBinary.newAudioContentTypeData("audio/midi")
+    this.MIME_AUDIO_SP_MIDI = AllBinary.newAudioContentTypeData("audio/sp-midi")
     nothing
 end
 
@@ -68,6 +62,7 @@ function initAudioContentTypeDataFactory(this::AudioContentTypeDataFactory)
 end
 
 function newAudioContentTypeDataFactory()
+    initializeJavaClass(AudioContentTypeDataFactory)
     this = AudioContentTypeDataFactory()
     initAudioContentTypeDataFactory(this)
     this

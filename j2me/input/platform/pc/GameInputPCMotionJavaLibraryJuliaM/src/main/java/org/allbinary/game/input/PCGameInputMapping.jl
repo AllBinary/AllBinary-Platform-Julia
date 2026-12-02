@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.configuration.persistance.GamePersistanceStrings
+# java-import org.allbinary.game.input.mapping.PersistentInputMapping
+# java-import org.allbinary.input.motion.button.BasicTouchInputFactory
+# java-import org.allbinary.input.motion.gesture.TouchMotionGestureFactory
+# java-import org.allbinary.input.motion.gesture.TrackballMotionGestureFactory
+# java-import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 
 # extends PersistentInputMapping: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PCGameInputMapping <: JObject
@@ -27,25 +33,26 @@ end
 
 
 function initPCGameInputMapping(this::PCGameInputMapping)
-        initPersistentInputMapping(this, AllBinary.getInstance(GamePersistanceStrings).SAVED_INPUT_CONFIGURATION_RECORD_ID)
+        jInitBase(:PersistentInputMapping, this, AllBinary.getInstance(GamePersistanceStrings).SAVED_INPUT_CONFIGURATION_RECORD_ID)
         nothing
 end
 
 function newPCGameInputMapping()
+    initializeJavaClass(PCGameInputMapping)
     this = PCGameInputMapping()
     initPCGameInputMapping(this)
     this
 end
 
 
-function init(this::PCGameInputMapping, abeClientInformation)
+function init(this::PCGameInputMapping, abeClientInformation::jOverloadType(:AbeClientInformationInterface))
         AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.INIT)
         AllBinary.getInstance(PCKeyFactory)
         AllBinary.getInstance(TouchMotionGestureFactory)
         AllBinary.getInstance(TrackballMotionGestureFactory)
         AllBinary.getInstance(BasicTouchInputFactory)
-        AllBinary.init(this, abeClientInformation)
-        if AllBinary.getTotalMapped(this) == Int32(0) || AllBinary.isDefaultNew(this)
+        jSuperInvoke(AllBinary.init, PersistentInputMapping, this, abeClientInformation)
+        if AllBinary.getTotalMapped(this) == (0 % Int32) || AllBinary.isDefaultNew(this)
             AllBinary.addMapping(AllBinary.getInputMapping(this), AllBinary.getDefault(this))
             AllBinary.save(this, abeClientInformation)
         end
@@ -53,7 +60,7 @@ function init(this::PCGameInputMapping, abeClientInformation)
 end
 
 
-function isDelete(this::PCGameInputMapping, input)
+function isDelete(this::PCGameInputMapping, input::jOverloadType(:Input))
         if input === AllBinary.getInstance(PCKeyFactory).DEL
             return true
         else
@@ -62,7 +69,7 @@ function isDelete(this::PCGameInputMapping, input)
 end
 
 
-function isSystemInput(this::PCGameInputMapping, input)
+function isSystemInput(this::PCGameInputMapping, input::jOverloadType(:Input))
         return false
 end
 

@@ -6,6 +6,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct InApplicationPurchaseFactory <: JObject
     InApplicationPurchaseFactory() = new()
@@ -16,7 +17,7 @@ const InApplicationPurchaseFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{InApplicationPurchaseFactory})
     if !InApplicationPurchaseFactory_instanceSet[]
         InApplicationPurchaseFactory_instanceSet[] = true
-        InApplicationPurchaseFactory_instanceValue[] = newInApplicationPurchaseFactory()
+        InApplicationPurchaseFactory_instanceValue[] = AllBinary.newInApplicationPurchaseFactory()
     end
     InApplicationPurchaseFactory_instanceValue[]
 end
@@ -42,6 +43,7 @@ function initInApplicationPurchaseFactory(this::InApplicationPurchaseFactory)
 end
 
 function newInApplicationPurchaseFactory()
+    initializeJavaClass(InApplicationPurchaseFactory)
     this = InApplicationPurchaseFactory()
     initInApplicationPurchaseFactory(this)
     this
@@ -90,18 +92,18 @@ function onDestroy(this::InApplicationPurchaseFactory)
 end
 
 
-function purchase(this::InApplicationPurchaseFactory, lockableFeature)
+function purchase(this::InApplicationPurchaseFactory, lockableFeature::jOverloadType(:LockableFeature))
         nothing
         nothing
 end
 
 
-function isPurchased(this::InApplicationPurchaseFactory, lockableFeature)
+function isPurchased(this::InApplicationPurchaseFactory, lockableFeature::jOverloadType(:LockableFeature))
         return false
 end
 
 
-function add(this::InApplicationPurchaseFactory, lockableFeature)
+function add(this::InApplicationPurchaseFactory, lockableFeature::jOverloadType(:LockableFeature))
         nothing
         nothing
 end

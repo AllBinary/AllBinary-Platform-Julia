@@ -14,10 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
+# java-import java.io.File
+# java-import java.io.FileFilter
+# java-import java.io.FilenameFilter
+# java-import java.io.IOException
+# java-import java.net.URI
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.logic.io.path.AbPath
+# java-import org.allbinary.logic.string.StringUtil
+# java-interfaces AbFile AbFileInterface
 
 mutable struct AbFile <: JObject
     file::Any
-    AbFile() = new()
+    AbFile() = new(nothing)
 end
 
 const AbFile_NULL_FILEValue = Ref{Any}(nothing)
@@ -35,44 +44,44 @@ function staticSet_NULL_FILE(::Type{AbFile}, value)
 end
 
 function initFieldsAbFile(this::AbFile)
-    this.file = nothing
     
     nothing
 end
 
 
-function createAbFileWithChild(::Type{AbFile}, file, childPathName)
-        return newAbFile(newFile(AllBinary.getFile(file), childPathName))
+function createAbFileWithChild(::Type{AbFile}, file::jOverloadType(:AbFile), childPathName)
+        return AllBinary.newAbFile(AllBinary.newFile(AllBinary.getFile(file), childPathName))
 end
 
 
 function createAbFile(::Type{AbFile}, filePath)
-        return newAbFile(newFile(AllBinary.toFileSystemString(newAbPath(filePath, AllBinary.getInstance(StringUtil).EMPTY_STRING))))
+        return AllBinary.newAbFile(AllBinary.newFile(AllBinary.toFileSystemString(AllBinary.newAbPath(filePath, AllBinary.getInstance(StringUtil).EMPTY_STRING))))
 end
 
 
 function createAbFilePathAndName(::Type{AbFile}, filePath, fileName)
-        return newAbFile(newFile(AllBinary.toFileSystemString(newAbPath(filePath, AllBinary.getInstance(StringUtil).EMPTY_STRING)), fileName))
+        return AllBinary.newAbFile(AllBinary.newFile(AllBinary.toFileSystemString(AllBinary.newAbPath(filePath, AllBinary.getInstance(StringUtil).EMPTY_STRING)), fileName))
 end
 
 
-function createAbFileFromAbPath(::Type{AbFile}, abPath)
-        return newAbFile(newFile(AllBinary.toFileSystemString(abPath)))
+function createAbFileFromAbPath(::Type{AbFile}, abPath::jOverloadType(:AbPath))
+        return AllBinary.newAbFile(AllBinary.newFile(AllBinary.toFileSystemString(abPath)))
 end
 
 
 function createAbFileFromRawPath(::Type{AbFile}, filePath)
-        return newAbFile(newFile(filePath))
+        return AllBinary.newAbFile(AllBinary.newFile(filePath))
 end
 
 
-function initAbFile(this::AbFile, file)
+function initAbFile(this::AbFile, file::jOverloadType(:File))
         initFieldsAbFile(this)
         this.file = file
         nothing
 end
 
-function newAbFile(file)
+function newAbFile(file::jOverloadType(:File))
+    initializeJavaClass(AbFile)
     this = AbFile()
     initAbFile(this, file)
     this
@@ -170,7 +179,7 @@ end
 
 
 function length(this::AbFile)
-        return ((AllBinary.length(this.file)) % Int64)
+        return jNarrow(Int64, AllBinary.length(this.file))
 end
 
 
@@ -195,7 +204,7 @@ function list(this::AbFile)
 end
 
 
-function listWithFilter(this::AbFile, filter)
+function listWithFilter(this::AbFile, filter::jOverloadType(:FilenameFilter))
         return AllBinary.list(this.file, filter)
 end
 
@@ -205,12 +214,12 @@ function listFiles(this::AbFile)
 end
 
 
-function listFilesFileNameFilter(this::AbFile, filter)
+function listFilesFileNameFilter(this::AbFile, filter::jOverloadType(:FilenameFilter))
         return (AllBinary.listFiles(this.file, filter))
 end
 
 
-function listFilesFileFilter(this::AbFile, filter)
+function listFilesFileFilter(this::AbFile, filter::jOverloadType(:FileFilter))
         return (AllBinary.listFiles(this.file, filter))
 end
 
@@ -225,7 +234,7 @@ function mkdirs(this::AbFile)
 end
 
 
-function renameTo(this::AbFile, dest)
+function renameTo(this::AbFile, dest::jOverloadType(:AbFile))
         return AllBinary.renameTo(this.file, AllBinary.getFile(dest))
 end
 
@@ -290,7 +299,7 @@ function getUsableSpace(this::AbFile)
 end
 
 
-function compareTo(this::AbFile, pathname)
+function compareTo(this::AbFile, pathname::jOverloadType(:File))
         return AllBinary.compareTo(this.file, pathname)
 end
 

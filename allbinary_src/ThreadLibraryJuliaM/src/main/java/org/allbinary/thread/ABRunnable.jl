@@ -14,15 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+# java-interfaces ABRunnable RunnableInterface
 
 mutable struct ABRunnable <: JObject
     running::Bool
-    ABRunnable() = new()
+    ABRunnable() = new(false)
 end
 
 
 function initFieldsABRunnable(this::ABRunnable)
-    this.running = false
     this.running = false
     nothing
 end
@@ -38,20 +38,34 @@ function newABRunnable()
 end
 
 
-function setThread(this::ABRunnable, thread)
+function setThread(this::ABRunnable, thread::jOverloadType(:Thread))
         nothing
         nothing
 end
 
 
 function isRunning(this::ABRunnable)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         return this.running
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function setRunning(this::ABRunnable, running)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         this.running = running
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
@@ -62,6 +76,6 @@ end
 
 
 function getType(this::ABRunnable)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 

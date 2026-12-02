@@ -14,29 +14,33 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.canvas.Processor
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 # extends Processor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct InitGameProcessor <: JObject
     gameCanvas::Any
-    InitGameProcessor() = new()
+    InitGameProcessor() = new(nothing)
 end
 
 
 function initFieldsInitGameProcessor(this::InitGameProcessor)
-    this.gameCanvas = nothing
     
     nothing
 end
 
 
-function initInitGameProcessor(this::InitGameProcessor, gameCanvas)
-        initProcessor(this)
+function initInitGameProcessor(this::InitGameProcessor, gameCanvas::jOverloadType(:AllBinaryGameCanvas))
+        jInitBase(:Processor, this)
         initFieldsInitGameProcessor(this)
         this.gameCanvas = gameCanvas
         nothing
 end
 
-function newInitGameProcessor(gameCanvas)
+function newInitGameProcessor(gameCanvas::jOverloadType(:AllBinaryGameCanvas))
+    initializeJavaClass(InitGameProcessor)
     this = InitGameProcessor()
     initInitGameProcessor(this, gameCanvas)
     this

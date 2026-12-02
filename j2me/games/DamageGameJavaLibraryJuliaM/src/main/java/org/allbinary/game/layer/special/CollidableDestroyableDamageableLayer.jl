@@ -14,6 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.special
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory
+# java-import org.allbinary.game.combat.damage.DamageableInterface
+# java-import org.allbinary.game.combat.destroy.DestroyableInterface
+# java-import org.allbinary.game.combat.destroy.event.DestroyedEvent
+# java-import org.allbinary.game.identification.BasicGroupFactory
+# java-import org.allbinary.game.identification.Group
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface
+# java-import org.allbinary.game.layer.pickup.PickupBehavior
+# java-import org.allbinary.game.layer.pickup.PickupCompositeInterface
+# java-import org.allbinary.game.part.PartInterface
+# java-import org.allbinary.game.part.PartInterfaceUtil
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.graphics.RectangleFactory
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.math.PositionStrings
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.view.ViewPositionBase
+# java-interfaces CollidableDestroyableDamageableLayer DestroyableInterface DamageableInterface PickupCompositeInterface SpecialGameInputInterface
 
 # extends CollidableCompositeLayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CollidableDestroyableDamageableLayer <: JObject
@@ -30,7 +55,7 @@ mutable struct CollidableDestroyableDamageableLayer <: JObject
     isDraggable::Bool
     isDragged::Bool
     isDropped::Bool
-    CollidableDestroyableDamageableLayer() = new()
+    CollidableDestroyableDamageableLayer() = new(nothing, false, Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), nothing, nothing, nothing, false, false, false)
 end
 
 const CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERValue = Ref{Any}(nothing)
@@ -61,26 +86,13 @@ function staticSet_READYFOREXPLOSION(::Type{CollidableDestroyableDamageableLayer
 end
 
 function initFieldsCollidableDestroyableDamageableLayer(this::CollidableDestroyableDamageableLayer)
-    this.groupInterface = nothing
-    this.readyForExplosion = false
-    this.initWidth = Int32(0)
-    this.initHeight = Int32(0)
-    this.initX = Int32(0)
-    this.initY = Int32(0)
-    this.initZ = Int32(0)
-    this.partInterfaceArrayP = nothing
-    this.pickupBehavior = nothing
-    this.allBinaryGameLayerManagerP = nothing
-    this.isDraggable = false
-    this.isDragged = false
-    this.isDropped = false
-    
-    this.readyForExplosion = false
     
     
-    this.initX = Int32(0)
-    this.initY = Int32(0)
-    this.initZ = Int32(0)
+    
+    
+    
+    
+    
     this.partInterfaceArrayP = AllBinary.getZeroArray(PartInterfaceUtil)
     
     this.allBinaryGameLayerManagerP = AllBinary.getNullInstance(AllBinaryGameLayerManager)
@@ -93,14 +105,14 @@ end
 
 function getNullInstance(::Type{CollidableDestroyableDamageableLayer})
         if staticGet_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(CollidableDestroyableDamageableLayer) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(CollidableDestroyableDamageableLayer, newCollidableDestroyableDamageableLayer(AllBinary.getInstance(BasicGroupFactory).NONE_ARRAY, AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SINGLETON(RectangleFactory), staticGet_NULL_VIEW_POSITION(ViewPositionBase)))
+            staticSet_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(CollidableDestroyableDamageableLayer, AllBinary.newCollidableDestroyableDamageableLayer(AllBinary.getInstance(BasicGroupFactory).NONE_ARRAY, AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SINGLETON(RectangleFactory), staticGet_NULL_VIEW_POSITION(ViewPositionBase)))
         end
         return (staticGet_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(CollidableDestroyableDamageableLayer))
 end
 
 
-function initCollidableDestroyableDamageableLayer(this::CollidableDestroyableDamageableLayer, groupInterface, name, layerInfo, viewPosition)
-        initCollidableCompositeLayer(this, name, layerInfo, viewPosition, AllBinary.getInstance(CollidableNeverCollideBehaviorFactory))
+function initCollidableDestroyableDamageableLayer(this::CollidableDestroyableDamageableLayer, groupInterface, name, layerInfo::jOverloadType(:Rectangle), viewPosition::jOverloadType(:ViewPositionBase))
+        jInitBase(:CollidableCompositeLayer, this, name, layerInfo, viewPosition, AllBinary.getInstance(CollidableNeverCollideBehaviorFactory))
         initFieldsCollidableDestroyableDamageableLayer(this)
         this.initWidth = AllBinary.getWidth(layerInfo)
         this.initHeight = AllBinary.getHeight(layerInfo)
@@ -109,7 +121,8 @@ function initCollidableDestroyableDamageableLayer(this::CollidableDestroyableDam
         nothing
 end
 
-function newCollidableDestroyableDamageableLayer(groupInterface, name, layerInfo, viewPosition)
+function newCollidableDestroyableDamageableLayer(groupInterface, name, layerInfo::jOverloadType(:Rectangle), viewPosition::jOverloadType(:ViewPositionBase))
+    initializeJavaClass(CollidableDestroyableDamageableLayer)
     this = CollidableDestroyableDamageableLayer()
     initCollidableDestroyableDamageableLayer(this, groupInterface, name, layerInfo, viewPosition)
     this
@@ -130,8 +143,8 @@ function initPositionXYZ(this::CollidableDestroyableDamageableLayer, x, y, z)
 end
 
 
-function paint(this::CollidableDestroyableDamageableLayer, graphics)
-        AllBinary.paint(this, graphics)
+function paint(this::CollidableDestroyableDamageableLayer, graphics::jOverloadType(:Graphics))
+        jSuperInvoke(AllBinary.paint, CollidableCompositeLayer, this, graphics)
         nothing
 end
 
@@ -163,7 +176,7 @@ function setGroupInterface(this::CollidableDestroyableDamageableLayer, teamInter
 end
 
 
-function setAllBinaryGameLayerManager(this::CollidableDestroyableDamageableLayer, allBinaryGameLayerManager)
+function setAllBinaryGameLayerManager(this::CollidableDestroyableDamageableLayer, allBinaryGameLayerManager::jOverloadType(:AllBinaryGameLayerManager))
         this.allBinaryGameLayerManagerP = allBinaryGameLayerManager
         if this.allBinaryGameLayerManagerP === nothing
             throw(jNewException("RuntimeException", ""))
@@ -239,37 +252,37 @@ function strafeRight(this::CollidableDestroyableDamageableLayer)
 end
 
 
-function fire(this::CollidableDestroyableDamageableLayer, layerManager, gameKeyEvent)
+function fire(this::CollidableDestroyableDamageableLayer, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function special1(this::CollidableDestroyableDamageableLayer, layerManager, gameKeyEvent)
+function special1(this::CollidableDestroyableDamageableLayer, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function special2(this::CollidableDestroyableDamageableLayer, layerManager, gameKeyEvent)
+function special2(this::CollidableDestroyableDamageableLayer, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function special3(this::CollidableDestroyableDamageableLayer, layerManager, gameKeyEvent)
+function special3(this::CollidableDestroyableDamageableLayer, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function special4(this::CollidableDestroyableDamageableLayer, layerManager, gameKeyEvent)
+function special4(this::CollidableDestroyableDamageableLayer, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
 
 
-function special5(this::CollidableDestroyableDamageableLayer, layerManager, gameKeyEvent)
+function special5(this::CollidableDestroyableDamageableLayer, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         nothing
         nothing
 end
@@ -299,19 +312,19 @@ function leftAnalog(this::CollidableDestroyableDamageableLayer, xAnalogValue)
 end
 
 
-function rightTrigger(this::CollidableDestroyableDamageableLayer, layerManager, gameKeyEvent, xAnalogValue)
+function rightTrigger(this::CollidableDestroyableDamageableLayer, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent), xAnalogValue)
         nothing
         nothing
 end
 
 
-function leftTrigger(this::CollidableDestroyableDamageableLayer, layerManager, gameKeyEvent, xAnalogValue)
+function leftTrigger(this::CollidableDestroyableDamageableLayer, layerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent), xAnalogValue)
         nothing
         nothing
 end
 
 
-function onDestroyed(this::CollidableDestroyableDamageableLayer, destroyedEvent)
+function onDestroyed(this::CollidableDestroyableDamageableLayer, destroyedEvent::jOverloadType(:DestroyedEvent))
         nothing
         nothing
 end
@@ -322,13 +335,13 @@ function getPickupBehavior(this::CollidableDestroyableDamageableLayer)
 end
 
 
-function setPickupBehavior(this::CollidableDestroyableDamageableLayer, pickupBehavior)
+function setPickupBehavior(this::CollidableDestroyableDamageableLayer, pickupBehavior::jOverloadType(:PickupBehavior))
         this.pickupBehavior = pickupBehavior
         nothing
 end
 
 
-function addPart(this::CollidableDestroyableDamageableLayer, pickedUpLayerInterfaceFactoryInterface)
+function addPart(this::CollidableDestroyableDamageableLayer, pickedUpLayerInterfaceFactoryInterface::jOverloadType(:PickedUpLayerInterfaceFactoryInterface))
         nothing
         nothing
 end
@@ -345,15 +358,15 @@ function getPartInterfaceArray(this::CollidableDestroyableDamageableLayer)
 end
 
 
-function toStringAppend(this::CollidableDestroyableDamageableLayer, stringBuffer)
+function toStringAppend(this::CollidableDestroyableDamageableLayer, stringBuffer::jOverloadType(:StringMaker))
         local commonSeps = AllBinary.getInstance(CommonSeps)
         local positionStrings = AllBinary.getInstance(PositionStrings)
-        AllBinary.toStringAppend(this, stringBuffer)
+        jSuperInvoke(AllBinary.toStringAppend, CollidableCompositeLayer, this, stringBuffer)
         AllBinary.append(stringBuffer, commonSeps.NEW_LINE)
         local groupInterfaceArray = AllBinary.getGroupInterface(this)
         local size::Int32 = jArrayLength(groupInterfaceArray)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             AllBinary.append(stringBuffer, AllBinary.toString(groupInterfaceArray[index + 1]))
@@ -385,7 +398,7 @@ end
 
 
 function toString(this::CollidableDestroyableDamageableLayer)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.toStringAppend(this, stringBuffer)
         return AllBinary.toString(stringBuffer)
 end

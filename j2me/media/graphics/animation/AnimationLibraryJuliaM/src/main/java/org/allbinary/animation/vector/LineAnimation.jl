@@ -14,35 +14,40 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.vector
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.ColorCompositeInterface
+# java-import org.allbinary.layer.PositionInterface
+# java-import org.allbinary.logic.NullUtil
+# java-interfaces LineAnimation ColorCompositeInterface PositionInterface
 
 # extends Animation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LineAnimation <: JObject
     newLine::Any
     tempLine::Any
     line::Any
-    LineAnimation() = new()
+    LineAnimation() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsLineAnimation(this::LineAnimation)
-    this.newLine = nothing
-    this.tempLine = nothing
-    this.line = nothing
-    this.newLine = jNewArrayOf(Vector{Int32}, Int32(2), () -> jNewArray(Int32, Int32(2), Int32(0)))
+    this.newLine = jNewArrayOf(Vector{Int32}, (2 % Int32), () -> jNewArray(Int32, (2 % Int32), Int32(0)))
     this.tempLine = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY_ARRAY
-    this.line = jNewArrayOf(Vector{Int32}, Int32(2), () -> jNewArray(Int32, Int32(2), Int32(0)))
+    this.line = jNewArrayOf(Vector{Int32}, (2 % Int32), () -> jNewArray(Int32, (2 % Int32), Int32(0)))
     nothing
 end
 
 
-function initLineAnimation(this::LineAnimation, basicColor)
-        initAnimation(this)
+function initLineAnimation(this::LineAnimation, basicColor::jOverloadType(:BasicColor))
+        jInitBase(:Animation, this)
         initFieldsLineAnimation(this)
         AllBinary.setBasicColorP(this, basicColor)
         nothing
 end
 
-function newLineAnimation(basicColor)
+function newLineAnimation(basicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(LineAnimation)
     this = LineAnimation()
     initLineAnimation(this, basicColor)
     this
@@ -50,10 +55,10 @@ end
 
 
 function init(this::LineAnimation, x, y)
-        this.newLine[Int32(0) + 1][Int32(0) + 1] = x
-        this.newLine[Int32(0) + 1][Int32(1) + 1] = y
-        this.newLine[Int32(1) + 1][Int32(0) + 1] = x
-        this.newLine[Int32(1) + 1][Int32(1) + 1] = y
+        this.newLine[(0 % Int32) + 1][(0 % Int32) + 1] = x
+        this.newLine[(0 % Int32) + 1][(1 % Int32) + 1] = y
+        this.newLine[(1 % Int32) + 1][(0 % Int32) + 1] = x
+        this.newLine[(1 % Int32) + 1][(1 % Int32) + 1] = y
         this.tempLine = this.line
         this.line = this.newLine
         this.newLine = this.tempLine
@@ -62,10 +67,10 @@ end
 
 
 function setPosition(this::LineAnimation, x, y, z)
-        this.newLine[Int32(0) + 1][Int32(0) + 1] = this.line[Int32(1) + 1][Int32(0) + 1]
-        this.newLine[Int32(0) + 1][Int32(1) + 1] = this.line[Int32(1) + 1][Int32(1) + 1]
-        this.newLine[Int32(1) + 1][Int32(0) + 1] = x
-        this.newLine[Int32(1) + 1][Int32(1) + 1] = y
+        this.newLine[(0 % Int32) + 1][(0 % Int32) + 1] = this.line[(1 % Int32) + 1][(0 % Int32) + 1]
+        this.newLine[(0 % Int32) + 1][(1 % Int32) + 1] = this.line[(1 % Int32) + 1][(1 % Int32) + 1]
+        this.newLine[(1 % Int32) + 1][(0 % Int32) + 1] = x
+        this.newLine[(1 % Int32) + 1][(1 % Int32) + 1] = y
         this.tempLine = this.line
         this.line = this.newLine
         this.newLine = this.tempLine
@@ -73,10 +78,10 @@ function setPosition(this::LineAnimation, x, y, z)
 end
 
 
-function paintXY(this::LineAnimation, graphics, x, y)
+function paintXY(this::LineAnimation, graphics::jOverloadType(:Graphics), x, y)
         local currentLine = this.line
         AllBinary.setBasicColorP3(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this), AllBinary.getColor(this))
-        AllBinary.drawLine(graphics, currentLine[Int32(0) + 1][Int32(0) + 1], currentLine[Int32(0) + 1][Int32(1) + 1], currentLine[Int32(1) + 1][Int32(0) + 1], currentLine[Int32(1) + 1][Int32(1) + 1])
+        AllBinary.drawLine(graphics, currentLine[(0 % Int32) + 1][(0 % Int32) + 1], currentLine[(0 % Int32) + 1][(1 % Int32) + 1], currentLine[(1 % Int32) + 1][(0 % Int32) + 1], currentLine[(1 % Int32) + 1][(1 % Int32) + 1])
         nothing
 end
 
@@ -88,12 +93,12 @@ end
 
 
 function getBasicColorP(this::LineAnimation)
-        return AllBinary.getBasicColorP(this)
+        return jSuperInvoke(AllBinary.getBasicColorP, Animation, this)
 end
 
 
-function setBasicColorP(this::LineAnimation, basicColor)
-        AllBinary.setBasicColorP(this, basicColor)
+function setBasicColorP(this::LineAnimation, basicColor::jOverloadType(:BasicColor))
+        jSuperInvoke(AllBinary.setBasicColorP, Animation, this, basicColor)
         nothing
 end
 

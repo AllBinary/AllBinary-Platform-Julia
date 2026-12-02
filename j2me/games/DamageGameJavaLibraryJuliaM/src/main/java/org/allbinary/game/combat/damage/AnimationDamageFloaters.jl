@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.damage
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.graphics.displayable.CanvasStrings
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.CircularIndexUtil
+# java-import org.allbinary.view.ViewPosition
+# java-import org.allbinary.view.ViewPositionBase
 
 # extends DamageFloaters: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AnimationDamageFloaters <: JObject
@@ -23,17 +32,11 @@ mutable struct AnimationDamageFloaters <: JObject
     circularIndexUtil::Any
     dx::Int32
     dy::Int32
-    AnimationDamageFloaters() = new()
+    AnimationDamageFloaters() = new(nothing, nothing, nothing, nothing, Int32(0), Int32(0))
 end
 
 
 function initFieldsAnimationDamageFloaters(this::AnimationDamageFloaters)
-    this.logUtil = nothing
-    this.layerInterface = nothing
-    this.animationInterfaceArray = nothing
-    this.circularIndexUtil = nothing
-    this.dx = Int32(0)
-    this.dy = Int32(0)
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     
@@ -44,15 +47,15 @@ function initFieldsAnimationDamageFloaters(this::AnimationDamageFloaters)
 end
 
 
-function initAnimationDamageFloaters(this::AnimationDamageFloaters, layerInterface, animationInterfaceArray, dx, dy)
-        initDamageFloaters(this)
+function initAnimationDamageFloaters(this::AnimationDamageFloaters, layerInterface::jOverloadType(:AllBinaryLayer), animationInterfaceArray, dx, dy)
+        jInitBase(:DamageFloaters, this)
         initFieldsAnimationDamageFloaters(this)
         this.animationInterfaceArray = animationInterfaceArray
         let
-            local index::Int32 = jArrayLength(this.animationInterfaceArray) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(this.animationInterfaceArray) - (1 % Int32)
+            while index >= (0 % Int32)
             try
-            AllBinary.setFrame(this.animationInterfaceArray[index + 1], AllBinary.getSize(this.animationInterfaceArray[index + 1]) - Int32(1))
+            AllBinary.setFrame(this.animationInterfaceArray[index + 1], AllBinary.getSize(this.animationInterfaceArray[index + 1]) - (1 % Int32))
             finally
                 index -= Int32(1)
             end
@@ -65,7 +68,8 @@ function initAnimationDamageFloaters(this::AnimationDamageFloaters, layerInterfa
         nothing
 end
 
-function newAnimationDamageFloaters(layerInterface, animationInterfaceArray, dx, dy)
+function newAnimationDamageFloaters(layerInterface::jOverloadType(:AllBinaryLayer), animationInterfaceArray, dx, dy)
+    initializeJavaClass(AnimationDamageFloaters)
     this = AnimationDamageFloaters()
     initAnimationDamageFloaters(this, layerInterface, animationInterfaceArray, dx, dy)
     this
@@ -74,24 +78,24 @@ end
 
 function add(this::AnimationDamageFloaters, damage)
         local i::Int32 = AllBinary.getIndex(this.circularIndexUtil)
-        AllBinary.setFrame(this.animationInterfaceArray[i + 1], Int32(0))
+        AllBinary.setFrame(this.animationInterfaceArray[i + 1], (0 % Int32))
         AllBinary.next(this.circularIndexUtil)
         nothing
 end
 
 
-function paint(this::AnimationDamageFloaters, graphics)
+function paint(this::AnimationDamageFloaters, graphics::jOverloadType(:Graphics))
         try
             local viewPosition = AllBinary.getViewPosition(this.layerInterface)
             local x::Int32 = AllBinary.getX(viewPosition)
             local y::Int32 = AllBinary.getY(viewPosition)
             let
-                local index::Int32 = Int32(0)
+                local index::Int32 = (0 % Int32)
                 while index < jArrayLength(this.animationInterfaceArray)
                 try
                 local animationInterface = this.animationInterfaceArray[index + 1]
-                if AllBinary.getFrame(animationInterface) < AllBinary.getAnimationSize(animationInterface) - Int32(1)
-                    local delta::Int32 = AllBinary.getFrame(animationInterface) * Int32(20)
+                if AllBinary.getFrame(animationInterface) < AllBinary.getAnimationSize(animationInterface) - (1 % Int32)
+                    local delta::Int32 = AllBinary.getFrame(animationInterface) * (20 % Int32)
                     AllBinary.paintXY(animationInterface, graphics, x + this.dx, y - delta + this.dy)
                     AllBinary.nextFrame(animationInterface)
                 end

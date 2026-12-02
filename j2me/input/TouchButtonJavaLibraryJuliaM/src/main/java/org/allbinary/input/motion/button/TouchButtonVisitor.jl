@@ -35,7 +35,7 @@ function newTouchButtonVisitor()
 end
 
 
-function process(this::TouchButtonVisitor, touchButtonInput, string)
+function process(this::TouchButtonVisitor, touchButtonInput::jOverloadType(:TouchButtonInput), string)
         nothing
         nothing
 end

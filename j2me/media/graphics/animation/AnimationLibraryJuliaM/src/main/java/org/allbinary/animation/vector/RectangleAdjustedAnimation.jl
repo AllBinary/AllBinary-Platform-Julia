@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.vector
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.ColorCompositeInterface
+# java-interfaces RectangleAdjustedAnimation ColorCompositeInterface
 
 # extends Animation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RectangleAdjustedAnimation <: JObject
@@ -21,15 +26,11 @@ mutable struct RectangleAdjustedAnimation <: JObject
     height::Int32
     offsetX::Int32
     offsetY::Int32
-    RectangleAdjustedAnimation() = new()
+    RectangleAdjustedAnimation() = new(Int32(0), Int32(0), Int32(0), Int32(0))
 end
 
 
 function initFieldsRectangleAdjustedAnimation(this::RectangleAdjustedAnimation)
-    this.width = Int32(0)
-    this.height = Int32(0)
-    this.offsetX = Int32(0)
-    this.offsetY = Int32(0)
     
     
     
@@ -38,8 +39,8 @@ function initFieldsRectangleAdjustedAnimation(this::RectangleAdjustedAnimation)
 end
 
 
-function initRectangleAdjustedAnimation(this::RectangleAdjustedAnimation, width, height, offsetX, offsetY, basicColor)
-        initAnimation(this)
+function initRectangleAdjustedAnimation(this::RectangleAdjustedAnimation, width, height, offsetX, offsetY, basicColor::jOverloadType(:BasicColor))
+        jInitBase(:Animation, this)
         initFieldsRectangleAdjustedAnimation(this)
         this.width = width
         this.height = height
@@ -49,7 +50,8 @@ function initRectangleAdjustedAnimation(this::RectangleAdjustedAnimation, width,
         nothing
 end
 
-function newRectangleAdjustedAnimation(width, height, offsetX, offsetY, basicColor)
+function newRectangleAdjustedAnimation(width, height, offsetX, offsetY, basicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(RectangleAdjustedAnimation)
     this = RectangleAdjustedAnimation()
     initRectangleAdjustedAnimation(this, width, height, offsetX, offsetY, basicColor)
     this
@@ -62,7 +64,7 @@ function nextFrame(this::RectangleAdjustedAnimation)
 end
 
 
-function paintXY(this::RectangleAdjustedAnimation, graphics, x, y)
+function paintXY(this::RectangleAdjustedAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.setBasicColorP3(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this), AllBinary.getColor(this))
         AllBinary.drawRect(graphics, x + this.offsetX, y + this.offsetY, this.width, this.height)
         nothing
@@ -94,12 +96,12 @@ end
 
 
 function getBasicColorP(this::RectangleAdjustedAnimation)
-        return AllBinary.getBasicColorP(this)
+        return jSuperInvoke(AllBinary.getBasicColorP, Animation, this)
 end
 
 
-function setBasicColorP(this::RectangleAdjustedAnimation, basicColor)
-        AllBinary.setBasicColorP(this, basicColor)
+function setBasicColorP(this::RectangleAdjustedAnimation, basicColor::jOverloadType(:BasicColor))
+        jSuperInvoke(AllBinary.setBasicColorP, Animation, this, basicColor)
         nothing
 end
 

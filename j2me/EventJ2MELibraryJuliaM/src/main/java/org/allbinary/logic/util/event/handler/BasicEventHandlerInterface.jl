@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.event.handler
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.util.BasicArrayList
+# java-import jsinterop.annotations.JsMethod
 
 # Java interface BasicEventHandlerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type BasicEventHandlerInterface <: JObject end

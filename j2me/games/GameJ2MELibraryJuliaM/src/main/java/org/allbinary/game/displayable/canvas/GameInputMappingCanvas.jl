@@ -14,6 +14,28 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import javax.microedition.lcdui.Command
+# java-import javax.microedition.lcdui.CommandListener
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.commands.GameCommandsFactory
+# java-import org.allbinary.game.input.GameKey
+# java-import org.allbinary.game.input.GameKeyFactory
+# java-import org.allbinary.game.input.Input
+# java-import org.allbinary.game.input.InputFactory
+# java-import org.allbinary.game.input.PlatformInputMappingFactory
+# java-import org.allbinary.game.input.mapping.InputMappingInterface
+# java-import org.allbinary.game.input.mapping.PersistentInputMapping
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
+# java-import org.allbinary.game.paint.ColorFillBasePaintable
+# java-import org.allbinary.game.paint.ColorFillPaintableFactory
+# java-import org.allbinary.game.paint.help.HelpPaintable
+# java-import org.allbinary.game.paint.help.InputMappingHelpPaintable
+# java-import org.allbinary.graphics.paint.ProcessPaintable
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
+# java-import org.allbinary.util.BasicArrayList
+# java-interfaces GameInputMappingCanvas InputMappingInterface
 
 # extends GameCommandCanvas: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameInputMappingCanvas <: JObject
@@ -26,7 +48,7 @@ mutable struct GameInputMappingCanvas <: JObject
     selectedGameKey::Any
     selectedInput::Any
     inputFactory::Any
-    GameInputMappingCanvas() = new()
+    GameInputMappingCanvas() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const GameInputMappingCanvas_NAMEValue = Ref{Any}(nothing)
@@ -47,7 +69,7 @@ const GameInputMappingCanvas_DISPLAYSet = Ref(false)
 function staticGet_DISPLAY(::Type{GameInputMappingCanvas})
     if !GameInputMappingCanvas_DISPLAYSet[]
         GameInputMappingCanvas_DISPLAYSet[] = true
-        GameInputMappingCanvas_DISPLAYValue[] = newCommand("Controls", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(2))
+        GameInputMappingCanvas_DISPLAYValue[] = AllBinary.newCommand("Controls", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (2 % Int32))
     end
     GameInputMappingCanvas_DISPLAYValue[]
 end
@@ -60,7 +82,7 @@ const GameInputMappingCanvas_DEFAULTSet = Ref(false)
 function staticGet_DEFAULT(::Type{GameInputMappingCanvas})
     if !GameInputMappingCanvas_DEFAULTSet[]
         GameInputMappingCanvas_DEFAULTSet[] = true
-        GameInputMappingCanvas_DEFAULTValue[] = newCommand("Default", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(2))
+        GameInputMappingCanvas_DEFAULTValue[] = AllBinary.newCommand("Default", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (2 % Int32))
     end
     GameInputMappingCanvas_DEFAULTValue[]
 end
@@ -70,15 +92,6 @@ function staticSet_DEFAULT(::Type{GameInputMappingCanvas}, value)
 end
 
 function initFieldsGameInputMappingCanvas(this::GameInputMappingCanvas)
-    this.paintable = nothing
-    this.helpPaintable = nothing
-    this.colorFillPaintable = nothing
-    this.inputMapping = nothing
-    this.NONE = nothing
-    this.abeClientInformation = nothing
-    this.selectedGameKey = nothing
-    this.selectedInput = nothing
-    this.inputFactory = nothing
     
     
     
@@ -92,8 +105,8 @@ function initFieldsGameInputMappingCanvas(this::GameInputMappingCanvas)
 end
 
 
-function initGameInputMappingCanvas(this::GameInputMappingCanvas, abeClientInformation, commandListener, allBinaryGameLayerManager, helpPaintable)
-        initGameCommandCanvas(this, commandListener, staticGet_NAME(GameInputMappingCanvas), AllBinary.getBackgroundBasicColor(allBinaryGameLayerManager), AllBinary.getForegroundBasicColor(allBinaryGameLayerManager))
+function initGameInputMappingCanvas(this::GameInputMappingCanvas, abeClientInformation::jOverloadType(:AbeClientInformationInterface), commandListener::jOverloadType(:CommandListener), allBinaryGameLayerManager::jOverloadType(:AllBinaryGameLayerManager), helpPaintable::jOverloadType(:HelpPaintable))
+        jInitBase(:GameCommandCanvas, this, commandListener, staticGet_NAME(GameInputMappingCanvas), AllBinary.getBackgroundBasicColor(allBinaryGameLayerManager), AllBinary.getForegroundBasicColor(allBinaryGameLayerManager))
         initFieldsGameInputMappingCanvas(this)
         AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
         if helpPaintable === nothing
@@ -102,12 +115,13 @@ function initGameInputMappingCanvas(this::GameInputMappingCanvas, abeClientInfor
         this.abeClientInformation = abeClientInformation
         this.helpPaintable = (helpPaintable)
         this.inputMapping = AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))
-        this.paintable = newProcessPaintable()
+        this.paintable = AllBinary.newProcessPaintable()
         this.colorFillPaintable = AllBinary.getInstance(AllBinary.getInstance(ColorFillPaintableFactory), AllBinary.getBackgroundBasicColor(allBinaryGameLayerManager), false)
         nothing
 end
 
-function newGameInputMappingCanvas(abeClientInformation, commandListener, allBinaryGameLayerManager, helpPaintable)
+function newGameInputMappingCanvas(abeClientInformation::jOverloadType(:AbeClientInformationInterface), commandListener::jOverloadType(:CommandListener), allBinaryGameLayerManager::jOverloadType(:AllBinaryGameLayerManager), helpPaintable::jOverloadType(:HelpPaintable))
+    initializeJavaClass(GameInputMappingCanvas)
     this = GameInputMappingCanvas()
     initGameInputMappingCanvas(this, abeClientInformation, commandListener, allBinaryGameLayerManager, helpPaintable)
     this
@@ -115,7 +129,7 @@ end
 
 
 function close(this::GameInputMappingCanvas)
-        AllBinary.close(this)
+        jSuperInvoke(AllBinary.close, GameCommandCanvas, this)
         AllBinary.process(this.paintable)
         this.selectedGameKey = this.NONE
         this.selectedInput = this.NONE
@@ -124,7 +138,7 @@ function close(this::GameInputMappingCanvas)
 end
 
 
-function initCommands(this::GameInputMappingCanvas, cmdListener)
+function initCommands(this::GameInputMappingCanvas, cmdListener::jOverloadType(:CommandListener))
         AllBinary.removeAllCommands(this)
         AllBinary.addCommand(this, AllBinary.getInstance(GameCommandsFactory).CLOSE_AND_SHOW_GAME_CANVAS)
         AllBinary.addCommand(this, staticGet_DEFAULT(GameInputMappingCanvas))
@@ -135,33 +149,33 @@ end
 
 
 function keyPressed(this::GameInputMappingCanvas, keyCode)
-        AllBinary.keyPressedByDevice(this, keyCode, Int32(0))
+        AllBinary.keyPressedByDevice(this, keyCode, (0 % Int32))
         nothing
 end
 
 
 function keyReleased(this::GameInputMappingCanvas, keyCode)
-        AllBinary.keyReleasedByDevice(this, keyCode, Int32(0))
+        AllBinary.keyReleasedByDevice(this, keyCode, (0 % Int32))
         nothing
 end
 
 
 function keyRepeated(this::GameInputMappingCanvas, keyCode)
-        AllBinary.keyRepeatedByDevice(this, keyCode, Int32(0))
+        AllBinary.keyRepeatedByDevice(this, keyCode, (0 % Int32))
         nothing
 end
 
 
 function keyPressedByDevice(this::GameInputMappingCanvas, keyCode, deviceId)
         AllBinary.addGameKey(this, keyCode, false)
-        AllBinary.keyPressedByDevice(this, keyCode, Int32(0))
+        jSuperInvoke(AllBinary.keyPressedByDevice, GameCommandCanvas, this, keyCode, (0 % Int32))
         nothing
 end
 
 
 function addGameKey(this::GameInputMappingCanvas, keyCode, repeated)
         try
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Raw Device Key Code: "), AllBinary.toHexString(Integer, keyCode))), this, this.gameInputStrings.ADD_KEY_EVENT)
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Raw Device Key Code: "), AllBinary.toHexString(Integer, keyCode))), this, this.gameInputStrings.ADD_KEY_EVENT)
             local gameKey = AllBinary.getInstanceForCanvas(this.inputToGameKeyMapping, this, keyCode)
             local input = AllBinary.getInstanceById(this.inputFactory, keyCode)
             AllBinary.processInputMapping(this, gameKey, input)
@@ -172,8 +186,8 @@ function addGameKey(this::GameInputMappingCanvas, keyCode, repeated)
 end
 
 
-function processInputMapping(this::GameInputMappingCanvas, gameKey, input)
-        local stringBuffer = newStringMaker()
+function processInputMapping(this::GameInputMappingCanvas, gameKey::jOverloadType(:GameKey), input::jOverloadType(:Input))
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "Start Passed GameKey: ")
         AllBinary.append(stringBuffer, AllBinary.toString(this.stringUtil, gameKey))
         AllBinary.append(stringBuffer, " Input: ")
@@ -188,8 +202,8 @@ function processInputMapping(this::GameInputMappingCanvas, gameKey, input)
 end
 
 
-function setSelectedAction(this::GameInputMappingCanvas, gameKey)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Selected GameKey: "), AllBinary.toString(this.stringUtil, gameKey))), this, "setSelectedAction")
+function setSelectedAction(this::GameInputMappingCanvas, gameKey::jOverloadType(:GameKey))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Selected GameKey: "), AllBinary.toString(this.stringUtil, gameKey))), this, "setSelectedAction")
         this.selectedGameKey = gameKey
         this.selectedInput = this.NONE
         AllBinary.update(this.helpPaintable, this.selectedGameKey, this.selectedInput)
@@ -198,8 +212,8 @@ function setSelectedAction(this::GameInputMappingCanvas, gameKey)
 end
 
 
-function gameActionCrud(this::GameInputMappingCanvas, gameKey, input)
-        local stringBuffer = newStringMaker()
+function gameActionCrud(this::GameInputMappingCanvas, gameKey::jOverloadType(:GameKey), input::jOverloadType(:Input))
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "Start GameKey: ")
         AllBinary.append(stringBuffer, AllBinary.toString(this.stringUtil, this.selectedGameKey))
         AllBinary.append(stringBuffer, " Input: ")
@@ -209,7 +223,7 @@ function gameActionCrud(this::GameInputMappingCanvas, gameKey, input)
             local list = AllBinary.getMappedInput(AllBinary.getInputMapping(this.inputMapping), this.selectedGameKey)
             local isInputAlreadyMappedToSelectedAction::Bool = AllBinary.contains(list, input)
             if isInputAlreadyMappedToSelectedAction
-                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Already Mapped Input: "), AllBinary.toString(this.stringUtil, input))), this, "gameActionCrud")
+                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Already Mapped Input: "), AllBinary.toString(this.stringUtil, input))), this, "gameActionCrud")
                 this.selectedInput = input
                 AllBinary.update(this.helpPaintable, this.selectedGameKey, this.selectedInput)
                 AllBinary.onChangeRepaint(this.repaintBehavior, this)
@@ -225,12 +239,12 @@ function gameActionCrud(this::GameInputMappingCanvas, gameKey, input)
 end
 
 
-function addNewMapping(this::GameInputMappingCanvas, gameKey, input)
+function addNewMapping(this::GameInputMappingCanvas, gameKey::jOverloadType(:GameKey), input::jOverloadType(:Input))
         local METHOD_NAME = "addNewMapping"
         AllBinary.putF(this.logUtil, this.commonStrings.START, this, METHOD_NAME)
         local isInputAlreadyMapped::Bool = AllBinary.isMapped(AllBinary.getInputMapping(this.inputMapping), input)
         if !isInputAlreadyMapped && !AllBinary.isSystemInput(this.inputMapping, input)
-            local stringBuffer = newStringMaker()
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, "Add Key Mapping : GameKey: ")
             AllBinary.append(stringBuffer, AllBinary.toString(this.stringUtil, this.selectedGameKey))
             AllBinary.append(stringBuffer, " Input: ")
@@ -250,8 +264,8 @@ end
 function deleteCurrentMapping(this::GameInputMappingCanvas)
         local METHOD_NAME = "deleteCurrentMapping"
         local list = AllBinary.getMappedInput(AllBinary.getInputMapping(this.inputMapping), this.selectedGameKey)
-        if AllBinary.size(list) > Int32(1)
-            local stringBuffer = newStringMaker()
+        if AllBinary.size(list) > (1 % Int32)
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, "Start GameKey: ")
             AllBinary.append(stringBuffer, "Remove Key Mapping: GameKey: ")
             AllBinary.append(stringBuffer, AllBinary.toString(this.stringUtil, this.selectedGameKey))
@@ -284,11 +298,11 @@ function update(this::GameInputMappingCanvas)
 end
 
 
-function paint(this::GameInputMappingCanvas, graphics)
+function paint(this::GameInputMappingCanvas, graphics::jOverloadType(:Graphics))
         AllBinary.paint(this.colorFillPaintable, graphics)
         AllBinary.paint(this.helpPaintable, graphics)
         AllBinary.paint(this.paintable, graphics)
-        AllBinary.paint(this, graphics)
+        jSuperInvoke(AllBinary.paint, GameCommandCanvas, this, graphics)
         nothing
 end
 

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.tracking
+# java-import javax.microedition.lcdui.Graphics
 
 mutable struct Tracking <: JObject
     Tracking() = new()
@@ -32,13 +33,14 @@ function initTracking(this::Tracking)
 end
 
 function newTracking()
+    initializeJavaClass(Tracking)
     this = Tracking()
     initTracking(this)
     this
 end
 
 
-function paint(this::Tracking, graphics)
+function paint(this::Tracking, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

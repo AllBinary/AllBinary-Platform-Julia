@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.paint
+# java-import org.allbinary.graphics.displayable.StateControlledInterface
+# java-interfaces StatePaintable StateControlledInterface
 
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct StatePaintable <: JObject
@@ -27,13 +29,14 @@ end
 
 
 function initStatePaintable(this::StatePaintable)
-        initPaintable(this)
+        jInitBase(:Paintable, this)
         initFieldsStatePaintable(this)
         nothing
         nothing
 end
 
 function newStatePaintable()
+    initializeJavaClass(StatePaintable)
     this = StatePaintable()
     initStatePaintable(this)
     this

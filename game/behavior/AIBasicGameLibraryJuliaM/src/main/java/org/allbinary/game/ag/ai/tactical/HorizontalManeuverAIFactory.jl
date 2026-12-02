@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.tactical
+# java-import org.allbinary.ai.ArtificialIntelligenceInterface
+# java-import org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces HorizontalManeuverAIFactory ArtificialIntelligenceInterfaceFactoryInterface
 
 mutable struct HorizontalManeuverAIFactory <: JObject
     HorizontalManeuverAIFactory() = new()
@@ -35,7 +41,7 @@ function newHorizontalManeuverAIFactory()
 end
 
 
-function getInstance(this::HorizontalManeuverAIFactory, hashtable, ownerLayerInterface, gameInput)
-        return newHorizontalManeuverAI(ownerLayerInterface, gameInput)
+function getInstance(this::HorizontalManeuverAIFactory, hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        return AllBinary.newHorizontalManeuverAI(ownerLayerInterface, gameInput)
 end
 

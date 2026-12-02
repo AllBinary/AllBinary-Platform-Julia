@@ -17,7 +17,7 @@
 
 mutable struct InputProcessorFactory <: JObject
     inputProcessor::Any
-    InputProcessorFactory() = new()
+    InputProcessorFactory() = new(nothing)
 end
 
 const InputProcessorFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const InputProcessorFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{InputProcessorFactory})
     if !InputProcessorFactory_instanceSet[]
         InputProcessorFactory_instanceSet[] = true
-        InputProcessorFactory_instanceValue[] = newInputProcessorFactory()
+        InputProcessorFactory_instanceValue[] = AllBinary.newInputProcessorFactory()
     end
     InputProcessorFactory_instanceValue[]
 end
@@ -35,8 +35,7 @@ function staticSet_instance(::Type{InputProcessorFactory}, value)
 end
 
 function initFieldsInputProcessorFactory(this::InputProcessorFactory)
-    this.inputProcessor = nothing
-    this.inputProcessor = newInputProcessor()
+    this.inputProcessor = AllBinary.newInputProcessor()
     nothing
 end
 

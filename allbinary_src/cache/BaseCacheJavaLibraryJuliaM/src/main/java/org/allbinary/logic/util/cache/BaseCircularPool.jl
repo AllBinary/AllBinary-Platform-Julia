@@ -14,17 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.util.CircularIndexUtil
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsProperty
 
 mutable struct BaseCircularPool <: JObject
     circularIndexUtil::Any
     OBJECT_ARRAY::Any
-    BaseCircularPool() = new()
+    BaseCircularPool() = new(nothing, nothing)
 end
 
 
 function initFieldsBaseCircularPool(this::BaseCircularPool)
-    this.circularIndexUtil = nothing
-    this.OBJECT_ARRAY = nothing
     this.circularIndexUtil = staticGet_NULL_CIRCULAR_INDEX_UTIL(CircularIndexUtil)
     this.OBJECT_ARRAY = AllBinary.getInstance(NullUtil).NULL_OBJECT_ARRAY
     nothing
@@ -42,17 +45,24 @@ end
 
 
 function getNextInstance(this::BaseCircularPool)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         local anyType = this.OBJECT_ARRAY[AllBinary.getIndex(this.circularIndexUtil) + 1]
         AllBinary.next(this.circularIndexUtil)
         return anyType
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function init(this::BaseCircularPool, allBinaryObjectFactoryInterface)
-        AllBinary.setIndex(this.circularIndexUtil, Int32(0))
+function init(this::BaseCircularPool, allBinaryObjectFactoryInterface::jOverloadType(:AllBinaryObjectFactoryInterface))
+        AllBinary.setIndex(this.circularIndexUtil, (0 % Int32))
         local size::Int32 = AllBinary.getSize(this.circularIndexUtil)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             this.OBJECT_ARRAY[index + 1] = AllBinary.getInstance(allBinaryObjectFactoryInterface)

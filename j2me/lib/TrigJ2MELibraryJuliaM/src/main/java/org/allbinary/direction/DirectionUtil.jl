@@ -14,11 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.direction
+# java-import org.allbinary.math.Angle
+# java-import org.allbinary.math.AngleFactory
 
 mutable struct DirectionUtil <: JObject
     directionArray::Any
     directionArray2::Any
-    DirectionUtil() = new()
+    DirectionUtil() = new(nothing, nothing)
 end
 
 const DirectionUtil_instanceValue = Ref{Any}(nothing)
@@ -26,7 +28,7 @@ const DirectionUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{DirectionUtil})
     if !DirectionUtil_instanceSet[]
         DirectionUtil_instanceSet[] = true
-        DirectionUtil_instanceValue[] = newDirectionUtil()
+        DirectionUtil_instanceValue[] = AllBinary.newDirectionUtil()
     end
     DirectionUtil_instanceValue[]
 end
@@ -36,10 +38,8 @@ function staticSet_instance(::Type{DirectionUtil}, value)
 end
 
 function initFieldsDirectionUtil(this::DirectionUtil)
-    this.directionArray = nothing
-    this.directionArray2 = nothing
-    this.directionArray = jNewArray(Any, Int32(10), nothing)
-    this.directionArray2 = jNewArray(Any, Int32(10), nothing)
+    this.directionArray = jNewArray(Any, (10 % Int32), nothing)
+    this.directionArray2 = jNewArray(Any, (10 % Int32), nothing)
     nothing
 end
 
@@ -65,18 +65,19 @@ function initDirectionUtil(this::DirectionUtil)
 end
 
 function newDirectionUtil()
+    initializeJavaClass(DirectionUtil)
     this = DirectionUtil()
     initDirectionUtil(this)
     this
 end
 
 
-function getAngle(this::DirectionUtil, direction)
+function getAngle(this::DirectionUtil, direction::jOverloadType(:Direction))
         return this.directionArray2[AllBinary.getValue(direction) + 1]
 end
 
 
-function getFrameAngle(this::DirectionUtil, direction)
+function getFrameAngle(this::DirectionUtil, direction::jOverloadType(:Direction))
         return this.directionArray[AllBinary.getValue(direction) + 1]
 end
 

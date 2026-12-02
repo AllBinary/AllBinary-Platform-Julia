@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.multiplayer.layer
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct MultiplayerBehavior <: JObject
     MultiplayerBehavior() = new()
@@ -24,7 +25,7 @@ const MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORSet = Ref(false)
 function staticGet_NULL_MULTIPLAYER_BEHAVIOR(::Type{MultiplayerBehavior})
     if !MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORSet[]
         MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORSet[] = true
-        MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORValue[] = newMultiplayerBehavior(AllBinary.getInstance(StringUtil).EMPTY_STRING)
+        MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORValue[] = AllBinary.newMultiplayerBehavior(AllBinary.getInstance(StringUtil).EMPTY_STRING)
     end
     MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORValue[]
 end
@@ -45,6 +46,7 @@ function initMultiplayerBehavior(this::MultiplayerBehavior, username)
 end
 
 function newMultiplayerBehavior(username)
+    initializeJavaClass(MultiplayerBehavior)
     this = MultiplayerBehavior()
     initMultiplayerBehavior(this, username)
     this

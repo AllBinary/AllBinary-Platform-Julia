@@ -19,17 +19,14 @@ mutable struct MultipassState <: JObject
     step::Int32
     iteration::Int32
     iteration2::Int32
-    MultipassState() = new()
+    MultipassState() = new(Int32(0), Int32(0), Int32(0))
 end
 
 
 function initFieldsMultipassState(this::MultipassState)
-    this.step = Int32(0)
-    this.iteration = Int32(0)
-    this.iteration2 = Int32(0)
-    this.step = Int32(0)
-    this.iteration = Int32(0)
-    this.iteration2 = Int32(0)
+    
+    
+    
     nothing
 end
 

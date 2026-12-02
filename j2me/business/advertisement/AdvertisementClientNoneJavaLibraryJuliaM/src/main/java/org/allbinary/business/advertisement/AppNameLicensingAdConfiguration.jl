@@ -1,5 +1,6 @@
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
+# java-import org.allbinary.logic.string.StringUtil
 
 # extends AdConfiguration: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AppNameLicensingAdConfiguration <: JObject
@@ -13,11 +14,12 @@ end
 
 
 function initAppNameLicensingAdConfiguration(this::AppNameLicensingAdConfiguration)
-        initAdConfiguration(this, Any[AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(StringUtil).EMPTY_STRING])
+        jInitBase(:AdConfiguration, this, Any[AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(StringUtil).EMPTY_STRING])
         nothing
 end
 
 function newAppNameLicensingAdConfiguration()
+    initializeJavaClass(AppNameLicensingAdConfiguration)
     this = AppNameLicensingAdConfiguration()
     initAppNameLicensingAdConfiguration(this)
     this

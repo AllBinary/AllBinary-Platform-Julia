@@ -14,11 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces AllBinarySensor AllBinarySensorListener
 
 mutable struct AllBinarySensor <: JObject
     logUtil::Any
     commonStrings::Any
-    AllBinarySensor() = new()
+    AllBinarySensor() = new(nothing, nothing)
 end
 
 const AllBinarySensor_NULL_ALLBINARY_SENSORValue = Ref{Any}(nothing)
@@ -26,7 +30,7 @@ const AllBinarySensor_NULL_ALLBINARY_SENSORSet = Ref(false)
 function staticGet_NULL_ALLBINARY_SENSOR(::Type{AllBinarySensor})
     if !AllBinarySensor_NULL_ALLBINARY_SENSORSet[]
         AllBinarySensor_NULL_ALLBINARY_SENSORSet[] = true
-        AllBinarySensor_NULL_ALLBINARY_SENSORValue[] = newAllBinarySensor()
+        AllBinarySensor_NULL_ALLBINARY_SENSORValue[] = AllBinary.newAllBinarySensor()
     end
     AllBinarySensor_NULL_ALLBINARY_SENSORValue[]
 end
@@ -39,7 +43,7 @@ const AllBinarySensor_maxSet = Ref(false)
 function staticGet_max(::Type{AllBinarySensor})
     if !AllBinarySensor_maxSet[]
         AllBinarySensor_maxSet[] = true
-        AllBinarySensor_maxValue[] = Int32(100)
+        AllBinarySensor_maxValue[] = (100 % Int32)
     end
     AllBinarySensor_maxValue[]
 end
@@ -49,8 +53,6 @@ function staticSet_max(::Type{AllBinarySensor}, value)
 end
 
 function initFieldsAllBinarySensor(this::AllBinarySensor)
-    this.logUtil = nothing
-    this.commonStrings = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     nothing
@@ -64,6 +66,7 @@ function initAllBinarySensor(this::AllBinarySensor)
 end
 
 function newAllBinarySensor()
+    initializeJavaClass(AllBinarySensor)
     this = AllBinarySensor()
     initAllBinarySensor(this)
     this

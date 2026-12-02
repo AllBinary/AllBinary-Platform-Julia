@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
 
 # extends ThreadPool: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PrimaryThreadPool <: JObject
@@ -25,7 +27,7 @@ const PrimaryThreadPool_THREAD_POOLSet = Ref(false)
 function staticGet_THREAD_POOL(::Type{PrimaryThreadPool})
     if !PrimaryThreadPool_THREAD_POOLSet[]
         PrimaryThreadPool_THREAD_POOLSet[] = true
-        PrimaryThreadPool_THREAD_POOLValue[] = newThreadPool("Primary", Int32(1), staticGet_NORMAL_PRIORITY(ThreadPool))
+        PrimaryThreadPool_THREAD_POOLValue[] = AllBinary.newThreadPool("Primary", (1 % Int32), staticGet_NORMAL_PRIORITY(ThreadPool))
     end
     PrimaryThreadPool_THREAD_POOLValue[]
 end
@@ -45,32 +47,33 @@ end
 
 
 function initPrimaryThreadPool(this::PrimaryThreadPool, poolName, numThreads, priority)
-        initThreadPool(this, poolName, numThreads, priority)
+        jInitBase(:ThreadPool, this, poolName, numThreads, priority)
         nothing
 end
 
 function newPrimaryThreadPool(poolName, numThreads, priority)
+    initializeJavaClass(PrimaryThreadPool)
     this = PrimaryThreadPool()
     initPrimaryThreadPool(this, poolName, numThreads, priority)
     this
 end
 
 
-function runTask(this::PrimaryThreadPool, task)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendlong(AllBinary.append(newStringMaker(), AllBinary.toString(AllBinary.getInstance(StringUtil), task)), jCurrentTimeMillis())), this, this.threadPoolStrings.ADD_TASK)
-        AllBinary.runTask(this, task)
+function runTask(this::PrimaryThreadPool, task::jOverloadType(:Runnable))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendlong(AllBinary.append(AllBinary.newStringMaker(), AllBinary.toString(AllBinary.getInstance(StringUtil), task)), jCurrentTimeMillis())), this, this.threadPoolStrings.ADD_TASK)
+        jSuperInvoke(AllBinary.runTask, ThreadPool, this, task)
         nothing
 end
 
 
-function startTask(this::PrimaryThreadPool, task)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.threadPoolStrings.START_TASK), AllBinary.toString(AllBinary.getInstance(StringUtil), task))), this, this.commonStrings.RUN)
+function startTask(this::PrimaryThreadPool, task::jOverloadType(:Runnable))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.threadPoolStrings.START_TASK), AllBinary.toString(AllBinary.getInstance(StringUtil), task))), this, this.commonStrings.RUN)
         nothing
 end
 
 
-function completedTask(this::PrimaryThreadPool, task)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.threadPoolStrings.COMPLETE_TASK), AllBinary.toString(AllBinary.getInstance(StringUtil), task))), this, this.commonStrings.RUN)
+function completedTask(this::PrimaryThreadPool, task::jOverloadType(:Runnable))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.threadPoolStrings.COMPLETE_TASK), AllBinary.toString(AllBinary.getInstance(StringUtil), task))), this, this.commonStrings.RUN)
         nothing
 end
 

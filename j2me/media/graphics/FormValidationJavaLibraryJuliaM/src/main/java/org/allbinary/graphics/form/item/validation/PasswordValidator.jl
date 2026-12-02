@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item.validation
+# java-import org.allbinary.graphics.form.item.ABTextFieldItem
 
 # extends TextFieldItemValidator: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PasswordValidator <: JObject
@@ -26,12 +27,13 @@ function initFieldsPasswordValidator(this::PasswordValidator)
 end
 
 
-function initPasswordValidator(this::PasswordValidator, textFieldItem, min, max, allowOnEmpty)
-        initTextFieldItemValidator(this, textFieldItem, min, max, allowOnEmpty)
+function initPasswordValidator(this::PasswordValidator, textFieldItem::jOverloadType(:ABTextFieldItem), min, max, allowOnEmpty)
+        jInitBase(:TextFieldItemValidator, this, textFieldItem, min, max, allowOnEmpty)
         nothing
 end
 
-function newPasswordValidator(textFieldItem, min, max, allowOnEmpty)
+function newPasswordValidator(textFieldItem::jOverloadType(:ABTextFieldItem), min, max, allowOnEmpty)
+    initializeJavaClass(PasswordValidator)
     this = PasswordValidator()
     initPasswordValidator(this, textFieldItem, min, max, allowOnEmpty)
     this

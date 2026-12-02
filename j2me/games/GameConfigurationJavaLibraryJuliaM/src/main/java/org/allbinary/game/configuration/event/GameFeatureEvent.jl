@@ -14,29 +14,30 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameFeatureEvent <: JObject
     whatChanged::Any
-    GameFeatureEvent() = new()
+    GameFeatureEvent() = new(nothing)
 end
 
 
 function initFieldsGameFeatureEvent(this::GameFeatureEvent)
-    this.whatChanged = nothing
     
     nothing
 end
 
 
 function initGameFeatureEvent(this::GameFeatureEvent, anyType, whatChanged)
-        initAllBinaryEventObject(this, anyType)
+        jInitBase(:AllBinaryEventObject, this, anyType)
         initFieldsGameFeatureEvent(this)
         this.whatChanged = whatChanged
         nothing
 end
 
 function newGameFeatureEvent(anyType, whatChanged)
+    initializeJavaClass(GameFeatureEvent)
     this = GameFeatureEvent()
     initGameFeatureEvent(this, anyType, whatChanged)
     this

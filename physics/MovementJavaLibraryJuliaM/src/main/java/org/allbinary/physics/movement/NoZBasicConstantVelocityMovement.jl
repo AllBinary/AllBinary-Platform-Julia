@@ -14,20 +14,25 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.physics.movement
+# java-import org.allbinary.game.layer.AllBinaryGameLayer
+# java-import org.allbinary.game.physics.velocity.BasicVelocityProperties
+# java-import org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.math.BasicDecimal
+# java-import org.allbinary.logic.math.vector.AxisMathVectorUtil
+# java-import org.allbinary.math.AngleFactory
+# java-interfaces NoZBasicConstantVelocityMovement VelocityInterfaceCompositeInterface
 
 # extends Movement: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NoZBasicConstantVelocityMovement <: JObject
     velocityProperties::Any
     speedBasicDecimal::Any
     axisMathVectorUtil::Any
-    NoZBasicConstantVelocityMovement() = new()
+    NoZBasicConstantVelocityMovement() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsNoZBasicConstantVelocityMovement(this::NoZBasicConstantVelocityMovement)
-    this.velocityProperties = nothing
-    this.speedBasicDecimal = nothing
-    this.axisMathVectorUtil = nothing
     
     this.speedBasicDecimal = staticGet_ZERO_BIGDECIMAL(BasicDecimal)
     this.axisMathVectorUtil = AllBinary.getInstance(AxisMathVectorUtil)
@@ -35,22 +40,23 @@ function initFieldsNoZBasicConstantVelocityMovement(this::NoZBasicConstantVeloci
 end
 
 
-function initNoZBasicConstantVelocityMovement(this::NoZBasicConstantVelocityMovement, basicDecimal, velocityProperties)
-        initMovement(this)
+function initNoZBasicConstantVelocityMovement(this::NoZBasicConstantVelocityMovement, basicDecimal::jOverloadType(:BasicDecimal), velocityProperties::jOverloadType(:BasicVelocityProperties))
+        jInitBase(:Movement, this)
         initFieldsNoZBasicConstantVelocityMovement(this)
         AllBinary.setSpeedBasicDecimal(this, basicDecimal)
         this.velocityProperties = velocityProperties
         nothing
 end
 
-function newNoZBasicConstantVelocityMovement(basicDecimal, velocityProperties)
+function newNoZBasicConstantVelocityMovement(basicDecimal::jOverloadType(:BasicDecimal), velocityProperties::jOverloadType(:BasicVelocityProperties))
+    initializeJavaClass(NoZBasicConstantVelocityMovement)
     this = NoZBasicConstantVelocityMovement()
     initNoZBasicConstantVelocityMovement(this, basicDecimal, velocityProperties)
     this
 end
 
 
-function init(this::NoZBasicConstantVelocityMovement, speedBasicDecimal, angle, otherAngle)
+function init(this::NoZBasicConstantVelocityMovement, speedBasicDecimal::jOverloadType(:BasicDecimal), angle, otherAngle)
         this.speedBasicDecimal = speedBasicDecimal
         local angleFactory = AllBinary.getInstance(AngleFactory)
         AllBinary.setVelocityWithBigDecimal(this.velocityProperties, speedBasicDecimal, AllBinary.getAt(angleFactory, angle), AllBinary.getAt(angleFactory, otherAngle))
@@ -58,17 +64,17 @@ function init(this::NoZBasicConstantVelocityMovement, speedBasicDecimal, angle, 
 end
 
 
-function moveOutsideRadius(this::NoZBasicConstantVelocityMovement, layer, radius, angle, otherAngle)
+function moveOutsideRadius(this::NoZBasicConstantVelocityMovement, layer::jOverloadType(:AllBinaryLayer), radius, angle, otherAngle)
         local scaleFactorValue::Int32 = AllBinary.getScaledFactorValue(this.speedBasicDecimal)
-        local xVector::Int32 = (((AllBinary.calculateX(this.axisMathVectorUtil, radius, angle) ÷ scaleFactorValue)) % Int32)
-        local yVector::Int32 = (((AllBinary.calculateY(this.axisMathVectorUtil, radius, angle) ÷ scaleFactorValue)) % Int32)
-        AllBinary.moveDXYZ(layer, xVector, yVector, Int32(0))
+        local xVector::Int32 = jNarrow(Int32, (jDivide(AllBinary.calculateX(this.axisMathVectorUtil, radius, angle), scaleFactorValue)))
+        local yVector::Int32 = jNarrow(Int32, (jDivide(AllBinary.calculateY(this.axisMathVectorUtil, radius, angle), scaleFactorValue)))
+        AllBinary.moveDXYZ(layer, xVector, yVector, (0 % Int32))
         nothing
 end
 
 
-function process(this::NoZBasicConstantVelocityMovement, layer)
-        AllBinary.moveDXYZ(layer, AllBinary.getScaled(AllBinary.getVelocityXBasicDecimalP(this.velocityProperties)), AllBinary.getScaled(AllBinary.getVelocityYBasicDecimalP(this.velocityProperties)), Int32(0))
+function process(this::NoZBasicConstantVelocityMovement, layer::jOverloadType(:AllBinaryGameLayer))
+        AllBinary.moveDXYZ(layer, AllBinary.getScaled(AllBinary.getVelocityXBasicDecimalP(this.velocityProperties)), AllBinary.getScaled(AllBinary.getVelocityYBasicDecimalP(this.velocityProperties)), (0 % Int32))
         nothing
 end
 
@@ -89,13 +95,13 @@ function getVelocityProperties(this::NoZBasicConstantVelocityMovement)
 end
 
 
-function setVelocityProperties(this::NoZBasicConstantVelocityMovement, velocityProperties)
+function setVelocityProperties(this::NoZBasicConstantVelocityMovement, velocityProperties::jOverloadType(:BasicVelocityProperties))
         this.velocityProperties = velocityProperties
         nothing
 end
 
 
-function setSpeedBasicDecimal(this::NoZBasicConstantVelocityMovement, speedBasicDecimal)
+function setSpeedBasicDecimal(this::NoZBasicConstantVelocityMovement, speedBasicDecimal::jOverloadType(:BasicDecimal))
         this.speedBasicDecimal = speedBasicDecimal
         nothing
 end

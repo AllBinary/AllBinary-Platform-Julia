@@ -1,5 +1,6 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
+# java-import javax.microedition.lcdui.Image
 
 mutable struct OpenGLUtil <: JObject
     OpenGLUtil() = new()
@@ -10,7 +11,7 @@ const OpenGLUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLUtil})
     if !OpenGLUtil_instanceSet[]
         OpenGLUtil_instanceSet[] = true
-        OpenGLUtil_instanceValue[] = newOpenGLUtil()
+        OpenGLUtil_instanceValue[] = AllBinary.newOpenGLUtil()
     end
     OpenGLUtil_instanceValue[]
 end
@@ -39,7 +40,7 @@ function getInstance(::Type{OpenGLUtil})
 end
 
 
-function addImage(this::OpenGLUtil, image)
+function addImage(this::OpenGLUtil, image::jOverloadType(:Image))
         return image
 end
 
@@ -50,7 +51,7 @@ function clear(this::OpenGLUtil)
 end
 
 
-function addRunnable(this::OpenGLUtil, runnable)
+function addRunnable(this::OpenGLUtil, runnable::jOverloadType(:Runnable))
         nothing
         nothing
 end

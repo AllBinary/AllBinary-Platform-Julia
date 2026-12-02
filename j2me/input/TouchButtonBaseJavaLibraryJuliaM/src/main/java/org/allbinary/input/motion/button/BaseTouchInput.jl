@@ -14,17 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListUtil
 
 mutable struct BaseTouchInput <: JObject
     commonStrings::Any
     basicArrayListUtil::Any
-    BaseTouchInput() = new()
+    BaseTouchInput() = new(nothing, nothing)
 end
 
 
 function initFieldsBaseTouchInput(this::BaseTouchInput)
-    this.commonStrings = nothing
-    this.basicArrayListUtil = nothing
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.basicArrayListUtil = AllBinary.getInstance(BasicArrayListUtil)
     nothing
@@ -38,6 +39,7 @@ function initBaseTouchInput(this::BaseTouchInput)
 end
 
 function newBaseTouchInput()
+    initializeJavaClass(BaseTouchInput)
     this = BaseTouchInput()
     initBaseTouchInput(this)
     this
@@ -50,6 +52,6 @@ end
 
 
 function toString(this::BaseTouchInput)
-        return jClassName(this)
+        return getName(getClass(this))
 end
 

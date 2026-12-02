@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.ai
+# java-interfaces ArtificialIntelligenceFactory ArtificialIntelligenceFactoryInterface
 
 mutable struct ArtificialIntelligenceFactory <: JObject
     ArtificialIntelligenceFactory() = new()

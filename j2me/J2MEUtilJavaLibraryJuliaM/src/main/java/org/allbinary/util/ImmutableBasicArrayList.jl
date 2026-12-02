@@ -14,29 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.util
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
 
 # extends BasicArrayListS: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ImmutableBasicArrayList <: JObject
     name::Any
-    ImmutableBasicArrayList() = new()
+    ImmutableBasicArrayList() = new(nothing)
 end
 
 
 function initFieldsImmutableBasicArrayList(this::ImmutableBasicArrayList)
-    this.name = nothing
     
     nothing
 end
 
 
 function initImmutableBasicArrayList(this::ImmutableBasicArrayList, name, size)
-        initBasicArrayListS(this, size)
+        jInitBase(:BasicArrayListS, this, size)
         initFieldsImmutableBasicArrayList(this)
         this.name = name
         nothing
 end
 
 function newImmutableBasicArrayList(name, size)
+    initializeJavaClass(ImmutableBasicArrayList)
     this = ImmutableBasicArrayList()
     initImmutableBasicArrayList(this, name, size)
     this

@@ -27,11 +27,12 @@ end
 
 
 function initGraphicsFeature(this::GraphicsFeature, name)
-        initFeature(this, name)
+        jInitBase(:Feature, this, name)
         nothing
 end
 
 function newGraphicsFeature(name)
+    initializeJavaClass(GraphicsFeature)
     this = GraphicsFeature()
     initGraphicsFeature(this, name)
     this

@@ -14,25 +14,24 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import org.allbinary.util.CircularIndexUtil
 
 # extends HighScoresHelperBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HighScoresHelper <: JObject
     circularIndexUtil::Any
     lastIndex::Int32
-    HighScoresHelper() = new()
+    HighScoresHelper() = new(nothing, Int32(0))
 end
 
 
 function initFieldsHighScoresHelper(this::HighScoresHelper)
-    this.circularIndexUtil = nothing
-    this.lastIndex = Int32(0)
-    this.circularIndexUtil = AllBinary.createInstanceAt(CircularIndexUtil, Int32(0), Int32(0))
-    this.lastIndex = -Int32(1)
+    this.circularIndexUtil = AllBinary.createInstanceAt(CircularIndexUtil, (0 % Int32), (0 % Int32))
+    this.lastIndex = -(1 % Int32)
     nothing
 end
 
 function initHighScoresHelper(this::HighScoresHelper)
-    initHighScoresHelperBase(this)
+    jInitBase(:HighScoresHelperBase, this)
     initFieldsHighScoresHelper(this)
 end
 
@@ -44,7 +43,7 @@ end
 
 
 function setHighScoresArray(this::HighScoresHelper, highScoresArrayP)
-        AllBinary.setHighScoresArray(this, highScoresArrayP)
+        jSuperInvoke(AllBinary.setHighScoresArray, HighScoresHelperBase, this, highScoresArrayP)
         AllBinary.setSize(this.circularIndexUtil, jArrayLength(this.highScoresArrayP))
         nothing
 end
@@ -52,8 +51,8 @@ end
 
 function getNextHighScores(this::HighScoresHelper)
         local highScores = this.highScoresArrayP[AllBinary.getIndex(this.circularIndexUtil) + 1]
-        local index::Int32 = Int32(0)
-        while (AllBinary.getTotal(highScores) < Int32(1) || this.lastIndex == AllBinary.getIndex(this.circularIndexUtil)) && index < jArrayLength(this.highScoresArrayP)
+        local index::Int32 = (0 % Int32)
+        while (AllBinary.getTotal(highScores) < (1 % Int32) || this.lastIndex == AllBinary.getIndex(this.circularIndexUtil)) && index < jArrayLength(this.highScoresArrayP)
             AllBinary.next(this.circularIndexUtil)
             highScores = this.highScoresArrayP[AllBinary.getIndex(this.circularIndexUtil) + 1]
             index += Int32(1)
@@ -64,17 +63,17 @@ end
 
 
 function isAnyHighScores(this::HighScoresHelper)
-        if jArrayLength(this.highScoresArrayP) < Int32(1)
+        if jArrayLength(this.highScoresArrayP) < (1 % Int32)
             return false
         end
         local anyScores::Bool = false
         local highScores = nothing
         let
-            local index::Int32 = jArrayLength(this.highScoresArrayP) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(this.highScoresArrayP) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             highScores = this.highScoresArrayP[index + 1]
-            if AllBinary.getTotal(highScores) > Int32(0)
+            if AllBinary.getTotal(highScores) > (0 % Int32)
                 anyScores = true
             end
             finally

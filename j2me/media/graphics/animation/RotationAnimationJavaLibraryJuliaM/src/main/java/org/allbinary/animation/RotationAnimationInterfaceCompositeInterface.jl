@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-interfaces RotationAnimationInterfaceCompositeInterface IndexedAnimationInterfaceCompositeInterface
 
 # Java interface RotationAnimationInterfaceCompositeInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type RotationAnimationInterfaceCompositeInterface <: JObject end

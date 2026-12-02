@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.tick
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.NamedInterface
+# java-interfaces TickableInterface NamedInterface
 
 # Java interface TickableInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type TickableInterface <: JObject end

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.part
+# java-import org.allbinary.animation.AnimationInterfaceCompositeInterface
+# java-import org.allbinary.graphics.paint.PaintableInterface
+# java-interfaces PartInterface PaintableInterface AnimationInterfaceCompositeInterface
 
 # Java interface PartInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type PartInterface <: JObject end

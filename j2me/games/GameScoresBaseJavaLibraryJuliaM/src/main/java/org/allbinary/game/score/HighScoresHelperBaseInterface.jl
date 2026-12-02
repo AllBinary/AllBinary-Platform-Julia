@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-interfaces HighScoresHelperBaseInterface HighScoresResultsListener
 
 # Java interface HighScoresHelperBaseInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type HighScoresHelperBaseInterface <: JObject end

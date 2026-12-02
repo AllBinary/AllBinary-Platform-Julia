@@ -25,7 +25,7 @@ const NullLocationPaintable_instanceCSet = Ref(false)
 function staticGet_instanceC(::Type{NullLocationPaintable})
     if !NullLocationPaintable_instanceCSet[]
         NullLocationPaintable_instanceCSet[] = true
-        NullLocationPaintable_instanceCValue[] = newNullLocationPaintable()
+        NullLocationPaintable_instanceCValue[] = AllBinary.newNullLocationPaintable()
     end
     NullLocationPaintable_instanceCValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsNullLocationPaintable(this::NullLocationPaintable)
 end
 
 function initNullLocationPaintable(this::NullLocationPaintable)
-    initLocationPaintable(this)
+    jInitBase(:LocationPaintable, this)
     initFieldsNullLocationPaintable(this)
 end
 

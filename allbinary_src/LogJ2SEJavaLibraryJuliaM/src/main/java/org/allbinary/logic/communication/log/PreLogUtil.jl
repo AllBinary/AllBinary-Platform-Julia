@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.string.CommonStrings
 
 #ActualPlatform
 mutable struct PreLogUtil <: JObject
@@ -46,6 +48,7 @@ function initPreLogUtil(this::PreLogUtil)
 end
 
 function newPreLogUtil()
+    initializeJavaClass(PreLogUtil)
     this = PreLogUtil()
     initPreLogUtil(this)
     this
@@ -60,8 +63,8 @@ end
 
 function putOE(::Type{PreLogUtil}, specialMessage, anyType, functionName, exception)
         local className = AllBinary.getInstance(CommonStrings).EMPTY
-        if jClassName(anyType) != nothing
-            className = jClassName(anyType)
+        if getName(getClass(anyType)) != nothing
+            className = getName(getClass(anyType))
         end
         local message = AllBinary.get(AllBinary.getInstance(LogFormatUtil), className, functionName, specialMessage, exception)
         Base.println(jstr(staticGet_LOG_SUCCESS(PreLogUtil)))

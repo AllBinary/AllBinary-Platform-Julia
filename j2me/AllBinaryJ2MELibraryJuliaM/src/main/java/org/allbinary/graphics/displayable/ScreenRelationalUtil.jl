@@ -1,5 +1,6 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable
+# java-import javax.microedition.lcdui.Image
 
 mutable struct ScreenRelationalUtil <: JObject
     ScreenRelationalUtil() = new()
@@ -10,7 +11,7 @@ const ScreenRelationalUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ScreenRelationalUtil})
     if !ScreenRelationalUtil_instanceSet[]
         ScreenRelationalUtil_instanceSet[] = true
-        ScreenRelationalUtil_instanceValue[] = newScreenRelationalUtil()
+        ScreenRelationalUtil_instanceValue[] = AllBinary.newScreenRelationalUtil()
     end
     ScreenRelationalUtil_instanceValue[]
 end
@@ -39,13 +40,13 @@ function getInstance(::Type{ScreenRelationalUtil})
 end
 
 
-function getScaleImage(this::ScreenRelationalUtil, image)
+function getScaleImage(this::ScreenRelationalUtil, image::jOverloadType(:Image))
         return AllBinary.getScaleWH(this, AllBinary.getWidth(image), AllBinary.getHeight(image))
 end
 
 
 function getScaleWH(this::ScreenRelationalUtil, aWidth, aHeight)
-        return AllBinary.getScaleWHA(this, aWidth, aHeight, Int32(20))
+        return AllBinary.getScaleWHA(this, aWidth, aHeight, (20 % Int32))
 end
 
 
@@ -58,7 +59,7 @@ function getScaleWHA(this::ScreenRelationalUtil, aWidth, aHeight, add)
         if largestSize < height
             largestSize = height
         end
-        local scale::Float32 = (largestSize) ÷ Float32(aWidth)
+        local scale::Float32 = jDivide((largestSize), Float32(aWidth))
         return scale
 end
 

@@ -14,6 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.system.hardware.HardwareInterface
+# java-import org.allbinary.logic.system.hardware.SystemHardwareFactory
+# java-import org.allbinary.logic.system.os.GenericOperatingSystem
+# java-import org.allbinary.logic.system.os.NoOperatingSystem
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListUtil
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces ClientInformation AbeClientInformationInterface
 
 # This is the information sent to the license server
 mutable struct ClientInformation <: JObject
@@ -26,20 +39,11 @@ mutable struct ClientInformation <: JObject
     hardSale::Bool
     licenseId::Any
     licenseServers::Any
-    ClientInformation() = new()
+    ClientInformation() = new(nothing, nothing, nothing, nothing, nothing, nothing, false, nothing, nothing)
 end
 
 
 function initFieldsClientInformation(this::ClientInformation)
-    this.operatingSystemInterface = nothing
-    this.tsUtil = nothing
-    this.name = nothing
-    this.shortName = nothing
-    this.version = nothing
-    this.specialName = nothing
-    this.hardSale = false
-    this.licenseId = nothing
-    this.licenseServers = nothing
     this.operatingSystemInterface = staticGet_NO_OPERATING_SYSTEM(NoOperatingSystem)
     this.tsUtil = AllBinary.getInstance(TsUtil)
     
@@ -58,12 +62,13 @@ function initClientInformation(this::ClientInformation, name, version, specialNa
         this.name = name
         this.version = version
         this.specialName = specialName
-        this.shortName = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), shortName), AllBinary.getInstance(CommonSeps).UNDERSCORE), version))
+        this.shortName = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), shortName), AllBinary.getInstance(CommonSeps).UNDERSCORE), version))
         AllBinary.init(this)
         nothing
 end
 
 function newClientInformation(name, version, specialName, shortName)
+    initializeJavaClass(ClientInformation)
     this = ClientInformation()
     initClientInformation(this, name, version, specialName, shortName)
     this
@@ -136,7 +141,7 @@ end
 
 
 function isSameId(this::ClientInformation, alicenseId)
-        if AllBinary.compareTo(this.tsUtil, AllBinary.getLicenseId(this), alicenseId) == Int32(0)
+        if AllBinary.compareTo(this.tsUtil, AllBinary.getLicenseId(this), alicenseId) == (0 % Int32)
             return true
         else
             return false
@@ -144,23 +149,23 @@ function isSameId(this::ClientInformation, alicenseId)
 end
 
 
-function isLargerOrDifferentServerList(this::ClientInformation, list)
-        local size::Int32 = AllBinary.size(list) - Int32(1)
-        local currentSize::Int32 = AllBinary.size(this.licenseServers) - Int32(1)
+function isLargerOrDifferentServerList(this::ClientInformation, list::jOverloadType(:BasicArrayList))
+        local size::Int32 = AllBinary.size(list) - (1 % Int32)
+        local currentSize::Int32 = AllBinary.size(this.licenseServers) - (1 % Int32)
         if size > currentSize
             return true
         end
         let
             local index::Int32 = size
-            while index >= Int32(0)
+            while index >= (0 % Int32)
             try
             local newServerName = (list.objectArray[index + 1])
             let
                 local index2::Int32 = currentSize
-                while index2 >= Int32(0)
+                while index2 >= (0 % Int32)
                 try
                 local nextOldServerName = (this.licenseServers.objectArray[index + 1])
-                if AllBinary.compareTo(this.tsUtil, newServerName, nextOldServerName) != Int32(0)
+                if AllBinary.compareTo(this.tsUtil, newServerName, nextOldServerName) != (0 % Int32)
                     return true
                 end
                 finally
@@ -188,7 +193,7 @@ function isHardSale(this::ClientInformation)
 end
 
 
-function setOperatingSystemInterface(this::ClientInformation, operatingSystemInterface)
+function setOperatingSystemInterface(this::ClientInformation, operatingSystemInterface::jOverloadType(:GenericOperatingSystem))
         this.operatingSystemInterface = operatingSystemInterface
         nothing
 end
@@ -200,7 +205,7 @@ function setLicenseId(this::ClientInformation, licenseId)
 end
 
 
-function setLicenseServers(this::ClientInformation, licenseServers)
+function setLicenseServers(this::ClientInformation, licenseServers::jOverloadType(:BasicArrayList))
         this.licenseServers = licenseServers
         nothing
 end

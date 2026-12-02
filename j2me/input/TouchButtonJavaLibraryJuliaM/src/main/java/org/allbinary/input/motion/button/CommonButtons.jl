@@ -14,12 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
 
 mutable struct CommonButtons <: JObject
     STANDARD_BUTTON_SIZE::Int32
     NORMAL_BUTTON::Any
     LARGE_BUTTON::Any
-    CommonButtons() = new()
+    CommonButtons() = new(Int32(0), nothing, nothing)
 end
 
 const CommonButtons_instanceValue = Ref{Any}(nothing)
@@ -27,7 +30,7 @@ const CommonButtons_instanceSet = Ref(false)
 function staticGet_instance(::Type{CommonButtons})
     if !CommonButtons_instanceSet[]
         CommonButtons_instanceSet[] = true
-        CommonButtons_instanceValue[] = newCommonButtons()
+        CommonButtons_instanceValue[] = AllBinary.newCommonButtons()
     end
     CommonButtons_instanceValue[]
 end
@@ -37,9 +40,6 @@ function staticSet_instance(::Type{CommonButtons}, value)
 end
 
 function initFieldsCommonButtons(this::CommonButtons)
-    this.STANDARD_BUTTON_SIZE = Int32(0)
-    this.NORMAL_BUTTON = nothing
-    this.LARGE_BUTTON = nothing
     
     
     
@@ -55,26 +55,27 @@ end
 function initCommonButtons(this::CommonButtons)
         initFieldsCommonButtons(this)
         local displayInfo = AllBinary.getInstance(DisplayInfoSingleton)
-        local commonButtonSize::Int32 = Int32(128)
-        while commonButtonSize > Int32(64)
-            local totalColumns::Int32 = AllBinary.getLastWidth(displayInfo) ÷ commonButtonSize
-            local totalRows::Int32 = AllBinary.getLastHeight(displayInfo) ÷ commonButtonSize
+        local commonButtonSize::Int32 = (128 % Int32)
+        while commonButtonSize > (64 % Int32)
+            local totalColumns::Int32 = jDivide(AllBinary.getLastWidth(displayInfo), commonButtonSize)
+            local totalRows::Int32 = jDivide(AllBinary.getLastHeight(displayInfo), commonButtonSize)
             local max::Int32 = totalColumns
             if totalRows > max
                 max = totalRows
             end
-            if max > Int32(9)
+            if max > (9 % Int32)
                 break
             end
-            commonButtonSize = commonButtonSize >> Int32(1)
+            commonButtonSize = commonButtonSize >> (1 % Int32)
         end
         this.STANDARD_BUTTON_SIZE = commonButtonSize
-        this.NORMAL_BUTTON = newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, this.STANDARD_BUTTON_SIZE, this.STANDARD_BUTTON_SIZE)
-        this.LARGE_BUTTON = newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, this.STANDARD_BUTTON_SIZE << Int32(1), this.STANDARD_BUTTON_SIZE << Int32(1))
+        this.NORMAL_BUTTON = AllBinary.newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, this.STANDARD_BUTTON_SIZE, this.STANDARD_BUTTON_SIZE)
+        this.LARGE_BUTTON = AllBinary.newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, this.STANDARD_BUTTON_SIZE << (1 % Int32), this.STANDARD_BUTTON_SIZE << (1 % Int32))
         nothing
 end
 
 function newCommonButtons()
+    initializeJavaClass(CommonButtons)
     this = CommonButtons()
     initCommonButtons(this)
     this

@@ -14,31 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ScrollMapEvent <: JObject
     dx::Int32
     dy::Int32
-    ScrollMapEvent() = new()
+    ScrollMapEvent() = new(Int32(0), Int32(0))
 end
 
 
 function initFieldsScrollMapEvent(this::ScrollMapEvent)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
+    
+    
     nothing
 end
 
 
 function initScrollMapEvent(this::ScrollMapEvent, anyType)
-        initAllBinaryEventObject(this, anyType)
+        jInitBase(:AllBinaryEventObject, this, anyType)
         initFieldsScrollMapEvent(this)
         nothing
 end
 
 function newScrollMapEvent(anyType)
+    initializeJavaClass(ScrollMapEvent)
     this = ScrollMapEvent()
     initScrollMapEvent(this, anyType)
     this

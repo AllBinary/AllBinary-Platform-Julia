@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+# java-import org.allbinary.util.ABHashtable
 
 # Java interface LayerInterfaceFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type LayerInterfaceFactoryInterface <: JObject end

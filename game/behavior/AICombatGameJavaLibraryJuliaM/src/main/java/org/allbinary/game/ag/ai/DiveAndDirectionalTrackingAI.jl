@@ -14,6 +14,38 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.ai.ArtificialIntelligenceInterface
+# java-import org.allbinary.direction.Direction
+# java-import org.allbinary.direction.DirectionFactory
+# java-import org.allbinary.direction.DirectionalCompositeInterface
+# java-import org.allbinary.direction.DirectionalInterface
+# java-import org.allbinary.game.ai.BasicAI
+# java-import org.allbinary.game.combat.destroy.event.DestroyedEvent
+# java-import org.allbinary.game.combat.destroy.event.DestroyedEventHandler
+# java-import org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface
+# java-import org.allbinary.game.identification.Group
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.game.physics.velocity.BasicVelocityProperties
+# java-import org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface
+# java-import org.allbinary.game.tracking.TrackingEvent
+# java-import org.allbinary.game.tracking.TrackingEventHandler
+# java-import org.allbinary.game.tracking.TrackingEventListenerInterface
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.math.MathUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.logic.util.visitor.Visitor
+# java-import org.allbinary.time.GameTickTimeDelayHelper
+# java-import org.allbinary.time.GameTickTimeDelayHelperFactory
+# java-import org.allbinary.time.TimeDelayHelper
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-interfaces DiveAndDirectionalTrackingAI TrackingEventListenerInterface DestroyedEventListenerInterface
 
 # extends BasicAI: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DiveAndDirectionalTrackingAI <: JObject
@@ -33,39 +65,23 @@ mutable struct DiveAndDirectionalTrackingAI <: JObject
     artificialIntelligenceInterface::Any
     aiVistor::Any
     lastDirection::Any
-    DiveAndDirectionalTrackingAI() = new()
+    DiveAndDirectionalTrackingAI() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, false, false, nothing, Int32(0), nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsDiveAndDirectionalTrackingAI(this::DiveAndDirectionalTrackingAI)
-    this.mathUtil = nothing
-    this.directionFactory = nothing
-    this.gameTickTimeDelayHelper = nothing
-    this.timeDelayHelper = nothing
-    this.list = nothing
-    this.directionalInterface = nothing
-    this.velocityInterface = nothing
-    this.directionToKeyMap = nothing
-    this.initialDropped = false
-    this.diveP = false
-    this.directionOfTarget = nothing
-    this.MIN_DISTANCE = Int32(0)
-    this.lastTrackingLayerInterface = nothing
-    this.artificialIntelligenceInterface = nothing
-    this.aiVistor = nothing
-    this.lastDirection = nothing
     this.mathUtil = AllBinary.getInstance(MathUtil)
     this.directionFactory = AllBinary.getInstance(DirectionFactory)
     this.gameTickTimeDelayHelper = AllBinary.getInstance(GameTickTimeDelayHelperFactory)
-    this.timeDelayHelper = newTimeDelayHelper(Int32(500))
-    this.list = newBasicArrayListD()
+    this.timeDelayHelper = AllBinary.newTimeDelayHelper((500 % Int32))
+    this.list = AllBinary.newBasicArrayListD()
     
     
     this.directionToKeyMap = Int32[staticGet_LEFT(Canvas), staticGet_DOWN(Canvas), staticGet_UP(Canvas), staticGet_RIGHT(Canvas)]
-    this.initialDropped = false
-    this.diveP = false
-    this.directionOfTarget = AllBinary.getInstance(Direction, Int32(0))
-    this.MIN_DISTANCE = Int32(40)
+    
+    
+    this.directionOfTarget = AllBinary.getInstance(Direction, (0 % Int32))
+    this.MIN_DISTANCE = (40 % Int32)
     this.lastTrackingLayerInterface = staticGet_NULL_ALLBINARY_LAYER(AllBinaryLayer)
     
     
@@ -74,8 +90,8 @@ function initFieldsDiveAndDirectionalTrackingAI(this::DiveAndDirectionalTracking
 end
 
 
-function initDiveAndDirectionalTrackingAI(this::DiveAndDirectionalTrackingAI, ownerLayerInterface, artificialIntelligenceInterface, gameInput, visitor)
-        initBasicAI(this, ownerLayerInterface, gameInput)
+function initDiveAndDirectionalTrackingAI(this::DiveAndDirectionalTrackingAI, ownerLayerInterface::jOverloadType(:AllBinaryLayer), artificialIntelligenceInterface::jOverloadType(:ArtificialIntelligenceInterface), gameInput::jOverloadType(:GameInput), visitor::jOverloadType(:Visitor))
+        jInitBase(:BasicAI, this, ownerLayerInterface, gameInput)
         initFieldsDiveAndDirectionalTrackingAI(this)
         this.aiVistor = visitor
         this.artificialIntelligenceInterface = artificialIntelligenceInterface
@@ -88,14 +104,15 @@ function initDiveAndDirectionalTrackingAI(this::DiveAndDirectionalTrackingAI, ow
         nothing
 end
 
-function newDiveAndDirectionalTrackingAI(ownerLayerInterface, artificialIntelligenceInterface, gameInput, visitor)
+function newDiveAndDirectionalTrackingAI(ownerLayerInterface::jOverloadType(:AllBinaryLayer), artificialIntelligenceInterface::jOverloadType(:ArtificialIntelligenceInterface), gameInput::jOverloadType(:GameInput), visitor::jOverloadType(:Visitor))
+    initializeJavaClass(DiveAndDirectionalTrackingAI)
     this = DiveAndDirectionalTrackingAI()
     initDiveAndDirectionalTrackingAI(this, ownerLayerInterface, artificialIntelligenceInterface, gameInput, visitor)
     this
 end
 
 
-function processAI(this::DiveAndDirectionalTrackingAI, allBinaryLayerManager)
+function processAI(this::DiveAndDirectionalTrackingAI, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         if AllBinary.isBeyondTarget(this)
             AllBinary.init(this)
             AllBinary.zero(this.velocityInterface)
@@ -119,11 +136,11 @@ function init(this::DiveAndDirectionalTrackingAI)
 end
 
 
-function target(this::DiveAndDirectionalTrackingAI, allBinaryLayerManager)
-        if AllBinary.size(this.list) == Int32(0)
+function target(this::DiveAndDirectionalTrackingAI, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
+        if AllBinary.size(this.list) == (0 % Int32)
             return
         end
-        local lastTrackingEvent = (AllBinary.removeAt(this.list, Int32(0)))
+        local lastTrackingEvent = (AllBinary.removeAt(this.list, (0 % Int32)))
         this.lastTrackingLayerInterface = AllBinary.getLayerInterface(lastTrackingEvent)
         local layerInterface = this.lastTrackingLayerInterface
         local ownerLayerInterface = AllBinary.getOwnerLayerInterface(this)
@@ -174,7 +191,7 @@ function verticalTargeting(this::DiveAndDirectionalTrackingAI, x)
         if AllBinary.getXP(ownerLayerInterface) > x
             AllBinary.moveLeft(this)
         end
-        if AllBinary.getXP(ownerLayerInterface) > x - Int32(3) && AllBinary.getXP(ownerLayerInterface) < x + Int32(3)
+        if AllBinary.getXP(ownerLayerInterface) > x - (3 % Int32) && AllBinary.getXP(ownerLayerInterface) < x + (3 % Int32)
             AllBinary.setDive(this)
         end
         nothing
@@ -189,7 +206,7 @@ function horizontalTargeting(this::DiveAndDirectionalTrackingAI, y)
         if AllBinary.getYP(ownerLayerInterface) > y
             AllBinary.moveUp(this)
         end
-        if AllBinary.getYP(ownerLayerInterface) > y - Int32(3) && AllBinary.getYP(ownerLayerInterface) < y + Int32(3)
+        if AllBinary.getYP(ownerLayerInterface) > y - (3 % Int32) && AllBinary.getYP(ownerLayerInterface) < y + (3 % Int32)
             AllBinary.setDive(this)
         end
         nothing
@@ -244,7 +261,7 @@ end
 
 
 function attack(this::DiveAndDirectionalTrackingAI)
-        AllBinary.processKeyAI(this, staticGet_KEY_NUM1(Canvas))
+        jSuperInvoke(AllBinary.processKeyAI, BasicAI, this, staticGet_KEY_NUM1(Canvas))
         nothing
 end
 
@@ -260,25 +277,25 @@ end
 
 function isBeyondTarget(this::DiveAndDirectionalTrackingAI)
         if this.directionOfTarget === this.directionFactory.DOWN
-            if AllBinary.getYP(AllBinary.getOwnerLayerInterface(this)) > AllBinary.getYP(this.lastTrackingLayerInterface) + this.MIN_DISTANCE
+            if AllBinary.getYP(AllBinary.getOwnerLayerInterface(this)) > jAdd(AllBinary.getYP(this.lastTrackingLayerInterface), this.MIN_DISTANCE)
                 return true
             else
                 return false
             end
         elseif this.directionOfTarget === this.directionFactory.UP
-            if AllBinary.getYP(AllBinary.getOwnerLayerInterface(this)) < AllBinary.getYP(this.lastTrackingLayerInterface) + this.MIN_DISTANCE
+            if AllBinary.getYP(AllBinary.getOwnerLayerInterface(this)) < jAdd(AllBinary.getYP(this.lastTrackingLayerInterface), this.MIN_DISTANCE)
                 return true
             else
                 return false
             end
         elseif this.directionOfTarget === this.directionFactory.RIGHT
-            if AllBinary.getXP(AllBinary.getOwnerLayerInterface(this)) > AllBinary.getXP(this.lastTrackingLayerInterface) + this.MIN_DISTANCE
+            if AllBinary.getXP(AllBinary.getOwnerLayerInterface(this)) > jAdd(AllBinary.getXP(this.lastTrackingLayerInterface), this.MIN_DISTANCE)
                 return true
             else
                 return false
             end
         elseif this.directionOfTarget === this.directionFactory.LEFT
-            if AllBinary.getXP(AllBinary.getOwnerLayerInterface(this)) < AllBinary.getXP(this.lastTrackingLayerInterface) + this.MIN_DISTANCE
+            if AllBinary.getXP(AllBinary.getOwnerLayerInterface(this)) < jAdd(AllBinary.getXP(this.lastTrackingLayerInterface), this.MIN_DISTANCE)
                 return true
             else
                 return false
@@ -289,19 +306,19 @@ function isBeyondTarget(this::DiveAndDirectionalTrackingAI)
 end
 
 
-function onEvent(this::DiveAndDirectionalTrackingAI, eventObject)
+function onEvent(this::DiveAndDirectionalTrackingAI, eventObject::jOverloadType(:AllBinaryEventObject))
         AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
         nothing
 end
 
 
-function onMovement(this::DiveAndDirectionalTrackingAI, trackingEvent)
+function onMovement(this::DiveAndDirectionalTrackingAI, trackingEvent::jOverloadType(:TrackingEvent))
         AllBinary.add(this.list, trackingEvent)
         nothing
 end
 
 
-function onDestroyed(this::DiveAndDirectionalTrackingAI, destroyedEvent)
+function onDestroyed(this::DiveAndDirectionalTrackingAI, destroyedEvent::jOverloadType(:DestroyedEvent))
         if AllBinary.getOwnerLayerInterface(this) == AllBinary.getLayerInterface(destroyedEvent)
             AllBinary.removeListener(AllBinary.getInstance(TrackingEventHandler), this)
             AllBinary.removeListener(AllBinary.getInstance(DestroyedEventHandler), this)
@@ -310,18 +327,18 @@ function onDestroyed(this::DiveAndDirectionalTrackingAI, destroyedEvent)
 end
 
 
-function setLastDirection(this::DiveAndDirectionalTrackingAI, lastDirection)
+function setLastDirection(this::DiveAndDirectionalTrackingAI, lastDirection::jOverloadType(:Direction))
         this.lastDirection = lastDirection
         local value::Int32 = AllBinary.getValue(AllBinary.getLastDirection(this))
-        if value < Int32(4)
-            AllBinary.setLastKey(this, this.directionToKeyMap[value + 1])
+        if value < (4 % Int32)
+            jSuperInvoke(AllBinary.setLastKey, BasicAI, this, this.directionToKeyMap[value + 1])
         end
         nothing
 end
 
 
 function setLastKey(this::DiveAndDirectionalTrackingAI, lastKey)
-        AllBinary.setLastKey(this, lastKey)
+        jSuperInvoke(AllBinary.setLastKey, BasicAI, this, lastKey)
         if AllBinary.getLastKey(this) == staticGet_LEFT(Canvas)
             this.lastDirection = AllBinary.getInstance(DirectionFactory).LEFT
         elseif AllBinary.getLastKey(this) == staticGet_DOWN(Canvas)
@@ -341,8 +358,8 @@ end
 
 
 function toString(this::DiveAndDirectionalTrackingAI)
-        local stringBuffer = newStringMaker()
-        AllBinary.append(stringBuffer, AllBinary.toString(this))
+        local stringBuffer = AllBinary.newStringMaker()
+        AllBinary.append(stringBuffer, jSuperInvoke(AllBinary.toString, BasicAI, this))
         AllBinary.append(stringBuffer, " LastDirection: ")
         AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), AllBinary.getLastDirection(this)))
         return AllBinary.toString(stringBuffer)

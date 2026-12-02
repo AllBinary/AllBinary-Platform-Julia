@@ -24,7 +24,7 @@ const RendererInitializedStupidTimerFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{RendererInitializedStupidTimerFactory})
     if !RendererInitializedStupidTimerFactory_instanceSet[]
         RendererInitializedStupidTimerFactory_instanceSet[] = true
-        RendererInitializedStupidTimerFactory_instanceValue[] = newStupidTimer()
+        RendererInitializedStupidTimerFactory_instanceValue[] = AllBinary.newStupidTimer()
     end
     RendererInitializedStupidTimerFactory_instanceValue[]
 end

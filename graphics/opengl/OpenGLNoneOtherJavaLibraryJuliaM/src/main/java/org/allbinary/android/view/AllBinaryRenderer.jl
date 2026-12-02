@@ -24,7 +24,7 @@ const AllBinaryRenderer_instanceSet = Ref(false)
 function staticGet_instance(::Type{AllBinaryRenderer})
     if !AllBinaryRenderer_instanceSet[]
         AllBinaryRenderer_instanceSet[] = true
-        AllBinaryRenderer_instanceValue[] = newAllBinaryRenderer()
+        AllBinaryRenderer_instanceValue[] = AllBinary.newAllBinaryRenderer()
     end
     AllBinaryRenderer_instanceValue[]
 end
@@ -53,7 +53,7 @@ function getInstance(::Type{AllBinaryRenderer})
 end
 
 
-function setRunnable(this::AllBinaryRenderer, runnable)
+function setRunnable(this::AllBinaryRenderer, runnable::jOverloadType(:Runnable))
         nothing
         nothing
 end

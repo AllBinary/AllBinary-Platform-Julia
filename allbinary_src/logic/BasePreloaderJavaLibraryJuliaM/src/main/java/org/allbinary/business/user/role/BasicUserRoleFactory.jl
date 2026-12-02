@@ -37,7 +37,7 @@ mutable struct BasicUserRoleFactory <: JObject
     WORKFLOWEDITOR::Any
     WIZARD::Any
     VIEWEDITOR::Any
-    BasicUserRoleFactory() = new()
+    BasicUserRoleFactory() = new(Int64(0), Int64(0), Int64(0), Int64(0), nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const BasicUserRoleFactory_instanceValue = Ref{Any}(nothing)
@@ -45,7 +45,7 @@ const BasicUserRoleFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{BasicUserRoleFactory})
     if !BasicUserRoleFactory_instanceSet[]
         BasicUserRoleFactory_instanceSet[] = true
-        BasicUserRoleFactory_instanceValue[] = newBasicUserRoleFactory()
+        BasicUserRoleFactory_instanceValue[] = AllBinary.newBasicUserRoleFactory()
     end
     BasicUserRoleFactory_instanceValue[]
 end
@@ -55,48 +55,27 @@ function staticSet_instance(::Type{BasicUserRoleFactory}, value)
 end
 
 function initFieldsBasicUserRoleFactory(this::BasicUserRoleFactory)
-    this.INACTIVITYTIMEOUT = Int64(0)
-    this.CUSTOMERTIMEOUT = Int64(0)
-    this.CUSTOMERMAXSESSIONTIME = Int64(0)
-    this.MAXSESSIONTIME = Int64(0)
-    this.INSTALLER = nothing
-    this.ADMINISTRATOR = nothing
-    this.CUSTOMER = nothing
-    this.SUBSCRIBERCUSTOMER = nothing
-    this.WHOLESALECUSTOMER = nothing
-    this.STOREMANAGER = nothing
-    this.PRODUCTMANAGER = nothing
-    this.CUSTOMERMANAGER = nothing
-    this.PAYMENTMANAGER = nothing
-    this.ORDERMANAGER = nothing
-    this.WEBMANAGER = nothing
-    this.REVIEWER = nothing
-    this.SHIPPING = nothing
-    this.ADJUSTER = nothing
-    this.WORKFLOWEDITOR = nothing
-    this.WIZARD = nothing
-    this.VIEWEDITOR = nothing
     this.INACTIVITYTIMEOUT = Int64(360000000)
     this.CUSTOMERTIMEOUT = Int64(360000000)
     this.CUSTOMERMAXSESSIONTIME = Int64(360000000)
     this.MAXSESSIONTIME = Int64(360000000)
-    this.INSTALLER = newBasicUserRole("Installer", Int32(16), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.ADMINISTRATOR = newBasicUserRole("Administrator", Int32(0), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.CUSTOMER = newBasicUserRole("CustomerUser", "Customer User", Int32(1), this.CUSTOMERTIMEOUT, this.CUSTOMERMAXSESSIONTIME)
-    this.SUBSCRIBERCUSTOMER = newBasicUserRole("SubscriberUser", "Subscriber User", Int32(2), this.CUSTOMERTIMEOUT, this.CUSTOMERMAXSESSIONTIME)
-    this.WHOLESALECUSTOMER = newBasicUserRole("WholesaleUser", "Wholesale User", Int32(3), this.CUSTOMERTIMEOUT, this.CUSTOMERMAXSESSIONTIME)
-    this.STOREMANAGER = newBasicUserRole("StoreManager", "Store Manager", Int32(4), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.PRODUCTMANAGER = newBasicUserRole("ProductManager", "Product Manager", Int32(5), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.CUSTOMERMANAGER = newBasicUserRole("UserManager", "User Manager", Int32(6), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.PAYMENTMANAGER = newBasicUserRole("PaymentManager", "Payment Manager", Int32(7), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.ORDERMANAGER = newBasicUserRole("OrderManager", "Order Manager", Int32(8), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.WEBMANAGER = newBasicUserRole("WebManager", "Web Manager", Int32(9), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.REVIEWER = newBasicUserRole("Reviewer", Int32(10), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.SHIPPING = newBasicUserRole("Shipping", Int32(11), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.ADJUSTER = newBasicUserRole("Adjuster", Int32(12), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.WORKFLOWEDITOR = newBasicUserRole("WorkFlowEditor", "WorkFlow Editor", Int32(13), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.WIZARD = newBasicUserRole("WizardUser", "Wizard User", Int32(14), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
-    this.VIEWEDITOR = newBasicUserRole("ViewEditor", "View Editor", Int32(15), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.INSTALLER = AllBinary.newBasicUserRole("Installer", (16 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.ADMINISTRATOR = AllBinary.newBasicUserRole("Administrator", (0 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.CUSTOMER = AllBinary.newBasicUserRole("CustomerUser", "Customer User", (1 % Int32), this.CUSTOMERTIMEOUT, this.CUSTOMERMAXSESSIONTIME)
+    this.SUBSCRIBERCUSTOMER = AllBinary.newBasicUserRole("SubscriberUser", "Subscriber User", (2 % Int32), this.CUSTOMERTIMEOUT, this.CUSTOMERMAXSESSIONTIME)
+    this.WHOLESALECUSTOMER = AllBinary.newBasicUserRole("WholesaleUser", "Wholesale User", (3 % Int32), this.CUSTOMERTIMEOUT, this.CUSTOMERMAXSESSIONTIME)
+    this.STOREMANAGER = AllBinary.newBasicUserRole("StoreManager", "Store Manager", (4 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.PRODUCTMANAGER = AllBinary.newBasicUserRole("ProductManager", "Product Manager", (5 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.CUSTOMERMANAGER = AllBinary.newBasicUserRole("UserManager", "User Manager", (6 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.PAYMENTMANAGER = AllBinary.newBasicUserRole("PaymentManager", "Payment Manager", (7 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.ORDERMANAGER = AllBinary.newBasicUserRole("OrderManager", "Order Manager", (8 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.WEBMANAGER = AllBinary.newBasicUserRole("WebManager", "Web Manager", (9 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.REVIEWER = AllBinary.newBasicUserRole("Reviewer", (10 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.SHIPPING = AllBinary.newBasicUserRole("Shipping", (11 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.ADJUSTER = AllBinary.newBasicUserRole("Adjuster", (12 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.WORKFLOWEDITOR = AllBinary.newBasicUserRole("WorkFlowEditor", "WorkFlow Editor", (13 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.WIZARD = AllBinary.newBasicUserRole("WizardUser", "Wizard User", (14 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
+    this.VIEWEDITOR = AllBinary.newBasicUserRole("ViewEditor", "View Editor", (15 % Int32), this.MAXSESSIONTIME, this.INACTIVITYTIMEOUT)
     nothing
 end
 

@@ -14,6 +14,26 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.graphics.hud
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.Anchor
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.graphics.color.BasicColorSetUtil
+# java-import org.allbinary.graphics.displayable.CanvasStrings
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.graphics.displayable.event.DisplayChangeEvent
+# java-import org.allbinary.graphics.font.MyFontProcessor
+# java-import org.allbinary.graphics.font.UpdateMyFontInterface
+# java-import org.allbinary.graphics.font.UpdateMyFontProcessor
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces BasicHud_1 UpdateMyFontInterface
 
 mutable struct BasicHud_1 <: JObject
     logUtil::Any
@@ -34,52 +54,34 @@ mutable struct BasicHud_1 <: JObject
     updateMaxWidth::Int32
     updateMaxHeight::Int32
     offsetY::Int32
-    BasicHud_1() = new()
+    BasicHud_1() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, Int32(0), Int32(0), Int32(0), nothing, Int32(0), Int32(0), nothing, Int32(0), Int32(0), Int32(0), Int32(0))
 end
 
 
 function initFieldsBasicHud_1(this::BasicHud_1)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.canvasStrings = nothing
-    this.basicSetColorUtil = nothing
-    this.displayInfo = nothing
-    this.updateMyFontProcessor = nothing
-    this.myFontProcessor = nothing
-    this.location = Int32(0)
-    this.direction = Int32(0)
-    this.bufferZone = Int32(0)
-    this.hudGraphicsPosition = nothing
-    this.x = Int32(0)
-    this.y = Int32(0)
-    this.basicColor = nothing
-    this.color = Int32(0)
-    this.updateMaxWidth = Int32(0)
-    this.updateMaxHeight = Int32(0)
-    this.offsetY = Int32(0)
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.canvasStrings = AllBinary.getInstance(CanvasStrings)
     this.basicSetColorUtil = AllBinary.getInstance(BasicColorSetUtil)
     this.displayInfo = AllBinary.getInstance(DisplayInfoSingleton)
-    this.updateMyFontProcessor = newUpdateMyFontProcessor(this)
+    this.updateMyFontProcessor = AllBinary.newUpdateMyFontProcessor(this)
     this.myFontProcessor = this.updateMyFontProcessor
-    this.location = Int32(0)
-    this.direction = Int32(0)
-    this.bufferZone = Int32(0)
+    
+    
+    
     this.hudGraphicsPosition = staticGet_NULL_HUD_GRAPHICS_POSITION(HudGraphicsPosition)
-    this.x = Int32(0)
-    this.y = Int32(0)
+    
+    
     this.basicColor = AllBinary.getInstance(BasicColorFactory).BLACK
     
-    this.updateMaxWidth = Int32(0)
-    this.updateMaxHeight = Int32(0)
-    this.offsetY = Int32(0)
+    
+    
+    
     nothing
 end
 
 
-function initBasicHud_1(this::BasicHud_1, location, direction, bufferZone, basicColor)
+function initBasicHud_1(this::BasicHud_1, location, direction, bufferZone, basicColor::jOverloadType(:BasicColor))
         initFieldsBasicHud_1(this)
         AllBinary.setLocation(this, location)
         AllBinary.setDirection(this, direction)
@@ -90,14 +92,15 @@ function initBasicHud_1(this::BasicHud_1, location, direction, bufferZone, basic
         nothing
 end
 
-function newBasicHud_1(location, direction, bufferZone, basicColor)
+function newBasicHud_1(location, direction, bufferZone, basicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(BasicHud_1)
     this = BasicHud_1()
     initBasicHud_1(this, location, direction, bufferZone, basicColor)
     this
 end
 
 
-function updateMeasurement(this::BasicHud_1, graphics)
+function updateMeasurement(this::BasicHud_1, graphics::jOverloadType(:Graphics))
         try
             this.hudGraphicsPosition = AllBinary.getHudGraphicsPositionWH(this, AllBinary.getLastWidth(this.displayInfo), AllBinary.getLastHeight(this.displayInfo), this.updateMaxWidth, this.updateMaxHeight)
             this.x = AllBinary.getX(AllBinary.getPoint(this.hudGraphicsPosition))
@@ -122,12 +125,12 @@ end
 
 
 function getHudGraphicsPositionWH(this::BasicHud_1, width, height, maxWidth, maxHeight)
-        local x::Int32 = Int32(0)
-        local y::Int32 = Int32(0)
-        local anchor::Int32 = Int32(0)
+        local x::Int32 = (0 % Int32)
+        local y::Int32 = (0 % Int32)
+        local anchor::Int32 = (0 % Int32)
         local basicHudFactory = AllBinary.getInstance(BasicHudFactory)
         if basicHudFactory.BOTTOMLEFT == AllBinary.getLocation(this)
-            x = this.bufferZone + Int32(2)
+            x = this.bufferZone + (2 % Int32)
             y = height - maxHeight - this.bufferZone
             anchor = staticGet_BOTTOM(Graphics) & staticGet_LEFT(Graphics)
         elseif basicHudFactory.BOTTOMRIGHT == AllBinary.getLocation(this)
@@ -135,37 +138,37 @@ function getHudGraphicsPositionWH(this::BasicHud_1, width, height, maxWidth, max
             y = height - maxHeight - this.bufferZone
             anchor = staticGet_BOTTOM(Graphics) & staticGet_RIGHT(Graphics)
         elseif basicHudFactory.TOPLEFT == AllBinary.getLocation(this)
-            x = this.bufferZone + Int32(2)
-            y = this.bufferZone + Int32(5)
+            x = this.bufferZone + (2 % Int32)
+            y = this.bufferZone + (5 % Int32)
             anchor = staticGet_TOP_LEFT(Anchor)
         elseif basicHudFactory.TOPRIGHT == AllBinary.getLocation(this)
             x = width - maxWidth
-            y = this.bufferZone + Int32(5)
+            y = this.bufferZone + (5 % Int32)
             anchor = staticGet_TOP(Graphics) & staticGet_RIGHT(Graphics)
         elseif basicHudFactory.TOPCENTER == AllBinary.getLocation(this)
-            x = ((width - maxWidth) ÷ Int32(2))
-            y = this.bufferZone + Int32(5)
+            x = (jDivide((width - maxWidth), (2 % Int32)))
+            y = this.bufferZone + (5 % Int32)
             anchor = staticGet_TOP(Graphics) & staticGet_HCENTER(Graphics)
         elseif basicHudFactory.BOTTOMCENTER == AllBinary.getLocation(this)
-            x = ((width - maxWidth) ÷ Int32(2))
+            x = (jDivide((width - maxWidth), (2 % Int32)))
             y = height - maxHeight - this.bufferZone
             anchor = staticGet_BOTTOM(Graphics) & staticGet_HCENTER(Graphics)
         elseif basicHudFactory.ABSOLUTE == AllBinary.getLocation(this)
             x = maxHeight
             y = maxWidth
-            anchor = Int32(0)
+            anchor = (0 % Int32)
         end
-        return newHudGraphicsPosition(AllBinary.getPoint(this, x, y), anchor)
+        return AllBinary.newHudGraphicsPosition(AllBinary.getPoint(this, x, y), anchor)
 end
 
 
-function onEvent(this::BasicHud_1, eventObject)
+function onEvent(this::BasicHud_1, eventObject::jOverloadType(:AllBinaryEventObject))
         AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
         nothing
 end
 
 
-function onDisplayChangeEvent(this::BasicHud_1, displayChangeEvent)
+function onDisplayChangeEvent(this::BasicHud_1, displayChangeEvent::jOverloadType(:DisplayChangeEvent))
         this.myFontProcessor = this.updateMyFontProcessor
         nothing
 end
@@ -220,7 +223,7 @@ function setX(this::BasicHud_1, x)
 end
 
 
-function setBasicColorP(this::BasicHud_1, basicColor)
+function setBasicColorP(this::BasicHud_1, basicColor::jOverloadType(:BasicColor))
         this.basicColor = basicColor
         nothing
 end
@@ -242,7 +245,7 @@ function getY(this::BasicHud_1)
 end
 
 
-function paintSSO(this::BasicHud_1, graphics, string, string2, offset)
+function paintSSO(this::BasicHud_1, graphics::jOverloadType(:Graphics), string, string2, offset)
         AllBinary.process(this.myFontProcessor, graphics)
         AllBinary.setBasicColorP(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this))
         AllBinary.drawString(graphics, string, this.x, AllBinary.getY(this), AllBinary.getAnchor(this.hudGraphicsPosition))
@@ -251,7 +254,7 @@ function paintSSO(this::BasicHud_1, graphics, string, string2, offset)
 end
 
 
-function paintSSOO(this::BasicHud_1, graphics, string, string2, offset, offset2)
+function paintSSOO(this::BasicHud_1, graphics::jOverloadType(:Graphics), string, string2, offset, offset2)
         AllBinary.process(this.myFontProcessor, graphics)
         AllBinary.setColor(graphics, AllBinary.getColor(this))
         AllBinary.drawString(graphics, string, this.x + offset, AllBinary.getY(this), AllBinary.getAnchor(this.hudGraphicsPosition))
@@ -260,7 +263,7 @@ function paintSSOO(this::BasicHud_1, graphics, string, string2, offset, offset2)
 end
 
 
-function paintDXY(this::BasicHud_1, graphics, charArray, offset, len, charArray2, offset2, len2, xOffset, xOffset2)
+function paintDXY(this::BasicHud_1, graphics::jOverloadType(:Graphics), charArray, offset, len, charArray2, offset2, len2, xOffset, xOffset2)
         AllBinary.process(this.myFontProcessor, graphics)
         AllBinary.setBasicColorP(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this))
         local y::Int32 = AllBinary.getY(this)
@@ -270,7 +273,7 @@ function paintDXY(this::BasicHud_1, graphics, charArray, offset, len, charArray2
 end
 
 
-function paintDX(this::BasicHud_1, graphics, charArray, offset, len, charArray2, offset2, len2, xOffset)
+function paintDX(this::BasicHud_1, graphics::jOverloadType(:Graphics), charArray, offset, len, charArray2, offset2, len2, xOffset)
         AllBinary.process(this.myFontProcessor, graphics)
         AllBinary.setBasicColorP(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this))
         local y::Int32 = AllBinary.getY(this)
@@ -280,7 +283,7 @@ function paintDX(this::BasicHud_1, graphics, charArray, offset, len, charArray2,
 end
 
 
-function paintOffsetAndLength(this::BasicHud_1, graphics, charArray, offset, len)
+function paintOffsetAndLength(this::BasicHud_1, graphics::jOverloadType(:Graphics), charArray, offset, len)
         AllBinary.process(this.myFontProcessor, graphics)
         AllBinary.setBasicColorP(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this))
         local y::Int32 = AllBinary.getY(this)
@@ -289,7 +292,7 @@ function paintOffsetAndLength(this::BasicHud_1, graphics, charArray, offset, len
 end
 
 
-function paintString(this::BasicHud_1, graphics, string)
+function paintString(this::BasicHud_1, graphics::jOverloadType(:Graphics), string)
         AllBinary.process(this.myFontProcessor, graphics)
         AllBinary.setBasicColorP(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this))
         local y::Int32 = AllBinary.getY(this) + this.offsetY

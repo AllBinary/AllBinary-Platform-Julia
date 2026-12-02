@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.tick
+# java-import org.allbinary.layer.LayerManager
+# java-import org.allbinary.layer.LayerManagerNoDebug
 
 # extends LayerManager: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OptimizedTickableLayerManager <: JObject
@@ -27,11 +29,12 @@ end
 
 
 function initOptimizedTickableLayerManager(this::OptimizedTickableLayerManager)
-        initLayerManager(this, AllBinary.getInstance(LayerManagerNoDebug))
+        jInitBase(:LayerManager, this, AllBinary.getInstance(LayerManagerNoDebug))
         nothing
 end
 
 function newOptimizedTickableLayerManager()
+    initializeJavaClass(OptimizedTickableLayerManager)
     this = OptimizedTickableLayerManager()
     initOptimizedTickableLayerManager(this)
     this

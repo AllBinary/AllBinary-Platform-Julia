@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.compound
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehaviorFactory
+# java-import org.allbinary.animation.AnimationInterfaceFactoryInterface
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
 
 # extends CompoundAnimationInterfaceFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SimultaneousCompoundIndexedAnimationInterfaceFactory <: JObject
@@ -26,12 +30,13 @@ function initFieldsSimultaneousCompoundIndexedAnimationInterfaceFactory(this::Si
 end
 
 
-function initSimultaneousCompoundIndexedAnimationInterfaceFactory(this::SimultaneousCompoundIndexedAnimationInterfaceFactory, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
-        initCompoundAnimationInterfaceFactory(this, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+function initSimultaneousCompoundIndexedAnimationInterfaceFactory(this::SimultaneousCompoundIndexedAnimationInterfaceFactory, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        jInitBase(:CompoundAnimationInterfaceFactory, this, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
         nothing
 end
 
-function newSimultaneousCompoundIndexedAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+function newSimultaneousCompoundIndexedAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+    initializeJavaClass(SimultaneousCompoundIndexedAnimationInterfaceFactory)
     this = SimultaneousCompoundIndexedAnimationInterfaceFactory()
     initSimultaneousCompoundIndexedAnimationInterfaceFactory(this, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
     this
@@ -44,6 +49,6 @@ end
 
 
 function createAnimation(this::SimultaneousCompoundIndexedAnimationInterfaceFactory, animationArray)
-        return newSimultaneousCompoundIndexedAnimation(animationArray, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+        return AllBinary.newSimultaneousCompoundIndexedAnimation(animationArray, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
 end
 

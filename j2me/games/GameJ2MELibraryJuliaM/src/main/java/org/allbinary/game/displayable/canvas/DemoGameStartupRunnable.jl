@@ -14,12 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.thread.ABRunnable
 
 # extends ABRunnable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DemoGameStartupRunnable <: JObject
     logUtil::Any
     demoCanvas::Any
-    DemoGameStartupRunnable() = new()
+    DemoGameStartupRunnable() = new(nothing, nothing)
 end
 
 const DemoGameStartupRunnable_TYPEValue = Ref{Any}(nothing)
@@ -27,7 +30,7 @@ const DemoGameStartupRunnable_TYPESet = Ref(false)
 function staticGet_TYPE(::Type{DemoGameStartupRunnable})
     if !DemoGameStartupRunnable_TYPESet[]
         DemoGameStartupRunnable_TYPESet[] = true
-        DemoGameStartupRunnable_TYPEValue[] = Int32(4)
+        DemoGameStartupRunnable_TYPEValue[] = (4 % Int32)
     end
     DemoGameStartupRunnable_TYPEValue[]
 end
@@ -37,22 +40,21 @@ function staticSet_TYPE(::Type{DemoGameStartupRunnable}, value)
 end
 
 function initFieldsDemoGameStartupRunnable(this::DemoGameStartupRunnable)
-    this.logUtil = nothing
-    this.demoCanvas = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     nothing
 end
 
 
-function initDemoGameStartupRunnable(this::DemoGameStartupRunnable, demoCanvas)
-        initABRunnable(this)
+function initDemoGameStartupRunnable(this::DemoGameStartupRunnable, demoCanvas::jOverloadType(:DemoCanvas))
+        jInitBase(:ABRunnable, this)
         initFieldsDemoGameStartupRunnable(this)
         this.demoCanvas = demoCanvas
         nothing
 end
 
-function newDemoGameStartupRunnable(demoCanvas)
+function newDemoGameStartupRunnable(demoCanvas::jOverloadType(:DemoCanvas))
+    initializeJavaClass(DemoGameStartupRunnable)
     this = DemoGameStartupRunnable()
     initDemoGameStartupRunnable(this, demoCanvas)
     this

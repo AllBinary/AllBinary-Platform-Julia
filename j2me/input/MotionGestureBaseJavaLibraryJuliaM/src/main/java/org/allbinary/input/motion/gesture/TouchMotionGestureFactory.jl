@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture
+# java-import org.allbinary.game.input.InputFactory
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct TouchMotionGestureFactory <: JObject
     LEFT::Any
@@ -30,7 +32,7 @@ mutable struct TouchMotionGestureFactory <: JObject
     SCROLL_DOWN::Any
     NO_MOTION::Any
     LAST_MOTION::Any
-    TouchMotionGestureFactory() = new()
+    TouchMotionGestureFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const TouchMotionGestureFactory_instanceValue = Ref{Any}(nothing)
@@ -48,20 +50,6 @@ function staticSet_instance(::Type{TouchMotionGestureFactory}, value)
 end
 
 function initFieldsTouchMotionGestureFactory(this::TouchMotionGestureFactory)
-    this.LEFT = nothing
-    this.RIGHT = nothing
-    this.UP = nothing
-    this.DOWN = nothing
-    this.PRESSED = nothing
-    this.RELEASED = nothing
-    this.DIAGONAL_DOWN_RIGHT = nothing
-    this.DIAGONAL_DOWN_LEFT = nothing
-    this.DIAGONAL_UP_RIGHT = nothing
-    this.DIAGONAL_UP_LEFT = nothing
-    this.SCROLL_UP = nothing
-    this.SCROLL_DOWN = nothing
-    this.NO_MOTION = nothing
-    this.LAST_MOTION = nothing
     
     
     
@@ -82,7 +70,7 @@ end
 
 function getInstance(::Type{TouchMotionGestureFactory})
         if staticGet_instance(TouchMotionGestureFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(TouchMotionGestureFactory, newTouchMotionGestureFactory())
+            staticSet_instance(TouchMotionGestureFactory, AllBinary.newTouchMotionGestureFactory())
         end
         return (staticGet_instance(TouchMotionGestureFactory))
 end
@@ -91,24 +79,25 @@ end
 function initTouchMotionGestureFactory(this::TouchMotionGestureFactory)
         initFieldsTouchMotionGestureFactory(this)
         local MAX::Int32 = AllBinary.getInstance(InputFactory).MAX
-        this.LEFT = newMotionGestureInput(MAX - Int32(3), "Left Touch")
-        this.RIGHT = newMotionGestureInput(MAX - Int32(4), "Right Touch")
-        this.UP = newMotionGestureInput(MAX - Int32(5), "Up Touch")
-        this.DOWN = newMotionGestureInput(MAX - Int32(6), "Down Touch")
-        this.PRESSED = newMotionGestureInput(MAX - Int32(7), "Screen Press")
-        this.RELEASED = newMotionGestureInput(MAX - Int32(8), "Released")
-        this.DIAGONAL_DOWN_RIGHT = newMotionGestureInput(MAX - Int32(9), "Diagonal Dn R")
-        this.DIAGONAL_DOWN_LEFT = newMotionGestureInput(MAX - Int32(10), "Diagonal Dn L")
-        this.DIAGONAL_UP_RIGHT = newMotionGestureInput(MAX - Int32(11), "Diagonal Up R")
-        this.DIAGONAL_UP_LEFT = newMotionGestureInput(MAX - Int32(12), "Diagonal Up L")
-        this.SCROLL_UP = newMotionGestureInput(MAX - Int32(13), "Scroll Up")
-        this.SCROLL_DOWN = newMotionGestureInput(MAX - Int32(14), "Scroll Down")
-        this.NO_MOTION = newMotionGestureInput(MAX - Int32(2), "No Motion")
-        this.LAST_MOTION = newMotionGestureInput(MAX - Int32(19), "Last Motion")
+        this.LEFT = AllBinary.newMotionGestureInput(MAX - (3 % Int32), "Left Touch")
+        this.RIGHT = AllBinary.newMotionGestureInput(MAX - (4 % Int32), "Right Touch")
+        this.UP = AllBinary.newMotionGestureInput(MAX - (5 % Int32), "Up Touch")
+        this.DOWN = AllBinary.newMotionGestureInput(MAX - (6 % Int32), "Down Touch")
+        this.PRESSED = AllBinary.newMotionGestureInput(MAX - (7 % Int32), "Screen Press")
+        this.RELEASED = AllBinary.newMotionGestureInput(MAX - (8 % Int32), "Released")
+        this.DIAGONAL_DOWN_RIGHT = AllBinary.newMotionGestureInput(MAX - (9 % Int32), "Diagonal Dn R")
+        this.DIAGONAL_DOWN_LEFT = AllBinary.newMotionGestureInput(MAX - (10 % Int32), "Diagonal Dn L")
+        this.DIAGONAL_UP_RIGHT = AllBinary.newMotionGestureInput(MAX - (11 % Int32), "Diagonal Up R")
+        this.DIAGONAL_UP_LEFT = AllBinary.newMotionGestureInput(MAX - (12 % Int32), "Diagonal Up L")
+        this.SCROLL_UP = AllBinary.newMotionGestureInput(MAX - (13 % Int32), "Scroll Up")
+        this.SCROLL_DOWN = AllBinary.newMotionGestureInput(MAX - (14 % Int32), "Scroll Down")
+        this.NO_MOTION = AllBinary.newMotionGestureInput(MAX - (2 % Int32), "No Motion")
+        this.LAST_MOTION = AllBinary.newMotionGestureInput(MAX - (19 % Int32), "Last Motion")
         nothing
 end
 
 function newTouchMotionGestureFactory()
+    initializeJavaClass(TouchMotionGestureFactory)
     this = TouchMotionGestureFactory()
     initTouchMotionGestureFactory(this)
     this

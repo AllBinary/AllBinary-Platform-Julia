@@ -14,6 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.canvas.transition.progress
+# java-import javax.microedition.lcdui.CommandListener
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.NullCanvas
+# java-import javax.microedition.lcdui.NullCommandListener
+# java-import org.allbinary.canvas.Processor
+# java-import org.allbinary.canvas.RunnableCanvas
+# java-import org.allbinary.game.commands.GameCommandsFactory
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.displayable.CanvasStrings
+# java-import org.allbinary.graphics.font.MyFontProcessor
+# java-import org.allbinary.graphics.font.UpdateMyFontInterface
+# java-import org.allbinary.graphics.font.UpdateMyFontProcessor
+# java-import org.allbinary.graphics.form.item.ABCustomGaugeItem
+# java-import org.allbinary.graphics.paint.NullPaintable
+# java-import org.allbinary.graphics.paint.Paintable
+# java-import org.allbinary.graphics.paint.PaintableInterface
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.midlet.AllBinaryMidlet
+# java-import org.allbinary.thread.PathFindingThreadPool
+# java-import org.allbinary.thread.ThreadPool
+# java-interfaces ProgressCanvas PaintableInterface UpdateMyFontInterface
 
 # extends RunnableCanvas: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ProgressCanvas <: JObject
@@ -38,54 +63,34 @@ mutable struct ProgressCanvas <: JObject
     START_BACKGROUND::Any
     ADD_PORTION::Any
     ADD_EARLY_PORTION::Any
-    ProgressCanvas() = new()
+    ProgressCanvas() = new(false, nothing, nothing, 0.0f0, nothing, nothing, nothing, nothing, nothing, 0.0f0, nothing, false, nothing, false, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsProgressCanvas(this::ProgressCanvas)
-    this.hasPainted = false
-    this.backgroundBasicColor = nothing
-    this.GAUGE_PAINTABLE = nothing
-    this.maxValue = 0.0f0
-    this.gauge = nothing
-    this.TEXT = nothing
-    this.updateMyFontProcessor = nothing
-    this.myFontProcessor = nothing
-    this.allbinaryMidlet = nothing
-    this.value = 0.0f0
-    this.text = nothing
-    this.background = false
-    this.paintable = nothing
-    this.inProgress = false
-    this.IN_GAME_PROCESSOR = nothing
-    this.inGameProcessor = nothing
-    this.progressEndListener = nothing
-    this.backgroundLabel = nothing
-    this.START_BACKGROUND = nothing
-    this.ADD_PORTION = nothing
-    this.ADD_EARLY_PORTION = nothing
-    this.hasPainted = false
     
-    this.GAUGE_PAINTABLE = newProgressPaintable(this)
+    
+    this.GAUGE_PAINTABLE = AllBinary.newProgressPaintable(this)
     this.maxValue = 100.0f0
     
     this.TEXT = this.commonStrings.LOADING
-    this.updateMyFontProcessor = newUpdateMyFontProcessor(this)
+    this.updateMyFontProcessor = AllBinary.newUpdateMyFontProcessor(this)
     this.myFontProcessor = this.updateMyFontProcessor
     this.allbinaryMidlet = AllBinary.getNullInstance(AllBinaryMidlet)
-    this.value = 0.0f0
+    
     this.text = this.TEXT
     this.background = true
     this.paintable = this.GAUGE_PAINTABLE
     this.inProgress = false
-    this.IN_GAME_PROCESSOR = newProcessor() #= Java anonymous class body: implement it as a named type
-        this.pathFindingThreadPool = AllBinary.getInstance(PathFindingThreadPool)
-        
-
-function process(this::ProgressCanvas)
-            AllBinary.runAPriorityTask(this.pathFindingThreadPool)
+    this.IN_GAME_PROCESSOR = (let jObject = JAnonymous_org_allbinary_graphics_canvas_transition_progress_ProgressCanvas_1()
+    jObject.jmethod1 = function (jAnonThis)
+            AllBinary.runAPriorityTask(jAnonThis.pathFindingThreadPool)
         nothing
-end =#
+    end
+    jAnonymousInit(jObject, :Processor)
+    jObject.pathFindingThreadPool = AllBinary.getInstance(PathFindingThreadPool)
+    jObject
+end)
     this.inGameProcessor = AllBinary.getInstance(Processor)
     this.progressEndListener = staticGet_instance(ProgressEndListener)
     this.backgroundLabel = "Background AI Game Loading..."
@@ -96,42 +101,43 @@ end =#
 end
 
 
-function initProgressCanvas(this::ProgressCanvas, title, backgroundBasicColor, foregroundBasicColor)
-        initRunnableCanvas(this, staticGet_NULL_COMMAND_LISTENER(NullCommandListener), AllBinary.getInstance(CanvasStrings).EMPTY_CHILD_NAME_LIST, false)
+function initProgressCanvas(this::ProgressCanvas, title, backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+        jInitBase(:RunnableCanvas, this, staticGet_NULL_COMMAND_LISTENER(NullCommandListener), AllBinary.getInstance(CanvasStrings).EMPTY_CHILD_NAME_LIST, false)
         initFieldsProgressCanvas(this)
         this.backgroundBasicColor = backgroundBasicColor
-        this.gauge = newABCustomGaugeItem(AllBinary.getInstance(StringUtil).EMPTY_STRING, (jToInt32(this.maxValue) % Int32), Int32(0), backgroundBasicColor, foregroundBasicColor)
+        this.gauge = AllBinary.newABCustomGaugeItem(AllBinary.getInstance(StringUtil).EMPTY_STRING, (jToInt32(this.maxValue) % Int32), (0 % Int32), backgroundBasicColor, foregroundBasicColor)
         nothing
 end
 
-function newProgressCanvas(title, backgroundBasicColor, foregroundBasicColor)
+function newProgressCanvas(title, backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(ProgressCanvas)
     this = ProgressCanvas()
     initProgressCanvas(this, title, backgroundBasicColor, foregroundBasicColor)
     this
 end
 
 
-function updateMeasurement(this::ProgressCanvas, graphics)
+function updateMeasurement(this::ProgressCanvas, graphics::jOverloadType(:Graphics))
         local font = AllBinary.getFont(graphics)
-        AllBinary.setHeight(this.gauge, AllBinary.getHeight(font) + Int32(2))
+        AllBinary.setHeight(this.gauge, jAdd(AllBinary.getHeight(font), (2 % Int32)))
         this.myFontProcessor = AllBinary.getInstance(MyFontProcessor)
         nothing
 end
 
 
-function init(this::ProgressCanvas, gameMidlet)
+function init(this::ProgressCanvas, gameMidlet::jOverloadType(:AllBinaryMidlet))
         this.allbinaryMidlet = gameMidlet
         nothing
 end
 
 
-function update(this::ProgressCanvas, graphics)
+function update(this::ProgressCanvas, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
 
 
-function initCommands(this::ProgressCanvas, cmdListener)
+function initCommands(this::ProgressCanvas, cmdListener::jOverloadType(:CommandListener))
         nothing
         nothing
 end
@@ -145,10 +151,10 @@ end
 function start(this::ProgressCanvas)
         AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.START_METHOD_NAME)
         AllBinary.setBackground(this, true)
-        AllBinary.setHeight(this.gauge, Int32(30))
+        AllBinary.setHeight(this.gauge, (30 % Int32))
         AllBinary.setLabel(this.gauge, this.commonStrings.PLEASE_WAIT)
         AllBinary.setText(this, this.TEXT)
-        AllBinary.setValue(this, Int32(0))
+        AllBinary.setValue(this, (0 % Int32))
         this.inGameProcessor = AllBinary.getInstance(Processor)
         this.paintable = this.GAUGE_PAINTABLE
         this.inProgress = true
@@ -162,7 +168,7 @@ function startBackground(this::ProgressCanvas, background)
         this.myFontProcessor = this.updateMyFontProcessor
         AllBinary.setLabel(this.gauge, this.backgroundLabel)
         AllBinary.setText(this, this.TEXT)
-        AllBinary.setValue(this, Int32(0))
+        AllBinary.setValue(this, (0 % Int32))
         this.inGameProcessor = AllBinary.getInstance(Processor)
         this.paintable = this.GAUGE_PAINTABLE
         nothing
@@ -216,16 +222,16 @@ end
 
 
 function addEarlyPortion(this::ProgressCanvas, value, text, index)
-        AllBinary.setText(this, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), text), AllBinary.toString(AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), index)))))
-        AllBinary.setValue(this.gauge, AllBinary.getValue(this.gauge) + AllBinary.getMaxValue(this) ÷ Float32(value))
+        AllBinary.setText(this, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), text), AllBinary.toString(AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), index)))))
+        AllBinary.setValue(this.gauge, jAdd(AllBinary.getValue(this.gauge), jDivide(AllBinary.getMaxValue(this), Float32(value))))
         nothing
 end
 
 
 function addPortion(this::ProgressCanvas, value, text, index)
-        AllBinary.setText(this, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), text), AllBinary.toString(AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), index)))))
+        AllBinary.setText(this, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), text), AllBinary.toString(AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), index)))))
         AllBinary.put(PreLogUtil, this.text, this, this.ADD_PORTION)
-        AllBinary.setValue(this.gauge, AllBinary.getValue(this.gauge) + AllBinary.getMaxValue(this) ÷ Float32(value))
+        AllBinary.setValue(this.gauge, jAdd(AllBinary.getValue(this.gauge), jDivide(AllBinary.getMaxValue(this), Float32(value))))
         nothing
 end
 
@@ -235,7 +241,7 @@ function addNormalPortion(this::ProgressCanvas, value, text)
             AllBinary.put(PreLogUtil, text, this, this.ADD_PORTION)
         end
         AllBinary.setText(this, text)
-        AllBinary.setValue(this.gauge, AllBinary.getValue(this.gauge) + AllBinary.getMaxValue(this) ÷ Float32(value))
+        AllBinary.setValue(this.gauge, jAdd(AllBinary.getValue(this.gauge), jDivide(AllBinary.getMaxValue(this), Float32(value))))
         nothing
 end
 
@@ -247,23 +253,23 @@ function setValue(this::ProgressCanvas, value)
 end
 
 
-function paint(this::ProgressCanvas, graphics)
+function paint(this::ProgressCanvas, graphics::jOverloadType(:Graphics))
         AllBinary.paint(this.paintable, graphics)
         nothing
 end
 
 
-function paint2(this::ProgressCanvas, graphics)
+function paint2(this::ProgressCanvas, graphics::jOverloadType(:Graphics))
         AllBinary.process(this.myFontProcessor, graphics)
         AllBinary.setColor(graphics, AllBinary.intValue(this.backgroundBasicColor))
-        AllBinary.fillRect(graphics, Int32(0), Int32(0), AllBinary.getLastWidth(this.displayInfo), AllBinary.getLastHeight(this.displayInfo))
-        AllBinary.paintXY(this.gauge, graphics, Int32(0), Int32(0))
+        AllBinary.fillRect(graphics, (0 % Int32), (0 % Int32), AllBinary.getLastWidth(this.displayInfo), AllBinary.getLastHeight(this.displayInfo))
+        AllBinary.paintXY(this.gauge, graphics, (0 % Int32), (0 % Int32))
         this.hasPainted = true
         nothing
 end
 
 
-function paintThreed(this::ProgressCanvas, graphics)
+function paintThreed(this::ProgressCanvas, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
@@ -293,5 +299,15 @@ end
 
 function isBackground(this::ProgressCanvas)
         return this.background
+end
+
+# extends Processor: Java anonymous class
+mutable struct JAnonymous_org_allbinary_graphics_canvas_transition_progress_ProgressCanvas_1 <: JObject
+    jmethod1::Any
+    pathFindingThreadPool::Any
+    JAnonymous_org_allbinary_graphics_canvas_transition_progress_ProgressCanvas_1() = new()
+end
+function process(this::JAnonymous_org_allbinary_graphics_canvas_transition_progress_ProgressCanvas_1)
+    this.jmethod1(this)
 end
 

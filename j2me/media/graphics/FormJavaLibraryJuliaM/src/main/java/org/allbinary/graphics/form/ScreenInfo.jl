@@ -6,7 +6,7 @@ mutable struct ScreenInfo <: JObject
     SMALL_HEIGHT::Int32
     MEDIUM_WIDTH::Int32
     MEDIUM_HEIGHT::Int32
-    ScreenInfo() = new()
+    ScreenInfo() = new(Int32(0), Int32(0), Int32(0), Int32(0))
 end
 
 const ScreenInfo_instanceValue = Ref{Any}(nothing)
@@ -14,7 +14,7 @@ const ScreenInfo_instanceSet = Ref(false)
 function staticGet_instance(::Type{ScreenInfo})
     if !ScreenInfo_instanceSet[]
         ScreenInfo_instanceSet[] = true
-        ScreenInfo_instanceValue[] = newScreenInfo()
+        ScreenInfo_instanceValue[] = AllBinary.newScreenInfo()
     end
     ScreenInfo_instanceValue[]
 end
@@ -24,14 +24,10 @@ function staticSet_instance(::Type{ScreenInfo}, value)
 end
 
 function initFieldsScreenInfo(this::ScreenInfo)
-    this.SMALL_WIDTH = Int32(0)
-    this.SMALL_HEIGHT = Int32(0)
-    this.MEDIUM_WIDTH = Int32(0)
-    this.MEDIUM_HEIGHT = Int32(0)
-    this.SMALL_WIDTH = Int32(320)
-    this.SMALL_HEIGHT = Int32(240)
-    this.MEDIUM_WIDTH = Int32(800)
-    this.MEDIUM_HEIGHT = Int32(600)
+    this.SMALL_WIDTH = (320 % Int32)
+    this.SMALL_HEIGHT = (240 % Int32)
+    this.MEDIUM_WIDTH = (800 % Int32)
+    this.MEDIUM_HEIGHT = (600 % Int32)
     nothing
 end
 

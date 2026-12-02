@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct PropertyInitUtil <: JObject
     PropertyInitUtil() = new()
@@ -24,7 +27,7 @@ const PropertyInitUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{PropertyInitUtil})
     if !PropertyInitUtil_instanceSet[]
         PropertyInitUtil_instanceSet[] = true
-        PropertyInitUtil_instanceValue[] = newPropertyInitUtil()
+        PropertyInitUtil_instanceValue[] = AllBinary.newPropertyInitUtil()
     end
     PropertyInitUtil_instanceValue[]
 end
@@ -51,7 +54,7 @@ end
 function getInstance(::Type{PropertyInitUtil}, value)
         local commonStrings = AllBinary.getInstance(CommonStrings)
         local logUtil = AllBinary.getInstance(LogUtil)
-        AllBinary.putF(logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "PropertyInitUtil: "), value)), logUtil, commonStrings.CONSTRUCTOR)
+        AllBinary.putF(logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "PropertyInitUtil: "), value)), logUtil, commonStrings.CONSTRUCTOR)
         return staticGet_instance(PropertyInitUtil)
 end
 

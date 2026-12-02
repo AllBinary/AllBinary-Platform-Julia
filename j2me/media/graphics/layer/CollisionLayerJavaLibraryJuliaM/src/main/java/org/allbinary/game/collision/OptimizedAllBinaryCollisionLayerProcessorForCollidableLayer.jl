@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.LayerManager
+# java-import org.allbinary.layer.LayerProcessor
 
 # extends LayerProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer <: JObject
@@ -27,18 +32,19 @@ end
 
 
 function initOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer(this::OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer)
-        initLayerProcessor(this, newOptimizedAllBinaryCollisionLayerManager())
+        jInitBase(:LayerProcessor, this, AllBinary.newOptimizedAllBinaryCollisionLayerManager())
         nothing
 end
 
 function newOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer()
+    initializeJavaClass(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer)
     this = OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer()
     initOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer(this)
     this
 end
 
 
-function processAt(this::OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer, allBinaryLayerManager, layerInterface, startIndex)
+function processAt(this::OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager), layerInterface::jOverloadType(:AllBinaryLayer), startIndex)
         local collidableInterfaceCompositeInterface = (layerInterface)
         local collidableBase = AllBinary.getCollidableInferface(collidableInterfaceCompositeInterface)
         if AllBinary.isCollidable(collidableBase, collidableInterfaceCompositeInterface)
@@ -47,7 +53,7 @@ function processAt(this::OptimizedAllBinaryCollisionLayerProcessorForCollidableL
             local collidableInterfaceCompositeInterface2 = nothing
             local collidableBase2 = nothing
             let
-                local index::Int32 = startIndex + Int32(1)
+                local index::Int32 = startIndex + (1 % Int32)
                 while index < size
                 try
                 collidableInterfaceCompositeInterface2 = (AllBinary.getLayerAt(layerManager, index))
@@ -66,7 +72,7 @@ function processAt(this::OptimizedAllBinaryCollisionLayerProcessorForCollidableL
 end
 
 
-function isProcessorLayer(this::OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer, layerInterface)
+function isProcessorLayer(this::OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer, layerInterface::jOverloadType(:AllBinaryLayer))
         if AllBinary.implmentsCollidableInterface(layerInterface)
             return true
         else

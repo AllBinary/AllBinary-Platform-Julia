@@ -14,39 +14,43 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory
+# java-import org.allbinary.logic.system.security.licensing.LockedResources
+# java-import org.allbinary.logic.system.security.licensing.LockedUtil
 
 # extends ItemPaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LockablePaintable <: JObject
     animation::Any
     lockedIndex::Int32
-    LockablePaintable() = new()
+    LockablePaintable() = new(nothing, Int32(0))
 end
 
 
 function initFieldsLockablePaintable(this::LockablePaintable)
-    this.animation = nothing
-    this.lockedIndex = Int32(0)
-    this.animation = AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(LockedResources).LOCKED_DEMO_GAME_FEATURE_RESOURCE), Int32(0))
+    this.animation = AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(LockedResources).LOCKED_DEMO_GAME_FEATURE_RESOURCE), (0 % Int32))
     
     nothing
 end
 
 
 function initLockablePaintable(this::LockablePaintable, lockedIndex)
-        initItemPaintable(this)
+        jInitBase(:ItemPaintable, this)
         initFieldsLockablePaintable(this)
         this.lockedIndex = lockedIndex
         nothing
 end
 
 function newLockablePaintable(lockedIndex)
+    initializeJavaClass(LockablePaintable)
     this = LockablePaintable()
     initLockablePaintable(this, lockedIndex)
     this
 end
 
 
-function paint(this::LockablePaintable, graphics, currentIndex, x, y)
+function paint(this::LockablePaintable, graphics::jOverloadType(:Graphics), currentIndex, x, y)
         if AllBinary.isLocked(AllBinary.getInstance(LockedUtil)) && currentIndex >= AllBinary.getLockedIndex(this)
             AllBinary.paintXY(AllBinary.getAnimation(this), graphics, x, y)
         end

@@ -20,7 +20,7 @@ mutable struct TouchScreenTypesFactory <: JObject
     NOTOUCH::Any
     STYLUS::Any
     UNDEFINED::Any
-    TouchScreenTypesFactory() = new()
+    TouchScreenTypesFactory() = new(nothing, nothing, nothing, nothing)
 end
 
 const TouchScreenTypesFactory_instanceValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const TouchScreenTypesFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{TouchScreenTypesFactory})
     if !TouchScreenTypesFactory_instanceSet[]
         TouchScreenTypesFactory_instanceSet[] = true
-        TouchScreenTypesFactory_instanceValue[] = newTouchScreenTypesFactory()
+        TouchScreenTypesFactory_instanceValue[] = AllBinary.newTouchScreenTypesFactory()
     end
     TouchScreenTypesFactory_instanceValue[]
 end
@@ -38,14 +38,10 @@ function staticSet_instance(::Type{TouchScreenTypesFactory}, value)
 end
 
 function initFieldsTouchScreenTypesFactory(this::TouchScreenTypesFactory)
-    this.FINGER = nothing
-    this.NOTOUCH = nothing
-    this.STYLUS = nothing
-    this.UNDEFINED = nothing
-    this.FINGER = newTouchScreenType("Finger")
-    this.NOTOUCH = newTouchScreenType("No Touch")
-    this.STYLUS = newTouchScreenType("Stylus")
-    this.UNDEFINED = newTouchScreenType("Undefined")
+    this.FINGER = AllBinary.newTouchScreenType("Finger")
+    this.NOTOUCH = AllBinary.newTouchScreenType("No Touch")
+    this.STYLUS = AllBinary.newTouchScreenType("Stylus")
+    this.UNDEFINED = AllBinary.newTouchScreenType("Undefined")
     nothing
 end
 

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.game.input.GameKeyEventSourceInterface
+# java-interfaces MenuListener GameKeyEventSourceInterface
 
 # Java interface MenuListener: Julia dispatches on the class so an interface is an abstract type
 abstract type MenuListener <: JObject end

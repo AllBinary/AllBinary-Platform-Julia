@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.physics.movement
+# java-import org.allbinary.game.layer.AllBinaryGameLayer
+# java-import org.allbinary.game.physics.velocity.BasicVelocityProperties
+# java-import org.allbinary.logic.math.BasicDecimal
 
 # extends BasicConstantVelocityMovement: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NoBasicConstantVelocityMovement <: JObject
@@ -27,18 +30,19 @@ end
 
 
 function initNoBasicConstantVelocityMovement(this::NoBasicConstantVelocityMovement)
-        initBasicConstantVelocityMovement(this, staticGet_ZERO_BIGDECIMAL(BasicDecimal), newBasicVelocityProperties())
+        jInitBase(:BasicConstantVelocityMovement, this, staticGet_ZERO_BIGDECIMAL(BasicDecimal), AllBinary.newBasicVelocityProperties())
         nothing
 end
 
 function newNoBasicConstantVelocityMovement()
+    initializeJavaClass(NoBasicConstantVelocityMovement)
     this = NoBasicConstantVelocityMovement()
     initNoBasicConstantVelocityMovement(this)
     this
 end
 
 
-function process(this::NoBasicConstantVelocityMovement, layer)
+function process(this::NoBasicConstantVelocityMovement, layer::jOverloadType(:AllBinaryGameLayer))
         nothing
         nothing
 end

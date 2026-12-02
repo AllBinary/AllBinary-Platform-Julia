@@ -14,10 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.resources
+# java-import org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory
+# java-import org.allbinary.image.ImageCache
+# java-import org.allbinary.logic.communication.log.LogUtil
 
 mutable struct OnDemandResources <: JObject
     logUtil::Any
-    OnDemandResources() = new()
+    OnDemandResources() = new(nothing)
 end
 
 const OnDemandResources_NULL_ON_DEMAND_RESOURCESValue = Ref{Any}(nothing)
@@ -25,7 +28,7 @@ const OnDemandResources_NULL_ON_DEMAND_RESOURCESSet = Ref(false)
 function staticGet_NULL_ON_DEMAND_RESOURCES(::Type{OnDemandResources})
     if !OnDemandResources_NULL_ON_DEMAND_RESOURCESSet[]
         OnDemandResources_NULL_ON_DEMAND_RESOURCESSet[] = true
-        OnDemandResources_NULL_ON_DEMAND_RESOURCESValue[] = newOnDemandResources()
+        OnDemandResources_NULL_ON_DEMAND_RESOURCESValue[] = AllBinary.newOnDemandResources()
     end
     OnDemandResources_NULL_ON_DEMAND_RESOURCESValue[]
 end
@@ -35,7 +38,6 @@ function staticSet_NULL_ON_DEMAND_RESOURCES(::Type{OnDemandResources}, value)
 end
 
 function initFieldsOnDemandResources(this::OnDemandResources)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
@@ -48,6 +50,7 @@ function initOnDemandResources(this::OnDemandResources)
 end
 
 function newOnDemandResources()
+    initializeJavaClass(OnDemandResources)
     this = OnDemandResources()
     initOnDemandResources(this)
     this
@@ -66,7 +69,7 @@ function init(this::OnDemandResources)
 end
 
 
-function initAt(this::OnDemandResources, imageCache, resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index)
-        return Int32(0)
+function initAt(this::OnDemandResources, imageCache::jOverloadType(:ImageCache), resourceAnimationInterfaceFactoryInterfaceFactory::jOverloadType(:BaseResourceAnimationInterfaceFactoryInterfaceFactory), portion, loadingString, index)
+        return (0 % Int32)
 end
 

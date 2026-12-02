@@ -33,6 +33,7 @@ function initTouchJ2ME(this::TouchJ2ME)
 end
 
 function newTouchJ2ME()
+    initializeJavaClass(TouchJ2ME)
     this = TouchJ2ME()
     initTouchJ2ME(this)
     this

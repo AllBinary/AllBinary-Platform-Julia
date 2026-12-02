@@ -14,6 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.Anchor
+# java-import org.allbinary.graphics.displayable.CanvasStrings
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
+# java-import org.allbinary.graphics.font.MyFontProcessor
+# java-import org.allbinary.graphics.font.UpdateMyFontInterface
+# java-import org.allbinary.graphics.font.UpdateMyFontProcessor
+# java-import org.allbinary.graphics.paint.Paintable
+# java-interfaces AboutPaintable UpdateMyFontInterface
 
 #J2SEForJ2ME
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
@@ -29,30 +39,19 @@ mutable struct AboutPaintable <: JObject
     infoBeginWidth::Any
     developersBeginWidth::Any
     anchor::Int32
-    AboutPaintable() = new()
+    AboutPaintable() = new(nothing, nothing, nothing, nothing, nothing, nothing, Int32(0), Int32(0), nothing, nothing, Int32(0))
 end
 
 
 function initFieldsAboutPaintable(this::AboutPaintable)
-    this.displayInfoSingleton = nothing
-    this.ABOUT = nothing
-    this.info = nothing
-    this.developers = nothing
-    this.paintableArray = nothing
-    this.myFontProcessor = nothing
-    this.charHeight = Int32(0)
-    this.aboutBeginWidth = Int32(0)
-    this.infoBeginWidth = nothing
-    this.developersBeginWidth = nothing
-    this.anchor = Int32(0)
     this.displayInfoSingleton = AllBinary.getInstance(DisplayInfoSingleton)
     this.ABOUT = AllBinary.getInstance(CanvasStrings).ABOUT
     
     
     this.paintableArray = Any[this]
-    this.myFontProcessor = newUpdateMyFontProcessor(this)
-    this.charHeight = Int32(0)
-    this.aboutBeginWidth = Int32(0)
+    this.myFontProcessor = AllBinary.newUpdateMyFontProcessor(this)
+    
+    
     
     
     this.anchor = staticGet_TOP_LEFT(Anchor)
@@ -61,12 +60,12 @@ end
 
 
 function getInstance(::Type{AboutPaintable}, info, developers)
-        return newAboutPaintable(info, developers)
+        return AllBinary.newAboutPaintable(info, developers)
 end
 
 
 function initAboutPaintable(this::AboutPaintable, info, developers)
-        initPaintable(this)
+        jInitBase(:Paintable, this)
         initFieldsAboutPaintable(this)
         this.info = info
         this.infoBeginWidth = jNewArray(Int32, jArrayLength(this.info), Int32(0))
@@ -76,22 +75,23 @@ function initAboutPaintable(this::AboutPaintable, info, developers)
 end
 
 function newAboutPaintable(info, developers)
+    initializeJavaClass(AboutPaintable)
     this = AboutPaintable()
     initAboutPaintable(this, info, developers)
     this
 end
 
 
-function updateMeasurement(this::AboutPaintable, graphics)
+function updateMeasurement(this::AboutPaintable, graphics::jOverloadType(:Graphics))
         local font = AllBinary.getFont(graphics)
         this.charHeight = AllBinary.getHeight(font)
-        this.aboutBeginWidth = (AllBinary.stringWidth(font, this.ABOUT) >> Int32(1))
+        this.aboutBeginWidth = (AllBinary.stringWidth(font, this.ABOUT) >> (1 % Int32))
         local infoSize::Int32 = jArrayLength(this.info)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < infoSize
             try
-            this.infoBeginWidth[index + 1] = (AllBinary.stringWidth(font, this.info[index + 1]) >> Int32(1))
+            this.infoBeginWidth[index + 1] = (AllBinary.stringWidth(font, this.info[index + 1]) >> (1 % Int32))
             finally
                 index += Int32(1)
             end
@@ -99,10 +99,10 @@ function updateMeasurement(this::AboutPaintable, graphics)
         end
         local size::Int32 = jArrayLength(this.developers)
         let
-            index = Int32(0)
+            index = (0 % Int32)
             while index < size
             try
-            this.developersBeginWidth[index + 1] = (AllBinary.stringWidth(font, this.developers[index + 1]) >> Int32(1))
+            this.developersBeginWidth[index + 1] = (AllBinary.stringWidth(font, this.developers[index + 1]) >> (1 % Int32))
             finally
                 index += Int32(1)
             end
@@ -118,16 +118,16 @@ function getPaintableArrayInstance(this::AboutPaintable)
 end
 
 
-function paint(this::AboutPaintable, graphics)
+function paint(this::AboutPaintable, graphics::jOverloadType(:Graphics))
         AllBinary.process(this.myFontProcessor, graphics)
         local halfWidth::Int32 = AllBinary.getLastHalfWidth(this.displayInfoSingleton)
-        AllBinary.drawString(graphics, this.ABOUT, halfWidth - this.aboutBeginWidth, Int32(2) * this.charHeight, this.anchor)
+        AllBinary.drawString(graphics, this.ABOUT, halfWidth - this.aboutBeginWidth, (2 % Int32) * this.charHeight, this.anchor)
         local infoSize::Int32 = jArrayLength(this.info)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < infoSize
             try
-            AllBinary.drawString(graphics, this.info[index + 1], halfWidth - this.infoBeginWidth[index + 1], (Int32(4) + index) * this.charHeight, this.anchor)
+            AllBinary.drawString(graphics, this.info[index + 1], halfWidth - this.infoBeginWidth[index + 1], ((4 % Int32) + index) * this.charHeight, this.anchor)
             finally
                 index += Int32(1)
             end
@@ -135,10 +135,10 @@ function paint(this::AboutPaintable, graphics)
         end
         local size::Int32 = jArrayLength(this.developers)
         let
-            index = Int32(0)
+            index = (0 % Int32)
             while index < size
             try
-            AllBinary.drawString(graphics, this.developers[index + 1], halfWidth - this.developersBeginWidth[index + 1], (Int32(5) + infoSize + index) * this.charHeight, this.anchor)
+            AllBinary.drawString(graphics, this.developers[index + 1], halfWidth - this.developersBeginWidth[index + 1], ((5 % Int32) + infoSize + index) * this.charHeight, this.anchor)
             finally
                 index += Int32(1)
             end

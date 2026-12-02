@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.util
+# java-import java.util.Enumeration
+# java-import jsinterop.annotations.JsType
 
 mutable struct HashtableUtil <: JObject
     enumerationUtil::Any
-    HashtableUtil() = new()
+    HashtableUtil() = new(nothing)
 end
 
 const HashtableUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const HashtableUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{HashtableUtil})
     if !HashtableUtil_instanceSet[]
         HashtableUtil_instanceSet[] = true
-        HashtableUtil_instanceValue[] = newHashtableUtil()
+        HashtableUtil_instanceValue[] = AllBinary.newHashtableUtil()
     end
     HashtableUtil_instanceValue[]
 end
@@ -35,7 +37,6 @@ function staticSet_instance(::Type{HashtableUtil}, value)
 end
 
 function initFieldsHashtableUtil(this::HashtableUtil)
-    this.enumerationUtil = nothing
     this.enumerationUtil = AllBinary.getInstance(EnumerationUtil)
     nothing
 end
@@ -56,7 +57,7 @@ function getInstance(::Type{HashtableUtil})
 end
 
 
-function putAll(this::HashtableUtil, fromHashtable, hashtable)
+function putAll(this::HashtableUtil, fromHashtable::jOverloadType(:ABHashtable), hashtable::jOverloadType(:ABHashtable))
         local enumeration = AllBinary.keys(fromHashtable)
         local keyCanBeNull = nothing
         local valueCanBeNull = nothing
@@ -73,9 +74,9 @@ function putAll(this::HashtableUtil, fromHashtable, hashtable)
 end
 
 
-function getKeysAsArray(this::HashtableUtil, hashtable)
+function getKeysAsArray(this::HashtableUtil, hashtable::jOverloadType(:ABHashtable))
         local objectArray = jNewArray(Any, AllBinary.size(hashtable), nothing)
-        local index::Int32 = Int32(0)
+        local index::Int32 = (0 % Int32)
         local enumeration = AllBinary.keys(hashtable)
         while AllBinary.hasMoreElements(this.enumerationUtil, enumeration)
             objectArray[(let old = index; index += Int32(1); old end) + 1] = AllBinary.nextElement(this.enumerationUtil, enumeration)
@@ -84,8 +85,8 @@ function getKeysAsArray(this::HashtableUtil, hashtable)
 end
 
 
-function getKeysAsList(this::HashtableUtil, hashtable)
-        local list = newBasicArrayListS(AllBinary.size(hashtable))
+function getKeysAsList(this::HashtableUtil, hashtable::jOverloadType(:ABHashtable))
+        local list = AllBinary.newBasicArrayListS(AllBinary.size(hashtable))
         local enumeration = AllBinary.keys(hashtable)
         while AllBinary.hasMoreElements(this.enumerationUtil, enumeration)
             AllBinary.add(list, AllBinary.nextElement(this.enumerationUtil, enumeration))

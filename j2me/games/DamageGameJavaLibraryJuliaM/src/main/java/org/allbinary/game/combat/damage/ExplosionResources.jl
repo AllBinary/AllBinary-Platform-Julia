@@ -20,7 +20,7 @@ mutable struct ExplosionResources <: JObject
     EXPLOSION_60_RESOURCE::Any
     HALF_EXPLOSION_RESOURCE::Any
     THIRD_EXPLOSION_RESOURCE::Any
-    ExplosionResources() = new()
+    ExplosionResources() = new(nothing, nothing, nothing, nothing)
 end
 
 const ExplosionResources_instanceValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const ExplosionResources_instanceSet = Ref(false)
 function staticGet_instance(::Type{ExplosionResources})
     if !ExplosionResources_instanceSet[]
         ExplosionResources_instanceSet[] = true
-        ExplosionResources_instanceValue[] = newExplosionResources()
+        ExplosionResources_instanceValue[] = AllBinary.newExplosionResources()
     end
     ExplosionResources_instanceValue[]
 end
@@ -38,10 +38,6 @@ function staticSet_instance(::Type{ExplosionResources}, value)
 end
 
 function initFieldsExplosionResources(this::ExplosionResources)
-    this.EXPLOSION_90_RESOURCE = nothing
-    this.EXPLOSION_60_RESOURCE = nothing
-    this.HALF_EXPLOSION_RESOURCE = nothing
-    this.THIRD_EXPLOSION_RESOURCE = nothing
     this.EXPLOSION_90_RESOURCE = "/explosion_sprite_90_by_90.png"
     this.EXPLOSION_60_RESOURCE = "/explosion_sprite_60_by_60.png"
     this.HALF_EXPLOSION_RESOURCE = "/explosion_sprite_30_by_30.png"
@@ -62,6 +58,7 @@ function initExplosionResources(this::ExplosionResources)
 end
 
 function newExplosionResources()
+    initializeJavaClass(ExplosionResources)
     this = ExplosionResources()
     initExplosionResources(this)
     this

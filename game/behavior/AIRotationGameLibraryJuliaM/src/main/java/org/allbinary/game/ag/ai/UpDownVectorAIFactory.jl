@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import org.allbinary.ai.ArtificialIntelligenceInterface
+# java-import org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces UpDownVectorAIFactory ArtificialIntelligenceInterfaceFactoryInterface
 
 mutable struct UpDownVectorAIFactory <: JObject
     UpDownVectorAIFactory() = new()
@@ -35,7 +41,7 @@ function newUpDownVectorAIFactory()
 end
 
 
-function getInstance(this::UpDownVectorAIFactory, hashtable, ownerLayerInterface, gameInput)
-        return newUpDownVectorAI(ownerLayerInterface, gameInput)
+function getInstance(this::UpDownVectorAIFactory, hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        return AllBinary.newUpDownVectorAI(ownerLayerInterface, gameInput)
 end
 

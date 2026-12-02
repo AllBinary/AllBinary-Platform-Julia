@@ -14,33 +14,40 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.compound
+# java-import javax.microedition.khronos.opengles.GL
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
+# java-import org.allbinary.util.CircularIndexUtil
+# java-interfaces CompoundIndexedAnimation CompoundAnimationInterface
 
 # extends IndexedAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CompoundIndexedAnimation <: JObject
     circularIndexUtil::Any
     animationInterfaceArray::Any
-    CompoundIndexedAnimation() = new()
+    CompoundIndexedAnimation() = new(nothing, nothing)
 end
 
 
 function initFieldsCompoundIndexedAnimation(this::CompoundIndexedAnimation)
-    this.circularIndexUtil = nothing
-    this.animationInterfaceArray = nothing
     
     
     nothing
 end
 
 
-function initCompoundIndexedAnimation(this::CompoundIndexedAnimation, animationInterfaceArray, animationBehavior)
-        initIndexedAnimation(this, animationBehavior)
+function initCompoundIndexedAnimation(this::CompoundIndexedAnimation, animationInterfaceArray, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:IndexedAnimation, this, animationBehavior)
         initFieldsCompoundIndexedAnimation(this)
         this.animationInterfaceArray = animationInterfaceArray
         this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, jArrayLength(this.animationInterfaceArray))
         nothing
 end
 
-function newCompoundIndexedAnimation(animationInterfaceArray, animationBehavior)
+function newCompoundIndexedAnimation(animationInterfaceArray, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(CompoundIndexedAnimation)
     this = CompoundIndexedAnimation()
     initCompoundIndexedAnimation(this, animationInterfaceArray, animationBehavior)
     this
@@ -90,13 +97,13 @@ function nextFrame(this::CompoundIndexedAnimation)
 end
 
 
-function paintXY(this::CompoundIndexedAnimation, graphics, x, y)
+function paintXY(this::CompoundIndexedAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.paintXY(this.animationInterfaceArray[AllBinary.getIndex(this.circularIndexUtil) + 1], graphics, x, y)
         nothing
 end
 
 
-function paintThreedXYZ(this::CompoundIndexedAnimation, graphics, x, y, z)
+function paintThreedXYZ(this::CompoundIndexedAnimation, graphics::jOverloadType(:Graphics), x, y, z)
         AllBinary.paintThreedXYZ(this.animationInterfaceArray[AllBinary.getIndex(this.circularIndexUtil) + 1], graphics, x, y, z)
         nothing
 end
@@ -142,10 +149,10 @@ function setAnimationInterfaceArray(this::CompoundIndexedAnimation, animationInt
 end
 
 
-function set(this::CompoundIndexedAnimation, gl)
+function set(this::CompoundIndexedAnimation, gl::jOverloadType(:GL))
         let
             local index::Int32 = jArrayLength(this.animationInterfaceArray)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             AllBinary.set(this.animationInterfaceArray[index + 1], gl)
             finally

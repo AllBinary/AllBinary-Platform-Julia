@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item.validation
+# java-import org.allbinary.graphics.form.item.ABTextFieldItem
+# java-import org.allbinary.logic.control.validate.ValidatorBase
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends ValidatorBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TextFieldItemValidator <: JObject
@@ -21,15 +27,11 @@ mutable struct TextFieldItemValidator <: JObject
     min::Int32
     max::Int32
     allowOnEmpty::Bool
-    TextFieldItemValidator() = new()
+    TextFieldItemValidator() = new(nothing, Int32(0), Int32(0), false)
 end
 
 
 function initFieldsTextFieldItemValidator(this::TextFieldItemValidator)
-    this.textFieldItem = nothing
-    this.min = Int32(0)
-    this.max = Int32(0)
-    this.allowOnEmpty = false
     
     
     
@@ -38,8 +40,8 @@ function initFieldsTextFieldItemValidator(this::TextFieldItemValidator)
 end
 
 
-function initTextFieldItemValidator(this::TextFieldItemValidator, textFieldItem, min, max, allowOnEmpty)
-        initValidatorBase(this)
+function initTextFieldItemValidator(this::TextFieldItemValidator, textFieldItem::jOverloadType(:ABTextFieldItem), min, max, allowOnEmpty)
+        jInitBase(:ValidatorBase, this)
         initFieldsTextFieldItemValidator(this)
         this.textFieldItem = textFieldItem
         this.min = min
@@ -48,7 +50,8 @@ function initTextFieldItemValidator(this::TextFieldItemValidator, textFieldItem,
         nothing
 end
 
-function newTextFieldItemValidator(textFieldItem, min, max, allowOnEmpty)
+function newTextFieldItemValidator(textFieldItem::jOverloadType(:ABTextFieldItem), min, max, allowOnEmpty)
+    initializeJavaClass(TextFieldItemValidator)
     this = TextFieldItemValidator()
     initTextFieldItemValidator(this, textFieldItem, min, max, allowOnEmpty)
     this
@@ -60,7 +63,7 @@ function isValid(this::TextFieldItemValidator)
         local result = booleanFactory.TRUE
         local string = AllBinary.getString(this.textFieldItem)
         local textLength::Int32 = jLength(string)
-        if (textLength == Int32(0) && this.allowOnEmpty) || textLength > this.min && textLength < this.max
+        if (textLength == (0 % Int32) && this.allowOnEmpty) || textLength > this.min && textLength < this.max
             nothing
         else
             if textLength < this.min
@@ -74,18 +77,18 @@ end
 
 
 function toList(this::TextFieldItemValidator)
-        local list = newBasicArrayListD()
+        local list = AllBinary.newBasicArrayListD()
         local string = AllBinary.getString(this.textFieldItem)
         local textLength::Int32 = jLength(string)
         if textLength > this.min && textLength < this.max
             nothing
         else
             local label = AllBinary.getLabel(this.textFieldItem)
-            local name = jSubstring(label, Int32(0), jLength(label) - Int32(2))
+            local name = jSubstring(label, (0 % Int32), jLength(label) - (2 % Int32))
             if textLength < this.min
-                AllBinary.add(list, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), name), " is to short")))
+                AllBinary.add(list, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), name), " is to short")))
             elseif textLength > this.max
-                AllBinary.add(list, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), name), " is to long")))
+                AllBinary.add(list, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), name), " is to long")))
             end
         end
         return list

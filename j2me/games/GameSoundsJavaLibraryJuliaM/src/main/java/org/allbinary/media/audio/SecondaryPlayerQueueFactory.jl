@@ -24,7 +24,7 @@ const SecondaryPlayerQueueFactory_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{SecondaryPlayerQueueFactory})
     if !SecondaryPlayerQueueFactory_SINGLETONSet[]
         SecondaryPlayerQueueFactory_SINGLETONSet[] = true
-        SecondaryPlayerQueueFactory_SINGLETONValue[] = newPlayerQueue(Int32(4))
+        SecondaryPlayerQueueFactory_SINGLETONValue[] = AllBinary.newPlayerQueue((4 % Int32))
     end
     SecondaryPlayerQueueFactory_SINGLETONValue[]
 end

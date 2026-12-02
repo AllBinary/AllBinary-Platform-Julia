@@ -14,12 +14,21 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
+# java-import java.awt.Desktop
+# java-import java.net.URI
+# java-import javax.microedition.lcdui.Canvas
+# java-import javax.microedition.lcdui.Command
+# java-import javax.microedition.lcdui.CommandListener
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct WebCommandProcessor <: JObject
     logUtil::Any
     aboutCommandProcessor::Any
     list::Any
-    WebCommandProcessor() = new()
+    WebCommandProcessor() = new(nothing, nothing, nothing)
 end
 
 const WebCommandProcessor_instanceValue = Ref{Any}(nothing)
@@ -27,7 +36,7 @@ const WebCommandProcessor_instanceSet = Ref(false)
 function staticGet_instance(::Type{WebCommandProcessor})
     if !WebCommandProcessor_instanceSet[]
         WebCommandProcessor_instanceSet[] = true
-        WebCommandProcessor_instanceValue[] = newWebCommandProcessor()
+        WebCommandProcessor_instanceValue[] = AllBinary.newWebCommandProcessor()
     end
     WebCommandProcessor_instanceValue[]
 end
@@ -37,12 +46,9 @@ function staticSet_instance(::Type{WebCommandProcessor}, value)
 end
 
 function initFieldsWebCommandProcessor(this::WebCommandProcessor)
-    this.logUtil = nothing
-    this.aboutCommandProcessor = nothing
-    this.list = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.aboutCommandProcessor = AllBinary.getInstance(AboutCommandProcessor)
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -62,10 +68,10 @@ function getInstance(::Type{WebCommandProcessor})
 end
 
 
-function process(this::WebCommandProcessor, midletCommandListener, command, canvas)
+function process(this::WebCommandProcessor, midletCommandListener::jOverloadType(:CommandListener), command::jOverloadType(:Command), canvas::jOverloadType(:Canvas))
         try
             if AllBinary.isDesktopSupported(Desktop) && AllBinary.isSupported(AllBinary.getDesktop(Desktop), staticGet_Action(Desktop).BROWSE)
-                AllBinary.browse(AllBinary.getDesktop(Desktop), newURI((AllBinary.removeAt(this.list, Int32(0)))))
+                AllBinary.browse(AllBinary.getDesktop(Desktop), AllBinary.newURI((AllBinary.removeAt(this.list, (0 % Int32)))))
             end
         catch e
             local commonStrings = AllBinary.getInstance(CommonStrings)

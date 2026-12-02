@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.string
+# java-import jsinterop.annotations.JsType
 
 mutable struct CommonPhoneStrings <: JObject
     UP::Any
@@ -33,7 +34,7 @@ mutable struct CommonPhoneStrings <: JObject
     POUND::Any
     STAR::Any
     FIRE::Any
-    CommonPhoneStrings() = new()
+    CommonPhoneStrings() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const CommonPhoneStrings_instanceValue = Ref{Any}(nothing)
@@ -41,7 +42,7 @@ const CommonPhoneStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{CommonPhoneStrings})
     if !CommonPhoneStrings_instanceSet[]
         CommonPhoneStrings_instanceSet[] = true
-        CommonPhoneStrings_instanceValue[] = newCommonPhoneStrings()
+        CommonPhoneStrings_instanceValue[] = AllBinary.newCommonPhoneStrings()
     end
     CommonPhoneStrings_instanceValue[]
 end
@@ -51,23 +52,6 @@ function staticSet_instance(::Type{CommonPhoneStrings}, value)
 end
 
 function initFieldsCommonPhoneStrings(this::CommonPhoneStrings)
-    this.UP = nothing
-    this.DOWN = nothing
-    this.LEFT = nothing
-    this.RIGHT = nothing
-    this.ZERO = nothing
-    this.ONE = nothing
-    this.TWO = nothing
-    this.THREE = nothing
-    this.FOUR = nothing
-    this.FIVE = nothing
-    this.SIX = nothing
-    this.SEVEN = nothing
-    this.EIGHT = nothing
-    this.NINE = nothing
-    this.POUND = nothing
-    this.STAR = nothing
-    this.FIRE = nothing
     this.UP = "UP"
     this.DOWN = "DOWN"
     this.LEFT = "LEFT"

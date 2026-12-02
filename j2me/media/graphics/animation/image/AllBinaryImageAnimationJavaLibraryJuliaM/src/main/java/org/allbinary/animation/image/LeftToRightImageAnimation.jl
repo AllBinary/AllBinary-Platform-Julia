@@ -14,35 +14,39 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.game.Sprite
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.graphics.Anchor
 
 # extends ImageSegmentAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LeftToRightImageAnimation <: JObject
     currentWidth::Int32
     anchor::Int32
-    LeftToRightImageAnimation() = new()
+    LeftToRightImageAnimation() = new(Int32(0), Int32(0))
 end
 
 
 function initFieldsLeftToRightImageAnimation(this::LeftToRightImageAnimation)
-    this.currentWidth = Int32(0)
-    this.anchor = Int32(0)
     
     this.anchor = staticGet_TOP_LEFT(Anchor)
     nothing
 end
 
 
-function initLeftToRightImageAnimation(this::LeftToRightImageAnimation, image, sequenceArray, animationBehavior)
-        initImageSegmentAnimation(this, image, sequenceArray, animationBehavior)
+function initLeftToRightImageAnimation(this::LeftToRightImageAnimation, image::jOverloadType(:Image), sequenceArray, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:ImageSegmentAnimation, this, image, sequenceArray, animationBehavior)
         initFieldsLeftToRightImageAnimation(this)
-        this.currentWidth = Int32(0)
-        if AllBinary.getSequence(this)[Int32(0) + 1] == -Int32(1)
-            AllBinary.setFrame(this, AllBinary.getSize(this) - Int32(1))
+        this.currentWidth = (0 % Int32)
+        if AllBinary.getSequence(this)[(0 % Int32) + 1] == -(1 % Int32)
+            AllBinary.setFrame(this, AllBinary.getSize(this) - (1 % Int32))
         end
         nothing
 end
 
-function newLeftToRightImageAnimation(image, sequenceArray, animationBehavior)
+function newLeftToRightImageAnimation(image::jOverloadType(:Image), sequenceArray, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(LeftToRightImageAnimation)
     this = LeftToRightImageAnimation()
     initLeftToRightImageAnimation(this, image, sequenceArray, animationBehavior)
     this
@@ -50,10 +54,10 @@ end
 
 
 function nextFrame(this::LeftToRightImageAnimation)
-        if AllBinary.getSequence(this)[Int32(0) + 1] == -Int32(1)
-            AllBinary.previousFrame(this)
+        if AllBinary.getSequence(this)[(0 % Int32) + 1] == -(1 % Int32)
+            jSuperInvoke(AllBinary.previousFrame, ImageSegmentAnimation, this)
         else
-            AllBinary.nextFrame(this)
+            jSuperInvoke(AllBinary.nextFrame, ImageSegmentAnimation, this)
         end
         AllBinary.update(this)
         nothing
@@ -61,10 +65,10 @@ end
 
 
 function previousFrame(this::LeftToRightImageAnimation)
-        if AllBinary.getSequence(this)[Int32(0) + 1] == -Int32(1)
-            AllBinary.nextFrame(this)
+        if AllBinary.getSequence(this)[(0 % Int32) + 1] == -(1 % Int32)
+            jSuperInvoke(AllBinary.nextFrame, ImageSegmentAnimation, this)
         else
-            AllBinary.previousFrame(this)
+            jSuperInvoke(AllBinary.previousFrame, ImageSegmentAnimation, this)
         end
         AllBinary.update(this)
         nothing
@@ -72,19 +76,19 @@ end
 
 
 function setFrame(this::LeftToRightImageAnimation, index)
-        AllBinary.setFrame(this, index)
+        jSuperInvoke(AllBinary.setFrame, ImageSegmentAnimation, this, index)
         AllBinary.update(this)
         nothing
 end
 
 
 function update(this::LeftToRightImageAnimation)
-        this.currentWidth = AllBinary.getDrawWidth(this) * AllBinary.getFrame(this) / AllBinary.getSize(this)
+        this.currentWidth = jDivide(AllBinary.getDrawWidth(this) * AllBinary.getFrame(this), AllBinary.getSize(this))
         nothing
 end
 
 
-function paintXY(this::LeftToRightImageAnimation, graphics, x, y)
+function paintXY(this::LeftToRightImageAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.drawRegion(graphics, AllBinary.getImage(this), AllBinary.getStartX(this), AllBinary.getStartY(this), this.currentWidth, AllBinary.getDrawHeight(this), staticGet_TRANS_NONE(Sprite), x, y, this.anchor)
         nothing
 end

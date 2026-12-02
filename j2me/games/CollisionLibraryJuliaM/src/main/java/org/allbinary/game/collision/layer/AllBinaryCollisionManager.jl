@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision.layer
+# java-import org.allbinary.game.collision.CollidableBaseBehavior
+# java-import org.allbinary.game.collision.CollidableInterfaceCompositeInterface
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
+# java-import org.allbinary.layer.LayerManager
 
 mutable struct AllBinaryCollisionManager <: JObject
     AllBinaryCollisionManager() = new()
@@ -24,7 +28,7 @@ const AllBinaryCollisionManager_allBinaryCollisionManagerSet = Ref(false)
 function staticGet_allBinaryCollisionManager(::Type{AllBinaryCollisionManager})
     if !AllBinaryCollisionManager_allBinaryCollisionManagerSet[]
         AllBinaryCollisionManager_allBinaryCollisionManagerSet[] = true
-        AllBinaryCollisionManager_allBinaryCollisionManagerValue[] = newAllBinaryCollisionManager()
+        AllBinaryCollisionManager_allBinaryCollisionManagerValue[] = AllBinary.newAllBinaryCollisionManager()
     end
     AllBinaryCollisionManager_allBinaryCollisionManagerValue[]
 end
@@ -45,6 +49,7 @@ function initAllBinaryCollisionManager(this::AllBinaryCollisionManager)
 end
 
 function newAllBinaryCollisionManager()
+    initializeJavaClass(AllBinaryCollisionManager)
     this = AllBinaryCollisionManager()
     initAllBinaryCollisionManager(this)
     this
@@ -56,10 +61,10 @@ function getInstance(::Type{AllBinaryCollisionManager})
 end
 
 
-function process(this::AllBinaryCollisionManager, layerManager, collidableInterfaceCompositeInterface, startIndex)
+function process(this::AllBinaryCollisionManager, layerManager::jOverloadType(:LayerManager), collidableInterfaceCompositeInterface::jOverloadType(:CollidableInterfaceCompositeInterface), startIndex)
         local size::Int32 = AllBinary.getSize(layerManager)
         let
-            local index::Int32 = startIndex + Int32(1)
+            local index::Int32 = startIndex + (1 % Int32)
             while index < size
             try
             local collidableInterfaceCompositeInterface2 = (AllBinary.getLayerAt(layerManager, index))
@@ -73,7 +78,7 @@ function process(this::AllBinaryCollisionManager, layerManager, collidableInterf
 end
 
 
-function collide(this::AllBinaryCollisionManager, layerManager, collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)
+function collide(this::AllBinaryCollisionManager, layerManager::jOverloadType(:LayerManager), collidableInterfaceCompositeInterface::jOverloadType(:CollidableInterfaceCompositeInterface), collidableInterfaceCompositeInterface2::jOverloadType(:CollidableInterfaceCompositeInterface))
         local collidableBase2 = AllBinary.getCollidableInferface(collidableInterfaceCompositeInterface2)
         local collidableBase = AllBinary.getCollidableInferface(collidableInterfaceCompositeInterface)
         if AllBinary.isCollidable(collidableBase2, (collidableInterfaceCompositeInterface))

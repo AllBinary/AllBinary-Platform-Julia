@@ -14,6 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.caption
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.media.Player
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.AnimationEventHandler
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.time.GameTickTimeDelayHelperFactory
+# java-import org.allbinary.time.TimeDelayHelper
 
 # extends IndexedAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CaptionIndexedAnimation <: JObject
@@ -27,21 +37,11 @@ mutable struct CaptionIndexedAnimation <: JObject
     END_EVENT::Any
     timeDelayHelper::Any
     player::Any
-    CaptionIndexedAnimation() = new()
+    CaptionIndexedAnimation() = new(nothing, nothing, Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), nothing, nothing, nothing)
 end
 
 
 function initFieldsCaptionIndexedAnimation(this::CaptionIndexedAnimation)
-    this.animationInterface = nothing
-    this.movieIndexedAnimationInterface = nothing
-    this.captionDx = Int32(0)
-    this.captionDy = Int32(0)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.time = Int32(0)
-    this.END_EVENT = nothing
-    this.timeDelayHelper = nothing
-    this.player = nothing
     
     
     
@@ -56,8 +56,8 @@ function initFieldsCaptionIndexedAnimation(this::CaptionIndexedAnimation)
 end
 
 
-function initCaptionIndexedAnimation(this::CaptionIndexedAnimation, animationInterface, movieIndexedAnimationInterface, player, captionDx, captionDy, dx, dy, time, animationBehavior)
-        initIndexedAnimation(this, animationBehavior)
+function initCaptionIndexedAnimation(this::CaptionIndexedAnimation, animationInterface::jOverloadType(:Animation), movieIndexedAnimationInterface::jOverloadType(:IndexedAnimation), player::jOverloadType(:Player), captionDx, captionDy, dx, dy, time, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:IndexedAnimation, this, animationBehavior)
         initFieldsCaptionIndexedAnimation(this)
         this.animationInterface = animationInterface
         this.movieIndexedAnimationInterface = movieIndexedAnimationInterface
@@ -66,15 +66,16 @@ function initCaptionIndexedAnimation(this::CaptionIndexedAnimation, animationInt
         this.dx = dx
         this.dy = dy
         this.time = time
-        this.END_EVENT = newAllBinaryEventObject(this)
-        local timePerFrame::Int32 = this.time ÷ AllBinary.getSize(this)
-        this.timeDelayHelper = newTimeDelayHelper(timePerFrame)
+        this.END_EVENT = AllBinary.newAllBinaryEventObject(this)
+        local timePerFrame::Int32 = jDivide(this.time, AllBinary.getSize(this))
+        this.timeDelayHelper = AllBinary.newTimeDelayHelper(timePerFrame)
         this.player = player
         AllBinary.start(this.player)
         nothing
 end
 
-function newCaptionIndexedAnimation(animationInterface, movieIndexedAnimationInterface, player, captionDx, captionDy, dx, dy, time, animationBehavior)
+function newCaptionIndexedAnimation(animationInterface::jOverloadType(:Animation), movieIndexedAnimationInterface::jOverloadType(:IndexedAnimation), player::jOverloadType(:Player), captionDx, captionDy, dx, dy, time, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(CaptionIndexedAnimation)
     this = CaptionIndexedAnimation()
     initCaptionIndexedAnimation(this, animationInterface, movieIndexedAnimationInterface, player, captionDx, captionDy, dx, dy, time, animationBehavior)
     this
@@ -93,7 +94,7 @@ end
 
 
 function isLastFrame(this::CaptionIndexedAnimation)
-        if AllBinary.getFrame(this.movieIndexedAnimationInterface) == AllBinary.getSize(this) - Int32(1)
+        if AllBinary.getFrame(this.movieIndexedAnimationInterface) == AllBinary.getSize(this) - (1 % Int32)
             return true
         else
             return false
@@ -134,14 +135,14 @@ function getSequence(this::CaptionIndexedAnimation)
 end
 
 
-function paintXY(this::CaptionIndexedAnimation, graphics, x, y)
+function paintXY(this::CaptionIndexedAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.paintXY(this.animationInterface, graphics, x + this.captionDx, y + this.captionDy)
         AllBinary.paintXY(this.movieIndexedAnimationInterface, graphics, x + this.captionDx + this.dx, y + this.captionDy + this.dy)
         nothing
 end
 
 
-function paintThreedXYZ(this::CaptionIndexedAnimation, graphics, x, y, z)
+function paintThreedXYZ(this::CaptionIndexedAnimation, graphics::jOverloadType(:Graphics), x, y, z)
         AllBinary.paintThreedXYZ(this.animationInterface, graphics, x + this.captionDx, y + this.captionDy, z)
         AllBinary.paintThreedXYZ(this.movieIndexedAnimationInterface, graphics, x + this.captionDx + this.dx, y + this.captionDy + this.dy, z)
         nothing

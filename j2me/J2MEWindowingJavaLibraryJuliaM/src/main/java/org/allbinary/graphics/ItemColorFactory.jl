@@ -19,7 +19,7 @@ mutable struct ItemColorFactory <: JObject
     INVERT_PAINT::Int32
     PAINT::Int32
     TEXT_FIELD_NO_FOCUS::Int32
-    ItemColorFactory() = new()
+    ItemColorFactory() = new(Int32(0), Int32(0), Int32(0))
 end
 
 const ItemColorFactory_instanceValue = Ref{Any}(nothing)
@@ -27,7 +27,7 @@ const ItemColorFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ItemColorFactory})
     if !ItemColorFactory_instanceSet[]
         ItemColorFactory_instanceSet[] = true
-        ItemColorFactory_instanceValue[] = newItemColorFactory()
+        ItemColorFactory_instanceValue[] = AllBinary.newItemColorFactory()
     end
     ItemColorFactory_instanceValue[]
 end
@@ -37,12 +37,9 @@ function staticSet_instance(::Type{ItemColorFactory}, value)
 end
 
 function initFieldsItemColorFactory(this::ItemColorFactory)
-    this.INVERT_PAINT = Int32(0)
-    this.PAINT = Int32(0)
-    this.TEXT_FIELD_NO_FOCUS = Int32(0)
-    this.INVERT_PAINT = Int32(0xFF000000)
-    this.PAINT = Int32(0xFFe07718)
-    this.TEXT_FIELD_NO_FOCUS = Int32(0x7F7F7F)
+    this.INVERT_PAINT = (0xFF000000 % Int32)
+    this.PAINT = (0xFFe07718 % Int32)
+    this.TEXT_FIELD_NO_FOCUS = (0x7F7F7F % Int32)
     nothing
 end
 

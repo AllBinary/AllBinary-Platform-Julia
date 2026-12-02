@@ -14,42 +14,49 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.points
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.score.ScoreableInterface
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.view.ViewPosition
 
 # extends AllBinaryLayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PointsLayer <: JObject
     points::Int32
-    PointsLayer() = new()
+    PointsLayer() = new(Int32(0))
 end
 
 
 function initFieldsPointsLayer(this::PointsLayer)
-    this.points = Int32(0)
     
     nothing
 end
 
 
 function initPointsLayer(this::PointsLayer, points)
-        initAllBinaryLayer(this, AllBinary.getInstance(StringUtil).EMPTY_STRING, newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, Int32(0), Int32(0)), AllBinary.getInstanceD(ViewPosition))
+        jInitBase(:AllBinaryLayer, this, AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.newRectangle(AllBinary.getInstance(PointFactory).ZERO_ZERO, (0 % Int32), (0 % Int32)), AllBinary.getInstanceD(ViewPosition))
         initFieldsPointsLayer(this)
         this.points = points
         nothing
 end
 
 function newPointsLayer(points)
+    initializeJavaClass(PointsLayer)
     this = PointsLayer()
     initPointsLayer(this, points)
     this
 end
 
 
-function paint(this::PointsLayer, graphics)
+function paint(this::PointsLayer, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
 
 
-function visit(this::PointsLayer, scoreableInterface)
+function visit(this::PointsLayer, scoreableInterface::jOverloadType(:ScoreableInterface))
         AllBinary.addPoints(scoreableInterface, this.points)
         nothing
 end

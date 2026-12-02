@@ -14,11 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.RelativeRelationship
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.relationship.RelativeLayerRelationship
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.util.BasicArrayListUtil
 
 # extends FeaturedResourceFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct FeaturedResourceRelativeRelationshipFactory <: JObject
     basicArrayListUtil::Any
-    FeaturedResourceRelativeRelationshipFactory() = new()
+    FeaturedResourceRelativeRelationshipFactory() = new(nothing)
 end
 
 const FeaturedResourceRelativeRelationshipFactory_INSTANCEValue = Ref{Any}(nothing)
@@ -26,7 +34,7 @@ const FeaturedResourceRelativeRelationshipFactory_INSTANCESet = Ref(false)
 function staticGet_INSTANCE(::Type{FeaturedResourceRelativeRelationshipFactory})
     if !FeaturedResourceRelativeRelationshipFactory_INSTANCESet[]
         FeaturedResourceRelativeRelationshipFactory_INSTANCESet[] = true
-        FeaturedResourceRelativeRelationshipFactory_INSTANCEValue[] = newFeaturedResourceRelativeRelationshipFactory()
+        FeaturedResourceRelativeRelationshipFactory_INSTANCEValue[] = AllBinary.newFeaturedResourceRelativeRelationshipFactory()
     end
     FeaturedResourceRelativeRelationshipFactory_INSTANCEValue[]
 end
@@ -36,20 +44,20 @@ function staticSet_INSTANCE(::Type{FeaturedResourceRelativeRelationshipFactory},
 end
 
 function initFieldsFeaturedResourceRelativeRelationshipFactory(this::FeaturedResourceRelativeRelationshipFactory)
-    this.basicArrayListUtil = nothing
     this.basicArrayListUtil = AllBinary.getInstance(BasicArrayListUtil)
     nothing
 end
 
 
 function initFeaturedResourceRelativeRelationshipFactory(this::FeaturedResourceRelativeRelationshipFactory)
-        initFeaturedResourceFactory(this)
+        jInitBase(:FeaturedResourceFactory, this)
         initFieldsFeaturedResourceRelativeRelationshipFactory(this)
         nothing
         nothing
 end
 
 function newFeaturedResourceRelativeRelationshipFactory()
+    initializeJavaClass(FeaturedResourceRelativeRelationshipFactory)
     this = FeaturedResourceRelativeRelationshipFactory()
     initFeaturedResourceRelativeRelationshipFactory(this)
     this
@@ -61,11 +69,11 @@ function getInstance(::Type{FeaturedResourceRelativeRelationshipFactory})
 end
 
 
-function getRelativeRelationshipList(this::FeaturedResourceRelativeRelationshipFactory, resource, layer)
+function getRelativeRelationshipList(this::FeaturedResourceRelativeRelationshipFactory, resource, layer::jOverloadType(:AllBinaryLayer))
         local featureReleaseList = AllBinary.getList(this)
         local size::Int32 = AllBinary.size(AllBinary.getList(this))
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             local featureInterface = (featureReleaseList.objectArray[index + 1])
@@ -80,20 +88,20 @@ function getRelativeRelationshipList(this::FeaturedResourceRelativeRelationshipF
             end
             end
         end
-        throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Not available for current feature selection or Resource: "), resource))))
+        throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Not available for current feature selection or Resource: "), resource))))
 end
 
 
-function duplicate(this::FeaturedResourceRelativeRelationshipFactory, list, layer)
+function duplicate(this::FeaturedResourceRelativeRelationshipFactory, list::jOverloadType(:BasicArrayList), layer::jOverloadType(:AllBinaryLayer))
         local pointFactory = AllBinary.getInstance(PointFactory)
-        local newList = newBasicArrayListD()
+        local newList = AllBinary.newBasicArrayListD()
         local size::Int32 = AllBinary.size(list)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             local relativeRelationship = (list.objectArray[index + 1])
-            AllBinary.add(newList, newRelativeLayerRelationship(layer, AllBinary.createXY(pointFactory, AllBinary.getX(relativeRelationship), AllBinary.getY(relativeRelationship)), AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))))
+            AllBinary.add(newList, AllBinary.newRelativeLayerRelationship(layer, AllBinary.createXY(pointFactory, AllBinary.getX(relativeRelationship), AllBinary.getY(relativeRelationship)), AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil))))
             finally
                 index += Int32(1)
             end

@@ -14,6 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.draw
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.AndroidUtil
+# java-import org.allbinary.J2MEUtil
+# java-import org.allbinary.graphics.Anchor
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureUtil
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct DrawVerticalStringUtil <: JObject
     EMPTY_STRING::Any
@@ -21,7 +31,7 @@ mutable struct DrawVerticalStringUtil <: JObject
     charHeight::Int32
     offsetY::Int32
     offsetXArray::Any
-    DrawVerticalStringUtil() = new()
+    DrawVerticalStringUtil() = new(nothing, Int32(0), Int32(0), Int32(0), nothing)
 end
 
 const DrawVerticalStringUtil_instanceValue = Ref{Any}(nothing)
@@ -29,7 +39,7 @@ const DrawVerticalStringUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{DrawVerticalStringUtil})
     if !DrawVerticalStringUtil_instanceSet[]
         DrawVerticalStringUtil_instanceSet[] = true
-        DrawVerticalStringUtil_instanceValue[] = newDrawVerticalStringUtil()
+        DrawVerticalStringUtil_instanceValue[] = AllBinary.newDrawVerticalStringUtil()
     end
     DrawVerticalStringUtil_instanceValue[]
 end
@@ -39,15 +49,10 @@ function staticSet_instance(::Type{DrawVerticalStringUtil}, value)
 end
 
 function initFieldsDrawVerticalStringUtil(this::DrawVerticalStringUtil)
-    this.EMPTY_STRING = nothing
-    this.anchor = Int32(0)
-    this.charHeight = Int32(0)
-    this.offsetY = Int32(0)
-    this.offsetXArray = nothing
     this.EMPTY_STRING = AllBinary.getInstance(StringUtil).EMPTY_STRING
     this.anchor = staticGet_TOP_LEFT(Anchor)
-    this.charHeight = Int32(0)
-    this.offsetY = Int32(0)
+    
+    
     this.offsetXArray = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY
     nothing
 end
@@ -68,31 +73,31 @@ function getInstance(::Type{DrawVerticalStringUtil})
 end
 
 
-function updateMeasurement(this::DrawVerticalStringUtil, graphics, string)
+function updateMeasurement(this::DrawVerticalStringUtil, graphics::jOverloadType(:Graphics), string)
         local openGLFeatureUtil = AllBinary.getInstance(OpenGLFeatureUtil)
         local font = AllBinary.getFont(graphics)
         this.charHeight = AllBinary.getHeight(font)
-        this.offsetY = Int32(0)
+        this.offsetY = (0 % Int32)
         if AllBinary.isHTML(J2MEUtil)
-            this.charHeight += Int32(1)
+            this.charHeight += (1 % Int32)
         elseif AllBinary.isAnyThreed(openGLFeatureUtil)
-            this.charHeight += Int32(2)
+            this.charHeight += (2 % Int32)
             if AllBinary.isAndroid(AndroidUtil)
                 nothing
             else
-                this.offsetY = Int32(2) + (this.charHeight * Int32(2) ÷ Int32(3))
+                this.offsetY = (2 % Int32) + (jDivide(this.charHeight * (2 % Int32), (3 % Int32)))
             end
         end
         local size::Int32 = jLength(string)
         local aChar::UInt16 = UInt16(0)
         local offsetXArray = jNewArray(Int32, size, Int32(0))
         let
-            local index::Int32 = size - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = size - (1 % Int32)
+            while index >= (0 % Int32)
             try
             aChar = jCharAt(string, index)
             if AllBinary.isAnyThreed(openGLFeatureUtil)
-                offsetXArray[index + 1] = AllBinary.charWidth(font, aChar) ÷ Int32(2)
+                offsetXArray[index + 1] = jDivide(AllBinary.charWidth(font, aChar), (2 % Int32))
             end
             finally
                 index -= Int32(1)
@@ -104,12 +109,12 @@ function updateMeasurement(this::DrawVerticalStringUtil, graphics, string)
 end
 
 
-function paintVerticle(this::DrawVerticalStringUtil, graphics, string, x, y, anchor)
+function paintVerticle(this::DrawVerticalStringUtil, graphics::jOverloadType(:Graphics), string, x, y, anchor)
         local size::Int32 = jLength(string)
         local aChar::UInt16 = UInt16(0)
         let
-            local index::Int32 = size - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = size - (1 % Int32)
+            while index >= (0 % Int32)
             try
             aChar = jCharAt(string, index)
             AllBinary.drawChar(graphics, aChar, x + this.offsetXArray[index + 1], y + (this.charHeight * index) + this.offsetY, anchor)
@@ -122,32 +127,32 @@ function paintVerticle(this::DrawVerticalStringUtil, graphics, string, x, y, anc
 end
 
 
-function drawCenterString(this::DrawVerticalStringUtil, graphics, string, offset, length, x, y)
-        local width::Int32 = (AllBinary.substringWidth(AllBinary.getFont(graphics), string, offset, length) >> Int32(1))
+function drawCenterString(this::DrawVerticalStringUtil, graphics::jOverloadType(:Graphics), string, offset, length, x, y)
+        local width::Int32 = (AllBinary.substringWidth(AllBinary.getFont(graphics), string, offset, length) >> (1 % Int32))
         try
             AllBinary.drawSubstring(graphics, string, offset, length, x - width, y, this.anchor)
         catch e
-            AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(newStringMaker(), "Exception: stringLength: "), jLength(string)), " offset: "), offset), " currentLength: "), length)), this, "drawCenterString")
+            AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "Exception: stringLength: "), jLength(string)), " offset: "), offset), " currentLength: "), length)), this, "drawCenterString")
         end
         nothing
 end
 
 
-function drawCenterStrings(this::DrawVerticalStringUtil, graphics, stringArray, maxWidth, x, y)
-        local extraLines::Int32 = Int32(0)
+function drawCenterStrings(this::DrawVerticalStringUtil, graphics::jOverloadType(:Graphics), stringArray, maxWidth, x, y)
+        local extraLines::Int32 = (0 % Int32)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < jArrayLength(stringArray)
             try
             local string = stringArray[index + 1]
             if string != this.EMPTY_STRING
                 local width::Int32 = AllBinary.stringWidth(AllBinary.getFont(graphics), string)
-                local minTotalLines::Int32 = Int32(1)
+                local minTotalLines::Int32 = (1 % Int32)
                 if width > maxWidth
-                    minTotalLines = (width ÷ maxWidth) + Int32(1)
+                    minTotalLines = (jDivide(width, maxWidth)) + (1 % Int32)
                 end
-                local linePortion::Int32 = jLength(string) ÷ minTotalLines
-                local offset::Int32 = Int32(0)
+                local linePortion::Int32 = jDivide(jLength(string), minTotalLines)
+                local offset::Int32 = (0 % Int32)
                 local currentLength::Int32 = linePortion
                 local size::Int32 = jLength(string)
                 while offset < size
@@ -155,10 +160,10 @@ function drawCenterStrings(this::DrawVerticalStringUtil, graphics, stringArray, 
                         currentLength = size - offset
                     end
                     if offset + currentLength != size
-                        while currentLength > Int32(0) && AllBinary.charAt(stringArray[index + 1], offset + currentLength) != UInt16(' ')
+                        while currentLength > (0 % Int32) && AllBinary.charAt(stringArray[index + 1], offset + currentLength) != UInt16(' ')
                             currentLength -= Int32(1)
                         end
-                        if currentLength <= Int32(4)
+                        if currentLength <= (4 % Int32)
                             currentLength = linePortion
                         end
                     end

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item.validation
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.util.visitor.Visitor
 
 # extends Visitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AllCommandsVisitor <: JObject
@@ -27,13 +29,14 @@ end
 
 
 function initAllCommandsVisitor(this::AllCommandsVisitor)
-        initVisitor(this)
+        jInitBase(:Visitor, this)
         initFieldsAllCommandsVisitor(this)
         nothing
         nothing
 end
 
 function newAllCommandsVisitor()
+    initializeJavaClass(AllCommandsVisitor)
     this = AllCommandsVisitor()
     initAllCommandsVisitor(this)
     this

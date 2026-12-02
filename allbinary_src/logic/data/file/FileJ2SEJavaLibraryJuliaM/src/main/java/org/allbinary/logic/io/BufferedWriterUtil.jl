@@ -14,13 +14,22 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import java.io.BufferedWriter
+# java-import java.io.FileWriter
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.io.file.AbFile
+# java-import org.allbinary.logic.io.file.AbFileNativeUtil
+# java-import org.allbinary.logic.io.path.AbPathData
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct BufferedWriterUtil <: JObject
     logUtil::Any
     commonStrings::Any
     commonLabels::Any
     REMOVING_OLD::Any
-    BufferedWriterUtil() = new()
+    BufferedWriterUtil() = new(nothing, nothing, nothing, nothing)
 end
 
 const BufferedWriterUtil_instanceValue = Ref{Any}(nothing)
@@ -28,7 +37,7 @@ const BufferedWriterUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{BufferedWriterUtil})
     if !BufferedWriterUtil_instanceSet[]
         BufferedWriterUtil_instanceSet[] = true
-        BufferedWriterUtil_instanceValue[] = newBufferedWriterUtil()
+        BufferedWriterUtil_instanceValue[] = AllBinary.newBufferedWriterUtil()
     end
     BufferedWriterUtil_instanceValue[]
 end
@@ -38,10 +47,6 @@ function staticSet_instance(::Type{BufferedWriterUtil}, value)
 end
 
 function initFieldsBufferedWriterUtil(this::BufferedWriterUtil)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.commonLabels = nothing
-    this.REMOVING_OLD = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.commonLabels = AllBinary.getInstance(CommonLabels)
@@ -65,7 +70,7 @@ function getInstance(::Type{BufferedWriterUtil})
 end
 
 
-function overwrite(this::BufferedWriterUtil, path, data)
+function overwrite(this::BufferedWriterUtil, path::Union{Nothing,AbstractString}, data::Union{Nothing,AbstractString})
         local abFile = AllBinary.createAbFile(AbFile, path)
         if AllBinary.exists(abFile)
             AllBinary.putF(this.logUtil, jstr(this.REMOVING_OLD) * jstr(path), this, this.commonStrings.CREATE)
@@ -76,10 +81,10 @@ function overwrite(this::BufferedWriterUtil, path, data)
             if AllBinary.exists(abFileDirectory)
                 nothing
             else
-                local stringBuilder = newStringMaker()
+                local stringBuilder = AllBinary.newStringMaker()
                 AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(stringBuilder, this.commonStrings.CREATE), this.commonLabels.COLON_SEP), name)), this, this.commonStrings.CREATE)
                 local result::Bool = AllBinary.mkdirs(abFileDirectory)
-                AllBinary.delete(stringBuilder, Int32(0), AllBinary.length(stringBuilder))
+                AllBinary.delete(stringBuilder, (0 % Int32), AllBinary.length(stringBuilder))
                 AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendboolean(AllBinary.append(stringBuilder, this.commonLabels.RESULT_), result)), this, this.commonStrings.CREATE)
             end
         end
@@ -88,7 +93,7 @@ function overwrite(this::BufferedWriterUtil, path, data)
 end
 
 
-function overwrite(this::BufferedWriterUtil, abFile, data)
+function overwrite(this::BufferedWriterUtil, abFile::jOverloadType(:AbFile), data::Union{Nothing,AbstractString})
         if AllBinary.exists(abFile)
             AllBinary.putF(this.logUtil, jstr(this.REMOVING_OLD) * jstr(AllBinary.getPath(abFile)), this, this.commonStrings.CREATE)
             AllBinary.delete(abFile)
@@ -98,10 +103,10 @@ function overwrite(this::BufferedWriterUtil, abFile, data)
             if AllBinary.exists(abFileDirectory)
                 nothing
             else
-                local stringBuilder = newStringMaker()
+                local stringBuilder = AllBinary.newStringMaker()
                 AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(stringBuilder, this.commonStrings.CREATE), this.commonLabels.COLON_SEP), name)), this, this.commonStrings.CREATE)
                 local result::Bool = AllBinary.mkdirs(abFileDirectory)
-                AllBinary.delete(stringBuilder, Int32(0), AllBinary.length(stringBuilder))
+                AllBinary.delete(stringBuilder, (0 % Int32), AllBinary.length(stringBuilder))
                 AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendboolean(AllBinary.append(stringBuilder, this.commonLabels.RESULT_), result)), this, this.commonStrings.CREATE)
             end
         end
@@ -110,9 +115,9 @@ function overwrite(this::BufferedWriterUtil, abFile, data)
 end
 
 
-function write(this::BufferedWriterUtil, abFile, data)
-        local fileOut = newBufferedWriter(newFileWriter(AllBinary.get(AbFileNativeUtil, abFile)))
-        AllBinary.write(fileOut, data, Int32(0), jLength(data))
+function write(this::BufferedWriterUtil, abFile::jOverloadType(:AbFile), data)
+        local fileOut = AllBinary.newBufferedWriter(AllBinary.newFileWriter(AllBinary.get(AbFileNativeUtil, abFile)))
+        AllBinary.write(fileOut, data, (0 % Int32), jLength(data))
         AllBinary.newLine(fileOut)
         AllBinary.flush(fileOut)
         nothing

@@ -14,20 +14,21 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces IndexedAnimation IndexedAnimationInterface
 
 # extends Animation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct IndexedAnimation <: JObject
     logUtil::Any
     commonStrings::Any
     animationBehaviorP::Any
-    IndexedAnimation() = new()
+    IndexedAnimation() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsIndexedAnimation(this::IndexedAnimation)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.animationBehaviorP = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     
@@ -35,14 +36,15 @@ function initFieldsIndexedAnimation(this::IndexedAnimation)
 end
 
 
-function initIndexedAnimation(this::IndexedAnimation, animationBehavior)
-        initAnimation(this)
+function initIndexedAnimation(this::IndexedAnimation, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:Animation, this)
         initFieldsIndexedAnimation(this)
         this.animationBehaviorP = animationBehavior
         nothing
 end
 
-function newIndexedAnimation(animationBehavior)
+function newIndexedAnimation(animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(IndexedAnimation)
     this = IndexedAnimation()
     initIndexedAnimation(this, animationBehavior)
     this
@@ -56,7 +58,7 @@ end
 
 function reset(this::IndexedAnimation)
         AllBinary.reset(this.animationBehaviorP)
-        AllBinary.setFrame(this, Int32(0))
+        AllBinary.setFrame(this, (0 % Int32))
         nothing
 end
 
@@ -68,7 +70,7 @@ end
 
 
 function getFrame(this::IndexedAnimation)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
@@ -78,7 +80,7 @@ end
 
 
 function getSize(this::IndexedAnimation)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
@@ -89,7 +91,7 @@ end
 
 
 function isLastFrame(this::IndexedAnimation)
-        if AllBinary.getFrame(this) == AllBinary.getSize(this) - Int32(1)
+        if AllBinary.getFrame(this) == AllBinary.getSize(this) - (1 % Int32)
             return true
         else
             return false
@@ -108,7 +110,7 @@ function getSequence(this::IndexedAnimation)
 end
 
 
-function setState(this::IndexedAnimation, indexedAnimation)
+function setState(this::IndexedAnimation, indexedAnimation::jOverloadType(:IndexedAnimation))
         AllBinary.setFrame(this, AllBinary.getFrame(indexedAnimation))
         AllBinary.setDx(this, AllBinary.getDx(indexedAnimation))
         AllBinary.setDy(this, AllBinary.getDy(indexedAnimation))
@@ -117,11 +119,11 @@ end
 
 
 function getWidth(this::IndexedAnimation)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
 function getHeight(this::IndexedAnimation)
-        return Int32(0)
+        return (0 % Int32)
 end
 

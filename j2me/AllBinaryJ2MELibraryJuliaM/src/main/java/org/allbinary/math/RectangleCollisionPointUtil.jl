@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.math
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.util.BasicArrayList
 
 mutable struct RectangleCollisionPointUtil <: JObject
     RectangleCollisionPointUtil() = new()
@@ -32,18 +34,19 @@ function initRectangleCollisionPointUtil(this::RectangleCollisionPointUtil)
 end
 
 function newRectangleCollisionPointUtil()
+    initializeJavaClass(RectangleCollisionPointUtil)
     this = RectangleCollisionPointUtil()
     initRectangleCollisionPointUtil(this)
     this
 end
 
 
-function allPointsInside(::Type{RectangleCollisionPointUtil}, rectX1, rectY1, rectX2, rectY2, list)
+function allPointsInside(::Type{RectangleCollisionPointUtil}, rectX1, rectY1, rectX2, rectY2, list::jOverloadType(:BasicArrayList))
         local rectangleCollisionUtil = AllBinary.getInstance(RectangleCollisionUtil)
         local point = nothing
         let
             local index::Int32 = AllBinary.size(list)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             point = (list.objectArray[index + 1])
             if !AllBinary.isInside(rectangleCollisionUtil, rectX1, rectY1, rectX2, rectY2, AllBinary.getX(point), AllBinary.getY(point))
@@ -57,12 +60,12 @@ function allPointsInside(::Type{RectangleCollisionPointUtil}, rectX1, rectY1, re
 end
 
 
-function allPointsInsideCell(::Type{RectangleCollisionPointUtil}, rectX1, rectY1, rectX2, rectY2, list, xCellSize, yCellSize)
+function allPointsInsideCell(::Type{RectangleCollisionPointUtil}, rectX1, rectY1, rectX2, rectY2, list::jOverloadType(:BasicArrayList), xCellSize, yCellSize)
         local rectangleCollisionUtil = AllBinary.getInstance(RectangleCollisionUtil)
         local point = nothing
         let
             local index::Int32 = AllBinary.size(list)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             point = (list.objectArray[index + 1])
             if !AllBinary.isInside(rectangleCollisionUtil, rectX1, rectY1, rectX2, rectY2, AllBinary.getX(point) * xCellSize, AllBinary.getY(point) * yCellSize)

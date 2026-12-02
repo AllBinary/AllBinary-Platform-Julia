@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
+# java-import org.allbinary.layer.LayerInterface
+# java-interfaces PickedUpLayerInterface LayerInterface
 
 # Java interface PickedUpLayerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type PickedUpLayerInterface <: JObject end

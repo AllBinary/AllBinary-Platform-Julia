@@ -25,7 +25,7 @@ const TouchButtonFireResource_instanceSet = Ref(false)
 function staticGet_instance(::Type{TouchButtonFireResource})
     if !TouchButtonFireResource_instanceSet[]
         TouchButtonFireResource_instanceSet[] = true
-        TouchButtonFireResource_instanceValue[] = newTouchButtonFireResource()
+        TouchButtonFireResource_instanceValue[] = AllBinary.newTouchButtonFireResource()
     end
     TouchButtonFireResource_instanceValue[]
 end
@@ -45,11 +45,12 @@ end
 
 
 function initTouchButtonFireResource(this::TouchButtonFireResource)
-        initTouchButtonResource(this, "/touch_button_fire_64_by_64.png", "/touch_button_fire_hint_64_by_64.png")
+        jInitBase(:TouchButtonResource, this, "/touch_button_fire_64_by_64.png", "/touch_button_fire_hint_64_by_64.png")
         nothing
 end
 
 function newTouchButtonFireResource()
+    initializeJavaClass(TouchButtonFireResource)
     this = TouchButtonFireResource()
     initTouchButtonFireResource(this)
     this

@@ -25,7 +25,7 @@ const NoOperatingSystem_NO_OPERATING_SYSTEMSet = Ref(false)
 function staticGet_NO_OPERATING_SYSTEM(::Type{NoOperatingSystem})
     if !NoOperatingSystem_NO_OPERATING_SYSTEMSet[]
         NoOperatingSystem_NO_OPERATING_SYSTEMSet[] = true
-        NoOperatingSystem_NO_OPERATING_SYSTEMValue[] = newGenericOperatingSystem()
+        NoOperatingSystem_NO_OPERATING_SYSTEMValue[] = AllBinary.newGenericOperatingSystem()
     end
     NoOperatingSystem_NO_OPERATING_SYSTEMValue[]
 end
@@ -40,13 +40,14 @@ end
 
 
 function initNoOperatingSystem(this::NoOperatingSystem)
-        initGenericOperatingSystem(this)
+        jInitBase(:GenericOperatingSystem, this)
         initFieldsNoOperatingSystem(this)
         nothing
         nothing
 end
 
 function newNoOperatingSystem()
+    initializeJavaClass(NoOperatingSystem)
     this = NoOperatingSystem()
     initNoOperatingSystem(this)
     this

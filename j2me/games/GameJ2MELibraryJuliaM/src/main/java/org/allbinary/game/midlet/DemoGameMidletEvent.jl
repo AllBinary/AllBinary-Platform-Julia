@@ -14,29 +14,30 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DemoGameMidletEvent <: JObject
     demoGameMidletState::Any
-    DemoGameMidletEvent() = new()
+    DemoGameMidletEvent() = new(nothing)
 end
 
 
 function initFieldsDemoGameMidletEvent(this::DemoGameMidletEvent)
-    this.demoGameMidletState = nothing
     
     nothing
 end
 
 
-function initDemoGameMidletEvent(this::DemoGameMidletEvent, anyType, demoGameMidletState)
-        initAllBinaryEventObject(this, anyType)
+function initDemoGameMidletEvent(this::DemoGameMidletEvent, anyType, demoGameMidletState::jOverloadType(:DemoGameMidletState))
+        jInitBase(:AllBinaryEventObject, this, anyType)
         initFieldsDemoGameMidletEvent(this)
         this.demoGameMidletState = demoGameMidletState
         nothing
 end
 
-function newDemoGameMidletEvent(anyType, demoGameMidletState)
+function newDemoGameMidletEvent(anyType, demoGameMidletState::jOverloadType(:DemoGameMidletState))
+    initializeJavaClass(DemoGameMidletEvent)
     this = DemoGameMidletEvent()
     initDemoGameMidletEvent(this, anyType, demoGameMidletState)
     this
@@ -49,7 +50,7 @@ function init(this::DemoGameMidletEvent, anyType)
 end
 
 
-function setDemoGameMidletState(this::DemoGameMidletEvent, demoGameMidletState)
+function setDemoGameMidletState(this::DemoGameMidletEvent, demoGameMidletState::jOverloadType(:DemoGameMidletState))
         this.demoGameMidletState = demoGameMidletState
         nothing
 end

@@ -25,7 +25,7 @@ const GameConfigurationPersistanceSingleton_GAME_PERSISTANCESet = Ref(false)
 function staticGet_GAME_PERSISTANCE(::Type{GameConfigurationPersistanceSingleton})
     if !GameConfigurationPersistanceSingleton_GAME_PERSISTANCESet[]
         GameConfigurationPersistanceSingleton_GAME_PERSISTANCESet[] = true
-        GameConfigurationPersistanceSingleton_GAME_PERSISTANCEValue[] = newGameConfigurationPersistanceSingleton()
+        GameConfigurationPersistanceSingleton_GAME_PERSISTANCEValue[] = AllBinary.newGameConfigurationPersistanceSingleton()
     end
     GameConfigurationPersistanceSingleton_GAME_PERSISTANCEValue[]
 end
@@ -45,11 +45,12 @@ end
 
 
 function initGameConfigurationPersistanceSingleton(this::GameConfigurationPersistanceSingleton)
-        initKeyValuePersistance(this, AllBinary.getInstance(GamePersistanceStrings).SAVED_GAME_CONFIGURATION_RECORD_ID)
+        jInitBase(:KeyValuePersistance, this, AllBinary.getInstance(GamePersistanceStrings).SAVED_GAME_CONFIGURATION_RECORD_ID)
         nothing
 end
 
 function newGameConfigurationPersistanceSingleton()
+    initializeJavaClass(GameConfigurationPersistanceSingleton)
     this = GameConfigurationPersistanceSingleton()
     initGameConfigurationPersistanceSingleton(this)
     this

@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gyro.action
+# java-import org.allbinary.game.input.PlatformInputMappingFactory
+# java-import org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent
+# java-import org.allbinary.input.gyro.OrientationMotionGestureFactory
+# java-import org.allbinary.logic.NullUtil
 
 # extends GameKeyCompleteMotionGestureInputEvent: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LeftOrientationInputToGameKeyEventAction <: JObject
@@ -41,18 +45,19 @@ end
 
 function getInstance(::Type{LeftOrientationInputToGameKeyEventAction})
         if staticGet_instance(LeftOrientationInputToGameKeyEventAction) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(LeftOrientationInputToGameKeyEventAction, newLeftOrientationInputToGameKeyEventAction())
+            staticSet_instance(LeftOrientationInputToGameKeyEventAction, AllBinary.newLeftOrientationInputToGameKeyEventAction())
         end
         return (staticGet_instance(LeftOrientationInputToGameKeyEventAction))
 end
 
 
 function initLeftOrientationInputToGameKeyEventAction(this::LeftOrientationInputToGameKeyEventAction)
-        initGameKeyCompleteMotionGestureInputEvent(this, "Left Action", AllBinary.getInstance(OrientationMotionGestureFactory).LEFT, AllBinary.getInputMapping(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))))
+        jInitBase(:GameKeyCompleteMotionGestureInputEvent, this, "Left Action", AllBinary.getInstance(OrientationMotionGestureFactory).LEFT, AllBinary.getInputMapping(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))))
         nothing
 end
 
 function newLeftOrientationInputToGameKeyEventAction()
+    initializeJavaClass(LeftOrientationInputToGameKeyEventAction)
     this = LeftOrientationInputToGameKeyEventAction()
     initLeftOrientationInputToGameKeyEventAction(this)
     this

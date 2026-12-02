@@ -25,7 +25,7 @@ const NullWaitGameRunnable_instanceSet = Ref(false)
 function staticGet_instance(::Type{NullWaitGameRunnable})
     if !NullWaitGameRunnable_instanceSet[]
         NullWaitGameRunnable_instanceSet[] = true
-        NullWaitGameRunnable_instanceValue[] = newNullWaitGameRunnable()
+        NullWaitGameRunnable_instanceValue[] = AllBinary.newNullWaitGameRunnable()
     end
     NullWaitGameRunnable_instanceValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsNullWaitGameRunnable(this::NullWaitGameRunnable)
 end
 
 function initNullWaitGameRunnable(this::NullWaitGameRunnable)
-    initGameRunnable(this)
+    jInitBase(:GameRunnable, this)
     initFieldsNullWaitGameRunnable(this)
 end
 

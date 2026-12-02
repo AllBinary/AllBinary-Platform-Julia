@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.text
+# java-import javax.microedition.lcdui.Font
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehaviorFactory
+# java-import org.allbinary.animation.AnimationInterfaceFactoryInterface
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.media.ScaleProperties
+# java-interfaces CustomTextAnimationFactory AnimationInterfaceFactoryInterface
 
 mutable struct CustomTextAnimationFactory <: JObject
     logUtil::Any
@@ -25,53 +34,45 @@ mutable struct CustomTextAnimationFactory <: JObject
     dy::Int32
     font::Any
     scaleProperties::Any
-    CustomTextAnimationFactory() = new()
+    CustomTextAnimationFactory() = new(nothing, nothing, nothing, nothing, Int32(0), Int32(0), Int32(0), nothing, nothing)
 end
 
 
 function initFieldsCustomTextAnimationFactory(this::CustomTextAnimationFactory)
-    this.logUtil = nothing
-    this.animationBehaviorFactory = nothing
-    this.basicColor = nothing
-    this.text = nothing
-    this.initScaleHeight = Int32(0)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.font = nothing
-    this.scaleProperties = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     this.basicColor = AllBinary.getInstance(BasicColorFactory).BLACK
     
     
-    this.dx = Int32(0)
-    this.dy = Int32(0)
+    this.dx = (0 % Int32)
+    this.dy = (0 % Int32)
     
     
     nothing
 end
 
 
-function createDXY(::Type{CustomTextAnimationFactory}, text, fontSize, dx, dy, animationBehaviorFactory)
-        local customTextAnimationFactory = newCustomTextAnimationFactory(text, fontSize, animationBehaviorFactory)
+function createDXY(::Type{CustomTextAnimationFactory}, text, fontSize, dx, dy, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        local customTextAnimationFactory = AllBinary.newCustomTextAnimationFactory(text, fontSize, animationBehaviorFactory)
         customTextAnimationFactory.dx = dx
         customTextAnimationFactory.dy = dy
         return customTextAnimationFactory
 end
 
 
-function initCustomTextAnimationFactory(this::CustomTextAnimationFactory, text, fontSize, animationBehaviorFactory)
+function initCustomTextAnimationFactory(this::CustomTextAnimationFactory, text, fontSize, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
         initFieldsCustomTextAnimationFactory(this)
-        this.scaleProperties = newScaleProperties()
+        this.scaleProperties = AllBinary.newScaleProperties()
         this.text = text
-        this.scaleProperties.scaleHeight = fontSize - (fontSize ÷ Int32(4))
+        this.scaleProperties.scaleHeight = fontSize - (jDivide(fontSize, (4 % Int32)))
         this.initScaleHeight = this.scaleProperties.scaleHeight
         this.animationBehaviorFactory = animationBehaviorFactory
         this.font = AllBinary.getFont(Font, staticGet_FACE_SYSTEM(Font), staticGet_STYLE_PLAIN(Font), this.initScaleHeight)
         nothing
 end
 
-function newCustomTextAnimationFactory(text, fontSize, animationBehaviorFactory)
+function newCustomTextAnimationFactory(text, fontSize, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+    initializeJavaClass(CustomTextAnimationFactory)
     this = CustomTextAnimationFactory()
     initCustomTextAnimationFactory(this, text, fontSize, animationBehaviorFactory)
     this
@@ -80,17 +81,17 @@ end
 
 function getInstance(this::CustomTextAnimationFactory, instanceId)
         local customTextAnimation = nothing
-        if this.dx != Int32(0) || this.dy != Int32(0)
-            customTextAnimation = newAdjustCustomTextAnimation(this.text, this.scaleProperties.scaleHeight, this.dx, this.dy, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+        if this.dx != (0 % Int32) || this.dy != (0 % Int32)
+            customTextAnimation = AllBinary.newAdjustCustomTextAnimation(this.text, this.scaleProperties.scaleHeight, this.dx, this.dy, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
         else
-            customTextAnimation = newCustomTextAnimation(this.text, this.scaleProperties.scaleHeight, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+            customTextAnimation = AllBinary.newCustomTextAnimation(this.text, this.scaleProperties.scaleHeight, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
         end
         AllBinary.setBasicColorP(customTextAnimation, this.basicColor)
         return customTextAnimation
 end
 
 
-function setInitialScale(this::CustomTextAnimationFactory, scaleProperties)
+function setInitialScale(this::CustomTextAnimationFactory, scaleProperties::jOverloadType(:ScaleProperties))
         nothing
         nothing
 end

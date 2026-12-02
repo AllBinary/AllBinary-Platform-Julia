@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary
+# java-import javax.microedition.lcdui.Displayable
+# java-import javax.microedition.lcdui.Form
+# java-import javax.microedition.rms.InvalidRecordIDException
+# java-import javax.microedition.rms.RecordStore
+# java-import javax.microedition.rms.RecordStoreException
+# java-import javax.microedition.rms.RecordStoreNotOpenException
+# java-import org.allbinary.logic.NullUtil
 
 #J2SE
 mutable struct TsUtil <: JObject
@@ -25,7 +32,7 @@ const TsUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{TsUtil})
     if !TsUtil_instanceSet[]
         TsUtil_instanceSet[] = true
-        TsUtil_instanceValue[] = newTsUtil()
+        TsUtil_instanceValue[] = AllBinary.newTsUtil()
     end
     TsUtil_instanceValue[]
 end
@@ -79,11 +86,16 @@ end
 function getRecord(this::TsUtil, anyType, recordId)
         local recordStore = (anyType)
         local data = nothing
-        begin
+        let jMonitorLock = jMonitor(this).lock
+        Base.lock(jMonitorLock)
+        try
             data = jNewArray(Int8, AllBinary.getRecordSize(recordStore, recordId), Int8(0))
-            AllBinary.getRecord(recordStore, recordId, data, Int32(0))
+            AllBinary.getRecord(recordStore, recordId, data, (0 % Int32))
+        finally
+            Base.unlock(jMonitorLock)
         end
-        return (jArrayLength(data) < Int32(1) ? AllBinary.getInstance(NullUtil).NULL_BYTE_ARRAY : data)
+    end
+        return (jArrayLength(data) < (1 % Int32) ? AllBinary.getInstance(NullUtil).NULL_BYTE_ARRAY : data)
 end
 
 
@@ -103,12 +115,12 @@ end
 
 
 function getClassClassLoader(this::TsUtil, anyType)
-        return AllBinary.getClassLoader(jClassName(anyType))
+        return AllBinary.getClassLoader(getClass(anyType))
 end
 
 
 function toNumberFromChar(this::TsUtil, value)
-        return ((value) % Int32)
+        return jNarrow(Int32, value)
 end
 
 
@@ -122,7 +134,7 @@ function getByteArray(this::TsUtil, string)
 end
 
 
-function isItemListener(this::TsUtil, owner)
+function isItemListener(this::TsUtil, owner::jOverloadType(:Displayable))
         if Base.isa(owner, Form)
             return true
         else

@@ -17,7 +17,7 @@
 
 mutable struct AbIOSystem <: JObject
     type_::Any
-    AbIOSystem() = new()
+    AbIOSystem() = new(nothing)
 end
 
 const AbIOSystem_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const AbIOSystem_instanceSet = Ref(false)
 function staticGet_instance(::Type{AbIOSystem})
     if !AbIOSystem_instanceSet[]
         AbIOSystem_instanceSet[] = true
-        AbIOSystem_instanceValue[] = newAbIOSystem()
+        AbIOSystem_instanceValue[] = AllBinary.newAbIOSystem()
     end
     AbIOSystem_instanceValue[]
 end
@@ -35,7 +35,6 @@ function staticSet_instance(::Type{AbIOSystem}, value)
 end
 
 function initFieldsAbIOSystem(this::AbIOSystem)
-    this.type_ = nothing
     this.type_ = "java.io"
     nothing
 end
@@ -62,7 +61,7 @@ end
 
 
 function isType(this::AbIOSystem, type_)
-        if jCompareTo(this.type_, type_) == Int32(0)
+        if jCompareTo(this.type_, type_) == (0 % Int32)
             return true
         else
             return false

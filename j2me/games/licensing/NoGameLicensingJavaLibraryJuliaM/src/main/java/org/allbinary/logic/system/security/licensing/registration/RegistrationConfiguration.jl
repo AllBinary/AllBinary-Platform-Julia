@@ -14,11 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing.registration
+# java-import org.allbinary.logic.string.StringMaker
 
 mutable struct RegistrationConfiguration <: JObject
     registrationCode::Any
     NAME::Any
-    RegistrationConfiguration() = new()
+    RegistrationConfiguration() = new(nothing, nothing)
 end
 
 const RegistrationConfiguration_SINGLETONValue = Ref{Any}(nothing)
@@ -26,7 +27,7 @@ const RegistrationConfiguration_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{RegistrationConfiguration})
     if !RegistrationConfiguration_SINGLETONSet[]
         RegistrationConfiguration_SINGLETONSet[] = true
-        RegistrationConfiguration_SINGLETONValue[] = newRegistrationConfiguration()
+        RegistrationConfiguration_SINGLETONValue[] = AllBinary.newRegistrationConfiguration()
     end
     RegistrationConfiguration_SINGLETONValue[]
 end
@@ -36,8 +37,6 @@ function staticSet_SINGLETON(::Type{RegistrationConfiguration}, value)
 end
 
 function initFieldsRegistrationConfiguration(this::RegistrationConfiguration)
-    this.registrationCode = nothing
-    this.NAME = nothing
     this.registrationCode = "No Registration Code"
     this.NAME = "registrationid"
     nothing
@@ -51,6 +50,7 @@ function initRegistrationConfiguration(this::RegistrationConfiguration)
 end
 
 function newRegistrationConfiguration()
+    initializeJavaClass(RegistrationConfiguration)
     this = RegistrationConfiguration()
     initRegistrationConfiguration(this)
     this
@@ -75,7 +75,7 @@ end
 
 
 function toString(this::RegistrationConfiguration)
-        return AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Registration Code: "), AllBinary.getRegistrationCode(this)))
+        return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Registration Code: "), AllBinary.getRegistrationCode(this)))
 end
 
 

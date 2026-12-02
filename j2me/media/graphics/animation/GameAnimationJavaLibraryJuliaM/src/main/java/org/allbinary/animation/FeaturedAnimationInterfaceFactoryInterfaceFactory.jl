@@ -14,6 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface
+# java-import org.allbinary.game.configuration.GameConfigurationCentral
+# java-import org.allbinary.game.resource.FeaturedResourceFactory
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.graphics.RectangleFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends FeaturedResourceFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct FeaturedAnimationInterfaceFactoryInterfaceFactory <: JObject
@@ -25,7 +36,7 @@ const FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCESet = Ref(false)
 function staticGet_INSTANCE(::Type{FeaturedAnimationInterfaceFactoryInterfaceFactory})
     if !FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCESet[]
         FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCESet[] = true
-        FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCEValue[] = newFeaturedAnimationInterfaceFactoryInterfaceFactory()
+        FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCEValue[] = AllBinary.newFeaturedAnimationInterfaceFactoryInterfaceFactory()
     end
     FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCEValue[]
 end
@@ -40,13 +51,14 @@ end
 
 
 function initFeaturedAnimationInterfaceFactoryInterfaceFactory(this::FeaturedAnimationInterfaceFactoryInterfaceFactory)
-        initFeaturedResourceFactory(this)
+        jInitBase(:FeaturedResourceFactory, this)
         initFieldsFeaturedAnimationInterfaceFactoryInterfaceFactory(this)
         nothing
         nothing
 end
 
 function newFeaturedAnimationInterfaceFactoryInterfaceFactory()
+    initializeJavaClass(FeaturedAnimationInterfaceFactoryInterfaceFactory)
     this = FeaturedAnimationInterfaceFactoryInterfaceFactory()
     initFeaturedAnimationInterfaceFactoryInterfaceFactory(this)
     this
@@ -59,7 +71,7 @@ end
 
 
 function getRectangle(this::FeaturedAnimationInterfaceFactoryInterfaceFactory, resource)
-        return AllBinary.getRectangleXY(this, resource, Int32(0), Int32(0))
+        return AllBinary.getRectangleXY(this, resource, (0 % Int32), (0 % Int32))
 end
 
 
@@ -69,14 +81,14 @@ function getRectangleXY(this::FeaturedAnimationInterfaceFactoryInterfaceFactory,
         local scale::Int32 = AllBinary.intValue(AllBinary.getValue(AllBinary.getInstance(GameConfigurationCentral).SCALE))
         local size::Int32 = AllBinary.size(AllBinary.getList(this))
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             local featureInterface = (list.objectArray[index + 1])
             if AllBinary.isFeature(featureInterface)
                 local rectangle = AllBinary.getRectangle(featureInterface, resource)
                 if rectangle !== staticGet_SINGLETON(RectangleFactory)
-                    return newRectangle(AllBinary.createXY(pointFactory, x, y), ((AllBinary.getWidth(rectangle) * scale) >> Int32(1)), ((AllBinary.getHeight(rectangle) * scale) >> Int32(1)))
+                    return AllBinary.newRectangle(AllBinary.createXY(pointFactory, x, y), ((AllBinary.getWidth(rectangle) * scale) >> (1 % Int32)), ((AllBinary.getHeight(rectangle) * scale) >> (1 % Int32)))
                 end
             end
             finally
@@ -84,7 +96,7 @@ function getRectangleXY(this::FeaturedAnimationInterfaceFactoryInterfaceFactory,
             end
             end
         end
-        throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "No rectangle available for current feature selection or Resource: "), resource))))
+        throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "No rectangle available for current feature selection or Resource: "), resource))))
 end
 
 
@@ -100,12 +112,12 @@ end
 
 function getBasicAnimationInterfaceFactoryInstance(this::FeaturedAnimationInterfaceFactoryInterfaceFactory, resource)
         local list = AllBinary.getList(this)
-        local resourceTypeAvailableList = newBasicArrayListD()
+        local resourceTypeAvailableList = AllBinary.newBasicArrayListD()
         local size::Int32 = AllBinary.size(AllBinary.getList(this))
         local featureInterface = nothing
         local animationInterfaceFactoryInterface = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             featureInterface = (list.objectArray[index + 1])
@@ -121,13 +133,13 @@ function getBasicAnimationInterfaceFactoryInstance(this::FeaturedAnimationInterf
             end
             end
         end
-        if AllBinary.size(resourceTypeAvailableList) > Int32(0)
+        if AllBinary.size(resourceTypeAvailableList) > (0 % Int32)
             local NO_ANIMATION_AVAILABLE_FROM = "No animation available from: "
             local FOR_FACTORIES = " factories: "
             local FOR_RESOURCE = " for Resource: "
             local HAS_KEY = " has: "
             local RESOURCES_LABEL = " resources "
-            stringBuffer = newStringMaker()
+            stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, NO_ANIMATION_AVAILABLE_FROM)
             AllBinary.appendint(stringBuffer, AllBinary.size(resourceTypeAvailableList))
             AllBinary.append(stringBuffer, AllBinary.getInstance(CommonSeps).FORWARD_SLASH)
@@ -135,7 +147,7 @@ function getBasicAnimationInterfaceFactoryInstance(this::FeaturedAnimationInterf
             AllBinary.append(stringBuffer, FOR_FACTORIES)
             local size2::Int32 = AllBinary.size(resourceTypeAvailableList)
             let
-                index = Int32(0)
+                index = (0 % Int32)
                 while index < size2
                 try
                 AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.get(resourceTypeAvailableList, index)))
@@ -148,7 +160,7 @@ function getBasicAnimationInterfaceFactoryInstance(this::FeaturedAnimationInterf
             AllBinary.append(stringBuffer, FOR_RESOURCE)
             AllBinary.append(stringBuffer, resource)
             let
-                index = Int32(0)
+                index = (0 % Int32)
                 while index < size
                 try
                 AllBinary.append(stringBuffer, AllBinary.getInstance(CommonSeps).NEW_LINE)
@@ -166,9 +178,9 @@ function getBasicAnimationInterfaceFactoryInstance(this::FeaturedAnimationInterf
             end
             throw(jNewException("Exception", AllBinary.toString(stringBuffer)))
         else
-            local stringBuffer = newStringMaker()
+            local stringBuffer = AllBinary.newStringMaker()
             let
-                index = Int32(0)
+                index = (0 % Int32)
                 while index < size
                 try
                 featureInterface = (list.objectArray[index + 1])
@@ -180,7 +192,7 @@ function getBasicAnimationInterfaceFactoryInstance(this::FeaturedAnimationInterf
                 end
             end
             local result = AllBinary.toString(stringBuffer)
-            AllBinary.delete(stringBuffer, Int32(0), AllBinary.length(stringBuffer))
+            AllBinary.delete(stringBuffer, (0 % Int32), AllBinary.length(stringBuffer))
             throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(stringBuffer, "No feature resource type available for Resource: "), resource), " Resource Factories Available: "), result))))
         end
 end

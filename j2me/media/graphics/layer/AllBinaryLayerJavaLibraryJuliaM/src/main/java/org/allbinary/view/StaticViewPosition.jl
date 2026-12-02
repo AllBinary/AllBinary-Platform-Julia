@@ -27,11 +27,12 @@ end
 
 
 function initStaticViewPosition(this::StaticViewPosition, x, y, z)
-        initViewPosition(this, x, y, z)
+        jInitBase(:ViewPosition, this, x, y, z)
         nothing
 end
 
 function newStaticViewPosition(x, y, z)
+    initializeJavaClass(StaticViewPosition)
     this = StaticViewPosition()
     initStaticViewPosition(this, x, y, z)
     this

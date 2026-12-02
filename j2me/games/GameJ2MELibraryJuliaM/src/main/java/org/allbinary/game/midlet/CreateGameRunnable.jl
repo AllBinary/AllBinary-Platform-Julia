@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas
+# java-import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
+# java-import org.allbinary.graphics.displayable.command.MyCommandsFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces CreateGameRunnable Runnable
 
 mutable struct CreateGameRunnable <: JObject
     logUtil::Any
@@ -21,16 +28,11 @@ mutable struct CreateGameRunnable <: JObject
     demoGameMidlet::Any
     hashtable::Any
     startGameMidletEvent::Any
-    CreateGameRunnable() = new()
+    CreateGameRunnable() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsCreateGameRunnable(this::CreateGameRunnable)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.demoGameMidlet = nothing
-    this.hashtable = nothing
-    this.startGameMidletEvent = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     
@@ -40,15 +42,16 @@ function initFieldsCreateGameRunnable(this::CreateGameRunnable)
 end
 
 
-function initCreateGameRunnable(this::CreateGameRunnable, demoGameMidlet, hashtable)
+function initCreateGameRunnable(this::CreateGameRunnable, demoGameMidlet::jOverloadType(:DemoGameMidlet), hashtable::jOverloadType(:ABHashtable))
         initFieldsCreateGameRunnable(this)
         this.demoGameMidlet = demoGameMidlet
         this.hashtable = hashtable
-        this.startGameMidletEvent = newDemoGameMidletEvent(this, AllBinary.getInstance(DemoGameMidletStateFactory).START_GAME)
+        this.startGameMidletEvent = AllBinary.newDemoGameMidletEvent(this, AllBinary.getInstance(DemoGameMidletStateFactory).START_GAME)
         nothing
 end
 
-function newCreateGameRunnable(demoGameMidlet, hashtable)
+function newCreateGameRunnable(demoGameMidlet::jOverloadType(:DemoGameMidlet), hashtable::jOverloadType(:ABHashtable))
+    initializeJavaClass(CreateGameRunnable)
     this = CreateGameRunnable()
     initCreateGameRunnable(this, demoGameMidlet, hashtable)
     this

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware
+# java-import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface
+# java-import org.allbinary.util.ABHashtable
 
 # Java interface HardwareInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type HardwareInterface <: JObject end

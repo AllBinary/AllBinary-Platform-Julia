@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import java.io.ByteArrayOutputStream
+# java-import java.io.DataOutputStream
+# java-import org.allbinary.game.GameInfo
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonSeps
 
 mutable struct HighScore <: JObject
     id::Int32
@@ -21,16 +26,11 @@ mutable struct HighScore <: JObject
     gameInfo::Any
     score::Int64
     scoreString::Any
-    HighScore() = new()
+    HighScore() = new(Int32(0), nothing, nothing, Int64(0), nothing)
 end
 
 
 function initFieldsHighScore(this::HighScore)
-    this.id = Int32(0)
-    this.name = nothing
-    this.gameInfo = nothing
-    this.score = Int64(0)
-    this.scoreString = nothing
     
     
     
@@ -40,7 +40,7 @@ function initFieldsHighScore(this::HighScore)
 end
 
 
-function initHighScore(this::HighScore, id, name, gameInfo, score)
+function initHighScore(this::HighScore, id, name, gameInfo::jOverloadType(:GameInfo), score)
         initFieldsHighScore(this)
         this.id = id
         this.name = name
@@ -50,7 +50,8 @@ function initHighScore(this::HighScore, id, name, gameInfo, score)
         nothing
 end
 
-function newHighScore(id, name, gameInfo, score)
+function newHighScore(id, name, gameInfo::jOverloadType(:GameInfo), score)
+    initializeJavaClass(HighScore)
     this = HighScore()
     initHighScore(this, id, name, gameInfo, score)
     this
@@ -73,8 +74,8 @@ end
 
 
 function getAsBytes(this::HighScore)
-        local byteArrayOutputStream = newByteArrayOutputStream()
-        local outputStream = newDataOutputStream(byteArrayOutputStream)
+        local byteArrayOutputStream = AllBinary.newByteArrayOutputStream()
+        local outputStream = AllBinary.newDataOutputStream(byteArrayOutputStream)
         AllBinary.writeUTF(outputStream, AllBinary.getName(this))
         AllBinary.writeLong(outputStream, AllBinary.getScore(this))
         return AllBinary.toByteArray(byteArrayOutputStream)
@@ -99,6 +100,6 @@ end
 
 function toString(this::HighScore)
         local commonSeps = AllBinary.getInstance(CommonSeps)
-        return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendlong(AllBinary.append(AllBinary.append(newStringMaker(), this.name), commonSeps.COLON), this.score), commonSeps.FORWARD_SLASH), this.scoreString))
+        return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendlong(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.name), commonSeps.COLON), this.score), commonSeps.FORWARD_SLASH), this.scoreString))
 end
 

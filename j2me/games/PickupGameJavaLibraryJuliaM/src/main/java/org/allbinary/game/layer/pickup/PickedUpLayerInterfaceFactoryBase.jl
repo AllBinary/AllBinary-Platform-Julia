@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-interfaces PickedUpLayerInterfaceFactoryBase PickedUpLayerInterfaceFactoryInterface
 
 mutable struct PickedUpLayerInterfaceFactoryBase <: JObject
     PickedUpLayerInterfaceFactoryBase() = new()
@@ -24,7 +27,7 @@ const PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASESet = R
 function staticGet_NULL_PICKED_UP_LAYER_FACTORY_BASE(::Type{PickedUpLayerInterfaceFactoryBase})
     if !PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASESet[]
         PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASESet[] = true
-        PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEValue[] = newPickedUpLayerInterfaceFactoryBase()
+        PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEValue[] = AllBinary.newPickedUpLayerInterfaceFactoryBase()
     end
     PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEValue[]
 end

@@ -14,10 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct OpenGLESImageExclusionUtil <: JObject
     list::Any
-    OpenGLESImageExclusionUtil() = new()
+    OpenGLESImageExclusionUtil() = new(nothing)
 end
 
 const OpenGLESImageExclusionUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +28,7 @@ const OpenGLESImageExclusionUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLESImageExclusionUtil})
     if !OpenGLESImageExclusionUtil_instanceSet[]
         OpenGLESImageExclusionUtil_instanceSet[] = true
-        OpenGLESImageExclusionUtil_instanceValue[] = newOpenGLESImageExclusionUtil()
+        OpenGLESImageExclusionUtil_instanceValue[] = AllBinary.newOpenGLESImageExclusionUtil()
     end
     OpenGLESImageExclusionUtil_instanceValue[]
 end
@@ -35,8 +38,7 @@ function staticSet_instance(::Type{OpenGLESImageExclusionUtil}, value)
 end
 
 function initFieldsOpenGLESImageExclusionUtil(this::OpenGLESImageExclusionUtil)
-    this.list = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -56,7 +58,7 @@ function getInstance(::Type{OpenGLESImageExclusionUtil})
 end
 
 
-function isCustomScaling(this::OpenGLESImageExclusionUtil, image)
+function isCustomScaling(this::OpenGLESImageExclusionUtil, image::jOverloadType(:Image))
         return false
 end
 

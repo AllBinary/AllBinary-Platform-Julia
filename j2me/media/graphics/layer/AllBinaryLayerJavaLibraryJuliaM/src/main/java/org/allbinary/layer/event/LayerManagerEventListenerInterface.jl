@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer.event
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces LayerManagerEventListenerInterface EventListenerInterface
 
 # Java interface LayerManagerEventListenerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type LayerManagerEventListenerInterface <: JObject end

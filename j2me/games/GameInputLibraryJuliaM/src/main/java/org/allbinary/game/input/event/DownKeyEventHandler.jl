@@ -14,11 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.event
+# java-import org.allbinary.game.input.LocalPlayerInputIdFactory
+# java-import org.allbinary.logic.util.event.EventListenerInterface
 
 # extends DownKeyEventHandlerBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DownKeyEventHandler <: JObject
     playerInputIdFactory::Any
-    DownKeyEventHandler() = new()
+    DownKeyEventHandler() = new(nothing)
 end
 
 const DownKeyEventHandler_instanceValue = Ref{Any}(nothing)
@@ -26,7 +28,7 @@ const DownKeyEventHandler_instanceSet = Ref(false)
 function staticGet_instance(::Type{DownKeyEventHandler})
     if !DownKeyEventHandler_instanceSet[]
         DownKeyEventHandler_instanceSet[] = true
-        DownKeyEventHandler_instanceValue[] = newDownKeyEventHandler()
+        DownKeyEventHandler_instanceValue[] = AllBinary.newDownKeyEventHandler()
     end
     DownKeyEventHandler_instanceValue[]
 end
@@ -39,7 +41,7 @@ const DownKeyEventHandler_instanceArraySet = Ref(false)
 function staticGet_instanceArray(::Type{DownKeyEventHandler})
     if !DownKeyEventHandler_instanceArraySet[]
         DownKeyEventHandler_instanceArraySet[] = true
-        DownKeyEventHandler_instanceArrayValue[] = Any[newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase()]
+        DownKeyEventHandler_instanceArrayValue[] = Any[AllBinary.newDownKeyEventHandlerBase(), AllBinary.newDownKeyEventHandlerBase(), AllBinary.newDownKeyEventHandlerBase(), AllBinary.newDownKeyEventHandlerBase(), AllBinary.newDownKeyEventHandlerBase(), AllBinary.newDownKeyEventHandlerBase()]
     end
     DownKeyEventHandler_instanceArrayValue[]
 end
@@ -49,7 +51,6 @@ function staticSet_instanceArray(::Type{DownKeyEventHandler}, value)
 end
 
 function initFieldsDownKeyEventHandler(this::DownKeyEventHandler)
-    this.playerInputIdFactory = nothing
     this.playerInputIdFactory = AllBinary.getInstance(LocalPlayerInputIdFactory)
     nothing
 end
@@ -72,13 +73,14 @@ end
 
 
 function initDownKeyEventHandler(this::DownKeyEventHandler)
-        initDownKeyEventHandlerBase(this)
+        jInitBase(:DownKeyEventHandlerBase, this)
         initFieldsDownKeyEventHandler(this)
         nothing
         nothing
 end
 
 function newDownKeyEventHandler()
+    initializeJavaClass(DownKeyEventHandler)
     this = DownKeyEventHandler()
     initDownKeyEventHandler(this)
     this
@@ -86,10 +88,10 @@ end
 
 
 function removeAllListeners(this::DownKeyEventHandler)
-        AllBinary.removeAllListeners(this)
+        jSuperInvoke(AllBinary.removeAllListeners, DownKeyEventHandlerBase, this)
         let
-            local index::Int32 = jArrayLength(staticGet_instanceArray(DownKeyEventHandler)) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(staticGet_instanceArray(DownKeyEventHandler)) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             AllBinary.removeAllListeners(staticGet_instanceArray(DownKeyEventHandler)[index + 1])
             finally
@@ -101,11 +103,11 @@ function removeAllListeners(this::DownKeyEventHandler)
 end
 
 
-function removeListenerSingleThreaded(this::DownKeyEventHandler, eventListenerInterface)
-        AllBinary.removeListenerSingleThreaded(this, eventListenerInterface)
+function removeListenerSingleThreaded(this::DownKeyEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
+        jSuperInvoke(AllBinary.removeListenerSingleThreaded, DownKeyEventHandlerBase, this, eventListenerInterface)
         let
-            local index::Int32 = jArrayLength(staticGet_instanceArray(DownKeyEventHandler)) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(staticGet_instanceArray(DownKeyEventHandler)) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             AllBinary.removeListenerSingleThreaded(staticGet_instanceArray(DownKeyEventHandler)[index + 1], eventListenerInterface)
             finally
@@ -117,11 +119,14 @@ function removeListenerSingleThreaded(this::DownKeyEventHandler, eventListenerIn
 end
 
 
-function removeListener(this::DownKeyEventHandler, eventListenerInterface)
-        AllBinary.removeListener(this, eventListenerInterface)
+function removeListener(this::DownKeyEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
+        jSuperInvoke(AllBinary.removeListener, DownKeyEventHandlerBase, this, eventListenerInterface)
         let
-            local index::Int32 = jArrayLength(staticGet_instanceArray(DownKeyEventHandler)) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(staticGet_instanceArray(DownKeyEventHandler)) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             AllBinary.removeListener(staticGet_instanceArray(DownKeyEventHandler)[index + 1], eventListenerInterface)
             finally
@@ -130,5 +135,9 @@ function removeListener(this::DownKeyEventHandler, eventListenerInterface)
             end
         end
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

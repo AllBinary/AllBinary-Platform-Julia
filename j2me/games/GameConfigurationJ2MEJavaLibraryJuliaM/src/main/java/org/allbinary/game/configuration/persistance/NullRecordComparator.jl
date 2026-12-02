@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.persistance
+# java-import javax.microedition.rms.RecordComparator
+# java-interfaces NullRecordComparator RecordComparator
 
 mutable struct NullRecordComparator <: JObject
     NullRecordComparator() = new()
@@ -24,7 +26,7 @@ const NullRecordComparator_NULL_RECORD_COMPARATORSet = Ref(false)
 function staticGet_NULL_RECORD_COMPARATOR(::Type{NullRecordComparator})
     if !NullRecordComparator_NULL_RECORD_COMPARATORSet[]
         NullRecordComparator_NULL_RECORD_COMPARATORSet[] = true
-        NullRecordComparator_NULL_RECORD_COMPARATORValue[] = newNullRecordComparator()
+        NullRecordComparator_NULL_RECORD_COMPARATORValue[] = AllBinary.newNullRecordComparator()
     end
     NullRecordComparator_NULL_RECORD_COMPARATORValue[]
 end
@@ -49,6 +51,6 @@ end
 
 
 function compare(this::NullRecordComparator, rec1, rec2)
-        return Int32(0)
+        return (0 % Int32)
 end
 

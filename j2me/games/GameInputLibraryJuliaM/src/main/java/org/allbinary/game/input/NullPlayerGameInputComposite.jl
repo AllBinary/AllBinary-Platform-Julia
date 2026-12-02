@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.logic.string.StringUtil
+# java-interfaces NullPlayerGameInputComposite PlayerGameInputCompositeInterface
 
 mutable struct NullPlayerGameInputComposite <: JObject
     NullPlayerGameInputComposite() = new()
@@ -24,7 +27,7 @@ const NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITESet = Ref(fal
 function staticGet_NULL_PLAYER_GAME_INPUT_COMPOSITE(::Type{NullPlayerGameInputComposite})
     if !NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITESet[]
         NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITESet[] = true
-        NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEValue[] = newNullPlayerGameInputComposite()
+        NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEValue[] = AllBinary.newNullPlayerGameInputComposite()
     end
     NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEValue[]
 end
@@ -53,7 +56,7 @@ function getName(this::NullPlayerGameInputComposite)
 end
 
 
-function processInput(this::NullPlayerGameInputComposite, layerManager)
+function processInput(this::NullPlayerGameInputComposite, layerManager::jOverloadType(:AllBinaryLayerManager))
         nothing
         nothing
 end

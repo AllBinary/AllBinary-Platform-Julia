@@ -14,27 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.weapon.mine
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerFactoryInterface
+# java-import org.allbinary.view.ViewPositionFactoryInterface
+# java-interfaces MineLayerFactory AllBinaryLayerFactoryInterface
 
 mutable struct MineLayerFactory <: JObject
     viewPositionFactoryInterface::Any
-    MineLayerFactory() = new()
+    MineLayerFactory() = new(nothing)
 end
 
 
 function initFieldsMineLayerFactory(this::MineLayerFactory)
-    this.viewPositionFactoryInterface = nothing
     
     nothing
 end
 
 
-function initMineLayerFactory(this::MineLayerFactory, viewPositionFactoryInterface)
+function initMineLayerFactory(this::MineLayerFactory, viewPositionFactoryInterface::jOverloadType(:ViewPositionFactoryInterface))
         initFieldsMineLayerFactory(this)
         this.viewPositionFactoryInterface = viewPositionFactoryInterface
         nothing
 end
 
-function newMineLayerFactory(viewPositionFactoryInterface)
+function newMineLayerFactory(viewPositionFactoryInterface::jOverloadType(:ViewPositionFactoryInterface))
+    initializeJavaClass(MineLayerFactory)
     this = MineLayerFactory()
     initMineLayerFactory(this, viewPositionFactoryInterface)
     this
@@ -42,6 +46,6 @@ end
 
 
 function getInstance(this::MineLayerFactory)
-        return newMineLayer(AllBinary.getInstance(this.viewPositionFactoryInterface))
+        return AllBinary.newMineLayer(AllBinary.getInstance(this.viewPositionFactoryInterface))
 end
 

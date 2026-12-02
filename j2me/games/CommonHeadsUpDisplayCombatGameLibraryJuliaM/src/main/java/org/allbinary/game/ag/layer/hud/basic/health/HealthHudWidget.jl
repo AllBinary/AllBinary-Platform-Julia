@@ -14,6 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.health
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.game.graphics.hud.BasicHud
+# java-import org.allbinary.game.health.Health
+# java-import org.allbinary.game.health.HealthListenerInterface
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.graphics.paint.PaintableInterface
+# java-import org.allbinary.time.GameTickTimeDelayHelper
+# java-import org.allbinary.time.GameTickTimeDelayHelperFactory
+# java-import org.allbinary.time.NoTimeDelayHelper
+# java-import org.allbinary.time.TimeDelayHelper
+# java-interfaces HealthHudWidget PaintableInterface HealthListenerInterface
 
 # extends BasicHud: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HealthHudWidget <: JObject
@@ -27,51 +39,42 @@ mutable struct HealthHudWidget <: JObject
     slowBeatTimeDelayHelper::Any
     mediumBeatTimeDelayHelper::Any
     fastBeatTimeDelayHelper::Any
-    HealthHudWidget() = new()
+    HealthHudWidget() = new(Int32(0), nothing, nothing, Int32(0), nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsHealthHudWidget(this::HealthHudWidget)
-    this.healthScale = Int32(0)
-    this.animationInterface = nothing
-    this.healthInterface = nothing
-    this.max = Int32(0)
-    this.xArray = nothing
-    this.gameTickTimeDelayHelper = nothing
-    this.timeDelayHelper = nothing
-    this.slowBeatTimeDelayHelper = nothing
-    this.mediumBeatTimeDelayHelper = nothing
-    this.fastBeatTimeDelayHelper = nothing
     
     
     
-    this.max = Int32(0)
+    
     
     this.gameTickTimeDelayHelper = AllBinary.getInstance(GameTickTimeDelayHelperFactory)
     this.timeDelayHelper = staticGet_SINGLETON(NoTimeDelayHelper)
-    this.slowBeatTimeDelayHelper = newTimeDelayHelper(Int32(1280))
-    this.mediumBeatTimeDelayHelper = newTimeDelayHelper(Int32(640))
-    this.fastBeatTimeDelayHelper = newTimeDelayHelper(Int32(320))
+    this.slowBeatTimeDelayHelper = AllBinary.newTimeDelayHelper((1280 % Int32))
+    this.mediumBeatTimeDelayHelper = AllBinary.newTimeDelayHelper((640 % Int32))
+    this.fastBeatTimeDelayHelper = AllBinary.newTimeDelayHelper((320 % Int32))
     nothing
 end
 
 
-function initHealthHudWidget(this::HealthHudWidget, animationInterface, healthInterface, location, direction)
-        initBasicHud(this, location, direction, Int32(2), AllBinary.getInstance(BasicColorFactory).WHITE)
+function initHealthHudWidget(this::HealthHudWidget, animationInterface::jOverloadType(:Animation), healthInterface::jOverloadType(:Health), location, direction)
+        jInitBase(:BasicHud, this, location, direction, (2 % Int32), AllBinary.getInstance(BasicColorFactory).WHITE)
         initFieldsHealthHudWidget(this)
         this.animationInterface = animationInterface
         this.healthInterface = healthInterface
         AllBinary.addListener(this.healthInterface, this)
-        this.healthScale = (AllBinary.getMaxHealth(this.healthInterface) ÷ Int32(6)) + Int32(1)
+        this.healthScale = jAdd((jDivide(AllBinary.getMaxHealth(this.healthInterface), (6 % Int32))), (1 % Int32))
         AllBinary.onHealthChange(this)
-        this.updateMaxWidth = AllBinary.getMaxHealth(healthInterface) * Int32(16)
-        this.updateMaxHeight = Int32(16)
-        this.xArray = jNewArray(Int32, Int32(30), Int32(0))
+        this.updateMaxWidth = AllBinary.getMaxHealth(healthInterface) * (16 % Int32)
+        this.updateMaxHeight = (16 % Int32)
+        this.xArray = jNewArray(Int32, (30 % Int32), Int32(0))
         AllBinary.update(this)
         nothing
 end
 
-function newHealthHudWidget(animationInterface, healthInterface, location, direction)
+function newHealthHudWidget(animationInterface::jOverloadType(:Animation), healthInterface::jOverloadType(:Health), location, direction)
+    initializeJavaClass(HealthHudWidget)
     this = HealthHudWidget()
     initHealthHudWidget(this, animationInterface, healthInterface, location, direction)
     this
@@ -81,10 +84,10 @@ end
 function update(this::HealthHudWidget)
         if this.xArray !== nothing
             let
-                local index::Int32 = Int32(0)
+                local index::Int32 = (0 % Int32)
                 while index < jArrayLength(this.xArray)
                 try
-                this.xArray[index + 1] = AllBinary.getX(this) + (index * Int32(16))
+                this.xArray[index + 1] = jAdd(AllBinary.getX(this), (index * (16 % Int32)))
                 finally
                     index += Int32(1)
                 end
@@ -96,20 +99,20 @@ end
 
 
 function setX(this::HealthHudWidget, x)
-        AllBinary.setX(this, x)
+        jSuperInvoke(AllBinary.setX, BasicHud, this, x)
         AllBinary.update(this)
         nothing
 end
 
 
 function onHealthChange(this::HealthHudWidget)
-        this.max = (AllBinary.getHealth(this.healthInterface) ÷ this.healthScale)
+        this.max = (jDivide(AllBinary.getHealth(this.healthInterface), this.healthScale))
         this.timeDelayHelper = staticGet_SINGLETON(NoTimeDelayHelper)
-        if this.max <= Int32(1) && AllBinary.isAlive(this.healthInterface)
-            this.max = Int32(1)
-            if this.healthScale - AllBinary.getHealth(this.healthInterface) > (this.healthScale * Int32(2)) ÷ Int32(3)
+        if this.max <= (1 % Int32) && AllBinary.isAlive(this.healthInterface)
+            this.max = (1 % Int32)
+            if this.healthScale - AllBinary.getHealth(this.healthInterface) > jDivide((this.healthScale * (2 % Int32)), (3 % Int32))
                 this.timeDelayHelper = this.slowBeatTimeDelayHelper
-            elseif this.healthScale - AllBinary.getHealth(this.healthInterface) > this.healthScale ÷ Int32(3)
+            elseif this.healthScale - AllBinary.getHealth(this.healthInterface) > jDivide(this.healthScale, (3 % Int32))
                 this.timeDelayHelper = this.mediumBeatTimeDelayHelper
             else
                 this.timeDelayHelper = this.fastBeatTimeDelayHelper
@@ -119,10 +122,10 @@ function onHealthChange(this::HealthHudWidget)
 end
 
 
-function paint(this::HealthHudWidget, graphics)
+function paint(this::HealthHudWidget, graphics::jOverloadType(:Graphics))
         AllBinary.process(this.myFontProcessor, graphics)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < this.max
             try
             if AllBinary.isTime(this.timeDelayHelper, this.gameTickTimeDelayHelper.startTime)
@@ -137,7 +140,7 @@ function paint(this::HealthHudWidget, graphics)
 end
 
 
-function paintThreed(this::HealthHudWidget, graphics)
+function paintThreed(this::HealthHudWidget, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

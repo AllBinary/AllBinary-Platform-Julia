@@ -14,19 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.media.ScaleProperties
+# java-interfaces VectorAnimationInterfaceFactory AnimationInterfaceFactoryInterface
 
 mutable struct VectorAnimationInterfaceFactory <: JObject
     currentPoints::Any
     basicColor::Any
     animationBehaviorFactory::Any
-    VectorAnimationInterfaceFactory() = new()
+    VectorAnimationInterfaceFactory() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsVectorAnimationInterfaceFactory(this::VectorAnimationInterfaceFactory)
-    this.currentPoints = nothing
-    this.basicColor = nothing
-    this.animationBehaviorFactory = nothing
     
     this.basicColor = AllBinary.getInstance(BasicColorFactory).WHITE
     
@@ -34,7 +35,7 @@ function initFieldsVectorAnimationInterfaceFactory(this::VectorAnimationInterfac
 end
 
 
-function initVectorAnimationInterfaceFactory(this::VectorAnimationInterfaceFactory, currentPoints, basicColor, animationBehaviorFactory)
+function initVectorAnimationInterfaceFactory(this::VectorAnimationInterfaceFactory, currentPoints, basicColor::jOverloadType(:BasicColor), animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
         initFieldsVectorAnimationInterfaceFactory(this)
         this.currentPoints = currentPoints
         AllBinary.setBasicColorP(this, basicColor)
@@ -42,7 +43,8 @@ function initVectorAnimationInterfaceFactory(this::VectorAnimationInterfaceFacto
         nothing
 end
 
-function newVectorAnimationInterfaceFactory(currentPoints, basicColor, animationBehaviorFactory)
+function newVectorAnimationInterfaceFactory(currentPoints, basicColor::jOverloadType(:BasicColor), animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+    initializeJavaClass(VectorAnimationInterfaceFactory)
     this = VectorAnimationInterfaceFactory()
     initVectorAnimationInterfaceFactory(this, currentPoints, basicColor, animationBehaviorFactory)
     this
@@ -50,11 +52,11 @@ end
 
 
 function getInstance(this::VectorAnimationInterfaceFactory, instanceId)
-        return newVectorAnimation(this.currentPoints, AllBinary.getBasicColorP(this), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+        return AllBinary.newVectorAnimation(this.currentPoints, AllBinary.getBasicColorP(this), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
 end
 
 
-function setBasicColorP(this::VectorAnimationInterfaceFactory, basicColor)
+function setBasicColorP(this::VectorAnimationInterfaceFactory, basicColor::jOverloadType(:BasicColor))
         this.basicColor = basicColor
         nothing
 end
@@ -65,7 +67,7 @@ function getBasicColorP(this::VectorAnimationInterfaceFactory)
 end
 
 
-function setInitialScale(this::VectorAnimationInterfaceFactory, scaleProperties)
+function setInitialScale(this::VectorAnimationInterfaceFactory, scaleProperties::jOverloadType(:ScaleProperties))
         nothing
         nothing
 end

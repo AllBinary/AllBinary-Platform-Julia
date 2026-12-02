@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.solaris
+# java-import org.allbinary.logic.system.os.GenericOperatingSystem
 
 # extends GenericOperatingSystem: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SolarisOS <: JObject
@@ -27,13 +28,14 @@ end
 
 
 function initSolarisOS(this::SolarisOS)
-        initGenericOperatingSystem(this)
+        jInitBase(:GenericOperatingSystem, this)
         initFieldsSolarisOS(this)
         this.scalable = true
         nothing
 end
 
 function newSolarisOS()
+    initializeJavaClass(SolarisOS)
     this = SolarisOS()
     initSolarisOS(this)
     this

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.math
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
 
 mutable struct FrameUtil <: JObject
     FrameUtil() = new()
@@ -24,7 +27,7 @@ const FrameUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{FrameUtil})
     if !FrameUtil_instanceSet[]
         FrameUtil_instanceSet[] = true
-        FrameUtil_instanceValue[] = newFrameUtil()
+        FrameUtil_instanceValue[] = AllBinary.newFrameUtil()
     end
     FrameUtil_instanceValue[]
 end
@@ -50,6 +53,7 @@ function initFrameUtil(this::FrameUtil)
 end
 
 function newFrameUtil()
+    initializeJavaClass(FrameUtil)
     this = FrameUtil()
     initFrameUtil(this)
     this
@@ -57,28 +61,28 @@ end
 
 
 function getFrameForAngle(this::FrameUtil, angle, angleIncrement)
-        return AllBinary.adjustAngleToFrameAngle(this, ((angle) % Int32)) ÷ angleIncrement
+        return jDivide(AllBinary.adjustAngleToFrameAngle(this, jNarrow(Int32, angle)), angleIncrement)
 end
 
 
 function getFrameAngle(this::FrameUtil, frame, angleIncrement)
-        local frameAngle::Int32 = angleIncrement * frame - Int32(90)
+        local frameAngle::Int32 = angleIncrement * frame - (90 % Int32)
         return AllBinary.adjustAngleToFrameAngle(this, frameAngle)
 end
 
 
 function adjustAngleToFrameAngle(this::FrameUtil, currentAngle)
         local angleFactory = AllBinary.getInstance(AngleFactory)
-        if currentAngle > Int32(359)
+        if currentAngle > (359 % Int32)
             currentAngle = (currentAngle - angleFactory.TOTAL_ANGLE)
-            while currentAngle > Int32(359)
+            while currentAngle > (359 % Int32)
                 currentAngle = (currentAngle - angleFactory.TOTAL_ANGLE)
             end
         end
-        if currentAngle < Int32(0)
-            currentAngle = (currentAngle + angleFactory.TOTAL_ANGLE)
-            while currentAngle < Int32(0)
-                currentAngle = (currentAngle + angleFactory.TOTAL_ANGLE)
+        if currentAngle < (0 % Int32)
+            currentAngle = (jAdd(currentAngle, angleFactory.TOTAL_ANGLE))
+            while currentAngle < (0 % Int32)
+                currentAngle = (jAdd(currentAngle, angleFactory.TOTAL_ANGLE))
             end
         end
         return currentAngle

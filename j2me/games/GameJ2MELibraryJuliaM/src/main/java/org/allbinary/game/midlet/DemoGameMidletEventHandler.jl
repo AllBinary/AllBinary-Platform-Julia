@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DemoGameMidletEventHandler <: JObject
@@ -25,7 +28,7 @@ const DemoGameMidletEventHandler_gameKeyEventHandlerSet = Ref(false)
 function staticGet_gameKeyEventHandler(::Type{DemoGameMidletEventHandler})
     if !DemoGameMidletEventHandler_gameKeyEventHandlerSet[]
         DemoGameMidletEventHandler_gameKeyEventHandlerSet[] = true
-        DemoGameMidletEventHandler_gameKeyEventHandlerValue[] = newDemoGameMidletEventHandler()
+        DemoGameMidletEventHandler_gameKeyEventHandlerValue[] = AllBinary.newDemoGameMidletEventHandler()
     end
     DemoGameMidletEventHandler_gameKeyEventHandlerValue[]
 end
@@ -40,13 +43,14 @@ end
 
 
 function initDemoGameMidletEventHandler(this::DemoGameMidletEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsDemoGameMidletEventHandler(this)
         nothing
         nothing
 end
 
 function newDemoGameMidletEventHandler()
+    initializeJavaClass(DemoGameMidletEventHandler)
     this = DemoGameMidletEventHandler()
     initDemoGameMidletEventHandler(this)
     this
@@ -58,7 +62,7 @@ function getInstance(::Type{DemoGameMidletEventHandler})
 end
 
 
-function process(this::DemoGameMidletEventHandler, eventObject, eventListenerInterface)
+function process(this::DemoGameMidletEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local demoGameMidletEventListener = (eventListenerInterface)
         AllBinary.onDemoGameMidletEvent(demoGameMidletEventListener, (eventObject))
         nothing

@@ -14,16 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import javax.microedition.lcdui.Graphics
+# java-interfaces TestInputExample TestInputInterface
 
 mutable struct TestInputExample <: JObject
     testValue::Int32
-    TestInputExample() = new()
+    TestInputExample() = new(Int32(0))
 end
 
 
 function initFieldsTestInputExample(this::TestInputExample)
-    this.testValue = Int32(0)
-    this.testValue = Int32(0)
+    
     nothing
 end
 
@@ -74,13 +75,13 @@ function strafeRight(this::TestInputExample)
 end
 
 
-function paint(this::TestInputExample, graphics)
+function paint(this::TestInputExample, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
 
 
-function paintThreed(this::TestInputExample, graphics)
+function paintThreed(this::TestInputExample, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

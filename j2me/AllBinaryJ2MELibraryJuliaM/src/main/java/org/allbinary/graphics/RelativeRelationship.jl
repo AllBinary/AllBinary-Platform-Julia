@@ -14,13 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListUtil
 
 mutable struct RelativeRelationship <: JObject
     typesAllowedList::Any
     x::Int32
     y::Int32
     z::Int32
-    RelativeRelationship() = new()
+    RelativeRelationship() = new(nothing, Int32(0), Int32(0), Int32(0))
 end
 
 const RelativeRelationship_NULL_RELATIVE_RELATIONSHIPValue = Ref{Any}(nothing)
@@ -28,7 +30,7 @@ const RelativeRelationship_NULL_RELATIVE_RELATIONSHIPSet = Ref(false)
 function staticGet_NULL_RELATIVE_RELATIONSHIP(::Type{RelativeRelationship})
     if !RelativeRelationship_NULL_RELATIVE_RELATIONSHIPSet[]
         RelativeRelationship_NULL_RELATIVE_RELATIONSHIPSet[] = true
-        RelativeRelationship_NULL_RELATIVE_RELATIONSHIPValue[] = newRelativeRelationship(AllBinary.getInstance(PointFactory).ZERO_ZERO, AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil)))
+        RelativeRelationship_NULL_RELATIVE_RELATIONSHIPValue[] = AllBinary.newRelativeRelationship(AllBinary.getInstance(PointFactory).ZERO_ZERO, AllBinary.getImmutableInstance(AllBinary.getInstance(BasicArrayListUtil)))
     end
     RelativeRelationship_NULL_RELATIVE_RELATIONSHIPValue[]
 end
@@ -38,10 +40,6 @@ function staticSet_NULL_RELATIVE_RELATIONSHIP(::Type{RelativeRelationship}, valu
 end
 
 function initFieldsRelativeRelationship(this::RelativeRelationship)
-    this.typesAllowedList = nothing
-    this.x = Int32(0)
-    this.y = Int32(0)
-    this.z = Int32(0)
     
     
     
@@ -50,7 +48,7 @@ function initFieldsRelativeRelationship(this::RelativeRelationship)
 end
 
 
-function initRelativeRelationship(this::RelativeRelationship, point, typesAllowedList)
+function initRelativeRelationship(this::RelativeRelationship, point::jOverloadType(:GPoint), typesAllowedList::jOverloadType(:BasicArrayList))
         initFieldsRelativeRelationship(this)
         this.x = AllBinary.getX(point)
         this.y = AllBinary.getY(point)
@@ -59,7 +57,8 @@ function initRelativeRelationship(this::RelativeRelationship, point, typesAllowe
         nothing
 end
 
-function newRelativeRelationship(point, typesAllowedList)
+function newRelativeRelationship(point::jOverloadType(:GPoint), typesAllowedList::jOverloadType(:BasicArrayList))
+    initializeJavaClass(RelativeRelationship)
     this = RelativeRelationship()
     initRelativeRelationship(this, point, typesAllowedList)
     this
@@ -86,7 +85,7 @@ function getTypesAllowedList(this::RelativeRelationship)
 end
 
 
-function setTypesAllowedList(this::RelativeRelationship, typesAllowedList)
+function setTypesAllowedList(this::RelativeRelationship, typesAllowedList::jOverloadType(:BasicArrayList))
         this.typesAllowedList = typesAllowedList
         nothing
 end

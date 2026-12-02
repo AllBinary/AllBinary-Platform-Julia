@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.life
+# java-import org.allbinary.game.ag.life.Life
+# java-import org.allbinary.game.ag.life.LifeInterfaceCompositeInterface
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerCircularPool
+# java-import org.allbinary.layer.AllBinaryLayerFactoryInterface
 
 # extends AllBinaryLayerCircularPool: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LifeLayerCircularStaticPool <: JObject
@@ -26,21 +31,22 @@ function initFieldsLifeLayerCircularStaticPool(this::LifeLayerCircularStaticPool
 end
 
 
-function initLifeLayerCircularStaticPool(this::LifeLayerCircularStaticPool, allbinaryLayerFactoryInterface, total)
-        initAllBinaryLayerCircularPool(this)
+function initLifeLayerCircularStaticPool(this::LifeLayerCircularStaticPool, allbinaryLayerFactoryInterface::jOverloadType(:AllBinaryLayerFactoryInterface), total)
+        jInitBase(:AllBinaryLayerCircularPool, this)
         initFieldsLifeLayerCircularStaticPool(this)
-        AllBinary.initAllBinaryLayerCircularPool(this, allbinaryLayerFactoryInterface, total)
+        jSuperInvoke(AllBinary.initAllBinaryLayerCircularPool, AllBinaryLayerCircularPool, this, allbinaryLayerFactoryInterface, total)
         nothing
 end
 
-function newLifeLayerCircularStaticPool(allbinaryLayerFactoryInterface, total)
+function newLifeLayerCircularStaticPool(allbinaryLayerFactoryInterface::jOverloadType(:AllBinaryLayerFactoryInterface), total)
+    initializeJavaClass(LifeLayerCircularStaticPool)
     this = LifeLayerCircularStaticPool()
     initLifeLayerCircularStaticPool(this, allbinaryLayerFactoryInterface, total)
     this
 end
 
 
-function visit(this::LifeLayerCircularStaticPool, sourceLayerInterface)
+function visit(this::LifeLayerCircularStaticPool, sourceLayerInterface::jOverloadType(:AllBinaryLayer))
         local lifeLayer = (AllBinary.getNextInstance(this))
         local lifeInterfaceCompositeInterface = (sourceLayerInterface)
         local lifeInterface = AllBinary.getLifeInterface(lifeInterfaceCompositeInterface)

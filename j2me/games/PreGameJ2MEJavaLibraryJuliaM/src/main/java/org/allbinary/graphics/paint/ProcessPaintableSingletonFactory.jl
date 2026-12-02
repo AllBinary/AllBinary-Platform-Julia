@@ -24,7 +24,7 @@ const ProcessPaintableSingletonFactory_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{ProcessPaintableSingletonFactory})
     if !ProcessPaintableSingletonFactory_SINGLETONSet[]
         ProcessPaintableSingletonFactory_SINGLETONSet[] = true
-        ProcessPaintableSingletonFactory_SINGLETONValue[] = newProcessPaintable()
+        ProcessPaintableSingletonFactory_SINGLETONValue[] = AllBinary.newProcessPaintable()
     end
     ProcessPaintableSingletonFactory_SINGLETONValue[]
 end
@@ -45,6 +45,7 @@ function initProcessPaintableSingletonFactory(this::ProcessPaintableSingletonFac
 end
 
 function newProcessPaintableSingletonFactory()
+    initializeJavaClass(ProcessPaintableSingletonFactory)
     this = ProcessPaintableSingletonFactory()
     initProcessPaintableSingletonFactory(this)
     this

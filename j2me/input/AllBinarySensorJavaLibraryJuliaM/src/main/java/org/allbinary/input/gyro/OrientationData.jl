@@ -18,7 +18,7 @@
 mutable struct OrientationData <: JObject
     ORIENTATION_SENSOR_INPUT::Any
     ORIENTATION_TYPE::Any
-    OrientationData() = new()
+    OrientationData() = new(nothing, nothing)
 end
 
 const OrientationData_SINGLETONValue = Ref{Any}(nothing)
@@ -26,7 +26,7 @@ const OrientationData_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{OrientationData})
     if !OrientationData_SINGLETONSet[]
         OrientationData_SINGLETONSet[] = true
-        OrientationData_SINGLETONValue[] = newOrientationData()
+        OrientationData_SINGLETONValue[] = AllBinary.newOrientationData()
     end
     OrientationData_SINGLETONValue[]
 end
@@ -36,8 +36,6 @@ function staticSet_SINGLETON(::Type{OrientationData}, value)
 end
 
 function initFieldsOrientationData(this::OrientationData)
-    this.ORIENTATION_SENSOR_INPUT = nothing
-    this.ORIENTATION_TYPE = nothing
     this.ORIENTATION_SENSOR_INPUT = "Orientation Sensor Input"
     this.ORIENTATION_TYPE = "Orientation Type"
     nothing
@@ -51,6 +49,7 @@ function initOrientationData(this::OrientationData)
 end
 
 function newOrientationData()
+    initializeJavaClass(OrientationData)
     this = OrientationData()
     initOrientationData(this)
     this

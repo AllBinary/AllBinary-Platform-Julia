@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
+# java-import javax.microedition.lcdui.Displayable
+# java-import org.allbinary.J2MEUtil
+# java-import org.allbinary.canvas.Processor
 
 mutable struct ScreenRepaintProcessorFactory <: JObject
     ScreenRepaintProcessorFactory() = new()
@@ -24,7 +27,7 @@ const ScreenRepaintProcessorFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ScreenRepaintProcessorFactory})
     if !ScreenRepaintProcessorFactory_instanceSet[]
         ScreenRepaintProcessorFactory_instanceSet[] = true
-        ScreenRepaintProcessorFactory_instanceValue[] = newScreenRepaintProcessorFactory()
+        ScreenRepaintProcessorFactory_instanceValue[] = AllBinary.newScreenRepaintProcessorFactory()
     end
     ScreenRepaintProcessorFactory_instanceValue[]
 end
@@ -50,15 +53,16 @@ function initScreenRepaintProcessorFactory(this::ScreenRepaintProcessorFactory)
 end
 
 function newScreenRepaintProcessorFactory()
+    initializeJavaClass(ScreenRepaintProcessorFactory)
     this = ScreenRepaintProcessorFactory()
     initScreenRepaintProcessorFactory(this)
     this
 end
 
 
-function create(this::ScreenRepaintProcessorFactory, displayable)
+function create(this::ScreenRepaintProcessorFactory, displayable::jOverloadType(:Displayable))
         if !AllBinary.isJ2ME(J2MEUtil)
-            return newScreenRepaintProcessor(displayable)
+            return AllBinary.newScreenRepaintProcessor(displayable)
         else
             return AllBinary.getInstance(Processor)
         end

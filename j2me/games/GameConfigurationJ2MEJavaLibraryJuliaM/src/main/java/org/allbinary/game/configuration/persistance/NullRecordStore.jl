@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.persistance
+# java-import javax.microedition.rms.RecordStore
 
 # extends RecordStore: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullRecordStore <: JObject
@@ -25,7 +26,7 @@ const NullRecordStore_NULL_RECORD_STORESet = Ref(false)
 function staticGet_NULL_RECORD_STORE(::Type{NullRecordStore})
     if !NullRecordStore_NULL_RECORD_STORESet[]
         NullRecordStore_NULL_RECORD_STORESet[] = true
-        NullRecordStore_NULL_RECORD_STOREValue[] = newNullRecordStore()
+        NullRecordStore_NULL_RECORD_STOREValue[] = AllBinary.newNullRecordStore()
     end
     NullRecordStore_NULL_RECORD_STOREValue[]
 end
@@ -39,7 +40,7 @@ function initFieldsNullRecordStore(this::NullRecordStore)
 end
 
 function initNullRecordStore(this::NullRecordStore)
-    initRecordStore(this)
+    jInitBase(:RecordStore, this)
     initFieldsNullRecordStore(this)
 end
 

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.ai
+# java-import org.allbinary.graphics.IdentifierInterface
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-interfaces ArtificialIntelligenceInterface IdentifierInterface
 
 # Java interface ArtificialIntelligenceInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type ArtificialIntelligenceInterface <: JObject end

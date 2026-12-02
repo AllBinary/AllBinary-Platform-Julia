@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
+# java-import org.allbinary.AndroidUtil
+# java-import org.allbinary.J2MEUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
 
 mutable struct SmallIntegerSingletonFactory <: JObject
     NEGATIVE_MAX::Int32
@@ -23,7 +27,7 @@ mutable struct SmallIntegerSingletonFactory <: JObject
     MIN::Int32
     lastMin::Int32
     lastNegativeMin::Int32
-    SmallIntegerSingletonFactory() = new()
+    SmallIntegerSingletonFactory() = new(Int32(0), Int32(0), nothing, nothing, Int32(0), Int32(0), Int32(0))
 end
 
 const SmallIntegerSingletonFactory_instanceValue = Ref{Any}(nothing)
@@ -31,7 +35,7 @@ const SmallIntegerSingletonFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{SmallIntegerSingletonFactory})
     if !SmallIntegerSingletonFactory_instanceSet[]
         SmallIntegerSingletonFactory_instanceSet[] = true
-        SmallIntegerSingletonFactory_instanceValue[] = newSmallIntegerSingletonFactory()
+        SmallIntegerSingletonFactory_instanceValue[] = AllBinary.newSmallIntegerSingletonFactory()
     end
     SmallIntegerSingletonFactory_instanceValue[]
 end
@@ -41,20 +45,13 @@ function staticSet_instance(::Type{SmallIntegerSingletonFactory}, value)
 end
 
 function initFieldsSmallIntegerSingletonFactory(this::SmallIntegerSingletonFactory)
-    this.NEGATIVE_MAX = Int32(0)
-    this.POSITIVE_MAX = Int32(0)
-    this.INTEGER_ARRAY = nothing
-    this.STRING_ARRAY = nothing
-    this.MIN = Int32(0)
-    this.lastMin = Int32(0)
-    this.lastNegativeMin = Int32(0)
-    this.NEGATIVE_MAX = Int32(500)
-    this.POSITIVE_MAX = Int32(0x2D1)
+    this.NEGATIVE_MAX = (500 % Int32)
+    this.POSITIVE_MAX = (0x2D1 % Int32)
     this.INTEGER_ARRAY = jNewArray(Int32, this.NEGATIVE_MAX + this.POSITIVE_MAX, nothing)
     this.STRING_ARRAY = jNewArray(Any, this.NEGATIVE_MAX + this.POSITIVE_MAX, nothing)
-    this.MIN = Int32(0)
-    this.lastMin = Int32(0)
-    this.lastNegativeMin = Int32(0)
+    this.MIN = (0 % Int32)
+    this.lastMin = (0 % Int32)
+    this.lastNegativeMin = (0 % Int32)
     nothing
 end
 
@@ -71,12 +68,12 @@ function getMin(this::SmallIntegerSingletonFactory)
                 nothing
             elseif AllBinary.isAndroid(AndroidUtil)
                 logUtil = AllBinary.getInstance(LogUtil)
-                AllBinary.putF(logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Android InputFactory was initialized before GameMidlet: "), this.MIN)), this, "getMin")
-                AllBinary.initWithRange(this, Int32(0x291), Int32(6))
+                AllBinary.putF(logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "Android InputFactory was initialized before GameMidlet: "), this.MIN)), this, "getMin")
+                AllBinary.initWithRange(this, (0x291 % Int32), (6 % Int32))
             else
                 local logUtil = AllBinary.getInstance(LogUtil)
-                AllBinary.putF(logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: "), this.MIN)), this, "getMin")
-                AllBinary.initWithRange(this, Int32(0x2D0), Int32(6))
+                AllBinary.putF(logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: "), this.MIN)), this, "getMin")
+                AllBinary.initWithRange(this, (0x2D0 % Int32), (6 % Int32))
             end
         end
         if this.MIN <= minAllowed
@@ -89,12 +86,12 @@ end
 
 function getMinAllowed(this::SmallIntegerSingletonFactory)
         if AllBinary.isJ2ME(J2MEUtil)
-            return Int32(0)
+            return (0 % Int32)
         else
             if AllBinary.isAndroid(AndroidUtil)
-                return Int32(0x101)
+                return (0x101 % Int32)
             else
-                return Int32(23)
+                return (23 % Int32)
             end
         end
 end
@@ -102,7 +99,7 @@ end
 
 function initWithRange(this::SmallIntegerSingletonFactory, value, negativeValue)
         let
-            local index::Int32 = value - Int32(1)
+            local index::Int32 = value - (1 % Int32)
             while index >= this.lastMin
             try
             this.INTEGER_ARRAY[index + this.NEGATIVE_MAX + 1] = index
@@ -112,7 +109,7 @@ function initWithRange(this::SmallIntegerSingletonFactory, value, negativeValue)
             end
         end
         let
-            index = negativeValue - Int32(1)
+            index = negativeValue - (1 % Int32)
             while index >= this.lastNegativeMin
             try
             this.INTEGER_ARRAY[index + 1] = -index
@@ -135,7 +132,7 @@ end
 function init(this::SmallIntegerSingletonFactory)
         if this.lastMin < this.POSITIVE_MAX || this.lastNegativeMin < this.NEGATIVE_MAX
             let
-                local index::Int32 = this.POSITIVE_MAX - Int32(1)
+                local index::Int32 = this.POSITIVE_MAX - (1 % Int32)
                 while index >= this.lastMin
                 try
                 this.INTEGER_ARRAY[index + this.NEGATIVE_MAX + 1] = index
@@ -145,7 +142,7 @@ function init(this::SmallIntegerSingletonFactory)
                 end
             end
             let
-                index = this.NEGATIVE_MAX - Int32(1)
+                index = this.NEGATIVE_MAX - (1 % Int32)
                 while index >= this.lastNegativeMin
                 try
                 this.INTEGER_ARRAY[index + 1] = -index
@@ -164,11 +161,12 @@ end
 
 function initSmallIntegerSingletonFactory(this::SmallIntegerSingletonFactory)
         initFieldsSmallIntegerSingletonFactory(this)
-        AllBinary.initWithRange(this, Int32(23), Int32(0))
+        AllBinary.initWithRange(this, (23 % Int32), (0 % Int32))
         nothing
 end
 
 function newSmallIntegerSingletonFactory()
+    initializeJavaClass(SmallIntegerSingletonFactory)
     this = SmallIntegerSingletonFactory()
     initSmallIntegerSingletonFactory(this)
     this
@@ -181,8 +179,8 @@ end
 
 
 function getAtNoThrow(this::SmallIntegerSingletonFactory, index)
-        if index + this.NEGATIVE_MAX > jArrayLength(this.INTEGER_ARRAY) - Int32(1)
-            return this.INTEGER_ARRAY[-Int32(1) + this.NEGATIVE_MAX + 1]
+        if index + this.NEGATIVE_MAX > jArrayLength(this.INTEGER_ARRAY) - (1 % Int32)
+            return this.INTEGER_ARRAY[-(1 % Int32) + this.NEGATIVE_MAX + 1]
         end
         return this.INTEGER_ARRAY[index + this.NEGATIVE_MAX + 1]
 end

@@ -24,7 +24,7 @@ const J2SEMath_instanceSet = Ref(false)
 function staticGet_instance(::Type{J2SEMath})
     if !J2SEMath_instanceSet[]
         J2SEMath_instanceSet[] = true
-        J2SEMath_instanceValue[] = newJ2SEMath()
+        J2SEMath_instanceValue[] = AllBinary.newJ2SEMath()
     end
     J2SEMath_instanceValue[]
 end

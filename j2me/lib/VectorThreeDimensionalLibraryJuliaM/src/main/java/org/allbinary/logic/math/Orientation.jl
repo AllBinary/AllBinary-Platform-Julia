@@ -14,12 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
+# java-import org.allbinary.logic.string.StringMaker
 
 mutable struct Orientation <: JObject
     yaw::Any
     pitch::Any
     roll::Any
-    Orientation() = new()
+    Orientation() = new(nothing, nothing, nothing)
 end
 
 const Orientation_NONEValue = Ref{Any}(nothing)
@@ -27,7 +28,7 @@ const Orientation_NONESet = Ref(false)
 function staticGet_NONE(::Type{Orientation})
     if !Orientation_NONESet[]
         Orientation_NONESet[] = true
-        Orientation_NONEValue[] = newOrientation(Int32(0), Int32(0), Int32(0))
+        Orientation_NONEValue[] = AllBinary.newOrientation((0 % Int32), (0 % Int32), (0 % Int32))
     end
     Orientation_NONEValue[]
 end
@@ -40,7 +41,7 @@ const Orientation_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{Orientation})
     if !Orientation_SINGLETONSet[]
         Orientation_SINGLETONSet[] = true
-        Orientation_SINGLETONValue[] = newOrientation(Int32(0), Int32(0), Int32(0))
+        Orientation_SINGLETONValue[] = AllBinary.newOrientation((0 % Int32), (0 % Int32), (0 % Int32))
     end
     Orientation_SINGLETONValue[]
 end
@@ -50,12 +51,9 @@ function staticSet_SINGLETON(::Type{Orientation}, value)
 end
 
 function initFieldsOrientation(this::Orientation)
-    this.yaw = nothing
-    this.pitch = nothing
-    this.roll = nothing
-    this.yaw = newBasicDecimal(Int32(0))
-    this.pitch = newBasicDecimal(Int32(0))
-    this.roll = newBasicDecimal(Int32(0))
+    this.yaw = AllBinary.newBasicDecimal((0 % Int32))
+    this.pitch = AllBinary.newBasicDecimal((0 % Int32))
+    this.roll = AllBinary.newBasicDecimal((0 % Int32))
     nothing
 end
 
@@ -77,6 +75,7 @@ function initOrientation(this::Orientation, yaw, pitch, roll)
 end
 
 function newOrientation(yaw, pitch, roll)
+    initializeJavaClass(Orientation)
     this = Orientation()
     initOrientation(this, yaw, pitch, roll)
     this
@@ -84,7 +83,7 @@ end
 
 
 function toString(this::Orientation)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "Y: ")
         AllBinary.append(stringBuffer, AllBinary.toString(this.yaw))
         AllBinary.append(stringBuffer, " P: ")

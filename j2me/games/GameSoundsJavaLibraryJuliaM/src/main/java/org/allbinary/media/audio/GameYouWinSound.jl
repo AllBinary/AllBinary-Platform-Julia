@@ -26,7 +26,7 @@ const GameYouWinSound_soundInterfaceSet = Ref(false)
 function staticGet_soundInterface(::Type{GameYouWinSound})
     if !GameYouWinSound_soundInterfaceSet[]
         GameYouWinSound_soundInterfaceSet[] = true
-        GameYouWinSound_soundInterfaceValue[] = newGameYouWinSound()
+        GameYouWinSound_soundInterfaceValue[] = AllBinary.newGameYouWinSound()
     end
     GameYouWinSound_soundInterfaceValue[]
 end
@@ -41,11 +41,12 @@ end
 
 
 function initGameYouWinSound(this::GameYouWinSound)
-        initCompositeSound(this, "resource:/wav/youwin.wav")
+        jInitBase(:CompositeSound, this, "resource:/wav/youwin.wav")
         nothing
 end
 
 function newGameYouWinSound()
+    initializeJavaClass(GameYouWinSound)
     this = GameYouWinSound()
     initGameYouWinSound(this)
     this

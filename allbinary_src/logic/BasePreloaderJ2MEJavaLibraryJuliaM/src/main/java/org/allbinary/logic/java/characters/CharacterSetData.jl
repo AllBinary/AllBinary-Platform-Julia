@@ -22,7 +22,7 @@ mutable struct CharacterSetData <: JObject
     UTF_16::Any
     UTF_16BE::Any
     UTF_16LE::Any
-    CharacterSetData() = new()
+    CharacterSetData() = new(nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const CharacterSetData_instanceValue = Ref{Any}(nothing)
@@ -30,7 +30,7 @@ const CharacterSetData_instanceSet = Ref(false)
 function staticGet_instance(::Type{CharacterSetData})
     if !CharacterSetData_instanceSet[]
         CharacterSetData_instanceSet[] = true
-        CharacterSetData_instanceValue[] = newCharacterSetData()
+        CharacterSetData_instanceValue[] = AllBinary.newCharacterSetData()
     end
     CharacterSetData_instanceValue[]
 end
@@ -40,12 +40,6 @@ function staticSet_instance(::Type{CharacterSetData}, value)
 end
 
 function initFieldsCharacterSetData(this::CharacterSetData)
-    this.US_ASCII = nothing
-    this.ISO_8859_1 = nothing
-    this.UTF_8 = nothing
-    this.UTF_16 = nothing
-    this.UTF_16BE = nothing
-    this.UTF_16LE = nothing
     this.US_ASCII = "US-ASCII"
     this.ISO_8859_1 = "ISO-8859-1"
     this.UTF_8 = "UTF-8"
@@ -68,6 +62,7 @@ function initCharacterSetData(this::CharacterSetData)
 end
 
 function newCharacterSetData()
+    initializeJavaClass(CharacterSetData)
     this = CharacterSetData()
     initCharacterSetData(this)
     this

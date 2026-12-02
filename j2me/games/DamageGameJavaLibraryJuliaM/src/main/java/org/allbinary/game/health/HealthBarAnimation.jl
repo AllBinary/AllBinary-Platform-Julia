@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.health
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.game.graphics.hud.BasicHudFactory
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.layer.AllBinaryLayer
 
 # extends Animation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HealthBarAnimation <: JObject
@@ -22,27 +26,22 @@ mutable struct HealthBarAnimation <: JObject
     thickness::Int32
     location::Int32
     allbinaryLayer::Any
-    HealthBarAnimation() = new()
+    HealthBarAnimation() = new(nothing, Int32(0), Int32(0), Int32(0), nothing)
 end
 
 
 function initFieldsHealthBarAnimation(this::HealthBarAnimation)
-    this.basicColorFactory = nothing
-    this.x2 = Int32(0)
-    this.thickness = Int32(0)
-    this.location = Int32(0)
-    this.allbinaryLayer = nothing
     this.basicColorFactory = AllBinary.getInstance(BasicColorFactory)
-    this.x2 = Int32(0)
-    this.thickness = Int32(0)
+    
+    
     
     
     nothing
 end
 
 
-function initHealthBarAnimation(this::HealthBarAnimation, layerInterface, location)
-        initAnimation(this)
+function initHealthBarAnimation(this::HealthBarAnimation, layerInterface::jOverloadType(:AllBinaryLayer), location)
+        jInitBase(:Animation, this)
         initFieldsHealthBarAnimation(this)
         this.allbinaryLayer = layerInterface
         this.location = location
@@ -50,17 +49,18 @@ function initHealthBarAnimation(this::HealthBarAnimation, layerInterface, locati
         if this.location != basicHudFactory.TOPLEFT && this.location != basicHudFactory.BOTTOMLEFT
             throw(jNewException("Exception", "Location Not Valid"))
         end
-        if AllBinary.getWidth(layerInterface) > Int32(40)
-            this.thickness = Int32(3)
-        elseif AllBinary.getWidth(layerInterface) > Int32(20)
-            this.thickness = Int32(2)
+        if AllBinary.getWidth(layerInterface) > (40 % Int32)
+            this.thickness = (3 % Int32)
+        elseif AllBinary.getWidth(layerInterface) > (20 % Int32)
+            this.thickness = (2 % Int32)
         else
-            this.thickness = Int32(1)
+            this.thickness = (1 % Int32)
         end
         nothing
 end
 
-function newHealthBarAnimation(layerInterface, location)
+function newHealthBarAnimation(layerInterface::jOverloadType(:AllBinaryLayer), location)
+    initializeJavaClass(HealthBarAnimation)
     this = HealthBarAnimation()
     initHealthBarAnimation(this, layerInterface, location)
     this
@@ -69,11 +69,11 @@ end
 
 function onHealthChange(this::HealthBarAnimation, newX2)
         this.x2 = newX2
-        local quarter::Int32 = (AllBinary.getWidth(this.allbinaryLayer) >> Int32(2))
-        if this.x2 > quarter * Int32(3)
+        local quarter::Int32 = (AllBinary.getWidth(this.allbinaryLayer) >> (2 % Int32))
+        if this.x2 > quarter * (3 % Int32)
             this.basicColor = this.basicColorFactory.GREEN
             this.colorP = AllBinary.intValue(this.basicColor)
-        elseif this.x2 > quarter * Int32(2)
+        elseif this.x2 > quarter * (2 % Int32)
             this.basicColor = this.basicColorFactory.YELLOW
             this.colorP = AllBinary.intValue(this.basicColor)
         elseif this.x2 > quarter
@@ -90,10 +90,10 @@ end
 function getY(this::HealthBarAnimation)
         local basicHudFactory = AllBinary.getInstance(BasicHudFactory)
         if this.location == basicHudFactory.TOPLEFT
-            return AllBinary.getY(AllBinary.getViewPosition(this.allbinaryLayer)) - Int32(4)
+            return AllBinary.getY(AllBinary.getViewPosition(this.allbinaryLayer)) - (4 % Int32)
         elseif this.location == basicHudFactory.BOTTOMLEFT
-            return AllBinary.getY2(AllBinary.getViewPosition(this.allbinaryLayer)) + Int32(4)
+            return jAdd(AllBinary.getY2(AllBinary.getViewPosition(this.allbinaryLayer)), (4 % Int32))
         end
-        return -Int32(1)
+        return -(1 % Int32)
 end
 

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
+# java-import org.allbinary.string.CommonPhoneStrings
+# java-import org.allbinary.string.CommonSeps
 
 mutable struct MathData <: JObject
     EQUALS::Any
@@ -22,7 +24,7 @@ mutable struct MathData <: JObject
     MINUS::Any
     DIVIDE::Any
     MULTIPLY::Any
-    MathData() = new()
+    MathData() = new(nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const MathData_instanceValue = Ref{Any}(nothing)
@@ -30,7 +32,7 @@ const MathData_instanceSet = Ref(false)
 function staticGet_instance(::Type{MathData})
     if !MathData_instanceSet[]
         MathData_instanceSet[] = true
-        MathData_instanceValue[] = newMathData()
+        MathData_instanceValue[] = AllBinary.newMathData()
     end
     MathData_instanceValue[]
 end
@@ -40,12 +42,6 @@ function staticSet_instance(::Type{MathData}, value)
 end
 
 function initFieldsMathData(this::MathData)
-    this.EQUALS = nothing
-    this.PLUS = nothing
-    this.GREATER_THAN = nothing
-    this.MINUS = nothing
-    this.DIVIDE = nothing
-    this.MULTIPLY = nothing
     
     this.PLUS = "+"
     this.GREATER_THAN = ">"
@@ -72,6 +68,7 @@ function initMathData(this::MathData)
 end
 
 function newMathData()
+    initializeJavaClass(MathData)
     this = MathData()
     initMathData(this)
     this

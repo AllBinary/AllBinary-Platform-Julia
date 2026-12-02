@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.string
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsProperty
 
 mutable struct CommonStrings <: JObject
     EMPTY::Any
@@ -68,7 +71,7 @@ mutable struct CommonStrings <: JObject
     ADD_LISTENER::Any
     REMOVE_LISTENER::Any
     SIZE::Any
-    CommonStrings() = new()
+    CommonStrings() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const CommonStrings_instanceValue = Ref{Any}(nothing)
@@ -76,7 +79,7 @@ const CommonStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{CommonStrings})
     if !CommonStrings_instanceSet[]
         CommonStrings_instanceSet[] = true
-        CommonStrings_instanceValue[] = newCommonStrings()
+        CommonStrings_instanceValue[] = AllBinary.newCommonStrings()
     end
     CommonStrings_instanceValue[]
 end
@@ -86,58 +89,6 @@ function staticSet_instance(::Type{CommonStrings}, value)
 end
 
 function initFieldsCommonStrings(this::CommonStrings)
-    this.EMPTY = nothing
-    this.CREATE_IMAGE = nothing
-    this.PLEASE_WAIT = nothing
-    this.PLEASE_WAIT_FOR_SERVER = nothing
-    this.PERIODS = nothing
-    this.LOADING = nothing
-    this.CONSTRUCTOR = nothing
-    this.START = nothing
-    this.END = nothing
-    this.EXCEPTION = nothing
-    this.EXCEPTION_LABEL = nothing
-    this.CLEANUP = nothing
-    this.INIT = nothing
-    this.CLOSE = nothing
-    this.UP = nothing
-    this.DOWN = nothing
-    this.LEFT = nothing
-    this.RIGHT = nothing
-    this.DIRECTION_NAME = nothing
-    this.CREATE = nothing
-    this.REMOVE = nothing
-    this.UPDATE = nothing
-    this.DELETE = nothing
-    this.delete = nothing
-    this.LOAD = nothing
-    this.SAVE = nothing
-    this.ADD = nothing
-    this.DROP = nothing
-    this.INSERT = nothing
-    this.VISIT = nothing
-    this.START_METHOD_NAME = nothing
-    this.END_METHOD_NAME = nothing
-    this.GET = nothing
-    this.PROCESS = nothing
-    this.GET_INSTANCE = nothing
-    this.GET_LIST = nothing
-    this.RUN = nothing
-    this.START_RUNNABLE = nothing
-    this.RUNNING = nothing
-    this.END_RUNNABLE = nothing
-    this.DISABLE = nothing
-    this.ENABLE = nothing
-    this.SUCCESS = nothing
-    this.FAILURE = nothing
-    this.NOT_IMPLEMENTED = nothing
-    this.UNKNOWN = nothing
-    this.ON_EVENT = nothing
-    this.IS_VALID = nothing
-    this.TOSTRING = nothing
-    this.ADD_LISTENER = nothing
-    this.REMOVE_LISTENER = nothing
-    this.SIZE = nothing
     this.EMPTY = "Empty"
     this.CREATE_IMAGE = "createImage"
     this.PLEASE_WAIT = "Please Wait"

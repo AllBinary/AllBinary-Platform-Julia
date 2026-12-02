@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os
+# java-import org.allbinary.logic.java.character.CharacterSet
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.string.StringValidationUtil
+# java-import org.allbinary.string.CommonSeps
+# java-interfaces GenericOperatingSystem OperatingSystemInterface
 
 mutable struct GenericOperatingSystem <: JObject
     osName::Any
@@ -21,20 +27,15 @@ mutable struct GenericOperatingSystem <: JObject
     osVersion::Any
     characterSet::Any
     scalable::Bool
-    GenericOperatingSystem() = new()
+    GenericOperatingSystem() = new(nothing, nothing, nothing, nothing, false)
 end
 
 
 function initFieldsGenericOperatingSystem(this::GenericOperatingSystem)
-    this.osName = nothing
-    this.osArch = nothing
-    this.osVersion = nothing
-    this.characterSet = nothing
-    this.scalable = false
-    this.osName = nothing
-    this.osArch = nothing
-    this.osVersion = nothing
-    this.characterSet = newCharacterSet()
+    
+    
+    
+    this.characterSet = AllBinary.newCharacterSet()
     this.scalable = false
     nothing
 end
@@ -64,6 +65,7 @@ function initGenericOperatingSystem(this::GenericOperatingSystem)
 end
 
 function newGenericOperatingSystem()
+    initializeJavaClass(GenericOperatingSystem)
     this = GenericOperatingSystem()
     initGenericOperatingSystem(this)
     this
@@ -96,12 +98,12 @@ end
 
 
 function getOverScanXPercent(this::GenericOperatingSystem)
-        return Int32(100)
+        return (100 % Int32)
 end
 
 
 function getOverScanYPercent(this::GenericOperatingSystem)
-        return Int32(100)
+        return (100 % Int32)
 end
 
 
@@ -117,7 +119,7 @@ end
 
 function toString(this::GenericOperatingSystem)
         local NEW_LINE = AllBinary.getInstance(CommonSeps).NEW_LINE
-        local osBuffer = newStringMaker()
+        local osBuffer = AllBinary.newStringMaker()
         AllBinary.append(osBuffer, "Operating System Info: \n")
         AllBinary.append(osBuffer, AllBinary.getName(this))
         AllBinary.append(osBuffer, NEW_LINE)

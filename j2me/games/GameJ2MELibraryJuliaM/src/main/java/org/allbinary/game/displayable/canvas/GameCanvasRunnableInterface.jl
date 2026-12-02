@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import javax.microedition.lcdui.CommandListener
+# java-import javax.microedition.lcdui.ItemStateListener
+# java-import org.allbinary.game.state.GameStateCompositeInterface
+# java-import org.allbinary.graphics.paint.PaintableInterface
+# java-import org.allbinary.thread.RunnableInterface
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces GameCanvasRunnableInterface RunnableInterface PaintableInterface ItemStateListener GameStateCompositeInterface
 
 # Java interface GameCanvasRunnableInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type GameCanvasRunnableInterface <: JObject end

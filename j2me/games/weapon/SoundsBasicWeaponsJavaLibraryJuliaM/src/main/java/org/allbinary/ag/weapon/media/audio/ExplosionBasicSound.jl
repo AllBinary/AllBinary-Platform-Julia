@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.ag.weapon.media.audio
+# java-import org.allbinary.media.audio.CompositeSound
+# java-import org.allbinary.media.audio.Sound
 
 # extends CompositeSound: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ExplosionBasicSound <: JObject
@@ -25,7 +27,7 @@ const ExplosionBasicSound_soundInterfaceSet = Ref(false)
 function staticGet_soundInterface(::Type{ExplosionBasicSound})
     if !ExplosionBasicSound_soundInterfaceSet[]
         ExplosionBasicSound_soundInterfaceSet[] = true
-        ExplosionBasicSound_soundInterfaceValue[] = newExplosionBasicSound()
+        ExplosionBasicSound_soundInterfaceValue[] = AllBinary.newExplosionBasicSound()
     end
     ExplosionBasicSound_soundInterfaceValue[]
 end
@@ -40,11 +42,12 @@ end
 
 
 function initExplosionBasicSound(this::ExplosionBasicSound)
-        initCompositeSound(this, "resource:/wav/explosion.wav")
+        jInitBase(:CompositeSound, this, "resource:/wav/explosion.wav")
         nothing
 end
 
 function newExplosionBasicSound()
+    initializeJavaClass(ExplosionBasicSound)
     this = ExplosionBasicSound()
     initExplosionBasicSound(this)
     this

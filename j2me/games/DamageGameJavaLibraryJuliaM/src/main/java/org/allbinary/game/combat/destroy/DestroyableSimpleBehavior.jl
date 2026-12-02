@@ -14,32 +14,32 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.destroy
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
 
 # extends DestroyableBaseBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DestroyableSimpleBehavior <: JObject
     ownerLayer::Any
     destroyed::Bool
-    DestroyableSimpleBehavior() = new()
+    DestroyableSimpleBehavior() = new(nothing, false)
 end
 
 
 function initFieldsDestroyableSimpleBehavior(this::DestroyableSimpleBehavior)
-    this.ownerLayer = nothing
-    this.destroyed = false
     
     this.destroyed = false
     nothing
 end
 
 
-function initDestroyableSimpleBehavior(this::DestroyableSimpleBehavior, ownerLayer)
-        initDestroyableBaseBehavior(this)
+function initDestroyableSimpleBehavior(this::DestroyableSimpleBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer))
+        jInitBase(:DestroyableBaseBehavior, this)
         initFieldsDestroyableSimpleBehavior(this)
         this.ownerLayer = ownerLayer
         nothing
 end
 
-function newDestroyableSimpleBehavior(ownerLayer)
+function newDestroyableSimpleBehavior(ownerLayer::jOverloadType(:CollidableCompositeLayer))
+    initializeJavaClass(DestroyableSimpleBehavior)
     this = DestroyableSimpleBehavior()
     initDestroyableSimpleBehavior(this, ownerLayer)
     this

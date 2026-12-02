@@ -14,21 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import javax.microedition.lcdui.Command
+# java-import javax.microedition.lcdui.CommandListener
+# java-import org.allbinary.graphics.displayable.MyCanvas
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces CommandRunnable Runnable
 
 mutable struct CommandRunnable <: JObject
     logUtil::Any
     commonStrings::Any
     commandFormInputProcessor::Any
     command::Any
-    CommandRunnable() = new()
+    CommandRunnable() = new(nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsCommandRunnable(this::CommandRunnable)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.commandFormInputProcessor = nothing
-    this.command = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     
@@ -37,14 +39,15 @@ function initFieldsCommandRunnable(this::CommandRunnable)
 end
 
 
-function initCommandRunnable(this::CommandRunnable, commandFormInputProcessor, command)
+function initCommandRunnable(this::CommandRunnable, commandFormInputProcessor::jOverloadType(:CommandFormInputProcessor), command::jOverloadType(:Command))
         initFieldsCommandRunnable(this)
         this.commandFormInputProcessor = commandFormInputProcessor
         this.command = command
         nothing
 end
 
-function newCommandRunnable(commandFormInputProcessor, command)
+function newCommandRunnable(commandFormInputProcessor::jOverloadType(:CommandFormInputProcessor), command::jOverloadType(:Command))
+    initializeJavaClass(CommandRunnable)
     this = CommandRunnable()
     initCommandRunnable(this, commandFormInputProcessor, command)
     this

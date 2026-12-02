@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.identification
+# java-import org.allbinary.game.identification.Group
+# java-import org.allbinary.graphics.form.item.ABCustomItem
 
 # Java interface GroupItemArrayFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type GroupItemArrayFactoryInterface <: JObject end

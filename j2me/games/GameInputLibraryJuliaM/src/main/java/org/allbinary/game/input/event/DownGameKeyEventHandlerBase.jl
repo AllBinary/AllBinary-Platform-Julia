@@ -14,11 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.event
+# java-import org.allbinary.game.input.PlayerGameInput
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DownGameKeyEventHandlerBase <: JObject
     list::Any
-    DownGameKeyEventHandlerBase() = new()
+    DownGameKeyEventHandlerBase() = new(nothing)
 end
 
 const DownGameKeyEventHandlerBase_TOTAL_LISTENERSValue = Ref{Any}(nothing)
@@ -49,27 +57,27 @@ function staticSet_LISTENER_LABEL(::Type{DownGameKeyEventHandlerBase}, value)
 end
 
 function initFieldsDownGameKeyEventHandlerBase(this::DownGameKeyEventHandlerBase)
-    this.list = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
 
 function initDownGameKeyEventHandlerBase(this::DownGameKeyEventHandlerBase)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsDownGameKeyEventHandlerBase(this)
         nothing
         nothing
 end
 
 function newDownGameKeyEventHandlerBase()
+    initializeJavaClass(DownGameKeyEventHandlerBase)
     this = DownGameKeyEventHandlerBase()
     initDownGameKeyEventHandlerBase(this)
     this
 end
 
 
-function addListener(this::DownGameKeyEventHandlerBase, playerGameInput)
+function addListener(this::DownGameKeyEventHandlerBase, playerGameInput::jOverloadType(:PlayerGameInput))
         if !AllBinary.contains(this.list, playerGameInput)
             AllBinary.add(this.list, playerGameInput)
         end
@@ -79,29 +87,36 @@ end
 
 function removeAllListeners(this::DownGameKeyEventHandlerBase)
         AllBinary.clear(this.list)
-        AllBinary.removeAllListeners(this)
+        jSuperInvoke(AllBinary.removeAllListeners, BasicEventHandler, this)
         nothing
 end
 
 
-function removeListenerSingleThreaded(this::DownGameKeyEventHandlerBase, eventListenerInterface)
+function removeListenerSingleThreaded(this::DownGameKeyEventHandlerBase, eventListenerInterface::jOverloadType(:EventListenerInterface))
         AllBinary.remove(this.list, eventListenerInterface)
-        AllBinary.removeListenerSingleThreaded(this, eventListenerInterface)
+        jSuperInvoke(AllBinary.removeListenerSingleThreaded, BasicEventHandler, this, eventListenerInterface)
         nothing
 end
 
 
-function removeListener(this::DownGameKeyEventHandlerBase, eventListenerInterface)
+function removeListener(this::DownGameKeyEventHandlerBase, eventListenerInterface::jOverloadType(:EventListenerInterface))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         AllBinary.remove(this.list, eventListenerInterface)
-        AllBinary.removeListener(this, eventListenerInterface)
+        jSuperInvoke(AllBinary.removeListener, BasicEventHandler, this, eventListenerInterface)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function fireEvent(this::DownGameKeyEventHandlerBase, eventObject)
+function fireEvent(this::DownGameKeyEventHandlerBase, eventObject::jOverloadType(:AllBinaryEventObject))
         let
             local index::Int32 = AllBinary.size(this.list)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             try
                 local playerGameInput = (this.list.objectArray[index + 1])
@@ -113,12 +128,12 @@ function fireEvent(this::DownGameKeyEventHandlerBase, eventObject)
             end
             end
         end
-        AllBinary.fireEvent(this, eventObject)
+        jSuperInvoke(AllBinary.fireEvent, BasicEventHandler, this, eventObject)
         nothing
 end
 
 
-function process(this::DownGameKeyEventHandlerBase, eventObject, eventListenerInterface)
+function process(this::DownGameKeyEventHandlerBase, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local downGameKeyEventListenerInterface = (eventListenerInterface)
         AllBinary.onDownGameKeyEvent(downGameKeyEventListenerInterface, (eventObject))
         nothing
@@ -126,13 +141,13 @@ end
 
 
 function toString(this::DownGameKeyEventHandlerBase)
-        local stringBuffer = newStringMaker()
-        AllBinary.append(stringBuffer, AllBinary.toString(this))
+        local stringBuffer = AllBinary.newStringMaker()
+        AllBinary.append(stringBuffer, jSuperInvoke(AllBinary.toString, BasicEventHandler, this))
         AllBinary.append(stringBuffer, staticGet_TOTAL_LISTENERS(DownGameKeyEventHandlerBase))
         AllBinary.appendint(stringBuffer, AllBinary.size(this.list))
         local eventListenerInterface = nothing
         local size::Int32 = AllBinary.size(this.list)
-        local index::Int32 = Int32(0)
+        local index::Int32 = (0 % Int32)
         while index < size
             try
                 eventListenerInterface = (AllBinary.get(this.list, index))

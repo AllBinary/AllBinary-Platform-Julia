@@ -97,6 +97,7 @@ function initDomData(this::DomData)
 end
 
 function newDomData()
+    initializeJavaClass(DomData)
     this = DomData()
     initDomData(this)
     this

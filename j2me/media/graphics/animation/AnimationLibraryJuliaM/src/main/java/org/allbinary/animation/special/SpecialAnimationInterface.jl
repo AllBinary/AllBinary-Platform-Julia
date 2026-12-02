@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.special
+# java-import org.allbinary.animation.IndexedAnimationInterface
+# java-interfaces SpecialAnimationInterface IndexedAnimationInterface
 
 # Java interface SpecialAnimationInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type SpecialAnimationInterface <: JObject end

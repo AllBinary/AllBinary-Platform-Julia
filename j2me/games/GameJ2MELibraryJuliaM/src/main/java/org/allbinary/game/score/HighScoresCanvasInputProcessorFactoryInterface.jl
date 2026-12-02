@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import org.allbinary.game.score.displayable.HighScoresCanvas
 
 # Java interface HighScoresCanvasInputProcessorFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type HighScoresCanvasInputProcessorFactoryInterface <: JObject end

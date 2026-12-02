@@ -14,11 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.threed
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.midlet.MIDlet
+# java-interfaces SWTJOGLProcessor Runnable
 
 #SWTWithoutJOGL
 mutable struct SWTJOGLProcessor <: JObject
     glHolder::Any
-    SWTJOGLProcessor() = new()
+    SWTJOGLProcessor() = new(nothing)
 end
 
 const SWTJOGLProcessor_instanceValue = Ref{Any}(nothing)
@@ -26,7 +29,7 @@ const SWTJOGLProcessor_instanceSet = Ref(false)
 function staticGet_instance(::Type{SWTJOGLProcessor})
     if !SWTJOGLProcessor_instanceSet[]
         SWTJOGLProcessor_instanceSet[] = true
-        SWTJOGLProcessor_instanceValue[] = newSWTJOGLProcessor()
+        SWTJOGLProcessor_instanceValue[] = AllBinary.newSWTJOGLProcessor()
     end
     SWTJOGLProcessor_instanceValue[]
 end
@@ -36,14 +39,14 @@ function staticSet_instance(::Type{SWTJOGLProcessor}, value)
 end
 
 function initFieldsSWTJOGLProcessor(this::SWTJOGLProcessor)
-    this.glHolder = nothing
-    this.glHolder = newGLHolder() #= Java anonymous class body: implement it as a named type
-        
-
-function run(this::SWTJOGLProcessor, renderer)
+    this.glHolder = (let jObject = JAnonymous_org_allbinary_graphics_threed_SWTJOGLProcessor_1()
+    jObject.jmethod1 = function (jAnonThis, renderer)
             nothing
         nothing
-end =#
+    end
+    jAnonymousInit(jObject, :GLHolder)
+    jObject
+end)
     nothing
 end
 
@@ -121,7 +124,7 @@ function addListener(this::SWTJOGLProcessor)
 end
 
 
-function addListeners(this::SWTJOGLProcessor, midlet)
+function addListeners(this::SWTJOGLProcessor, midlet::jOverloadType(:MIDlet))
         nothing
         nothing
 end
@@ -145,28 +148,37 @@ function setCustom(this::SWTJOGLProcessor, width, height, ratio)
 end
 
 
-function setRatioProcessor(this::SWTJOGLProcessor, ratioProcessor)
+function setRatioProcessor(this::SWTJOGLProcessor, ratioProcessor::jOverloadType(:RatioProcessor))
         nothing
         nothing
 end
 
 
-function charWidth(this::SWTJOGLProcessor, font, ch)
+function charWidth(this::SWTJOGLProcessor, font::jOverloadType(:Font), ch)
         throw(jNewException("RuntimeException", ""))
 end
 
 
-function charsWidth(this::SWTJOGLProcessor, font, ch, offset, length)
+function charsWidth(this::SWTJOGLProcessor, font::jOverloadType(:Font), ch, offset, length)
         throw(jNewException("RuntimeException", ""))
 end
 
 
-function stringWidth(this::SWTJOGLProcessor, font, str)
+function stringWidth(this::SWTJOGLProcessor, font::jOverloadType(:Font), str)
         throw(jNewException("RuntimeException", ""))
 end
 
 
-function substringWidth(this::SWTJOGLProcessor, font, str, offset, len)
+function substringWidth(this::SWTJOGLProcessor, font::jOverloadType(:Font), str, offset, len)
         throw(jNewException("RuntimeException", ""))
+end
+
+# extends GLHolder: Java anonymous class
+mutable struct JAnonymous_org_allbinary_graphics_threed_SWTJOGLProcessor_1 <: JObject
+    jmethod1::Any
+    JAnonymous_org_allbinary_graphics_threed_SWTJOGLProcessor_1() = new()
+end
+function run(this::JAnonymous_org_allbinary_graphics_threed_SWTJOGLProcessor_1, renderer)
+    this.jmethod1(this, renderer)
 end
 

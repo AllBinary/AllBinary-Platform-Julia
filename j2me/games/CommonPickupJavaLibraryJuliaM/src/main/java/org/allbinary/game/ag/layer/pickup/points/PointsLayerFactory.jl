@@ -14,15 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.points
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerFactoryInterface
+# java-interfaces PointsLayerFactory AllBinaryLayerFactoryInterface
 
 mutable struct PointsLayerFactory <: JObject
     points::Int32
-    PointsLayerFactory() = new()
+    PointsLayerFactory() = new(Int32(0))
 end
 
 
 function initFieldsPointsLayerFactory(this::PointsLayerFactory)
-    this.points = Int32(0)
     
     nothing
 end
@@ -35,6 +37,7 @@ function initPointsLayerFactory(this::PointsLayerFactory, points)
 end
 
 function newPointsLayerFactory(points)
+    initializeJavaClass(PointsLayerFactory)
     this = PointsLayerFactory()
     initPointsLayerFactory(this, points)
     this
@@ -42,6 +45,6 @@ end
 
 
 function getInstance(this::PointsLayerFactory)
-        return newPointsLayer(this.points)
+        return AllBinary.newPointsLayer(this.points)
 end
 

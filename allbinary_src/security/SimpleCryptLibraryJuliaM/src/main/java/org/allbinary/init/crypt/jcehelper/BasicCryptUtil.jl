@@ -14,12 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.init.crypt.jcehelper
+# java-import java.io.ByteArrayInputStream
+# java-import java.io.ByteArrayOutputStream
+# java-import java.io.InputStream
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
 
 mutable struct BasicCryptUtil <: JObject
     logUtil::Any
     tsUtil::Any
     XML_START::Any
-    BasicCryptUtil() = new()
+    BasicCryptUtil() = new(nothing, nothing, nothing)
 end
 
 const BasicCryptUtil_instanceValue = Ref{Any}(nothing)
@@ -27,7 +32,7 @@ const BasicCryptUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{BasicCryptUtil})
     if !BasicCryptUtil_instanceSet[]
         BasicCryptUtil_instanceSet[] = true
-        BasicCryptUtil_instanceValue[] = newBasicCryptUtil()
+        BasicCryptUtil_instanceValue[] = AllBinary.newBasicCryptUtil()
     end
     BasicCryptUtil_instanceValue[]
 end
@@ -37,9 +42,6 @@ function staticSet_instance(::Type{BasicCryptUtil}, value)
 end
 
 function initFieldsBasicCryptUtil(this::BasicCryptUtil)
-    this.logUtil = nothing
-    this.tsUtil = nothing
-    this.XML_START = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.tsUtil = AllBinary.getInstance(TsUtil)
     this.XML_START = "<?xml"
@@ -62,12 +64,12 @@ function getInstance(::Type{BasicCryptUtil})
 end
 
 
-function getDecryptedInputStream(this::BasicCryptUtil, inputStream, cryptInterface)
-        local buffer = newByteArrayOutputStream()
+function getDecryptedInputStream(this::BasicCryptUtil, inputStream::jOverloadType(:InputStream), cryptInterface::jOverloadType(:CryptInterface))
+        local buffer = AllBinary.newByteArrayOutputStream()
         local ch::Int32 = Int32(0)
         while true
             ch = AllBinary.read(inputStream)
-            if ch == -Int32(1)
+            if ch == -(1 % Int32)
                 break
             end
             AllBinary.write(buffer, ch)
@@ -75,9 +77,9 @@ function getDecryptedInputStream(this::BasicCryptUtil, inputStream, cryptInterfa
         local decrypted = AllBinary.decrypt(cryptInterface, AllBinary.toByteArray(buffer))
         local decryptedString = decrypted
         local index::Int32 = jIndexOf(decryptedString, this.XML_START)
-        if index > Int32(0)
+        if index > (0 % Int32)
             decryptedString = jSubstring(decryptedString, index)
         end
-        return newByteArrayInputStream(AllBinary.getByteArray(this.tsUtil, decryptedString))
+        return AllBinary.newByteArrayInputStream(AllBinary.getByteArray(this.tsUtil, decryptedString))
 end
 

@@ -14,36 +14,38 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.form.item.ABCustomItem
 
 # extends ItemIndexPaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MultipleScrollSelectionFormVerticalPaintable <: JObject
     multipleScrollSelectionForm::Any
-    MultipleScrollSelectionFormVerticalPaintable() = new()
+    MultipleScrollSelectionFormVerticalPaintable() = new(nothing)
 end
 
 
 function initFieldsMultipleScrollSelectionFormVerticalPaintable(this::MultipleScrollSelectionFormVerticalPaintable)
-    this.multipleScrollSelectionForm = nothing
     
     nothing
 end
 
 
-function initMultipleScrollSelectionFormVerticalPaintable(this::MultipleScrollSelectionFormVerticalPaintable, multipleScrollSelectionForm)
-        initItemIndexPaintable(this)
+function initMultipleScrollSelectionFormVerticalPaintable(this::MultipleScrollSelectionFormVerticalPaintable, multipleScrollSelectionForm::jOverloadType(:MultipleScrollSelectionHorizontalForm))
+        jInitBase(:ItemIndexPaintable, this)
         initFieldsMultipleScrollSelectionFormVerticalPaintable(this)
         this.multipleScrollSelectionForm = multipleScrollSelectionForm
         nothing
 end
 
-function newMultipleScrollSelectionFormVerticalPaintable(multipleScrollSelectionForm)
+function newMultipleScrollSelectionFormVerticalPaintable(multipleScrollSelectionForm::jOverloadType(:MultipleScrollSelectionHorizontalForm))
+    initializeJavaClass(MultipleScrollSelectionFormVerticalPaintable)
     this = MultipleScrollSelectionFormVerticalPaintable()
     initMultipleScrollSelectionFormVerticalPaintable(this, multipleScrollSelectionForm)
     this
 end
 
 
-function paint(this::MultipleScrollSelectionFormVerticalPaintable, graphics, index, item, dx, dy)
+function paint(this::MultipleScrollSelectionFormVerticalPaintable, graphics::jOverloadType(:Graphics), index, item::jOverloadType(:ABCustomItem), dx, dy)
         return AllBinary.paintVertical(this.multipleScrollSelectionForm, graphics, index, item, dx, dy)
 end
 

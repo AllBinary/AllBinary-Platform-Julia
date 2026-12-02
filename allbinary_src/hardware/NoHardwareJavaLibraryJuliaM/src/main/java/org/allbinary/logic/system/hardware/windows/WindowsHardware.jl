@@ -14,6 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.windows
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.system.hardware.HardwareInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.BridgeInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.CpuInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.EthernetInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.FireWireInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.HardDriveControllerInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.MediaInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.UsbInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.VideoInterface
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces WindowsHardware HardwareInterface
 
 mutable struct WindowsHardware <: JObject
     WindowsHardware() = new()
@@ -32,6 +49,7 @@ function initWindowsHardware(this::WindowsHardware)
 end
 
 function newWindowsHardware()
+    initializeJavaClass(WindowsHardware)
     this = WindowsHardware()
     initWindowsHardware(this)
     this
@@ -103,12 +121,12 @@ function toString(this::WindowsHardware)
 end
 
 
-function compareTo(this::WindowsHardware, hardwareInterface)
+function compareTo(this::WindowsHardware, hardwareInterface::jOverloadType(:HardwareInterface))
         return true
 end
 
 
-function difference(this::WindowsHardware, hardwareInterface)
+function difference(this::WindowsHardware, hardwareInterface::jOverloadType(:HardwareInterface))
         return AllBinary.getInstance(StdUtil).NULL_TABLE
 end
 

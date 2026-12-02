@@ -14,22 +14,24 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListUtil
 
 # extends BaseTouchInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NoButtonsBuilder <: JObject
     logUtil::Any
-    NoButtonsBuilder() = new()
+    NoButtonsBuilder() = new(nothing)
 end
 
 
 function initFieldsNoButtonsBuilder(this::NoButtonsBuilder)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
 
 function initNoButtonsBuilder(this::NoButtonsBuilder)
-    initBaseTouchInput(this)
+    jInitBase(:BaseTouchInput, this)
     initFieldsNoButtonsBuilder(this)
 end
 

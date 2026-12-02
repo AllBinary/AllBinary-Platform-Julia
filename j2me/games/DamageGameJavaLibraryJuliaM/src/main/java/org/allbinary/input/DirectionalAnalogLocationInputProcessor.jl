@@ -14,6 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input
+# java-import org.allbinary.android.input.motion.AnalogLocationInputProcessor
+# java-import org.allbinary.game.input.GameInputProcessor
+# java-import org.allbinary.game.input.GameKeyEventSourceInterface
+# java-import org.allbinary.game.input.GameKeyFactory
+# java-import org.allbinary.game.input.analog.AnalogLocationInput
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.game.input.event.GameKeyEventFactory
+# java-import org.allbinary.graphics.CustomGPoint
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces DirectionalAnalogLocationInputProcessor GameKeyEventSourceInterface
 
 # extends AnalogLocationInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DirectionalAnalogLocationInputProcessor <: JObject
@@ -26,20 +38,11 @@ mutable struct DirectionalAnalogLocationInputProcessor <: JObject
     downGameKeyEvent::Any
     leftTriggerGameKeyEvent::Any
     rightTriggerGameKeyEvent::Any
-    DirectionalAnalogLocationInputProcessor() = new()
+    DirectionalAnalogLocationInputProcessor() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsDirectionalAnalogLocationInputProcessor(this::DirectionalAnalogLocationInputProcessor)
-    this.logUtil = nothing
-    this.inputProcessorArray = nothing
-    this.gameKeyFactory = nothing
-    this.leftGameKeyEvent = nothing
-    this.rightGameKeyEvent = nothing
-    this.upGameKeyEvent = nothing
-    this.downGameKeyEvent = nothing
-    this.leftTriggerGameKeyEvent = nothing
-    this.rightTriggerGameKeyEvent = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     this.gameKeyFactory = AllBinary.getInstance(GameKeyFactory)
@@ -54,7 +57,7 @@ end
 
 
 function initDirectionalAnalogLocationInputProcessor(this::DirectionalAnalogLocationInputProcessor, inputProcessorArray)
-        initAnalogLocationInputProcessor(this)
+        jInitBase(:AnalogLocationInputProcessor, this)
         initFieldsDirectionalAnalogLocationInputProcessor(this)
         this.inputProcessorArray = inputProcessorArray
         try
@@ -72,13 +75,14 @@ function initDirectionalAnalogLocationInputProcessor(this::DirectionalAnalogLoca
 end
 
 function newDirectionalAnalogLocationInputProcessor(inputProcessorArray)
+    initializeJavaClass(DirectionalAnalogLocationInputProcessor)
     this = DirectionalAnalogLocationInputProcessor()
     initDirectionalAnalogLocationInputProcessor(this, inputProcessorArray)
     this
 end
 
 
-function process(this::DirectionalAnalogLocationInputProcessor, allbinaryLayerManager, analogLocationInput)
+function process(this::DirectionalAnalogLocationInputProcessor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), analogLocationInput::jOverloadType(:AnalogLocationInput))
         try
             local customGPoint = nothing
             customGPoint = AllBinary.getCustomGPoint(analogLocationInput)
@@ -86,20 +90,20 @@ function process(this::DirectionalAnalogLocationInputProcessor, allbinaryLayerMa
             local y::Int32 = AllBinary.getY(customGPoint)
             local leftTrigger::Int32 = AllBinary.getLeftTrigger(analogLocationInput)
             local rightTrigger::Int32 = AllBinary.getRightTrigger(analogLocationInput)
-            if x < Int32(0)
+            if x < (0 % Int32)
                 AllBinary.processAnalog(this.inputProcessorArray[AllBinary.getKey(this.leftGameKeyEvent) + 1], allbinaryLayerManager, this.leftGameKeyEvent, x)
-            elseif x > Int32(0)
+            elseif x > (0 % Int32)
                 AllBinary.processAnalog(this.inputProcessorArray[AllBinary.getKey(this.rightGameKeyEvent) + 1], allbinaryLayerManager, this.rightGameKeyEvent, x)
             end
-            if y < Int32(0)
+            if y < (0 % Int32)
                 AllBinary.processAnalog(this.inputProcessorArray[AllBinary.getKey(this.downGameKeyEvent) + 1], allbinaryLayerManager, this.downGameKeyEvent, y)
-            elseif y > Int32(0)
+            elseif y > (0 % Int32)
                 AllBinary.processAnalog(this.inputProcessorArray[AllBinary.getKey(this.upGameKeyEvent) + 1], allbinaryLayerManager, this.upGameKeyEvent, y)
             end
-            if leftTrigger > Int32(0)
+            if leftTrigger > (0 % Int32)
                 AllBinary.processAnalog(this.inputProcessorArray[AllBinary.getKey(this.leftTriggerGameKeyEvent) + 1], allbinaryLayerManager, this.leftTriggerGameKeyEvent, leftTrigger)
             end
-            if rightTrigger > Int32(0)
+            if rightTrigger > (0 % Int32)
                 AllBinary.processAnalog(this.inputProcessorArray[AllBinary.getKey(this.rightTriggerGameKeyEvent) + 1], allbinaryLayerManager, this.rightTriggerGameKeyEvent, rightTrigger)
             end
         catch e
@@ -111,6 +115,6 @@ end
 
 
 function getSourceId(this::DirectionalAnalogLocationInputProcessor)
-        return Int32(0)
+        return (0 % Int32)
 end
 

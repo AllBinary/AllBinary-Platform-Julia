@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.logic.communication.log.PreLogUtil
 
 mutable struct ForcedLogUtil <: JObject
     ForcedLogUtil() = new()

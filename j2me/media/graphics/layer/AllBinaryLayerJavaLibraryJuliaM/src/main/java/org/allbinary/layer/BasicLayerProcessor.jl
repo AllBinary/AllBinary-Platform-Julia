@@ -14,11 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct BasicLayerProcessor <: JObject
     logUtil::Any
     list::Any
-    BasicLayerProcessor() = new()
+    BasicLayerProcessor() = new(nothing, nothing)
 end
 
 const BasicLayerProcessor_NULL_LAYER_PROCESSORValue = Ref{Any}(nothing)
@@ -26,7 +30,7 @@ const BasicLayerProcessor_NULL_LAYER_PROCESSORSet = Ref(false)
 function staticGet_NULL_LAYER_PROCESSOR(::Type{BasicLayerProcessor})
     if !BasicLayerProcessor_NULL_LAYER_PROCESSORSet[]
         BasicLayerProcessor_NULL_LAYER_PROCESSORSet[] = true
-        BasicLayerProcessor_NULL_LAYER_PROCESSORValue[] = newBasicLayerProcessor()
+        BasicLayerProcessor_NULL_LAYER_PROCESSORValue[] = AllBinary.newBasicLayerProcessor()
     end
     BasicLayerProcessor_NULL_LAYER_PROCESSORValue[]
 end
@@ -36,10 +40,8 @@ function staticSet_NULL_LAYER_PROCESSOR(::Type{BasicLayerProcessor}, value)
 end
 
 function initFieldsBasicLayerProcessor(this::BasicLayerProcessor)
-    this.logUtil = nothing
-    this.list = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -51,13 +53,14 @@ function initBasicLayerProcessor(this::BasicLayerProcessor)
 end
 
 function newBasicLayerProcessor()
+    initializeJavaClass(BasicLayerProcessor)
     this = BasicLayerProcessor()
     initBasicLayerProcessor(this)
     this
 end
 
 
-function add(this::BasicLayerProcessor, layerInterface)
+function add(this::BasicLayerProcessor, layerInterface::jOverloadType(:AllBinaryLayer))
         if !AllBinary.contains(this.list, layerInterface)
             AllBinary.add(this.list, layerInterface)
         end
@@ -65,7 +68,7 @@ function add(this::BasicLayerProcessor, layerInterface)
 end
 
 
-function process(this::BasicLayerProcessor, allBinaryLayerManager)
+function process(this::BasicLayerProcessor, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         throw(jNewException("Exception", AllBinary.getInstance(CommonStrings).NOT_IMPLEMENTED))
         nothing
 end

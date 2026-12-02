@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.graphics.opengles.OpenGLFeatureFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.system.Memory
 
 mutable struct SpecialMessageUtil <: JObject
     SpecialMessageUtil() = new()
@@ -24,7 +29,7 @@ const SpecialMessageUtil_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{SpecialMessageUtil})
     if !SpecialMessageUtil_SINGLETONSet[]
         SpecialMessageUtil_SINGLETONSet[] = true
-        SpecialMessageUtil_SINGLETONValue[] = newSpecialMessageUtil()
+        SpecialMessageUtil_SINGLETONValue[] = AllBinary.newSpecialMessageUtil()
     end
     SpecialMessageUtil_SINGLETONValue[]
 end
@@ -54,7 +59,7 @@ end
 
 
 function get(this::SpecialMessageUtil)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, AllBinary.getInfo(Memory))
         AllBinary.append(stringBuffer, AllBinary.getInstance(CommonSeps).SPACE)
         AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(GameStatisticsFactory)))

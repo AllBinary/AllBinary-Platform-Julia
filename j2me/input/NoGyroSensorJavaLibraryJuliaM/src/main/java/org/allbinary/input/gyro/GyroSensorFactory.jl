@@ -49,7 +49,7 @@ end
 
 
 function init(::Type{GyroSensorFactory})
-        staticSet_allBinaryGyroSensor(GyroSensorFactory, newNoGyroSensor())
+        staticSet_allBinaryGyroSensor(GyroSensorFactory, AllBinary.newNoGyroSensor())
         nothing
 end
 

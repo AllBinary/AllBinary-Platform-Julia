@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct PrimitiveLongUtil <: JObject
     logUtil::Any
@@ -23,32 +26,25 @@ mutable struct PrimitiveLongUtil <: JObject
     charArray::Any
     currentTotalDigits::Int32
     primitiveLongSingleton::Any
-    PrimitiveLongUtil() = new()
+    PrimitiveLongUtil() = new(nothing, Int32(0), Int32(0), Int32(0), nothing, Int32(0), nothing)
 end
 
 
 function initFieldsPrimitiveLongUtil(this::PrimitiveLongUtil)
-    this.logUtil = nothing
-    this.powerOfTen = Int32(0)
-    this.maxValue = Int32(0)
-    this.maxDigits = Int32(0)
-    this.charArray = nothing
-    this.currentTotalDigits = Int32(0)
-    this.primitiveLongSingleton = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     
     
     
-    this.currentTotalDigits = Int32(0)
+    
     this.primitiveLongSingleton = AllBinary.getInstance(PrimitiveLongSingleton)
     nothing
 end
 
 
 function createPowerOfTen(::Type{PrimitiveLongUtil}, powerOfTen)
-        local primitiveLongUtil = newPrimitiveLongUtil(powerOfTen, AllBinary.getInstance(NullUtil).NULL_OBJECT)
-        if powerOfTen % Int32(10) != Int32(0)
+        local primitiveLongUtil = AllBinary.newPrimitiveLongUtil(powerOfTen, AllBinary.getInstance(NullUtil).NULL_OBJECT)
+        if powerOfTen % (10 % Int32) != (0 % Int32)
             local logUtil = AllBinary.getInstance(LogUtil)
             local commonStrings = AllBinary.getInstance(CommonStrings)
             AllBinary.put(logUtil, commonStrings.EXCEPTION, primitiveLongUtil, commonStrings.CONSTRUCTOR, jNewException("Exception", "Max must be power of 10"))
@@ -61,12 +57,13 @@ function initPrimitiveLongUtil(this::PrimitiveLongUtil, powerOfTen, unused)
         initFieldsPrimitiveLongUtil(this)
         this.maxDigits = AllBinary.getTotalDigits(AllBinary.getInstance(MathUtil), powerOfTen)
         this.powerOfTen = powerOfTen
-        this.maxValue = (powerOfTen * Int32(10)) - Int32(1)
+        this.maxValue = (powerOfTen * (10 % Int32)) - (1 % Int32)
         this.charArray = jNewArray(UInt16, this.maxDigits, UInt16(0))
         nothing
 end
 
 function newPrimitiveLongUtil(powerOfTen, unused)
+    initializeJavaClass(PrimitiveLongUtil)
     this = PrimitiveLongUtil()
     initPrimitiveLongUtil(this, powerOfTen, unused)
     this
@@ -74,28 +71,28 @@ end
 
 
 function getCharArray(this::PrimitiveLongUtil, value)
-        if value < Int32(10)
-            AllBinary.setCurrentTotalDigits(this, Int32(1))
+        if value < (10 % Int32)
+            AllBinary.setCurrentTotalDigits(this, (1 % Int32))
             return this.primitiveLongSingleton.NUMBER_CHAR_ARRAYS[value + 1]
         end
         if value > this.maxValue
-            AllBinary.setCurrentTotalDigits(this, Int32(3))
+            AllBinary.setCurrentTotalDigits(this, (3 % Int32))
             return this.primitiveLongSingleton.UNK
         end
-        local index::Int32 = Int32(0)
+        local index::Int32 = (0 % Int32)
         local div::Int32 = this.powerOfTen
-        local lastValue::Int32 = Int32(0)
-        while div >= Int32(1)
-            local digit::Int32 = (value - lastValue) ÷ div
-            if digit >= Int32(0) && digit < Int32(10)
-                if digit == Int32(0) && index == Int32(0)
+        local lastValue::Int32 = (0 % Int32)
+        while div >= (1 % Int32)
+            local digit::Int32 = jDivide((value - lastValue), div)
+            if digit >= (0 % Int32) && digit < (10 % Int32)
+                if digit == (0 % Int32) && index == (0 % Int32)
                     nothing
                 else
                     this.charArray[(let old = index; index += Int32(1); old end) + 1] = this.primitiveLongSingleton.NUMBER_CHAR_ARRAY[digit + 1]
                 end
                 lastValue += digit * div
             end
-            div = div ÷ Int32(10)
+            div = jDivide(div, (10 % Int32))
         end
         AllBinary.setCurrentTotalDigits(this, index)
         return this.charArray

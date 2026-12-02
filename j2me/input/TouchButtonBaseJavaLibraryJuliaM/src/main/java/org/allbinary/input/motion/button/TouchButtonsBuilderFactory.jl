@@ -24,7 +24,7 @@ const TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYSet = Ref(false)
 function staticGet_NO_TOUCH_BUTTON_BUILDER_FACTORY(::Type{TouchButtonsBuilderFactory})
     if !TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYSet[]
         TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYSet[] = true
-        TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYValue[] = newTouchButtonsBuilderFactory()
+        TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYValue[] = AllBinary.newTouchButtonsBuilderFactory()
     end
     TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYValue[]
 end

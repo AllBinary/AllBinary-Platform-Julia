@@ -14,36 +14,37 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.font
+# java-import javax.microedition.lcdui.Graphics
 
 # extends MyFontProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct UpdateMyFontProcessor <: JObject
     updateMeasurementProcessor::Any
-    UpdateMyFontProcessor() = new()
+    UpdateMyFontProcessor() = new(nothing)
 end
 
 
 function initFieldsUpdateMyFontProcessor(this::UpdateMyFontProcessor)
-    this.updateMeasurementProcessor = nothing
     
     nothing
 end
 
 
-function initUpdateMyFontProcessor(this::UpdateMyFontProcessor, keyValueDrawCharArray)
-        initMyFontProcessor(this)
+function initUpdateMyFontProcessor(this::UpdateMyFontProcessor, keyValueDrawCharArray::jOverloadType(:UpdateMyFontInterface))
+        jInitBase(:MyFontProcessor, this)
         initFieldsUpdateMyFontProcessor(this)
         this.updateMeasurementProcessor = keyValueDrawCharArray
         nothing
 end
 
-function newUpdateMyFontProcessor(keyValueDrawCharArray)
+function newUpdateMyFontProcessor(keyValueDrawCharArray::jOverloadType(:UpdateMyFontInterface))
+    initializeJavaClass(UpdateMyFontProcessor)
     this = UpdateMyFontProcessor()
     initUpdateMyFontProcessor(this, keyValueDrawCharArray)
     this
 end
 
 
-function process(this::UpdateMyFontProcessor, graphics)
+function process(this::UpdateMyFontProcessor, graphics::jOverloadType(:Graphics))
         AllBinary.updateMeasurement(this.updateMeasurementProcessor, graphics)
         nothing
 end

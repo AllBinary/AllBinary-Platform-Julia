@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+# java-import javax.microedition.lcdui.Graphics
 
 # extends Layer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullLayer <: JObject
@@ -25,7 +26,7 @@ const NullLayer_instanceSet = Ref(false)
 function staticGet_instance(::Type{NullLayer})
     if !NullLayer_instanceSet[]
         NullLayer_instanceSet[] = true
-        NullLayer_instanceValue[] = newNullLayer()
+        NullLayer_instanceValue[] = AllBinary.newNullLayer()
     end
     NullLayer_instanceValue[]
 end
@@ -45,18 +46,19 @@ end
 
 
 function initNullLayer(this::NullLayer)
-        initLayer(this, Int32(0), Int32(0))
+        jInitBase(:Layer, this, (0 % Int32), (0 % Int32))
         nothing
 end
 
 function newNullLayer()
+    initializeJavaClass(NullLayer)
     this = NullLayer()
     initNullLayer(this)
     this
 end
 
 
-function paint(this::NullLayer, graphics)
+function paint(this::NullLayer, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

@@ -14,6 +14,29 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import java.io.ByteArrayInputStream
+# java-import java.io.ByteArrayOutputStream
+# java-import java.io.DataInputStream
+# java-import java.io.DataOutputStream
+# java-import javax.microedition.rms.RecordEnumeration
+# java-import javax.microedition.rms.RecordStore
+# java-import javax.microedition.rms.RecordStoreException
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.game.GameInfo
+# java-import org.allbinary.game.configuration.persistance.NullRecordComparator
+# java-import org.allbinary.game.configuration.persistance.NullRecordFilter
+# java-import org.allbinary.game.configuration.persistance.NullRecordStore
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.java.exception.ExceptionUtil
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
+# java-import org.allbinary.persistance.PlatformRecordIdUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct HighScoreNamePersistanceSingleton <: JObject
     logUtil::Any
@@ -23,7 +46,7 @@ mutable struct HighScoreNamePersistanceSingleton <: JObject
     RECORD_ID::Any
     name::Any
     nameBasicArrayList::Any
-    HighScoreNamePersistanceSingleton() = new()
+    HighScoreNamePersistanceSingleton() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const HighScoreNamePersistanceSingleton_SINGLETONValue = Ref{Any}(nothing)
@@ -31,7 +54,7 @@ const HighScoreNamePersistanceSingleton_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{HighScoreNamePersistanceSingleton})
     if !HighScoreNamePersistanceSingleton_SINGLETONSet[]
         HighScoreNamePersistanceSingleton_SINGLETONSet[] = true
-        HighScoreNamePersistanceSingleton_SINGLETONValue[] = newHighScoreNamePersistanceSingleton()
+        HighScoreNamePersistanceSingleton_SINGLETONValue[] = AllBinary.newHighScoreNamePersistanceSingleton()
     end
     HighScoreNamePersistanceSingleton_SINGLETONValue[]
 end
@@ -41,20 +64,13 @@ function staticSet_SINGLETON(::Type{HighScoreNamePersistanceSingleton}, value)
 end
 
 function initFieldsHighScoreNamePersistanceSingleton(this::HighScoreNamePersistanceSingleton)
-    this.logUtil = nothing
-    this.tsUtil = nothing
-    this.commonStrings = nothing
-    this.platformRecordIdUtil = nothing
-    this.RECORD_ID = nothing
-    this.name = nothing
-    this.nameBasicArrayList = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.tsUtil = AllBinary.getInstance(TsUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.platformRecordIdUtil = AllBinary.getInstance(PlatformRecordIdUtil)
     this.RECORD_ID = "_SN"
     this.name = AllBinary.getInstance(StringUtil).EMPTY_STRING
-    this.nameBasicArrayList = newBasicArrayListD()
+    this.nameBasicArrayList = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -80,10 +96,10 @@ function clear(this::HighScoreNamePersistanceSingleton)
 end
 
 
-function deleteAll(this::HighScoreNamePersistanceSingleton, abeClientInformation, gameInfo)
+function deleteAll(this::HighScoreNamePersistanceSingleton, abeClientInformation::jOverloadType(:AbeClientInformationInterface), gameInfo::jOverloadType(:GameInfo))
         local size::Int32 = AllBinary.size(this.nameBasicArrayList)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             local integer = (this.nameBasicArrayList.objectArray[index + 1])
@@ -98,15 +114,15 @@ function deleteAll(this::HighScoreNamePersistanceSingleton, abeClientInformation
 end
 
 
-function getRecordId(this::HighScoreNamePersistanceSingleton, abeClientInformation)
+function getRecordId(this::HighScoreNamePersistanceSingleton, abeClientInformation::jOverloadType(:AbeClientInformationInterface))
         return AllBinary.getRecordId(this.platformRecordIdUtil, abeClientInformation, this.RECORD_ID)
 end
 
 
-function delete(this::HighScoreNamePersistanceSingleton, abeClientInformation, gameInfo, deleteId)
+function delete(this::HighScoreNamePersistanceSingleton, abeClientInformation::jOverloadType(:AbeClientInformationInterface), gameInfo::jOverloadType(:GameInfo), deleteId)
         local recordStore = staticGet_NULL_RECORD_STORE(NullRecordStore)
         try
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Deleting: "), deleteId)), this, this.commonStrings.delete)
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "Deleting: "), deleteId)), this, this.commonStrings.delete)
             recordStore = AllBinary.openRecordStore(RecordStore, AllBinary.getRecordId(this, abeClientInformation), true)
             AllBinary.deleteRecord(recordStore, deleteId)
         catch e
@@ -126,7 +142,7 @@ function getIds(this::HighScoreNamePersistanceSingleton)
 end
 
 
-function load(this::HighScoreNamePersistanceSingleton, abeClientInformation, gameInfo)
+function load(this::HighScoreNamePersistanceSingleton, abeClientInformation::jOverloadType(:AbeClientInformationInterface), gameInfo::jOverloadType(:GameInfo))
         local recordStore = staticGet_NULL_RECORD_STORE(NullRecordStore)
         try
             if this.name == AllBinary.getInstance(StringUtil).EMPTY_STRING
@@ -139,11 +155,11 @@ function load(this::HighScoreNamePersistanceSingleton, abeClientInformation, gam
                 local inputStream = nothing
                 while AllBinary.hasNextElement(recordEnum)
                     local id::Int32 = AllBinary.nextRecordId(recordEnum)
-                    AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), LOADING_ID), id)), this, this.commonStrings.LOAD)
+                    AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), LOADING_ID), id)), this, this.commonStrings.LOAD)
                     recordAsBytes = AllBinary.getRecord(this.tsUtil, recordStore, id)
-                    byteArrayInputStream = newByteArrayInputStream(recordAsBytes)
-                    inputStream = newDataInputStream(byteArrayInputStream)
-                    while AllBinary.available(inputStream) > Int32(0)
+                    byteArrayInputStream = AllBinary.newByteArrayInputStream(recordAsBytes)
+                    inputStream = AllBinary.newDataInputStream(byteArrayInputStream)
+                    while AllBinary.available(inputStream) > (0 % Int32)
                         this.name = AllBinary.readUTF(inputStream)
                     end
                     AllBinary.add(this.nameBasicArrayList, AllBinary.getAt(smallIntegerSingletonFactory, id))
@@ -151,7 +167,7 @@ function load(this::HighScoreNamePersistanceSingleton, abeClientInformation, gam
             end
         catch e
             AllBinary.save(this, abeClientInformation, gameInfo, this.name)
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.commonStrings.EXCEPTION_LABEL), AllBinary.getStackTrace(AllBinary.getInstance(ExceptionUtil), e))), this, this.commonStrings.LOAD)
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.commonStrings.EXCEPTION_LABEL), AllBinary.getStackTrace(AllBinary.getInstance(ExceptionUtil), e))), this, this.commonStrings.LOAD)
         finally
             try
                 if recordStore !== nothing
@@ -166,16 +182,16 @@ function load(this::HighScoreNamePersistanceSingleton, abeClientInformation, gam
 end
 
 
-function save(this::HighScoreNamePersistanceSingleton, abeClientInformation, gameInfo, name)
+function save(this::HighScoreNamePersistanceSingleton, abeClientInformation::jOverloadType(:AbeClientInformationInterface), gameInfo::jOverloadType(:GameInfo), name)
         local recordStore = staticGet_NULL_RECORD_STORE(NullRecordStore)
         try
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Saving: "), name)), this, this.commonStrings.SAVE)
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Saving: "), name)), this, this.commonStrings.SAVE)
             recordStore = AllBinary.openRecordStore(RecordStore, AllBinary.getRecordId(this, abeClientInformation), true)
-            local byteArrayOutputStream = newByteArrayOutputStream()
-            local outputStream = newDataOutputStream(byteArrayOutputStream)
+            local byteArrayOutputStream = AllBinary.newByteArrayOutputStream()
+            local outputStream = AllBinary.newDataOutputStream(byteArrayOutputStream)
             AllBinary.writeUTF(outputStream, name)
             local savedGameBytes = AllBinary.toByteArray(byteArrayOutputStream)
-            AllBinary.addRecord(recordStore, savedGameBytes, Int32(0), jArrayLength(savedGameBytes))
+            AllBinary.addRecord(recordStore, savedGameBytes, (0 % Int32), jArrayLength(savedGameBytes))
             this.name = name
         catch e
             AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e)

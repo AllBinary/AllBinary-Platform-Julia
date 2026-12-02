@@ -14,29 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
+# java-import org.allbinary.thirdparty.store.LongArrayIdentifierInterface
+# java-interfaces StoreAppClientInformation LongArrayIdentifierInterface
 
 # extends AbeClientInformation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct StoreAppClientInformation <: JObject
     longArrayIdentifier::Any
-    StoreAppClientInformation() = new()
+    StoreAppClientInformation() = new(nothing)
 end
 
 
 function initFieldsStoreAppClientInformation(this::StoreAppClientInformation)
-    this.longArrayIdentifier = nothing
     
     nothing
 end
 
 
 function initStoreAppClientInformation(this::StoreAppClientInformation, name, version, specialName, shortName, longArrayIdentifier)
-        initAbeClientInformation(this, name, version, specialName, shortName)
+        jInitBase(:AbeClientInformation, this, name, version, specialName, shortName)
         initFieldsStoreAppClientInformation(this)
         this.longArrayIdentifier = longArrayIdentifier
         nothing
 end
 
 function newStoreAppClientInformation(name, version, specialName, shortName, longArrayIdentifier)
+    initializeJavaClass(StoreAppClientInformation)
     this = StoreAppClientInformation()
     initStoreAppClientInformation(this, name, version, specialName, shortName, longArrayIdentifier)
     this

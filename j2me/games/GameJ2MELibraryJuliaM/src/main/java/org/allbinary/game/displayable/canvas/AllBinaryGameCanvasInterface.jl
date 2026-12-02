@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
+# java-import org.allbinary.graphics.displayable.DisplayableInterface
+# java-interfaces AllBinaryGameCanvasInterface DisplayableInterface
 
 # Java interface AllBinaryGameCanvasInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type AllBinaryGameCanvasInterface <: JObject end

@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import javax.microedition.lcdui.Command
+# java-import javax.microedition.lcdui.CommandListener
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
+# java-interfaces NullAllBinaryGameCanvas AllBinaryGameCanvasInterface
 
 mutable struct NullAllBinaryGameCanvas <: JObject
     NullAllBinaryGameCanvas() = new()
@@ -24,7 +28,7 @@ const NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASSet = Ref(false)
 function staticGet_NULL_ALLBINARY_GAME_CANVAS(::Type{NullAllBinaryGameCanvas})
     if !NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASSet[]
         NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASSet[] = true
-        NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASValue[] = newNullAllBinaryGameCanvas()
+        NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASValue[] = AllBinary.newNullAllBinaryGameCanvas()
     end
     NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASValue[]
 end
@@ -53,7 +57,7 @@ function getLayerManager(this::NullAllBinaryGameCanvas)
 end
 
 
-function addCommand(this::NullAllBinaryGameCanvas, cmd)
+function addCommand(this::NullAllBinaryGameCanvas, cmd::jOverloadType(:Command))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
@@ -69,13 +73,13 @@ function getWidth(this::NullAllBinaryGameCanvas)
 end
 
 
-function removeCommand(this::NullAllBinaryGameCanvas, cmd)
+function removeCommand(this::NullAllBinaryGameCanvas, cmd::jOverloadType(:Command))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function setCommandListener(this::NullAllBinaryGameCanvas, l)
+function setCommandListener(this::NullAllBinaryGameCanvas, l::jOverloadType(:CommandListener))
         throw(jNewException("RuntimeException", ""))
         nothing
 end

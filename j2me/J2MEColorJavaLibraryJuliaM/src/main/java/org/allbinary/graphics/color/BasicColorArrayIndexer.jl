@@ -14,17 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.util.CircularIndexUtil
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
 
 mutable struct BasicColorArrayIndexer <: JObject
     basicColorArray::Any
     circularIndexUtil::Any
-    BasicColorArrayIndexer() = new()
+    BasicColorArrayIndexer() = new(nothing, nothing)
 end
 
 
 function initFieldsBasicColorArrayIndexer(this::BasicColorArrayIndexer)
-    this.basicColorArray = nothing
-    this.circularIndexUtil = nothing
     
     
     nothing
@@ -39,6 +41,7 @@ function initBasicColorArrayIndexer(this::BasicColorArrayIndexer, basicColorArra
 end
 
 function newBasicColorArrayIndexer(basicColorArray)
+    initializeJavaClass(BasicColorArrayIndexer)
     this = BasicColorArrayIndexer()
     initBasicColorArrayIndexer(this, basicColorArray)
     this

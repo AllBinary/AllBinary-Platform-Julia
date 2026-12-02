@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.image.GameFeatureImageCacheFactory
 
 mutable struct ImageCreationUtil <: JObject
     ImageCreationUtil() = new()
@@ -24,7 +26,7 @@ const ImageCreationUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ImageCreationUtil})
     if !ImageCreationUtil_instanceSet[]
         ImageCreationUtil_instanceSet[] = true
-        ImageCreationUtil_instanceValue[] = newImageCreationUtil()
+        ImageCreationUtil_instanceValue[] = AllBinary.newImageCreationUtil()
     end
     ImageCreationUtil_instanceValue[]
 end
@@ -50,6 +52,7 @@ function initImageCreationUtil(this::ImageCreationUtil)
 end
 
 function newImageCreationUtil()
+    initializeJavaClass(ImageCreationUtil)
     this = ImageCreationUtil()
     initImageCreationUtil(this)
     this
@@ -57,13 +60,13 @@ end
 
 
 function createImageWH(this::ImageCreationUtil, width, height)
-        local image = AllBinary.get(AllBinary.getInstance(GameFeatureImageCacheFactory), jClassName(this), width, height)
+        local image = AllBinary.get(AllBinary.getInstance(GameFeatureImageCacheFactory), getName(getClass(this)), width, height)
         return image
 end
 
 
 function createImage(this::ImageCreationUtil, width, height, maxScaleX, maxScaleY)
-        local image = AllBinary.get(AllBinary.getInstance(GameFeatureImageCacheFactory), jClassName(this), (jToInt32((Float32(width) * maxScaleX)) % Int32) + Int32(1), (jToInt32((Float32(height) * maxScaleY)) % Int32) + Int32(1))
+        local image = AllBinary.get(AllBinary.getInstance(GameFeatureImageCacheFactory), getName(getClass(this)), (jToInt32((Float32(width) * maxScaleX)) % Int32) + (1 % Int32), (jToInt32((Float32(height) * maxScaleY)) % Int32) + (1 % Int32))
         return image
 end
 

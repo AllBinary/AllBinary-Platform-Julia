@@ -14,13 +14,24 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.weapon.mine
+# java-import org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory
+# java-import org.allbinary.game.combat.weapon.WeaponProperties
+# java-import org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory
+# java-import org.allbinary.game.layer.pickup.IconLayerFactory
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerTypeFactory
+# java-import org.allbinary.game.layer.weapon.WeaponLayerCircularPool
+# java-import org.allbinary.game.score.ScoreableInterface
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.util.ABHashtable
 
 # extends CountedPickedUpLayerInterfaceFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MineCountedPickedUpLayerInterfaceFactory <: JObject
     weaponLayerCircularStaticPool::Any
     weaponProperties::Any
     smallIntegerSingletonFactory::Any
-    MineCountedPickedUpLayerInterfaceFactory() = new()
+    MineCountedPickedUpLayerInterfaceFactory() = new(nothing, nothing, nothing)
 end
 
 const MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = Ref{Any}(nothing)
@@ -38,29 +49,27 @@ function staticSet_pickedUpLayerInterfaceFactoryInterface(::Type{MineCountedPick
 end
 
 function initFieldsMineCountedPickedUpLayerInterfaceFactory(this::MineCountedPickedUpLayerInterfaceFactory)
-    this.weaponLayerCircularStaticPool = nothing
-    this.weaponProperties = nothing
-    this.smallIntegerSingletonFactory = nothing
     this.weaponLayerCircularStaticPool = AllBinary.getInstance(MineLayerCircularStaticPool)
-    this.weaponProperties = newWeaponProperties(-Int64(1), -Int64(1), Int32(0), Int32(8000), ((Int32(10)) % Int16))
+    this.weaponProperties = AllBinary.newWeaponProperties(-(1 % Int64), -(1 % Int64), (0 % Int32), (8000 % Int32), jNarrow(Int16, (10 % Int32)))
     this.smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
     nothing
 end
 
 
 function init(::Type{MineCountedPickedUpLayerInterfaceFactory})
-        staticSet_pickedUpLayerInterfaceFactoryInterface(MineCountedPickedUpLayerInterfaceFactory, newMineCountedPickedUpLayerInterfaceFactory())
+        staticSet_pickedUpLayerInterfaceFactoryInterface(MineCountedPickedUpLayerInterfaceFactory, AllBinary.newMineCountedPickedUpLayerInterfaceFactory())
         nothing
 end
 
 
 function initMineCountedPickedUpLayerInterfaceFactory(this::MineCountedPickedUpLayerInterfaceFactory)
-        initCountedPickedUpLayerInterfaceFactory(this, AllBinary.getInstance(PickedUpLayerTypeFactory).MINE, AllBinary.getInstance(IconLayerFactory, AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(MineWeaponResources).DROP_ICON_RESOURCE), Int32(0)), Int32(10), Int32(10)), AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(MineWeaponResources).DROP_RESOURCE), Int32(0)))
+        jInitBase(:CountedPickedUpLayerInterfaceFactory, this, AllBinary.getInstance(PickedUpLayerTypeFactory).MINE, AllBinary.getInstance(IconLayerFactory, AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(MineWeaponResources).DROP_ICON_RESOURCE), (0 % Int32)), (10 % Int32), (10 % Int32)), AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(MineWeaponResources).DROP_RESOURCE), (0 % Int32)))
         initFieldsMineCountedPickedUpLayerInterfaceFactory(this)
         nothing
 end
 
 function newMineCountedPickedUpLayerInterfaceFactory()
+    initializeJavaClass(MineCountedPickedUpLayerInterfaceFactory)
     this = MineCountedPickedUpLayerInterfaceFactory()
     initMineCountedPickedUpLayerInterfaceFactory(this)
     this
@@ -73,14 +82,14 @@ end
 
 
 function getTotal(this::MineCountedPickedUpLayerInterfaceFactory)
-        return Int32(3)
+        return (3 % Int32)
 end
 
 
-function getNextInstance(this::MineCountedPickedUpLayerInterfaceFactory, hashtable, x, y, z)
-        local sourceLayerInterface = (AllBinary.get(hashtable, (AllBinary.getAt(this.smallIntegerSingletonFactory, Int32(0)))))
-        local angle = (AllBinary.get(hashtable, (AllBinary.getAt(this.smallIntegerSingletonFactory, Int32(1)))))
+function getNextInstance(this::MineCountedPickedUpLayerInterfaceFactory, hashtable::jOverloadType(:ABHashtable), x, y, z)
+        local sourceLayerInterface = (AllBinary.get(hashtable, (AllBinary.getAt(this.smallIntegerSingletonFactory, (0 % Int32)))))
+        local angle = (AllBinary.get(hashtable, (AllBinary.getAt(this.smallIntegerSingletonFactory, (1 % Int32)))))
         local scoreableInterface = (sourceLayerInterface)
-        return AllBinary.getInstanceWeaponLayer(this.weaponLayerCircularStaticPool, sourceLayerInterface, x, y, z, ((AllBinary.intValue(angle)) % Int32), Int32(0), this.weaponProperties, scoreableInterface)
+        return AllBinary.getInstanceWeaponLayer(this.weaponLayerCircularStaticPool, sourceLayerInterface, x, y, z, jNarrow(Int32, AllBinary.intValue(angle)), (0 % Int32), this.weaponProperties, scoreableInterface)
 end
 

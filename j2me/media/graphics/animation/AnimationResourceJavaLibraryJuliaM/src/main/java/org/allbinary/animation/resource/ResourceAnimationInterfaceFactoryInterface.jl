@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.resource
+# java-import org.allbinary.animation.BasicAnimationInterfaceFactoryInterface
 
 # Java interface ResourceAnimationInterfaceFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type ResourceAnimationInterfaceFactoryInterface <: JObject end

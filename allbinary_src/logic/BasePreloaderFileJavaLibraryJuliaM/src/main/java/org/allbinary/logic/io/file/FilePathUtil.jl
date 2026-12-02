@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
+# java-import org.allbinary.logic.io.path.AbPathData
+# java-import org.allbinary.logic.string.StringValidationUtil
 
 #Used to correct user input for paths
 mutable struct FilePathUtil <: JObject
@@ -33,6 +35,7 @@ function initFilePathUtil(this::FilePathUtil)
 end
 
 function newFilePathUtil()
+    initializeJavaClass(FilePathUtil)
     this = FilePathUtil()
     initFilePathUtil(this)
     this

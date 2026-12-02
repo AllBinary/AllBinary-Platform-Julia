@@ -22,7 +22,7 @@ mutable struct SoundStrings <: JObject
     INIT_SOUND::Any
     STOPPING_SOUND::Any
     CLOSING_SOUND::Any
-    SoundStrings() = new()
+    SoundStrings() = new(nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const SoundStrings_instanceValue = Ref{Any}(nothing)
@@ -30,7 +30,7 @@ const SoundStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{SoundStrings})
     if !SoundStrings_instanceSet[]
         SoundStrings_instanceSet[] = true
-        SoundStrings_instanceValue[] = newSoundStrings()
+        SoundStrings_instanceValue[] = AllBinary.newSoundStrings()
     end
     SoundStrings_instanceValue[]
 end
@@ -40,12 +40,6 @@ function staticSet_instance(::Type{SoundStrings}, value)
 end
 
 function initFieldsSoundStrings(this::SoundStrings)
-    this.STOP_ALL = nothing
-    this.CLOSE_ALL = nothing
-    this.SOUND = nothing
-    this.INIT_SOUND = nothing
-    this.STOPPING_SOUND = nothing
-    this.CLOSING_SOUND = nothing
     this.STOP_ALL = "stopAll"
     this.CLOSE_ALL = "closeAll"
     this.SOUND = " Sound: "

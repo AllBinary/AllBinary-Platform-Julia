@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion
+# java-import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
+# java-import org.allbinary.time.TimeDelayHelper
 
 mutable struct AnalogControllerHelper <: JObject
     reduceTimeFactor::Int32
@@ -22,23 +24,17 @@ mutable struct AnalogControllerHelper <: JObject
     leftTimeElapsedHelper::Any
     downTimeElapsedHelper::Any
     upTimeElapsedHelper::Any
-    AnalogControllerHelper() = new()
+    AnalogControllerHelper() = new(Int32(0), Int32(0), nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsAnalogControllerHelper(this::AnalogControllerHelper)
-    this.reduceTimeFactor = Int32(0)
-    this.SCALE_VALUE = Int32(0)
-    this.rightTimeElapsedHelper = nothing
-    this.leftTimeElapsedHelper = nothing
-    this.downTimeElapsedHelper = nothing
-    this.upTimeElapsedHelper = nothing
     
     this.SCALE_VALUE = AllBinary.getInstance(AnalogControllerConfigurationFactory).SCALE_VALUE
-    this.rightTimeElapsedHelper = newTimeDelayHelper(Int32(0))
-    this.leftTimeElapsedHelper = newTimeDelayHelper(Int32(0))
-    this.downTimeElapsedHelper = newTimeDelayHelper(Int32(0))
-    this.upTimeElapsedHelper = newTimeDelayHelper(Int32(0))
+    this.rightTimeElapsedHelper = AllBinary.newTimeDelayHelper((0 % Int32))
+    this.leftTimeElapsedHelper = AllBinary.newTimeDelayHelper((0 % Int32))
+    this.downTimeElapsedHelper = AllBinary.newTimeDelayHelper((0 % Int32))
+    this.upTimeElapsedHelper = AllBinary.newTimeDelayHelper((0 % Int32))
     nothing
 end
 
@@ -50,13 +46,14 @@ function initAnalogControllerHelper(this::AnalogControllerHelper, reduceTimeFact
 end
 
 function newAnalogControllerHelper(reduceTimeFactor)
+    initializeJavaClass(AnalogControllerHelper)
     this = AnalogControllerHelper()
     initAnalogControllerHelper(this, reduceTimeFactor)
     this
 end
 
 
-function right(this::AnalogControllerHelper, collidableDestroyableDamageableLayer, xAnalogValue)
+function right(this::AnalogControllerHelper, collidableDestroyableDamageableLayer::jOverloadType(:CollidableDestroyableDamageableLayer), xAnalogValue)
         this.rightTimeElapsedHelper.delay = ((this.SCALE_VALUE - xAnalogValue) >> this.reduceTimeFactor)
         if AllBinary.isTimeTNT(this.rightTimeElapsedHelper)
             AllBinary.right(collidableDestroyableDamageableLayer)
@@ -65,7 +62,7 @@ function right(this::AnalogControllerHelper, collidableDestroyableDamageableLaye
 end
 
 
-function left(this::AnalogControllerHelper, collidableDestroyableDamageableLayer, xAnalogValue)
+function left(this::AnalogControllerHelper, collidableDestroyableDamageableLayer::jOverloadType(:CollidableDestroyableDamageableLayer), xAnalogValue)
         this.leftTimeElapsedHelper.delay = ((this.SCALE_VALUE + xAnalogValue) >> this.reduceTimeFactor)
         if AllBinary.isTimeTNT(this.leftTimeElapsedHelper)
             AllBinary.left(collidableDestroyableDamageableLayer)
@@ -74,7 +71,7 @@ function left(this::AnalogControllerHelper, collidableDestroyableDamageableLayer
 end
 
 
-function up(this::AnalogControllerHelper, collidableDestroyableDamageableLayer, xAnalogValue)
+function up(this::AnalogControllerHelper, collidableDestroyableDamageableLayer::jOverloadType(:CollidableDestroyableDamageableLayer), xAnalogValue)
         this.upTimeElapsedHelper.delay = ((this.SCALE_VALUE - xAnalogValue) >> this.reduceTimeFactor)
         if AllBinary.isTimeTNT(this.upTimeElapsedHelper)
             AllBinary.up(collidableDestroyableDamageableLayer)
@@ -83,7 +80,7 @@ function up(this::AnalogControllerHelper, collidableDestroyableDamageableLayer, 
 end
 
 
-function down(this::AnalogControllerHelper, collidableDestroyableDamageableLayer, xAnalogValue)
+function down(this::AnalogControllerHelper, collidableDestroyableDamageableLayer::jOverloadType(:CollidableDestroyableDamageableLayer), xAnalogValue)
         this.downTimeElapsedHelper.delay = ((this.SCALE_VALUE + xAnalogValue) >> this.reduceTimeFactor)
         if AllBinary.isTimeTNT(this.downTimeElapsedHelper)
             AllBinary.down(collidableDestroyableDamageableLayer)

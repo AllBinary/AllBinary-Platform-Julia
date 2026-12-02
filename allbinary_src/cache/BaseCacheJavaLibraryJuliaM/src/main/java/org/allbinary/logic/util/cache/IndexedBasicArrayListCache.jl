@@ -14,42 +14,46 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.string.CommonStrings
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
+# java-import jsinterop.annotations.JsProperty
+# java-interfaces IndexedBasicArrayListCache CacheInterface
 
 # extends BaseBasicArrayListCache: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct IndexedBasicArrayListCache <: JObject
     commonStrings::Any
     size::Int32
     index::Int32
-    IndexedBasicArrayListCache() = new()
+    IndexedBasicArrayListCache() = new(nothing, Int32(0), Int32(0))
 end
 
 
 function initFieldsIndexedBasicArrayListCache(this::IndexedBasicArrayListCache)
-    this.commonStrings = nothing
-    this.size = Int32(0)
-    this.index = Int32(0)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
-    this.size = Int32(0)
-    this.index = Int32(0)
+    this.size = (0 % Int32)
+    this.index = (0 % Int32)
     nothing
 end
 
 
 function createCache(::Type{IndexedBasicArrayListCache}, size)
-        local indexedBasicArrayListCache = newIndexedBasicArrayListCache()
+        local indexedBasicArrayListCache = AllBinary.newIndexedBasicArrayListCache()
         AllBinary.init(indexedBasicArrayListCache, size)
         return indexedBasicArrayListCache
 end
 
 
 function initIndexedBasicArrayListCache(this::IndexedBasicArrayListCache)
-        initBaseBasicArrayListCache(this)
+        jInitBase(:BaseBasicArrayListCache, this)
         initFieldsIndexedBasicArrayListCache(this)
         nothing
         nothing
 end
 
 function newIndexedBasicArrayListCache()
+    initializeJavaClass(IndexedBasicArrayListCache)
     this = IndexedBasicArrayListCache()
     initIndexedBasicArrayListCache(this)
     this
@@ -60,7 +64,7 @@ function init(this::IndexedBasicArrayListCache, size)
         if this.size < size
             AllBinary.ensureCapacity(this.list, size)
             let
-                local index::Int32 = size - Int32(1)
+                local index::Int32 = size - (1 % Int32)
                 while index >= this.size
                 try
                 AllBinary.addDefault(this)
@@ -92,7 +96,7 @@ function addObject(this::IndexedBasicArrayListCache, anyType)
 end
 
 
-function add(this::IndexedBasicArrayListCache, cacheableInterface)
+function add(this::IndexedBasicArrayListCache, cacheableInterface::jOverloadType(:CacheableInterface))
         AllBinary.add(this.list, cacheableInterface)
         nothing
 end
@@ -105,7 +109,7 @@ end
 
 
 function clear(this::IndexedBasicArrayListCache)
-        this.index = Int32(0)
+        this.index = (0 % Int32)
         nothing
 end
 

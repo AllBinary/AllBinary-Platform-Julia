@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct RemoteErrorHighScoresSingletonFactory <: JObject
     RemoteErrorHighScoresSingletonFactory() = new()
@@ -24,7 +25,7 @@ const RemoteErrorHighScoresSingletonFactory_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{RemoteErrorHighScoresSingletonFactory})
     if !RemoteErrorHighScoresSingletonFactory_SINGLETONSet[]
         RemoteErrorHighScoresSingletonFactory_SINGLETONSet[] = true
-        RemoteErrorHighScoresSingletonFactory_SINGLETONValue[] = newHighScores(AllBinary.getInstance(CommonStrings).LOADING, "Remote High Scores Did Not Load", AllBinary.getInstance(CommonStrings).PERIODS)
+        RemoteErrorHighScoresSingletonFactory_SINGLETONValue[] = AllBinary.newHighScores(AllBinary.getInstance(CommonStrings).LOADING, "Remote High Scores Did Not Load", AllBinary.getInstance(CommonStrings).PERIODS)
     end
     RemoteErrorHighScoresSingletonFactory_SINGLETONValue[]
 end

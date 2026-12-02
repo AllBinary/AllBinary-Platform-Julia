@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.string
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.logic.string.StringMaker
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsProperty
 
 mutable struct CommonSeps <: JObject
     NEW_LINE::Any
@@ -42,7 +46,7 @@ mutable struct CommonSeps <: JObject
     QUOTE_END::Any
     COMMENT::Any
     INDENT::Any
-    CommonSeps() = new()
+    CommonSeps() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const CommonSeps_instanceValue = Ref{Any}(nothing)
@@ -50,7 +54,7 @@ const CommonSeps_instanceSet = Ref(false)
 function staticGet_instance(::Type{CommonSeps})
     if !CommonSeps_instanceSet[]
         CommonSeps_instanceSet[] = true
-        CommonSeps_instanceValue[] = newCommonSeps()
+        CommonSeps_instanceValue[] = AllBinary.newCommonSeps()
     end
     CommonSeps_instanceValue[]
 end
@@ -60,32 +64,6 @@ function staticSet_instance(::Type{CommonSeps}, value)
 end
 
 function initFieldsCommonSeps(this::CommonSeps)
-    this.NEW_LINE = nothing
-    this.SEMICOLON = nothing
-    this.EQUALS = nothing
-    this.SPACE = nothing
-    this.COMMA = nothing
-    this.COLON = nothing
-    this.PERIOD = nothing
-    this.UNDERSCORE = nothing
-    this.COLON_SEP = nothing
-    this.COMMA_SEP = nothing
-    this.PARENTHESIS_OPEN = nothing
-    this.PARENTHESIS_CLOSE = nothing
-    this.BRACE_OPEN = nothing
-    this.BRACE_CLOSE = nothing
-    this.BRACKET_OPEN = nothing
-    this.BRACKET_CLOSE = nothing
-    this.DASH = nothing
-    this.PERCENT = nothing
-    this.AMPERSAND = nothing
-    this.FORWARD_SLASH = nothing
-    this.BACK_SLASH = nothing
-    this.QUESTION = nothing
-    this.QUOTE = nothing
-    this.QUOTE_END = nothing
-    this.COMMENT = nothing
-    this.INDENT = nothing
     this.NEW_LINE = "\n"
     this.SEMICOLON = ";"
     this.EQUALS = "="
@@ -94,8 +72,8 @@ function initFieldsCommonSeps(this::CommonSeps)
     this.COLON = ":"
     this.PERIOD = "."
     this.UNDERSCORE = "_"
-    this.COLON_SEP = AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.COLON), this.SPACE))
-    this.COMMA_SEP = AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.COMMA), this.SPACE))
+    this.COLON_SEP = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.COLON), this.SPACE))
+    this.COMMA_SEP = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.COMMA), this.SPACE))
     this.PARENTHESIS_OPEN = "("
     this.PARENTHESIS_CLOSE = ")"
     this.BRACE_OPEN = "{"

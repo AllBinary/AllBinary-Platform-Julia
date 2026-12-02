@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct GameTypeFactory <: JObject
     NULL_GAME_TYPE_ARRAY::Any
@@ -21,7 +22,7 @@ mutable struct GameTypeFactory <: JObject
     SINGLE_PLAYER::Any
     MULTI_PLAYER::Any
     BOT::Any
-    GameTypeFactory() = new()
+    GameTypeFactory() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 const GameTypeFactory_instanceValue = Ref{Any}(nothing)
@@ -29,7 +30,7 @@ const GameTypeFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameTypeFactory})
     if !GameTypeFactory_instanceSet[]
         GameTypeFactory_instanceSet[] = true
-        GameTypeFactory_instanceValue[] = newGameTypeFactory()
+        GameTypeFactory_instanceValue[] = AllBinary.newGameTypeFactory()
     end
     GameTypeFactory_instanceValue[]
 end
@@ -39,16 +40,11 @@ function staticSet_instance(::Type{GameTypeFactory}, value)
 end
 
 function initFieldsGameTypeFactory(this::GameTypeFactory)
-    this.NULL_GAME_TYPE_ARRAY = nothing
-    this.NONE = nothing
-    this.SINGLE_PLAYER = nothing
-    this.MULTI_PLAYER = nothing
-    this.BOT = nothing
-    this.NULL_GAME_TYPE_ARRAY = jNewArray(Any, Int32(0), nothing)
-    this.NONE = newGameType(AllBinary.getInstance(StringUtil).NULL_STRING)
-    this.SINGLE_PLAYER = newGameType("Single Player")
-    this.MULTI_PLAYER = newGameType("Multi Player")
-    this.BOT = newGameType("Artificial Player")
+    this.NULL_GAME_TYPE_ARRAY = jNewArray(Any, (0 % Int32), nothing)
+    this.NONE = AllBinary.newGameType(AllBinary.getInstance(StringUtil).NULL_STRING)
+    this.SINGLE_PLAYER = AllBinary.newGameType("Single Player")
+    this.MULTI_PLAYER = AllBinary.newGameType("Multi Player")
+    this.BOT = AllBinary.newGameType("Artificial Player")
     nothing
 end
 

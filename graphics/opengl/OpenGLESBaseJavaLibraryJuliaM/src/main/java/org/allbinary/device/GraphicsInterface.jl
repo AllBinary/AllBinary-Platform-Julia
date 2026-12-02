@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.device
+# java-import javax.microedition.lcdui.Font
+# java-import org.allbinary.graphics.font.FontDebugBase
 
 # Java interface GraphicsInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type GraphicsInterface <: JObject end

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.direction
+# java-import org.allbinary.math.Angle
 
 # Java interface DirectionalInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type DirectionalInterface <: JObject end

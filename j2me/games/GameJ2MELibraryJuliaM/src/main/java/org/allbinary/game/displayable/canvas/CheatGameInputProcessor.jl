@@ -14,13 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.game.input.GameKeyFactory
+# java-import org.allbinary.game.input.PlayerGameInput
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.game.input.event.GameKeyEventUtil
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
+# java-import org.allbinary.game.layer.special.SpecialGameInputFactory
+# java-import org.allbinary.game.layer.special.SpecialGameInputInterface
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends PlayerGameInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CheatGameInputProcessor <: JObject
     PROCESS_GAME::Any
     gameCanvas::Any
     gameKeyFactory::Any
-    CheatGameInputProcessor() = new()
+    CheatGameInputProcessor() = new(nothing, nothing, nothing)
 end
 
 const CheatGameInputProcessor_inputProcessorValue = Ref{Any}(nothing)
@@ -38,9 +48,6 @@ function staticSet_inputProcessor(::Type{CheatGameInputProcessor}, value)
 end
 
 function initFieldsCheatGameInputProcessor(this::CheatGameInputProcessor)
-    this.PROCESS_GAME = nothing
-    this.gameCanvas = nothing
-    this.gameKeyFactory = nothing
     this.PROCESS_GAME = "processGame"
     
     this.gameKeyFactory = AllBinary.getInstance(GameKeyFactory)
@@ -48,14 +55,15 @@ function initFieldsCheatGameInputProcessor(this::CheatGameInputProcessor)
 end
 
 
-function initCheatGameInputProcessor(this::CheatGameInputProcessor, gameCanvas)
-        initPlayerGameInput(this, newBasicArrayListD(), newBasicArrayListD(), -Int32(1))
+function initCheatGameInputProcessor(this::CheatGameInputProcessor, gameCanvas::jOverloadType(:AllBinaryGameCanvas))
+        jInitBase(:PlayerGameInput, this, AllBinary.newBasicArrayListD(), AllBinary.newBasicArrayListD(), -(1 % Int32))
         initFieldsCheatGameInputProcessor(this)
         this.gameCanvas = gameCanvas
         nothing
 end
 
-function newCheatGameInputProcessor(gameCanvas)
+function newCheatGameInputProcessor(gameCanvas::jOverloadType(:AllBinaryGameCanvas))
+    initializeJavaClass(CheatGameInputProcessor)
     this = CheatGameInputProcessor()
     initCheatGameInputProcessor(this, gameCanvas)
     this
@@ -63,12 +71,15 @@ end
 
 
 function update(this::CheatGameInputProcessor)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         try
             local gameLayerManager = AllBinary.getLayerManager(this.gameCanvas)
             local list = AllBinary.getGameKeyEventList(this)
             local size::Int32 = AllBinary.size(list)
             let
-                local index::Int32 = Int32(0)
+                local index::Int32 = (0 % Int32)
                 while index < size
                 try
                 local anyType = list.objectArray[index + 1]
@@ -109,5 +120,9 @@ function update(this::CheatGameInputProcessor)
             AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.UPDATE, e)
         end
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

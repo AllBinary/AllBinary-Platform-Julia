@@ -32,6 +32,7 @@ function initJ2MEUtil(this::J2MEUtil)
 end
 
 function newJ2MEUtil()
+    initializeJavaClass(J2MEUtil)
     this = J2MEUtil()
     initJ2MEUtil(this)
     this

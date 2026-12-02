@@ -14,11 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.time
+# java-import java.text.SimpleDateFormat
+# java-import java.util.Calendar
+# java-import java.util.Date
 
 #ActualPlatform
 mutable struct TimeStampUtil <: JObject
     simpleDataFormat::Any
-    TimeStampUtil() = new()
+    TimeStampUtil() = new(nothing)
 end
 
 const TimeStampUtil_instanceValue = Ref{Any}(nothing)
@@ -26,7 +29,7 @@ const TimeStampUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{TimeStampUtil})
     if !TimeStampUtil_instanceSet[]
         TimeStampUtil_instanceSet[] = true
-        TimeStampUtil_instanceValue[] = newTimeStampUtil()
+        TimeStampUtil_instanceValue[] = AllBinary.newTimeStampUtil()
     end
     TimeStampUtil_instanceValue[]
 end
@@ -36,8 +39,7 @@ function staticSet_instance(::Type{TimeStampUtil}, value)
 end
 
 function initFieldsTimeStampUtil(this::TimeStampUtil)
-    this.simpleDataFormat = nothing
-    this.simpleDataFormat = newSimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS")
+    this.simpleDataFormat = AllBinary.newSimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS")
     nothing
 end
 
@@ -54,6 +56,7 @@ function initTimeStampUtil(this::TimeStampUtil)
 end
 
 function newTimeStampUtil()
+    initializeJavaClass(TimeStampUtil)
     this = TimeStampUtil()
     initTimeStampUtil(this)
     this

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion
+# java-import org.allbinary.game.input.analog.AnalogLocationInput
+# java-import org.allbinary.layer.AllBinaryLayerManager
 
 mutable struct AnalogLocationInputProcessor <: JObject
     AnalogLocationInputProcessor() = new()
@@ -35,7 +37,7 @@ function newAnalogLocationInputProcessor()
 end
 
 
-function process(this::AnalogLocationInputProcessor, allbinaryLayerManager, analogLocationInput)
+function process(this::AnalogLocationInputProcessor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), analogLocationInput::jOverloadType(:AnalogLocationInput))
         nothing
         nothing
 end

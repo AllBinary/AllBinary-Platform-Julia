@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-interfaces PlayerGameInputCompositeInterface GameInputInterface
 
 # Java interface PlayerGameInputCompositeInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type PlayerGameInputCompositeInterface <: JObject end

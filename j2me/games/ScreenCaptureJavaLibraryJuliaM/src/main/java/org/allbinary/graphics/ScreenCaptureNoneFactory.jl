@@ -24,7 +24,7 @@ const ScreenCaptureNoneFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ScreenCaptureNoneFactory})
     if !ScreenCaptureNoneFactory_instanceSet[]
         ScreenCaptureNoneFactory_instanceSet[] = true
-        ScreenCaptureNoneFactory_instanceValue[] = newScreenCapture()
+        ScreenCaptureNoneFactory_instanceValue[] = AllBinary.newScreenCapture()
     end
     ScreenCaptureNoneFactory_instanceValue[]
 end

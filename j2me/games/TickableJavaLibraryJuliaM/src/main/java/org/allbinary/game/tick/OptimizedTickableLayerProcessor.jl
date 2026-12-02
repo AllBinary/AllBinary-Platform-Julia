@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.tick
+# java-import org.allbinary.game.layer.AllBinaryGameLayer
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.LayerProcessor
 
 # extends LayerProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct OptimizedTickableLayerProcessor <: JObject
@@ -27,25 +31,26 @@ end
 
 
 function initOptimizedTickableLayerProcessor(this::OptimizedTickableLayerProcessor)
-        initLayerProcessor(this, newOptimizedTickableLayerManager())
+        jInitBase(:LayerProcessor, this, AllBinary.newOptimizedTickableLayerManager())
         nothing
 end
 
 function newOptimizedTickableLayerProcessor()
+    initializeJavaClass(OptimizedTickableLayerProcessor)
     this = OptimizedTickableLayerProcessor()
     initOptimizedTickableLayerProcessor(this)
     this
 end
 
 
-function processAt(this::OptimizedTickableLayerProcessor, allBinaryLayerManager, layerInterface, index)
+function processAt(this::OptimizedTickableLayerProcessor, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager), layerInterface::jOverloadType(:AllBinaryLayer), index)
         local tickableInterface = (layerInterface)
         AllBinary.processTick(tickableInterface, allBinaryLayerManager)
         nothing
 end
 
 
-function isProcessorLayer(this::OptimizedTickableLayerProcessor, layerInterface)
+function isProcessorLayer(this::OptimizedTickableLayerProcessor, layerInterface::jOverloadType(:AllBinaryLayer))
         if AllBinary.implmentsTickableInterface(layerInterface)
             return true
         else

@@ -14,12 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.health
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonSeps
+# java-interfaces Health HealthInterface
 
 mutable struct Health <: JObject
     health::Int32
     maxHealth::Int32
     healthListenerInterface::Any
-    Health() = new()
+    Health() = new(Int32(0), Int32(0), nothing)
 end
 
 const Health_NULL_HEALTHValue = Ref{Any}(nothing)
@@ -27,7 +31,7 @@ const Health_NULL_HEALTHSet = Ref(false)
 function staticGet_NULL_HEALTH(::Type{Health})
     if !Health_NULL_HEALTHSet[]
         Health_NULL_HEALTHSet[] = true
-        Health_NULL_HEALTHValue[] = newHealth(Int32(0))
+        Health_NULL_HEALTHValue[] = AllBinary.newHealth((0 % Int32))
     end
     Health_NULL_HEALTHValue[]
 end
@@ -76,11 +80,8 @@ function staticSet_MAX_HEALTH_LABEL(::Type{Health}, value)
 end
 
 function initFieldsHealth(this::Health)
-    this.health = Int32(0)
-    this.maxHealth = Int32(0)
-    this.healthListenerInterface = nothing
-    this.health = Int32(0)
-    this.maxHealth = Int32(0)
+    
+    
     this.healthListenerInterface = staticGet_NULL_HEALTH_LISTENER(NullHealthListener)
     nothing
 end
@@ -94,6 +95,7 @@ function initHealth(this::Health, maxHealth)
 end
 
 function newHealth(maxHealth)
+    initializeJavaClass(Health)
     this = Health()
     initHealth(this, maxHealth)
     this
@@ -127,8 +129,8 @@ end
 
 
 function damage(this::Health, ahealth)
-        if ahealth < Int32(0)
-            local stringBuffer = newStringMaker()
+        if ahealth < (0 % Int32)
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, "******* Trying to heal when damaging. Damage: ")
             AllBinary.appendint(stringBuffer, ahealth)
             AllBinary.append(stringBuffer, AllBinary.getInstance(CommonSeps).SPACE)
@@ -143,7 +145,7 @@ end
 
 
 function isAlive(this::Health)
-        if AllBinary.getHealth(this) <= Int32(0)
+        if AllBinary.getHealth(this) <= (0 % Int32)
             return false
         else
             return true
@@ -165,8 +167,8 @@ end
 function setHealth(this::Health, health)
         if health > AllBinary.getMaxHealth(this)
             this.health = AllBinary.getMaxHealth(this)
-        elseif health < Int32(0)
-            this.health = Int32(0)
+        elseif health < (0 % Int32)
+            this.health = (0 % Int32)
         else
             this.health = health
         end
@@ -182,14 +184,14 @@ function getHealth(this::Health)
 end
 
 
-function addListener(this::Health, healthGraphic)
+function addListener(this::Health, healthGraphic::jOverloadType(:HealthListenerInterface))
         this.healthListenerInterface = healthGraphic
         nothing
 end
 
 
 function toString(this::Health)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, staticGet_HEALTH_LABEL(Health))
         AllBinary.appendint(stringBuffer, this.health)
         AllBinary.append(stringBuffer, staticGet_MAX_HEALTH_LABEL(Health))

@@ -14,6 +14,29 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
+# java-import javax.microedition.lcdui.Displayable
+# java-import org.allbinary.J2MEUtil
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas
+# java-import org.allbinary.game.displayable.canvas.DemoCanvas
+# java-import org.allbinary.game.displayable.canvas.GameInputMappingCanvas
+# java-import org.allbinary.game.displayable.canvas.GameInputMappingInstructionsCanvas
+# java-import org.allbinary.game.displayable.canvas.GameRunnable
+# java-import org.allbinary.game.displayable.canvas.NullDisplayable
+# java-import org.allbinary.game.displayable.canvas.NullWaitGameRunnable
+# java-import org.allbinary.game.layer.SWTUtil
+# java-import org.allbinary.game.score.displayable.HighScoresCanvas
+# java-import org.allbinary.graphics.GraphicsStrings
+# java-import org.allbinary.graphics.displayable.CanvasStrings
+# java-import org.allbinary.graphics.displayable.MyCanvas
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.thread.NullRunnable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct CurrentDisplayableFactory <: JObject
     commonStrings::Any
@@ -30,7 +53,7 @@ mutable struct CurrentDisplayableFactory <: JObject
     openGlReadydisplayable::Any
     runnable::Any
     usedRunnable::Any
-    CurrentDisplayableFactory() = new()
+    CurrentDisplayableFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const CurrentDisplayableFactory_instanceValue = Ref{Any}(nothing)
@@ -38,7 +61,7 @@ const CurrentDisplayableFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{CurrentDisplayableFactory})
     if !CurrentDisplayableFactory_instanceSet[]
         CurrentDisplayableFactory_instanceSet[] = true
-        CurrentDisplayableFactory_instanceValue[] = newCurrentDisplayableFactory()
+        CurrentDisplayableFactory_instanceValue[] = AllBinary.newCurrentDisplayableFactory()
     end
     CurrentDisplayableFactory_instanceValue[]
 end
@@ -48,20 +71,6 @@ function staticSet_instance(::Type{CurrentDisplayableFactory}, value)
 end
 
 function initFieldsCurrentDisplayableFactory(this::CurrentDisplayableFactory)
-    this.commonStrings = nothing
-    this.canvasStrings = nothing
-    this.stringUtil = nothing
-    this.SET_DISPLAYABLE = nothing
-    this.SET_RUNNABLE = nothing
-    this.CLEAR_RUNNABLE = nothing
-    this.SET_USED_RUNNABLE = nothing
-    this.RUNNABLE = nothing
-    this.RUNNABLE_WAS_ALREADY_IN_USE = nothing
-    this.DEFAULT_CHILD_NAME_LIST = nothing
-    this.displayable = nothing
-    this.openGlReadydisplayable = nothing
-    this.runnable = nothing
-    this.usedRunnable = nothing
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.canvasStrings = AllBinary.getInstance(CanvasStrings)
     this.stringUtil = AllBinary.getInstance(StringUtil)
@@ -71,7 +80,7 @@ function initFieldsCurrentDisplayableFactory(this::CurrentDisplayableFactory)
     this.SET_USED_RUNNABLE = "setUsedRunnable"
     this.RUNNABLE = "Runnable: "
     this.RUNNABLE_WAS_ALREADY_IN_USE = "Runnable was already in use: "
-    this.DEFAULT_CHILD_NAME_LIST = newBasicArrayListD()
+    this.DEFAULT_CHILD_NAME_LIST = AllBinary.newBasicArrayListD()
     this.displayable = AllBinary.getInstance(NullDisplayable)
     this.openGlReadydisplayable = AllBinary.getInstance(NullDisplayable)
     this.runnable = AllBinary.getInstance(NullWaitGameRunnable)
@@ -96,16 +105,17 @@ function initCurrentDisplayableFactory(this::CurrentDisplayableFactory)
 end
 
 function newCurrentDisplayableFactory()
+    initializeJavaClass(CurrentDisplayableFactory)
     this = CurrentDisplayableFactory()
     initCurrentDisplayableFactory(this)
     this
 end
 
 
-function setMyCanvas(this::CurrentDisplayableFactory, displayable)
+function setMyCanvas(this::CurrentDisplayableFactory, displayable::jOverloadType(:MyCanvas))
         if Base.isa(this.displayable, MyCanvas)
             if AllBinary.hasChild(displayable, (this.displayable))
-                AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Child Displayable is already set for: "), AllBinary.toString(this.stringUtil, displayable))), this, this.SET_DISPLAYABLE)
+                AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Child Displayable is already set for: "), AllBinary.toString(this.stringUtil, displayable))), this, this.SET_DISPLAYABLE)
                 return
             end
         end
@@ -114,14 +124,14 @@ function setMyCanvas(this::CurrentDisplayableFactory, displayable)
 end
 
 
-function setDisplayable(this::CurrentDisplayableFactory, displayable)
+function setDisplayable(this::CurrentDisplayableFactory, displayable::jOverloadType(:Displayable))
         this.displayable = displayable
         AllBinary.setOpenGlReadydisplayable(this, displayable)
         nothing
 end
 
 
-function setOpenGlReadydisplayable(this::CurrentDisplayableFactory, openGlReadydisplayable)
+function setOpenGlReadydisplayable(this::CurrentDisplayableFactory, openGlReadydisplayable::jOverloadType(:Displayable))
         this.openGlReadydisplayable = openGlReadydisplayable
         AllBinary.update(this)
         nothing
@@ -133,30 +143,32 @@ function getOpenGlReadydisplayable(this::CurrentDisplayableFactory)
 end
 
 
-function setRunnable(this::CurrentDisplayableFactory, runnable)
-        AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.RUNNABLE), AllBinary.toString(this.stringUtil, runnable))), this, this.SET_RUNNABLE)
+function setRunnable(this::CurrentDisplayableFactory, runnable::jOverloadType(:GameRunnable))
+        AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.RUNNABLE), AllBinary.toString(this.stringUtil, runnable))), this, this.SET_RUNNABLE)
         this.runnable = runnable
         if this.usedRunnable !== this.runnable
             AllBinary.update(this)
         else
-            AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.RUNNABLE_WAS_ALREADY_IN_USE), AllBinary.toString(this.stringUtil, runnable))), this, this.SET_RUNNABLE)
+            AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.RUNNABLE_WAS_ALREADY_IN_USE), AllBinary.toString(this.stringUtil, runnable))), this, this.SET_RUNNABLE)
         end
         nothing
 end
 
 
 function clearRunnable(this::CurrentDisplayableFactory)
-        AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.RUNNABLE), AllBinary.toString(this.stringUtil, AllBinary.getInstance(NullRunnable)))), this, this.CLEAR_RUNNABLE)
+        AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.RUNNABLE), AllBinary.toString(this.stringUtil, AllBinary.getInstance(NullRunnable)))), this, this.CLEAR_RUNNABLE)
         AllBinary.setUsedRunnable(this, AllBinary.getInstance(NullWaitGameRunnable))
         nothing
 end
 
 
 function update(this::CurrentDisplayableFactory)
-        begin
+        let jMonitorLock = jMonitor(this).lock
+        Base.lock(jMonitorLock)
+        try
             local commonSeps = AllBinary.getInstance(CommonSeps)
             local features = AllBinary.getInstance(Features)
-            local stringMaker = newStringMaker()
+            local stringMaker = AllBinary.newStringMaker()
             AllBinary.append(stringMaker, AllBinary.toString(this.stringUtil, this.openGlReadydisplayable))
             if staticGet_isSWT(SWTUtil) && !AllBinary.isDefault(features, AllBinary.getInstance(OpenGLFeatureFactory).OPENGL)
                 AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(stringMaker, commonSeps.SPACE), staticGet_SWT(SWTUtil)), commonSeps.SPACE), this.RUNNABLE), AllBinary.toString(this.stringUtil, AllBinary.getInstance(NullRunnable)))), this, this.commonStrings.UPDATE)
@@ -171,7 +183,10 @@ function update(this::CurrentDisplayableFactory)
                 AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(stringMaker, this.RUNNABLE), AllBinary.toString(this.stringUtil, AllBinary.getInstance(NullRunnable)))), this, this.commonStrings.UPDATE)
                 AllBinary.setUsedRunnable(this, AllBinary.getInstance(NullWaitGameRunnable))
             end
+        finally
+            Base.unlock(jMonitorLock)
         end
+    end
         nothing
 end
 
@@ -186,8 +201,8 @@ function getUsedRunnable(this::CurrentDisplayableFactory)
 end
 
 
-function setUsedRunnable(this::CurrentDisplayableFactory, usedRunnable)
-        AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), this.RUNNABLE), AllBinary.toString(this.stringUtil, this.runnable)), AllBinary.getInstance(CommonSeps).COLON_SEP), AllBinary.toString(this.stringUtil, usedRunnable))), this, this.SET_USED_RUNNABLE)
+function setUsedRunnable(this::CurrentDisplayableFactory, usedRunnable::jOverloadType(:GameRunnable))
+        AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.RUNNABLE), AllBinary.toString(this.stringUtil, this.runnable)), AllBinary.getInstance(CommonSeps).COLON_SEP), AllBinary.toString(this.stringUtil, usedRunnable))), this, this.SET_USED_RUNNABLE)
         this.usedRunnable = usedRunnable
         nothing
 end

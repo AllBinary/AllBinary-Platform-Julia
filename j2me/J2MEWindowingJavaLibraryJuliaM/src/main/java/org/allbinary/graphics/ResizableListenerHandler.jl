@@ -24,7 +24,7 @@ const ResizableListenerHandler_instanceSet = Ref(false)
 function staticGet_instance(::Type{ResizableListenerHandler})
     if !ResizableListenerHandler_instanceSet[]
         ResizableListenerHandler_instanceSet[] = true
-        ResizableListenerHandler_instanceValue[] = newResizableListenerHandler()
+        ResizableListenerHandler_instanceValue[] = AllBinary.newResizableListenerHandler()
     end
     ResizableListenerHandler_instanceValue[]
 end
@@ -53,7 +53,7 @@ function getInstance(::Type{ResizableListenerHandler})
 end
 
 
-function setListener(this::ResizableListenerHandler, resizableListenerInterface)
+function setListener(this::ResizableListenerHandler, resizableListenerInterface::jOverloadType(:ResizableListenerInterface))
         nothing
         nothing
 end
@@ -66,7 +66,14 @@ end
 
 
 function fireEvent(this::ResizableListenerHandler, value)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         nothing
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

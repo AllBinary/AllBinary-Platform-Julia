@@ -14,15 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import javax.microedition.lcdui.Canvas
 
 mutable struct InputProcessor <: JObject
     gameInputStrings::Any
-    InputProcessor() = new()
+    InputProcessor() = new(nothing)
 end
 
 
 function initFieldsInputProcessor(this::InputProcessor)
-    this.gameInputStrings = nothing
     this.gameInputStrings = AllBinary.getInstance(GameInputStrings)
     nothing
 end
@@ -44,7 +44,7 @@ function keyPressedByDevice(this::InputProcessor, keyCode, deviceId)
 end
 
 
-function keyReleasedByDevice(this::InputProcessor, canvas, keyCode, deviceId)
+function keyReleasedByDevice(this::InputProcessor, canvas::jOverloadType(:Canvas), keyCode, deviceId)
         nothing
         nothing
 end

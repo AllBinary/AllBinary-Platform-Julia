@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import javax.microedition.khronos.opengles.GL
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.graphics.color.BasicColorSetUtil
+# java-import org.allbinary.image.opengles.OpenGLSurfaceChangedInterface
+# java-interfaces Animation AnimationInterface OpenGLSurfaceChangedInterface
 
 mutable struct Animation <: JObject
     basicSetColorUtil::Any
@@ -22,23 +29,17 @@ mutable struct Animation <: JObject
     changeBasicColorP::Any
     changeColorP::Int32
     alphaP::Int32
-    Animation() = new()
+    Animation() = new(nothing, nothing, Int32(0), nothing, Int32(0), Int32(0))
 end
 
 
 function initFieldsAnimation(this::Animation)
-    this.basicSetColorUtil = nothing
-    this.basicColor = nothing
-    this.colorP = Int32(0)
-    this.changeBasicColorP = nothing
-    this.changeColorP = Int32(0)
-    this.alphaP = Int32(0)
     this.basicSetColorUtil = AllBinary.getInstance(BasicColorSetUtil)
     this.basicColor = AllBinary.getInstance(BasicColorFactory).WHITE
-    this.colorP = Int32(0)
+    
     this.changeBasicColorP = AllBinary.getInstance(BasicColorFactory).NULL_COLOR
-    this.changeColorP = Int32(0)
-    this.alphaP = Int32(0)
+    
+    
     nothing
 end
 
@@ -50,6 +51,7 @@ function initAnimation(this::Animation)
 end
 
 function newAnimation()
+    initializeJavaClass(Animation)
     this = Animation()
     initAnimation(this)
     this
@@ -68,13 +70,13 @@ function nextFrame(this::Animation)
 end
 
 
-function paintXY(this::Animation, graphics, x, y)
+function paintXY(this::Animation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.setBasicColorP3(this.basicSetColorUtil, graphics, AllBinary.getBasicColorP(this), AllBinary.getColor(this))
         nothing
 end
 
 
-function paintThreedXYZ(this::Animation, graphics, x, y, z)
+function paintThreedXYZ(this::Animation, graphics::jOverloadType(:Graphics), x, y, z)
         nothing
         nothing
 end
@@ -90,14 +92,14 @@ function getBasicColorP(this::Animation)
 end
 
 
-function setBasicColorP(this::Animation, basicColor)
+function setBasicColorP(this::Animation, basicColor::jOverloadType(:BasicColor))
         this.basicColor = basicColor
         this.colorP = AllBinary.intValue(this.basicColor)
         nothing
 end
 
 
-function setBackgroundBasicColorP(this::Animation, basicColor)
+function setBackgroundBasicColorP(this::Animation, basicColor::jOverloadType(:BasicColor))
         nothing
         nothing
 end
@@ -108,7 +110,7 @@ function getChangeBasicColor(this::Animation)
 end
 
 
-function changeBasicColor(this::Animation, basicColor)
+function changeBasicColor(this::Animation, basicColor::jOverloadType(:BasicColor))
         this.changeBasicColorP = basicColor
         this.changeColorP = AllBinary.intValue(this.changeBasicColorP)
         nothing
@@ -137,7 +139,7 @@ function setMaxScale(this::Animation, maxScaleX, maxScaleY)
 end
 
 
-function set(this::Animation, gl)
+function set(this::Animation, gl::jOverloadType(:GL))
         nothing
         nothing
 end
@@ -150,7 +152,7 @@ end
 
 
 function getDx(this::Animation)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
@@ -161,6 +163,6 @@ end
 
 
 function getDy(this::Animation)
-        return Int32(0)
+        return (0 % Int32)
 end
 

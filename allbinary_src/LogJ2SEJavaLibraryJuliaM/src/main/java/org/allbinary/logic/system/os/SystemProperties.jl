@@ -21,7 +21,7 @@ mutable struct SystemProperties <: JObject
     OS_ARCH::Any
     OS_VERSION::Any
     USER_HOME::Any
-    SystemProperties() = new()
+    SystemProperties() = new(nothing, nothing, nothing, nothing)
 end
 
 const SystemProperties_instanceValue = Ref{Any}(nothing)
@@ -29,7 +29,7 @@ const SystemProperties_instanceSet = Ref(false)
 function staticGet_instance(::Type{SystemProperties})
     if !SystemProperties_instanceSet[]
         SystemProperties_instanceSet[] = true
-        SystemProperties_instanceValue[] = newSystemProperties()
+        SystemProperties_instanceValue[] = AllBinary.newSystemProperties()
     end
     SystemProperties_instanceValue[]
 end
@@ -39,10 +39,6 @@ function staticSet_instance(::Type{SystemProperties}, value)
 end
 
 function initFieldsSystemProperties(this::SystemProperties)
-    this.OS_NAME = nothing
-    this.OS_ARCH = nothing
-    this.OS_VERSION = nothing
-    this.USER_HOME = nothing
     this.OS_NAME = "os.name"
     this.OS_ARCH = "os.arch"
     this.OS_VERSION = "os.version"
@@ -63,6 +59,7 @@ function initSystemProperties(this::SystemProperties)
 end
 
 function newSystemProperties()
+    initializeJavaClass(SystemProperties)
     this = SystemProperties()
     initSystemProperties(this)
     this

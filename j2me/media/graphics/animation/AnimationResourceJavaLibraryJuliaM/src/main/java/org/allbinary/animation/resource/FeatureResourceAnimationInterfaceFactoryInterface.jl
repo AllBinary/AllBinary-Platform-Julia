@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.resource
+# java-import org.allbinary.game.configuration.feature.GameFeatureControlledInterface
+# java-import org.allbinary.game.resource.RectangleResourceFactoryInterface
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces FeatureResourceAnimationInterfaceFactoryInterface ResourceAnimationInterfaceFactoryInterface RectangleResourceFactoryInterface GameFeatureControlledInterface
 
 # Java interface FeatureResourceAnimationInterfaceFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type FeatureResourceAnimationInterfaceFactoryInterface <: JObject end

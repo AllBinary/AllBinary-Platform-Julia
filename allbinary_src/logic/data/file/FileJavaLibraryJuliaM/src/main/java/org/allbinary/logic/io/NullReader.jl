@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import java.io.IOException
+# java-import java.io.Reader
 
 # extends Reader: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullReader <: JObject
@@ -25,7 +27,7 @@ const NullReader_NULL_READERSet = Ref(false)
 function staticGet_NULL_READER(::Type{NullReader})
     if !NullReader_NULL_READERSet[]
         NullReader_NULL_READERSet[] = true
-        NullReader_NULL_READERValue[] = newNullReader()
+        NullReader_NULL_READERValue[] = AllBinary.newNullReader()
     end
     NullReader_NULL_READERValue[]
 end
@@ -39,7 +41,7 @@ function initFieldsNullReader(this::NullReader)
 end
 
 function initNullReader(this::NullReader)
-    initReader(this)
+    jInitBase(:Reader, this)
     initFieldsNullReader(this)
 end
 
@@ -51,12 +53,12 @@ end
 
 
 function read(this::NullReader)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 
 function read(this::NullReader, cbuf, off, len)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 
@@ -66,7 +68,7 @@ end
 
 
 function skip(this::NullReader, n)
-        return Int64(0)
+        return (0 % Int64)
 end
 
 

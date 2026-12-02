@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.color.BasicColorFactory
 
 # extends VectorAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ColorLessVectorAnimation <: JObject
@@ -26,19 +28,20 @@ function initFieldsColorLessVectorAnimation(this::ColorLessVectorAnimation)
 end
 
 
-function initColorLessVectorAnimation(this::ColorLessVectorAnimation, currentPoints, animationBehavior)
-        initVectorAnimation(this, currentPoints, AllBinary.getInstance(BasicColorFactory).WHITE, animationBehavior)
+function initColorLessVectorAnimation(this::ColorLessVectorAnimation, currentPoints, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:VectorAnimation, this, currentPoints, AllBinary.getInstance(BasicColorFactory).WHITE, animationBehavior)
         nothing
 end
 
-function newColorLessVectorAnimation(currentPoints, animationBehavior)
+function newColorLessVectorAnimation(currentPoints, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(ColorLessVectorAnimation)
     this = ColorLessVectorAnimation()
     initColorLessVectorAnimation(this, currentPoints, animationBehavior)
     this
 end
 
 
-function paintXY(this::ColorLessVectorAnimation, graphics, x, y)
+function paintXY(this::ColorLessVectorAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.paintVectors(this, graphics, x, y)
         nothing
 end

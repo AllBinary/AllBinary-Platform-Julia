@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces ColorChangeListener EventListenerInterface
 
 # Java interface ColorChangeListener: Julia dispatches on the class so an interface is an abstract type
 abstract type ColorChangeListener <: JObject end

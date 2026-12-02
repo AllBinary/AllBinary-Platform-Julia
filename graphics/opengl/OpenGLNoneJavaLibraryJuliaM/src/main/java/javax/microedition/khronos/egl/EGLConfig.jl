@@ -18,6 +18,7 @@ function initEGLConfig(this::EGLConfig)
 end
 
 function newEGLConfig()
+    initializeJavaClass(EGLConfig)
     this = EGLConfig()
     initEGLConfig(this)
     this

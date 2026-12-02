@@ -14,6 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary
+# java-import java.io.IOException
+# java-import java.io.InputStream
+# java-import javax.microedition.lcdui.Form
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.Item
+# java-import javax.microedition.media.Manager
+# java-import javax.microedition.media.MediaException
+# java-import javax.microedition.media.Player
 
 #like microemu-playn, so the languages without overloading can be generated. J2ME uses the MIDP overloads.
 mutable struct MIDPUtil <: JObject
@@ -25,7 +33,7 @@ const MIDPUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{MIDPUtil})
     if !MIDPUtil_instanceSet[]
         MIDPUtil_instanceSet[] = true
-        MIDPUtil_instanceValue[] = newMIDPUtil()
+        MIDPUtil_instanceValue[] = AllBinary.newMIDPUtil()
     end
     MIDPUtil_instanceValue[]
 end
@@ -64,17 +72,17 @@ function createImageFromByteArray(this::MIDPUtil, imageData, imageOffset, imageL
 end
 
 
-function createImageFromInputStream(this::MIDPUtil, inputStream)
+function createImageFromInputStream(this::MIDPUtil, inputStream::jOverloadType(:InputStream))
         return AllBinary.createImage(Image, inputStream)
 end
 
 
-function createPlayerFromInputStream(this::MIDPUtil, inputStream, type_)
+function createPlayerFromInputStream(this::MIDPUtil, inputStream::jOverloadType(:InputStream), type_)
         return AllBinary.createPlayer(Manager, inputStream, type_)
 end
 
 
-function appendItem(this::MIDPUtil, form, item)
+function appendItem(this::MIDPUtil, form::jOverloadType(:Form), item::jOverloadType(:Item))
         return AllBinary.append(form, item)
 end
 

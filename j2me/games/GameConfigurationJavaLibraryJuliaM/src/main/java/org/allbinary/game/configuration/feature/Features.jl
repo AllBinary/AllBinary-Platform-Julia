@@ -14,13 +14,25 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.feature
+# java-import org.allbinary.game.configuration.event.GameFeatureEvent
+# java-import org.allbinary.game.configuration.event.GameFeatureEventHandler
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.system.os.GenericOperatingSystem
+# java-import org.allbinary.logic.system.os.OperatingSystemFactory
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct Features <: JObject
     logUtil::Any
     commonStrings::Any
     list::Any
     defaultList::Any
-    Features() = new()
+    Features() = new(nothing, nothing, nothing, nothing)
 end
 
 const Features_SINGLETONValue = Ref{Any}(nothing)
@@ -38,10 +50,6 @@ function staticSet_SINGLETON(::Type{Features}, value)
 end
 
 function initFieldsFeatures(this::Features)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.list = nothing
-    this.defaultList = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     
@@ -52,7 +60,7 @@ end
 
 function getInstance(::Type{Features})
         if staticGet_SINGLETON(Features) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_SINGLETON(Features, newFeatures())
+            staticSet_SINGLETON(Features, AllBinary.newFeatures())
         end
         return (staticGet_SINGLETON(Features))
 end
@@ -60,20 +68,21 @@ end
 
 function initFeatures(this::Features)
         initFieldsFeatures(this)
-        this.list = newBasicArrayListD()
-        this.defaultList = newBasicArrayListD()
+        this.list = AllBinary.newBasicArrayListD()
+        this.defaultList = AllBinary.newBasicArrayListD()
         AllBinary.init(this)
         nothing
 end
 
 function newFeatures()
+    initializeJavaClass(Features)
     this = Features()
     initFeatures(this)
     this
 end
 
 
-function addDefault(this::Features, gameFeature)
+function addDefault(this::Features, gameFeature::jOverloadType(:Feature))
         AllBinary.add(this, gameFeature)
         if !AllBinary.contains(this.defaultList, gameFeature)
             AllBinary.add(this.defaultList, gameFeature)
@@ -82,29 +91,29 @@ function addDefault(this::Features, gameFeature)
 end
 
 
-function add(this::Features, gameFeature)
+function add(this::Features, gameFeature::jOverloadType(:Feature))
         if !AllBinary.contains(this.list, gameFeature)
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonLabels).START_LABEL), AllBinary.toString(gameFeature))), this, this.commonStrings.ADD)
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), AllBinary.getInstance(CommonLabels).START_LABEL), AllBinary.toString(gameFeature))), this, this.commonStrings.ADD)
             AllBinary.add(this.list, gameFeature)
-            AllBinary.fireEvent(AllBinary.getInstance(GameFeatureEventHandler), newGameFeatureEvent(gameFeature, AllBinary.toString(gameFeature)))
+            AllBinary.fireEvent(AllBinary.getInstance(GameFeatureEventHandler), AllBinary.newGameFeatureEvent(gameFeature, AllBinary.toString(gameFeature)))
         end
         nothing
 end
 
 
-function removeDefault(this::Features, gameFeature)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonLabels).START_LABEL), AllBinary.toString(gameFeature))), this, "removeDefault")
+function removeDefault(this::Features, gameFeature::jOverloadType(:Feature))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), AllBinary.getInstance(CommonLabels).START_LABEL), AllBinary.toString(gameFeature))), this, "removeDefault")
         AllBinary.remove(this, gameFeature)
         AllBinary.remove(this.defaultList, gameFeature)
         nothing
 end
 
 
-function remove(this::Features, gameFeature)
+function remove(this::Features, gameFeature::jOverloadType(:Feature))
         if AllBinary.contains(this.list, gameFeature)
             AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.REMOVE)
             AllBinary.remove(this.list, gameFeature)
-            AllBinary.fireEvent(AllBinary.getInstance(GameFeatureEventHandler), newGameFeatureEvent(gameFeature, AllBinary.toString(gameFeature)))
+            AllBinary.fireEvent(AllBinary.getInstance(GameFeatureEventHandler), AllBinary.newGameFeatureEvent(gameFeature, AllBinary.toString(gameFeature)))
         end
         nothing
 end
@@ -142,17 +151,17 @@ function init(this::Features)
 end
 
 
-function isDefault(this::Features, gameFeature)
+function isDefault(this::Features, gameFeature::jOverloadType(:Feature))
         return AllBinary.contains(this.defaultList, gameFeature)
 end
 
 
-function isFeature(this::Features, gameFeature)
+function isFeature(this::Features, gameFeature::jOverloadType(:Feature))
         return AllBinary.contains(this.list, gameFeature)
 end
 
 
-function toggle(this::Features, gameFeature)
+function toggle(this::Features, gameFeature::jOverloadType(:Feature))
         if AllBinary.isFeature(this, gameFeature)
             AllBinary.remove(this, gameFeature)
         else

@@ -26,7 +26,7 @@ const GameBeginSound_soundInterfaceSet = Ref(false)
 function staticGet_soundInterface(::Type{GameBeginSound})
     if !GameBeginSound_soundInterfaceSet[]
         GameBeginSound_soundInterfaceSet[] = true
-        GameBeginSound_soundInterfaceValue[] = newGameBeginSound()
+        GameBeginSound_soundInterfaceValue[] = AllBinary.newGameBeginSound()
     end
     GameBeginSound_soundInterfaceValue[]
 end
@@ -41,11 +41,12 @@ end
 
 
 function initGameBeginSound(this::GameBeginSound)
-        initCompositeSound(this, "resource:/wav/begin.wav")
+        jInitBase(:CompositeSound, this, "resource:/wav/begin.wav")
         nothing
 end
 
 function newGameBeginSound()
+    initializeJavaClass(GameBeginSound)
     this = GameBeginSound()
     initGameBeginSound(this)
     this

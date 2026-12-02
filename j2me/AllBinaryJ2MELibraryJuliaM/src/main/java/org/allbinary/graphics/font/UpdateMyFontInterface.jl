@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.font
+# java-import javax.microedition.lcdui.Graphics
 
 # Java interface UpdateMyFontInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type UpdateMyFontInterface <: JObject end

@@ -17,12 +17,11 @@
 
 mutable struct FormType <: JObject
     name::Any
-    FormType() = new()
+    FormType() = new(nothing)
 end
 
 
 function initFieldsFormType(this::FormType)
-    this.name = nothing
     
     nothing
 end
@@ -35,6 +34,7 @@ function initFormType(this::FormType, name)
 end
 
 function newFormType(name)
+    initializeJavaClass(FormType)
     this = FormType()
     initFormType(this, name)
     this

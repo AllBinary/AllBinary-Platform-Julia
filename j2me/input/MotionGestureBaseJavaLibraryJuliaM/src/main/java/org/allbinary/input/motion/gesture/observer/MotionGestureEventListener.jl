@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
+# java-interfaces MotionGestureEventListener BaseMotionGestureEventListener
 
 # Java interface MotionGestureEventListener: Julia dispatches on the class so an interface is an abstract type
 abstract type MotionGestureEventListener <: JObject end

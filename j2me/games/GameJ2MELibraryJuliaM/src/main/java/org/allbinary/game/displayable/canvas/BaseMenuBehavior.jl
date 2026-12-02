@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.graphics.displayable.event.DisplayChangeEvent
+# java-import org.allbinary.graphics.paint.NullPaintable
 
 mutable struct BaseMenuBehavior <: JObject
     BaseMenuBehavior() = new()
@@ -24,7 +26,7 @@ const BaseMenuBehavior_instanceSet = Ref(false)
 function staticGet_instance(::Type{BaseMenuBehavior})
     if !BaseMenuBehavior_instanceSet[]
         BaseMenuBehavior_instanceSet[] = true
-        BaseMenuBehavior_instanceValue[] = newBaseMenuBehavior()
+        BaseMenuBehavior_instanceValue[] = AllBinary.newBaseMenuBehavior()
     end
     BaseMenuBehavior_instanceValue[]
 end
@@ -53,37 +55,37 @@ function getInstance(::Type{BaseMenuBehavior})
 end
 
 
-function onDisplayChangeEvent(this::BaseMenuBehavior, allBinaryGameCanvas, displayChangeEvent)
+function onDisplayChangeEvent(this::BaseMenuBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas), displayChangeEvent::jOverloadType(:DisplayChangeEvent))
         nothing
         nothing
 end
 
 
-function initSpecialPaint(this::BaseMenuBehavior, allBinaryGameCanvas)
+function initSpecialPaint(this::BaseMenuBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         AllBinary.setNonBotPaintableP(allBinaryGameCanvas, AllBinary.getInstance(NullPaintable))
         nothing
 end
 
 
-function initMenu(this::BaseMenuBehavior, allBinaryGameCanvas)
+function initMenu(this::BaseMenuBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         nothing
         nothing
 end
 
 
-function updateMenu(this::BaseMenuBehavior, allBinaryGameCanvas)
+function updateMenu(this::BaseMenuBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         nothing
         nothing
 end
 
 
-function popupMenu(this::BaseMenuBehavior, allBinaryGameCanvas)
+function popupMenu(this::BaseMenuBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         nothing
         nothing
 end
 
 
-function closeMenu(this::BaseMenuBehavior, allBinaryGameCanvas)
+function closeMenu(this::BaseMenuBehavior, allBinaryGameCanvas::jOverloadType(:AllBinaryGameCanvas))
         nothing
         nothing
 end

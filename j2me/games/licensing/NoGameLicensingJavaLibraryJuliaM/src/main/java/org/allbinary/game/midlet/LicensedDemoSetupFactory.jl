@@ -36,6 +36,6 @@ end
 
 
 function getInstance(this::LicensedDemoSetupFactory)
-        return newDemoSetup()
+        return AllBinary.newDemoSetup()
 end
 

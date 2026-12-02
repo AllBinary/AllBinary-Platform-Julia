@@ -14,10 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct GameMode <: JObject
     name::Any
-    GameMode() = new()
+    GameMode() = new(nothing)
 end
 
 const GameMode_NONEValue = Ref{Any}(nothing)
@@ -25,7 +26,7 @@ const GameMode_NONESet = Ref(false)
 function staticGet_NONE(::Type{GameMode})
     if !GameMode_NONESet[]
         GameMode_NONESet[] = true
-        GameMode_NONEValue[] = newGameMode(AllBinary.getInstance(StringUtil).NULL_STRING)
+        GameMode_NONEValue[] = AllBinary.newGameMode(AllBinary.getInstance(StringUtil).NULL_STRING)
     end
     GameMode_NONEValue[]
 end
@@ -38,7 +39,7 @@ const GameMode_SERVERSet = Ref(false)
 function staticGet_SERVER(::Type{GameMode})
     if !GameMode_SERVERSet[]
         GameMode_SERVERSet[] = true
-        GameMode_SERVERValue[] = newGameMode("Server")
+        GameMode_SERVERValue[] = AllBinary.newGameMode("Server")
     end
     GameMode_SERVERValue[]
 end
@@ -51,7 +52,7 @@ const GameMode_CLIENTSet = Ref(false)
 function staticGet_CLIENT(::Type{GameMode})
     if !GameMode_CLIENTSet[]
         GameMode_CLIENTSet[] = true
-        GameMode_CLIENTValue[] = newGameMode("Client")
+        GameMode_CLIENTValue[] = AllBinary.newGameMode("Client")
     end
     GameMode_CLIENTValue[]
 end
@@ -61,7 +62,6 @@ function staticSet_CLIENT(::Type{GameMode}, value)
 end
 
 function initFieldsGameMode(this::GameMode)
-    this.name = nothing
     this.name = AllBinary.getInstance(StringUtil).EMPTY_STRING
     nothing
 end
@@ -74,6 +74,7 @@ function initGameMode(this::GameMode, name)
 end
 
 function newGameMode(name)
+    initializeJavaClass(GameMode)
     this = GameMode()
     initGameMode(this, name)
     this

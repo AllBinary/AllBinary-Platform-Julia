@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.graphics.CellPosition
+# java-import org.allbinary.graphics.CellPositionFactory
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct BasicTouchButtonCellPositionFactory <: JObject
     logUtil::Any
@@ -39,55 +43,32 @@ mutable struct BasicTouchButtonCellPositionFactory <: JObject
     THIRD_FROM_BOTTOM_LEFT::Any
     BOTTOM_LEFT::Any
     SECOND_FROM_BOTTOM_SECOND_FROM_LEFT::Any
-    BasicTouchButtonCellPositionFactory() = new()
+    BasicTouchButtonCellPositionFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsBasicTouchButtonCellPositionFactory(this::BasicTouchButtonCellPositionFactory)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.TOP_RIGHT = nothing
-    this.TOP_LEFT = nothing
-    this.SECOND_FROM_TOP_LEFT = nothing
-    this.SECOND_FROM_TOP_RIGHT = nothing
-    this.TOP_SECOND_FROM_LEFT = nothing
-    this.TOP_SECOND_FROM_RIGHT = nothing
-    this.BOTTOM_RIGHT = nothing
-    this.BOTTOM_SECOND_FROM_RIGHT = nothing
-    this.SECOND_FROM_BOTTOM_RIGHT = nothing
-    this.THIRD_FROM_BOTTOM_RIGHT = nothing
-    this.FOURTH_FROM_BOTTOM_RIGHT = nothing
-    this.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT = nothing
-    this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = nothing
-    this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = nothing
-    this.BOTTOM_THIRD_FROM_RIGHT = nothing
-    this.BOTTOM_FOURTH_FROM_RIGHT = nothing
-    this.BOTTOM_SECOND_FROM_LEFT = nothing
-    this.SECOND_FROM_BOTTOM_LEFT = nothing
-    this.THIRD_FROM_BOTTOM_LEFT = nothing
-    this.BOTTOM_LEFT = nothing
-    this.SECOND_FROM_BOTTOM_SECOND_FROM_LEFT = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     
     
-    this.SECOND_FROM_TOP_LEFT = nothing
-    this.SECOND_FROM_TOP_RIGHT = nothing
-    this.TOP_SECOND_FROM_LEFT = nothing
-    this.TOP_SECOND_FROM_RIGHT = nothing
     
     
     
-    this.THIRD_FROM_BOTTOM_RIGHT = nothing
-    this.FOURTH_FROM_BOTTOM_RIGHT = nothing
-    
-    this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = nothing
-    this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = nothing
-    this.BOTTOM_THIRD_FROM_RIGHT = nothing
-    this.BOTTOM_FOURTH_FROM_RIGHT = nothing
     
     
-    this.THIRD_FROM_BOTTOM_LEFT = nothing
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     
     
     nothing
@@ -97,42 +78,42 @@ end
 function initBasicTouchButtonCellPositionFactory(this::BasicTouchButtonCellPositionFactory)
         initFieldsBasicTouchButtonCellPositionFactory(this)
         AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
-        local touchButtonLocationHelper = newTouchButtonLocationHelper()
+        local touchButtonLocationHelper = AllBinary.newTouchButtonLocationHelper()
         local cellPositionFactory = AllBinary.getInstance(CellPositionFactory)
         AllBinary.init(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper), AllBinary.getTotalRows(touchButtonLocationHelper))
-        this.TOP_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, Int32(0), Int32(0))
-        this.TOP_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(1), Int32(0))
-        this.BOTTOM_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, Int32(0), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(1))
-        this.BOTTOM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(1), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(1))
-        this.BOTTOM_SECOND_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(2), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(1))
-        this.SECOND_FROM_BOTTOM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(1), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(2))
-        this.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(2), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(2))
-        this.BOTTOM_SECOND_FROM_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, Int32(1), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(1))
-        this.SECOND_FROM_BOTTOM_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, Int32(0), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(2))
-        this.SECOND_FROM_BOTTOM_SECOND_FROM_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, Int32(1), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(2))
-        if AllBinary.getTotalRows(touchButtonLocationHelper) > Int32(2)
-            this.SECOND_FROM_TOP_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, Int32(0), Int32(1))
-            this.SECOND_FROM_TOP_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(1), Int32(1))
+        this.TOP_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, (0 % Int32), (0 % Int32))
+        this.TOP_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (1 % Int32), (0 % Int32))
+        this.BOTTOM_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, (0 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (1 % Int32))
+        this.BOTTOM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (1 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (1 % Int32))
+        this.BOTTOM_SECOND_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (2 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (1 % Int32))
+        this.SECOND_FROM_BOTTOM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (1 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (2 % Int32))
+        this.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (2 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (2 % Int32))
+        this.BOTTOM_SECOND_FROM_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, (1 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (1 % Int32))
+        this.SECOND_FROM_BOTTOM_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, (0 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (2 % Int32))
+        this.SECOND_FROM_BOTTOM_SECOND_FROM_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, (1 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (2 % Int32))
+        if AllBinary.getTotalRows(touchButtonLocationHelper) > (2 % Int32)
+            this.SECOND_FROM_TOP_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, (0 % Int32), (1 % Int32))
+            this.SECOND_FROM_TOP_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (1 % Int32), (1 % Int32))
         else
             this.SECOND_FROM_TOP_LEFT = cellPositionFactory.NONE
             this.SECOND_FROM_TOP_RIGHT = cellPositionFactory.NONE
         end
-        if AllBinary.getTotalRows(touchButtonLocationHelper) >= Int32(4)
-            this.THIRD_FROM_BOTTOM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(1), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(3))
-            this.FOURTH_FROM_BOTTOM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(1), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(4))
-            this.THIRD_FROM_BOTTOM_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, Int32(0), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(3))
+        if AllBinary.getTotalRows(touchButtonLocationHelper) >= (4 % Int32)
+            this.THIRD_FROM_BOTTOM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (1 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (3 % Int32))
+            this.FOURTH_FROM_BOTTOM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (1 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (4 % Int32))
+            this.THIRD_FROM_BOTTOM_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, (0 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (3 % Int32))
         else
             this.THIRD_FROM_BOTTOM_RIGHT = cellPositionFactory.NONE
             this.FOURTH_FROM_BOTTOM_RIGHT = cellPositionFactory.NONE
             this.THIRD_FROM_BOTTOM_LEFT = cellPositionFactory.NONE
         end
-        if AllBinary.getTotalColumns(touchButtonLocationHelper) >= Int32(4)
-            this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(3), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(2))
-            this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(4), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(2))
-            this.BOTTOM_THIRD_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(3), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(1))
-            this.BOTTOM_FOURTH_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(4), AllBinary.getTotalRows(touchButtonLocationHelper) - Int32(1))
-            this.TOP_SECOND_FROM_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, Int32(1), Int32(0))
-            this.TOP_SECOND_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - Int32(2), Int32(0))
+        if AllBinary.getTotalColumns(touchButtonLocationHelper) >= (4 % Int32)
+            this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (3 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (2 % Int32))
+            this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (4 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (2 % Int32))
+            this.BOTTOM_THIRD_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (3 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (1 % Int32))
+            this.BOTTOM_FOURTH_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (4 % Int32), AllBinary.getTotalRows(touchButtonLocationHelper) - (1 % Int32))
+            this.TOP_SECOND_FROM_LEFT = AllBinary.getInstanceColRow(cellPositionFactory, (1 % Int32), (0 % Int32))
+            this.TOP_SECOND_FROM_RIGHT = AllBinary.getInstanceColRow(cellPositionFactory, AllBinary.getTotalColumns(touchButtonLocationHelper) - (2 % Int32), (0 % Int32))
         else
             this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory.NONE
             this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory.NONE
@@ -145,6 +126,7 @@ function initBasicTouchButtonCellPositionFactory(this::BasicTouchButtonCellPosit
 end
 
 function newBasicTouchButtonCellPositionFactory()
+    initializeJavaClass(BasicTouchButtonCellPositionFactory)
     this = BasicTouchButtonCellPositionFactory()
     initBasicTouchButtonCellPositionFactory(this)
     this

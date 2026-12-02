@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.identification
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct BasicGroupFactory <: JObject
     NAME::Any
@@ -26,7 +27,7 @@ mutable struct BasicGroupFactory <: JObject
     ENEMY_ARRAY::Any
     ENEMY_ON_LEVEL_ARRAY::Any
     NONE_ARRAY::Any
-    BasicGroupFactory() = new()
+    BasicGroupFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const BasicGroupFactory_instanceValue = Ref{Any}(nothing)
@@ -44,22 +45,12 @@ function staticSet_instance(::Type{BasicGroupFactory}, value)
 end
 
 function initFieldsBasicGroupFactory(this::BasicGroupFactory)
-    this.NAME = nothing
-    this.NO_SUCH_GROUP = nothing
-    this.GOOD = nothing
-    this.ENEMY = nothing
-    this.ENEMY_ON_LEVEL = nothing
-    this.NONE = nothing
-    this.GOOD_ARRAY = nothing
-    this.ENEMY_ARRAY = nothing
-    this.ENEMY_ON_LEVEL_ARRAY = nothing
-    this.NONE_ARRAY = nothing
     this.NAME = "GROUP_NAME"
     this.NO_SUCH_GROUP = "No Such Group: "
-    this.GOOD = newGroup("Good Guys", ((Int32(0)) % Int16))
-    this.ENEMY = newGroup("Bad Guys", ((Int32(1)) % Int16))
-    this.ENEMY_ON_LEVEL = newGroup("Bad Guys on Level", ((Int32(2)) % Int16))
-    this.NONE = newGroup("Not On A Team", ((Int32(3)) % Int16))
+    this.GOOD = AllBinary.newGroup("Good Guys", jNarrow(Int16, (0 % Int32)))
+    this.ENEMY = AllBinary.newGroup("Bad Guys", jNarrow(Int16, (1 % Int32)))
+    this.ENEMY_ON_LEVEL = AllBinary.newGroup("Bad Guys on Level", jNarrow(Int16, (2 % Int32)))
+    this.NONE = AllBinary.newGroup("Not On A Team", jNarrow(Int16, (3 % Int32)))
     this.GOOD_ARRAY = Any[this.GOOD]
     this.ENEMY_ARRAY = Any[this.ENEMY]
     this.ENEMY_ON_LEVEL_ARRAY = Any[this.ENEMY, this.ENEMY_ON_LEVEL]
@@ -80,7 +71,7 @@ end
 
 function getInstance(::Type{BasicGroupFactory})
         if staticGet_instance(BasicGroupFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(BasicGroupFactory, newBasicGroupFactory())
+            staticSet_instance(BasicGroupFactory, AllBinary.newBasicGroupFactory())
         end
         return (staticGet_instance(BasicGroupFactory))
 end

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.paint
+# java-interfaces InitUpdatePaintable InitUpdatePaintableInterface
 
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct InitUpdatePaintable <: JObject
@@ -27,13 +28,14 @@ end
 
 
 function initInitUpdatePaintable(this::InitUpdatePaintable)
-        initPaintable(this)
+        jInitBase(:Paintable, this)
         initFieldsInitUpdatePaintable(this)
         nothing
         nothing
 end
 
 function newInitUpdatePaintable()
+    initializeJavaClass(InitUpdatePaintable)
     this = InitUpdatePaintable()
     initInitUpdatePaintable(this)
     this

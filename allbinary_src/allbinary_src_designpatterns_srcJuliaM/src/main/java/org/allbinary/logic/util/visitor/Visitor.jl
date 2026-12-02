@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.visitor
+# java-import org.allbinary.logic.NullUtil
+# java-interfaces Visitor VisitorInterface
 
 mutable struct Visitor <: JObject
     nullUtil::Any
-    Visitor() = new()
+    Visitor() = new(nothing)
 end
 
 const Visitor_instanceValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const Visitor_instanceSet = Ref(false)
 function staticGet_instance(::Type{Visitor})
     if !Visitor_instanceSet[]
         Visitor_instanceSet[] = true
-        Visitor_instanceValue[] = newVisitor()
+        Visitor_instanceValue[] = AllBinary.newVisitor()
     end
     Visitor_instanceValue[]
 end
@@ -35,7 +37,6 @@ function staticSet_instance(::Type{Visitor}, value)
 end
 
 function initFieldsVisitor(this::Visitor)
-    this.nullUtil = nothing
     this.nullUtil = AllBinary.getInstance(NullUtil)
     nothing
 end

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.paint
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.color.BasicColor
+# java-interfaces Paintable PaintableInterface
 
 mutable struct Paintable <: JObject
     Paintable() = new()
@@ -35,19 +38,19 @@ function newPaintable()
 end
 
 
-function setBasicColorP(this::Paintable, basicColor)
+function setBasicColorP(this::Paintable, basicColor::jOverloadType(:BasicColor))
         nothing
         nothing
 end
 
 
-function paint(this::Paintable, graphics)
+function paint(this::Paintable, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
 
 
-function paintThreed(this::Paintable, graphics)
+function paintThreed(this::Paintable, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

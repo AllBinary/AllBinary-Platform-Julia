@@ -17,7 +17,7 @@
 
 mutable struct NoMovementFactory <: JObject
     movement::Any
-    NoMovementFactory() = new()
+    NoMovementFactory() = new(nothing)
 end
 
 const NoMovementFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const NoMovementFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{NoMovementFactory})
     if !NoMovementFactory_instanceSet[]
         NoMovementFactory_instanceSet[] = true
-        NoMovementFactory_instanceValue[] = newNoMovementFactory()
+        NoMovementFactory_instanceValue[] = AllBinary.newNoMovementFactory()
     end
     NoMovementFactory_instanceValue[]
 end
@@ -35,8 +35,7 @@ function staticSet_instance(::Type{NoMovementFactory}, value)
 end
 
 function initFieldsNoMovementFactory(this::NoMovementFactory)
-    this.movement = nothing
-    this.movement = newMovement()
+    this.movement = AllBinary.newMovement()
     nothing
 end
 

@@ -14,6 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.game.input.InputFactory
+# java-import org.allbinary.game.input.mapping.InputToGameKeyMapping
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct BasicTouchInputFactory <: JObject
     logUtil::Any
@@ -32,7 +40,7 @@ mutable struct BasicTouchInputFactory <: JObject
     NONE::Any
     initialized::Bool
     list::Any
-    BasicTouchInputFactory() = new()
+    BasicTouchInputFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, false, nothing)
 end
 
 const BasicTouchInputFactory_instanceValue = Ref{Any}(nothing)
@@ -50,22 +58,6 @@ function staticSet_instance(::Type{BasicTouchInputFactory}, value)
 end
 
 function initFieldsBasicTouchInputFactory(this::BasicTouchInputFactory)
-    this.logUtil = nothing
-    this.SPECIAL_BUTTON_SEVEN_TESTING_ONLY = nothing
-    this.SPECIAL_BUTTON_EIGHT_TESTING_ONLY = nothing
-    this.SPECIAL_BUTTON_SIX = nothing
-    this.SPECIAL_BUTTON_FIVE = nothing
-    this.SPECIAL_BUTTON_FOUR = nothing
-    this.SPECIAL_BUTTON_THREE = nothing
-    this.SPECIAL_BUTTON_TWO = nothing
-    this.SPECIAL_BUTTON_ONE = nothing
-    this.UP = nothing
-    this.LEFT = nothing
-    this.RIGHT = nothing
-    this.DOWN = nothing
-    this.NONE = nothing
-    this.initialized = false
-    this.list = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     
@@ -81,14 +73,14 @@ function initFieldsBasicTouchInputFactory(this::BasicTouchInputFactory)
     
     
     this.initialized = false
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
 
 function getInstance(::Type{BasicTouchInputFactory})
         if staticGet_instance(BasicTouchInputFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(BasicTouchInputFactory, newBasicTouchInputFactory())
+            staticSet_instance(BasicTouchInputFactory, AllBinary.newBasicTouchInputFactory())
         end
         return (staticGet_instance(BasicTouchInputFactory))
 end
@@ -97,30 +89,34 @@ end
 function initBasicTouchInputFactory(this::BasicTouchInputFactory)
         initFieldsBasicTouchInputFactory(this)
         local MAX::Int32 = AllBinary.getInstance(InputFactory).MAX
-        this.SPECIAL_BUTTON_SEVEN_TESTING_ONLY = newTouchButtonInput(MAX - Int32(41), "Button 7 - Testing Only May Cross Over Key Values")
-        this.SPECIAL_BUTTON_EIGHT_TESTING_ONLY = newTouchButtonInput(MAX - Int32(42), "Button 8 - Testing Only May Cross Over Key Values")
-        this.SPECIAL_BUTTON_SIX = newTouchButtonInput(MAX - Int32(30), "Button 6")
-        this.SPECIAL_BUTTON_FIVE = newTouchButtonInput(MAX - Int32(31), "Button 5")
-        this.SPECIAL_BUTTON_FOUR = newTouchButtonInput(MAX - Int32(32), "Button 4")
-        this.SPECIAL_BUTTON_THREE = newTouchButtonInput(MAX - Int32(33), "Button 3")
-        this.SPECIAL_BUTTON_TWO = newTouchButtonInput(MAX - Int32(34), "Button 2")
-        this.SPECIAL_BUTTON_ONE = newTouchButtonInput(MAX - Int32(35), "Button 1")
-        this.UP = newTouchButtonInput(MAX - Int32(36), "Up Button")
-        this.LEFT = newTouchButtonInput(MAX - Int32(37), "Left Button")
-        this.RIGHT = newTouchButtonInput(MAX - Int32(38), "Right Button")
-        this.DOWN = newTouchButtonInput(MAX - Int32(39), "Down Button")
-        this.NONE = newTouchButtonInput(MAX - Int32(40), "No Button")
+        this.SPECIAL_BUTTON_SEVEN_TESTING_ONLY = AllBinary.newTouchButtonInput(MAX - (41 % Int32), "Button 7 - Testing Only May Cross Over Key Values")
+        this.SPECIAL_BUTTON_EIGHT_TESTING_ONLY = AllBinary.newTouchButtonInput(MAX - (42 % Int32), "Button 8 - Testing Only May Cross Over Key Values")
+        this.SPECIAL_BUTTON_SIX = AllBinary.newTouchButtonInput(MAX - (30 % Int32), "Button 6")
+        this.SPECIAL_BUTTON_FIVE = AllBinary.newTouchButtonInput(MAX - (31 % Int32), "Button 5")
+        this.SPECIAL_BUTTON_FOUR = AllBinary.newTouchButtonInput(MAX - (32 % Int32), "Button 4")
+        this.SPECIAL_BUTTON_THREE = AllBinary.newTouchButtonInput(MAX - (33 % Int32), "Button 3")
+        this.SPECIAL_BUTTON_TWO = AllBinary.newTouchButtonInput(MAX - (34 % Int32), "Button 2")
+        this.SPECIAL_BUTTON_ONE = AllBinary.newTouchButtonInput(MAX - (35 % Int32), "Button 1")
+        this.UP = AllBinary.newTouchButtonInput(MAX - (36 % Int32), "Up Button")
+        this.LEFT = AllBinary.newTouchButtonInput(MAX - (37 % Int32), "Left Button")
+        this.RIGHT = AllBinary.newTouchButtonInput(MAX - (38 % Int32), "Right Button")
+        this.DOWN = AllBinary.newTouchButtonInput(MAX - (39 % Int32), "Down Button")
+        this.NONE = AllBinary.newTouchButtonInput(MAX - (40 % Int32), "No Button")
         nothing
 end
 
 function newBasicTouchInputFactory()
+    initializeJavaClass(BasicTouchInputFactory)
     this = BasicTouchInputFactory()
     initBasicTouchInputFactory(this)
     this
 end
 
 
-function init(this::BasicTouchInputFactory, inputToGameKeyMapping)
+function init(this::BasicTouchInputFactory, inputToGameKeyMapping::jOverloadType(:InputToGameKeyMapping))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         if !this.initialized
             this.initialized = true
             AllBinary.add(this.list, this.UP)
@@ -139,21 +135,25 @@ function init(this::BasicTouchInputFactory, inputToGameKeyMapping)
             AllBinary.updateAllFromList(this, this.list, inputToGameKeyMapping)
         end
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function updateAll(this::BasicTouchInputFactory, inputToGameKeyMapping)
+function updateAll(this::BasicTouchInputFactory, inputToGameKeyMapping::jOverloadType(:InputToGameKeyMapping))
         AllBinary.updateAllFromList(this, this.list, inputToGameKeyMapping)
         nothing
 end
 
 
-function updateAllFromList(this::BasicTouchInputFactory, list, inputToGameKeyMapping)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), AllBinary.getInstance(CommonLabels).START_LABEL), AllBinary.size(list))), this, "updateAll")
+function updateAllFromList(this::BasicTouchInputFactory, list::jOverloadType(:BasicArrayList), inputToGameKeyMapping::jOverloadType(:InputToGameKeyMapping))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), AllBinary.getInstance(CommonLabels).START_LABEL), AllBinary.size(list))), this, "updateAll")
         local touchButtonInput = nothing
         let
-            local index::Int32 = AllBinary.size(list) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = AllBinary.size(list) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             touchButtonInput = (list.objectArray[index + 1])
             AllBinary.update(touchButtonInput, inputToGameKeyMapping)

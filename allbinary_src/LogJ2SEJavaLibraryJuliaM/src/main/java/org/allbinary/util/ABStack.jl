@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.util
+# java-import java.util.Stack
 
 # extends Stack: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ABStack <: JObject
@@ -26,7 +27,7 @@ function initFieldsABStack(this::ABStack)
 end
 
 function initABStack(this::ABStack)
-    initStack(this)
+    jInitBase(:Stack, this)
     initFieldsABStack(this)
 end
 

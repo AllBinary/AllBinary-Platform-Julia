@@ -25,7 +25,7 @@ const TouchButtonBlankResource_instanceSet = Ref(false)
 function staticGet_instance(::Type{TouchButtonBlankResource})
     if !TouchButtonBlankResource_instanceSet[]
         TouchButtonBlankResource_instanceSet[] = true
-        TouchButtonBlankResource_instanceValue[] = newTouchButtonBlankResource()
+        TouchButtonBlankResource_instanceValue[] = AllBinary.newTouchButtonBlankResource()
     end
     TouchButtonBlankResource_instanceValue[]
 end
@@ -45,11 +45,12 @@ end
 
 
 function initTouchButtonBlankResource(this::TouchButtonBlankResource)
-        initTouchButtonResource(this, "/touch_button_64_by_64.png", "/touch_button_hint_64_by_64.png")
+        jInitBase(:TouchButtonResource, this, "/touch_button_64_by_64.png", "/touch_button_hint_64_by_64.png")
         nothing
 end
 
 function newTouchButtonBlankResource()
+    initializeJavaClass(TouchButtonBlankResource)
     this = TouchButtonBlankResource()
     initTouchButtonBlankResource(this)
     this

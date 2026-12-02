@@ -25,7 +25,7 @@ const TouchButtonStrafeLeftResource_instanceSet = Ref(false)
 function staticGet_instance(::Type{TouchButtonStrafeLeftResource})
     if !TouchButtonStrafeLeftResource_instanceSet[]
         TouchButtonStrafeLeftResource_instanceSet[] = true
-        TouchButtonStrafeLeftResource_instanceValue[] = newTouchButtonStrafeLeftResource()
+        TouchButtonStrafeLeftResource_instanceValue[] = AllBinary.newTouchButtonStrafeLeftResource()
     end
     TouchButtonStrafeLeftResource_instanceValue[]
 end
@@ -45,11 +45,12 @@ end
 
 
 function initTouchButtonStrafeLeftResource(this::TouchButtonStrafeLeftResource)
-        initTouchButtonResource(this, "/touch_button_strafe_left_arrow_64_by_64.png", "/touch_button_strafe_left_arrow_hint_64_by_64.png")
+        jInitBase(:TouchButtonResource, this, "/touch_button_strafe_left_arrow_64_by_64.png", "/touch_button_strafe_left_arrow_hint_64_by_64.png")
         nothing
 end
 
 function newTouchButtonStrafeLeftResource()
+    initializeJavaClass(TouchButtonStrafeLeftResource)
     this = TouchButtonStrafeLeftResource()
     initTouchButtonStrafeLeftResource(this)
     this

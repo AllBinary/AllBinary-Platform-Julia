@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.mapping.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-interfaces NullInputMappingEventListener InputMappingEventListenerInterface
 
 mutable struct NullInputMappingEventListener <: JObject
     NullInputMappingEventListener() = new()
@@ -24,7 +26,7 @@ const NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERSet = Ref(f
 function staticGet_NULL_INPUT_MAPPING_EVENT_LISTENER(::Type{NullInputMappingEventListener})
     if !NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERSet[]
         NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERSet[] = true
-        NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERValue[] = newNullInputMappingEventListener()
+        NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERValue[] = AllBinary.newNullInputMappingEventListener()
     end
     NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERValue[]
 end
@@ -48,13 +50,13 @@ function newNullInputMappingEventListener()
 end
 
 
-function onInputMappingEvent(this::NullInputMappingEventListener, inputMappingEvent)
+function onInputMappingEvent(this::NullInputMappingEventListener, inputMappingEvent::jOverloadType(:InputMappingEvent))
         nothing
         nothing
 end
 
 
-function onEvent(this::NullInputMappingEventListener, eventObject)
+function onEvent(this::NullInputMappingEventListener, eventObject::jOverloadType(:AllBinaryEventObject))
         nothing
         nothing
 end

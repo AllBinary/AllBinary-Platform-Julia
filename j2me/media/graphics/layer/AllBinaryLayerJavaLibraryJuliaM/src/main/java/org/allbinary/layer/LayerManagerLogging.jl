@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonSeps
 
 # extends LayerManagerLoggingBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LayerManagerLogging <: JObject
@@ -27,7 +32,7 @@ mutable struct LayerManagerLogging <: JObject
     REMOVE::Any
     DID_NOT_REMOVE::Any
     CLEAR::Any
-    LayerManagerLogging() = new()
+    LayerManagerLogging() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const LayerManagerLogging_instanceValue = Ref{Any}(nothing)
@@ -35,7 +40,7 @@ const LayerManagerLogging_instanceSet = Ref(false)
 function staticGet_instance(::Type{LayerManagerLogging})
     if !LayerManagerLogging_instanceSet[]
         LayerManagerLogging_instanceSet[] = true
-        LayerManagerLogging_instanceValue[] = newLayerManagerLogging()
+        LayerManagerLogging_instanceValue[] = AllBinary.newLayerManagerLogging()
     end
     LayerManagerLogging_instanceValue[]
 end
@@ -58,18 +63,8 @@ function staticSet_removeFailed(::Type{LayerManagerLogging}, value)
 end
 
 function initFieldsLayerManagerLogging(this::LayerManagerLogging)
-    this.logUtil = nothing
-    this.stringBuilder = nothing
-    this.APPEND = nothing
-    this.APPEND_ = nothing
-    this._AT_ = nothing
-    this.ATTEMPT_REMOVE_ = nothing
-    this.REMOVE_ = nothing
-    this.REMOVE = nothing
-    this.DID_NOT_REMOVE = nothing
-    this.CLEAR = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.stringBuilder = newStringMaker()
+    this.stringBuilder = AllBinary.newStringMaker()
     this.APPEND = "append"
     this.APPEND_ = " append: "
     this._AT_ = " at: "
@@ -82,7 +77,7 @@ function initFieldsLayerManagerLogging(this::LayerManagerLogging)
 end
 
 function initLayerManagerLogging(this::LayerManagerLogging)
-    initLayerManagerLoggingBase(this)
+    jInitBase(:LayerManagerLoggingBase, this)
     initFieldsLayerManagerLogging(this)
 end
 
@@ -98,59 +93,59 @@ function getInstance(::Type{LayerManagerLogging})
 end
 
 
-function append(this::LayerManagerLogging, layerInterface)
-        AllBinary.delete(this.stringBuilder, Int32(0), AllBinary.length(this.stringBuilder))
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, ((AllBinary.hashCode(AllBinary.getInstance(TsUtil), this)) % Int32)), this.APPEND_), AllBinary.getName(layerInterface))), this, this.APPEND)
+function append(this::LayerManagerLogging, layerInterface::jOverloadType(:AllBinaryLayer))
+        AllBinary.delete(this.stringBuilder, (0 % Int32), AllBinary.length(this.stringBuilder))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, jNarrow(Int32, AllBinary.hashCode(AllBinary.getInstance(TsUtil), this))), this.APPEND_), AllBinary.getName(layerInterface))), this, this.APPEND)
         nothing
 end
 
 
-function appendAt(this::LayerManagerLogging, layerInterface, index)
-        AllBinary.delete(this.stringBuilder, Int32(0), AllBinary.length(this.stringBuilder))
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, ((AllBinary.hashCode(AllBinary.getInstance(TsUtil), this)) % Int32)), this.APPEND_), AllBinary.getName(layerInterface)), this._AT_), index)), this, this.APPEND)
+function appendAt(this::LayerManagerLogging, layerInterface::jOverloadType(:AllBinaryLayer), index)
+        AllBinary.delete(this.stringBuilder, (0 % Int32), AllBinary.length(this.stringBuilder))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, jNarrow(Int32, AllBinary.hashCode(AllBinary.getInstance(TsUtil), this))), this.APPEND_), AllBinary.getName(layerInterface)), this._AT_), index)), this, this.APPEND)
         nothing
 end
 
 
-function remove(this::LayerManagerLogging, layerInterface)
+function remove(this::LayerManagerLogging, layerInterface::jOverloadType(:AllBinaryLayer))
         if layerInterface === nothing
-            AllBinary.delete(this.stringBuilder, Int32(0), AllBinary.length(this.stringBuilder))
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, ((AllBinary.hashCode(AllBinary.getInstance(TsUtil), this)) % Int32)), this.ATTEMPT_REMOVE_), AllBinary.toString(AllBinary.getInstance(StringUtil), layerInterface))), this, this.REMOVE)
+            AllBinary.delete(this.stringBuilder, (0 % Int32), AllBinary.length(this.stringBuilder))
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, jNarrow(Int32, AllBinary.hashCode(AllBinary.getInstance(TsUtil), this))), this.ATTEMPT_REMOVE_), AllBinary.toString(AllBinary.getInstance(StringUtil), layerInterface))), this, this.REMOVE)
         else
-            AllBinary.delete(this.stringBuilder, Int32(0), AllBinary.length(this.stringBuilder))
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, ((AllBinary.hashCode(AllBinary.getInstance(TsUtil), this)) % Int32)), this.ATTEMPT_REMOVE_), AllBinary.getName(layerInterface))), this, this.REMOVE)
+            AllBinary.delete(this.stringBuilder, (0 % Int32), AllBinary.length(this.stringBuilder))
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, jNarrow(Int32, AllBinary.hashCode(AllBinary.getInstance(TsUtil), this))), this.ATTEMPT_REMOVE_), AllBinary.getName(layerInterface))), this, this.REMOVE)
         end
         nothing
 end
 
 
-function removeResult(this::LayerManagerLogging, layerManager, layerInterface, result)
+function removeResult(this::LayerManagerLogging, layerManager::jOverloadType(:LayerManager), layerInterface::jOverloadType(:AllBinaryLayer), result)
         if layerInterface === nothing
-            AllBinary.delete(this.stringBuilder, Int32(0), AllBinary.length(this.stringBuilder))
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, ((AllBinary.hashCode(AllBinary.getInstance(TsUtil), this)) % Int32)), this.REMOVE_), AllBinary.toString(AllBinary.getInstance(StringUtil), layerInterface))), this, this.REMOVE)
+            AllBinary.delete(this.stringBuilder, (0 % Int32), AllBinary.length(this.stringBuilder))
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, jNarrow(Int32, AllBinary.hashCode(AllBinary.getInstance(TsUtil), this))), this.REMOVE_), AllBinary.toString(AllBinary.getInstance(StringUtil), layerInterface))), this, this.REMOVE)
         elseif result
             if staticGet_removeFailed(LayerManagerLogging)
-                AllBinary.delete(this.stringBuilder, Int32(0), AllBinary.length(this.stringBuilder))
-                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, ((AllBinary.hashCode(AllBinary.getInstance(TsUtil), this)) % Int32)), this.REMOVE_), AllBinary.getName(layerInterface))), this, this.REMOVE)
+                AllBinary.delete(this.stringBuilder, (0 % Int32), AllBinary.length(this.stringBuilder))
+                AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, jNarrow(Int32, AllBinary.hashCode(AllBinary.getInstance(TsUtil), this))), this.REMOVE_), AllBinary.getName(layerInterface))), this, this.REMOVE)
             end
         else
-            AllBinary.delete(this.stringBuilder, Int32(0), AllBinary.length(this.stringBuilder))
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, ((AllBinary.hashCode(AllBinary.getInstance(TsUtil), this)) % Int32)), this.DID_NOT_REMOVE), AllBinary.getName(layerInterface))), this, this.REMOVE)
+            AllBinary.delete(this.stringBuilder, (0 % Int32), AllBinary.length(this.stringBuilder))
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.appendint(this.stringBuilder, jNarrow(Int32, AllBinary.hashCode(AllBinary.getInstance(TsUtil), this))), this.DID_NOT_REMOVE), AllBinary.getName(layerInterface))), this, this.REMOVE)
             staticSet_removeFailed(LayerManagerLogging, true)
         end
         nothing
 end
 
 
-function log(this::LayerManagerLogging, layerManager)
-        AllBinary.delete(this.stringBuilder, Int32(0), AllBinary.length(this.stringBuilder))
+function log(this::LayerManagerLogging, layerManager::jOverloadType(:LayerManager))
+        AllBinary.delete(this.stringBuilder, (0 % Int32), AllBinary.length(this.stringBuilder))
         local size::Int32 = AllBinary.getSize(layerManager)
         local commonSeps = AllBinary.getInstance(CommonSeps)
         AllBinary.append(AllBinary.append(this.stringBuilder, AllBinary.toHexString(Integer, AllBinary.hashCode(AllBinary.getInstance(TsUtil), layerManager))), commonSeps.COLON_SEP)
         AllBinary.append(AllBinary.appendint(this.stringBuilder, size), commonSeps.COLON_SEP)
         local allBinaryLayer = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             allBinaryLayer = ((AllBinary.getLayerAt(layerManager, index)))
@@ -166,8 +161,8 @@ end
 
 
 function clear(this::LayerManagerLogging)
-        AllBinary.delete(this.stringBuilder, Int32(0), AllBinary.length(this.stringBuilder))
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.appendint(this.stringBuilder, ((AllBinary.hashCode(AllBinary.getInstance(TsUtil), this)) % Int32)), this.CLEAR)), this, this.CLEAR)
+        AllBinary.delete(this.stringBuilder, (0 % Int32), AllBinary.length(this.stringBuilder))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.appendint(this.stringBuilder, jNarrow(Int32, AllBinary.hashCode(AllBinary.getInstance(TsUtil), this))), this.CLEAR)), this, this.CLEAR)
         nothing
 end
 

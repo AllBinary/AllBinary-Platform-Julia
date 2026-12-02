@@ -14,23 +14,25 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.tracking
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TrackingEvent <: JObject
     layerInterface::Any
-    TrackingEvent() = new()
+    TrackingEvent() = new(nothing)
 end
 
 
 function initFieldsTrackingEvent(this::TrackingEvent)
-    this.layerInterface = nothing
     this.layerInterface = staticGet_NULL_ALLBINARY_LAYER(AllBinaryLayer)
     nothing
 end
 
 
 function initTrackingEvent(this::TrackingEvent, allBinaryLayerInterface)
-        initAllBinaryEventObject(this, allBinaryLayerInterface)
+        jInitBase(:AllBinaryEventObject, this, allBinaryLayerInterface)
         initFieldsTrackingEvent(this)
         if allBinaryLayerInterface !== AllBinary.getInstance(TrackingEventHandler)
             AllBinary.setLayerInterface(this, (allBinaryLayerInterface))
@@ -39,6 +41,7 @@ function initTrackingEvent(this::TrackingEvent, allBinaryLayerInterface)
 end
 
 function newTrackingEvent(allBinaryLayerInterface)
+    initializeJavaClass(TrackingEvent)
     this = TrackingEvent()
     initTrackingEvent(this, allBinaryLayerInterface)
     this
@@ -56,20 +59,20 @@ function getLayerInterface(this::TrackingEvent)
 end
 
 
-function setLayerInterface(this::TrackingEvent, layerInterface)
+function setLayerInterface(this::TrackingEvent, layerInterface::jOverloadType(:AllBinaryLayer))
         this.layerInterface = layerInterface
         nothing
 end
 
 
-function setLayerInterfaceForCircularStaticPool(this::TrackingEvent, layerInterface)
+function setLayerInterfaceForCircularStaticPool(this::TrackingEvent, layerInterface::jOverloadType(:AllBinaryLayer))
         this.layerInterface = layerInterface
         nothing
 end
 
 
 function toString(this::TrackingEvent)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "TrackingEvent: \n")
         AllBinary.append(stringBuffer, "LayerInterface: ")
         AllBinary.append(stringBuffer, AllBinary.toString(this.layerInterface))

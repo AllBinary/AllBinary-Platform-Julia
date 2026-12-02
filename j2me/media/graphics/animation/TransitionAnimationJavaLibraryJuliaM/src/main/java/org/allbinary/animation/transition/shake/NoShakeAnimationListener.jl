@@ -25,7 +25,7 @@ const NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERSet = Ref(false)
 function staticGet_NO_SHAKE_ANIMATION_LISTENER(::Type{NoShakeAnimationListener})
     if !NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERSet[]
         NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERSet[] = true
-        NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERValue[] = newNoShakeAnimationListener()
+        NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERValue[] = AllBinary.newNoShakeAnimationListener()
     end
     NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsNoShakeAnimationListener(this::NoShakeAnimationListener)
 end
 
 function initNoShakeAnimationListener(this::NoShakeAnimationListener)
-    initShakeAnimationListener(this)
+    jInitBase(:ShakeAnimationListener, this)
     initFieldsNoShakeAnimationListener(this)
 end
 

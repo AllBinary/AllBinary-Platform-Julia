@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+# java-import org.allbinary.layer.AllBinaryLayer
 
 # extends CollidableNeverCollideBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CollidableAlwaysPickupNeverCollideBehavior <: JObject
@@ -27,18 +28,19 @@ end
 
 
 function initCollidableAlwaysPickupNeverCollideBehavior(this::CollidableAlwaysPickupNeverCollideBehavior)
-        initCollidableNeverCollideBehavior(this, true)
+        jInitBase(:CollidableNeverCollideBehavior, this, true)
         nothing
 end
 
 function newCollidableAlwaysPickupNeverCollideBehavior()
+    initializeJavaClass(CollidableAlwaysPickupNeverCollideBehavior)
     this = CollidableAlwaysPickupNeverCollideBehavior()
     initCollidableAlwaysPickupNeverCollideBehavior(this)
     this
 end
 
 
-function getCollisionTypeWith(this::CollidableAlwaysPickupNeverCollideBehavior, layerInterface)
+function getCollisionTypeWith(this::CollidableAlwaysPickupNeverCollideBehavior, layerInterface::jOverloadType(:AllBinaryLayer))
         return AllBinary.getInstance(CollisionTypeFactory).PICKUP
 end
 

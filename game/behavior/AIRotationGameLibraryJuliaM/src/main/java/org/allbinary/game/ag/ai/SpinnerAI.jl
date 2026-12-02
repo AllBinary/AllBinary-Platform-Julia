@@ -14,44 +14,48 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.game.ai.BasicAI
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
 
 # extends BasicAI: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SpinnerAI <: JObject
     isEven::Bool
     direction::Any
-    SpinnerAI() = new()
+    SpinnerAI() = new(false, nothing)
 end
 
 
 function initFieldsSpinnerAI(this::SpinnerAI)
-    this.isEven = false
-    this.direction = nothing
-    this.isEven = false
+    
     
     nothing
 end
 
 
-function initSpinnerAI(this::SpinnerAI, direction, ownerLayerInterface, gameInput)
-        initBasicAI(this, ownerLayerInterface, gameInput)
+function initSpinnerAI(this::SpinnerAI, direction, ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        jInitBase(:BasicAI, this, ownerLayerInterface, gameInput)
         initFieldsSpinnerAI(this)
         this.direction = direction
         nothing
 end
 
-function newSpinnerAI(direction, ownerLayerInterface, gameInput)
+function newSpinnerAI(direction, ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+    initializeJavaClass(SpinnerAI)
     this = SpinnerAI()
     initSpinnerAI(this, direction, ownerLayerInterface, gameInput)
     this
 end
 
 
-function processAI(this::SpinnerAI, allBinaryLayerManager)
+function processAI(this::SpinnerAI, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         if this.isEven
-            AllBinary.processKeyAI(this, this.direction[Int32(0) + 1])
+            jSuperInvoke(AllBinary.processKeyAI, BasicAI, this, this.direction[(0 % Int32) + 1])
             this.isEven = false
         else
-            AllBinary.processKeyAI(this, staticGet_KEY_NUM1(Canvas))
+            jSuperInvoke(AllBinary.processKeyAI, BasicAI, this, staticGet_KEY_NUM1(Canvas))
             this.isEven = true
         end
         nothing

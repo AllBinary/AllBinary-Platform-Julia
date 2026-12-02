@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.math
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsProperty
 
 mutable struct PositionStrings <: JObject
     X::Any
@@ -24,7 +27,7 @@ mutable struct PositionStrings <: JObject
     DX_LABEL::Any
     DY_LABEL::Any
     DZ_LABEL::Any
-    PositionStrings() = new()
+    PositionStrings() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const PositionStrings_instanceValue = Ref{Any}(nothing)
@@ -32,7 +35,7 @@ const PositionStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{PositionStrings})
     if !PositionStrings_instanceSet[]
         PositionStrings_instanceSet[] = true
-        PositionStrings_instanceValue[] = newPositionStrings()
+        PositionStrings_instanceValue[] = AllBinary.newPositionStrings()
     end
     PositionStrings_instanceValue[]
 end
@@ -42,14 +45,6 @@ function staticSet_instance(::Type{PositionStrings}, value)
 end
 
 function initFieldsPositionStrings(this::PositionStrings)
-    this.X = nothing
-    this.Y = nothing
-    this.X_LABEL = nothing
-    this.Y_LABEL = nothing
-    this.Z_LABEL = nothing
-    this.DX_LABEL = nothing
-    this.DY_LABEL = nothing
-    this.DZ_LABEL = nothing
     this.X = "x"
     this.Y = "y"
     this.X_LABEL = "x: "

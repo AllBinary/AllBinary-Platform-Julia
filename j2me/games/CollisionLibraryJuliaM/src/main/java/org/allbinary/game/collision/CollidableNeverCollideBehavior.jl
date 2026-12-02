@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
 
 # extends CollidableBaseBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CollidableNeverCollideBehavior <: JObject
@@ -27,35 +28,36 @@ end
 
 
 function initCollidableNeverCollideBehavior(this::CollidableNeverCollideBehavior, isCollidable)
-        initCollidableBaseBehavior(this, isCollidable)
+        jInitBase(:CollidableBaseBehavior, this, isCollidable)
         nothing
 end
 
 function newCollidableNeverCollideBehavior(isCollidable)
+    initializeJavaClass(CollidableNeverCollideBehavior)
     this = CollidableNeverCollideBehavior()
     initCollidableNeverCollideBehavior(this, isCollidable)
     this
 end
 
 
-function isCollision(this::CollidableNeverCollideBehavior, ownerLayer, allbinaryCollidableLayer)
+function isCollision(this::CollidableNeverCollideBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), allbinaryCollidableLayer::jOverloadType(:CollidableCompositeLayer))
         return false
 end
 
 
-function collide(this::CollidableNeverCollideBehavior, ownerLayer, allbinaryCollidableLayer)
+function collide(this::CollidableNeverCollideBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), allbinaryCollidableLayer::jOverloadType(:CollidableCompositeLayer))
         nothing
         nothing
 end
 
 
-function collideInterface(this::CollidableNeverCollideBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function collideInterface(this::CollidableNeverCollideBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableInterfaceCompositeInterface))
         nothing
         nothing
 end
 
 
-function isCollisionInterface(this::CollidableNeverCollideBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function isCollisionInterface(this::CollidableNeverCollideBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableInterfaceCompositeInterface))
         return false
 end
 

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
+# java-import java.io.FilenameFilter
+# java-import java.io.IOException
+# java-import java.net.URI
 
 # Java interface AbFileInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type AbFileInterface <: JObject end

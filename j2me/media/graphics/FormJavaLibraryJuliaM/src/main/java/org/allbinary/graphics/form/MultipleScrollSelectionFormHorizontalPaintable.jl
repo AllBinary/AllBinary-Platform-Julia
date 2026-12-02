@@ -14,36 +14,38 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.form.item.ABCustomItem
 
 # extends ItemIndexPaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MultipleScrollSelectionFormHorizontalPaintable <: JObject
     multipleScrollSelectionForm::Any
-    MultipleScrollSelectionFormHorizontalPaintable() = new()
+    MultipleScrollSelectionFormHorizontalPaintable() = new(nothing)
 end
 
 
 function initFieldsMultipleScrollSelectionFormHorizontalPaintable(this::MultipleScrollSelectionFormHorizontalPaintable)
-    this.multipleScrollSelectionForm = nothing
     
     nothing
 end
 
 
-function initMultipleScrollSelectionFormHorizontalPaintable(this::MultipleScrollSelectionFormHorizontalPaintable, multipleScrollSelectionForm)
-        initItemIndexPaintable(this)
+function initMultipleScrollSelectionFormHorizontalPaintable(this::MultipleScrollSelectionFormHorizontalPaintable, multipleScrollSelectionForm::jOverloadType(:MultipleScrollSelectionHorizontalForm))
+        jInitBase(:ItemIndexPaintable, this)
         initFieldsMultipleScrollSelectionFormHorizontalPaintable(this)
         this.multipleScrollSelectionForm = multipleScrollSelectionForm
         nothing
 end
 
-function newMultipleScrollSelectionFormHorizontalPaintable(multipleScrollSelectionForm)
+function newMultipleScrollSelectionFormHorizontalPaintable(multipleScrollSelectionForm::jOverloadType(:MultipleScrollSelectionHorizontalForm))
+    initializeJavaClass(MultipleScrollSelectionFormHorizontalPaintable)
     this = MultipleScrollSelectionFormHorizontalPaintable()
     initMultipleScrollSelectionFormHorizontalPaintable(this, multipleScrollSelectionForm)
     this
 end
 
 
-function paint(this::MultipleScrollSelectionFormHorizontalPaintable, graphics, index, item, dx, dy)
+function paint(this::MultipleScrollSelectionFormHorizontalPaintable, graphics::jOverloadType(:Graphics), index, item::jOverloadType(:ABCustomItem), dx, dy)
         return AllBinary.paintHorizontal(this.multipleScrollSelectionForm, graphics, index, item, dx, dy)
 end
 

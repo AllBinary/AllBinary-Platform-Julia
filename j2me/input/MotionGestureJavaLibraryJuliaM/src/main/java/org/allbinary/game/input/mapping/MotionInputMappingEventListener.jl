@@ -14,6 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.mapping
+# java-import org.allbinary.game.input.mapping.event.InputMappingEvent
+# java-import org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface
+# java-import org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEventFactory
+# java-import org.allbinary.input.motion.button.BasicTouchInputFactory
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-interfaces MotionInputMappingEventListener InputMappingEventListenerInterface
 
 mutable struct MotionInputMappingEventListener <: JObject
     MotionInputMappingEventListener() = new()
@@ -35,13 +43,13 @@ function newMotionInputMappingEventListener()
 end
 
 
-function onEvent(this::MotionInputMappingEventListener, eventObject)
+function onEvent(this::MotionInputMappingEventListener, eventObject::jOverloadType(:AllBinaryEventObject))
         AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
         nothing
 end
 
 
-function onInputMappingEvent(this::MotionInputMappingEventListener, inputMappingEvent)
+function onInputMappingEvent(this::MotionInputMappingEventListener, inputMappingEvent::jOverloadType(:InputMappingEvent))
         AllBinary.updateAll(AllBinary.getInstance(GameKeyCompleteMotionGestureInputEventFactory))
         AllBinary.updateAll(AllBinary.getInstance(BasicTouchInputFactory), AllBinary.getInputToGameKeyMapping(inputMappingEvent))
         nothing

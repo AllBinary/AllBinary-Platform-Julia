@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components
+# java-import org.allbinary.string.CommonStrings
 
 mutable struct ComponentFactory <: JObject
     VGA::Any
@@ -29,7 +30,7 @@ mutable struct ComponentFactory <: JObject
     PIC::Any
     Class::Any
     UNKNOWN::Any
-    ComponentFactory() = new()
+    ComponentFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const ComponentFactory_instanceValue = Ref{Any}(nothing)
@@ -37,7 +38,7 @@ const ComponentFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ComponentFactory})
     if !ComponentFactory_instanceSet[]
         ComponentFactory_instanceSet[] = true
-        ComponentFactory_instanceValue[] = newComponentFactory()
+        ComponentFactory_instanceValue[] = AllBinary.newComponentFactory()
     end
     ComponentFactory_instanceValue[]
 end
@@ -47,32 +48,19 @@ function staticSet_instance(::Type{ComponentFactory}, value)
 end
 
 function initFieldsComponentFactory(this::ComponentFactory)
-    this.VGA = nothing
-    this.IDE = nothing
-    this.SCSI = nothing
-    this.BRIDGE = nothing
-    this.ETHERNET = nothing
-    this.USB = nothing
-    this.MULTIMEDIA = nothing
-    this.PCI = nothing
-    this.RAID = nothing
-    this.SMBUS = nothing
-    this.PIC = nothing
-    this.Class = nothing
-    this.UNKNOWN = nothing
-    this.VGA = newComponent("VGA")
-    this.IDE = newComponent("IDE")
-    this.SCSI = newComponent("SCSI")
-    this.BRIDGE = newComponent("bridge")
-    this.ETHERNET = newComponent("Ethernet")
-    this.USB = newComponent("USB")
-    this.MULTIMEDIA = newComponent("Multimedia")
-    this.PCI = newComponent("PCI")
-    this.RAID = newComponent("RAID")
-    this.SMBUS = newComponent("SMBus")
-    this.PIC = newComponent("PIC")
-    this.Class = newComponent("Class")
-    this.UNKNOWN = newComponent(AllBinary.getInstance(CommonStrings).UNKNOWN)
+    this.VGA = AllBinary.newComponent("VGA")
+    this.IDE = AllBinary.newComponent("IDE")
+    this.SCSI = AllBinary.newComponent("SCSI")
+    this.BRIDGE = AllBinary.newComponent("bridge")
+    this.ETHERNET = AllBinary.newComponent("Ethernet")
+    this.USB = AllBinary.newComponent("USB")
+    this.MULTIMEDIA = AllBinary.newComponent("Multimedia")
+    this.PCI = AllBinary.newComponent("PCI")
+    this.RAID = AllBinary.newComponent("RAID")
+    this.SMBUS = AllBinary.newComponent("SMBus")
+    this.PIC = AllBinary.newComponent("PIC")
+    this.Class = AllBinary.newComponent("Class")
+    this.UNKNOWN = AllBinary.newComponent(AllBinary.getInstance(CommonStrings).UNKNOWN)
     nothing
 end
 

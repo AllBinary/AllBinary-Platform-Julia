@@ -14,16 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-interfaces BaseSoundsFactory SoundsFactoryInterface
 
 mutable struct BaseSoundsFactory <: JObject
     initialized::Bool
-    BaseSoundsFactory() = new()
+    BaseSoundsFactory() = new(false)
 end
 
 
 function initFieldsBaseSoundsFactory(this::BaseSoundsFactory)
-    this.initialized = false
-    this.initialized = false
+    
     nothing
 end
 
@@ -45,7 +45,7 @@ end
 
 
 function getSoundInterfaceArray(this::BaseSoundsFactory)
-        return jNewArray(Any, Int32(0), nothing)
+        return jNewArray(Any, (0 % Int32), nothing)
 end
 
 

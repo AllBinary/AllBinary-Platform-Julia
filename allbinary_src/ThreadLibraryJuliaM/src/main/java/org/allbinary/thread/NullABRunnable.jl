@@ -25,7 +25,7 @@ const NullABRunnable_instanceSet = Ref(false)
 function staticGet_instance(::Type{NullABRunnable})
     if !NullABRunnable_instanceSet[]
         NullABRunnable_instanceSet[] = true
-        NullABRunnable_instanceValue[] = newNullABRunnable()
+        NullABRunnable_instanceValue[] = AllBinary.newNullABRunnable()
     end
     NullABRunnable_instanceValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsNullABRunnable(this::NullABRunnable)
 end
 
 function initNullABRunnable(this::NullABRunnable)
-    initABRunnable(this)
+    jInitBase(:ABRunnable, this)
     initFieldsNullABRunnable(this)
 end
 
@@ -56,6 +56,13 @@ end
 
 
 function isRunning(this::NullABRunnable)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         return false
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

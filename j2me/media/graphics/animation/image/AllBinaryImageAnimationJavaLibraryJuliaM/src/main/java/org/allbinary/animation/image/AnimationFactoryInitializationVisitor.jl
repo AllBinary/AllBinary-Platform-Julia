@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.math.PositionStrings
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonSeps
 
 mutable struct AnimationFactoryInitializationVisitor <: JObject
     width::Int32
@@ -22,23 +26,17 @@ mutable struct AnimationFactoryInitializationVisitor <: JObject
     dy::Int32
     originalDx::Int32
     originalDy::Int32
-    AnimationFactoryInitializationVisitor() = new()
+    AnimationFactoryInitializationVisitor() = new(Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), Int32(0))
 end
 
 
 function initFieldsAnimationFactoryInitializationVisitor(this::AnimationFactoryInitializationVisitor)
-    this.width = Int32(0)
-    this.height = Int32(0)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.originalDx = Int32(0)
-    this.originalDy = Int32(0)
-    this.width = Int32(0)
-    this.height = Int32(0)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.originalDx = Int32(0)
-    this.originalDy = Int32(0)
+    
+    
+    
+    
+    
+    
     nothing
 end
 
@@ -62,7 +60,7 @@ end
 function toString(this::AnimationFactoryInitializationVisitor)
         local commonSeps = AllBinary.getInstance(CommonSeps)
         local commonLabels = AllBinary.getInstance(CommonLabels)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.appendfloat(AllBinary.append(stringBuffer, AllBinary.getInstance(PositionStrings).DX_LABEL), Float32(this.dx))
         AllBinary.appendfloat(AllBinary.append(stringBuffer, AllBinary.getInstance(PositionStrings).DY_LABEL), Float32(this.dy))
         AllBinary.append(stringBuffer, commonLabels.WIDTH_LABEL)

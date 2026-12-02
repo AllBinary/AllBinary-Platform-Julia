@@ -14,16 +14,21 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
+# java-import jsinterop.annotations.JsType
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsProperty
 
 mutable struct BaseBasicArrayListCache <: JObject
     list::Any
-    BaseBasicArrayListCache() = new()
+    BaseBasicArrayListCache() = new(nothing)
 end
 
 
 function initFieldsBaseBasicArrayListCache(this::BaseBasicArrayListCache)
-    this.list = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -39,7 +44,7 @@ end
 
 
 function log(this::BaseBasicArrayListCache)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "S: ")
         AllBinary.appendint(stringBuffer, AllBinary.size(this.list))
         return AllBinary.toString(stringBuffer)

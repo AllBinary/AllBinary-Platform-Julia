@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+# java-import java.io.FileNotFoundException
+# java-import java.io.FileOutputStream
+# java-import org.allbinary.logic.io.file.AbFile
+# java-import org.allbinary.logic.io.file.AbFileNativeUtil
 
 # extends FileOutputStream: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AbFileOutputStream <: JObject
@@ -26,32 +30,33 @@ function initFieldsAbFileOutputStream(this::AbFileOutputStream)
 end
 
 
-function createFromAbFile(::Type{AbFileOutputStream}, file)
-        return newAbFileOutputStream(AllBinary.getPath(file), false)
+function createFromAbFile(::Type{AbFileOutputStream}, file::jOverloadType(:AbFile))
+        return AllBinary.newAbFileOutputStream(AllBinary.getPath(file), false)
 end
 
 
-function createFromAbFileAppend(::Type{AbFileOutputStream}, file, append)
-        return newAbFileOutputStream(AllBinary.getPath(file), append)
+function createFromAbFileAppend(::Type{AbFileOutputStream}, file::jOverloadType(:AbFile), append)
+        return AllBinary.newAbFileOutputStream(AllBinary.getPath(file), append)
 end
 
 
 function createFromFilePath(::Type{AbFileOutputStream}, name)
-        return newAbFileOutputStream(name, false)
+        return AllBinary.newAbFileOutputStream(name, false)
 end
 
 
 function createFromFilePathAppend(::Type{AbFileOutputStream}, name, append)
-        return newAbFileOutputStream(name, append)
+        return AllBinary.newAbFileOutputStream(name, append)
 end
 
 
 function initAbFileOutputStream(this::AbFileOutputStream, name, append)
-        initFileOutputStream(this, name, append)
+        jInitBase(:FileOutputStream, this, name, append)
         nothing
 end
 
 function newAbFileOutputStream(name, append)
+    initializeJavaClass(AbFileOutputStream)
     this = AbFileOutputStream()
     initAbFileOutputStream(this, name, append)
     this

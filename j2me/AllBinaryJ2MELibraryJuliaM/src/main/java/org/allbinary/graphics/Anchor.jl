@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
+# java-import javax.microedition.lcdui.Graphics
 
 mutable struct Anchor <: JObject
     Anchor() = new()

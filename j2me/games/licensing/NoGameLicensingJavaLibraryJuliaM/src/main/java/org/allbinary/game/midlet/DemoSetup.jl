@@ -35,7 +35,7 @@ function newDemoSetup()
 end
 
 
-function init(this::DemoSetup, gameMidlet)
+function init(this::DemoSetup, gameMidlet::jOverloadType(:GameMidlet))
         nothing
         nothing
 end

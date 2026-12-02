@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import javax.microedition.media.Player
 
 # Java interface SoundInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type SoundInterface <: JObject end

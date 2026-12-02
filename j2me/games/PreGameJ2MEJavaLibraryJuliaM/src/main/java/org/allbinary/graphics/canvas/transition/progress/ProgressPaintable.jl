@@ -14,36 +14,38 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.canvas.transition.progress
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.paint.Paintable
 
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ProgressPaintable <: JObject
     progressCanvas::Any
-    ProgressPaintable() = new()
+    ProgressPaintable() = new(nothing)
 end
 
 
 function initFieldsProgressPaintable(this::ProgressPaintable)
-    this.progressCanvas = nothing
     
     nothing
 end
 
 
-function initProgressPaintable(this::ProgressPaintable, progressCanvas)
-        initPaintable(this)
+function initProgressPaintable(this::ProgressPaintable, progressCanvas::jOverloadType(:ProgressCanvas))
+        jInitBase(:Paintable, this)
         initFieldsProgressPaintable(this)
         this.progressCanvas = progressCanvas
         nothing
 end
 
-function newProgressPaintable(progressCanvas)
+function newProgressPaintable(progressCanvas::jOverloadType(:ProgressCanvas))
+    initializeJavaClass(ProgressPaintable)
     this = ProgressPaintable()
     initProgressPaintable(this, progressCanvas)
     this
 end
 
 
-function paint(this::ProgressPaintable, graphics)
+function paint(this::ProgressPaintable, graphics::jOverloadType(:Graphics))
         AllBinary.paint2(this.progressCanvas, graphics)
         nothing
 end

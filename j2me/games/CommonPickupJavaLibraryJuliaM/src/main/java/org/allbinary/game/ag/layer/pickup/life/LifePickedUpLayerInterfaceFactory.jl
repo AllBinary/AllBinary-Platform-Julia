@@ -14,11 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.life
+# java-import org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory
+# java-import org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory
+# java-import org.allbinary.game.layer.pickup.IconLayerFactory
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactory
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerTypeFactory
+# java-import org.allbinary.game.layer.pickup.PickupProcessorInterface
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-interfaces LifePickedUpLayerInterfaceFactory PickupProcessorInterface
 
 # extends PickedUpLayerInterfaceFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LifePickedUpLayerInterfaceFactory <: JObject
     pool::Any
-    LifePickedUpLayerInterfaceFactory() = new()
+    LifePickedUpLayerInterfaceFactory() = new(nothing)
 end
 
 const LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = Ref{Any}(nothing)
@@ -36,25 +45,25 @@ function staticSet_pickedUpLayerInterfaceFactoryInterface(::Type{LifePickedUpLay
 end
 
 function initFieldsLifePickedUpLayerInterfaceFactory(this::LifePickedUpLayerInterfaceFactory)
-    this.pool = nothing
-    this.pool = newLifeLayerCircularStaticPool(newLifeLayerFactory(), Int32(1))
+    this.pool = AllBinary.newLifeLayerCircularStaticPool(AllBinary.newLifeLayerFactory(), (1 % Int32))
     nothing
 end
 
 
 function init(::Type{LifePickedUpLayerInterfaceFactory})
-        staticSet_pickedUpLayerInterfaceFactoryInterface(LifePickedUpLayerInterfaceFactory, newLifePickedUpLayerInterfaceFactory())
+        staticSet_pickedUpLayerInterfaceFactoryInterface(LifePickedUpLayerInterfaceFactory, AllBinary.newLifePickedUpLayerInterfaceFactory())
         nothing
 end
 
 
 function initLifePickedUpLayerInterfaceFactory(this::LifePickedUpLayerInterfaceFactory)
-        initPickedUpLayerInterfaceFactory(this, AllBinary.getInstance(PickedUpLayerTypeFactory).LIFE, AllBinary.getInstance(IconLayerFactory, AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(LifeResources).RESOURCE), Int32(0)), Int32(10), Int32(10)), AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(LifeResources).RESOURCE), Int32(0)))
+        jInitBase(:PickedUpLayerInterfaceFactory, this, AllBinary.getInstance(PickedUpLayerTypeFactory).LIFE, AllBinary.getInstance(IconLayerFactory, AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(LifeResources).RESOURCE), (0 % Int32)), (10 % Int32), (10 % Int32)), AllBinary.getInstance(AllBinary.get(AllBinary.getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory), AllBinary.getInstance(LifeResources).RESOURCE), (0 % Int32)))
         initFieldsLifePickedUpLayerInterfaceFactory(this)
         nothing
 end
 
 function newLifePickedUpLayerInterfaceFactory()
+    initializeJavaClass(LifePickedUpLayerInterfaceFactory)
     this = LifePickedUpLayerInterfaceFactory()
     initLifePickedUpLayerInterfaceFactory(this)
     this
@@ -62,7 +71,7 @@ end
 
 
 function getTotal(this::LifePickedUpLayerInterfaceFactory)
-        return Int32(1)
+        return (1 % Int32)
 end
 
 
@@ -71,7 +80,7 @@ function getInstance(::Type{LifePickedUpLayerInterfaceFactory})
 end
 
 
-function process(this::LifePickedUpLayerInterfaceFactory, sourceLayerInterface)
+function process(this::LifePickedUpLayerInterfaceFactory, sourceLayerInterface::jOverloadType(:AllBinaryLayer))
         AllBinary.visit(this.pool, sourceLayerInterface)
         nothing
 end

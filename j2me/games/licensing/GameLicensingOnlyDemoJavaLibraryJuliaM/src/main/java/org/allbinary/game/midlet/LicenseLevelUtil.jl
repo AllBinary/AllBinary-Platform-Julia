@@ -24,7 +24,7 @@ const LicenseLevelUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{LicenseLevelUtil})
     if !LicenseLevelUtil_instanceSet[]
         LicenseLevelUtil_instanceSet[] = true
-        LicenseLevelUtil_instanceValue[] = newLicenseLevelUtil()
+        LicenseLevelUtil_instanceValue[] = AllBinary.newLicenseLevelUtil()
     end
     LicenseLevelUtil_instanceValue[]
 end

@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
+# java-import org.allbinary.AppletUtil
+# java-import org.allbinary.J2MEUtil
+# java-import org.allbinary.game.commands.GameCommandsFactory
+# java-import org.allbinary.graphics.displayable.MyCanvas
 
 mutable struct CustomGameMenuUtil <: JObject
     CustomGameMenuUtil() = new()
@@ -35,7 +39,7 @@ function newCustomGameMenuUtil()
 end
 
 
-function add(::Type{CustomGameMenuUtil}, canvas)
+function add(::Type{CustomGameMenuUtil}, canvas::jOverloadType(:MyCanvas))
         local gameCommandsFactory = AllBinary.getInstance(GameCommandsFactory)
         if AllBinary.isAppletLoader(AppletUtil, canvas)
             nothing

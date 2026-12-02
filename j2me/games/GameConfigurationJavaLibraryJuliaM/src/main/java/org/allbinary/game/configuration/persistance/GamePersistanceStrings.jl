@@ -20,7 +20,7 @@ mutable struct GamePersistanceStrings <: JObject
     SAVED_GAME_CONFIGURATION_RECORD_ID::Any
     DEFAULT_INPUT_MAPPING_RECORD_ID::Any
     SAVED_INPUT_CONFIGURATION_RECORD_ID::Any
-    GamePersistanceStrings() = new()
+    GamePersistanceStrings() = new(nothing, nothing, nothing, nothing)
 end
 
 const GamePersistanceStrings_instanceValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const GamePersistanceStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{GamePersistanceStrings})
     if !GamePersistanceStrings_instanceSet[]
         GamePersistanceStrings_instanceSet[] = true
-        GamePersistanceStrings_instanceValue[] = newGamePersistanceStrings()
+        GamePersistanceStrings_instanceValue[] = AllBinary.newGamePersistanceStrings()
     end
     GamePersistanceStrings_instanceValue[]
 end
@@ -38,10 +38,6 @@ function staticSet_instance(::Type{GamePersistanceStrings}, value)
 end
 
 function initFieldsGamePersistanceStrings(this::GamePersistanceStrings)
-    this.SAVED_GAME_RECORD_ID = nothing
-    this.SAVED_GAME_CONFIGURATION_RECORD_ID = nothing
-    this.DEFAULT_INPUT_MAPPING_RECORD_ID = nothing
-    this.SAVED_INPUT_CONFIGURATION_RECORD_ID = nothing
     this.SAVED_GAME_RECORD_ID = "_SG"
     this.SAVED_GAME_CONFIGURATION_RECORD_ID = "_SGC"
     this.DEFAULT_INPUT_MAPPING_RECORD_ID = "_DIM"

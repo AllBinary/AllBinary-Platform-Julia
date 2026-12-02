@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.paint.NullPaintable
+# java-import org.allbinary.graphics.paint.Paintable
+# java-import org.allbinary.graphics.paint.StatePaintable
 
 # extends StatePaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct BasicGameDemoPaintable <: JObject
@@ -21,15 +25,11 @@ mutable struct BasicGameDemoPaintable <: JObject
     ownershipPaintable::Any
     helpPaintableInterface::Any
     currentStatePaintable::Any
-    BasicGameDemoPaintable() = new()
+    BasicGameDemoPaintable() = new(nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsBasicGameDemoPaintable(this::BasicGameDemoPaintable)
-    this.mainDemoStatePaintable = nothing
-    this.ownershipPaintable = nothing
-    this.helpPaintableInterface = nothing
-    this.currentStatePaintable = nothing
     
     
     
@@ -38,8 +38,8 @@ function initFieldsBasicGameDemoPaintable(this::BasicGameDemoPaintable)
 end
 
 
-function initBasicGameDemoPaintable(this::BasicGameDemoPaintable, mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface)
-        initStatePaintable(this)
+function initBasicGameDemoPaintable(this::BasicGameDemoPaintable, mainDemoStatePaintable::jOverloadType(:Paintable), ownershipPaintable::jOverloadType(:Paintable), helpPaintableInterface::jOverloadType(:Paintable))
+        jInitBase(:StatePaintable, this)
         initFieldsBasicGameDemoPaintable(this)
         this.mainDemoStatePaintable = mainDemoStatePaintable
         AllBinary.setCurrentStatePaintable(this, AllBinary.getInstance(NullPaintable))
@@ -48,7 +48,8 @@ function initBasicGameDemoPaintable(this::BasicGameDemoPaintable, mainDemoStateP
         nothing
 end
 
-function newBasicGameDemoPaintable(mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface)
+function newBasicGameDemoPaintable(mainDemoStatePaintable::jOverloadType(:Paintable), ownershipPaintable::jOverloadType(:Paintable), helpPaintableInterface::jOverloadType(:Paintable))
+    initializeJavaClass(BasicGameDemoPaintable)
     this = BasicGameDemoPaintable()
     initBasicGameDemoPaintable(this, mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface)
     this
@@ -56,9 +57,9 @@ end
 
 
 function setState(this::BasicGameDemoPaintable, state)
-        if state == Int32(0)
+        if state == (0 % Int32)
             AllBinary.setCurrentStatePaintable(this, AllBinary.getMainDemoStatePaintable(this))
-        elseif state == Int32(1)
+        elseif state == (1 % Int32)
             AllBinary.setCurrentStatePaintable(this, this.helpPaintableInterface)
         else
             AllBinary.setCurrentStatePaintable(this, this.ownershipPaintable)
@@ -67,7 +68,7 @@ function setState(this::BasicGameDemoPaintable, state)
 end
 
 
-function paint(this::BasicGameDemoPaintable, graphics)
+function paint(this::BasicGameDemoPaintable, graphics::jOverloadType(:Graphics))
         AllBinary.paint(AllBinary.getCurrentStatePaintable(this), graphics)
         nothing
 end
@@ -78,7 +79,7 @@ function getHelpPaintableInterface(this::BasicGameDemoPaintable)
 end
 
 
-function setCurrentStatePaintable(this::BasicGameDemoPaintable, currentStatePaintable)
+function setCurrentStatePaintable(this::BasicGameDemoPaintable, currentStatePaintable::jOverloadType(:Paintable))
         this.currentStatePaintable = currentStatePaintable
         nothing
 end

@@ -14,12 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.notification
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.game.graphics.hud.BasicHud
+# java-import org.allbinary.game.graphics.hud.BasicHudFactory
+# java-import org.allbinary.game.layer.hud.event.GameNotificationEvent
+# java-import org.allbinary.game.layer.hud.event.GameNotificationListenerInterface
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-interfaces GameNotificationHud GameNotificationListenerInterface
 
 # extends BasicHud: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameNotificationHud <: JObject
     METHOD_NAME::Any
     lastGameNotificationEvent::Any
-    GameNotificationHud() = new()
+    GameNotificationHud() = new(nothing, nothing)
 end
 
 const GameNotificationHud_NULL_GAME_NOTIFICATIONValue = Ref{Any}(nothing)
@@ -27,7 +38,7 @@ const GameNotificationHud_NULL_GAME_NOTIFICATIONSet = Ref(false)
 function staticGet_NULL_GAME_NOTIFICATION(::Type{GameNotificationHud})
     if !GameNotificationHud_NULL_GAME_NOTIFICATIONSet[]
         GameNotificationHud_NULL_GAME_NOTIFICATIONSet[] = true
-        GameNotificationHud_NULL_GAME_NOTIFICATIONValue[] = newGameNotificationHud(AllBinary.getInstance(BasicHudFactory).TOPCENTER, AllBinary.getInstance(BasicHudFactory).HORIZONTAL, Int32(0), AllBinary.getInstance(BasicColorFactory).RED)
+        GameNotificationHud_NULL_GAME_NOTIFICATIONValue[] = AllBinary.newGameNotificationHud(AllBinary.getInstance(BasicHudFactory).TOPCENTER, AllBinary.getInstance(BasicHudFactory).HORIZONTAL, (0 % Int32), AllBinary.getInstance(BasicColorFactory).RED)
     end
     GameNotificationHud_NULL_GAME_NOTIFICATIONValue[]
 end
@@ -37,34 +48,33 @@ function staticSet_NULL_GAME_NOTIFICATION(::Type{GameNotificationHud}, value)
 end
 
 function initFieldsGameNotificationHud(this::GameNotificationHud)
-    this.METHOD_NAME = nothing
-    this.lastGameNotificationEvent = nothing
     this.METHOD_NAME = "onGameNotificationEvent"
     this.lastGameNotificationEvent = staticGet_NULL_GAME_NOTIFICATION_EVENT(GameNotification)
     nothing
 end
 
 
-function initGameNotificationHud(this::GameNotificationHud, location, direction, bufferZone, basicColor)
-        initBasicHud(this, location, direction, bufferZone, basicColor)
+function initGameNotificationHud(this::GameNotificationHud, location, direction, bufferZone, basicColor::jOverloadType(:BasicColor))
+        jInitBase(:BasicHud, this, location, direction, bufferZone, basicColor)
         initFieldsGameNotificationHud(this)
         nothing
 end
 
-function newGameNotificationHud(location, direction, bufferZone, basicColor)
+function newGameNotificationHud(location, direction, bufferZone, basicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(GameNotificationHud)
     this = GameNotificationHud()
     initGameNotificationHud(this, location, direction, bufferZone, basicColor)
     this
 end
 
 
-function onEvent(this::GameNotificationHud, eventObject)
+function onEvent(this::GameNotificationHud, eventObject::jOverloadType(:AllBinaryEventObject))
         AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
         nothing
 end
 
 
-function onGameNotificationEvent(this::GameNotificationHud, gameNotificationEvent)
+function onGameNotificationEvent(this::GameNotificationHud, gameNotificationEvent::jOverloadType(:GameNotificationEvent))
         if this.lastGameNotificationEvent !== gameNotificationEvent
             this.lastGameNotificationEvent = gameNotificationEvent
             AllBinary.putF(this.logUtil, AllBinary.getString(gameNotificationEvent), this, this.METHOD_NAME)
@@ -74,7 +84,7 @@ function onGameNotificationEvent(this::GameNotificationHud, gameNotificationEven
 end
 
 
-function add(this::GameNotificationHud, string, seconds, basicColor, permanent)
+function add(this::GameNotificationHud, string, seconds::jOverloadType(:Integer), basicColor::jOverloadType(:BasicColor), permanent::jOverloadType(:Boolean))
         nothing
         nothing
 end
@@ -86,7 +96,7 @@ function processTick(this::GameNotificationHud)
 end
 
 
-function paint(this::GameNotificationHud, graphics)
+function paint(this::GameNotificationHud, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

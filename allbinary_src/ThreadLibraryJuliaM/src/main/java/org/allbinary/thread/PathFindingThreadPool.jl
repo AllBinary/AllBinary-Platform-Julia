@@ -26,7 +26,7 @@ const PathFindingThreadPool_instanceSet = Ref(false)
 function staticGet_instance(::Type{PathFindingThreadPool})
     if !PathFindingThreadPool_instanceSet[]
         PathFindingThreadPool_instanceSet[] = true
-        PathFindingThreadPool_instanceValue[] = newPathFindingThreadPool("PathFinding", Int32(1), Int32(1))
+        PathFindingThreadPool_instanceValue[] = AllBinary.newPathFindingThreadPool("PathFinding", (1 % Int32), (1 % Int32))
     end
     PathFindingThreadPool_instanceValue[]
 end
@@ -46,36 +46,37 @@ end
 
 
 function initPathFindingThreadPool(this::PathFindingThreadPool, poolName, numThreads, priority)
-        initThreadPool(this, poolName, numThreads, staticGet_NORMAL_PRIORITY(ThreadPool))
+        jInitBase(:ThreadPool, this, poolName, numThreads, staticGet_NORMAL_PRIORITY(ThreadPool))
         nothing
 end
 
 function newPathFindingThreadPool(poolName, numThreads, priority)
+    initializeJavaClass(PathFindingThreadPool)
     this = PathFindingThreadPool()
     initPathFindingThreadPool(this, poolName, numThreads, priority)
     this
 end
 
 
-function runTaskWithPriority(this::PathFindingThreadPool, task)
-        AllBinary.runTaskWithPriority(this, task)
+function runTaskWithPriority(this::PathFindingThreadPool, task::jOverloadType(:PriorityRunnable))
+        jSuperInvoke(AllBinary.runTaskWithPriority, ThreadPool, this, task)
         nothing
 end
 
 
-function runTask(this::PathFindingThreadPool, task)
-        AllBinary.runTask(this, task)
+function runTask(this::PathFindingThreadPool, task::jOverloadType(:Runnable))
+        jSuperInvoke(AllBinary.runTask, ThreadPool, this, task)
         nothing
 end
 
 
-function startTask(this::PathFindingThreadPool, task)
+function startTask(this::PathFindingThreadPool, task::jOverloadType(:Runnable))
         nothing
         nothing
 end
 
 
-function completedTask(this::PathFindingThreadPool, task)
+function completedTask(this::PathFindingThreadPool, task::jOverloadType(:Runnable))
         nothing
         nothing
 end

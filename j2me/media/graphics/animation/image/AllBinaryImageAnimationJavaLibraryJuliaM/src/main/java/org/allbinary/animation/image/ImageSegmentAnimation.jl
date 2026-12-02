@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.util.CircularIndexUtil
 
 # extends ImageAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ImageSegmentAnimation <: JObject
@@ -23,17 +27,11 @@ mutable struct ImageSegmentAnimation <: JObject
     drawHeight::Int32
     circularIndexUtil::Any
     sequenceArray::Any
-    ImageSegmentAnimation() = new()
+    ImageSegmentAnimation() = new(Int32(0), Int32(0), Int32(0), Int32(0), nothing, nothing)
 end
 
 
 function initFieldsImageSegmentAnimation(this::ImageSegmentAnimation)
-    this.startX = Int32(0)
-    this.startY = Int32(0)
-    this.drawWidth = Int32(0)
-    this.drawHeight = Int32(0)
-    this.circularIndexUtil = nothing
-    this.sequenceArray = nothing
     
     
     
@@ -44,11 +42,11 @@ function initFieldsImageSegmentAnimation(this::ImageSegmentAnimation)
 end
 
 
-function initImageSegmentAnimation(this::ImageSegmentAnimation, image, sequenceArray, animationBehavior)
-        initImageAnimation(this, image, animationBehavior)
+function initImageSegmentAnimation(this::ImageSegmentAnimation, image::jOverloadType(:Image), sequenceArray, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:ImageAnimation, this, image, animationBehavior)
         initFieldsImageSegmentAnimation(this)
-        this.startX = Int32(0)
-        this.startY = Int32(0)
+        this.startX = (0 % Int32)
+        this.startY = (0 % Int32)
         this.drawWidth = AllBinary.getWidth(AllBinary.getImage(this))
         this.drawHeight = AllBinary.getHeight(AllBinary.getImage(this))
         this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, this.drawHeight)
@@ -56,7 +54,8 @@ function initImageSegmentAnimation(this::ImageSegmentAnimation, image, sequenceA
         nothing
 end
 
-function newImageSegmentAnimation(image, sequenceArray, animationBehavior)
+function newImageSegmentAnimation(image::jOverloadType(:Image), sequenceArray, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(ImageSegmentAnimation)
     this = ImageSegmentAnimation()
     initImageSegmentAnimation(this, image, sequenceArray, animationBehavior)
     this
@@ -102,7 +101,7 @@ function getSequence(this::ImageSegmentAnimation)
 end
 
 
-function paintXY(this::ImageSegmentAnimation, graphics, x, y)
+function paintXY(this::ImageSegmentAnimation, graphics::jOverloadType(:Graphics), x, y)
         nothing
         nothing
 end

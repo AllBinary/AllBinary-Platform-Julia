@@ -14,32 +14,34 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.canvas.RunnableCanvas
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 # extends GameRunnable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RunnableCanvasSingleThreadStartRunnable <: JObject
     logUtil::Any
     runnableCanvas::Any
-    RunnableCanvasSingleThreadStartRunnable() = new()
+    RunnableCanvasSingleThreadStartRunnable() = new(nothing, nothing)
 end
 
 
 function initFieldsRunnableCanvasSingleThreadStartRunnable(this::RunnableCanvasSingleThreadStartRunnable)
-    this.logUtil = nothing
-    this.runnableCanvas = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     nothing
 end
 
 
-function initRunnableCanvasSingleThreadStartRunnable(this::RunnableCanvasSingleThreadStartRunnable, demoCanvas)
-        initGameRunnable(this)
+function initRunnableCanvasSingleThreadStartRunnable(this::RunnableCanvasSingleThreadStartRunnable, demoCanvas::jOverloadType(:RunnableCanvas))
+        jInitBase(:GameRunnable, this)
         initFieldsRunnableCanvasSingleThreadStartRunnable(this)
         this.runnableCanvas = demoCanvas
         nothing
 end
 
-function newRunnableCanvasSingleThreadStartRunnable(demoCanvas)
+function newRunnableCanvasSingleThreadStartRunnable(demoCanvas::jOverloadType(:RunnableCanvas))
+    initializeJavaClass(RunnableCanvasSingleThreadStartRunnable)
     this = RunnableCanvasSingleThreadStartRunnable()
     initRunnableCanvasSingleThreadStartRunnable(this, demoCanvas)
     this

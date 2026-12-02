@@ -14,6 +14,22 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image.sprite
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.game.Sprite
+# java-import javax.microedition.media.Player
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehaviorFactory
+# java-import org.allbinary.animation.AnimationInterfaceFactoryInterface
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.animation.caption.CaptionIndexedAnimation
+# java-import org.allbinary.animation.image.ImageAnimation
+# java-import org.allbinary.graphics.color.BasicColorUtil
+# java-import org.allbinary.image.AnimationFactoryImageScaleUtil
+# java-import org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.media.ScaleProperties
+# java-import org.allbinary.media.audio.Sound
+# java-interfaces ImageCaptionIndexedAnimationFactory AnimationInterfaceFactoryInterface
 
 mutable struct ImageCaptionIndexedAnimationFactory <: JObject
     animationFactoryImageScaleUtil::Any
@@ -30,25 +46,11 @@ mutable struct ImageCaptionIndexedAnimationFactory <: JObject
     soundInterface::Any
     scaleProperties::Any
     animationBehaviorFactory::Any
-    ImageCaptionIndexedAnimationFactory() = new()
+    ImageCaptionIndexedAnimationFactory() = new(nothing, nothing, nothing, nothing, Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), nothing, nothing, nothing)
 end
 
 
 function initFieldsImageCaptionIndexedAnimationFactory(this::ImageCaptionIndexedAnimationFactory)
-    this.animationFactoryImageScaleUtil = nothing
-    this.animationFactorySpriteScaleUtil = nothing
-    this.captionImage = nothing
-    this.spriteMovieImage = nothing
-    this.frameWidth = Int32(0)
-    this.frameHeight = Int32(0)
-    this.captionDx = Int32(0)
-    this.captionDy = Int32(0)
-    this.dx = Int32(0)
-    this.dy = Int32(0)
-    this.time = Int32(0)
-    this.soundInterface = nothing
-    this.scaleProperties = nothing
-    this.animationBehaviorFactory = nothing
     this.animationFactoryImageScaleUtil = AllBinary.getInstance(AnimationFactoryImageScaleUtil)
     this.animationFactorySpriteScaleUtil = AllBinary.getInstance(AnimationFactorySpriteScaleUtil)
     
@@ -67,7 +69,7 @@ function initFieldsImageCaptionIndexedAnimationFactory(this::ImageCaptionIndexed
 end
 
 
-function initImageCaptionIndexedAnimationFactory(this::ImageCaptionIndexedAnimationFactory, captionImage, spriteMovieImage, soundInterface, frameWidth, frameHeight, captionDx, captionDy, dx, dy, time, animationBehaviorFactory)
+function initImageCaptionIndexedAnimationFactory(this::ImageCaptionIndexedAnimationFactory, captionImage::jOverloadType(:Image), spriteMovieImage::jOverloadType(:Image), soundInterface::jOverloadType(:Sound), frameWidth, frameHeight, captionDx, captionDy, dx, dy, time, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
         initFieldsImageCaptionIndexedAnimationFactory(this)
         if animationBehaviorFactory === AllBinary.getInstance(AnimationBehaviorFactory)
             AllBinary.log(ForcedLogUtil, "Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
@@ -86,7 +88,8 @@ function initImageCaptionIndexedAnimationFactory(this::ImageCaptionIndexedAnimat
         nothing
 end
 
-function newImageCaptionIndexedAnimationFactory(captionImage, spriteMovieImage, soundInterface, frameWidth, frameHeight, captionDx, captionDy, dx, dy, time, animationBehaviorFactory)
+function newImageCaptionIndexedAnimationFactory(captionImage::jOverloadType(:Image), spriteMovieImage::jOverloadType(:Image), soundInterface::jOverloadType(:Sound), frameWidth, frameHeight, captionDx, captionDy, dx, dy, time, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+    initializeJavaClass(ImageCaptionIndexedAnimationFactory)
     this = ImageCaptionIndexedAnimationFactory()
     initImageCaptionIndexedAnimationFactory(this, captionImage, spriteMovieImage, soundInterface, frameWidth, frameHeight, captionDx, captionDy, dx, dy, time, animationBehaviorFactory)
     this
@@ -95,18 +98,18 @@ end
 
 function getInstance(this::ImageCaptionIndexedAnimationFactory, instanceId)
         local scaledImage = AllBinary.createImage(this.animationFactoryImageScaleUtil, this.captionImage, AllBinary.getWidth(this.captionImage), AllBinary.getHeight(this.captionImage), this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
-        local animationInterface = newImageAnimation(scaledImage, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+        local animationInterface = AllBinary.newImageAnimation(scaledImage, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
         local sprite = AllBinary.createImage(this.animationFactorySpriteScaleUtil, this.spriteMovieImage, this.frameWidth, this.frameHeight, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
-        local movieIndexedAnimationInterface = newSpriteIndexedAnimation(sprite, this.spriteMovieImage, AllBinary.getInstance(BasicColorUtil).ZERO_ARRAY, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+        local movieIndexedAnimationInterface = AllBinary.newSpriteIndexedAnimation(sprite, this.spriteMovieImage, AllBinary.getInstance(BasicColorUtil).ZERO_ARRAY, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
         local player = AllBinary.getPlayerP(this.soundInterface)
         if player === nothing
             throw(jNewException("Exception", "Sound Was not Initialized"))
         end
-        return newCaptionIndexedAnimation(animationInterface, movieIndexedAnimationInterface, player, this.captionDx, this.captionDy, this.dx, this.dy, this.time, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+        return AllBinary.newCaptionIndexedAnimation(animationInterface, movieIndexedAnimationInterface, player, this.captionDx, this.captionDy, this.dx, this.dy, this.time, AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
 end
 
 
-function setInitialScale(this::ImageCaptionIndexedAnimationFactory, scaleProperties)
+function setInitialScale(this::ImageCaptionIndexedAnimationFactory, scaleProperties::jOverloadType(:ScaleProperties))
         this.scaleProperties = scaleProperties
         nothing
 end

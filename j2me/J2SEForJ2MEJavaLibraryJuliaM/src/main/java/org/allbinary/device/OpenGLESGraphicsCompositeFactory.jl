@@ -17,7 +17,7 @@
 
 mutable struct OpenGLESGraphicsCompositeFactory <: JObject
     openGLESGraphicsFactory::Any
-    OpenGLESGraphicsCompositeFactory() = new()
+    OpenGLESGraphicsCompositeFactory() = new(nothing)
 end
 
 const OpenGLESGraphicsCompositeFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const OpenGLESGraphicsCompositeFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLESGraphicsCompositeFactory})
     if !OpenGLESGraphicsCompositeFactory_instanceSet[]
         OpenGLESGraphicsCompositeFactory_instanceSet[] = true
-        OpenGLESGraphicsCompositeFactory_instanceValue[] = newOpenGLESGraphicsCompositeFactory()
+        OpenGLESGraphicsCompositeFactory_instanceValue[] = AllBinary.newOpenGLESGraphicsCompositeFactory()
     end
     OpenGLESGraphicsCompositeFactory_instanceValue[]
 end
@@ -35,8 +35,7 @@ function staticSet_instance(::Type{OpenGLESGraphicsCompositeFactory}, value)
 end
 
 function initFieldsOpenGLESGraphicsCompositeFactory(this::OpenGLESGraphicsCompositeFactory)
-    this.openGLESGraphicsFactory = nothing
-    this.openGLESGraphicsFactory = newOpenGLESGraphicsFactory()
+    this.openGLESGraphicsFactory = AllBinary.newOpenGLESGraphicsFactory()
     nothing
 end
 
@@ -56,7 +55,7 @@ function getInstance(::Type{OpenGLESGraphicsCompositeFactory})
 end
 
 
-function set(this::OpenGLESGraphicsCompositeFactory, openGLESGraphicsFactory)
+function set(this::OpenGLESGraphicsCompositeFactory, openGLESGraphicsFactory::jOverloadType(:OpenGLESGraphicsFactory))
         this.openGLESGraphicsFactory = openGLESGraphicsFactory
         nothing
 end

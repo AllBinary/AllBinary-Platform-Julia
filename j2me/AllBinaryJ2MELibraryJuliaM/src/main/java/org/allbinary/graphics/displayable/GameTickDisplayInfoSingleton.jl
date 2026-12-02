@@ -21,7 +21,7 @@ mutable struct GameTickDisplayInfoSingleton <: JObject
     lastHeight::Int32
     lastHalfWidth::Int32
     lastHalfHeight::Int32
-    GameTickDisplayInfoSingleton() = new()
+    GameTickDisplayInfoSingleton() = new(nothing, Int32(0), Int32(0), Int32(0), Int32(0))
 end
 
 const GameTickDisplayInfoSingleton_instanceValue = Ref{Any}(nothing)
@@ -29,7 +29,7 @@ const GameTickDisplayInfoSingleton_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameTickDisplayInfoSingleton})
     if !GameTickDisplayInfoSingleton_instanceSet[]
         GameTickDisplayInfoSingleton_instanceSet[] = true
-        GameTickDisplayInfoSingleton_instanceValue[] = newGameTickDisplayInfoSingleton()
+        GameTickDisplayInfoSingleton_instanceValue[] = AllBinary.newGameTickDisplayInfoSingleton()
     end
     GameTickDisplayInfoSingleton_instanceValue[]
 end
@@ -39,11 +39,6 @@ function staticSet_instance(::Type{GameTickDisplayInfoSingleton}, value)
 end
 
 function initFieldsGameTickDisplayInfoSingleton(this::GameTickDisplayInfoSingleton)
-    this.displayInfoSingleton = nothing
-    this.lastWidth = Int32(0)
-    this.lastHeight = Int32(0)
-    this.lastHalfWidth = Int32(0)
-    this.lastHalfHeight = Int32(0)
     this.displayInfoSingleton = AllBinary.getInstance(DisplayInfoSingleton)
     this.lastWidth = AllBinary.getLastWidth(this.displayInfoSingleton)
     this.lastHeight = AllBinary.getLastHeight(this.displayInfoSingleton)

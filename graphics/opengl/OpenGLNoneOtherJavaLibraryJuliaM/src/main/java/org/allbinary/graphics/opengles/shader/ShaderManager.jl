@@ -14,13 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
+# java-import javax.microedition.khronos.opengles.GL10
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
 
 mutable struct ShaderManager <: JObject
     LOAD_SHADER::Any
     commonStrings::Any
     GL_VERTEX_SHADER::Int32
     GL_FRAGMENT_SHADER::Int32
-    ShaderManager() = new()
+    ShaderManager() = new(nothing, nothing, Int32(0), Int32(0))
 end
 
 const ShaderManager_instanceValue = Ref{Any}(nothing)
@@ -28,7 +31,7 @@ const ShaderManager_instanceSet = Ref(false)
 function staticGet_instance(::Type{ShaderManager})
     if !ShaderManager_instanceSet[]
         ShaderManager_instanceSet[] = true
-        ShaderManager_instanceValue[] = newShaderManager(-Int32(1), -Int32(1))
+        ShaderManager_instanceValue[] = AllBinary.newShaderManager(-(1 % Int32), -(1 % Int32))
     end
     ShaderManager_instanceValue[]
 end
@@ -38,10 +41,6 @@ function staticSet_instance(::Type{ShaderManager}, value)
 end
 
 function initFieldsShaderManager(this::ShaderManager)
-    this.LOAD_SHADER = nothing
-    this.commonStrings = nothing
-    this.GL_VERTEX_SHADER = Int32(0)
-    this.GL_FRAGMENT_SHADER = Int32(0)
     this.LOAD_SHADER = "loadShader"
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     
@@ -63,18 +62,19 @@ function initShaderManager(this::ShaderManager, GL_VERTEX_SHADER, GL_FRAGMENT_SH
 end
 
 function newShaderManager(GL_VERTEX_SHADER, GL_FRAGMENT_SHADER)
+    initializeJavaClass(ShaderManager)
     this = ShaderManager()
     initShaderManager(this, GL_VERTEX_SHADER, GL_FRAGMENT_SHADER)
     this
 end
 
 
-function load(this::ShaderManager, gl, resource, shaderAsStringArray, shaderType)
-        return -Int32(1)
+function load(this::ShaderManager, gl::jOverloadType(:GL10), resource, shaderAsStringArray, shaderType)
+        return -(1 % Int32)
 end
 
 
-function loadShader(this::ShaderManager, gl, resource, stringList, shaderType)
-        return -Int32(1)
+function loadShader(this::ShaderManager, gl::jOverloadType(:GL10), resource, stringList::jOverloadType(:BasicArrayList), shaderType)
+        return -(1 % Int32)
 end
 

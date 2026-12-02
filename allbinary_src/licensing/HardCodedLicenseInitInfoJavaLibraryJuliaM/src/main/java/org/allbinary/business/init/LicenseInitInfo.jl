@@ -14,19 +14,22 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.business.init
+# java-import org.allbinary.debug.DebugFactory
+# java-import org.allbinary.debug.NoDebug
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct LicenseInitInfo <: JObject
     id::Any
     serverList::Any
-    LicenseInitInfo() = new()
+    LicenseInitInfo() = new(nothing, nothing)
 end
 
 
 function initFieldsLicenseInitInfo(this::LicenseInitInfo)
-    this.id = nothing
-    this.serverList = nothing
     this.id = AllBinary.getInstance(StringUtil).EMPTY_STRING
-    this.serverList = newBasicArrayListD()
+    this.serverList = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -38,6 +41,7 @@ function initLicenseInitInfo(this::LicenseInitInfo)
 end
 
 function newLicenseInitInfo()
+    initializeJavaClass(LicenseInitInfo)
     this = LicenseInitInfo()
     initLicenseInitInfo(this)
     this
@@ -88,7 +92,7 @@ function getServerList(this::LicenseInitInfo)
 end
 
 
-function setServerList(this::LicenseInitInfo, servers)
+function setServerList(this::LicenseInitInfo, servers::jOverloadType(:BasicArrayList))
         if AllBinary.getInstance(DebugFactory) == AllBinary.getInstance(NoDebug)
             this.serverList = servers
         end

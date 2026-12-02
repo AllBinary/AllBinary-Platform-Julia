@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.event
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces DisplayChangeEventListener EventListenerInterface
 
 # Java interface DisplayChangeEventListener: Julia dispatches on the class so an interface is an abstract type
 abstract type DisplayChangeEventListener <: JObject end

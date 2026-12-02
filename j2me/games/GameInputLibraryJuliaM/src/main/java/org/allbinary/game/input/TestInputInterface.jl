@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.graphics.paint.PaintableInterface
+# java-interfaces TestInputInterface PaintableInterface
 
 # Java interface TestInputInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type TestInputInterface <: JObject end

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.physics.movement
+# java-import org.allbinary.game.layer.AllBinaryGameLayer
+# java-import org.allbinary.logic.math.BasicDecimal
 
 # Java interface MovementInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type MovementInterface <: JObject end

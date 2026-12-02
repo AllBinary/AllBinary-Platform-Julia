@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.globals
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct UrlGlobalsInterface <: JObject
     UrlGlobalsInterface() = new()

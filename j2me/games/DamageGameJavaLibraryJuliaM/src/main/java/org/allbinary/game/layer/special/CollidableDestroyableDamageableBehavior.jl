@@ -14,57 +14,62 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.special
+# java-import org.allbinary.game.collision.CollidableBaseBehavior
+# java-import org.allbinary.game.collision.CollidableInterfaceCompositeInterface
+# java-import org.allbinary.game.combat.damage.DamageUtil
+# java-import org.allbinary.game.layer.CollidableCompositeLayer
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
 
 # extends CollidableBaseBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CollidableDestroyableDamageableBehavior <: JObject
     damageUtil::Any
-    CollidableDestroyableDamageableBehavior() = new()
+    CollidableDestroyableDamageableBehavior() = new(nothing)
 end
 
 
 function initFieldsCollidableDestroyableDamageableBehavior(this::CollidableDestroyableDamageableBehavior)
-    this.damageUtil = nothing
     this.damageUtil = AllBinary.getInstance(DamageUtil)
     nothing
 end
 
 
 function initCollidableDestroyableDamageableBehavior(this::CollidableDestroyableDamageableBehavior, collidable)
-        initCollidableBaseBehavior(this, collidable)
+        jInitBase(:CollidableBaseBehavior, this, collidable)
         initFieldsCollidableDestroyableDamageableBehavior(this)
         nothing
 end
 
 function newCollidableDestroyableDamageableBehavior(collidable)
+    initializeJavaClass(CollidableDestroyableDamageableBehavior)
     this = CollidableDestroyableDamageableBehavior()
     initCollidableDestroyableDamageableBehavior(this, collidable)
     this
 end
 
 
-function isCollision(this::CollidableDestroyableDamageableBehavior, ownerLayer, collisionLayer)
-        if AllBinary.getGroupInterface(ownerLayer)[Int32(0) + 1] != AllBinary.getGroupInterface(collisionLayer)[Int32(0) + 1]
-            return AllBinary.isCollision(this, ownerLayer, collisionLayer)
+function isCollision(this::CollidableDestroyableDamageableBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collisionLayer::jOverloadType(:CollidableCompositeLayer))
+        if AllBinary.getGroupInterface(ownerLayer)[(0 % Int32) + 1] != AllBinary.getGroupInterface(collisionLayer)[(0 % Int32) + 1]
+            return jSuperInvoke(AllBinary.isCollision, CollidableBaseBehavior, this, ownerLayer, collisionLayer)
         end
         return false
 end
 
 
-function collide(this::CollidableDestroyableDamageableBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function collide(this::CollidableDestroyableDamageableBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableCompositeLayer))
         local ownerCollidableDestroyableDamageableLayer = (ownerLayer)
         local collidableDestroyableDamageableLayer = (collidableInterfaceCompositeInterface)
-        AllBinary.damage(ownerCollidableDestroyableDamageableLayer, AllBinary.getDamage(collidableDestroyableDamageableLayer, Int32(0)), Int32(0))
+        AllBinary.damage(ownerCollidableDestroyableDamageableLayer, AllBinary.getDamage(collidableDestroyableDamageableLayer, (0 % Int32)), (0 % Int32))
         nothing
 end
 
 
-function isCollisionInterface(this::CollidableDestroyableDamageableBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function isCollisionInterface(this::CollidableDestroyableDamageableBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableInterfaceCompositeInterface))
         AllBinary.log(ForcedLogUtil, "No Longer Used", this)
         return false
 end
 
 
-function collideInterface(this::CollidableDestroyableDamageableBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function collideInterface(this::CollidableDestroyableDamageableBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableInterfaceCompositeInterface))
         AllBinary.log(ForcedLogUtil, "No Longer Used", this)
         nothing
 end

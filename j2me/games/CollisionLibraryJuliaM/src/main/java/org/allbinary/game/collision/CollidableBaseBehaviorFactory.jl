@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+# java-interfaces CollidableBaseBehaviorFactory CollidableBaseBehaviorFactoryInterface
 
 mutable struct CollidableBaseBehaviorFactory <: JObject
     CollidableBaseBehaviorFactory() = new()

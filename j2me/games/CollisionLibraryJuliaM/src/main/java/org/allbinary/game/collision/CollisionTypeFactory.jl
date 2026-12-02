@@ -20,7 +20,7 @@ mutable struct CollisionTypeFactory <: JObject
     DAMAGE::Any
     PICKUP::Any
     COLLISION::Any
-    CollisionTypeFactory() = new()
+    CollisionTypeFactory() = new(nothing, nothing, nothing, nothing)
 end
 
 const CollisionTypeFactory_SINGLETONValue = Ref{Any}(nothing)
@@ -28,7 +28,7 @@ const CollisionTypeFactory_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{CollisionTypeFactory})
     if !CollisionTypeFactory_SINGLETONSet[]
         CollisionTypeFactory_SINGLETONSet[] = true
-        CollisionTypeFactory_SINGLETONValue[] = newCollisionTypeFactory()
+        CollisionTypeFactory_SINGLETONValue[] = AllBinary.newCollisionTypeFactory()
     end
     CollisionTypeFactory_SINGLETONValue[]
 end
@@ -38,14 +38,10 @@ function staticSet_SINGLETON(::Type{CollisionTypeFactory}, value)
 end
 
 function initFieldsCollisionTypeFactory(this::CollisionTypeFactory)
-    this.NONE = nothing
-    this.DAMAGE = nothing
-    this.PICKUP = nothing
-    this.COLLISION = nothing
-    this.NONE = newCollisionType("None")
-    this.DAMAGE = newCollisionType("Damage")
-    this.PICKUP = newCollisionType("Pickup")
-    this.COLLISION = newCollisionType("Collision")
+    this.NONE = AllBinary.newCollisionType("None")
+    this.DAMAGE = AllBinary.newCollisionType("Damage")
+    this.PICKUP = AllBinary.newCollisionType("Pickup")
+    this.COLLISION = AllBinary.newCollisionType("Collision")
     nothing
 end
 

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
+# java-import org.allbinary.animation.Animation
 
 mutable struct IconLayerFactory <: JObject
     IconLayerFactory() = new()
@@ -35,7 +36,7 @@ function newIconLayerFactory()
 end
 
 
-function getInstance(::Type{IconLayerFactory}, animationInterface, width, height)
-        return newIconLayer(animationInterface, width, height)
+function getInstance(::Type{IconLayerFactory}, animationInterface::jOverloadType(:Animation), width, height)
+        return AllBinary.newIconLayer(animationInterface, width, height)
 end
 

@@ -14,6 +14,22 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
+# java-import javax.microedition.lcdui.Command
+# java-import javax.microedition.lcdui.CommandListener
+# java-import javax.microedition.lcdui.Form
+# java-import javax.microedition.lcdui.NullCommandListener
+# java-import org.allbinary.canvas.Processor
+# java-import org.allbinary.game.displayable.canvas.MenuListener
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.graphics.displayable.command.MyCommandInterface
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.util.ABStack
+# java-interfaces CommandForm MyCommandInterface MenuListener
 
 # extends Form: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CommandForm <: JObject
@@ -21,7 +37,7 @@ mutable struct CommandForm <: JObject
     commonStrings::Any
     repaintProcessor::Any
     commandStack::Any
-    CommandForm() = new()
+    CommandForm() = new(nothing, nothing, nothing, nothing)
 end
 
 const CommandForm_NULL_COMMAND_FORMValue = Ref{Any}(nothing)
@@ -39,10 +55,6 @@ function staticSet_NULL_COMMAND_FORM(::Type{CommandForm}, value)
 end
 
 function initFieldsCommandForm(this::CommandForm)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.repaintProcessor = nothing
-    this.commandStack = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.repaintProcessor = AllBinary.create(AllBinary.getInstance(ScreenRepaintProcessorFactory), this)
@@ -53,14 +65,14 @@ end
 
 function getNullCommandForm(::Type{CommandForm})
         if staticGet_NULL_COMMAND_FORM(CommandForm) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_NULL_COMMAND_FORM(CommandForm, newCommandForm(staticGet_NULL_COMMAND_LISTENER(NullCommandListener), AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(BasicColorFactory).BLACK, AllBinary.getInstance(BasicColorFactory).WHITE))
+            staticSet_NULL_COMMAND_FORM(CommandForm, AllBinary.newCommandForm(staticGet_NULL_COMMAND_LISTENER(NullCommandListener), AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(BasicColorFactory).BLACK, AllBinary.getInstance(BasicColorFactory).WHITE))
         end
         return (staticGet_NULL_COMMAND_FORM(CommandForm))
 end
 
 
-function initCommandForm(this::CommandForm, commandListener, formTitle, backgrounBasicColor, foregroundBasicColor)
-        initForm(this, formTitle)
+function initCommandForm(this::CommandForm, commandListener::jOverloadType(:CommandListener), formTitle, backgrounBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+        jInitBase(:Form, this, formTitle)
         initFieldsCommandForm(this)
         this.commandStack = AllBinary.createStack(AllBinary.getInstance(StdUtil))
         try
@@ -71,14 +83,15 @@ function initCommandForm(this::CommandForm, commandListener, formTitle, backgrou
         nothing
 end
 
-function newCommandForm(commandListener, formTitle, backgrounBasicColor, foregroundBasicColor)
+function newCommandForm(commandListener::jOverloadType(:CommandListener), formTitle, backgrounBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(CommandForm)
     this = CommandForm()
     initCommandForm(this, commandListener, formTitle, backgrounBasicColor, foregroundBasicColor)
     this
 end
 
 
-function initCommands(this::CommandForm, cmdListener)
+function initCommands(this::CommandForm, cmdListener::jOverloadType(:CommandListener))
         nothing
         nothing
 end
@@ -103,13 +116,13 @@ end
 
 
 function getSourceId(this::CommandForm)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
-function addCommand(this::CommandForm, command)
+function addCommand(this::CommandForm, command::jOverloadType(:Command))
         AllBinary.push(this.commandStack, command)
-        AllBinary.addCommand(this, command)
+        jSuperInvoke(AllBinary.addCommand, Form, this, command)
         nothing
 end
 
@@ -117,10 +130,10 @@ end
 function removeAllCommands(this::CommandForm)
         local size::Int32 = AllBinary.size(this.commandStack)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
-            AllBinary.removeCommand(this, (AllBinary.pop(this.commandStack)))
+            jSuperInvoke(AllBinary.removeCommand, Form, this, (AllBinary.pop(this.commandStack)))
             finally
                 index += Int32(1)
             end

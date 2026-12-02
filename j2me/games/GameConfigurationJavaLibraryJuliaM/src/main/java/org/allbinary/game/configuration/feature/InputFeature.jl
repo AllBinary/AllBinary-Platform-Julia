@@ -27,11 +27,12 @@ end
 
 
 function initInputFeature(this::InputFeature, name)
-        initFeature(this, name)
+        jInitBase(:Feature, this, name)
         nothing
 end
 
 function newInputFeature(name)
+    initializeJavaClass(InputFeature)
     this = InputFeature()
     initInputFeature(this, name)
     this

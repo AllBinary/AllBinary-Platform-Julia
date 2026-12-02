@@ -19,7 +19,7 @@ mutable struct ThirdPartyMessageFactory <: JObject
     AUTHORIZED::Any
     NOT_AUTHORIZED::Any
     LINKAGE_ERROR::Any
-    ThirdPartyMessageFactory() = new()
+    ThirdPartyMessageFactory() = new(nothing, nothing, nothing)
 end
 
 const ThirdPartyMessageFactory_instanceValue = Ref{Any}(nothing)
@@ -27,7 +27,7 @@ const ThirdPartyMessageFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{ThirdPartyMessageFactory})
     if !ThirdPartyMessageFactory_instanceSet[]
         ThirdPartyMessageFactory_instanceSet[] = true
-        ThirdPartyMessageFactory_instanceValue[] = newThirdPartyMessageFactory()
+        ThirdPartyMessageFactory_instanceValue[] = AllBinary.newThirdPartyMessageFactory()
     end
     ThirdPartyMessageFactory_instanceValue[]
 end
@@ -37,9 +37,6 @@ function staticSet_instance(::Type{ThirdPartyMessageFactory}, value)
 end
 
 function initFieldsThirdPartyMessageFactory(this::ThirdPartyMessageFactory)
-    this.AUTHORIZED = nothing
-    this.NOT_AUTHORIZED = nothing
-    this.LINKAGE_ERROR = nothing
     this.AUTHORIZED = "Authorized"
     this.NOT_AUTHORIZED = "Not Authorized"
     this.LINKAGE_ERROR = "Linkage Error"

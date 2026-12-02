@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LastDisplayChangeEventHandler <: JObject
@@ -25,7 +28,7 @@ const LastDisplayChangeEventHandler_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{LastDisplayChangeEventHandler})
     if !LastDisplayChangeEventHandler_SINGLETONSet[]
         LastDisplayChangeEventHandler_SINGLETONSet[] = true
-        LastDisplayChangeEventHandler_SINGLETONValue[] = newLastDisplayChangeEventHandler()
+        LastDisplayChangeEventHandler_SINGLETONValue[] = AllBinary.newLastDisplayChangeEventHandler()
     end
     LastDisplayChangeEventHandler_SINGLETONValue[]
 end
@@ -45,20 +48,21 @@ end
 
 
 function initLastDisplayChangeEventHandler(this::LastDisplayChangeEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsLastDisplayChangeEventHandler(this)
         nothing
         nothing
 end
 
 function newLastDisplayChangeEventHandler()
+    initializeJavaClass(LastDisplayChangeEventHandler)
     this = LastDisplayChangeEventHandler()
     initLastDisplayChangeEventHandler(this)
     this
 end
 
 
-function process(this::LastDisplayChangeEventHandler, eventObject, eventListenerInterface)
+function process(this::LastDisplayChangeEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local displayChangeEventListener = ((eventListenerInterface))
         AllBinary.onDisplayChangeEvent(displayChangeEventListener, (eventObject))
         nothing

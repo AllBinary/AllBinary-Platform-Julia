@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
+# java-import javax.microedition.khronos.opengles.GL10
 
 mutable struct OpenGLVUtilBase <: JObject
     OpenGLVUtilBase() = new()
@@ -35,19 +36,19 @@ function newOpenGLVUtilBase()
 end
 
 
-function glTexEnvix(this::OpenGLVUtilBase, gl, target, pname, param)
+function glTexEnvix(this::OpenGLVUtilBase, gl::jOverloadType(:GL10), target, pname, param)
         nothing
         nothing
 end
 
 
-function glTexParameterix(this::OpenGLVUtilBase, gl, target, pname, param)
+function glTexParameterix(this::OpenGLVUtilBase, gl::jOverloadType(:GL10), target, pname, param)
         nothing
         nothing
 end
 
 
-function glGenerateMipmap(this::OpenGLVUtilBase, gl, textureId, target, generateMipMap)
+function glGenerateMipmap(this::OpenGLVUtilBase, gl::jOverloadType(:GL10), textureId, target, generateMipMap)
         nothing
         nothing
 end

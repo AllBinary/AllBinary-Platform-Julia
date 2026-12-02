@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
+# java-import org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface
 
 # Java interface DemoGameMidletJs: Julia dispatches on the class so an interface is an abstract type
 abstract type DemoGameMidletJs <: JObject end

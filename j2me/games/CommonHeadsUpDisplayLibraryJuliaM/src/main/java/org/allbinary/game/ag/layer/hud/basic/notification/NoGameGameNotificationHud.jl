@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.notification
+# java-import org.allbinary.game.graphics.hud.BasicHudFactory
+# java-import org.allbinary.graphics.color.BasicColorFactory
 
 # extends GameNotificationHud: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NoGameGameNotificationHud <: JObject
@@ -27,13 +29,14 @@ end
 
 
 function initNoGameGameNotificationHud(this::NoGameGameNotificationHud)
-        initGameNotificationHud(this, AllBinary.getInstance(BasicHudFactory).TOPCENTER, AllBinary.getInstance(BasicHudFactory).HORIZONTAL, Int32(2), AllBinary.getInstance(BasicColorFactory).RED)
-        this.updateMaxWidth = Int32(40)
-        this.updateMaxHeight = Int32(14)
+        jInitBase(:GameNotificationHud, this, AllBinary.getInstance(BasicHudFactory).TOPCENTER, AllBinary.getInstance(BasicHudFactory).HORIZONTAL, (2 % Int32), AllBinary.getInstance(BasicColorFactory).RED)
+        this.updateMaxWidth = (40 % Int32)
+        this.updateMaxHeight = (14 % Int32)
         nothing
 end
 
 function newNoGameGameNotificationHud()
+    initializeJavaClass(NoGameGameNotificationHud)
     this = NoGameGameNotificationHud()
     initNoGameGameNotificationHud(this)
     this

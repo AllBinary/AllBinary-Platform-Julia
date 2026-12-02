@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces DemoGameMidletEventListener EventListenerInterface
 
 # Java interface DemoGameMidletEventListener: Julia dispatches on the class so an interface is an abstract type
 abstract type DemoGameMidletEventListener <: JObject end

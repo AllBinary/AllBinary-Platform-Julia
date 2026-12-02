@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import javax.sound.sampled.Control
 
 # extends Control: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullJ2SEControl <: JObject
@@ -26,12 +27,13 @@ function initFieldsNullJ2SEControl(this::NullJ2SEControl)
 end
 
 
-function initNullJ2SEControl(this::NullJ2SEControl, type_)
-        initControl(this, type_)
+function initNullJ2SEControl(this::NullJ2SEControl, type_::jOverloadType(:Type))
+        jInitBase(:Control, this, type_)
         nothing
 end
 
-function newNullJ2SEControl(type_)
+function newNullJ2SEControl(type_::jOverloadType(:Type))
+    initializeJavaClass(NullJ2SEControl)
     this = NullJ2SEControl()
     initNullJ2SEControl(this, type_)
     this

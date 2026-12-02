@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.GameFeatureChoiceGroups
+# java-import org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups
+# java-import org.allbinary.game.configuration.feature.SensorFeatureFactory
+# java-import org.allbinary.game.configuration.feature.TouchFeatureFactory
+# java-import org.allbinary.init.Init
+# java-import org.allbinary.input.gyro.OrientationData
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends Init: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct InGameFeatures <: JObject
@@ -26,7 +35,7 @@ function initFieldsInGameFeatures(this::InGameFeatures)
 end
 
 function initInGameFeatures(this::InGameFeatures)
-    initInit(this)
+    jInitBase(:Init, this)
     initFieldsInGameFeatures(this)
 end
 
@@ -48,14 +57,14 @@ function init(this::InGameFeatures)
                 AllBinary.addToInGameMenu(this)
             else
                 local inGameExclusiveOrientationSensorVector = (inGameExclusiveOrientationSensorVectorCanBeNull)
-                if AllBinary.size(inGameExclusiveOrientationSensorVector) == Int32(0)
+                if AllBinary.size(inGameExclusiveOrientationSensorVector) == (0 % Int32)
                     AllBinary.addToInGameMenu(this)
                 end
             end
         end
         local features = AllBinary.getInstance(Features)
         if AllBinary.isFeature(features, AllBinary.getInstance(TouchFeatureFactory).SHOW_SCREEN_BUTTONS) || AllBinary.isFeature(features, AllBinary.getInstance(TouchFeatureFactory).AUTO_HIDE_SHOW_SCREEN_BUTTONS) || AllBinary.isFeature(features, AllBinary.getInstance(TouchFeatureFactory).HIDE_SCREEN_BUTTONS)
-            local exclusiveScreenButtonsVector = newBasicArrayListD()
+            local exclusiveScreenButtonsVector = AllBinary.newBasicArrayListD()
             local touchFeatureFactory = AllBinary.getInstance(TouchFeatureFactory)
             AllBinary.add(exclusiveScreenButtonsVector, touchFeatureFactory.AUTO_HIDE_SHOW_SCREEN_BUTTONS)
             AllBinary.add(exclusiveScreenButtonsVector, touchFeatureFactory.SHOW_SCREEN_BUTTONS)
@@ -68,7 +77,7 @@ end
 
 function addToInGameMenu(this::InGameFeatures)
         local orientationData = AllBinary.getInstance(OrientationData)
-        local inGameExclusiveOrientationSensorVector = newBasicArrayListD()
+        local inGameExclusiveOrientationSensorVector = AllBinary.newBasicArrayListD()
         AllBinary.add(inGameExclusiveOrientationSensorVector, AllBinary.getInstance(SensorFeatureFactory).ORIENTATION_SENSORS)
         AllBinary.add(inGameExclusiveOrientationSensorVector, AllBinary.getInstance(SensorFeatureFactory).NO_ORIENTATION)
         AllBinary.add(AllBinary.getExclusiveInstance(InGameFeatureChoiceGroups), orientationData.ORIENTATION_SENSOR_INPUT, inGameExclusiveOrientationSensorVector)

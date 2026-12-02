@@ -28,7 +28,7 @@ mutable struct CommonStateStrings <: JObject
     BIND::Any
     ON_SAVE_INSTANCE_STATE::Any
     ON_START_COMMAND::Any
-    CommonStateStrings() = new()
+    CommonStateStrings() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const CommonStateStrings_instanceValue = Ref{Any}(nothing)
@@ -36,7 +36,7 @@ const CommonStateStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{CommonStateStrings})
     if !CommonStateStrings_instanceSet[]
         CommonStateStrings_instanceSet[] = true
-        CommonStateStrings_instanceValue[] = newCommonStateStrings()
+        CommonStateStrings_instanceValue[] = AllBinary.newCommonStateStrings()
     end
     CommonStateStrings_instanceValue[]
 end
@@ -46,18 +46,6 @@ function staticSet_instance(::Type{CommonStateStrings}, value)
 end
 
 function initFieldsCommonStateStrings(this::CommonStateStrings)
-    this.CONTEXT = nothing
-    this.FINISH = nothing
-    this.CREATE = nothing
-    this.START = nothing
-    this.RESTART = nothing
-    this.RESUME = nothing
-    this.PAUSE = nothing
-    this.STOP = nothing
-    this.DESTROY = nothing
-    this.BIND = nothing
-    this.ON_SAVE_INSTANCE_STATE = nothing
-    this.ON_START_COMMAND = nothing
     this.CONTEXT = "Context: "
     this.FINISH = "finish"
     this.CREATE = "onCreate"

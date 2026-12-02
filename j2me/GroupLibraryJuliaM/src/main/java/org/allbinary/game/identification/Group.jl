@@ -14,19 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.identification
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-interfaces Group GroupInterface
 
 mutable struct Group <: JObject
     name::Any
     teamId::Int16
     string::Any
-    Group() = new()
+    Group() = new(nothing, Int16(0), nothing)
 end
 
 
 function initFieldsGroup(this::Group)
-    this.name = nothing
-    this.teamId = Int16(0)
-    this.string = nothing
     this.name = AllBinary.getInstance(StringUtil).EMPTY_STRING
     
     this.string = AllBinary.getInstance(StringUtil).EMPTY_STRING
@@ -42,6 +42,7 @@ function initGroup(this::Group, teamName, teamId)
 end
 
 function newGroup(teamName, teamId)
+    initializeJavaClass(Group)
     this = Group()
     initGroup(this, teamName, teamId)
     this
@@ -56,7 +57,7 @@ end
 function setName(this::Group, name)
         this.name = name
         local groupCommonFactory = AllBinary.getInstance(GroupCommonFactory)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, groupCommonFactory.GROUP_NAME_LABEL)
         AllBinary.append(stringBuffer, this.name)
         AllBinary.append(stringBuffer, groupCommonFactory.ID_LABEL)

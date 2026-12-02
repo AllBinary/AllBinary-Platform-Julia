@@ -32,6 +32,7 @@ function initGameKeyEventUtil(this::GameKeyEventUtil)
 end
 
 function newGameKeyEventUtil()
+    initializeJavaClass(GameKeyEventUtil)
     this = GameKeyEventUtil()
     initGameKeyEventUtil(this)
     this

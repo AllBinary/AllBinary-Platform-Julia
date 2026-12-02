@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.ai
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.LayerProcessor
 
 # extends LayerProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ArtificialIntelligenceLayerProcessor <: JObject
@@ -27,25 +30,26 @@ end
 
 
 function initArtificialIntelligenceLayerProcessor(this::ArtificialIntelligenceLayerProcessor)
-        initLayerProcessor(this, newArtificialIntelligenceLayerManager())
+        jInitBase(:LayerProcessor, this, AllBinary.newArtificialIntelligenceLayerManager())
         nothing
 end
 
 function newArtificialIntelligenceLayerProcessor()
+    initializeJavaClass(ArtificialIntelligenceLayerProcessor)
     this = ArtificialIntelligenceLayerProcessor()
     initArtificialIntelligenceLayerProcessor(this)
     this
 end
 
 
-function processAt(this::ArtificialIntelligenceLayerProcessor, allBinaryLayerManager, layerInterface, index)
+function processAt(this::ArtificialIntelligenceLayerProcessor, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager), layerInterface::jOverloadType(:AllBinaryLayer), index)
         local artificialIntelligenceCompositeInterface = (layerInterface)
         AllBinary.processAI(AllBinary.getArtificialIntelligenceInterface(artificialIntelligenceCompositeInterface), allBinaryLayerManager)
         nothing
 end
 
 
-function isProcessorLayer(this::ArtificialIntelligenceLayerProcessor, layerInterface)
+function isProcessorLayer(this::ArtificialIntelligenceLayerProcessor, layerInterface::jOverloadType(:AllBinaryLayer))
         if AllBinary.implmentsArtificialIntelligenceCompositeInterface(layerInterface)
             return true
         else

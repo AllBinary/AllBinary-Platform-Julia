@@ -35,19 +35,19 @@ function newVelocityBehaviorBase()
 end
 
 
-function reduce(this::VelocityBehaviorBase, velocityProperties, nominator, denominator)
+function reduce(this::VelocityBehaviorBase, velocityProperties::jOverloadType(:BasicVelocityProperties), nominator, denominator)
         nothing
         nothing
 end
 
 
-function reduceX(this::VelocityBehaviorBase, velocityProperties, nominator, denominator)
+function reduceX(this::VelocityBehaviorBase, velocityProperties::jOverloadType(:BasicVelocityProperties), nominator, denominator)
         nothing
         nothing
 end
 
 
-function reduceY(this::VelocityBehaviorBase, velocityProperties, nominator, denominator)
+function reduceY(this::VelocityBehaviorBase, velocityProperties::jOverloadType(:BasicVelocityProperties), nominator, denominator)
         nothing
         nothing
 end

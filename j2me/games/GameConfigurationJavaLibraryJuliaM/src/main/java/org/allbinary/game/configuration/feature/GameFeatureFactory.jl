@@ -32,7 +32,7 @@ mutable struct GameFeatureFactory <: JObject
     TEST_DESTROYED_LAYER_PROCESSOR::Any
     COLLISIONS_WITH_SOURCE::Any
     COLLISIONS_FORCED_TWO_DIMENSIONAL::Any
-    GameFeatureFactory() = new()
+    GameFeatureFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const GameFeatureFactory_instanceValue = Ref{Any}(nothing)
@@ -40,7 +40,7 @@ const GameFeatureFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameFeatureFactory})
     if !GameFeatureFactory_instanceSet[]
         GameFeatureFactory_instanceSet[] = true
-        GameFeatureFactory_instanceValue[] = newGameFeatureFactory()
+        GameFeatureFactory_instanceValue[] = AllBinary.newGameFeatureFactory()
     end
     GameFeatureFactory_instanceValue[]
 end
@@ -50,38 +50,22 @@ function staticSet_instance(::Type{GameFeatureFactory}, value)
 end
 
 function initFieldsGameFeatureFactory(this::GameFeatureFactory)
-    this.SOUND = nothing
-    this.MUSIC = nothing
-    this.SCREEN_SHAKE = nothing
-    this.POST_IMAGE_LOADING_MODIFICATION = nothing
-    this.HEALTH_BARS = nothing
-    this.DAMAGE_FLOATERS = nothing
-    this.GAME_INPUT_LAYER_PROCESSOR = nothing
-    this.ARTIFICIAL_INTELLEGENCE_PROCESSOR = nothing
-    this.COLLIDABLE_INTERFACE_LAYER_PROCESSOR = nothing
-    this.TICKABLE_LAYER_PROCESSOR = nothing
-    this.CHEATING = nothing
-    this.DROPPED_ITEMS = nothing
-    this.DROPPED_ITEMS_FROM_DEATH = nothing
-    this.TEST_DESTROYED_LAYER_PROCESSOR = nothing
-    this.COLLISIONS_WITH_SOURCE = nothing
-    this.COLLISIONS_FORCED_TWO_DIMENSIONAL = nothing
-    this.SOUND = newGameFeature("Sound")
-    this.MUSIC = newGameFeature("Music")
-    this.SCREEN_SHAKE = newFeature("Screen Shake")
-    this.POST_IMAGE_LOADING_MODIFICATION = newFeature("Post Image Loading Modification (Scaling, Rotation, or Other)")
-    this.HEALTH_BARS = newGameFeature("Health Bars")
-    this.DAMAGE_FLOATERS = newGameFeature("Damage Floaters")
-    this.GAME_INPUT_LAYER_PROCESSOR = newGameFeature("Game Input Layer Processor")
-    this.ARTIFICIAL_INTELLEGENCE_PROCESSOR = newGameFeature("Artificial Intelligence Layer Processor")
-    this.COLLIDABLE_INTERFACE_LAYER_PROCESSOR = newGameFeature("Collidable Interface Layer Processor")
-    this.TICKABLE_LAYER_PROCESSOR = newGameFeature("Tickable Layer Processor")
-    this.CHEATING = newGameFeature("Cheating")
-    this.DROPPED_ITEMS = newGameFeature("Drops")
-    this.DROPPED_ITEMS_FROM_DEATH = newGameFeature("Drops from Dead")
-    this.TEST_DESTROYED_LAYER_PROCESSOR = newGameFeature("Destroyed Layer Processor")
-    this.COLLISIONS_WITH_SOURCE = newGameFeature("Allow Collisions With Source")
-    this.COLLISIONS_FORCED_TWO_DIMENSIONAL = newGameFeature("Collisions Forced Two Dimensional")
+    this.SOUND = AllBinary.newGameFeature("Sound")
+    this.MUSIC = AllBinary.newGameFeature("Music")
+    this.SCREEN_SHAKE = AllBinary.newFeature("Screen Shake")
+    this.POST_IMAGE_LOADING_MODIFICATION = AllBinary.newFeature("Post Image Loading Modification (Scaling, Rotation, or Other)")
+    this.HEALTH_BARS = AllBinary.newGameFeature("Health Bars")
+    this.DAMAGE_FLOATERS = AllBinary.newGameFeature("Damage Floaters")
+    this.GAME_INPUT_LAYER_PROCESSOR = AllBinary.newGameFeature("Game Input Layer Processor")
+    this.ARTIFICIAL_INTELLEGENCE_PROCESSOR = AllBinary.newGameFeature("Artificial Intelligence Layer Processor")
+    this.COLLIDABLE_INTERFACE_LAYER_PROCESSOR = AllBinary.newGameFeature("Collidable Interface Layer Processor")
+    this.TICKABLE_LAYER_PROCESSOR = AllBinary.newGameFeature("Tickable Layer Processor")
+    this.CHEATING = AllBinary.newGameFeature("Cheating")
+    this.DROPPED_ITEMS = AllBinary.newGameFeature("Drops")
+    this.DROPPED_ITEMS_FROM_DEATH = AllBinary.newGameFeature("Drops from Dead")
+    this.TEST_DESTROYED_LAYER_PROCESSOR = AllBinary.newGameFeature("Destroyed Layer Processor")
+    this.COLLISIONS_WITH_SOURCE = AllBinary.newGameFeature("Allow Collisions With Source")
+    this.COLLISIONS_FORCED_TWO_DIMENSIONAL = AllBinary.newGameFeature("Collisions Forced Two Dimensional")
     nothing
 end
 
@@ -98,6 +82,7 @@ function initGameFeatureFactory(this::GameFeatureFactory)
 end
 
 function newGameFeatureFactory()
+    initializeJavaClass(GameFeatureFactory)
     this = GameFeatureFactory()
     initGameFeatureFactory(this)
     this

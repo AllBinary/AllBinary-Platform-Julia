@@ -14,36 +14,38 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.paint.Paintable
 
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MultipleScrollSelectionFormRectPaintable <: JObject
     multipleScrollSelectionForm::Any
-    MultipleScrollSelectionFormRectPaintable() = new()
+    MultipleScrollSelectionFormRectPaintable() = new(nothing)
 end
 
 
 function initFieldsMultipleScrollSelectionFormRectPaintable(this::MultipleScrollSelectionFormRectPaintable)
-    this.multipleScrollSelectionForm = nothing
     
     nothing
 end
 
 
-function initMultipleScrollSelectionFormRectPaintable(this::MultipleScrollSelectionFormRectPaintable, multipleScrollSelectionForm)
-        initPaintable(this)
+function initMultipleScrollSelectionFormRectPaintable(this::MultipleScrollSelectionFormRectPaintable, multipleScrollSelectionForm::jOverloadType(:MultipleScrollSelectionHorizontalForm))
+        jInitBase(:Paintable, this)
         initFieldsMultipleScrollSelectionFormRectPaintable(this)
         this.multipleScrollSelectionForm = multipleScrollSelectionForm
         nothing
 end
 
-function newMultipleScrollSelectionFormRectPaintable(multipleScrollSelectionForm)
+function newMultipleScrollSelectionFormRectPaintable(multipleScrollSelectionForm::jOverloadType(:MultipleScrollSelectionHorizontalForm))
+    initializeJavaClass(MultipleScrollSelectionFormRectPaintable)
     this = MultipleScrollSelectionFormRectPaintable()
     initMultipleScrollSelectionFormRectPaintable(this, multipleScrollSelectionForm)
     this
 end
 
 
-function paint(this::MultipleScrollSelectionFormRectPaintable, graphics)
+function paint(this::MultipleScrollSelectionFormRectPaintable, graphics::jOverloadType(:Graphics))
         AllBinary.fillRect(this.multipleScrollSelectionForm, graphics)
         nothing
 end

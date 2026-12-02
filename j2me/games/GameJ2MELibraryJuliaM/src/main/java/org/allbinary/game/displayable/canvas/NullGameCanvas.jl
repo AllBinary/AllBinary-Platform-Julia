@@ -14,11 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import javax.microedition.lcdui.CommandListener
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.NullCommandListener
+# java-import org.allbinary.game.init.BasicBuildGameInitializerFactory
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
+# java-import org.allbinary.game.score.NoHighScoresFactory
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 # extends AllBinaryGameCanvas: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullGameCanvas <: JObject
     runningNull::Bool
-    NullGameCanvas() = new()
+    NullGameCanvas() = new(false)
 end
 
 const NullGameCanvas_instanceValue = Ref{Any}(nothing)
@@ -52,7 +61,7 @@ const NullGameCanvas_TYPESet = Ref(false)
 function staticGet_TYPE(::Type{NullGameCanvas})
     if !NullGameCanvas_TYPESet[]
         NullGameCanvas_TYPESet[] = true
-        NullGameCanvas_TYPEValue[] = Int32(1)
+        NullGameCanvas_TYPEValue[] = (1 % Int32)
     end
     NullGameCanvas_TYPEValue[]
 end
@@ -62,7 +71,6 @@ function staticSet_TYPE(::Type{NullGameCanvas}, value)
 end
 
 function initFieldsNullGameCanvas(this::NullGameCanvas)
-    this.runningNull = false
     this.runningNull = true
     nothing
 end
@@ -70,7 +78,7 @@ end
 
 function createNull(::Type{NullGameCanvas})
         try
-            return newNullGameCanvas(AllBinary.getNullInstance(AllBinaryGameLayerManager))
+            return AllBinary.newNullGameCanvas(AllBinary.getNullInstance(AllBinaryGameLayerManager))
         catch e
             AllBinary.put(AllBinary.getInstance(LogUtil), AllBinary.getInstance(CommonStrings).EXCEPTION, "NullGameCanvas", AllBinary.getInstance(CommonStrings).GET_INSTANCE, e)
             throw(jNewException("RuntimeException", ""))
@@ -86,22 +94,23 @@ function getInstance(::Type{NullGameCanvas})
 end
 
 
-function createCanvas(::Type{NullGameCanvas}, gameLayerManager)
-        local nullGameCanvas = newNullGameCanvas(gameLayerManager)
+function createCanvas(::Type{NullGameCanvas}, gameLayerManager::jOverloadType(:AllBinaryGameLayerManager))
+        local nullGameCanvas = AllBinary.newNullGameCanvas(gameLayerManager)
         AllBinary.setInitialized(nullGameCanvas, true)
         AllBinary.setTitle(nullGameCanvas, staticGet_NO_GAME(NullGameCanvas))
         return nullGameCanvas
 end
 
 
-function initNullGameCanvas(this::NullGameCanvas, gameLayerManager)
-        initAllBinaryGameCanvas(this, staticGet_NULL_COMMAND_LISTENER(NullCommandListener), gameLayerManager, AllBinary.getInstance(NoHighScoresFactory), staticGet_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(BasicBuildGameInitializerFactory), false)
+function initNullGameCanvas(this::NullGameCanvas, gameLayerManager::jOverloadType(:AllBinaryGameLayerManager))
+        jInitBase(:AllBinaryGameCanvas, this, staticGet_NULL_COMMAND_LISTENER(NullCommandListener), gameLayerManager, AllBinary.getInstance(NoHighScoresFactory), staticGet_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(BasicBuildGameInitializerFactory), false)
         initFieldsNullGameCanvas(this)
-        AllBinary.setWait(this, Int32(1200))
+        jSuperInvoke(AllBinary.setWait, AllBinaryGameCanvas, this, (1200 % Int32))
         nothing
 end
 
-function newNullGameCanvas(gameLayerManager)
+function newNullGameCanvas(gameLayerManager::jOverloadType(:AllBinaryGameLayerManager))
+    initializeJavaClass(NullGameCanvas)
     this = NullGameCanvas()
     initNullGameCanvas(this, gameLayerManager)
     this
@@ -109,7 +118,14 @@ end
 
 
 function isGameOver(this::NullGameCanvas)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         return false
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
@@ -120,23 +136,44 @@ end
 
 
 function isRunning(this::NullGameCanvas)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         return this.runningNull
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function pause(this::NullGameCanvas)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         AllBinary.setPaused(this, true)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function unPause(this::NullGameCanvas)
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         AllBinary.setPaused(this, false)
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
-function initCommands(this::NullGameCanvas, cmdListener)
+function initCommands(this::NullGameCanvas, cmdListener::jOverloadType(:CommandListener))
         AllBinary.removeAllCommands(this)
         AllBinary.setCommandListener(this, cmdListener)
         nothing
@@ -149,7 +186,7 @@ function buildGameInit(this::NullGameCanvas, isProgress)
 end
 
 
-function draw(this::NullGameCanvas, graphics)
+function draw(this::NullGameCanvas, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

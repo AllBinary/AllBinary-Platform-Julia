@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.midlet
+# java-import javax.microedition.midlet.MIDlet
 
 mutable struct MidletFactoryInterface <: JObject
     MidletFactoryInterface() = new()

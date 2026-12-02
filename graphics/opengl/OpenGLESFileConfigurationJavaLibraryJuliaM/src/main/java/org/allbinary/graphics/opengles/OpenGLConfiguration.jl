@@ -14,6 +14,26 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
+# java-import java.io.Closeable
+# java-import java.io.DataInputStream
+# java-import java.io.InputStream
+# java-import java.io.OutputStream
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.logic.io.AbDataOutputStream
+# java-import org.allbinary.logic.io.FileStreamFactory
+# java-import org.allbinary.logic.io.StreamUtil
+# java-import org.allbinary.logic.io.file.FileFactory
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.game.configuration.event.ChangedGameFeatureListener
+# java-import org.allbinary.game.configuration.feature.Feature
+# java-import org.allbinary.game.configuration.feature.Features
+# java-import org.allbinary.game.configuration.feature.MainFeatureFactory
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.io.NullCloseable
 
 mutable struct OpenGLConfiguration <: JObject
     logUtil::Any
@@ -25,7 +45,7 @@ mutable struct OpenGLConfiguration <: JObject
     imageColor::Any
     color::Any
     versionSelector::Any
-    OpenGLConfiguration() = new()
+    OpenGLConfiguration() = new(nothing, nothing, nothing, nothing, false, nothing, nothing, nothing, nothing)
 end
 
 const OpenGLConfiguration_instanceValue = Ref{Any}(nothing)
@@ -43,15 +63,6 @@ function staticSet_instance(::Type{OpenGLConfiguration}, value)
 end
 
 function initFieldsOpenGLConfiguration(this::OpenGLConfiguration)
-    this.logUtil = nothing
-    this.FILE = nothing
-    this.commonStrings = nothing
-    this.tsUtil = nothing
-    this.opengl = false
-    this.type_ = nothing
-    this.imageColor = nothing
-    this.color = nothing
-    this.versionSelector = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.FILE = "OpenGLConfiguration.dat"
     this.commonStrings = AllBinary.getInstance(CommonStrings)
@@ -67,7 +78,7 @@ end
 
 function getInstance(::Type{OpenGLConfiguration})
         if staticGet_instance(OpenGLConfiguration) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(OpenGLConfiguration, newOpenGLConfiguration())
+            staticSet_instance(OpenGLConfiguration, AllBinary.newOpenGLConfiguration())
         end
         return (staticGet_instance(OpenGLConfiguration))
 end
@@ -88,6 +99,7 @@ function initOpenGLConfiguration(this::OpenGLConfiguration)
 end
 
 function newOpenGLConfiguration()
+    initializeJavaClass(OpenGLConfiguration)
     this = OpenGLConfiguration()
     initOpenGLConfiguration(this)
     this
@@ -98,47 +110,47 @@ function read(this::OpenGLConfiguration)
         local openGLFeatureFactory = AllBinary.getInstance(OpenGLFeatureFactory)
         local fileInputStreamFactory = AllBinary.getInstance(FileStreamFactory)
         local fileInputStream = AllBinary.getFileInputStreamInstance(fileInputStreamFactory, AllBinary.getInstance(StringUtil).EMPTY_STRING, this.FILE)
-        local dataInputStream = newDataInputStream(fileInputStream)
+        local dataInputStream = AllBinary.newDataInputStream(fileInputStream)
         local openGLValue::Int32 = AllBinary.readInt(dataInputStream)
-        if openGLValue == Int32(0)
+        if openGLValue == (0 % Int32)
             AllBinary.setOpenGL(this, false)
-        elseif openGLValue == Int32(1)
+        elseif openGLValue == (1 % Int32)
             AllBinary.setOpenGL(this, true)
         else
             throw(jNewException("Exception", "Invalid OpenGL Setting"))
         end
         local version = AllBinary.readUTF(dataInputStream)
-        if AllBinary.compareTo(this.tsUtil, version, AllBinary.getName(openGLFeatureFactory.OPENGL_AUTO_SELECT)) == Int32(0)
+        if AllBinary.compareTo(this.tsUtil, version, AllBinary.getName(openGLFeatureFactory.OPENGL_AUTO_SELECT)) == (0 % Int32)
             AllBinary.setVersionSelector(this, openGLFeatureFactory.OPENGL_AUTO_SELECT)
-        elseif AllBinary.compareTo(this.tsUtil, version, AllBinary.getName(openGLFeatureFactory.OPENGL_MINIMUM)) == Int32(0)
+        elseif AllBinary.compareTo(this.tsUtil, version, AllBinary.getName(openGLFeatureFactory.OPENGL_MINIMUM)) == (0 % Int32)
             AllBinary.setVersionSelector(this, openGLFeatureFactory.OPENGL_MINIMUM)
         else
             throw(jNewException("Exception", jstr("OpenGLConfiguration: Error reading version selector: ") * jstr(version)))
         end
         local type_ = AllBinary.readUTF(dataInputStream)
-        if AllBinary.compareTo(this.tsUtil, type_, AllBinary.getName(openGLFeatureFactory.OPENGL_AS_GAME_THREAD)) == Int32(0)
+        if AllBinary.compareTo(this.tsUtil, type_, AllBinary.getName(openGLFeatureFactory.OPENGL_AS_GAME_THREAD)) == (0 % Int32)
             AllBinary.setType(this, openGLFeatureFactory.OPENGL_AS_GAME_THREAD)
-        elseif AllBinary.compareTo(this.tsUtil, type_, AllBinary.getName(openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) == Int32(0)
+        elseif AllBinary.compareTo(this.tsUtil, type_, AllBinary.getName(openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) == (0 % Int32)
             AllBinary.setType(this, openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)
         else
             throw(jNewException("Exception", "OpenGLConfiguration: Error reading image color"))
         end
         local imageColor = AllBinary.readUTF(dataInputStream)
-        if AllBinary.compareTo(this.tsUtil, imageColor, AllBinary.getName(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)) == Int32(0)
+        if AllBinary.compareTo(this.tsUtil, imageColor, AllBinary.getName(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)) == (0 % Int32)
             AllBinary.setImageColor(this, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
-        elseif AllBinary.compareTo(this.tsUtil, imageColor, AllBinary.getName(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)) == Int32(0)
+        elseif AllBinary.compareTo(this.tsUtil, imageColor, AllBinary.getName(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)) == (0 % Int32)
             AllBinary.setImageColor(this, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
-        elseif AllBinary.compareTo(this.tsUtil, imageColor, AllBinary.getName(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)) == Int32(0)
+        elseif AllBinary.compareTo(this.tsUtil, imageColor, AllBinary.getName(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)) == (0 % Int32)
             AllBinary.setImageColor(this, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
         else
             throw(jNewException("Exception", jstr("OpenGLConfiguration: Error reading image color: ") * jstr(imageColor)))
         end
         local color = AllBinary.readUTF(dataInputStream)
-        if AllBinary.compareTo(this.tsUtil, color, AllBinary.getName(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)) == Int32(0)
+        if AllBinary.compareTo(this.tsUtil, color, AllBinary.getName(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)) == (0 % Int32)
             AllBinary.setColor(this, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
-        elseif AllBinary.compareTo(this.tsUtil, color, AllBinary.getName(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)) == Int32(0)
+        elseif AllBinary.compareTo(this.tsUtil, color, AllBinary.getName(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)) == (0 % Int32)
             AllBinary.setColor(this, openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
-        elseif AllBinary.compareTo(this.tsUtil, color, AllBinary.getName(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)) == Int32(0)
+        elseif AllBinary.compareTo(this.tsUtil, color, AllBinary.getName(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)) == (0 % Int32)
             AllBinary.setColor(this, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
         else
             throw(jNewException("Exception", jstr("OpenGLConfiguration: Error reading color: ") * jstr(color)))
@@ -154,12 +166,12 @@ function write(this::OpenGLConfiguration)
             AllBinary.put(PreLogUtil, jstr("Write Configuration: ") * jstr(AllBinary.toString(this)), this, "write")
             local fileInputStreamFactory = AllBinary.getInstance(FileStreamFactory)
             local fileOutputStream = AllBinary.getFileOutputStreamInstance(fileInputStreamFactory, AllBinary.getInstance(StringUtil).EMPTY_STRING, this.FILE)
-            local dataOutputStream = newAbDataOutputStream(fileOutputStream)
+            local dataOutputStream = AllBinary.newAbDataOutputStream(fileOutputStream)
             closeable = dataOutputStream
             if AllBinary.isOpenGL(this)
-                AllBinary.writeInt(dataOutputStream, Int32(1))
+                AllBinary.writeInt(dataOutputStream, (1 % Int32))
             else
-                AllBinary.writeInt(dataOutputStream, Int32(0))
+                AllBinary.writeInt(dataOutputStream, (0 % Int32))
             end
             AllBinary.writeUTF(dataOutputStream, AllBinary.getName(AllBinary.getVersionSelector(this)))
             AllBinary.writeUTF(dataOutputStream, AllBinary.getName(AllBinary.getType(this)))
@@ -209,7 +221,7 @@ function init(this::OpenGLConfiguration)
 end
 
 
-function update(this::OpenGLConfiguration, gameFeature, colorLocked)
+function update(this::OpenGLConfiguration, gameFeature::jOverloadType(:Feature), colorLocked)
         local features = AllBinary.getInstance(Features)
         local openGLFeatureFactory = AllBinary.getInstance(OpenGLFeatureFactory)
         local modified::Bool = false
@@ -283,7 +295,7 @@ function isOpenGL(this::OpenGLConfiguration)
 end
 
 
-function setImageColor(this::OpenGLConfiguration, imageColor)
+function setImageColor(this::OpenGLConfiguration, imageColor::jOverloadType(:OpenGLFeature))
         this.imageColor = imageColor
         nothing
 end
@@ -294,7 +306,7 @@ function getImageColor(this::OpenGLConfiguration)
 end
 
 
-function setColor(this::OpenGLConfiguration, color)
+function setColor(this::OpenGLConfiguration, color::jOverloadType(:OpenGLFeature))
         this.color = color
         nothing
 end
@@ -305,7 +317,7 @@ function getColor(this::OpenGLConfiguration)
 end
 
 
-function setVersionSelector(this::OpenGLConfiguration, versionSelector)
+function setVersionSelector(this::OpenGLConfiguration, versionSelector::jOverloadType(:OpenGLFeature))
         this.versionSelector = versionSelector
         nothing
 end
@@ -316,7 +328,7 @@ function getVersionSelector(this::OpenGLConfiguration)
 end
 
 
-function setType(this::OpenGLConfiguration, type_)
+function setType(this::OpenGLConfiguration, type_::jOverloadType(:OpenGLFeature))
         this.type_ = type_
         nothing
 end
@@ -328,7 +340,7 @@ end
 
 
 function toString(this::OpenGLConfiguration)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         local stringUtil = AllBinary.getInstance(StringUtil)
         AllBinary.append(stringBuffer, " isOpenGL: ")
         AllBinary.appendboolean(stringBuffer, AllBinary.isOpenGL(this))

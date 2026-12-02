@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.direction.DirectionalInterface
+# java-import org.allbinary.math.AngleInfo
+# java-interfaces RotationAnimationInterface IndexedAnimationInterface DirectionalInterface
 
 # Java interface RotationAnimationInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type RotationAnimationInterface <: JObject end

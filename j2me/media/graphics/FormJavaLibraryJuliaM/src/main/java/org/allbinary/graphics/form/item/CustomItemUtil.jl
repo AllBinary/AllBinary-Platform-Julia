@@ -17,7 +17,7 @@
 
 mutable struct CustomItemUtil <: JObject
     CUSTOM_ITEM_ARRAY::Any
-    CustomItemUtil() = new()
+    CustomItemUtil() = new(nothing)
 end
 
 const CustomItemUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const CustomItemUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{CustomItemUtil})
     if !CustomItemUtil_instanceSet[]
         CustomItemUtil_instanceSet[] = true
-        CustomItemUtil_instanceValue[] = newCustomItemUtil()
+        CustomItemUtil_instanceValue[] = AllBinary.newCustomItemUtil()
     end
     CustomItemUtil_instanceValue[]
 end
@@ -35,8 +35,7 @@ function staticSet_instance(::Type{CustomItemUtil}, value)
 end
 
 function initFieldsCustomItemUtil(this::CustomItemUtil)
-    this.CUSTOM_ITEM_ARRAY = nothing
-    this.CUSTOM_ITEM_ARRAY = jNewArray(Any, Int32(0), nothing)
+    this.CUSTOM_ITEM_ARRAY = jNewArray(Any, (0 % Int32), nothing)
     nothing
 end
 

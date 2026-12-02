@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.trackball.action
+# java-import org.allbinary.game.input.PlatformInputMappingFactory
+# java-import org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent
+# java-import org.allbinary.input.motion.gesture.TrackballMotionGestureFactory
+# java-import org.allbinary.logic.NullUtil
 
 # extends GameKeyCompleteMotionGestureInputEvent: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LeftTrackballInputToGameKeyEventAction <: JObject
@@ -41,18 +45,19 @@ end
 
 function getInstance(::Type{LeftTrackballInputToGameKeyEventAction})
         if staticGet_instance(LeftTrackballInputToGameKeyEventAction) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(LeftTrackballInputToGameKeyEventAction, newLeftTrackballInputToGameKeyEventAction())
+            staticSet_instance(LeftTrackballInputToGameKeyEventAction, AllBinary.newLeftTrackballInputToGameKeyEventAction())
         end
         return (staticGet_instance(LeftTrackballInputToGameKeyEventAction))
 end
 
 
 function initLeftTrackballInputToGameKeyEventAction(this::LeftTrackballInputToGameKeyEventAction)
-        initGameKeyCompleteMotionGestureInputEvent(this, "Left Action", AllBinary.getInstance(TrackballMotionGestureFactory).LEFT, AllBinary.getInputMapping(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))))
+        jInitBase(:GameKeyCompleteMotionGestureInputEvent, this, "Left Action", AllBinary.getInstance(TrackballMotionGestureFactory).LEFT, AllBinary.getInputMapping(AllBinary.getPersistentInputMappingInstance(AllBinary.getInstance(PlatformInputMappingFactory))))
         nothing
 end
 
 function newLeftTrackballInputToGameKeyEventAction()
+    initializeJavaClass(LeftTrackballInputToGameKeyEventAction)
     this = LeftTrackballInputToGameKeyEventAction()
     initLeftTrackballInputToGameKeyEventAction(this)
     this

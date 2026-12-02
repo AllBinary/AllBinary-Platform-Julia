@@ -18,15 +18,13 @@
 mutable struct BasicAccelerationProperties <: JObject
     forward::Int32
     reverse::Int32
-    BasicAccelerationProperties() = new()
+    BasicAccelerationProperties() = new(Int32(0), Int32(0))
 end
 
 
 function initFieldsBasicAccelerationProperties(this::BasicAccelerationProperties)
-    this.forward = Int32(0)
-    this.reverse = Int32(0)
-    this.forward = Int32(0)
-    this.reverse = Int32(0)
+    
+    
     nothing
 end
 
@@ -39,6 +37,7 @@ function initBasicAccelerationProperties(this::BasicAccelerationProperties, forw
 end
 
 function newBasicAccelerationProperties(forward, reverse)
+    initializeJavaClass(BasicAccelerationProperties)
     this = BasicAccelerationProperties()
     initBasicAccelerationProperties(this, forward, reverse)
     this

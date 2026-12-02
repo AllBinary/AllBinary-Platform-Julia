@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.graphics.displayable.MyCanvas
+# java-import org.allbinary.graphics.form.ScrollSelectionForm
+# java-import org.allbinary.input.motion.gesture.observer.MotionGestureEvent
+# java-import org.allbinary.util.BasicArrayList
 
 # extends CommandFormInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PopupCommandFormInputProcessor <: JObject
@@ -26,12 +30,13 @@ function initFieldsPopupCommandFormInputProcessor(this::PopupCommandFormInputPro
 end
 
 
-function initPopupCommandFormInputProcessor(this::PopupCommandFormInputProcessor, gameKeyEventList, playerInputId, gameCanvas, form, popupMenuInputProcessor)
-        initCommandFormInputProcessor(this, gameKeyEventList, playerInputId, gameCanvas, form)
+function initPopupCommandFormInputProcessor(this::PopupCommandFormInputProcessor, gameKeyEventList::jOverloadType(:BasicArrayList), playerInputId, gameCanvas::jOverloadType(:MyCanvas), form::jOverloadType(:ScrollSelectionForm), popupMenuInputProcessor::jOverloadType(:PopupMenuInputProcessor))
+        jInitBase(:CommandFormInputProcessor, this, gameKeyEventList, playerInputId, gameCanvas, form)
         nothing
 end
 
-function newPopupCommandFormInputProcessor(gameKeyEventList, playerInputId, gameCanvas, form, popupMenuInputProcessor)
+function newPopupCommandFormInputProcessor(gameKeyEventList::jOverloadType(:BasicArrayList), playerInputId, gameCanvas::jOverloadType(:MyCanvas), form::jOverloadType(:ScrollSelectionForm), popupMenuInputProcessor::jOverloadType(:PopupMenuInputProcessor))
+    initializeJavaClass(PopupCommandFormInputProcessor)
     this = PopupCommandFormInputProcessor()
     initPopupCommandFormInputProcessor(this, gameKeyEventList, playerInputId, gameCanvas, form, popupMenuInputProcessor)
     this
@@ -39,12 +44,12 @@ end
 
 
 function processInput(this::PopupCommandFormInputProcessor, key)
-        return AllBinary.processInput(this, key)
+        return jSuperInvoke(AllBinary.processInput, CommandFormInputProcessor, this, key)
 end
 
 
-function processMotionInput(this::PopupCommandFormInputProcessor, motionGestureEvent)
-        AllBinary.processMotionInput(this, motionGestureEvent)
+function processMotionInput(this::PopupCommandFormInputProcessor, motionGestureEvent::jOverloadType(:MotionGestureEvent))
+        jSuperInvoke(AllBinary.processMotionInput, CommandFormInputProcessor, this, motionGestureEvent)
         nothing
 end
 

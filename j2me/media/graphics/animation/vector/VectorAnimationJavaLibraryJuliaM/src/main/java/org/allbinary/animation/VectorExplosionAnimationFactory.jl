@@ -14,19 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-interfaces VectorExplosionAnimationFactory ProceduralAnimationInterfaceFactoryInterface
 
 mutable struct VectorExplosionAnimationFactory <: JObject
     vectorExplosionGenerator::Any
     basicColor::Any
     animationBehaviorFactory::Any
-    VectorExplosionAnimationFactory() = new()
+    VectorExplosionAnimationFactory() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsVectorExplosionAnimationFactory(this::VectorExplosionAnimationFactory)
-    this.vectorExplosionGenerator = nothing
-    this.basicColor = nothing
-    this.animationBehaviorFactory = nothing
     this.vectorExplosionGenerator = AllBinary.getInstance(VectorExplosionGenerator)
     this.basicColor = AllBinary.getInstance(BasicColorFactory).WHITE
     
@@ -34,30 +34,31 @@ function initFieldsVectorExplosionAnimationFactory(this::VectorExplosionAnimatio
 end
 
 
-function initVectorExplosionAnimationFactory(this::VectorExplosionAnimationFactory, basicColor, animationBehaviorFactory)
+function initVectorExplosionAnimationFactory(this::VectorExplosionAnimationFactory, basicColor::jOverloadType(:BasicColor), animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
         initFieldsVectorExplosionAnimationFactory(this)
         this.animationBehaviorFactory = animationBehaviorFactory
         AllBinary.setBasicColorP(this, basicColor)
         nothing
 end
 
-function newVectorExplosionAnimationFactory(basicColor, animationBehaviorFactory)
+function newVectorExplosionAnimationFactory(basicColor::jOverloadType(:BasicColor), animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+    initializeJavaClass(VectorExplosionAnimationFactory)
     this = VectorExplosionAnimationFactory()
     initVectorExplosionAnimationFactory(this, basicColor, animationBehaviorFactory)
     this
 end
 
 
-function getInstanceAnimation(this::VectorExplosionAnimationFactory, animationInterface)
+function getInstanceAnimation(this::VectorExplosionAnimationFactory, animationInterface::jOverloadType(:Animation))
         local vectorRotationAnimationInterface = (animationInterface)
         local frame::Int32 = AllBinary.getFrame(vectorRotationAnimationInterface)
         local framePoints = AllBinary.getPoints(vectorRotationAnimationInterface, frame)
-        local points = AllBinary.getInstance(this.vectorExplosionGenerator, framePoints, Int32(6), this.vectorExplosionGenerator.ROTATION)
-        return newVectorRotationAnimation(points, AllBinary.getBasicColorP(this), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
+        local points = AllBinary.getInstance(this.vectorExplosionGenerator, framePoints, (6 % Int32), this.vectorExplosionGenerator.ROTATION)
+        return AllBinary.newVectorRotationAnimation(points, AllBinary.getBasicColorP(this), AllBinary.getOrCreateInstance(this.animationBehaviorFactory))
 end
 
 
-function setBasicColorP(this::VectorExplosionAnimationFactory, basicColor)
+function setBasicColorP(this::VectorExplosionAnimationFactory, basicColor::jOverloadType(:BasicColor))
         this.basicColor = basicColor
         nothing
 end

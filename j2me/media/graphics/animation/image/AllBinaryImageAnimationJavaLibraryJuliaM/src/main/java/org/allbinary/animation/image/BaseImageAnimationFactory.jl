@@ -14,6 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehaviorFactory
+# java-import org.allbinary.animation.AnimationInterfaceFactoryInterface
+# java-import org.allbinary.animation.NullAnimationFactory
+# java-import org.allbinary.image.AnimationFactoryImageScaleUtil
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.media.ScaleProperties
+# java-import org.allbinary.string.CommonLabels
+# java-import org.allbinary.string.CommonSeps
+# java-interfaces BaseImageAnimationFactory AnimationInterfaceFactoryInterface
 
 mutable struct BaseImageAnimationFactory <: JObject
     animationFactoryImageScaleUtil::Any
@@ -22,17 +34,11 @@ mutable struct BaseImageAnimationFactory <: JObject
     sequenceArray::Any
     animationFactoryInitializationVisitor::Any
     scaleProperties::Any
-    BaseImageAnimationFactory() = new()
+    BaseImageAnimationFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsBaseImageAnimationFactory(this::BaseImageAnimationFactory)
-    this.animationFactoryImageScaleUtil = nothing
-    this.image = nothing
-    this.animationBehaviorFactory = nothing
-    this.sequenceArray = nothing
-    this.animationFactoryInitializationVisitor = nothing
-    this.scaleProperties = nothing
     this.animationFactoryImageScaleUtil = AllBinary.getInstance(AnimationFactoryImageScaleUtil)
     
     
@@ -43,14 +49,14 @@ function initFieldsBaseImageAnimationFactory(this::BaseImageAnimationFactory)
 end
 
 
-function createFactoryBase(::Type{BaseImageAnimationFactory}, image, sequenceArray, width, height, animationBehaviorFactory)
-        return newBaseImageAnimationFactory(image, sequenceArray, width, height, Int32(0), Int32(0), animationBehaviorFactory)
+function createFactoryBase(::Type{BaseImageAnimationFactory}, image::jOverloadType(:Image), sequenceArray, width, height, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+        return AllBinary.newBaseImageAnimationFactory(image, sequenceArray, width, height, (0 % Int32), (0 % Int32), animationBehaviorFactory)
 end
 
 
-function initBaseImageAnimationFactory(this::BaseImageAnimationFactory, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
+function initBaseImageAnimationFactory(this::BaseImageAnimationFactory, image::jOverloadType(:Image), sequenceArray, width, height, dx, dy, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
         initFieldsBaseImageAnimationFactory(this)
-        this.animationFactoryInitializationVisitor = newAnimationFactoryInitializationVisitor()
+        this.animationFactoryInitializationVisitor = AllBinary.newAnimationFactoryInitializationVisitor()
         this.image = image
         this.animationFactoryInitializationVisitor.width = width
         this.animationFactoryInitializationVisitor.height = height
@@ -61,7 +67,8 @@ function initBaseImageAnimationFactory(this::BaseImageAnimationFactory, image, s
         nothing
 end
 
-function newBaseImageAnimationFactory(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
+function newBaseImageAnimationFactory(image::jOverloadType(:Image), sequenceArray, width, height, dx, dy, animationBehaviorFactory::jOverloadType(:AnimationBehaviorFactory))
+    initializeJavaClass(BaseImageAnimationFactory)
     this = BaseImageAnimationFactory()
     initBaseImageAnimationFactory(this, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
     this
@@ -83,11 +90,11 @@ function getSequenceArray(this::BaseImageAnimationFactory)
 end
 
 
-function setInitialScale(this::BaseImageAnimationFactory, scaleProperties)
+function setInitialScale(this::BaseImageAnimationFactory, scaleProperties::jOverloadType(:ScaleProperties))
         this.scaleProperties = scaleProperties
         if this.scaleProperties.shouldScale
-            this.scaleProperties.scaleWidth = (((this.animationFactoryInitializationVisitor.width * this.scaleProperties.scaleX)) % Int32)
-            this.scaleProperties.scaleHeight = (((this.animationFactoryInitializationVisitor.height * this.scaleProperties.scaleY)) % Int32)
+            this.scaleProperties.scaleWidth = jNarrow(Int32, (this.animationFactoryInitializationVisitor.width * this.scaleProperties.scaleX))
+            this.scaleProperties.scaleHeight = jNarrow(Int32, (this.animationFactoryInitializationVisitor.height * this.scaleProperties.scaleY))
         else
             nothing
         end
@@ -108,10 +115,10 @@ end
 function toString(this::BaseImageAnimationFactory)
         local commonSeps = AllBinary.getInstance(CommonSeps)
         local commonLabels = AllBinary.getInstance(CommonLabels)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, AllBinary.toString(this))
         AllBinary.append(stringBuffer, commonLabels.HEIGHT_LABEL)
-        AllBinary.appendint(stringBuffer, ((AllBinary.getHeight(this.image)) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.getHeight(this.image)))
         AllBinary.append(stringBuffer, commonSeps.SPACE)
         AllBinary.append(stringBuffer, AllBinary.toString(this.animationFactoryInitializationVisitor))
         return AllBinary.toString(stringBuffer)

@@ -14,17 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import javax.microedition.media.Player
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces Sound SoundInterface Runnable
 
 mutable struct Sound <: JObject
     resource::Any
     player::Any
-    Sound() = new()
+    Sound() = new(nothing, nothing)
 end
 
 
 function initFieldsSound(this::Sound)
-    this.resource = nothing
-    this.player = nothing
     
     this.player = staticGet_NO_PLAYER(NoPlayer)
     nothing
@@ -38,6 +40,7 @@ function initSound(this::Sound, resource)
 end
 
 function newSound(resource)
+    initializeJavaClass(Sound)
     this = Sound()
     initSound(this, resource)
     this
@@ -54,7 +57,7 @@ function getPlayerP(this::Sound)
 end
 
 
-function setPlayerP(this::Sound, player)
+function setPlayerP(this::Sound, player::jOverloadType(:Player))
         this.player = player
         nothing
 end
@@ -67,7 +70,7 @@ end
 
 
 function getDuration(this::Sound)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 

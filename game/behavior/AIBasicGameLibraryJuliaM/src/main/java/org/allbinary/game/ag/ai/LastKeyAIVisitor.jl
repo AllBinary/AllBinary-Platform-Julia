@@ -14,18 +14,21 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+# java-import org.allbinary.game.ai.BasicAI
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.util.visitor.Visitor
+# java-import org.allbinary.string.CommonStrings
 
 # extends Visitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LastKeyAIVisitor <: JObject
     logUtil::Any
     TRUE::Any
-    LastKeyAIVisitor() = new()
+    LastKeyAIVisitor() = new(nothing, nothing)
 end
 
 
 function initFieldsLastKeyAIVisitor(this::LastKeyAIVisitor)
-    this.logUtil = nothing
-    this.TRUE = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.TRUE = AllBinary.getInstance(BooleanFactory).TRUE
     nothing
@@ -33,13 +36,14 @@ end
 
 
 function initLastKeyAIVisitor(this::LastKeyAIVisitor)
-        initVisitor(this)
+        jInitBase(:Visitor, this)
         initFieldsLastKeyAIVisitor(this)
         nothing
         nothing
 end
 
 function newLastKeyAIVisitor()
+    initializeJavaClass(LastKeyAIVisitor)
     this = LastKeyAIVisitor()
     initLastKeyAIVisitor(this)
     this
@@ -50,7 +54,7 @@ function visit(this::LastKeyAIVisitor, anyType)
         try
             local basicAI = (anyType)
             local key::Int32 = AllBinary.getLastKey(basicAI)
-            if key != -Int32(1)
+            if key != -(1 % Int32)
                 AllBinary.processKeyAI(basicAI, key)
             end
         catch e

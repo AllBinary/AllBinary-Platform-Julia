@@ -17,12 +17,11 @@
 
 mutable struct LockableFeature <: JObject
     name::Any
-    LockableFeature() = new()
+    LockableFeature() = new(nothing)
 end
 
 
 function initFieldsLockableFeature(this::LockableFeature)
-    this.name = nothing
     
     nothing
 end
@@ -35,6 +34,7 @@ function initLockableFeature(this::LockableFeature, name)
 end
 
 function newLockableFeature(name)
+    initializeJavaClass(LockableFeature)
     this = LockableFeature()
     initLockableFeature(this, name)
     this

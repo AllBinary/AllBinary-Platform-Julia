@@ -21,25 +21,21 @@ mutable struct IndexedAnimationBehavior <: JObject
     loopTotal::Int32
     elapsedTime::Int64
     loopIndex::Int32
-    IndexedAnimationBehavior() = new()
+    IndexedAnimationBehavior() = new(Int64(0), Int32(0), Int64(0), Int32(0))
 end
 
 
 function initFieldsIndexedAnimationBehavior(this::IndexedAnimationBehavior)
-    this.frameDelayTime = Int64(0)
-    this.loopTotal = Int32(0)
-    this.elapsedTime = Int64(0)
-    this.loopIndex = Int32(0)
     
     
-    this.elapsedTime = Int64(0)
-    this.loopIndex = Int32(0)
+    
+    
     nothing
 end
 
 
 function initIndexedAnimationBehavior(this::IndexedAnimationBehavior, loopTotal, frameDelayTime)
-        initAnimationBehavior(this)
+        jInitBase(:AnimationBehavior, this)
         initFieldsIndexedAnimationBehavior(this)
         this.loopTotal = loopTotal
         this.frameDelayTime = frameDelayTime
@@ -47,6 +43,7 @@ function initIndexedAnimationBehavior(this::IndexedAnimationBehavior, loopTotal,
 end
 
 function newIndexedAnimationBehavior(loopTotal, frameDelayTime)
+    initializeJavaClass(IndexedAnimationBehavior)
     this = IndexedAnimationBehavior()
     initIndexedAnimationBehavior(this, loopTotal, frameDelayTime)
     this
@@ -54,7 +51,7 @@ end
 
 
 function reset(this::IndexedAnimationBehavior)
-        this.loopIndex = Int32(0)
+        this.loopIndex = (0 % Int32)
         nothing
 end
 

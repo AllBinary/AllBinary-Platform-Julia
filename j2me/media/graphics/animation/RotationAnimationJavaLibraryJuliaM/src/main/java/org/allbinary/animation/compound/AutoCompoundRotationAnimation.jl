@@ -14,30 +14,42 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.compound
+# java-import javax.microedition.khronos.opengles.GL
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.animation.RotationAnimation
+# java-import org.allbinary.direction.Direction
+# java-import org.allbinary.logic.math.PrimitiveIntUtil
+# java-import org.allbinary.math.Angle
+# java-import org.allbinary.math.AngleFactory
+# java-import org.allbinary.math.AngleInfo
+# java-import org.allbinary.util.CircularIndexUtil
+# java-interfaces AutoCompoundRotationAnimation CompoundAnimationInterface
 
 # extends RotationAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AutoCompoundRotationAnimation <: JObject
     animationInterfaceArray::Any
-    AutoCompoundRotationAnimation() = new()
+    AutoCompoundRotationAnimation() = new(nothing)
 end
 
 
 function initFieldsAutoCompoundRotationAnimation(this::AutoCompoundRotationAnimation)
-    this.animationInterfaceArray = nothing
     
     nothing
 end
 
 
-function initAutoCompoundRotationAnimation(this::AutoCompoundRotationAnimation, animationInterfaceArray, animationBehavior)
-        initRotationAnimation(this, AllBinary.getInstance(AngleInfo, AllBinary.getInstance(AngleFactory).QUARTER_TOTAL_ANGLE), AllBinary.createInstance(CircularIndexUtil, Int32(4)), animationBehavior)
+function initAutoCompoundRotationAnimation(this::AutoCompoundRotationAnimation, animationInterfaceArray, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:RotationAnimation, this, AllBinary.getInstance(AngleInfo, AllBinary.getInstance(AngleFactory).QUARTER_TOTAL_ANGLE), AllBinary.createInstance(CircularIndexUtil, (4 % Int32)), animationBehavior)
         initFieldsAutoCompoundRotationAnimation(this)
         this.animationInterfaceArray = animationInterfaceArray
         this.circularIndexUtil = AllBinary.createInstance(CircularIndexUtil, jArrayLength(this.animationInterfaceArray))
         nothing
 end
 
-function newAutoCompoundRotationAnimation(animationInterfaceArray, animationBehavior)
+function newAutoCompoundRotationAnimation(animationInterfaceArray, animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(AutoCompoundRotationAnimation)
     this = AutoCompoundRotationAnimation()
     initAutoCompoundRotationAnimation(this, animationInterfaceArray, animationBehavior)
     this
@@ -102,13 +114,13 @@ function getSequence(this::AutoCompoundRotationAnimation)
 end
 
 
-function paintXY(this::AutoCompoundRotationAnimation, graphics, x, y)
+function paintXY(this::AutoCompoundRotationAnimation, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.paintXY(this.animationInterfaceArray[AllBinary.getIndex(this.circularIndexUtil) + 1], graphics, x, y)
         nothing
 end
 
 
-function paintThreedXYZ(this::AutoCompoundRotationAnimation, graphics, x, y, z)
+function paintThreedXYZ(this::AutoCompoundRotationAnimation, graphics::jOverloadType(:Graphics), x, y, z)
         AllBinary.paintThreedXYZ(this.animationInterfaceArray[AllBinary.getIndex(this.circularIndexUtil) + 1], graphics, x, y, z)
         nothing
 end
@@ -143,19 +155,19 @@ function setAnimation(this::AutoCompoundRotationAnimation, index)
 end
 
 
-function setFrameByDirection(this::AutoCompoundRotationAnimation, direction)
+function setFrameByDirection(this::AutoCompoundRotationAnimation, direction::jOverloadType(:Direction))
         AllBinary.setFrameByDirection(this.animationInterfaceArray[AllBinary.getIndex(this.circularIndexUtil) + 1], direction)
         nothing
 end
 
 
-function setFrameToAngle(this::AutoCompoundRotationAnimation, angle)
+function setFrameToAngle(this::AutoCompoundRotationAnimation, angle::jOverloadType(:Angle))
         AllBinary.setFrameToAngle(this.animationInterfaceArray[AllBinary.getIndex(this.circularIndexUtil) + 1], angle)
         nothing
 end
 
 
-function adjustFrameToAngle(this::AutoCompoundRotationAnimation, newAngle)
+function adjustFrameToAngle(this::AutoCompoundRotationAnimation, newAngle::jOverloadType(:Angle))
         AllBinary.adjustFrame(this, AllBinary.getValue(newAngle))
         nothing
 end
@@ -183,10 +195,10 @@ function setAnimationInterfaceArray(this::AutoCompoundRotationAnimation, animati
 end
 
 
-function set(this::AutoCompoundRotationAnimation, gl)
+function set(this::AutoCompoundRotationAnimation, gl::jOverloadType(:GL))
         let
             local index::Int32 = jArrayLength(this.animationInterfaceArray)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             AllBinary.set(this.animationInterfaceArray[index + 1], gl)
             finally

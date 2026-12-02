@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.game.input.InputFactory
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct CancelTouchButtonInputFactory <: JObject
     cancelInputArray::Any
-    CancelTouchButtonInputFactory() = new()
+    CancelTouchButtonInputFactory() = new(nothing)
 end
 
 const CancelTouchButtonInputFactory_instanceValue = Ref{Any}(nothing)
@@ -35,7 +37,6 @@ function staticSet_instance(::Type{CancelTouchButtonInputFactory}, value)
 end
 
 function initFieldsCancelTouchButtonInputFactory(this::CancelTouchButtonInputFactory)
-    this.cancelInputArray = nothing
     this.cancelInputArray = jNewArray(Any, AllBinary.getInstance(InputFactory).MAX, nothing)
     nothing
 end
@@ -43,7 +44,7 @@ end
 
 function getInstance(::Type{CancelTouchButtonInputFactory})
         if staticGet_instance(CancelTouchButtonInputFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(CancelTouchButtonInputFactory, newCancelTouchButtonInputFactory())
+            staticSet_instance(CancelTouchButtonInputFactory, AllBinary.newCancelTouchButtonInputFactory())
         end
         return (staticGet_instance(CancelTouchButtonInputFactory))
 end
@@ -53,8 +54,8 @@ function initCancelTouchButtonInputFactory(this::CancelTouchButtonInputFactory)
         initFieldsCancelTouchButtonInputFactory(this)
         local basicTouchInputFactory = AllBinary.getInstance(BasicTouchInputFactory)
         let
-            local index::Int32 = jArrayLength(this.cancelInputArray) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(this.cancelInputArray) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             this.cancelInputArray[index + 1] = basicTouchInputFactory.NONE
             finally
@@ -70,13 +71,14 @@ function initCancelTouchButtonInputFactory(this::CancelTouchButtonInputFactory)
 end
 
 function newCancelTouchButtonInputFactory()
+    initializeJavaClass(CancelTouchButtonInputFactory)
     this = CancelTouchButtonInputFactory()
     initCancelTouchButtonInputFactory(this)
     this
 end
 
 
-function getCancel(this::CancelTouchButtonInputFactory, touchButtonInput)
+function getCancel(this::CancelTouchButtonInputFactory, touchButtonInput::jOverloadType(:TouchButtonInput))
         return this.cancelInputArray[AllBinary.getSourceId(touchButtonInput) + 1]
 end
 

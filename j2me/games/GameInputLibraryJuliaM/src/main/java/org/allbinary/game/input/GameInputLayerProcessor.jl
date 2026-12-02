@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.LayerProcessor
 
 # extends LayerProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameInputLayerProcessor <: JObject
@@ -27,25 +30,26 @@ end
 
 
 function initGameInputLayerProcessor(this::GameInputLayerProcessor)
-        initLayerProcessor(this, newGameInputLayerManager())
+        jInitBase(:LayerProcessor, this, AllBinary.newGameInputLayerManager())
         nothing
 end
 
 function newGameInputLayerProcessor()
+    initializeJavaClass(GameInputLayerProcessor)
     this = GameInputLayerProcessor()
     initGameInputLayerProcessor(this)
     this
 end
 
 
-function processAt(this::GameInputLayerProcessor, allBinaryLayerManager, layerInterface, index)
+function processAt(this::GameInputLayerProcessor, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager), layerInterface::jOverloadType(:AllBinaryLayer), index)
         local gameInputInterface = (layerInterface)
         AllBinary.processInput(gameInputInterface, allBinaryLayerManager)
         nothing
 end
 
 
-function isProcessorLayer(this::GameInputLayerProcessor, layerInterface)
+function isProcessorLayer(this::GameInputLayerProcessor, layerInterface::jOverloadType(:AllBinaryLayer))
         if AllBinary.implmentsGameInputInterface(layerInterface)
             return true
         else

@@ -14,12 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
+# java-import org.allbinary.logic.string.StringMaker
 
 #ActualPlatform
 # extends BaseGameStatistics: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameStatisticsFactory <: JObject
     stringBuffer::Any
-    GameStatisticsFactory() = new()
+    GameStatisticsFactory() = new(nothing)
 end
 
 const GameStatisticsFactory_instanceValue = Ref{Any}(nothing)
@@ -27,7 +28,7 @@ const GameStatisticsFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameStatisticsFactory})
     if !GameStatisticsFactory_instanceSet[]
         GameStatisticsFactory_instanceSet[] = true
-        GameStatisticsFactory_instanceValue[] = newGameStatisticsFactory()
+        GameStatisticsFactory_instanceValue[] = AllBinary.newGameStatisticsFactory()
     end
     GameStatisticsFactory_instanceValue[]
 end
@@ -37,13 +38,12 @@ function staticSet_instance(::Type{GameStatisticsFactory}, value)
 end
 
 function initFieldsGameStatisticsFactory(this::GameStatisticsFactory)
-    this.stringBuffer = nothing
-    this.stringBuffer = newStringMaker()
+    this.stringBuffer = AllBinary.newStringMaker()
     nothing
 end
 
 function initGameStatisticsFactory(this::GameStatisticsFactory)
-    initBaseGameStatistics(this)
+    jInitBase(:BaseGameStatistics, this)
     initFieldsGameStatisticsFactory(this)
 end
 
@@ -60,8 +60,8 @@ end
 
 
 function add(this::GameStatisticsFactory, string)
-        if AllBinary.length(this.stringBuffer) > Int32(12000)
-            AllBinary.delete(this.stringBuffer, Int32(0), AllBinary.length(this.stringBuffer))
+        if AllBinary.length(this.stringBuffer) > (12000 % Int32)
+            AllBinary.delete(this.stringBuffer, (0 % Int32), AllBinary.length(this.stringBuffer))
             AllBinary.append(this.stringBuffer, "Old Stats Cleared")
         end
         AllBinary.append(this.stringBuffer, string)
@@ -70,6 +70,6 @@ end
 
 
 function toString(this::GameStatisticsFactory)
-        return AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), AllBinary.toString(this)), AllBinary.toString(this.stringBuffer)))
+        return AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), jSuperInvoke(AllBinary.toString, BaseGameStatistics, this)), AllBinary.toString(this.stringBuffer)))
 end
 

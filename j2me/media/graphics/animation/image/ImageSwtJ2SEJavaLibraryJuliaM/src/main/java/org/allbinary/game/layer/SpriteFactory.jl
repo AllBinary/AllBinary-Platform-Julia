@@ -14,10 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.game.Sprite
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-interfaces SpriteFactory SpriteFactoryInterface
 
 mutable struct SpriteFactory <: JObject
     logUtil::Any
-    SpriteFactory() = new()
+    SpriteFactory() = new(nothing)
 end
 
 const SpriteFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +32,7 @@ const SpriteFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{SpriteFactory})
     if !SpriteFactory_instanceSet[]
         SpriteFactory_instanceSet[] = true
-        SpriteFactory_instanceValue[] = newSpriteFactory()
+        SpriteFactory_instanceValue[] = AllBinary.newSpriteFactory()
     end
     SpriteFactory_instanceValue[]
 end
@@ -35,7 +42,6 @@ function staticSet_instance(::Type{SpriteFactory}, value)
 end
 
 function initFieldsSpriteFactory(this::SpriteFactory)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
@@ -56,7 +62,7 @@ function getInstance(::Type{SpriteFactory})
 end
 
 
-function createSprite(this::SpriteFactory, image, frameWidth, frameHeight)
-        return newSprite(image, frameWidth, frameHeight)
+function createSprite(this::SpriteFactory, image::jOverloadType(:Image), frameWidth, frameHeight)
+        return AllBinary.newSprite(image, frameWidth, frameHeight)
 end
 

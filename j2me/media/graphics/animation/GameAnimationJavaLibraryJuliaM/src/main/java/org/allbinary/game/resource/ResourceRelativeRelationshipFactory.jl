@@ -14,22 +14,26 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
+# java-import org.allbinary.graphics.RelativeRelationship
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.util.BasicArrayListUtil
+# java-interfaces ResourceRelativeRelationshipFactory ResourceRelativeRelationshipFactoryInterface
 
 mutable struct ResourceRelativeRelationshipFactory <: JObject
     basicArrayListUtil::Any
     hashtable::Any
     initialized::Bool
-    ResourceRelativeRelationshipFactory() = new()
+    ResourceRelativeRelationshipFactory() = new(nothing, nothing, false)
 end
 
 
 function initFieldsResourceRelativeRelationshipFactory(this::ResourceRelativeRelationshipFactory)
-    this.basicArrayListUtil = nothing
-    this.hashtable = nothing
-    this.initialized = false
     this.basicArrayListUtil = AllBinary.getInstance(BasicArrayListUtil)
     this.hashtable = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
-    this.initialized = false
+    
     nothing
 end
 
@@ -59,10 +63,10 @@ function getResourceRelativeRelationshipList(this::ResourceRelativeRelationshipF
 end
 
 
-function addResourceRelativeRelationship(this::ResourceRelativeRelationshipFactory, resource, hardPoint)
+function addResourceRelativeRelationship(this::ResourceRelativeRelationshipFactory, resource, hardPoint::jOverloadType(:RelativeRelationship))
         local list = AllBinary.getResourceRelativeRelationshipList(this, resource)
         if list === AllBinary.getImmutableInstance(this.basicArrayListUtil)
-            list = newBasicArrayListD()
+            list = AllBinary.newBasicArrayListD()
         end
         AllBinary.add(list, hardPoint)
         AllBinary.put(this.hashtable, resource, list)

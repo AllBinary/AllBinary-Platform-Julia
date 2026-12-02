@@ -14,11 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.data.resource
+# java-import java.io.InputStream
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.string.CommonStrings
 
 #J2SE - J2ME
 mutable struct ResourceUtil <: JObject
     logUtil::Any
-    ResourceUtil() = new()
+    ResourceUtil() = new(nothing)
 end
 
 const ResourceUtil_classLoaderValue = Ref{Any}(nothing)
@@ -39,7 +45,7 @@ const ResourceUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{ResourceUtil})
     if !ResourceUtil_instanceSet[]
         ResourceUtil_instanceSet[] = true
-        ResourceUtil_instanceValue[] = newResourceUtil()
+        ResourceUtil_instanceValue[] = AllBinary.newResourceUtil()
     end
     ResourceUtil_instanceValue[]
 end
@@ -49,7 +55,6 @@ function staticSet_instance(::Type{ResourceUtil}, value)
 end
 
 function initFieldsResourceUtil(this::ResourceUtil)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
@@ -67,6 +72,7 @@ function initResourceUtil(this::ResourceUtil)
 end
 
 function newResourceUtil()
+    initializeJavaClass(ResourceUtil)
     this = ResourceUtil()
     initResourceUtil(this)
     this
@@ -79,19 +85,19 @@ function setLoadingPaths(this::ResourceUtil, path, ext)
 end
 
 
-function setClassLoader(this::ResourceUtil, classLoader)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Resource Loader: "), jClassName(classLoader))), this, "setClassLoader")
+function setClassLoader(this::ResourceUtil, classLoader::jOverloadType(:ClassLoader))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Resource Loader: "), getName(getClass(classLoader)))), this, "setClassLoader")
         staticSet_classLoader(ResourceUtil, classLoader)
         nothing
 end
 
 
 function getResourceAsStream(this::ResourceUtil, resource)
-        local inputStream = AllBinary.getResourceAsStreamAtStart(this, resource, Int32(2))
+        local inputStream = AllBinary.getResourceAsStreamAtStart(this, resource, (2 % Int32))
         if inputStream === nothing
-            inputStream = AllBinary.getResourceAsStreamAtStart(this, resource, Int32(1))
+            inputStream = AllBinary.getResourceAsStreamAtStart(this, resource, (1 % Int32))
             if inputStream === nothing
-                throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Unable to obtain: "), resource))))
+                throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Unable to obtain: "), resource))))
             end
         end
         return inputStream
@@ -102,7 +108,7 @@ function getResourceAsStreamAtStart(this::ResourceUtil, resource, startIndex)
         local commonSeps = AllBinary.getInstance(CommonSeps)
         local index::Int32 = jIndexOf(resource, commonSeps.COLON)
         local resourcePath = jSubstring(resource, index + startIndex)
-        local inputStream = AllBinary.getResourceAsStream(jClassName(resource), resourcePath)
+        local inputStream = AllBinary.getResourceAsStream(getClass(resource), resourcePath)
         if inputStream !== nothing
             return inputStream
         end
@@ -119,7 +125,7 @@ function getResourceAsStreamAtStart(this::ResourceUtil, resource, startIndex)
 end
 
 
-function addResource(this::ResourceUtil, resource, value)
+function addResource(this::ResourceUtil, resource, value::jOverloadType(:Integer))
         nothing
         nothing
 end

@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.special
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.IndexedAnimation
+# java-import org.allbinary.animation.IndexedAnimationBehavior
+# java-interfaces SpecialAnimation SpecialAnimationInterface
 
 # extends IndexedAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SpecialAnimation <: JObject
@@ -25,7 +29,7 @@ const SpecialAnimation_NULL_SPECIAL_ANIMATIONSet = Ref(false)
 function staticGet_NULL_SPECIAL_ANIMATION(::Type{SpecialAnimation})
     if !SpecialAnimation_NULL_SPECIAL_ANIMATIONSet[]
         SpecialAnimation_NULL_SPECIAL_ANIMATIONSet[] = true
-        SpecialAnimation_NULL_SPECIAL_ANIMATIONValue[] = newSpecialAnimation(newIndexedAnimationBehavior(Int32(1), Int32(250)))
+        SpecialAnimation_NULL_SPECIAL_ANIMATIONValue[] = AllBinary.newSpecialAnimation(AllBinary.newIndexedAnimationBehavior((1 % Int32), (250 % Int32)))
     end
     SpecialAnimation_NULL_SPECIAL_ANIMATIONValue[]
 end
@@ -44,12 +48,13 @@ function getInstance(::Type{SpecialAnimation})
 end
 
 
-function initSpecialAnimation(this::SpecialAnimation, animationBehavior)
-        initIndexedAnimation(this, animationBehavior)
+function initSpecialAnimation(this::SpecialAnimation, animationBehavior::jOverloadType(:AnimationBehavior))
+        jInitBase(:IndexedAnimation, this, animationBehavior)
         nothing
 end
 
-function newSpecialAnimation(animationBehavior)
+function newSpecialAnimation(animationBehavior::jOverloadType(:AnimationBehavior))
+    initializeJavaClass(SpecialAnimation)
     this = SpecialAnimation()
     initSpecialAnimation(this, animationBehavior)
     this

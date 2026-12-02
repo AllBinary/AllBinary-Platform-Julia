@@ -17,12 +17,11 @@
 
 mutable struct AudioContentTypeData <: JObject
     name::Any
-    AudioContentTypeData() = new()
+    AudioContentTypeData() = new(nothing)
 end
 
 
 function initFieldsAudioContentTypeData(this::AudioContentTypeData)
-    this.name = nothing
     
     nothing
 end
@@ -35,6 +34,7 @@ function initAudioContentTypeData(this::AudioContentTypeData, name)
 end
 
 function newAudioContentTypeData(name)
+    initializeJavaClass(AudioContentTypeData)
     this = AudioContentTypeData()
     initAudioContentTypeData(this, name)
     this

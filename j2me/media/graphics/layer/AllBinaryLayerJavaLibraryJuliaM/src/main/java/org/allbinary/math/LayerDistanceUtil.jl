@@ -14,10 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.math
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.math.MathUtil
 
 mutable struct LayerDistanceUtil <: JObject
     mathUtil::Any
-    LayerDistanceUtil() = new()
+    LayerDistanceUtil() = new(nothing)
 end
 
 const LayerDistanceUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +28,7 @@ const LayerDistanceUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{LayerDistanceUtil})
     if !LayerDistanceUtil_instanceSet[]
         LayerDistanceUtil_instanceSet[] = true
-        LayerDistanceUtil_instanceValue[] = newLayerDistanceUtil()
+        LayerDistanceUtil_instanceValue[] = AllBinary.newLayerDistanceUtil()
     end
     LayerDistanceUtil_instanceValue[]
 end
@@ -35,7 +38,6 @@ function staticSet_instance(::Type{LayerDistanceUtil}, value)
 end
 
 function initFieldsLayerDistanceUtil(this::LayerDistanceUtil)
-    this.mathUtil = nothing
     this.mathUtil = AllBinary.getInstance(MathUtil)
     nothing
 end
@@ -56,24 +58,24 @@ function getInstance(::Type{LayerDistanceUtil})
 end
 
 
-function getDistance(this::LayerDistanceUtil, layerInterface, layerInterface2)
-        local dx::Int32 = (AllBinary.getXP(layerInterface) + AllBinary.getHalfWidth(layerInterface)) - (AllBinary.getXP(layerInterface2) + AllBinary.getHalfWidth(layerInterface2))
-        local dy::Int32 = (AllBinary.getYP(layerInterface) + AllBinary.getHalfHeight(layerInterface)) - (AllBinary.getYP(layerInterface2) + AllBinary.getHalfHeight(layerInterface2))
-        return ((AllBinary.sqrt(this.mathUtil, (dx * dx) + (dy * dy))) % Int32)
+function getDistance(this::LayerDistanceUtil, layerInterface::jOverloadType(:AllBinaryLayer), layerInterface2::jOverloadType(:AllBinaryLayer))
+        local dx::Int32 = (jAdd(AllBinary.getXP(layerInterface), AllBinary.getHalfWidth(layerInterface))) - (jAdd(AllBinary.getXP(layerInterface2), AllBinary.getHalfWidth(layerInterface2)))
+        local dy::Int32 = (jAdd(AllBinary.getYP(layerInterface), AllBinary.getHalfHeight(layerInterface))) - (jAdd(AllBinary.getYP(layerInterface2), AllBinary.getHalfHeight(layerInterface2)))
+        return jNarrow(Int32, AllBinary.sqrt(this.mathUtil, (dx * dx) + (dy * dy)))
 end
 
 
-function getDistance3D(this::LayerDistanceUtil, layerInterface, layerInterface2)
-        local dx::Int32 = (AllBinary.getXP(layerInterface) + AllBinary.getHalfWidth(layerInterface)) - (AllBinary.getXP(layerInterface2) + AllBinary.getHalfWidth(layerInterface2))
-        local dy::Int32 = (AllBinary.getYP(layerInterface) + AllBinary.getHalfHeight(layerInterface)) - (AllBinary.getYP(layerInterface2) + AllBinary.getHalfHeight(layerInterface2))
-        local dz::Int32 = (AllBinary.getZP(layerInterface) + AllBinary.getHalfDepth(layerInterface)) - (AllBinary.getZP(layerInterface2) + AllBinary.getHalfDepth(layerInterface2))
-        return ((AllBinary.sqrt(this.mathUtil, (dx * dx) + (dy * dy) + (dz * dz))) % Int32)
+function getDistance3D(this::LayerDistanceUtil, layerInterface::jOverloadType(:AllBinaryLayer), layerInterface2::jOverloadType(:AllBinaryLayer))
+        local dx::Int32 = (jAdd(AllBinary.getXP(layerInterface), AllBinary.getHalfWidth(layerInterface))) - (jAdd(AllBinary.getXP(layerInterface2), AllBinary.getHalfWidth(layerInterface2)))
+        local dy::Int32 = (jAdd(AllBinary.getYP(layerInterface), AllBinary.getHalfHeight(layerInterface))) - (jAdd(AllBinary.getYP(layerInterface2), AllBinary.getHalfHeight(layerInterface2)))
+        local dz::Int32 = (jAdd(AllBinary.getZP(layerInterface), AllBinary.getHalfDepth(layerInterface))) - (jAdd(AllBinary.getZP(layerInterface2), AllBinary.getHalfDepth(layerInterface2)))
+        return jNarrow(Int32, AllBinary.sqrt(this.mathUtil, (dx * dx) + (dy * dy) + (dz * dz)))
 end
 
 
-function getDistanceAt(this::LayerDistanceUtil, layerInterface, point)
+function getDistanceAt(this::LayerDistanceUtil, layerInterface::jOverloadType(:AllBinaryLayer), point::jOverloadType(:GPoint))
         local dx::Int32 = AllBinary.getXP(layerInterface) - AllBinary.getX(point)
         local dy::Int32 = AllBinary.getYP(layerInterface) - AllBinary.getY(point)
-        return ((AllBinary.sqrt(this.mathUtil, (dx * dx) + (dy * dy))) % Int32)
+        return jNarrow(Int32, AllBinary.sqrt(this.mathUtil, (dx * dx) + (dy * dy)))
 end
 

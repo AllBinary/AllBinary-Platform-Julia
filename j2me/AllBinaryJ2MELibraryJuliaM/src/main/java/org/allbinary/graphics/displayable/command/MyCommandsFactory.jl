@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.command
+# java-import javax.microedition.lcdui.Command
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct MyCommandsFactory <: JObject
     NO_COMMAND::Any
@@ -21,7 +23,7 @@ mutable struct MyCommandsFactory <: JObject
     SET_DISPLAYABLE::Any
     PAUSE_COMMAND::Any
     RESUME_COMMAND::Any
-    MyCommandsFactory() = new()
+    MyCommandsFactory() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 const MyCommandsFactory_instanceValue = Ref{Any}(nothing)
@@ -29,7 +31,7 @@ const MyCommandsFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{MyCommandsFactory})
     if !MyCommandsFactory_instanceSet[]
         MyCommandsFactory_instanceSet[] = true
-        MyCommandsFactory_instanceValue[] = newMyCommandsFactory()
+        MyCommandsFactory_instanceValue[] = AllBinary.newMyCommandsFactory()
     end
     MyCommandsFactory_instanceValue[]
 end
@@ -39,16 +41,11 @@ function staticSet_instance(::Type{MyCommandsFactory}, value)
 end
 
 function initFieldsMyCommandsFactory(this::MyCommandsFactory)
-    this.NO_COMMAND = nothing
-    this.GAUGE_CHANGE = nothing
-    this.SET_DISPLAYABLE = nothing
-    this.PAUSE_COMMAND = nothing
-    this.RESUME_COMMAND = nothing
-    this.NO_COMMAND = newCommand(AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(StringUtil).EMPTY_STRING, -Int32(1), -Int32(1))
-    this.GAUGE_CHANGE = newCommand("GAUGE_CHANGE", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_ITEM(Command), Int32(1))
-    this.SET_DISPLAYABLE = newCommand("Display", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(2))
-    this.PAUSE_COMMAND = newCommand("Pause", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(0))
-    this.RESUME_COMMAND = newCommand("Resume", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), Int32(0))
+    this.NO_COMMAND = AllBinary.newCommand(AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(StringUtil).EMPTY_STRING, -(1 % Int32), -(1 % Int32))
+    this.GAUGE_CHANGE = AllBinary.newCommand("GAUGE_CHANGE", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_ITEM(Command), (1 % Int32))
+    this.SET_DISPLAYABLE = AllBinary.newCommand("Display", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (2 % Int32))
+    this.PAUSE_COMMAND = AllBinary.newCommand("Pause", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (0 % Int32))
+    this.RESUME_COMMAND = AllBinary.newCommand("Resume", AllBinary.getInstance(StringUtil).EMPTY_STRING, staticGet_SCREEN(Command), (0 % Int32))
     nothing
 end
 
@@ -65,6 +62,7 @@ function initMyCommandsFactory(this::MyCommandsFactory)
 end
 
 function newMyCommandsFactory()
+    initializeJavaClass(MyCommandsFactory)
     this = MyCommandsFactory()
     initMyCommandsFactory(this)
     this

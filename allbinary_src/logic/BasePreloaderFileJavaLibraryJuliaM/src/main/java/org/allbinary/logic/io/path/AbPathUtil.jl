@@ -17,7 +17,7 @@
 
 mutable struct AbPathUtil <: JObject
     NO_ABPATH::Any
-    AbPathUtil() = new()
+    AbPathUtil() = new(nothing)
 end
 
 const AbPathUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const AbPathUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{AbPathUtil})
     if !AbPathUtil_instanceSet[]
         AbPathUtil_instanceSet[] = true
-        AbPathUtil_instanceValue[] = newAbPathUtil()
+        AbPathUtil_instanceValue[] = AllBinary.newAbPathUtil()
     end
     AbPathUtil_instanceValue[]
 end
@@ -35,7 +35,6 @@ function staticSet_instance(::Type{AbPathUtil}, value)
 end
 
 function initFieldsAbPathUtil(this::AbPathUtil)
-    this.NO_ABPATH = nothing
     this.NO_ABPATH = AllBinary.createAbPath(AbPath)
     nothing
 end

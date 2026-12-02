@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
+# java-import org.allbinary.logic.string.StringUtil
+# java-interfaces ThirdPartyInApplicationPurchase ThirdPartyInApplicationPurchaseInterface
 
 mutable struct ThirdPartyInApplicationPurchase <: JObject
     ThirdPartyInApplicationPurchase() = new()
@@ -35,7 +37,7 @@ function newThirdPartyInApplicationPurchase()
 end
 
 
-function isPurchased(this::ThirdPartyInApplicationPurchase, lockableFeature)
+function isPurchased(this::ThirdPartyInApplicationPurchase, lockableFeature::jOverloadType(:LockableFeature))
         return false
 end
 
@@ -76,7 +78,7 @@ function onStop(this::ThirdPartyInApplicationPurchase)
 end
 
 
-function requestPurchase(this::ThirdPartyInApplicationPurchase, lockableFeature)
+function requestPurchase(this::ThirdPartyInApplicationPurchase, lockableFeature::jOverloadType(:LockableFeature))
         nothing
         nothing
 end
@@ -88,7 +90,7 @@ function requestReceipts(this::ThirdPartyInApplicationPurchase)
 end
 
 
-function add(this::ThirdPartyInApplicationPurchase, lockableFeature)
+function add(this::ThirdPartyInApplicationPurchase, lockableFeature::jOverloadType(:LockableFeature))
         nothing
         nothing
 end

@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-import javax.microedition.lcdui.Graphics
 
 # extends NullIndexedAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullIndexedAnimationInner <: JObject
@@ -27,18 +28,19 @@ end
 
 
 function initNullIndexedAnimationInner(this::NullIndexedAnimationInner)
-        initNullIndexedAnimation(this, newIndexedAnimationBehavior(Int32(1), Int32(250)))
+        jInitBase(:NullIndexedAnimation, this, AllBinary.newIndexedAnimationBehavior((1 % Int32), (250 % Int32)))
         nothing
 end
 
 function newNullIndexedAnimationInner()
+    initializeJavaClass(NullIndexedAnimationInner)
     this = NullIndexedAnimationInner()
     initNullIndexedAnimationInner(this)
     this
 end
 
 
-function paintXY(this::NullIndexedAnimationInner, graphics, x, y)
+function paintXY(this::NullIndexedAnimationInner, graphics::jOverloadType(:Graphics), x, y)
         nothing
         nothing
 end

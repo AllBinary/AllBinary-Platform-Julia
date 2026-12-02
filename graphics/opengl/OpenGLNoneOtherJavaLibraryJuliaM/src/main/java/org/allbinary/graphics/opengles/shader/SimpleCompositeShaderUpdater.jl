@@ -27,11 +27,12 @@ end
 
 
 function initSimpleCompositeShaderUpdater(this::SimpleCompositeShaderUpdater, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
-        initCompositeShaderUpdater(this, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
+        jInitBase(:CompositeShaderUpdater, this, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
         nothing
 end
 
 function newSimpleCompositeShaderUpdater(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
+    initializeJavaClass(SimpleCompositeShaderUpdater)
     this = SimpleCompositeShaderUpdater()
     initSimpleCompositeShaderUpdater(this, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
     this

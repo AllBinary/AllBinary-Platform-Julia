@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.caption
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.animation.AnimationBehavior
+# java-import org.allbinary.animation.NullAnimationFactory
+# java-import org.allbinary.animation.text.TextAnimation
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.time.GameTickTimeDelayHelperFactory
+# java-import org.allbinary.time.TimeDelayHelper
 
 # extends CaptionAnimationHelperBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CaptionAnimationHelper <: JObject
@@ -21,31 +30,28 @@ mutable struct CaptionAnimationHelper <: JObject
     textAnimation::Any
     captionAnimation::Any
     animation::Any
-    CaptionAnimationHelper() = new()
+    CaptionAnimationHelper() = new(nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsCaptionAnimationHelper(this::CaptionAnimationHelper)
-    this.timeHelper = nothing
-    this.textAnimation = nothing
-    this.captionAnimation = nothing
-    this.animation = nothing
-    this.timeHelper = newTimeDelayHelper(Int32(620))
-    this.textAnimation = newTextAnimation(AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(AnimationBehavior))
+    this.timeHelper = AllBinary.newTimeDelayHelper((620 % Int32))
+    this.textAnimation = AllBinary.newTextAnimation(AllBinary.getInstance(StringUtil).EMPTY_STRING, AllBinary.getInstance(AnimationBehavior))
     
-    this.animation = AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), Int32(0))
+    this.animation = AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), (0 % Int32))
     nothing
 end
 
 
-function initCaptionAnimationHelper(this::CaptionAnimationHelper, captionAnimation, captionDx, captionDy, dx, dy)
-        initCaptionAnimationHelperBase(this)
+function initCaptionAnimationHelper(this::CaptionAnimationHelper, captionAnimation::jOverloadType(:Animation), captionDx, captionDy, dx, dy)
+        jInitBase(:CaptionAnimationHelperBase, this)
         initFieldsCaptionAnimationHelper(this)
-        this.captionAnimation = newCaptionAnimation(captionAnimation, this.textAnimation, captionDx, captionDy, dx, dy)
+        this.captionAnimation = AllBinary.newCaptionAnimation(captionAnimation, this.textAnimation, captionDx, captionDy, dx, dy)
         nothing
 end
 
-function newCaptionAnimationHelper(captionAnimation, captionDx, captionDy, dx, dy)
+function newCaptionAnimationHelper(captionAnimation::jOverloadType(:Animation), captionDx, captionDy, dx, dy)
+    initializeJavaClass(CaptionAnimationHelper)
     this = CaptionAnimationHelper()
     initCaptionAnimationHelper(this, captionAnimation, captionDx, captionDy, dx, dy)
     this
@@ -63,13 +69,13 @@ end
 
 function tick(this::CaptionAnimationHelper)
         if AllBinary.isTime(this.timeHelper, AllBinary.getInstance(GameTickTimeDelayHelperFactory).startTime)
-            this.animation = AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), Int32(0))
+            this.animation = AllBinary.getInstance(AllBinary.getFactoryInstance(NullAnimationFactory), (0 % Int32))
         end
         nothing
 end
 
 
-function update(this::CaptionAnimationHelper, message, basicColor)
+function update(this::CaptionAnimationHelper, message, basicColor::jOverloadType(:BasicColor))
         AllBinary.setBasicColorP(this.textAnimation, basicColor)
         AllBinary.setText(this.textAnimation, message)
         this.animation = this.captionAnimation
@@ -78,7 +84,7 @@ function update(this::CaptionAnimationHelper, message, basicColor)
 end
 
 
-function paintXY(this::CaptionAnimationHelper, graphics, x, y)
+function paintXY(this::CaptionAnimationHelper, graphics::jOverloadType(:Graphics), x, y)
         AllBinary.paintXY(this.animation, graphics, x, y)
         nothing
 end

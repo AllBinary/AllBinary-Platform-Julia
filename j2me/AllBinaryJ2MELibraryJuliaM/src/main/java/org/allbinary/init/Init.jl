@@ -14,15 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.init
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces Init InitInterface
 
 mutable struct Init <: JObject
     commonStrings::Any
-    Init() = new()
+    Init() = new(nothing)
 end
 
 
 function initFieldsInit(this::Init)
-    this.commonStrings = nothing
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     nothing
 end

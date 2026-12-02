@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.string.CommonStrings
 
 # extends Thread: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PooledThread <: JObject
@@ -22,16 +26,11 @@ mutable struct PooledThread <: JObject
     threadObjectUtil::Any
     threadPool::Any
     INTERRUPT_EXCEPTION::Any
-    PooledThread() = new()
+    PooledThread() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsPooledThread(this::PooledThread)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.threadObjectUtil = nothing
-    this.threadPool = nothing
-    this.INTERRUPT_EXCEPTION = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.threadObjectUtil = AllBinary.getInstance(ThreadObjectUtil)
@@ -41,15 +40,16 @@ function initFieldsPooledThread(this::PooledThread)
 end
 
 
-function initPooledThread(this::PooledThread, threadPool)
-        initThread(this, AllBinary.createName(threadPool))
+function initPooledThread(this::PooledThread, threadPool::jOverloadType(:ThreadPool))
+        jInitBase(:Thread, this, AllBinary.createName(threadPool))
         initFieldsPooledThread(this)
         AllBinary.putF(this.logUtil, this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR)
         this.threadPool = threadPool
         nothing
 end
 
-function newPooledThread(threadPool)
+function newPooledThread(threadPool::jOverloadType(:ThreadPool))
+    initializeJavaClass(PooledThread)
     this = PooledThread()
     initPooledThread(this, threadPool)
     this
@@ -78,7 +78,7 @@ function run(this::PooledThread)
                 this.threadPool.runningTask = false
             catch e
                 logUtil = AllBinary.getInstance(LogUtil)
-                AllBinary.put(logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), this.commonStrings.EXCEPTION_LABEL), AllBinary.toString(AllBinary.getInstance(StringUtil), task2))), this, this.commonStrings.RUN, e)
+                AllBinary.put(logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), this.commonStrings.EXCEPTION_LABEL), AllBinary.toString(AllBinary.getInstance(StringUtil), task2))), this, this.commonStrings.RUN, e)
             end
         end
         AllBinary.threadStopped(this.threadPool)

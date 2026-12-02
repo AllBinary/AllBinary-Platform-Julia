@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.input.motion.gesture.MotionGestureInput
+# java-import org.allbinary.input.motion.gesture.TouchMotionGestureFactory
+# java-import org.allbinary.TsUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.string.CommonLabels
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MotionGestureEvent <: JObject
@@ -22,7 +31,7 @@ mutable struct MotionGestureEvent <: JObject
     previousPoint::Any
     currentPoint::Any
     commonLabels::Any
-    MotionGestureEvent() = new()
+    MotionGestureEvent() = new(nothing, Int32(0), nothing, nothing, nothing)
 end
 
 const MotionGestureEvent_PREVIOUSValue = Ref{Any}(nothing)
@@ -53,11 +62,6 @@ function staticSet_HASHCODE(::Type{MotionGestureEvent}, value)
 end
 
 function initFieldsMotionGestureEvent(this::MotionGestureEvent)
-    this.motionGesture = nothing
-    this.id = Int32(0)
-    this.previousPoint = nothing
-    this.currentPoint = nothing
-    this.commonLabels = nothing
     this.motionGesture = AllBinary.getInstance(TouchMotionGestureFactory).NO_MOTION
     
     this.previousPoint = AllBinary.getInstance(PointFactory).ZERO_ZERO
@@ -67,15 +71,16 @@ function initFieldsMotionGestureEvent(this::MotionGestureEvent)
 end
 
 
-function initMotionGestureEvent(this::MotionGestureEvent, source, id, motionGesture)
-        initAllBinaryEventObject(this, source)
+function initMotionGestureEvent(this::MotionGestureEvent, source, id, motionGesture::jOverloadType(:MotionGestureInput))
+        jInitBase(:AllBinaryEventObject, this, source)
         initFieldsMotionGestureEvent(this)
         this.id = id
         AllBinary.setMotionGesture(this, motionGesture)
         nothing
 end
 
-function newMotionGestureEvent(source, id, motionGesture)
+function newMotionGestureEvent(source, id, motionGesture::jOverloadType(:MotionGestureInput))
+    initializeJavaClass(MotionGestureEvent)
     this = MotionGestureEvent()
     initMotionGestureEvent(this, source, id, motionGesture)
     this
@@ -87,7 +92,7 @@ function getMotionGesture(this::MotionGestureEvent)
 end
 
 
-function setMotionGesture(this::MotionGestureEvent, motionGesture)
+function setMotionGesture(this::MotionGestureEvent, motionGesture::jOverloadType(:MotionGestureInput))
         this.motionGesture = motionGesture
         nothing
 end
@@ -98,7 +103,7 @@ function getPreviousPoint(this::MotionGestureEvent)
 end
 
 
-function setPreviousPoint(this::MotionGestureEvent, previousPoint)
+function setPreviousPoint(this::MotionGestureEvent, previousPoint::jOverloadType(:GPoint))
         this.previousPoint = previousPoint
         nothing
 end
@@ -109,14 +114,14 @@ function getCurrentPoint(this::MotionGestureEvent)
 end
 
 
-function setCurrentPoint(this::MotionGestureEvent, currentPoint)
+function setCurrentPoint(this::MotionGestureEvent, currentPoint::jOverloadType(:GPoint))
         this.currentPoint = currentPoint
         nothing
 end
 
 
 function toString(this::MotionGestureEvent)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         local stringUtil = AllBinary.getInstance(StringUtil)
         AllBinary.append(stringBuffer, AllBinary.toString(stringUtil, this.motionGesture))
         AllBinary.append(stringBuffer, this.commonLabels.CURRENT)
@@ -124,7 +129,7 @@ function toString(this::MotionGestureEvent)
         AllBinary.append(stringBuffer, staticGet_PREVIOUS(MotionGestureEvent))
         AllBinary.append(stringBuffer, AllBinary.toString(stringUtil, this.previousPoint))
         AllBinary.append(stringBuffer, staticGet_HASHCODE(MotionGestureEvent))
-        AllBinary.appendint(stringBuffer, ((AllBinary.hashCode(AllBinary.getInstance(TsUtil), this)) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.hashCode(AllBinary.getInstance(TsUtil), this)))
         return AllBinary.toString(stringBuffer)
 end
 

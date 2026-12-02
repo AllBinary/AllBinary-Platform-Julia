@@ -14,6 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.linux
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.system.hardware.HardwareInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.BridgeInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.CpuInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.EthernetInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.FireWireInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.HardDriveControllerInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.MediaInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.UsbInterface
+# java-import org.allbinary.logic.system.hardware.components.interfaces.VideoInterface
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces LinuxHardware HardwareInterface
 
 mutable struct LinuxHardware <: JObject
     LinuxHardware() = new()
@@ -32,6 +49,7 @@ function initLinuxHardware(this::LinuxHardware)
 end
 
 function newLinuxHardware()
+    initializeJavaClass(LinuxHardware)
     this = LinuxHardware()
     initLinuxHardware(this)
     this
@@ -103,12 +121,12 @@ function toString(this::LinuxHardware)
 end
 
 
-function compareTo(this::LinuxHardware, hardwareInterface)
+function compareTo(this::LinuxHardware, hardwareInterface::jOverloadType(:HardwareInterface))
         return true
 end
 
 
-function difference(this::LinuxHardware, hardwareInterface)
+function difference(this::LinuxHardware, hardwareInterface::jOverloadType(:HardwareInterface))
         return AllBinary.getInstance(StdUtil).NULL_TABLE
 end
 

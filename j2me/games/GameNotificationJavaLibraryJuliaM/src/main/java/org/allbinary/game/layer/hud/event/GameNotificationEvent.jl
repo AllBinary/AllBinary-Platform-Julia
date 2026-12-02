@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.hud.event
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GameNotificationEvent <: JObject
@@ -21,15 +25,11 @@ mutable struct GameNotificationEvent <: JObject
     seconds::Any
     basicColor::Any
     removeable::Any
-    GameNotificationEvent() = new()
+    GameNotificationEvent() = new(nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsGameNotificationEvent(this::GameNotificationEvent)
-    this.string = nothing
-    this.seconds = nothing
-    this.basicColor = nothing
-    this.removeable = nothing
     this.string = AllBinary.getInstance(StringUtil).EMPTY_STRING
     
     this.basicColor = AllBinary.getInstance(BasicColorFactory).BLACK
@@ -38,8 +38,8 @@ function initFieldsGameNotificationEvent(this::GameNotificationEvent)
 end
 
 
-function initGameNotificationEvent(this::GameNotificationEvent, anyType, string, seconds, basicColor, permanent)
-        initAllBinaryEventObject(this, anyType)
+function initGameNotificationEvent(this::GameNotificationEvent, anyType, string, seconds::jOverloadType(:Integer), basicColor::jOverloadType(:BasicColor), permanent::jOverloadType(:Boolean))
+        jInitBase(:AllBinaryEventObject, this, anyType)
         initFieldsGameNotificationEvent(this)
         AllBinary.setString(this, string)
         this.seconds = seconds
@@ -48,7 +48,8 @@ function initGameNotificationEvent(this::GameNotificationEvent, anyType, string,
         nothing
 end
 
-function newGameNotificationEvent(anyType, string, seconds, basicColor, permanent)
+function newGameNotificationEvent(anyType, string, seconds::jOverloadType(:Integer), basicColor::jOverloadType(:BasicColor), permanent::jOverloadType(:Boolean))
+    initializeJavaClass(GameNotificationEvent)
     this = GameNotificationEvent()
     initGameNotificationEvent(this, anyType, string, seconds, basicColor, permanent)
     this
@@ -81,7 +82,7 @@ function setString(this::GameNotificationEvent, string)
 end
 
 
-function setBasicColorP(this::GameNotificationEvent, basicColor)
+function setBasicColorP(this::GameNotificationEvent, basicColor::jOverloadType(:BasicColor))
         this.basicColor = basicColor
         nothing
 end

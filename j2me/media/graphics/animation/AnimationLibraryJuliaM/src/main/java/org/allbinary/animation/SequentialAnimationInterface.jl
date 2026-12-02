@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+# java-interfaces SequentialAnimationInterface AnimationInterface SequenceInterface
 
 # Java interface SequentialAnimationInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type SequentialAnimationInterface <: JObject end

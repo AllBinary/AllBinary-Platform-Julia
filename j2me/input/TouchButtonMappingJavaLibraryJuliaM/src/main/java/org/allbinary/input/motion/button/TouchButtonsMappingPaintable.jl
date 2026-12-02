@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.CellPositionFactory
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.paint.Paintable
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
 
 # extends Paintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TouchButtonsMappingPaintable <: JObject
@@ -21,32 +27,29 @@ mutable struct TouchButtonsMappingPaintable <: JObject
     foregroundColor::Int32
     paintableTable::Any
     touchButtonLocationHelper::Any
-    TouchButtonsMappingPaintable() = new()
+    TouchButtonsMappingPaintable() = new(nothing, Int32(0), nothing, nothing)
 end
 
 
 function initFieldsTouchButtonsMappingPaintable(this::TouchButtonsMappingPaintable)
-    this.logUtil = nothing
-    this.foregroundColor = Int32(0)
-    this.paintableTable = nothing
-    this.touchButtonLocationHelper = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     
-    this.paintableTable = jNewArrayOf(Vector{Any}, Int32(0), () -> jNewArray(Any, Int32(0), nothing))
-    this.touchButtonLocationHelper = newTouchButtonLocationHelper()
+    this.paintableTable = jNewArrayOf(Vector{Any}, (0 % Int32), () -> jNewArray(Any, (0 % Int32), nothing))
+    this.touchButtonLocationHelper = AllBinary.newTouchButtonLocationHelper()
     nothing
 end
 
 
-function initTouchButtonsMappingPaintable(this::TouchButtonsMappingPaintable, basicColor)
-        initPaintable(this)
+function initTouchButtonsMappingPaintable(this::TouchButtonsMappingPaintable, basicColor::jOverloadType(:BasicColor))
+        jInitBase(:Paintable, this)
         initFieldsTouchButtonsMappingPaintable(this)
         this.foregroundColor = AllBinary.intValue(basicColor)
         AllBinary.init(this)
         nothing
 end
 
-function newTouchButtonsMappingPaintable(basicColor)
+function newTouchButtonsMappingPaintable(basicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(TouchButtonsMappingPaintable)
     this = TouchButtonsMappingPaintable()
     initTouchButtonsMappingPaintable(this, basicColor)
     this
@@ -71,12 +74,12 @@ function createPaintableTable(this::TouchButtonsMappingPaintable)
         local cellPositionFactory = AllBinary.getInstance(CellPositionFactory)
         local commonButtons = AllBinary.getInstance(CommonButtons)
         let
-            local index::Int32 = totalColumns - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = totalColumns - (1 % Int32)
+            while index >= (0 % Int32)
             try
             let
-                local rowIndex::Int32 = totalRows - Int32(1)
-                while rowIndex >= Int32(0)
+                local rowIndex::Int32 = totalRows - (1 % Int32)
+                while rowIndex >= (0 % Int32)
                 try
                 this.paintableTable[index + 1][rowIndex + 1] = AllBinary.createButton(TouchButton, AllBinary.getInstance(BasicTouchInputFactory).NONE, AllBinary.getInstance(TouchButtonBlankResource), commonButtons.NORMAL_BUTTON, AllBinary.getInstanceColRow(cellPositionFactory, index, rowIndex), AllBinary.getColumnsRemainderHalf(this.touchButtonLocationHelper), AllBinary.getRowsRemainderHalf(this.touchButtonLocationHelper))
                 finally
@@ -93,16 +96,16 @@ function createPaintableTable(this::TouchButtonsMappingPaintable)
 end
 
 
-function paint(this::TouchButtonsMappingPaintable, graphics)
+function paint(this::TouchButtonsMappingPaintable, graphics::jOverloadType(:Graphics))
         local totalColumns::Int32 = AllBinary.getTotalColumns(this.touchButtonLocationHelper)
         local totalRows::Int32 = AllBinary.getTotalRows(this.touchButtonLocationHelper)
         let
-            local index::Int32 = totalColumns - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = totalColumns - (1 % Int32)
+            while index >= (0 % Int32)
             try
             let
-                local rowIndex::Int32 = totalRows - Int32(1)
-                while rowIndex >= Int32(0)
+                local rowIndex::Int32 = totalRows - (1 % Int32)
+                while rowIndex >= (0 % Int32)
                 try
                 AllBinary.paint(this.paintableTable[index + 1][rowIndex + 1], graphics)
                 finally

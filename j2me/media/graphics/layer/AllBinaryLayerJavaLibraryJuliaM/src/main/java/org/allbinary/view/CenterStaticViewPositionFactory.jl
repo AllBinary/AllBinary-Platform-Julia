@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.view
+# java-import org.allbinary.graphics.displayable.DisplayInfoSingleton
 
 mutable struct CenterStaticViewPositionFactory <: JObject
     CenterStaticViewPositionFactory() = new()
@@ -32,6 +33,7 @@ function initCenterStaticViewPositionFactory(this::CenterStaticViewPositionFacto
 end
 
 function newCenterStaticViewPositionFactory()
+    initializeJavaClass(CenterStaticViewPositionFactory)
     this = CenterStaticViewPositionFactory()
     initCenterStaticViewPositionFactory(this)
     this
@@ -40,6 +42,6 @@ end
 
 function getInstance(this::CenterStaticViewPositionFactory, z)
         local displayInfoSingleton = AllBinary.getInstance(DisplayInfoSingleton)
-        return newStaticViewPosition((AllBinary.getLastWidth(displayInfoSingleton) >> Int32(1)), (AllBinary.getLastHeight(displayInfoSingleton) >> Int32(1)), z)
+        return AllBinary.newStaticViewPosition((AllBinary.getLastWidth(displayInfoSingleton) >> (1 % Int32)), (AllBinary.getLastHeight(displayInfoSingleton) >> (1 % Int32)), z)
 end
 

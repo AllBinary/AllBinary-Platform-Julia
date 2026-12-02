@@ -32,7 +32,7 @@ mutable struct AbeClientInformationData <: JObject
     NEWLICENSE::Any
     ISNEW::Any
     SPECIAL::Any
-    AbeClientInformationData() = new()
+    AbeClientInformationData() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const AbeClientInformationData_instanceValue = Ref{Any}(nothing)
@@ -40,7 +40,7 @@ const AbeClientInformationData_instanceSet = Ref(false)
 function staticGet_instance(::Type{AbeClientInformationData})
     if !AbeClientInformationData_instanceSet[]
         AbeClientInformationData_instanceSet[] = true
-        AbeClientInformationData_instanceValue[] = newAbeClientInformationData()
+        AbeClientInformationData_instanceValue[] = AllBinary.newAbeClientInformationData()
     end
     AbeClientInformationData_instanceValue[]
 end
@@ -50,22 +50,6 @@ function staticSet_instance(::Type{AbeClientInformationData}, value)
 end
 
 function initFieldsAbeClientInformationData(this::AbeClientInformationData)
-    this.KEY = nothing
-    this.NAME = nothing
-    this.VERSION = nothing
-    this.SPECIALNAME = nothing
-    this.LICENSEID = nothing
-    this.LICENSE_TYPE = nothing
-    this.PREVIOUSLICENSEID = nothing
-    this.OSNAME = nothing
-    this.OSARCH = nothing
-    this.OSVERSION = nothing
-    this.OS = nothing
-    this.HARDWARE = nothing
-    this.LICENSESERVERS = nothing
-    this.NEWLICENSE = nothing
-    this.ISNEW = nothing
-    this.SPECIAL = nothing
     this.KEY = "KEY"
     this.NAME = "NAME"
     this.VERSION = "VERSION"
@@ -98,6 +82,7 @@ function initAbeClientInformationData(this::AbeClientInformationData)
 end
 
 function newAbeClientInformationData()
+    initializeJavaClass(AbeClientInformationData)
     this = AbeClientInformationData()
     initAbeClientInformationData(this)
     this

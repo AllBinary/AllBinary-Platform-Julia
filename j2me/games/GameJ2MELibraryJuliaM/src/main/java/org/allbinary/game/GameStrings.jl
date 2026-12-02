@@ -26,7 +26,7 @@ mutable struct GameStrings <: JObject
     GAME_STATE::Any
     SET_GAME_STATE::Any
     STOP_GAME_CANVAS_RUNNABLE_INTERFACE::Any
-    GameStrings() = new()
+    GameStrings() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const GameStrings_instanceValue = Ref{Any}(nothing)
@@ -34,7 +34,7 @@ const GameStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{GameStrings})
     if !GameStrings_instanceSet[]
         GameStrings_instanceSet[] = true
-        GameStrings_instanceValue[] = newGameStrings()
+        GameStrings_instanceValue[] = AllBinary.newGameStrings()
     end
     GameStrings_instanceValue[]
 end
@@ -44,16 +44,6 @@ function staticSet_instance(::Type{GameStrings}, value)
 end
 
 function initFieldsGameStrings(this::GameStrings)
-    this.PROCESS_TICK = nothing
-    this.ON_GAME_INITIALIZED = nothing
-    this.UPDATESURFACE = nothing
-    this.ON_SET_DISPLAYABLE = nothing
-    this.UNPAUSE = nothing
-    this.TOGGLE_MENU = nothing
-    this.SET_GAME_OVER = nothing
-    this.GAME_STATE = nothing
-    this.SET_GAME_STATE = nothing
-    this.STOP_GAME_CANVAS_RUNNABLE_INTERFACE = nothing
     this.PROCESS_TICK = "processTick"
     this.ON_GAME_INITIALIZED = "onGameInitialized"
     this.UPDATESURFACE = "updateSurface"

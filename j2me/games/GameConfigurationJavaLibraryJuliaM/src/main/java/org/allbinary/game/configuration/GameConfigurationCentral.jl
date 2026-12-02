@@ -14,6 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
+# java-import org.allbinary.game.configuration.persistance.GameConfigurationPersistanceSingleton
+# java-import org.allbinary.game.configuration.persistance.KeyValuePersistance
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
 
 mutable struct GameConfigurationCentral <: JObject
     logUtil::Any
@@ -33,7 +44,7 @@ mutable struct GameConfigurationCentral <: JObject
     MAX_GAME_OBJECTS::Any
     MAX_LAYERS::Any
     gameControlFidelity::Int32
-    GameConfigurationCentral() = new()
+    GameConfigurationCentral() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, Int32(0))
 end
 
 const GameConfigurationCentral_SINGLETONValue = Ref{Any}(nothing)
@@ -51,23 +62,6 @@ function staticSet_SINGLETON(::Type{GameConfigurationCentral}, value)
 end
 
 function initFieldsGameConfigurationCentral(this::GameConfigurationCentral)
-    this.logUtil = nothing
-    this.SCALE = nothing
-    this.ORIENTATION = nothing
-    this.SENSOR_UPDATE_RATE = nothing
-    this.VIBRATION = nothing
-    this.CHALLENGE_LEVEL = nothing
-    this.COLLIDE_DAMAGE = nothing
-    this.DURABILITY_CHALLENGE_LEVEL = nothing
-    this.SPEED_CHALLENGE_LEVEL = nothing
-    this.ATTACK_CHALLENGE_LEVEL = nothing
-    this.CONTROL_LEVEL = nothing
-    this.PLAYER_INPUT_WAIT = nothing
-    this.SPEED = nothing
-    this.SOUND_VOLUME = nothing
-    this.MAX_GAME_OBJECTS = nothing
-    this.MAX_LAYERS = nothing
-    this.gameControlFidelity = Int32(0)
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     
@@ -84,14 +78,14 @@ function initFieldsGameConfigurationCentral(this::GameConfigurationCentral)
     
     
     
-    this.gameControlFidelity = Int32(36)
+    this.gameControlFidelity = (36 % Int32)
     nothing
 end
 
 
 function getInstance(::Type{GameConfigurationCentral})
         if staticGet_SINGLETON(GameConfigurationCentral) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_SINGLETON(GameConfigurationCentral, newGameConfigurationCentral())
+            staticSet_SINGLETON(GameConfigurationCentral, AllBinary.newGameConfigurationCentral())
         end
         return (staticGet_SINGLETON(GameConfigurationCentral))
 end
@@ -100,32 +94,33 @@ end
 function initGameConfigurationCentral(this::GameConfigurationCentral)
         initFieldsGameConfigurationCentral(this)
         local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
-        this.SCALE = newGameConfiguration("Scale", AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(2)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(3)))
-        this.ORIENTATION = newGameConfiguration("Orientation", AllBinary.getAt(smallIntegerSingletonFactory, Int32(0)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(0)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(8)))
-        this.SENSOR_UPDATE_RATE = newGameConfiguration("Sensor Update Rate", AllBinary.getAt(smallIntegerSingletonFactory, Int32(0)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(0)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(3)))
-        this.VIBRATION = newGameConfiguration("Vibration", AllBinary.getAt(smallIntegerSingletonFactory, Int32(0)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(0)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(3)))
-        this.CHALLENGE_LEVEL = newGameConfiguration("Global Challenge Level", AllBinary.getAt(smallIntegerSingletonFactory, Int32(3)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(1)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(10)))
-        this.COLLIDE_DAMAGE = newGameConfiguration("Collide Damage Challenge Level", AllBinary.getAt(smallIntegerSingletonFactory, Int32(3)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(1)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(10)))
-        this.DURABILITY_CHALLENGE_LEVEL = newGameConfiguration("Enemy Durability Challenge Level", AllBinary.getAt(smallIntegerSingletonFactory, Int32(3)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(1)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(10)))
-        this.SPEED_CHALLENGE_LEVEL = newGameConfiguration("Enemy Speed Challenge Level", AllBinary.getAt(smallIntegerSingletonFactory, Int32(3)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(1)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(10)))
-        this.ATTACK_CHALLENGE_LEVEL = newGameConfiguration("Enemy Attack Challenge Level", AllBinary.getAt(smallIntegerSingletonFactory, Int32(3)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(1)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(10)))
-        this.CONTROL_LEVEL = newGameConfiguration("Control Fidelity", AllBinary.getAt(smallIntegerSingletonFactory, Int32(5)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(1)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(10)))
-        this.PLAYER_INPUT_WAIT = newGameConfiguration("Input Wait", AllBinary.getAt(smallIntegerSingletonFactory, Int32(5)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(1)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(10)))
-        this.SPEED = newGameConfiguration("Game Speed (Device Specific)", AllBinary.getAt(smallIntegerSingletonFactory, Int32(5)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(1)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(10)))
-        this.SOUND_VOLUME = newGameConfiguration("Sound Volume", AllBinary.getAt(smallIntegerSingletonFactory, Int32(6)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(0)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(10)))
-        this.MAX_GAME_OBJECTS = newGameConfiguration("Max Game Objects", AllBinary.getAt(smallIntegerSingletonFactory, Int32(20)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(1)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(50)))
-        this.MAX_LAYERS = newGameConfiguration("Max Layers", AllBinary.getAt(smallIntegerSingletonFactory, Int32(20)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(1)), AllBinary.getAt(smallIntegerSingletonFactory, Int32(50)))
+        this.SCALE = AllBinary.newGameConfiguration("Scale", AllBinary.getAt(smallIntegerSingletonFactory, (2 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (2 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (3 % Int32)))
+        this.ORIENTATION = AllBinary.newGameConfiguration("Orientation", AllBinary.getAt(smallIntegerSingletonFactory, (0 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (0 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (8 % Int32)))
+        this.SENSOR_UPDATE_RATE = AllBinary.newGameConfiguration("Sensor Update Rate", AllBinary.getAt(smallIntegerSingletonFactory, (0 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (0 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (3 % Int32)))
+        this.VIBRATION = AllBinary.newGameConfiguration("Vibration", AllBinary.getAt(smallIntegerSingletonFactory, (0 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (0 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (3 % Int32)))
+        this.CHALLENGE_LEVEL = AllBinary.newGameConfiguration("Global Challenge Level", AllBinary.getAt(smallIntegerSingletonFactory, (3 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (1 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (10 % Int32)))
+        this.COLLIDE_DAMAGE = AllBinary.newGameConfiguration("Collide Damage Challenge Level", AllBinary.getAt(smallIntegerSingletonFactory, (3 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (1 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (10 % Int32)))
+        this.DURABILITY_CHALLENGE_LEVEL = AllBinary.newGameConfiguration("Enemy Durability Challenge Level", AllBinary.getAt(smallIntegerSingletonFactory, (3 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (1 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (10 % Int32)))
+        this.SPEED_CHALLENGE_LEVEL = AllBinary.newGameConfiguration("Enemy Speed Challenge Level", AllBinary.getAt(smallIntegerSingletonFactory, (3 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (1 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (10 % Int32)))
+        this.ATTACK_CHALLENGE_LEVEL = AllBinary.newGameConfiguration("Enemy Attack Challenge Level", AllBinary.getAt(smallIntegerSingletonFactory, (3 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (1 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (10 % Int32)))
+        this.CONTROL_LEVEL = AllBinary.newGameConfiguration("Control Fidelity", AllBinary.getAt(smallIntegerSingletonFactory, (5 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (1 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (10 % Int32)))
+        this.PLAYER_INPUT_WAIT = AllBinary.newGameConfiguration("Input Wait", AllBinary.getAt(smallIntegerSingletonFactory, (5 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (1 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (10 % Int32)))
+        this.SPEED = AllBinary.newGameConfiguration("Game Speed (Device Specific)", AllBinary.getAt(smallIntegerSingletonFactory, (5 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (1 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (10 % Int32)))
+        this.SOUND_VOLUME = AllBinary.newGameConfiguration("Sound Volume", AllBinary.getAt(smallIntegerSingletonFactory, (6 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (0 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (10 % Int32)))
+        this.MAX_GAME_OBJECTS = AllBinary.newGameConfiguration("Max Game Objects", AllBinary.getAt(smallIntegerSingletonFactory, (20 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (1 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (50 % Int32)))
+        this.MAX_LAYERS = AllBinary.newGameConfiguration("Max Layers", AllBinary.getAt(smallIntegerSingletonFactory, (20 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (1 % Int32)), AllBinary.getAt(smallIntegerSingletonFactory, (50 % Int32)))
         nothing
 end
 
 function newGameConfigurationCentral()
+    initializeJavaClass(GameConfigurationCentral)
     this = GameConfigurationCentral()
     initGameConfigurationCentral(this)
     this
 end
 
 
-function load(this::GameConfigurationCentral, abeClientInformation)
+function load(this::GameConfigurationCentral, abeClientInformation::jOverloadType(:AbeClientInformationInterface))
         local commonStrings = AllBinary.getInstance(CommonStrings)
         try
             local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
@@ -133,8 +128,8 @@ function load(this::GameConfigurationCentral, abeClientInformation)
             AllBinary.clear(keyValuePersistance)
             AllBinary.loadAll(keyValuePersistance, abeClientInformation)
             local list = AllBinary.getIds(keyValuePersistance)
-            if AllBinary.size(list) > Int32(0)
-                local hashtable = AllBinary.get(keyValuePersistance, Int32(0))
+            if AllBinary.size(list) > (0 % Int32)
+                local hashtable = AllBinary.get(keyValuePersistance, (0 % Int32))
                 local anyType = (AllBinary.getName(this.SCALE))
                 local value = (AllBinary.get(hashtable, anyType))
                 AllBinary.setValue(this.SCALE, AllBinary.getAt(smallIntegerSingletonFactory, AllBinary.intValue(jstr(value))))
@@ -160,60 +155,60 @@ end
 
 
 function toString(this::GameConfigurationCentral)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         local commonStrings = AllBinary.getInstance(CommonSeps)
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.SCALE))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.SCALE))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.SCALE))))
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.ORIENTATION))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.ORIENTATION))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.ORIENTATION))))
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.SENSOR_UPDATE_RATE))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.SENSOR_UPDATE_RATE))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.SENSOR_UPDATE_RATE))))
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.VIBRATION))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.VIBRATION))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.VIBRATION))))
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.CHALLENGE_LEVEL))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.CHALLENGE_LEVEL))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.CHALLENGE_LEVEL))))
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.COLLIDE_DAMAGE))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.COLLIDE_DAMAGE))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.COLLIDE_DAMAGE))))
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.DURABILITY_CHALLENGE_LEVEL))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.DURABILITY_CHALLENGE_LEVEL))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.DURABILITY_CHALLENGE_LEVEL))))
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.SPEED_CHALLENGE_LEVEL))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.SPEED_CHALLENGE_LEVEL))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.SPEED_CHALLENGE_LEVEL))))
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.ATTACK_CHALLENGE_LEVEL))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.ATTACK_CHALLENGE_LEVEL))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.ATTACK_CHALLENGE_LEVEL))))
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.CONTROL_LEVEL))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.CONTROL_LEVEL))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.CONTROL_LEVEL))))
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.SPEED))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.SPEED))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.SPEED))))
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.MAX_GAME_OBJECTS))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.MAX_GAME_OBJECTS))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.MAX_GAME_OBJECTS))))
         AllBinary.append(stringBuffer, commonStrings.COMMA_SEP)
         AllBinary.append(stringBuffer, AllBinary.getName(this.MAX_LAYERS))
         AllBinary.append(stringBuffer, commonStrings.EQUALS)
-        AllBinary.appendint(stringBuffer, ((AllBinary.intValue(AllBinary.getValue(this.MAX_LAYERS))) % Int32))
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.intValue(AllBinary.getValue(this.MAX_LAYERS))))
         return AllBinary.toString(stringBuffer)
 end
 

@@ -14,10 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
+# java-import jsinterop.annotations.JsType
+# java-import jsinterop.annotations.JsMethod
+# java-import jsinterop.annotations.JsConstructor
+# java-import jsinterop.annotations.JsProperty
 
 mutable struct PointFactory <: JObject
     ZERO_ZERO::Any
-    PointFactory() = new()
+    PointFactory() = new(nothing)
 end
 
 const PointFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +29,7 @@ const PointFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{PointFactory})
     if !PointFactory_instanceSet[]
         PointFactory_instanceSet[] = true
-        PointFactory_instanceValue[] = newPointFactory()
+        PointFactory_instanceValue[] = AllBinary.newPointFactory()
     end
     PointFactory_instanceValue[]
 end
@@ -35,8 +39,7 @@ function staticSet_instance(::Type{PointFactory}, value)
 end
 
 function initFieldsPointFactory(this::PointFactory)
-    this.ZERO_ZERO = nothing
-    this.ZERO_ZERO = AllBinary.createXYZ(this, Int32(0), Int32(0), Int32(0))
+    this.ZERO_ZERO = AllBinary.createXYZ(this, (0 % Int32), (0 % Int32), (0 % Int32))
     nothing
 end
 
@@ -59,6 +62,7 @@ function initPointFactory(this::PointFactory)
 end
 
 function newPointFactory()
+    initializeJavaClass(PointFactory)
     this = PointFactory()
     initPointFactory(this)
     this
@@ -66,11 +70,11 @@ end
 
 
 function createXY(this::PointFactory, x, y)
-        return newGPoint(x, y, Int32(0))
+        return AllBinary.newGPoint(x, y, (0 % Int32))
 end
 
 
 function createXYZ(this::PointFactory, x, y, z)
-        return newGPoint(x, y, z)
+        return AllBinary.newGPoint(x, y, z)
 end
 

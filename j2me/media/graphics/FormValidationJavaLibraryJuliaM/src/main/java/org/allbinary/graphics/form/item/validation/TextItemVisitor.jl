@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item.validation
+# java-import org.allbinary.logic.java.bool.BooleanFactory
+# java-import org.allbinary.logic.util.visitor.Visitor
 
 # extends Visitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TextItemVisitor <: JObject
@@ -27,13 +29,14 @@ end
 
 
 function initTextItemVisitor(this::TextItemVisitor)
-        initVisitor(this)
+        jInitBase(:Visitor, this)
         initFieldsTextItemVisitor(this)
         nothing
         nothing
 end
 
 function newTextItemVisitor()
+    initializeJavaClass(TextItemVisitor)
     this = TextItemVisitor()
     initTextItemVisitor(this)
     this
@@ -42,7 +45,7 @@ end
 
 function visit(this::TextItemVisitor, anyType)
         local value = (anyType)
-        if jLength(value) < Int32(2)
+        if jLength(value) < (2 % Int32)
             return AllBinary.getInstance(BooleanFactory).TRUE
         else
             return AllBinary.getInstance(BooleanFactory).FALSE

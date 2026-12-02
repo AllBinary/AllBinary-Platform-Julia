@@ -24,7 +24,7 @@ const SoundThreadPool_instanceSet = Ref(false)
 function staticGet_instance(::Type{SoundThreadPool})
     if !SoundThreadPool_instanceSet[]
         SoundThreadPool_instanceSet[] = true
-        SoundThreadPool_instanceValue[] = newThreadPool("Sound", Int32(1), staticGet_NORMAL_PRIORITY(ThreadPool))
+        SoundThreadPool_instanceValue[] = AllBinary.newThreadPool("Sound", (1 % Int32), staticGet_NORMAL_PRIORITY(ThreadPool))
     end
     SoundThreadPool_instanceValue[]
 end

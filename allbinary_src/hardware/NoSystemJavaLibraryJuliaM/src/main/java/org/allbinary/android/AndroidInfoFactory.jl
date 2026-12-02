@@ -17,7 +17,7 @@
 
 mutable struct AndroidInfoFactory <: JObject
     version::Int32
-    AndroidInfoFactory() = new()
+    AndroidInfoFactory() = new(Int32(0))
 end
 
 const AndroidInfoFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const AndroidInfoFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{AndroidInfoFactory})
     if !AndroidInfoFactory_instanceSet[]
         AndroidInfoFactory_instanceSet[] = true
-        AndroidInfoFactory_instanceValue[] = newAndroidInfoFactory()
+        AndroidInfoFactory_instanceValue[] = AllBinary.newAndroidInfoFactory()
     end
     AndroidInfoFactory_instanceValue[]
 end
@@ -35,8 +35,7 @@ function staticSet_instance(::Type{AndroidInfoFactory}, value)
 end
 
 function initFieldsAndroidInfoFactory(this::AndroidInfoFactory)
-    this.version = Int32(0)
-    this.version = Int32(8)
+    this.version = (8 % Int32)
     nothing
 end
 

@@ -24,7 +24,7 @@ const NullImage_NULL_IMAGE_ARRAYSet = Ref(false)
 function staticGet_NULL_IMAGE_ARRAY(::Type{NullImage})
     if !NullImage_NULL_IMAGE_ARRAYSet[]
         NullImage_NULL_IMAGE_ARRAYSet[] = true
-        NullImage_NULL_IMAGE_ARRAYValue[] = jNewArray(Any, Int32(0), nothing)
+        NullImage_NULL_IMAGE_ARRAYValue[] = jNewArray(Any, (0 % Int32), nothing)
     end
     NullImage_NULL_IMAGE_ARRAYValue[]
 end
@@ -37,7 +37,7 @@ const NullImage_NULL_IMAGESet = Ref(false)
 function staticGet_NULL_IMAGE(::Type{NullImage})
     if !NullImage_NULL_IMAGESet[]
         NullImage_NULL_IMAGESet[] = true
-        NullImage_NULL_IMAGEValue[] = newImage()
+        NullImage_NULL_IMAGEValue[] = AllBinary.newImage()
     end
     NullImage_NULL_IMAGEValue[]
 end

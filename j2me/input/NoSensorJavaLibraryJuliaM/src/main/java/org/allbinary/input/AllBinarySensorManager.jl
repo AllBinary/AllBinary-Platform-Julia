@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input
+# java-import org.allbinary.input.accelerometer.AccelerometerSensorFactory
+# java-import org.allbinary.input.gyro.GyroSensorFactory
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct AllBinarySensorManager <: JObject
     logUtil::Any
@@ -21,7 +28,7 @@ mutable struct AllBinarySensorManager <: JObject
     ORIENTATION_SENSOR_INPUT::Any
     ORIENTATION_TYPE::Any
     list::Any
-    AllBinarySensorManager() = new()
+    AllBinarySensorManager() = new(nothing, nothing, nothing, nothing, nothing)
 end
 
 const AllBinarySensorManager_instanceValue = Ref{Any}(nothing)
@@ -39,23 +46,18 @@ function staticSet_instance(::Type{AllBinarySensorManager}, value)
 end
 
 function initFieldsAllBinarySensorManager(this::AllBinarySensorManager)
-    this.logUtil = nothing
-    this.commonStrings = nothing
-    this.ORIENTATION_SENSOR_INPUT = nothing
-    this.ORIENTATION_TYPE = nothing
-    this.list = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.ORIENTATION_SENSOR_INPUT = "Orientation Sensor Input"
     this.ORIENTATION_TYPE = "Orientation Type"
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
 
 function getInstance(::Type{AllBinarySensorManager})
         if staticGet_instance(AllBinarySensorManager) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(AllBinarySensorManager, newAllBinarySensorManager())
+            staticSet_instance(AllBinarySensorManager, AllBinary.newAllBinarySensorManager())
         end
         return (staticGet_instance(AllBinarySensorManager))
 end
@@ -73,6 +75,7 @@ function initAllBinarySensorManager(this::AllBinarySensorManager)
 end
 
 function newAllBinarySensorManager()
+    initializeJavaClass(AllBinarySensorManager)
     this = AllBinarySensorManager()
     initAllBinarySensorManager(this)
     this

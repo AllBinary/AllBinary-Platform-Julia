@@ -14,15 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+# java-import org.allbinary.game.GameInfo
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces HighScoresBase HighScoresFactoryInterface
 
 mutable struct HighScoresBase <: JObject
     commonStrings::Any
-    HighScoresBase() = new()
+    HighScoresBase() = new(nothing)
 end
 
 
 function initFieldsHighScoresBase(this::HighScoresBase)
-    this.commonStrings = nothing
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     nothing
 end
@@ -35,19 +37,20 @@ function initHighScoresBase(this::HighScoresBase)
 end
 
 function newHighScoresBase()
+    initializeJavaClass(HighScoresBase)
     this = HighScoresBase()
     initHighScoresBase(this)
     this
 end
 
 
-function fetchHighScores(this::HighScoresBase, gameInfo, highScoresResultsListener)
+function fetchHighScores(this::HighScoresBase, gameInfo::jOverloadType(:GameInfo), highScoresResultsListener::jOverloadType(:HighScoresResultsListener))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function fetchHighScoresPreload(this::HighScoresBase, gameInfo, highScoresResultsListener, preload)
+function fetchHighScoresPreload(this::HighScoresBase, gameInfo::jOverloadType(:GameInfo), highScoresResultsListener::jOverloadType(:HighScoresResultsListener), preload)
         throw(jNewException("RuntimeException", ""))
         nothing
 end

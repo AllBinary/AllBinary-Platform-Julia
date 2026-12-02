@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.time
+# java-import java.util.Calendar
 
 mutable struct TimeUtil <: JObject
     TimeUtil() = new()
@@ -24,7 +25,7 @@ const TimeUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{TimeUtil})
     if !TimeUtil_instanceSet[]
         TimeUtil_instanceSet[] = true
-        TimeUtil_instanceValue[] = newTimeUtil()
+        TimeUtil_instanceValue[] = AllBinary.newTimeUtil()
     end
     TimeUtil_instanceValue[]
 end
@@ -66,17 +67,17 @@ function getInstance(::Type{TimeUtil})
 end
 
 
-function setCalendar(this::TimeUtil, calendar, yearString, monthString, dayString, hourString)
+function setCalendar(this::TimeUtil, calendar::jOverloadType(:Calendar), yearString, monthString, dayString, hourString)
         local year::Int32 = AllBinary.intValue(yearString)
         local month::Int32 = AllBinary.intValue(monthString)
         local day::Int32 = AllBinary.intValue(dayString)
         local hour::Int32 = AllBinary.intValue(hourString)
-        AllBinary.set(calendar, year, month, day, hour, Int32(0))
+        AllBinary.set(calendar, year, month, day, hour, (0 % Int32))
         nothing
 end
 
 
-function setCalendarWithTime(this::TimeUtil, calendar, yearString, monthString, dayString, hourString, minuteString, secondString)
+function setCalendarWithTime(this::TimeUtil, calendar::jOverloadType(:Calendar), yearString, monthString, dayString, hourString, minuteString, secondString)
         local year::Int32 = AllBinary.intValue(yearString)
         local month::Int32 = AllBinary.intValue(monthString)
         local day::Int32 = AllBinary.intValue(dayString)
@@ -88,13 +89,13 @@ function setCalendarWithTime(this::TimeUtil, calendar, yearString, monthString, 
 end
 
 
-function setExpirationCalendar(this::TimeUtil, calendar, yearsString, monthsString, daysString, hoursString, minutesString, secondsString)
-        local year::Int32 = AllBinary.get(calendar, staticGet_YEAR(Calendar)) + AllBinary.intValue(yearsString)
-        local month::Int32 = AllBinary.get(calendar, staticGet_MONTH(Calendar)) + AllBinary.intValue(monthsString)
-        local day::Int32 = AllBinary.get(calendar, staticGet_DAY_OF_MONTH(Calendar)) + AllBinary.intValue(daysString)
-        local hour::Int32 = AllBinary.get(calendar, staticGet_HOUR(Calendar)) + AllBinary.intValue(hoursString)
-        local minute::Int32 = AllBinary.get(calendar, staticGet_MINUTE(Calendar)) + AllBinary.intValue(minutesString)
-        local second::Int32 = AllBinary.get(calendar, staticGet_SECOND(Calendar)) + AllBinary.intValue(secondsString)
+function setExpirationCalendar(this::TimeUtil, calendar::jOverloadType(:Calendar), yearsString, monthsString, daysString, hoursString, minutesString, secondsString)
+        local year::Int32 = jAdd(AllBinary.get(calendar, staticGet_YEAR(Calendar)), AllBinary.intValue(yearsString))
+        local month::Int32 = jAdd(AllBinary.get(calendar, staticGet_MONTH(Calendar)), AllBinary.intValue(monthsString))
+        local day::Int32 = jAdd(AllBinary.get(calendar, staticGet_DAY_OF_MONTH(Calendar)), AllBinary.intValue(daysString))
+        local hour::Int32 = jAdd(AllBinary.get(calendar, staticGet_HOUR(Calendar)), AllBinary.intValue(hoursString))
+        local minute::Int32 = jAdd(AllBinary.get(calendar, staticGet_MINUTE(Calendar)), AllBinary.intValue(minutesString))
+        local second::Int32 = jAdd(AllBinary.get(calendar, staticGet_SECOND(Calendar)), AllBinary.intValue(secondsString))
         AllBinary.set(calendar, year, month, day, hour, minute, second)
         nothing
 end
