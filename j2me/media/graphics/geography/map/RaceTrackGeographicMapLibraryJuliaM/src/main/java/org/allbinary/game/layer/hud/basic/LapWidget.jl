@@ -14,56 +14,60 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.hud.basic
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.game.graphics.hud.BasicHud
+# java-import org.allbinary.game.layer.hud.LapInfo
+# java-import org.allbinary.graphics.color.BasicColor
 
 # extends BasicHud: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LapWidget <: JObject
-    LAP_STR::Any
-    OF_STR::Any
-    string::Any
-    LapWidget() = new()
+    LAP_STR_pLapWidget::Any
+    OF_STR_pLapWidget::Any
+    string_pLapWidget::Any
+    LapWidget() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsLapWidget(this::LapWidget)
-    this.LAP_STR = nothing
-    this.OF_STR = nothing
-    this.string = nothing
-    this.LAP_STR = "Lap "
-    this.OF_STR = " of "
-    this.string = AllBinary.getInstance(StringUtil).EMPTY_STRING
+    this.LAP_STR_pLapWidget = "Lap "
+    this.OF_STR_pLapWidget = " of "
+    this.string_pLapWidget = AllBinary.getInstance(StringUtil).EMPTY_STRING
     nothing
 end
 
 
-function initLapWidget(this::LapWidget, location, direction, basicColor)
-        initBasicHud(this, location, direction, Int32(2), basicColor)
+function initLapWidget(this::LapWidget, location, direction, basicColor::jOverloadType(:BasicColor))
+        jInitBase(:BasicHud, this, location, direction, (2 % Int32), basicColor)
         initFieldsLapWidget(this)
-        this.updateMaxHeight = Int32(15)
-        this.updateMaxWidth = Int32(40)
+        this.updateMaxHeight = (15 % Int32)
+        this.updateMaxWidth = (40 % Int32)
         nothing
 end
 
-function newLapWidget(location, direction, basicColor)
+function newLapWidget(location, direction, basicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(LapWidget)
     this = LapWidget()
     initLapWidget(this, location, direction, basicColor)
     this
 end
 
 
-function update(this::LapWidget, lapInfo)
-        local stringBuffer = newStringMaker()
-        AllBinary.delete(stringBuffer, Int32(0), AllBinary.length(stringBuffer))
-        AllBinary.append(stringBuffer, this.LAP_STR)
-        AllBinary.appendint(stringBuffer, ((AllBinary.getCurrentLap(lapInfo)) % Int32))
-        AllBinary.append(stringBuffer, this.OF_STR)
-        AllBinary.appendint(stringBuffer, ((AllBinary.getTotalLaps(lapInfo)) % Int32))
-        this.string = AllBinary.toString(stringBuffer)
+function update(this::LapWidget, lapInfo::jOverloadType(:LapInfo))
+        local stringBuffer = AllBinary.newStringMaker()
+        AllBinary.delete(stringBuffer, (0 % Int32), AllBinary.length(stringBuffer))
+        AllBinary.append(stringBuffer, this.LAP_STR_pLapWidget)
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.getCurrentLap(lapInfo)))
+        AllBinary.append(stringBuffer, this.OF_STR_pLapWidget)
+        AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.getTotalLaps(lapInfo)))
+        this.string_pLapWidget = AllBinary.toString(stringBuffer)
         nothing
 end
 
 
-function paint(this::LapWidget, graphics)
-        AllBinary.paintString(this, graphics, this.string)
+function paint(this::LapWidget, graphics::jOverloadType(:Graphics))
+        jSuperInvoke(AllBinary.paintString, BasicHud, this, graphics, this.string_pLapWidget)
         nothing
 end
 

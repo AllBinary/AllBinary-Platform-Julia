@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.logic.string.StringUtil
 
 # extends Input: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PCGameKey <: JObject
@@ -27,15 +28,16 @@ end
 
 
 function initPCGameKey(this::PCGameKey, keyCode, name)
-        initInput(this, keyCode, name)
+        jInitBase(:Input, this, keyCode, name)
         local id::Int32 = AllBinary.getId(this)
-        if id >= Int32(0)
+        if id >= (0 % Int32)
             AllBinary.add(AllBinary.getInstance(InputFactory), id, this)
         end
         nothing
 end
 
 function newPCGameKey(keyCode, name)
+    initializeJavaClass(PCGameKey)
     this = PCGameKey()
     initPCGameKey(this, keyCode, name)
     this
@@ -43,7 +45,7 @@ end
 
 
 function toString(this::PCGameKey)
-        return jstr("PCGameKey: ") * jstr(AllBinary.toString(this))
+        return jstr("PCGameKey: ") * jstr(jSuperInvoke(AllBinary.toString, Input, this))
 end
 
 

@@ -14,10 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.terrain
+# java-import org.allbinary.logic.util.event.AllBinaryEventCircularPool
 
 mutable struct TerrainEventCircularStaticPool <: JObject
     EVENT_POOL::Any
-    TerrainEventCircularStaticPool() = new()
+    TerrainEventCircularStaticPool() = new(nothing)
 end
 
 const TerrainEventCircularStaticPool_instanceValue = Ref{Any}(nothing)
@@ -25,7 +26,7 @@ const TerrainEventCircularStaticPool_instanceSet = Ref(false)
 function staticGet_instance(::Type{TerrainEventCircularStaticPool})
     if !TerrainEventCircularStaticPool_instanceSet[]
         TerrainEventCircularStaticPool_instanceSet[] = true
-        TerrainEventCircularStaticPool_instanceValue[] = newTerrainEventCircularStaticPool()
+        TerrainEventCircularStaticPool_instanceValue[] = AllBinary.newTerrainEventCircularStaticPool()
     end
     TerrainEventCircularStaticPool_instanceValue[]
 end
@@ -35,8 +36,7 @@ function staticSet_instance(::Type{TerrainEventCircularStaticPool}, value)
 end
 
 function initFieldsTerrainEventCircularStaticPool(this::TerrainEventCircularStaticPool)
-    this.EVENT_POOL = nothing
-    this.EVENT_POOL = newAllBinaryEventCircularPool(Int32(20))
+    this.EVENT_POOL = AllBinary.newAllBinaryEventCircularPool((20 % Int32))
     nothing
 end
 
@@ -57,14 +57,21 @@ end
 
 
 function init(this::TerrainEventCircularStaticPool)
-        AllBinary.initAllBinaryEventCircularPool(this.EVENT_POOL, newTerrainEventFactory())
+        AllBinary.initAllBinaryEventCircularPool(this.EVENT_POOL, AllBinary.newTerrainEventFactory())
         nothing
 end
 
 
-function getNext(this::TerrainEventCircularStaticPool, basicTerrainInfo)
+function getNext(this::TerrainEventCircularStaticPool, basicTerrainInfo::jOverloadType(:BasicTerrainInfo))
+    let jLock = jMonitor(this).lock
+        Base.lock(jLock)
+        try
         local trackingEvent = (AllBinary.getNextInstance(this.EVENT_POOL))
         AllBinary.setBasicTerrainInfoForCircularStaticPool(trackingEvent, basicTerrainInfo)
         return trackingEvent
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

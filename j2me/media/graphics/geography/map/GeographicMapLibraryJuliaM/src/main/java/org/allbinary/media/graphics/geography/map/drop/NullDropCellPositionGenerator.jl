@@ -25,7 +25,7 @@ const NullDropCellPositionGenerator_instanceSet = Ref(false)
 function staticGet_instance(::Type{NullDropCellPositionGenerator})
     if !NullDropCellPositionGenerator_instanceSet[]
         NullDropCellPositionGenerator_instanceSet[] = true
-        NullDropCellPositionGenerator_instanceValue[] = newNullDropCellPositionGenerator()
+        NullDropCellPositionGenerator_instanceValue[] = AllBinary.newNullDropCellPositionGenerator()
     end
     NullDropCellPositionGenerator_instanceValue[]
 end
@@ -39,7 +39,7 @@ function initFieldsNullDropCellPositionGenerator(this::NullDropCellPositionGener
 end
 
 function initNullDropCellPositionGenerator(this::NullDropCellPositionGenerator)
-    initBaseDropCellPositionGenerator(this)
+    jInitBase(:BaseDropCellPositionGenerator, this)
     initFieldsNullDropCellPositionGenerator(this)
 end
 

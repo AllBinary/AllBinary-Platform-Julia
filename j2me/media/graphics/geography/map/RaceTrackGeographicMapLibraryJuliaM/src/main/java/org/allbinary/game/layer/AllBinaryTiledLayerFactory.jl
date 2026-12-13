@@ -14,6 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import javax.microedition.lcdui.game.TiledLayer
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.media.graphics.geography.map.racetrack.AllBinaryTiledLayerFactoryInterface
+# java-import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData
+# java-import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo
+# java-import org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory
+# java-interfaces AllBinaryTiledLayerFactory AllBinaryTiledLayerFactoryInterface
 
 mutable struct AllBinaryTiledLayerFactory <: JObject
     AllBinaryTiledLayerFactory() = new()
@@ -35,19 +43,19 @@ function newAllBinaryTiledLayerFactory()
 end
 
 
-function getInstance(this::AllBinaryTiledLayerFactory, raceTrackInfo, raceTrackData)
+function getInstance(this::AllBinaryTiledLayerFactory, raceTrackInfo::jOverloadType(:RaceTrackInfo), raceTrackData::jOverloadType(:RaceTrackData))
         local allbinaryTiledLayer = nothing
-        local tiledLayer = AllBinary.getInstance(newTiledLayerFactory(), raceTrackData)
-        allbinaryTiledLayer = newAllBinaryJ2METiledLayer(AllBinary.getId(raceTrackData), tiledLayer, AllBinary.getMapArray(raceTrackData), AllBinary.intValue(AllBinary.getInstance(BasicColorFactory).RED))
+        local tiledLayer = AllBinary.getInstance(AllBinary.newTiledLayerFactory(), raceTrackData)
+        allbinaryTiledLayer = AllBinary.newAllBinaryJ2METiledLayer(AllBinary.getId(raceTrackData), tiledLayer, AllBinary.getMapArray(raceTrackData), AllBinary.intValue(AllBinary.getInstance(BasicColorFactory).RED))
         AllBinary.setCells(allbinaryTiledLayer, AllBinary.getMapArray(raceTrackData))
         return allbinaryTiledLayer
 end
 
 
-function getMiniInstance(this::AllBinaryTiledLayerFactory, raceTrackData)
+function getMiniInstance(this::AllBinaryTiledLayerFactory, raceTrackData::jOverloadType(:RaceTrackData))
         local smallIntegerSingletonFactory = AllBinary.getInstance(SmallIntegerSingletonFactory)
-        local tiledLayer = AllBinary.getMiniInstance(newTiledLayerFactory(), raceTrackData)
-        local allbinaryTiledLayer = newAllBinaryJ2METiledLayer(AllBinary.getAt(smallIntegerSingletonFactory, AllBinary.intValue(AllBinary.getId(raceTrackData)) + Int32(100) + Int32(1)), tiledLayer, AllBinary.getMapArray(raceTrackData), AllBinary.intValue(AllBinary.getInstance(BasicColorFactory).RED))
+        local tiledLayer = AllBinary.getMiniInstance(AllBinary.newTiledLayerFactory(), raceTrackData)
+        local allbinaryTiledLayer = AllBinary.newAllBinaryJ2METiledLayer(AllBinary.getAt(smallIntegerSingletonFactory, jAdd(jAdd(AllBinary.intValue(AllBinary.getId(raceTrackData)), (100 % Int32)), (1 % Int32))), tiledLayer, AllBinary.getMapArray(raceTrackData), AllBinary.intValue(AllBinary.getInstance(BasicColorFactory).RED))
         AllBinary.setCells(allbinaryTiledLayer, AllBinary.getMapArray(raceTrackData))
         return allbinaryTiledLayer
 end

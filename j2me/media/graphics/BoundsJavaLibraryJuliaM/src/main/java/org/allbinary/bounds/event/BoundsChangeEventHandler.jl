@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.bounds.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct BoundsChangeEventHandler <: JObject
@@ -25,7 +28,7 @@ const BoundsChangeEventHandler_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{BoundsChangeEventHandler})
     if !BoundsChangeEventHandler_SINGLETONSet[]
         BoundsChangeEventHandler_SINGLETONSet[] = true
-        BoundsChangeEventHandler_SINGLETONValue[] = newBoundsChangeEventHandler()
+        BoundsChangeEventHandler_SINGLETONValue[] = AllBinary.newBoundsChangeEventHandler()
     end
     BoundsChangeEventHandler_SINGLETONValue[]
 end
@@ -40,13 +43,14 @@ end
 
 
 function initBoundsChangeEventHandler(this::BoundsChangeEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsBoundsChangeEventHandler(this)
         nothing
         nothing
 end
 
 function newBoundsChangeEventHandler()
+    initializeJavaClass(BoundsChangeEventHandler)
     this = BoundsChangeEventHandler()
     initBoundsChangeEventHandler(this)
     this
@@ -58,7 +62,7 @@ function getInstance(::Type{BoundsChangeEventHandler})
 end
 
 
-function process(this::BoundsChangeEventHandler, eventObject, eventListenerInterface)
+function process(this::BoundsChangeEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local boundsChangeEventListener = (eventListenerInterface)
         AllBinary.onBoundsChangeEvent(boundsChangeEventListener, (eventObject))
         nothing

@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.PointFactory
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo
+# java-import org.allbinary.media.graphics.geography.pathfinding.PathFindingNode
 
 mutable struct RaceTrackStartPointUtil <: JObject
     RaceTrackStartPointUtil() = new()
@@ -35,11 +42,11 @@ function newRaceTrackStartPointUtil()
 end
 
 
-function get(::Type{RaceTrackStartPointUtil}, geographicMapInterface, pathFindingInfo, index)
+function get(::Type{RaceTrackStartPointUtil}, geographicMapInterface::jOverloadType(:BasicGeographicMap), pathFindingInfo::jOverloadType(:PathFindingInfo), index)
         local list = AllBinary.getStartPathFindingNodeList(pathFindingInfo)
         local startPathFindingNode = (AllBinary.get(list, index))
         local geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition
         local point = AllBinary.getPoint(geographicMapCellPosition)
-        return AllBinary.createXY(AllBinary.getInstance(PointFactory), AllBinary.getX(point), AllBinary.getY(point) + AllBinary.getHalfCellHeight(AllBinary.getAllBinaryTiledLayer(geographicMapInterface)))
+        return AllBinary.createXY(AllBinary.getInstance(PointFactory), AllBinary.getX(point), jAdd(AllBinary.getY(point), AllBinary.getHalfCellHeight(AllBinary.getAllBinaryTiledLayer(geographicMapInterface))))
 end
 

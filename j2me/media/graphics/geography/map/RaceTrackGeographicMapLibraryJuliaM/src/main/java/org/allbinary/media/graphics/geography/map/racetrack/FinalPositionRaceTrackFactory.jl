@@ -24,7 +24,7 @@ const FinalPositionRaceTrackFactory_FIRST_POSITIONSet = Ref(false)
 function staticGet_FIRST_POSITION(::Type{FinalPositionRaceTrackFactory})
     if !FinalPositionRaceTrackFactory_FIRST_POSITIONSet[]
         FinalPositionRaceTrackFactory_FIRST_POSITIONSet[] = true
-        FinalPositionRaceTrackFactory_FIRST_POSITIONValue[] = Int32(1)
+        FinalPositionRaceTrackFactory_FIRST_POSITIONValue[] = (1 % Int32)
     end
     FinalPositionRaceTrackFactory_FIRST_POSITIONValue[]
 end
@@ -58,6 +58,7 @@ function initFinalPositionRaceTrackFactory(this::FinalPositionRaceTrackFactory)
 end
 
 function newFinalPositionRaceTrackFactory()
+    initializeJavaClass(FinalPositionRaceTrackFactory)
     this = FinalPositionRaceTrackFactory()
     initFinalPositionRaceTrackFactory(this)
     this
@@ -65,12 +66,26 @@ end
 
 
 function getInstance(::Type{FinalPositionRaceTrackFactory})
+    let jLock = jMonitor(FinalPositionRaceTrackFactory).lock
+        Base.lock(jLock)
+        try
         return (let old = staticGet_index(FinalPositionRaceTrackFactory); staticSet_index(FinalPositionRaceTrackFactory, old + Int32(1)); old end)
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 
 
 function reset(::Type{FinalPositionRaceTrackFactory})
+    let jLock = jMonitor(FinalPositionRaceTrackFactory).lock
+        Base.lock(jLock)
+        try
         staticSet_index(FinalPositionRaceTrackFactory, staticGet_FIRST_POSITION(FinalPositionRaceTrackFactory))
         nothing
+        finally
+            Base.unlock(jLock)
+        end
+    end
 end
 

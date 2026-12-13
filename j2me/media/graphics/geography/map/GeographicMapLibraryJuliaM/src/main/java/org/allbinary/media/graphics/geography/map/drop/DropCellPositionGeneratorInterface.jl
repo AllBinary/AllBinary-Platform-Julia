@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.drop
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 # Java interface DropCellPositionGeneratorInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type DropCellPositionGeneratorInterface <: JObject end

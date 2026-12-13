@@ -14,10 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.geographic.map
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.CellPositionsUtil
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 mutable struct LayerCoveringCellPositionsUtil <: JObject
-    cellPositionsUtil::Any
-    LayerCoveringCellPositionsUtil() = new()
+    cellPositionsUtil_pLayerCoveringCellPositionsUtil::Any
+    LayerCoveringCellPositionsUtil() = new(nothing)
 end
 
 const LayerCoveringCellPositionsUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +30,7 @@ const LayerCoveringCellPositionsUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{LayerCoveringCellPositionsUtil})
     if !LayerCoveringCellPositionsUtil_instanceSet[]
         LayerCoveringCellPositionsUtil_instanceSet[] = true
-        LayerCoveringCellPositionsUtil_instanceValue[] = newLayerCoveringCellPositionsUtil()
+        LayerCoveringCellPositionsUtil_instanceValue[] = AllBinary.newLayerCoveringCellPositionsUtil()
     end
     LayerCoveringCellPositionsUtil_instanceValue[]
 end
@@ -35,8 +40,7 @@ function staticSet_instance(::Type{LayerCoveringCellPositionsUtil}, value)
 end
 
 function initFieldsLayerCoveringCellPositionsUtil(this::LayerCoveringCellPositionsUtil)
-    this.cellPositionsUtil = nothing
-    this.cellPositionsUtil = AllBinary.getInstance(CellPositionsUtil)
+    this.cellPositionsUtil_pLayerCoveringCellPositionsUtil = AllBinary.getInstance(CellPositionsUtil)
     nothing
 end
 
@@ -56,22 +60,22 @@ function getInstance(::Type{LayerCoveringCellPositionsUtil})
 end
 
 
-function getAllXY(this::LayerCoveringCellPositionsUtil, geographicMapInterface, layerInterface, x, y, reusableList)
+function getAllXY(this::LayerCoveringCellPositionsUtil, geographicMapInterface::jOverloadType(:BasicGeographicMap), layerInterface::jOverloadType(:AllBinaryLayer), x, y, reusableList::jOverloadType(:BasicArrayList))
         local topLeftGeographicMapCellPosition = AllBinary.getCellPositionAtXY(geographicMapInterface, x, y)
         return AllBinary.getAll(this, geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
 end
 
 
-function getAll(this::LayerCoveringCellPositionsUtil, geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
+function getAll(this::LayerCoveringCellPositionsUtil, geographicMapInterface::jOverloadType(:BasicGeographicMap), topLeftGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), layerInterface::jOverloadType(:AllBinaryLayer), reusableList::jOverloadType(:BasicArrayList))
         AllBinary.clear(reusableList)
-        local columns::Int32 = AllBinary.getWidth(layerInterface) / AllBinary.getCellWidth(AllBinary.getAllBinaryTiledLayer(geographicMapInterface))
-        local rows::Int32 = AllBinary.getHeight(layerInterface) / AllBinary.getCellHeight(AllBinary.getAllBinaryTiledLayer(geographicMapInterface))
-        if columns == Int32(0)
-            columns = Int32(1)
+        local columns::Int32 = jDivide(AllBinary.getWidth(layerInterface), AllBinary.getCellWidth(AllBinary.getAllBinaryTiledLayer(geographicMapInterface)))
+        local rows::Int32 = jDivide(AllBinary.getHeight(layerInterface), AllBinary.getCellHeight(AllBinary.getAllBinaryTiledLayer(geographicMapInterface)))
+        if columns == (0 % Int32)
+            columns = (1 % Int32)
         end
-        if rows == Int32(0)
-            rows = Int32(1)
+        if rows == (0 % Int32)
+            rows = (1 % Int32)
         end
-        return AllBinary.getAll(this.cellPositionsUtil, geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList)
+        return AllBinary.getAll(this.cellPositionsUtil_pLayerCoveringCellPositionsUtil, geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList)
 end
 

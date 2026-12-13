@@ -14,18 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellType
 
 # extends GeographicMapCellType: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RaceTrackGeographicMapCellType <: JObject
     name::Any
-    travelCost::Int32
-    RaceTrackGeographicMapCellType() = new()
+    travelCost_pRaceTrackGeographicMapCellType::Int32
+    RaceTrackGeographicMapCellType() = new(nothing, Int32(0))
 end
 
 
 function initFieldsRaceTrackGeographicMapCellType(this::RaceTrackGeographicMapCellType)
-    this.name = nothing
-    this.travelCost = Int32(0)
     
     
     nothing
@@ -33,14 +33,15 @@ end
 
 
 function initRaceTrackGeographicMapCellType(this::RaceTrackGeographicMapCellType, name, type_, travelCost, reset)
-        initGeographicMapCellType(this, type_, reset)
+        jInitBase(:GeographicMapCellType, this, type_, reset)
         initFieldsRaceTrackGeographicMapCellType(this)
         this.name = name
-        this.travelCost = travelCost
+        this.travelCost_pRaceTrackGeographicMapCellType = travelCost
         nothing
 end
 
 function newRaceTrackGeographicMapCellType(name, type_, travelCost, reset)
+    initializeJavaClass(RaceTrackGeographicMapCellType)
     this = RaceTrackGeographicMapCellType()
     initRaceTrackGeographicMapCellType(this, name, type_, travelCost, reset)
     this
@@ -48,6 +49,6 @@ end
 
 
 function getTravelCost(this::RaceTrackGeographicMapCellType)
-        return this.travelCost
+        return this.travelCost_pRaceTrackGeographicMapCellType
 end
 

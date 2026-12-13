@@ -14,27 +14,25 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
 
 mutable struct Aggression <: JObject
-    ram::Any
-    projectile::Any
-    drops::Any
-    Aggression() = new()
+    ram_pAggression::Any
+    projectile_pAggression::Any
+    drops_pAggression::Any
+    Aggression() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsAggression(this::Aggression)
-    this.ram = nothing
-    this.projectile = nothing
-    this.drops = nothing
-    this.ram = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0))
-    this.projectile = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0))
-    this.drops = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0))
+    this.ram_pAggression = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (0 % Int32))
+    this.projectile_pAggression = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (0 % Int32))
+    this.drops_pAggression = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (0 % Int32))
     nothing
 end
 
 
-function initAggression(this::Aggression, ram, projectile, drops)
+function initAggression(this::Aggression, ram::jOverloadType(:Integer), projectile::jOverloadType(:Integer), drops::jOverloadType(:Integer))
         initFieldsAggression(this)
         AllBinary.setRam(this, ram)
         AllBinary.setProjectile(this, projectile)
@@ -42,7 +40,8 @@ function initAggression(this::Aggression, ram, projectile, drops)
         nothing
 end
 
-function newAggression(ram, projectile, drops)
+function newAggression(ram::jOverloadType(:Integer), projectile::jOverloadType(:Integer), drops::jOverloadType(:Integer))
+    initializeJavaClass(Aggression)
     this = Aggression()
     initAggression(this, ram, projectile, drops)
     this
@@ -50,34 +49,34 @@ end
 
 
 function getRam(this::Aggression)
-        return this.ram
+        return this.ram_pAggression
 end
 
 
-function setRam(this::Aggression, ram)
-        this.ram = ram
+function setRam(this::Aggression, ram::jOverloadType(:Integer))
+        this.ram_pAggression = ram
         nothing
 end
 
 
 function getProjectile(this::Aggression)
-        return this.projectile
+        return this.projectile_pAggression
 end
 
 
-function setProjectile(this::Aggression, projectile)
-        this.projectile = projectile
+function setProjectile(this::Aggression, projectile::jOverloadType(:Integer))
+        this.projectile_pAggression = projectile
         nothing
 end
 
 
 function getDrops(this::Aggression)
-        return this.drops
+        return this.drops_pAggression
 end
 
 
-function setDrops(this::Aggression, drops)
-        this.drops = drops
+function setDrops(this::Aggression, drops::jOverloadType(:Integer))
+        this.drops_pAggression = drops
         nothing
 end
 

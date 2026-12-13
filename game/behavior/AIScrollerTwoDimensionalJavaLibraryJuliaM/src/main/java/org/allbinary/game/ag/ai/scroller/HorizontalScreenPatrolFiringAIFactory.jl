@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.scroller
+# java-import org.allbinary.ai.ArtificialIntelligenceInterface
+# java-import org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces HorizontalScreenPatrolFiringAIFactory ArtificialIntelligenceInterfaceFactoryInterface
 
 mutable struct HorizontalScreenPatrolFiringAIFactory <: JObject
     HorizontalScreenPatrolFiringAIFactory() = new()
@@ -35,7 +41,7 @@ function newHorizontalScreenPatrolFiringAIFactory()
 end
 
 
-function getInstance(this::HorizontalScreenPatrolFiringAIFactory, hashtable, ownerLayerInterface, gameInput)
-        return newHorizontalScreenPatrolAI(hashtable, ownerLayerInterface, gameInput)
+function getInstance(this::HorizontalScreenPatrolFiringAIFactory, hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        return AllBinary.newHorizontalScreenPatrolAI(hashtable, ownerLayerInterface, gameInput)
 end
 

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.physics
+# java-import org.allbinary.game.physics.friction.FrictionData
+# java-import org.allbinary.game.physics.velocity.DragVelocityBehavior
+# java-import org.allbinary.game.physics.velocity.VelocityProperties
 
 mutable struct FrictionProperties <: JObject
     FrictionProperties() = new()
@@ -32,13 +35,14 @@ function initFrictionProperties(this::FrictionProperties)
 end
 
 function newFrictionProperties()
+    initializeJavaClass(FrictionProperties)
     this = FrictionProperties()
     initFrictionProperties(this)
     this
 end
 
 
-function friction(this::FrictionProperties, velocityProperties, nominator)
+function friction(this::FrictionProperties, velocityProperties::jOverloadType(:VelocityProperties), nominator)
         AllBinary.reduce(staticGet_instance(DragVelocityBehavior), velocityProperties, nominator, AllBinary.getFrictionDenominator(FrictionData))
         nothing
 end

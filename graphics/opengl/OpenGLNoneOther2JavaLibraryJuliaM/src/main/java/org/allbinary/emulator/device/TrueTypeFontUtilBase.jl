@@ -32,6 +32,7 @@ function initTrueTypeFontUtilBase(this::TrueTypeFontUtilBase, scale)
 end
 
 function newTrueTypeFontUtilBase(scale)
+    initializeJavaClass(TrueTypeFontUtilBase)
     this = TrueTypeFontUtilBase()
     initTrueTypeFontUtilBase(this, scale)
     this
@@ -39,11 +40,11 @@ end
 
 
 function getAsTextureSize(this::TrueTypeFontUtilBase, textureSize)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 
 function getCellSize(this::TrueTypeFontUtilBase, cellSize)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 

@@ -14,25 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-import org.allbinary.game.displayable.canvas.AllBinaryGameCanvasInterface
+# java-import org.allbinary.layer.AllBinaryLayer
 
 mutable struct GeographicMapCellPositionTracking <: JObject
-    currentGeographicMapCellPosition::Any
-    previousGeographicMapCellPosition::Any
-    newGeographicMapCellPosition::Any
-    currentCellType::Any
-    GeographicMapCellPositionTracking() = new()
+    currentGeographicMapCellPosition_pGeographicMapCellPositionTracking::Any
+    previousGeographicMapCellPosition_pGeographicMapCellPositionTracking::Any
+    newGeographicMapCellPosition_pGeographicMapCellPositionTracking::Any
+    currentCellType_pGeographicMapCellPositionTracking::Any
+    GeographicMapCellPositionTracking() = new(nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsGeographicMapCellPositionTracking(this::GeographicMapCellPositionTracking)
-    this.currentGeographicMapCellPosition = nothing
-    this.previousGeographicMapCellPosition = nothing
-    this.newGeographicMapCellPosition = nothing
-    this.currentCellType = nothing
-    this.currentGeographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
-    this.previousGeographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
-    this.newGeographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
-    this.currentCellType = staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE(GeographicMapCellType)
+    this.currentGeographicMapCellPosition_pGeographicMapCellPositionTracking = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    this.previousGeographicMapCellPosition_pGeographicMapCellPositionTracking = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    this.newGeographicMapCellPosition_pGeographicMapCellPositionTracking = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    this.currentCellType_pGeographicMapCellPositionTracking = staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE(GeographicMapCellType)
     nothing
 end
 
@@ -44,28 +42,29 @@ function initGeographicMapCellPositionTracking(this::GeographicMapCellPositionTr
 end
 
 function newGeographicMapCellPositionTracking()
+    initializeJavaClass(GeographicMapCellPositionTracking)
     this = GeographicMapCellPositionTracking()
     initGeographicMapCellPositionTracking(this)
     this
 end
 
 
-function getCurrentOverCellType(this::GeographicMapCellPositionTracking, geographicMap)
-        local geographicMapCellPosition = this.currentGeographicMapCellPosition
-        if geographicMapCellPosition !== this.previousGeographicMapCellPosition
-            this.currentCellType = AllBinary.getCellTypeAt(geographicMap, geographicMapCellPosition)
+function getCurrentOverCellType(this::GeographicMapCellPositionTracking, geographicMap::jOverloadType(:BasicGeographicMap))
+        local geographicMapCellPosition = this.currentGeographicMapCellPosition_pGeographicMapCellPositionTracking
+        if geographicMapCellPosition !== this.previousGeographicMapCellPosition_pGeographicMapCellPositionTracking
+            this.currentCellType_pGeographicMapCellPositionTracking = AllBinary.getCellTypeAt(geographicMap, geographicMapCellPosition)
         end
-        return this.currentCellType
+        return this.currentCellType_pGeographicMapCellPositionTracking
 end
 
 
-function updateStart(this::GeographicMapCellPositionTracking, gameCanvasInterface, layer)
+function updateStart(this::GeographicMapCellPositionTracking, gameCanvasInterface::jOverloadType(:AllBinaryGameCanvasInterface), layer::jOverloadType(:AllBinaryLayer))
         if gameCanvasInterface !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
             local geographicMapCompositeInterface = (AllBinary.getLayerManager(gameCanvasInterface))
-            local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
-            this.newGeographicMapCellPosition = AllBinary.getCellPositionAtXY(geographicMapInterface, AllBinary.getXP(layer) + AllBinary.getHalfWidth(layer), AllBinary.getYP(layer) + AllBinary.getHalfHeight(layer))
-            if this.newGeographicMapCellPosition !== this.currentGeographicMapCellPosition
-                this.currentGeographicMapCellPosition = this.newGeographicMapCellPosition
+            local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[(0 % Int32) + 1]
+            this.newGeographicMapCellPosition_pGeographicMapCellPositionTracking = AllBinary.getCellPositionAtXY(geographicMapInterface, jAdd(AllBinary.getXP(layer), AllBinary.getHalfWidth(layer)), jAdd(AllBinary.getYP(layer), AllBinary.getHalfHeight(layer)))
+            if this.newGeographicMapCellPosition_pGeographicMapCellPositionTracking !== this.currentGeographicMapCellPosition_pGeographicMapCellPositionTracking
+                this.currentGeographicMapCellPosition_pGeographicMapCellPositionTracking = this.newGeographicMapCellPosition_pGeographicMapCellPositionTracking
                 return true
             end
         end
@@ -74,8 +73,8 @@ end
 
 
 function updateEnd(this::GeographicMapCellPositionTracking)
-        if this.currentGeographicMapCellPosition !== this.previousGeographicMapCellPosition
-            this.previousGeographicMapCellPosition = this.currentGeographicMapCellPosition
+        if this.currentGeographicMapCellPosition_pGeographicMapCellPositionTracking !== this.previousGeographicMapCellPosition_pGeographicMapCellPositionTracking
+            this.previousGeographicMapCellPosition_pGeographicMapCellPositionTracking = this.currentGeographicMapCellPosition_pGeographicMapCellPositionTracking
             return true
         end
         return false
@@ -83,11 +82,11 @@ end
 
 
 function getPreviousGeographicMapCellPosition(this::GeographicMapCellPositionTracking)
-        return this.previousGeographicMapCellPosition
+        return this.previousGeographicMapCellPosition_pGeographicMapCellPositionTracking
 end
 
 
 function getCurrentGeographicMapCellPosition(this::GeographicMapCellPositionTracking)
-        return this.currentGeographicMapCellPosition
+        return this.currentGeographicMapCellPosition_pGeographicMapCellPositionTracking
 end
 

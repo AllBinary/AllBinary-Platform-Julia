@@ -1,137 +1,149 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ai.path
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.direction.Direction
+# java-import org.allbinary.direction.DirectionFactory
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.math.AngleInfo
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil
+# java-import org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo
 
-from __future__ import annotations
+mutable struct BasicAIProcessor <: JObject
+    name_pBasicAIProcessor::Any
+    geographicMapCellHistory_pBasicAIProcessor::Any
+    geographicMapCellPositionBasicArrayList_pBasicAIProcessor::Any
+    geographicMapCellPathHistoryInfo_pBasicAIProcessor::Any
+    basicAI_pBasicAIProcessor::Any
+    geographicMapDirectionUtil_pBasicAIProcessor::Any
+    BasicAIProcessor() = new(nothing, nothing, nothing, nothing, nothing, nothing)
+end
 
 
-
-class BasicAIProcessor:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil import GeographicMapDirectionUtil
-        from org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo import GeographicMapCellPathHistoryInfo
-        self.name: str = None
-        self.geographicMapCellHistory: GeographicMapCellHistory = None
-        self.geographicMapCellPositionBasicArrayList: BasicArrayList = None
-        self.geographicMapCellPathHistoryInfo: GeographicMapCellPathHistoryInfo = None
-        self.basicAI: BasicDirectionAIHelper = None
-        self.geographicMapDirectionUtil: GeographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()
+function initFieldsBasicAIProcessor(this::BasicAIProcessor)
     
-
-    def __init__(self, name: str, geographicMapCellHistory: GeographicMapCellHistory, geographicMapCellPathHistoryInfo: GeographicMapCellPathHistoryInfo, chosenPathList: BasicArrayList, angleInfo: AngleInfo, seed: int) -> None:
-        from org.allbinary.game.ai.path.BasicDirectionAIHelper import BasicDirectionAIHelper
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.math.AngleInfo import AngleInfo
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo import GeographicMapCellPathHistoryInfo
-        self._init_fields()
-        self.name = name
-        self.geographicMapCellHistory = geographicMapCellHistory
-        self.geographicMapCellPositionBasicArrayList = chosenPathList
-        self.geographicMapCellPathHistoryInfo = geographicMapCellPathHistoryInfo
-        self.setName(name)
-        self.setNewPath(geographicMapCellHistory, chosenPathList)
-        self.basicAI = BasicDirectionAIHelper(self.getName(), angleInfo)
     
-
-    def setNewPath(self, geographicMapCellHistory: GeographicMapCellHistory, chosenPathList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        self.setGeographicMapCellHistory(geographicMapCellHistory)
-        self.geographicMapCellPositionBasicArrayList = chosenPathList
-        self.init()
     
-
-    def init(self) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo import GeographicMapCellPathHistoryInfo
-        self.geographicMapCellPathHistoryInfo = GeographicMapCellPathHistoryInfo()
-        self.geographicMapCellPathHistoryInfo.setPreviousOnPathGeographicMapCellPosition(self.geographicMapCellPositionBasicArrayList.get(self.geographicMapCellPositionBasicArrayList.size() - 1))
-        self.geographicMapCellPathHistoryInfo.setNextOnPathGeographicMapCellPosition(self.geographicMapCellPositionBasicArrayList.get(self.geographicMapCellPositionBasicArrayList.size() - 1))
-        self.update()
     
+    
+    this.geographicMapDirectionUtil_pBasicAIProcessor = AllBinary.getInstance(GeographicMapDirectionUtil)
+    nothing
+end
 
-    # throws Exception
-    def goTowardNextChosenOnPathPosition(self, currentGeographicMapCellPosition: GeographicMapCellPosition) -> int:
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.direction.DirectionFactory import DirectionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        keyDirection: int = -1
-        goToGeographicMapCellPosition: GeographicMapCellPosition = self.geographicMapCellPathHistoryInfo.getNextChosenOnPathGeographicMapCellPosition()
-        geographicMapDirectionData: Direction = self.geographicMapDirectionUtil.getDirectionFromCellPositionToAdjacentCellPosition(currentGeographicMapCellPosition, goToGeographicMapCellPosition)
-        if geographicMapDirectionData == DirectionFactory.getInstance().NOT_BORDERED_WITH:
-            geographicMapDirectionData = self.geographicMapDirectionUtil.getDirectionFromCellPositionToCellPosition(currentGeographicMapCellPosition, goToGeographicMapCellPosition)
-        keyDirection = self.basicAI.getAIKeyPressedFromDirection(geographicMapDirectionData)
+
+function initBasicAIProcessor(this::BasicAIProcessor, name, geographicMapCellHistory::jOverloadType(:GeographicMapCellHistory), geographicMapCellPathHistoryInfo::jOverloadType(:GeographicMapCellPathHistoryInfo), chosenPathList::jOverloadType(:BasicArrayList), angleInfo::jOverloadType(:AngleInfo), seed)
+        initFieldsBasicAIProcessor(this)
+        this.name_pBasicAIProcessor = name
+        this.geographicMapCellHistory_pBasicAIProcessor = geographicMapCellHistory
+        this.geographicMapCellPositionBasicArrayList_pBasicAIProcessor = chosenPathList
+        this.geographicMapCellPathHistoryInfo_pBasicAIProcessor = geographicMapCellPathHistoryInfo
+        AllBinary.setName(this, name)
+        AllBinary.setNewPath(this, geographicMapCellHistory, chosenPathList)
+        this.basicAI_pBasicAIProcessor = AllBinary.newBasicDirectionAIHelper(AllBinary.getName(this), angleInfo)
+        nothing
+end
+
+function newBasicAIProcessor(name, geographicMapCellHistory::jOverloadType(:GeographicMapCellHistory), geographicMapCellPathHistoryInfo::jOverloadType(:GeographicMapCellPathHistoryInfo), chosenPathList::jOverloadType(:BasicArrayList), angleInfo::jOverloadType(:AngleInfo), seed)
+    initializeJavaClass(BasicAIProcessor)
+    this = BasicAIProcessor()
+    initBasicAIProcessor(this, name, geographicMapCellHistory, geographicMapCellPathHistoryInfo, chosenPathList, angleInfo, seed)
+    this
+end
+
+
+function setNewPath(this::BasicAIProcessor, geographicMapCellHistory::jOverloadType(:GeographicMapCellHistory), chosenPathList::jOverloadType(:BasicArrayList))
+        AllBinary.setGeographicMapCellHistory(this, geographicMapCellHistory)
+        this.geographicMapCellPositionBasicArrayList_pBasicAIProcessor = chosenPathList
+        AllBinary.init(this)
+        nothing
+end
+
+
+function init(this::BasicAIProcessor)
+        this.geographicMapCellPathHistoryInfo_pBasicAIProcessor = AllBinary.newGeographicMapCellPathHistoryInfo()
+        AllBinary.setPreviousOnPathGeographicMapCellPosition(this.geographicMapCellPathHistoryInfo_pBasicAIProcessor, (AllBinary.get(this.geographicMapCellPositionBasicArrayList_pBasicAIProcessor, AllBinary.size(this.geographicMapCellPositionBasicArrayList_pBasicAIProcessor) - (1 % Int32))))
+        AllBinary.setNextOnPathGeographicMapCellPosition(this.geographicMapCellPathHistoryInfo_pBasicAIProcessor, (AllBinary.get(this.geographicMapCellPositionBasicArrayList_pBasicAIProcessor, AllBinary.size(this.geographicMapCellPositionBasicArrayList_pBasicAIProcessor) - (1 % Int32))))
+        AllBinary.update(this)
+        nothing
+end
+
+
+function goTowardNextChosenOnPathPosition(this::BasicAIProcessor, currentGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
+        local keyDirection::Int32 = -(1 % Int32)
+        local goToGeographicMapCellPosition = AllBinary.getNextChosenOnPathGeographicMapCellPosition(this.geographicMapCellPathHistoryInfo_pBasicAIProcessor)
+        local geographicMapDirectionData = AllBinary.getDirectionFromCellPositionToAdjacentCellPosition(this.geographicMapDirectionUtil_pBasicAIProcessor, currentGeographicMapCellPosition, goToGeographicMapCellPosition)
+        if geographicMapDirectionData === AllBinary.getInstance(DirectionFactory).NOT_BORDERED_WITH
+            geographicMapDirectionData = AllBinary.getDirectionFromCellPositionToCellPosition(this.geographicMapDirectionUtil_pBasicAIProcessor, currentGeographicMapCellPosition, goToGeographicMapCellPosition)
+        end
+        keyDirection = AllBinary.getAIKeyPressedFromDirection(this.basicAI_pBasicAIProcessor, geographicMapDirectionData)
         return keyDirection
-    
+end
 
-    def update(self) -> None:
-        self.geographicMapCellPathHistoryInfo.setNextUnvisitedOnPathGeographicMapCellPosition(self.getGeographicMapCellHistory().getFirstUnvisited())
-        self.geographicMapCellPathHistoryInfo.setNextChosenOnPathGeographicMapCellPosition(self.geographicMapCellPathHistoryInfo.getNextUnvisitedOnPathGeographicMapCellPosition())
-    
 
-    # throws Exception
-    def processAI(self, myManager: AllBinaryLayerManager, currentGeographicMapCellPosition: GeographicMapCellPosition) -> int:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        keyDirection: int = -1
-        if self.geographicMapCellPositionBasicArrayList.contains(currentGeographicMapCellPosition):
-            self.update()
-            keyDirection = self.goTowardNextChosenOnPathPosition(currentGeographicMapCellPosition)
-            self.geographicMapCellPathHistoryInfo.setPreviousOnPathGeographicMapCellPosition(currentGeographicMapCellPosition)
-        else:
-            keyDirection = self.goTowardNextChosenOnPathPosition(currentGeographicMapCellPosition)
+function update(this::BasicAIProcessor)
+        AllBinary.setNextUnvisitedOnPathGeographicMapCellPosition(this.geographicMapCellPathHistoryInfo_pBasicAIProcessor, AllBinary.getFirstUnvisited(AllBinary.getGeographicMapCellHistory(this)))
+        AllBinary.setNextChosenOnPathGeographicMapCellPosition(this.geographicMapCellPathHistoryInfo_pBasicAIProcessor, AllBinary.getNextUnvisitedOnPathGeographicMapCellPosition(this.geographicMapCellPathHistoryInfo_pBasicAIProcessor))
+        nothing
+end
+
+
+function processAI(this::BasicAIProcessor, myManager::jOverloadType(:AllBinaryLayerManager), currentGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
+        local keyDirection::Int32 = -(1 % Int32)
+        if AllBinary.contains(this.geographicMapCellPositionBasicArrayList_pBasicAIProcessor, currentGeographicMapCellPosition)
+            AllBinary.update(this)
+            keyDirection = AllBinary.goTowardNextChosenOnPathPosition(this, currentGeographicMapCellPosition)
+            AllBinary.setPreviousOnPathGeographicMapCellPosition(this.geographicMapCellPathHistoryInfo_pBasicAIProcessor, currentGeographicMapCellPosition)
+        else
+            keyDirection = AllBinary.goTowardNextChosenOnPathPosition(this, currentGeographicMapCellPosition)
+        end
         return keyDirection
-    
+end
 
-    def getName(self) -> str:
-        return self.name
-    
 
-    def setName(self, name: str) -> None:
-        self.name = name
-    
+function getName(this::BasicAIProcessor)
+        return this.name_pBasicAIProcessor
+end
 
-    def getGeographicMapCellPathHistoryInfo(self) -> GeographicMapCellPathHistoryInfo:
-        from org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo import GeographicMapCellPathHistoryInfo
-        return self.geographicMapCellPathHistoryInfo
-    
 
-    def setGeographicMapCellPathHistoryInfo(self, geographicMapCellPathHistoryInfo: GeographicMapCellPathHistoryInfo) -> None:
-        from org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo import GeographicMapCellPathHistoryInfo
-        self.geographicMapCellPathHistoryInfo = geographicMapCellPathHistoryInfo
-    
+function setName(this::BasicAIProcessor, name)
+        this.name_pBasicAIProcessor = name
+        nothing
+end
 
-    def getGeographicMapCellHistory(self) -> GeographicMapCellHistory:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        return self.geographicMapCellHistory
-    
 
-    def setGeographicMapCellHistory(self, geographicMapCellHistory: GeographicMapCellHistory) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        self.geographicMapCellHistory = geographicMapCellHistory
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.direction.Direction import Direction
-# from org.allbinary.direction.DirectionFactory import DirectionFactory
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.math.AngleInfo import AngleInfo
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil import GeographicMapDirectionUtil
-# from org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo import GeographicMapCellPathHistoryInfo
+function getGeographicMapCellPathHistoryInfo(this::BasicAIProcessor)
+        return this.geographicMapCellPathHistoryInfo_pBasicAIProcessor
+end
 
+
+function setGeographicMapCellPathHistoryInfo(this::BasicAIProcessor, geographicMapCellPathHistoryInfo::jOverloadType(:GeographicMapCellPathHistoryInfo))
+        this.geographicMapCellPathHistoryInfo_pBasicAIProcessor = geographicMapCellPathHistoryInfo
+        nothing
+end
+
+
+function getGeographicMapCellHistory(this::BasicAIProcessor)
+        return this.geographicMapCellHistory_pBasicAIProcessor
+end
+
+
+function setGeographicMapCellHistory(this::BasicAIProcessor, geographicMapCellHistory::jOverloadType(:GeographicMapCellHistory))
+        this.geographicMapCellHistory_pBasicAIProcessor = geographicMapCellHistory
+        nothing
+end
 

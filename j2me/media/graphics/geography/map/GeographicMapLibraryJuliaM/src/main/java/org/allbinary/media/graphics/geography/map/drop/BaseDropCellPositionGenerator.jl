@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.drop
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-interfaces BaseDropCellPositionGenerator DropCellPositionGeneratorInterface
 
 mutable struct BaseDropCellPositionGenerator <: JObject
     BaseDropCellPositionGenerator() = new()
@@ -36,22 +41,22 @@ end
 
 
 function getName(this::BaseDropCellPositionGenerator)
-        return jClassName(this)
+        return getName(getClass(this))
 end
 
 
-function update(this::BaseDropCellPositionGenerator, allBinaryGameLayerManager, geographicMapInterface)
+function update(this::BaseDropCellPositionGenerator, allBinaryGameLayerManager::jOverloadType(:AllBinaryGameLayerManager), geographicMapInterface::jOverloadType(:BasicGeographicMap))
         nothing
         nothing
 end
 
 
-function isDropAllowedAt(this::BaseDropCellPositionGenerator, geographicMapCellPosition)
+function isDropAllowedAt(this::BaseDropCellPositionGenerator, geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         return true
 end
 
 
-function processTick(this::BaseDropCellPositionGenerator, allBinaryLayerManager)
+function processTick(this::BaseDropCellPositionGenerator, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         nothing
         nothing
 end

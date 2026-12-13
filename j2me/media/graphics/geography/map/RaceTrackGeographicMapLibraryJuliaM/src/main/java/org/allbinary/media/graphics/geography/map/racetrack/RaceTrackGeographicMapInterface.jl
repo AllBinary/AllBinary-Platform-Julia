@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapInterface
+# java-interfaces RaceTrackGeographicMapInterface GeographicMapInterface
 
 # Java interface RaceTrackGeographicMapInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type RaceTrackGeographicMapInterface <: JObject end

@@ -35,7 +35,7 @@ function newGeographicMapCellPositionBaseFactory()
 end
 
 
-function getInstance(this::GeographicMapCellPositionBaseFactory, geographicMapInterface)
-        return newBasicGeographicMapCellPositionFactory(geographicMapInterface)
+function getInstance(this::GeographicMapCellPositionBaseFactory, geographicMapInterface::jOverloadType(:BasicGeographicMap))
+        return AllBinary.newBasicGeographicMapCellPositionFactory(geographicMapInterface)
 end
 

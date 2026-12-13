@@ -14,31 +14,31 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.game.physics.velocity.VelocityProperties
 
 mutable struct VehicleProperties <: JObject
-    velocityProperties::Any
-    vehicleFrictionProperties::Any
-    VehicleProperties() = new()
+    velocityProperties_pVehicleProperties::Any
+    vehicleFrictionProperties_pVehicleProperties::Any
+    VehicleProperties() = new(nothing, nothing)
 end
 
 
 function initFieldsVehicleProperties(this::VehicleProperties)
-    this.velocityProperties = nothing
-    this.vehicleFrictionProperties = nothing
     
     
     nothing
 end
 
 
-function initVehicleProperties(this::VehicleProperties, velocityProperties, vehicleFrictionProperties)
+function initVehicleProperties(this::VehicleProperties, velocityProperties::jOverloadType(:VelocityProperties), vehicleFrictionProperties::jOverloadType(:VehicleFrictionProperties))
         initFieldsVehicleProperties(this)
-        this.velocityProperties = velocityProperties
-        this.vehicleFrictionProperties = vehicleFrictionProperties
+        this.velocityProperties_pVehicleProperties = velocityProperties
+        this.vehicleFrictionProperties_pVehicleProperties = vehicleFrictionProperties
         nothing
 end
 
-function newVehicleProperties(velocityProperties, vehicleFrictionProperties)
+function newVehicleProperties(velocityProperties::jOverloadType(:VelocityProperties), vehicleFrictionProperties::jOverloadType(:VehicleFrictionProperties))
+    initializeJavaClass(VehicleProperties)
     this = VehicleProperties()
     initVehicleProperties(this, velocityProperties, vehicleFrictionProperties)
     this
@@ -46,17 +46,17 @@ end
 
 
 function getVehicleFrictionProperties(this::VehicleProperties)
-        return this.vehicleFrictionProperties
+        return this.vehicleFrictionProperties_pVehicleProperties
 end
 
 
-function setVehicleFrictionProperties(this::VehicleProperties, vehicleFrictionProperties)
-        this.vehicleFrictionProperties = vehicleFrictionProperties
+function setVehicleFrictionProperties(this::VehicleProperties, vehicleFrictionProperties::jOverloadType(:VehicleFrictionProperties))
+        this.vehicleFrictionProperties_pVehicleProperties = vehicleFrictionProperties
         nothing
 end
 
 
 function getVelocityProperties(this::VehicleProperties)
-        return this.velocityProperties
+        return this.velocityProperties_pVehicleProperties
 end
 

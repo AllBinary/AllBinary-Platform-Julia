@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct PlatformKeyFactory <: JObject
     PlatformKeyFactory() = new()
@@ -50,7 +51,7 @@ end
 
 function getInstance(::Type{PlatformKeyFactory})
         if staticGet_instance(PlatformKeyFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(PlatformKeyFactory, newPlatformKeyFactory())
+            staticSet_instance(PlatformKeyFactory, AllBinary.newPlatformKeyFactory())
         end
         return (staticGet_instance(PlatformKeyFactory))
 end
@@ -61,42 +62,42 @@ function getString(this::PlatformKeyFactory, keyCode)
 end
 
 
-function isSubmission(this::PlatformKeyFactory, input)
+function isSubmission(this::PlatformKeyFactory, input::jOverloadType(:Input))
         return AllBinary.isSubmission(AllBinary.getInstance(PCKeyFactory), input)
 end
 
 
-function isDelete(this::PlatformKeyFactory, input)
+function isDelete(this::PlatformKeyFactory, input::jOverloadType(:Input))
         return AllBinary.isDelete(AllBinary.getInstance(PCKeyFactory), input)
 end
 
 
-function isBackSpace(this::PlatformKeyFactory, input)
+function isBackSpace(this::PlatformKeyFactory, input::jOverloadType(:Input))
         return AllBinary.isBackSpace(AllBinary.getInstance(PCKeyFactory), input)
 end
 
 
-function isUp(this::PlatformKeyFactory, input)
+function isUp(this::PlatformKeyFactory, input::jOverloadType(:Input))
         return AllBinary.isUp(AllBinary.getInstance(PCKeyFactory), input)
 end
 
 
-function isDown(this::PlatformKeyFactory, input)
+function isDown(this::PlatformKeyFactory, input::jOverloadType(:Input))
         return AllBinary.isDown(AllBinary.getInstance(PCKeyFactory), input)
 end
 
 
-function isEnter(this::PlatformKeyFactory, input)
+function isEnter(this::PlatformKeyFactory, input::jOverloadType(:Input))
         return AllBinary.isEnter(AllBinary.getInstance(PCKeyFactory), input)
 end
 
 
-function isLeft(this::PlatformKeyFactory, input)
+function isLeft(this::PlatformKeyFactory, input::jOverloadType(:Input))
         return AllBinary.isLeft(AllBinary.getInstance(PCKeyFactory), input)
 end
 
 
-function isRight(this::PlatformKeyFactory, input)
+function isRight(this::PlatformKeyFactory, input::jOverloadType(:Input))
         return AllBinary.isRight(AllBinary.getInstance(PCKeyFactory), input)
 end
 

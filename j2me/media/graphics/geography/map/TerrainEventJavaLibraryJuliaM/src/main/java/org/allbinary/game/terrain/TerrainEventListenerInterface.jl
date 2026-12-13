@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.terrain
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces TerrainEventListenerInterface EventListenerInterface
 
 # Java interface TerrainEventListenerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type TerrainEventListenerInterface <: JObject end

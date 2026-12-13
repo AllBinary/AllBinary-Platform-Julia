@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.bounds.event
+# java-import org.allbinary.graphics.Rectangle
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct BoundsChangeEvent <: JObject
@@ -26,12 +28,13 @@ function initFieldsBoundsChangeEvent(this::BoundsChangeEvent)
 end
 
 
-function initBoundsChangeEvent(this::BoundsChangeEvent, rectangle)
-        initAllBinaryEventObject(this, rectangle)
+function initBoundsChangeEvent(this::BoundsChangeEvent, rectangle::jOverloadType(:Rectangle))
+        jInitBase(:AllBinaryEventObject, this, rectangle)
         nothing
 end
 
-function newBoundsChangeEvent(rectangle)
+function newBoundsChangeEvent(rectangle::jOverloadType(:Rectangle))
+    initializeJavaClass(BoundsChangeEvent)
     this = BoundsChangeEvent()
     initBoundsChangeEvent(this, rectangle)
     this

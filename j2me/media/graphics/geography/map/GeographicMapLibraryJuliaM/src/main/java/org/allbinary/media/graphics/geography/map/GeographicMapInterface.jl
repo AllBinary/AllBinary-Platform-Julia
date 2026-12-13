@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-import org.allbinary.game.layer.AllBinaryTiledLayer
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.layer.Layer
 
 # Java interface GeographicMapInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type GeographicMapInterface <: JObject end

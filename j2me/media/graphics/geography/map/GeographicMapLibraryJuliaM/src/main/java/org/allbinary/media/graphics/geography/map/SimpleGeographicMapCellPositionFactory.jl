@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-interfaces SimpleGeographicMapCellPositionFactory GeographicMapCellPositionFactoryInterface
 
 mutable struct SimpleGeographicMapCellPositionFactory <: JObject
     SimpleGeographicMapCellPositionFactory() = new()
@@ -24,7 +25,7 @@ const SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONSe
 function staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(::Type{SimpleGeographicMapCellPositionFactory})
     if !SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet[]
         SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet[] = true
-        SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue[] = newGeographicMapCellPosition(-Int32(1), -Int32(1), -Int32(1), -Int32(1), -Int32(1), -Int32(1))
+        SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue[] = AllBinary.newGeographicMapCellPosition(-(1 % Int32), -(1 % Int32), -(1 % Int32), -(1 % Int32), -(1 % Int32), -(1 % Int32))
     end
     SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue[]
 end
@@ -48,7 +49,7 @@ function newSimpleGeographicMapCellPositionFactory()
 end
 
 
-function getInstance(this::SimpleGeographicMapCellPositionFactory, geographicMapInterface, i_column, i_row, columns, rows, width, height)
-        return newGeographicMapCellPosition(i_column, i_row, columns, rows, width, height)
+function getInstance(this::SimpleGeographicMapCellPositionFactory, geographicMapInterface::jOverloadType(:BasicGeographicMap), i_column, i_row, columns, rows, width, height)
+        return AllBinary.newGeographicMapCellPosition(i_column, i_row, columns, rows, width, height)
 end
 

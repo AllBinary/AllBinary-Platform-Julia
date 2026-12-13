@@ -14,6 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.animation.RotationAnimation
+# java-import org.allbinary.game.identification.Group
+# java-import org.allbinary.logic.math.BasicDecimal
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking
+# java-import org.allbinary.util.BasicArrayList
+# java-interfaces NullVehicleLayer VehicleLayerInterface
 
 mutable struct NullVehicleLayer <: JObject
     NullVehicleLayer() = new()
@@ -24,7 +32,7 @@ const NullVehicleLayer_NULL_VEHICLE_LAYERSet = Ref(false)
 function staticGet_NULL_VEHICLE_LAYER(::Type{NullVehicleLayer})
     if !NullVehicleLayer_NULL_VEHICLE_LAYERSet[]
         NullVehicleLayer_NULL_VEHICLE_LAYERSet[] = true
-        NullVehicleLayer_NULL_VEHICLE_LAYERValue[] = newNullVehicleLayer()
+        NullVehicleLayer_NULL_VEHICLE_LAYERValue[] = AllBinary.newNullVehicleLayer()
     end
     NullVehicleLayer_NULL_VEHICLE_LAYERValue[]
 end
@@ -181,7 +189,7 @@ function getRotationAnimationInterface(this::NullVehicleLayer)
 end
 
 
-function setRotationAnimationInterface(this::NullVehicleLayer, animationInterface)
+function setRotationAnimationInterface(this::NullVehicleLayer, animationInterface::jOverloadType(:RotationAnimation))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
@@ -224,13 +232,13 @@ function setGeographicMapCellHistoryArray(this::NullVehicleLayer, geographicMapC
 end
 
 
-function paint(this::NullVehicleLayer, graphics)
+function paint(this::NullVehicleLayer, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
 
 
-function paintThreed(this::NullVehicleLayer, graphics)
+function paintThreed(this::NullVehicleLayer, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end

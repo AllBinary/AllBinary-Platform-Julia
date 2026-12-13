@@ -1,11 +1,14 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
+# java-import org.allbinary.logic.util.cache.BaseBasicArrayListCache
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListS
 
 # extends BaseBasicArrayListCache: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct BasicGeographicMapExtractedPathCacheFactory <: JObject
-    maxConcurrentPaths::Int32
-    maxPaths::Int32
-    BasicGeographicMapExtractedPathCacheFactory() = new()
+    maxConcurrentPaths_pBasicGeographicMapExtractedPathCacheFactory::Int32
+    maxPaths_pBasicGeographicMapExtractedPathCacheFactory::Int32
+    BasicGeographicMapExtractedPathCacheFactory() = new(Int32(0), Int32(0))
 end
 
 const BasicGeographicMapExtractedPathCacheFactory_instanceValue = Ref{Any}(nothing)
@@ -13,7 +16,7 @@ const BasicGeographicMapExtractedPathCacheFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{BasicGeographicMapExtractedPathCacheFactory})
     if !BasicGeographicMapExtractedPathCacheFactory_instanceSet[]
         BasicGeographicMapExtractedPathCacheFactory_instanceSet[] = true
-        BasicGeographicMapExtractedPathCacheFactory_instanceValue[] = newBasicGeographicMapExtractedPathCacheFactory()
+        BasicGeographicMapExtractedPathCacheFactory_instanceValue[] = AllBinary.newBasicGeographicMapExtractedPathCacheFactory()
     end
     BasicGeographicMapExtractedPathCacheFactory_instanceValue[]
 end
@@ -23,10 +26,8 @@ function staticSet_instance(::Type{BasicGeographicMapExtractedPathCacheFactory},
 end
 
 function initFieldsBasicGeographicMapExtractedPathCacheFactory(this::BasicGeographicMapExtractedPathCacheFactory)
-    this.maxConcurrentPaths = Int32(0)
-    this.maxPaths = Int32(0)
-    this.maxConcurrentPaths = Int32(0)
-    this.maxPaths = Int32(0)
+    
+    
     nothing
 end
 
@@ -37,13 +38,14 @@ end
 
 
 function initBasicGeographicMapExtractedPathCacheFactory(this::BasicGeographicMapExtractedPathCacheFactory)
-        initBaseBasicArrayListCache(this)
+        jInitBase(:BaseBasicArrayListCache, this)
         initFieldsBasicGeographicMapExtractedPathCacheFactory(this)
         nothing
         nothing
 end
 
 function newBasicGeographicMapExtractedPathCacheFactory()
+    initializeJavaClass(BasicGeographicMapExtractedPathCacheFactory)
     this = BasicGeographicMapExtractedPathCacheFactory()
     initBasicGeographicMapExtractedPathCacheFactory(this)
     this
@@ -51,34 +53,34 @@ end
 
 
 function init(this::BasicGeographicMapExtractedPathCacheFactory, maxConcurrentPaths, maxPaths)
-        if maxConcurrentPaths != this.maxConcurrentPaths
+        if maxConcurrentPaths != this.maxConcurrentPaths_pBasicGeographicMapExtractedPathCacheFactory
             let
                 local index::Int32 = maxConcurrentPaths
-                while index >= this.maxConcurrentPaths
+                while index >= this.maxConcurrentPaths_pBasicGeographicMapExtractedPathCacheFactory
                 try
-                AllBinary.add(this.list, newBasicArrayListS(maxPaths))
+                AllBinary.add(this.list, AllBinary.newBasicArrayListS(maxPaths))
                 finally
                     index -= Int32(1)
                 end
                 end
             end
-            this.maxConcurrentPaths = maxConcurrentPaths
+            this.maxConcurrentPaths_pBasicGeographicMapExtractedPathCacheFactory = maxConcurrentPaths
         end
-        this.maxPaths = maxPaths
+        this.maxPaths_pBasicGeographicMapExtractedPathCacheFactory = maxPaths
         nothing
 end
 
 
 function getPath(this::BasicGeographicMapExtractedPathCacheFactory)
-        if AllBinary.size(this.list) > Int32(0)
-            return (AllBinary.removeAt(this.list, Int32(0)))
+        if AllBinary.size(this.list) > (0 % Int32)
+            return (AllBinary.removeAt(this.list, (0 % Int32)))
         else
-            return newBasicArrayListS(this.maxPaths)
+            return AllBinary.newBasicArrayListS(this.maxPaths_pBasicGeographicMapExtractedPathCacheFactory)
         end
 end
 
 
-function release(this::BasicGeographicMapExtractedPathCacheFactory, list)
+function release(this::BasicGeographicMapExtractedPathCacheFactory, list::jOverloadType(:BasicArrayList))
         AllBinary.clear(list)
         AllBinary.add(this.list, list)
         nothing

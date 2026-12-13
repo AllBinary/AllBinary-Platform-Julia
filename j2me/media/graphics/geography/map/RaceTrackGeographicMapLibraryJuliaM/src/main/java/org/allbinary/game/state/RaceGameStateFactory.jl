@@ -14,12 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.state
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct RaceGameStateFactory <: JObject
     START_GAME_STATE::Any
     YELLOW_LIGHT_GAME_STATE::Any
     RED_LIGHT_GAME_STATE::Any
-    RaceGameStateFactory() = new()
+    RaceGameStateFactory() = new(nothing, nothing, nothing)
 end
 
 const RaceGameStateFactory_instanceValue = Ref{Any}(nothing)
@@ -37,9 +38,6 @@ function staticSet_instance(::Type{RaceGameStateFactory}, value)
 end
 
 function initFieldsRaceGameStateFactory(this::RaceGameStateFactory)
-    this.START_GAME_STATE = nothing
-    this.YELLOW_LIGHT_GAME_STATE = nothing
-    this.RED_LIGHT_GAME_STATE = nothing
     this.START_GAME_STATE = AllBinary.createGameState(AllBinary.getInstance(GameStateFactory), "START_GAME_STATE")
     this.YELLOW_LIGHT_GAME_STATE = AllBinary.createGameState(AllBinary.getInstance(GameStateFactory), "YELLOW_LIGHT_GAME_STATE")
     this.RED_LIGHT_GAME_STATE = AllBinary.createGameState(AllBinary.getInstance(GameStateFactory), "RED_LIGHT_GAME_STATE")
@@ -59,7 +57,7 @@ end
 
 function getInstance(::Type{RaceGameStateFactory})
         if staticGet_instance(RaceGameStateFactory) === AllBinary.getInstance(NullUtil).NULL_OBJECT
-            staticSet_instance(RaceGameStateFactory, newRaceGameStateFactory())
+            staticSet_instance(RaceGameStateFactory, AllBinary.newRaceGameStateFactory())
         end
         return (staticGet_instance(RaceGameStateFactory))
 end

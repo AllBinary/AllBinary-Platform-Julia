@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-import org.allbinary.graphics.CellPosition
+# java-import org.allbinary.util.ABHashtable
 
 # extends BasicGeographicMapCellPositionFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CachingGeographicMapCellPositionFactory <: JObject
@@ -26,12 +28,13 @@ function initFieldsCachingGeographicMapCellPositionFactory(this::CachingGeograph
 end
 
 
-function initCachingGeographicMapCellPositionFactory(this::CachingGeographicMapCellPositionFactory, geographicMapInterface)
-        initBasicGeographicMapCellPositionFactory(this, geographicMapInterface)
+function initCachingGeographicMapCellPositionFactory(this::CachingGeographicMapCellPositionFactory, geographicMapInterface::jOverloadType(:BasicGeographicMap))
+        jInitBase(:BasicGeographicMapCellPositionFactory, this, geographicMapInterface)
         nothing
 end
 
-function newCachingGeographicMapCellPositionFactory(geographicMapInterface)
+function newCachingGeographicMapCellPositionFactory(geographicMapInterface::jOverloadType(:BasicGeographicMap))
+    initializeJavaClass(CachingGeographicMapCellPositionFactory)
     this = CachingGeographicMapCellPositionFactory()
     initCachingGeographicMapCellPositionFactory(this, geographicMapInterface)
     this

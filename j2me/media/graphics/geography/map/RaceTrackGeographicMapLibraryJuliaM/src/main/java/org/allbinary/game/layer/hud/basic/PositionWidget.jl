@@ -14,34 +14,38 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.hud.basic
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.game.graphics.hud.BasicHud
+# java-import org.allbinary.graphics.color.BasicColor
 
 #super.paint(graphics, positionString, currentPostString, offset2, offset);
 # extends BasicHud: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PositionWidget <: JObject
-    position::Int32
-    positionString::Any
-    PositionWidget() = new()
+    position_pPositionWidget::Int32
+    positionString_pPositionWidget::Any
+    PositionWidget() = new(Int32(0), nothing)
 end
 
 
 function initFieldsPositionWidget(this::PositionWidget)
-    this.position = Int32(0)
-    this.positionString = nothing
-    this.position = Int32(0)
-    this.positionString = AllBinary.getInstance(StringUtil).EMPTY_STRING
+    
+    this.positionString_pPositionWidget = AllBinary.getInstance(StringUtil).EMPTY_STRING
     nothing
 end
 
 
-function initPositionWidget(this::PositionWidget, position, location, direction, basicColor)
-        initBasicHud(this, location, direction, Int32(2), basicColor)
+function initPositionWidget(this::PositionWidget, position, location, direction, basicColor::jOverloadType(:BasicColor))
+        jInitBase(:BasicHud, this, location, direction, (2 % Int32), basicColor)
         initFieldsPositionWidget(this)
-        this.updateMaxHeight = Int32(10)
-        this.updateMaxWidth = Int32(40)
+        this.updateMaxHeight = (10 % Int32)
+        this.updateMaxWidth = (40 % Int32)
         nothing
 end
 
-function newPositionWidget(position, location, direction, basicColor)
+function newPositionWidget(position, location, direction, basicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(PositionWidget)
     this = PositionWidget()
     initPositionWidget(this, position, location, direction, basicColor)
     this
@@ -49,31 +53,31 @@ end
 
 
 function get(this::PositionWidget)
-        return this.position
+        return this.position_pPositionWidget
 end
 
 
 function set(this::PositionWidget, position)
-        this.position = position
-        this.positionString = AllBinary.toString(PositionWidget, AllBinary.get(this))
+        this.position_pPositionWidget = position
+        this.positionString_pPositionWidget = AllBinary.toString(PositionWidget, AllBinary.get(this))
         nothing
 end
 
 
-function paint(this::PositionWidget, graphics)
-        AllBinary.paintString(this, graphics, this.positionString)
+function paint(this::PositionWidget, graphics::jOverloadType(:Graphics))
+        jSuperInvoke(AllBinary.paintString, BasicHud, this, graphics, this.positionString_pPositionWidget)
         nothing
 end
 
 
 function toString(::Type{PositionWidget}, position)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, jstr(position))
-        if position == Int32(1)
+        if position == (1 % Int32)
             AllBinary.append(stringBuffer, "st")
-        elseif position == Int32(2)
+        elseif position == (2 % Int32)
             AllBinary.append(stringBuffer, "nd")
-        elseif position == Int32(3)
+        elseif position == (3 % Int32)
             AllBinary.append(stringBuffer, "rd")
         else
             AllBinary.append(stringBuffer, "th")

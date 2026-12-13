@@ -14,13 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct ImageTypeUtil <: JObject
     PNG::Any
     JPG::Any
     GIF::Any
     list::Any
-    ImageTypeUtil() = new()
+    ImageTypeUtil() = new(nothing, nothing, nothing, nothing)
 end
 
 const ImageTypeUtil_SINGLETONValue = Ref{Any}(nothing)
@@ -28,7 +30,7 @@ const ImageTypeUtil_SINGLETONSet = Ref(false)
 function staticGet_SINGLETON(::Type{ImageTypeUtil})
     if !ImageTypeUtil_SINGLETONSet[]
         ImageTypeUtil_SINGLETONSet[] = true
-        ImageTypeUtil_SINGLETONValue[] = newImageTypeUtil()
+        ImageTypeUtil_SINGLETONValue[] = AllBinary.newImageTypeUtil()
     end
     ImageTypeUtil_SINGLETONValue[]
 end
@@ -38,14 +40,10 @@ function staticSet_SINGLETON(::Type{ImageTypeUtil}, value)
 end
 
 function initFieldsImageTypeUtil(this::ImageTypeUtil)
-    this.PNG = nothing
-    this.JPG = nothing
-    this.GIF = nothing
-    this.list = nothing
     this.PNG = "png"
     this.JPG = "jpg"
     this.GIF = "gif"
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -59,6 +57,7 @@ function initImageTypeUtil(this::ImageTypeUtil)
 end
 
 function newImageTypeUtil()
+    initializeJavaClass(ImageTypeUtil)
     this = ImageTypeUtil()
     initImageTypeUtil(this)
     this
@@ -68,11 +67,11 @@ end
 function isSupported(this::ImageTypeUtil, mediaFileType)
         mediaFileType = Base.lowercase(mediaFileType)
         let
-            local index::Int32 = AllBinary.size(this.list) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = AllBinary.size(this.list) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             local name = (AllBinary.get(this.list, index))
-            if jCompareTo(mediaFileType, name) == Int32(0)
+            if jCompareTo(mediaFileType, name) == (0 % Int32)
                 return true
             end
             finally

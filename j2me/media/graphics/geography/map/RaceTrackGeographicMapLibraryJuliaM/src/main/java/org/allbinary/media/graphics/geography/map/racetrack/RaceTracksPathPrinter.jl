@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.string.CommonLabels
 
 mutable struct RaceTracksPathPrinter <: JObject
     RaceTracksPathPrinter() = new()
@@ -35,14 +39,14 @@ function newRaceTracksPathPrinter()
 end
 
 
-function printPath(this::RaceTracksPathPrinter, list)
+function printPath(this::RaceTracksPathPrinter, list::jOverloadType(:BasicArrayList))
         local size::Int32 = AllBinary.size(list)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             local anyType = AllBinary.get(list, index)
-            AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(newStringMaker(), "pathList.add(cellPositionFactory.getInstance"), AllBinary.toString(anyType)), ");")), this, "printPath")
+            AllBinary.put(PreLogUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "pathList.add(cellPositionFactory.getInstance"), AllBinary.toString(anyType)), ");")), this, "printPath")
             finally
                 index += Int32(1)
             end
@@ -52,13 +56,13 @@ function printPath(this::RaceTracksPathPrinter, list)
 end
 
 
-function printPaths(this::RaceTracksPathPrinter, list)
+function printPaths(this::RaceTracksPathPrinter, list::jOverloadType(:BasicArrayList))
         local size::Int32 = AllBinary.size(list)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
-            Base.println(jstr(AllBinary.toString(AllBinary.append(AllBinary.appendint(AllBinary.append(newStringMaker(), " Path "), index), AllBinary.getInstance(CommonLabels).COLON_SEP))))
+            Base.println(jstr(AllBinary.toString(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), " Path "), index), AllBinary.getInstance(CommonLabels).COLON_SEP))))
             AllBinary.printPath(this, (AllBinary.get(list, index)))
             finally
                 index += Int32(1)

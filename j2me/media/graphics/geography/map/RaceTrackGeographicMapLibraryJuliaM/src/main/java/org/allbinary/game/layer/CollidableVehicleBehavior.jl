@@ -14,48 +14,53 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.game.layer.pickup.PickedUpLayerInterface
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.game.collision.CollidableInterfaceCompositeInterface
+# java-import org.allbinary.game.collision.CollisionType
+# java-import org.allbinary.game.collision.CollisionTypeFactory
+# java-import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior
+# java-import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
 
 # extends CollidableDestroyableDamageableBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CollidableVehicleBehavior <: JObject
     totalImpactVelocity::Int64
-    halfImpactVelocityX::Int64
-    halfImpactVelocityY::Int64
-    CollidableVehicleBehavior() = new()
+    halfImpactVelocityX_pCollidableVehicleBehavior::Int64
+    halfImpactVelocityY_pCollidableVehicleBehavior::Int64
+    CollidableVehicleBehavior() = new(Int64(0), Int64(0), Int64(0))
 end
 
 
 function initFieldsCollidableVehicleBehavior(this::CollidableVehicleBehavior)
     this.totalImpactVelocity = Int64(0)
-    this.halfImpactVelocityX = Int64(0)
-    this.halfImpactVelocityY = Int64(0)
-    this.totalImpactVelocity = Int64(0)
-    this.halfImpactVelocityX = Int64(0)
-    this.halfImpactVelocityY = Int64(0)
+    
+    
     nothing
 end
 
 
 function initCollidableVehicleBehavior(this::CollidableVehicleBehavior, collidable)
-        initCollidableDestroyableDamageableBehavior(this, collidable)
+        jInitBase(:CollidableDestroyableDamageableBehavior, this, collidable)
         initFieldsCollidableVehicleBehavior(this)
         nothing
 end
 
 function newCollidableVehicleBehavior(collidable)
+    initializeJavaClass(CollidableVehicleBehavior)
     this = CollidableVehicleBehavior()
     initCollidableVehicleBehavior(this, collidable)
     this
 end
 
 
-function collide(this::CollidableVehicleBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function collide(this::CollidableVehicleBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableCompositeLayer))
         local collisionTypeFactory = AllBinary.getInstance(CollisionTypeFactory)
         local collisionType = AllBinary.getCollisionTypeWith(AllBinary.getCollidableInferface(collidableInterfaceCompositeInterface), ownerLayer)
         if collisionType === collisionTypeFactory.PICKUP
             local collidableDestroyableDamageableLayer = ((ownerLayer))
             AllBinary.doPickupLayer(AllBinary.getPickupBehavior(collidableDestroyableDamageableLayer), (collidableInterfaceCompositeInterface))
         elseif collisionType === collisionTypeFactory.COLLISION
-            AllBinary.collide(this, ownerLayer, collidableInterfaceCompositeInterface)
+            jSuperInvoke(AllBinary.collide, CollidableDestroyableDamageableBehavior, this, ownerLayer, collidableInterfaceCompositeInterface)
         else
             AllBinary.collideVehicle(this, ownerLayer, (collidableInterfaceCompositeInterface))
         end
@@ -63,29 +68,29 @@ function collide(this::CollidableVehicleBehavior, ownerLayer, collidableInterfac
 end
 
 
-function collideInterface(this::CollidableVehicleBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function collideInterface(this::CollidableVehicleBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableInterfaceCompositeInterface))
         AllBinary.log(ForcedLogUtil, "Don't Use Interface Version It Is Slower", this)
         nothing
 end
 
 
-function collideVehicle(this::CollidableVehicleBehavior, ownerLayer, vehiclePropertiesCompositeInterface)
+function collideVehicle(this::CollidableVehicleBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), vehiclePropertiesCompositeInterface::jOverloadType(:VehiclePropertiesCompositeInterface))
         local ownerVehicleLayerInterface = ((ownerLayer))
         local ownerVehicleProperties = AllBinary.getVehicleProperties(ownerVehicleLayerInterface)
         local vehicleProperties = AllBinary.getVehicleProperties(vehiclePropertiesCompositeInterface)
         local impactVelocityX::Int64 = AllBinary.getUnscaled(AllBinary.getVelocityXBasicDecimalP(AllBinary.getVelocityProperties(ownerVehicleProperties))) - AllBinary.getUnscaled(AllBinary.getVelocityXBasicDecimalP(AllBinary.getVelocityProperties(vehicleProperties)))
         local impactVelocityY::Int64 = AllBinary.getUnscaled(AllBinary.getVelocityYBasicDecimalP(AllBinary.getVelocityProperties(ownerVehicleProperties))) - AllBinary.getUnscaled(AllBinary.getVelocityYBasicDecimalP(AllBinary.getVelocityProperties(vehicleProperties)))
-        if impactVelocityX != Int64(0)
-            this.halfImpactVelocityX = (impactVelocityX >> Int32(1))
-            AllBinary.addlong(AllBinary.getVelocityXBasicDecimalP(AllBinary.getVelocityProperties(ownerVehicleProperties)), this.halfImpactVelocityX)
-            AllBinary.addlong(AllBinary.getVelocityXBasicDecimalP(AllBinary.getVelocityProperties(vehicleProperties)), this.halfImpactVelocityX)
+        if impactVelocityX != (0 % Int64)
+            this.halfImpactVelocityX_pCollidableVehicleBehavior = (impactVelocityX >> (1 % Int32))
+            AllBinary.addlong(AllBinary.getVelocityXBasicDecimalP(AllBinary.getVelocityProperties(ownerVehicleProperties)), this.halfImpactVelocityX_pCollidableVehicleBehavior)
+            AllBinary.addlong(AllBinary.getVelocityXBasicDecimalP(AllBinary.getVelocityProperties(vehicleProperties)), this.halfImpactVelocityX_pCollidableVehicleBehavior)
         else
             nothing
         end
-        if impactVelocityY != Int64(0)
-            this.halfImpactVelocityY = (impactVelocityY >> Int32(1))
-            AllBinary.addlong(AllBinary.getVelocityYBasicDecimalP(AllBinary.getVelocityProperties(ownerVehicleProperties)), this.halfImpactVelocityY)
-            AllBinary.addlong(AllBinary.getVelocityXBasicDecimalP(AllBinary.getVelocityProperties(vehicleProperties)), this.halfImpactVelocityY)
+        if impactVelocityY != (0 % Int64)
+            this.halfImpactVelocityY_pCollidableVehicleBehavior = (impactVelocityY >> (1 % Int32))
+            AllBinary.addlong(AllBinary.getVelocityYBasicDecimalP(AllBinary.getVelocityProperties(ownerVehicleProperties)), this.halfImpactVelocityY_pCollidableVehicleBehavior)
+            AllBinary.addlong(AllBinary.getVelocityXBasicDecimalP(AllBinary.getVelocityProperties(vehicleProperties)), this.halfImpactVelocityY_pCollidableVehicleBehavior)
         else
             nothing
         end
@@ -96,7 +101,7 @@ function collideVehicle(this::CollidableVehicleBehavior, ownerLayer, vehicleProp
 end
 
 
-function collideFriction(this::CollidableVehicleBehavior, vehiclePropertiesCompositeInterface)
+function collideFriction(this::CollidableVehicleBehavior, vehiclePropertiesCompositeInterface::jOverloadType(:VehiclePropertiesCompositeInterface))
         local vehicleFrictionProperties = AllBinary.getVehicleFrictionProperties(AllBinary.getVehicleProperties(vehiclePropertiesCompositeInterface))
         AllBinary.friction(AllBinary.getVehicleFrictionProperties(AllBinary.getVehicleProperties(vehiclePropertiesCompositeInterface)), AllBinary.getVelocityProperties(AllBinary.getVehicleProperties(vehiclePropertiesCompositeInterface)), AllBinary.getCrashFrictionNominator(vehicleFrictionProperties))
         nothing

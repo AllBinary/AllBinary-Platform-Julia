@@ -14,11 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-import org.allbinary.logic.communication.log.LogUtil
 
 mutable struct GeographicMapCellTypeFactory <: JObject
     logUtil::Any
-    geographicMapCellTypeArray::Any
-    GeographicMapCellTypeFactory() = new()
+    geographicMapCellTypeArray_pGeographicMapCellTypeFactory::Any
+    GeographicMapCellTypeFactory() = new(nothing, nothing)
 end
 
 const GeographicMapCellTypeFactory_instanceValue = Ref{Any}(nothing)
@@ -26,7 +27,7 @@ const GeographicMapCellTypeFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GeographicMapCellTypeFactory})
     if !GeographicMapCellTypeFactory_instanceSet[]
         GeographicMapCellTypeFactory_instanceSet[] = true
-        GeographicMapCellTypeFactory_instanceValue[] = newGeographicMapCellTypeFactory()
+        GeographicMapCellTypeFactory_instanceValue[] = AllBinary.newGeographicMapCellTypeFactory()
     end
     GeographicMapCellTypeFactory_instanceValue[]
 end
@@ -36,10 +37,8 @@ function staticSet_instance(::Type{GeographicMapCellTypeFactory}, value)
 end
 
 function initFieldsGeographicMapCellTypeFactory(this::GeographicMapCellTypeFactory)
-    this.logUtil = nothing
-    this.geographicMapCellTypeArray = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.geographicMapCellTypeArray = jNewArray(Any, Int32(512), nothing)
+    this.geographicMapCellTypeArray_pGeographicMapCellTypeFactory = jNewArray(Any, (512 % Int32), nothing)
     nothing
 end
 
@@ -60,12 +59,12 @@ end
 
 
 function get(this::GeographicMapCellTypeFactory, type_)
-        return this.geographicMapCellTypeArray[type_ + 1]
+        return this.geographicMapCellTypeArray_pGeographicMapCellTypeFactory[type_ + 1]
 end
 
 
 function getGeographicMapCellTypeArray(this::GeographicMapCellTypeFactory)
-        return this.geographicMapCellTypeArray
+        return this.geographicMapCellTypeArray_pGeographicMapCellTypeFactory
 end
 
 
@@ -84,7 +83,7 @@ function getEmptyType(this::GeographicMapCellTypeFactory)
 end
 
 
-function isPath(this::GeographicMapCellTypeFactory, cellType)
+function isPath(this::GeographicMapCellTypeFactory, cellType::jOverloadType(:GeographicMapCellType))
         throw(jNewException("RuntimeException", ""))
 end
 

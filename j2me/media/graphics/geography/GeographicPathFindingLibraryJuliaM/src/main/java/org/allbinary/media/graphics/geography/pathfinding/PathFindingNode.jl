@@ -14,24 +14,28 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory
+# java-import org.allbinary.string.CommonLabels
 
 mutable struct PathFindingNode <: JObject
     parent::Any
     geographicMapCellPosition::Any
-    PathFindingNode() = new()
+    PathFindingNode() = new(nothing, nothing)
 end
 
 
 function initFieldsPathFindingNode(this::PathFindingNode)
-    this.parent = nothing
-    this.geographicMapCellPosition = nothing
     this.parent = AllBinary.getInstance(NullUtil).NULL_OBJECT
     this.geographicMapCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
     nothing
 end
 
 
-function initPathFindingNode(this::PathFindingNode, parent, geographicMapCellPosition)
+function initPathFindingNode(this::PathFindingNode, parent, geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         initFieldsPathFindingNode(this)
         this.parent = parent
         AllBinary.setGeographicMapCellPositionP(this, geographicMapCellPosition)
@@ -41,7 +45,8 @@ function initPathFindingNode(this::PathFindingNode, parent, geographicMapCellPos
         nothing
 end
 
-function newPathFindingNode(parent, geographicMapCellPosition)
+function newPathFindingNode(parent, geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
+    initializeJavaClass(PathFindingNode)
     this = PathFindingNode()
     initPathFindingNode(this, parent, geographicMapCellPosition)
     this
@@ -53,15 +58,15 @@ function getParentP(this::PathFindingNode)
 end
 
 
-function setGeographicMapCellPositionP(this::PathFindingNode, geographicMapCellPosition)
+function setGeographicMapCellPositionP(this::PathFindingNode, geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         this.geographicMapCellPosition = geographicMapCellPosition
         nothing
 end
 
 
 function toString(this::PathFindingNode)
-        local stringBuffer = newStringMaker()
-        AllBinary.append(stringBuffer, jClassName(this))
+        local stringBuffer = AllBinary.newStringMaker()
+        AllBinary.append(stringBuffer, getName(getClass(this)))
         AllBinary.append(stringBuffer, AllBinary.getInstance(CommonLabels).COLON_SEP)
         AllBinary.append(stringBuffer, " Path: ")
         AllBinary.append(stringBuffer, AllBinary.toString(this.geographicMapCellPosition))

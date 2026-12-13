@@ -14,11 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.hud
+# java-import org.allbinary.logic.string.StringMaker
 
 mutable struct LapInfo <: JObject
-    numberOfLaps::Int32
-    totalLaps::Int32
-    LapInfo() = new()
+    numberOfLaps_pLapInfo::Int32
+    totalLaps_pLapInfo::Int32
+    LapInfo() = new(Int32(0), Int32(0))
 end
 
 const LapInfo_NULL_LAP_INFOValue = Ref{Any}(nothing)
@@ -26,7 +27,7 @@ const LapInfo_NULL_LAP_INFOSet = Ref(false)
 function staticGet_NULL_LAP_INFO(::Type{LapInfo})
     if !LapInfo_NULL_LAP_INFOSet[]
         LapInfo_NULL_LAP_INFOSet[] = true
-        LapInfo_NULL_LAP_INFOValue[] = newLapInfo(-Int32(1))
+        LapInfo_NULL_LAP_INFOValue[] = AllBinary.newLapInfo(-(1 % Int32))
     end
     LapInfo_NULL_LAP_INFOValue[]
 end
@@ -36,8 +37,6 @@ function staticSet_NULL_LAP_INFO(::Type{LapInfo}, value)
 end
 
 function initFieldsLapInfo(this::LapInfo)
-    this.numberOfLaps = Int32(0)
-    this.totalLaps = Int32(0)
     
     
     nothing
@@ -46,12 +45,13 @@ end
 
 function initLapInfo(this::LapInfo, totalLaps)
         initFieldsLapInfo(this)
-        this.totalLaps = totalLaps
-        this.numberOfLaps = Int32(1)
+        this.totalLaps_pLapInfo = totalLaps
+        this.numberOfLaps_pLapInfo = (1 % Int32)
         nothing
 end
 
 function newLapInfo(totalLaps)
+    initializeJavaClass(LapInfo)
     this = LapInfo()
     initLapInfo(this, totalLaps)
     this
@@ -59,23 +59,23 @@ end
 
 
 function add(this::LapInfo)
-        this.numberOfLaps += Int32(1)
+        this.numberOfLaps_pLapInfo += Int32(1)
         nothing
 end
 
 
 function getCurrentLap(this::LapInfo)
-        return this.numberOfLaps
+        return this.numberOfLaps_pLapInfo
 end
 
 
 function getTotalLaps(this::LapInfo)
-        return this.totalLaps
+        return this.totalLaps_pLapInfo
 end
 
 
 function isDone(this::LapInfo)
-        if this.numberOfLaps >= this.totalLaps
+        if this.numberOfLaps_pLapInfo >= this.totalLaps_pLapInfo
             return true
         end
         return false
@@ -83,7 +83,7 @@ end
 
 
 function toString(this::LapInfo)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "isDone: ")
         AllBinary.appendboolean(stringBuffer, AllBinary.isDone(this))
         AllBinary.append(stringBuffer, " CurrentLap: ")

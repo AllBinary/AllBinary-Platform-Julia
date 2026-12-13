@@ -18,7 +18,7 @@
 mutable struct PathFindingNodeCostInfoData <: JObject
     MAX_TOTAL_COST::Int32
     MAX_NODE_COST::Int32
-    PathFindingNodeCostInfoData() = new()
+    PathFindingNodeCostInfoData() = new(Int32(0), Int32(0))
 end
 
 const PathFindingNodeCostInfoData_instanceValue = Ref{Any}(nothing)
@@ -26,7 +26,7 @@ const PathFindingNodeCostInfoData_instanceSet = Ref(false)
 function staticGet_instance(::Type{PathFindingNodeCostInfoData})
     if !PathFindingNodeCostInfoData_instanceSet[]
         PathFindingNodeCostInfoData_instanceSet[] = true
-        PathFindingNodeCostInfoData_instanceValue[] = newPathFindingNodeCostInfoData()
+        PathFindingNodeCostInfoData_instanceValue[] = AllBinary.newPathFindingNodeCostInfoData()
     end
     PathFindingNodeCostInfoData_instanceValue[]
 end
@@ -36,10 +36,8 @@ function staticSet_instance(::Type{PathFindingNodeCostInfoData}, value)
 end
 
 function initFieldsPathFindingNodeCostInfoData(this::PathFindingNodeCostInfoData)
-    this.MAX_TOTAL_COST = Int32(0)
-    this.MAX_NODE_COST = Int32(0)
     this.MAX_TOTAL_COST = staticGet_MAX_VALUE(Integer)
-    this.MAX_NODE_COST = staticGet_MAX_VALUE(Integer) ÷ Int32(10000)
+    this.MAX_NODE_COST = jDivide(staticGet_MAX_VALUE(Integer), (10000 % Int32))
     nothing
 end
 
@@ -56,6 +54,7 @@ function initPathFindingNodeCostInfoData(this::PathFindingNodeCostInfoData)
 end
 
 function newPathFindingNodeCostInfoData()
+    initializeJavaClass(PathFindingNodeCostInfoData)
     this = PathFindingNodeCostInfoData()
     initPathFindingNodeCostInfoData(this)
     this

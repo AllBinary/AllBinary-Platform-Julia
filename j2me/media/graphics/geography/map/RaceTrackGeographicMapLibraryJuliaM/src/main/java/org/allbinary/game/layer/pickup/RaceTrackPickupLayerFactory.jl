@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerFactoryInterface
+# java-interfaces RaceTrackPickupLayerFactory AllBinaryLayerFactoryInterface
 
 mutable struct RaceTrackPickupLayerFactory <: JObject
     RaceTrackPickupLayerFactory() = new()
@@ -36,6 +39,6 @@ end
 
 
 function getInstance(this::RaceTrackPickupLayerFactory)
-        return newRaceTrackPickupLayer()
+        return AllBinary.newRaceTrackPickupLayer()
 end
 

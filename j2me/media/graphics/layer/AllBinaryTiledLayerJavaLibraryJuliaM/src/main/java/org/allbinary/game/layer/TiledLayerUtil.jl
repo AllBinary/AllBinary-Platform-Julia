@@ -24,7 +24,7 @@ const TiledLayerUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{TiledLayerUtil})
     if !TiledLayerUtil_instanceSet[]
         TiledLayerUtil_instanceSet[] = true
-        TiledLayerUtil_instanceValue[] = newTiledLayerUtil()
+        TiledLayerUtil_instanceValue[] = AllBinary.newTiledLayerUtil()
     end
     TiledLayerUtil_instanceValue[]
 end
@@ -53,7 +53,7 @@ function getInstance(::Type{TiledLayerUtil})
 end
 
 
-function keepOnBorderdMapX(this::TiledLayerUtil, terrainTiledLayer, x, width, mapBorderBufferWidth)
+function keepOnBorderdMapX(this::TiledLayerUtil, terrainTiledLayer::jOverloadType(:AllBinaryTiledLayer), x, width, mapBorderBufferWidth)
         local newX::Int32 = x
         local maxRight::Int32 = AllBinary.getWidth(terrainTiledLayer) - width - mapBorderBufferWidth
         if x + width > maxRight
@@ -66,7 +66,7 @@ function keepOnBorderdMapX(this::TiledLayerUtil, terrainTiledLayer, x, width, ma
 end
 
 
-function keepOnBorderdMapY(this::TiledLayerUtil, terrainTiledLayer, y, height, mapBorderBufferHeight)
+function keepOnBorderdMapY(this::TiledLayerUtil, terrainTiledLayer::jOverloadType(:AllBinaryTiledLayer), y, height, mapBorderBufferHeight)
         local newY::Int32 = y
         local maxBottom::Int32 = AllBinary.getHeight(terrainTiledLayer) - height - mapBorderBufferHeight
         if y + height > maxBottom
@@ -79,27 +79,27 @@ function keepOnBorderdMapY(this::TiledLayerUtil, terrainTiledLayer, y, height, m
 end
 
 
-function keepOnMapX(this::TiledLayerUtil, terrainTiledLayer, x, width)
+function keepOnMapX(this::TiledLayerUtil, terrainTiledLayer::jOverloadType(:AllBinaryTiledLayer), x, width)
         local newX::Int32 = x
         local maxRight::Int32 = AllBinary.getWidth(terrainTiledLayer) - width
         if x >= maxRight
             newX = maxRight
         end
-        if x < Int32(0)
-            newX = Int32(0)
+        if x < (0 % Int32)
+            newX = (0 % Int32)
         end
         return newX
 end
 
 
-function keepOnMapY(this::TiledLayerUtil, terrainTiledLayer, y, height)
+function keepOnMapY(this::TiledLayerUtil, terrainTiledLayer::jOverloadType(:AllBinaryTiledLayer), y, height)
         local newY::Int32 = y
         local maxBottom::Int32 = AllBinary.getHeight(terrainTiledLayer) - height
         if y >= maxBottom
             newY = maxBottom
         end
-        if y < Int32(0)
-            newY = Int32(0)
+        if y < (0 % Int32)
+            newY = (0 % Int32)
         end
         return newY
 end

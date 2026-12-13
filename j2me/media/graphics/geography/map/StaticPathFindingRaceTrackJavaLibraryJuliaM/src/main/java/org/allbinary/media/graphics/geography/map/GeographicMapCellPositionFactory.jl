@@ -14,11 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.game.layer.AllBinaryTiledLayer
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.util.ABHashtable
 
 # extends GeographicMapCellPositionBaseFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GeographicMapCellPositionFactory <: JObject
     logUtil::Any
-    GeographicMapCellPositionFactory() = new()
+    GeographicMapCellPositionFactory() = new(nothing)
 end
 
 const GeographicMapCellPositionFactory_hashtableValue = Ref{Any}(nothing)
@@ -36,13 +42,12 @@ function staticSet_hashtable(::Type{GeographicMapCellPositionFactory}, value)
 end
 
 function initFieldsGeographicMapCellPositionFactory(this::GeographicMapCellPositionFactory)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
 
 function initGeographicMapCellPositionFactory(this::GeographicMapCellPositionFactory)
-    initGeographicMapCellPositionBaseFactory(this)
+    jInitBase(:GeographicMapCellPositionBaseFactory, this)
     initFieldsGeographicMapCellPositionFactory(this)
 end
 
@@ -53,17 +58,17 @@ function newGeographicMapCellPositionFactory()
 end
 
 
-function getInstance(this::GeographicMapCellPositionFactory, geographicMapInterface)
+function getInstance(this::GeographicMapCellPositionFactory, geographicMapInterface::jOverloadType(:BasicGeographicMap))
         local commonStrings = AllBinary.getInstance(CommonStrings)
         local allBinaryTiledLayer = AllBinary.getAllBinaryTiledLayer(geographicMapInterface)
         local geographicMapCellPositionFactoryCanBeNull = AllBinary.get(staticGet_hashtable(GeographicMapCellPositionFactory), AllBinary.getDataId(allBinaryTiledLayer))
         if geographicMapCellPositionFactoryCanBeNull === nothing
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Creating GeographicMapCellPositionFactory for TileLayer: "), ((AllBinary.intValue(AllBinary.getDataId(allBinaryTiledLayer))) % Int32))), this, commonStrings.GET_INSTANCE)
-            geographicMapCellPositionFactoryCanBeNull = newBasicGeographicMapCellPositionFactory(geographicMapInterface)
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "Creating GeographicMapCellPositionFactory for TileLayer: "), jNarrow(Int32, AllBinary.intValue(AllBinary.getDataId(allBinaryTiledLayer))))), this, commonStrings.GET_INSTANCE)
+            geographicMapCellPositionFactoryCanBeNull = AllBinary.newBasicGeographicMapCellPositionFactory(geographicMapInterface)
             AllBinary.put(staticGet_hashtable(GeographicMapCellPositionFactory), AllBinary.getDataId(allBinaryTiledLayer), geographicMapCellPositionFactoryCanBeNull)
             return (geographicMapCellPositionFactoryCanBeNull)
         else
-            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Reusing GeographicMapCellPositionFactory for TileLayer: "), ((AllBinary.intValue(AllBinary.getDataId(allBinaryTiledLayer))) % Int32))), this, commonStrings.GET_INSTANCE)
+            AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "Reusing GeographicMapCellPositionFactory for TileLayer: "), jNarrow(Int32, AllBinary.intValue(AllBinary.getDataId(allBinaryTiledLayer))))), this, commonStrings.GET_INSTANCE)
             return (geographicMapCellPositionFactoryCanBeNull)
         end
 end

@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.scroller
+# java-import org.allbinary.ai.ArtificialIntelligenceInterface
+# java-import org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces TerrainPatrolAIFactory ArtificialIntelligenceInterfaceFactoryInterface
 
 mutable struct TerrainPatrolAIFactory <: JObject
     TerrainPatrolAIFactory() = new()
@@ -35,8 +42,8 @@ function newTerrainPatrolAIFactory()
 end
 
 
-function getInstance(this::TerrainPatrolAIFactory, hashtable, ownerLayerInterface, gameInput)
-        AllBinary.put(hashtable, staticGet_MAX_DISTANCE(BasePatrolAI), AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(220)))
-        return newTerrainPatrolAI(hashtable, ownerLayerInterface, gameInput)
+function getInstance(this::TerrainPatrolAIFactory, hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        AllBinary.put(hashtable, staticGet_MAX_DISTANCE(BasePatrolAI), AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (220 % Int32)))
+        return AllBinary.newTerrainPatrolAI(hashtable, ownerLayerInterface, gameInput)
 end
 

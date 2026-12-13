@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData
 
 # extends RaceTrackGeographicMapCellTypeFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct EmptyRaceRaceTrackGeographicMapCellTypeFactory <: JObject
@@ -25,7 +27,7 @@ const EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet = Ref(false)
 function staticGet_instanceC(::Type{EmptyRaceRaceTrackGeographicMapCellTypeFactory})
     if !EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet[]
         EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet[] = true
-        EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue[] = newEmptyRaceRaceTrackGeographicMapCellTypeFactory()
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue[] = AllBinary.newEmptyRaceRaceTrackGeographicMapCellTypeFactory()
     end
     EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue[]
 end
@@ -45,16 +47,17 @@ end
 
 
 function initEmptyRaceRaceTrackGeographicMapCellTypeFactory(this::EmptyRaceRaceTrackGeographicMapCellTypeFactory)
-        initRaceTrackGeographicMapCellTypeFactory(this)
+        jInitBase(:RaceTrackGeographicMapCellTypeFactory, this)
         initFieldsEmptyRaceRaceTrackGeographicMapCellTypeFactory(this)
         local commonStrings = AllBinary.getInstance(CommonStrings)
-        this.EMPTY_CELL_TYPE = newRaceTrackGeographicMapCellType(commonStrings.EMPTY, Int32(0), AllBinary.getInstance(PathFindingNodeCostInfoData).MAX_NODE_COST, Int32(1))
-        this.EASY_CELL_TYPE = newRaceTrackGeographicMapCellType("Easy", Int32(19), Int32(1), Int32(0))
+        this.EMPTY_CELL_TYPE = AllBinary.newRaceTrackGeographicMapCellType(commonStrings.EMPTY, (0 % Int32), AllBinary.getInstance(PathFindingNodeCostInfoData).MAX_NODE_COST, (1 % Int32))
+        this.EASY_CELL_TYPE = AllBinary.newRaceTrackGeographicMapCellType("Easy", (19 % Int32), (1 % Int32), (0 % Int32))
         this.FINISH_LINE_ROAD_CELL_TYPE = this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
         nothing
 end
 
 function newEmptyRaceRaceTrackGeographicMapCellTypeFactory()
+    initializeJavaClass(EmptyRaceRaceTrackGeographicMapCellTypeFactory)
     this = EmptyRaceRaceTrackGeographicMapCellTypeFactory()
     initEmptyRaceRaceTrackGeographicMapCellTypeFactory(this)
     this

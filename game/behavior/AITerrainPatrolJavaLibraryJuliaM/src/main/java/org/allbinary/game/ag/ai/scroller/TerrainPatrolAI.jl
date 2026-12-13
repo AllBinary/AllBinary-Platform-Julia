@@ -14,36 +14,45 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.scroller
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.game.terrain.BasicTerrainInfo
+# java-import org.allbinary.game.terrain.TerrainEvent
+# java-import org.allbinary.game.terrain.TerrainEventCircularStaticPool
+# java-import org.allbinary.game.terrain.TerrainEventHandler
+# java-import org.allbinary.game.terrain.TerrainEventListener
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.math.Angle
+# java-import org.allbinary.math.AngleFactory
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
 
 # extends PacePatrolAI: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TerrainPatrolAI <: JObject
     terrainEventListener::Any
     DOWN::Any
     CLIFF::Any
-    TerrainPatrolAI() = new()
+    TerrainPatrolAI() = new(nothing, nothing, nothing)
 end
 
 
 function initFieldsTerrainPatrolAI(this::TerrainPatrolAI)
-    this.terrainEventListener = nothing
-    this.DOWN = nothing
-    this.CLIFF = nothing
-    this.terrainEventListener = newTerrainEventListener()
+    this.terrainEventListener = AllBinary.newTerrainEventListener()
     this.DOWN = AllBinary.getInstance(AngleFactory).DOWN
-    this.CLIFF = newBasicTerrainInfo(this.DOWN)
+    this.CLIFF = AllBinary.newBasicTerrainInfo(this.DOWN)
     nothing
 end
 
 
-function initTerrainPatrolAI(this::TerrainPatrolAI, hashtable, ownerLayerInterface, gameInput)
-        initPacePatrolAI(this, hashtable, ownerLayerInterface, gameInput)
+function initTerrainPatrolAI(this::TerrainPatrolAI, hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        jInitBase(:PacePatrolAI, this, hashtable, ownerLayerInterface, gameInput)
         initFieldsTerrainPatrolAI(this)
         AllBinary.addListener(AllBinary.getInstance(TerrainEventHandler, ownerLayerInterface), this.terrainEventListener)
         AllBinary.onTerrainEvent(this.terrainEventListener, AllBinary.getNext(AllBinary.getInstance(TerrainEventCircularStaticPool), this.CLIFF))
         nothing
 end
 
-function newTerrainPatrolAI(hashtable, ownerLayerInterface, gameInput)
+function newTerrainPatrolAI(hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+    initializeJavaClass(TerrainPatrolAI)
     this = TerrainPatrolAI()
     initTerrainPatrolAI(this, hashtable, ownerLayerInterface, gameInput)
     this
@@ -51,7 +60,7 @@ end
 
 
 function update(this::TerrainPatrolAI)
-        AllBinary.update(this)
+        jSuperInvoke(AllBinary.update, PacePatrolAI, this)
         AllBinary.changeDirectionIfCliffReached(this)
         nothing
 end
@@ -61,7 +70,7 @@ function changeDirectionIfCliffReached(this::TerrainPatrolAI)
         local list = AllBinary.getList(this.terrainEventListener)
         local size::Int32 = AllBinary.size(list)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             local terrainEvent = (AllBinary.removeAt(list, index))

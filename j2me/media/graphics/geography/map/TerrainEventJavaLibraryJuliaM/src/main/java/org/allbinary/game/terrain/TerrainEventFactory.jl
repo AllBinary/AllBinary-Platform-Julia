@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.terrain
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.AllBinaryEventObjectFactoryInterface
+# java-interfaces TerrainEventFactory AllBinaryEventObjectFactoryInterface
 
 mutable struct TerrainEventFactory <: JObject
     TerrainEventFactory() = new()
@@ -32,6 +36,7 @@ function initTerrainEventFactory(this::TerrainEventFactory)
 end
 
 function newTerrainEventFactory()
+    initializeJavaClass(TerrainEventFactory)
     this = TerrainEventFactory()
     initTerrainEventFactory(this)
     this
@@ -39,6 +44,6 @@ end
 
 
 function getInstance(this::TerrainEventFactory)
-        return newTerrainEvent(AllBinary.getInstance(NullUtil).NULL_OBJECT)
+        return AllBinary.newTerrainEvent(AllBinary.getInstance(NullUtil).NULL_OBJECT)
 end
 

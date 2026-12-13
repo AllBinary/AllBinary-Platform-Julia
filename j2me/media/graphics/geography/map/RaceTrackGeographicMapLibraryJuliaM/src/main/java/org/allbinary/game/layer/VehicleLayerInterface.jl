@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.animation.RotationAnimation
+# java-import org.allbinary.layer.LayerInterface
+# java-import org.allbinary.logic.math.BasicDecimal
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking
+# java-interfaces VehicleLayerInterface LayerInterface VehiclePropertiesCompositeInterface
 
 # Java interface VehicleLayerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type VehicleLayerInterface <: JObject end

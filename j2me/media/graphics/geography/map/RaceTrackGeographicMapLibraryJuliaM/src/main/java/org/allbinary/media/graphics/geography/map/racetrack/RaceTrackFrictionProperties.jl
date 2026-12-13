@@ -14,17 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.game.physics.friction.FrictionData
 
 mutable struct RaceTrackFrictionProperties <: JObject
-    ROAD_FRICTION_NOMINATOR::Int32
-    GROUND_FRICTION_NOMINATOR::Int32
-    RaceTrackFrictionProperties() = new()
+    ROAD_FRICTION_NOMINATOR_pRaceTrackFrictionProperties::Int32
+    GROUND_FRICTION_NOMINATOR_pRaceTrackFrictionProperties::Int32
+    RaceTrackFrictionProperties() = new(Int32(0), Int32(0))
 end
 
 
 function initFieldsRaceTrackFrictionProperties(this::RaceTrackFrictionProperties)
-    this.ROAD_FRICTION_NOMINATOR = Int32(0)
-    this.GROUND_FRICTION_NOMINATOR = Int32(0)
     
     
     nothing
@@ -33,12 +32,13 @@ end
 
 function initRaceTrackFrictionProperties(this::RaceTrackFrictionProperties, roadFriction, groundFriction)
         initFieldsRaceTrackFrictionProperties(this)
-        this.ROAD_FRICTION_NOMINATOR = AllBinary.getFrictionDenominator(FrictionData) - roadFriction
-        this.GROUND_FRICTION_NOMINATOR = AllBinary.getFrictionDenominator(FrictionData) - groundFriction
+        this.ROAD_FRICTION_NOMINATOR_pRaceTrackFrictionProperties = AllBinary.getFrictionDenominator(FrictionData) - roadFriction
+        this.GROUND_FRICTION_NOMINATOR_pRaceTrackFrictionProperties = AllBinary.getFrictionDenominator(FrictionData) - groundFriction
         nothing
 end
 
 function newRaceTrackFrictionProperties(roadFriction, groundFriction)
+    initializeJavaClass(RaceTrackFrictionProperties)
     this = RaceTrackFrictionProperties()
     initRaceTrackFrictionProperties(this, roadFriction, groundFriction)
     this
@@ -46,11 +46,11 @@ end
 
 
 function getRoadFrictionNominator(this::RaceTrackFrictionProperties)
-        return this.ROAD_FRICTION_NOMINATOR
+        return this.ROAD_FRICTION_NOMINATOR_pRaceTrackFrictionProperties
 end
 
 
 function getGroundFrictionNominator(this::RaceTrackFrictionProperties)
-        return this.GROUND_FRICTION_NOMINATOR
+        return this.GROUND_FRICTION_NOMINATOR_pRaceTrackFrictionProperties
 end
 

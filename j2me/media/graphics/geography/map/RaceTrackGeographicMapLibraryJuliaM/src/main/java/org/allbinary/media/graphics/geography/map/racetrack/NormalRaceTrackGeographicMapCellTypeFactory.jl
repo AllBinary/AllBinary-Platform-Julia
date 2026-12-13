@@ -25,7 +25,7 @@ const NormalRaceTrackGeographicMapCellTypeFactory_instanceCSet = Ref(false)
 function staticGet_instanceC(::Type{NormalRaceTrackGeographicMapCellTypeFactory})
     if !NormalRaceTrackGeographicMapCellTypeFactory_instanceCSet[]
         NormalRaceTrackGeographicMapCellTypeFactory_instanceCSet[] = true
-        NormalRaceTrackGeographicMapCellTypeFactory_instanceCValue[] = newNormalRaceTrackGeographicMapCellTypeFactory()
+        NormalRaceTrackGeographicMapCellTypeFactory_instanceCValue[] = AllBinary.newNormalRaceTrackGeographicMapCellTypeFactory()
     end
     NormalRaceTrackGeographicMapCellTypeFactory_instanceCValue[]
 end
@@ -45,7 +45,7 @@ end
 
 
 function initNormalRaceTrackGeographicMapCellTypeFactory(this::NormalRaceTrackGeographicMapCellTypeFactory)
-        initRaceTrackGeographicMapCellTypeFactory(this)
+        jInitBase(:RaceTrackGeographicMapCellTypeFactory, this)
         initFieldsNormalRaceTrackGeographicMapCellTypeFactory(this)
         this.EMPTY_CELL_TYPE = AllBinary.getInstance(EmptyRaceRaceTrackGeographicMapCellTypeFactory).EMPTY_CELL_TYPE
         this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE
@@ -54,6 +54,7 @@ function initNormalRaceTrackGeographicMapCellTypeFactory(this::NormalRaceTrackGe
 end
 
 function newNormalRaceTrackGeographicMapCellTypeFactory()
+    initializeJavaClass(NormalRaceTrackGeographicMapCellTypeFactory)
     this = NormalRaceTrackGeographicMapCellTypeFactory()
     initNormalRaceTrackGeographicMapCellTypeFactory(this)
     this

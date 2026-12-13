@@ -14,28 +14,32 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.view
+# java-import org.allbinary.game.layer.AllBinaryTiledLayer
+# java-import org.allbinary.layer.Layer
+# java-import org.allbinary.layer.NullLayer
+# java-import org.allbinary.view.ViewPosition
 
 # extends ViewPosition: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TileLayerPositionIntoViewPosition <: JObject
-    tiledLayer::Any
-    TileLayerPositionIntoViewPosition() = new()
+    tiledLayer_pTileLayerPositionIntoViewPosition::Any
+    TileLayerPositionIntoViewPosition() = new(nothing)
 end
 
 
 function initFieldsTileLayerPositionIntoViewPosition(this::TileLayerPositionIntoViewPosition)
-    this.tiledLayer = nothing
-    this.tiledLayer = AllBinary.getInstance(NullLayer)
+    this.tiledLayer_pTileLayerPositionIntoViewPosition = AllBinary.getInstance(NullLayer)
     nothing
 end
 
 
 function initTileLayerPositionIntoViewPosition(this::TileLayerPositionIntoViewPosition)
-        initViewPosition(this, Int32(0), Int32(0), Int32(0))
+        jInitBase(:ViewPosition, this, (0 % Int32), (0 % Int32), (0 % Int32))
         initFieldsTileLayerPositionIntoViewPosition(this)
         nothing
 end
 
 function newTileLayerPositionIntoViewPosition()
+    initializeJavaClass(TileLayerPositionIntoViewPosition)
     this = TileLayerPositionIntoViewPosition()
     initTileLayerPositionIntoViewPosition(this)
     this
@@ -43,22 +47,22 @@ end
 
 
 function getX(this::TileLayerPositionIntoViewPosition)
-        return AllBinary.getX(this) - AllBinary.getXP(this.tiledLayer)
+        return jSuperInvoke(AllBinary.getX, ViewPosition, this) - AllBinary.getXP(this.tiledLayer_pTileLayerPositionIntoViewPosition)
 end
 
 
 function getY(this::TileLayerPositionIntoViewPosition)
-        return AllBinary.getY(this) - AllBinary.getYP(this.tiledLayer)
+        return jSuperInvoke(AllBinary.getY, ViewPosition, this) - AllBinary.getYP(this.tiledLayer_pTileLayerPositionIntoViewPosition)
 end
 
 
 function getZ(this::TileLayerPositionIntoViewPosition)
-        return AllBinary.getZ(this) - AllBinary.getZP(this.tiledLayer)
+        return jSuperInvoke(AllBinary.getZ, ViewPosition, this) - AllBinary.getZP(this.tiledLayer_pTileLayerPositionIntoViewPosition)
 end
 
 
-function setTiledLayer(this::TileLayerPositionIntoViewPosition, tiledLayer)
-        this.tiledLayer = tiledLayer
+function setTiledLayer(this::TileLayerPositionIntoViewPosition, tiledLayer::jOverloadType(:AllBinaryTiledLayer))
+        this.tiledLayer_pTileLayerPositionIntoViewPosition = tiledLayer
         nothing
 end
 

@@ -1,95 +1,109 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#=
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+=#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ai.path
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.direction.Direction
+# java-import org.allbinary.direction.DirectionFactory
+# java-import org.allbinary.math.AngleIncrementInfo
+# java-import org.allbinary.math.AngleInfo
 
-from __future__ import annotations
+mutable struct BasicDirectionAIHelper <: JObject
+    name_pBasicDirectionAIHelper::Any
+    angleInfo_pBasicDirectionAIHelper::Any
+    BasicDirectionAIHelper() = new(nothing, nothing)
+end
 
-import math
 
-
-class BasicDirectionAIHelper:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.math.AngleInfo import AngleInfo
-        self.name: str = None
-        self.angleInfo: AngleInfo = None
+function initFieldsBasicDirectionAIHelper(this::BasicDirectionAIHelper)
     
-
-    def __init__(self, name: str, angleInfo: AngleInfo) -> None:
-        from org.allbinary.math.AngleInfo import AngleInfo
-        self._init_fields()
-        self.name = name
-        self.angleInfo = angleInfo
     
+    nothing
+end
 
-    def turnAI(self, frame: int) -> int:
-        from javax.microedition.lcdui.Canvas import Canvas
-        keyDirection: int = -1
-        directionAngle: int = self.angleInfo.getAngleIncrementInfo().getFrameAngle(frame)
-        angle: int = self.angleInfo.getAngle()
-        degrees: int = abs(directionAngle - angle)
-        if degrees < 180:
-            if angle > directionAngle:
-                keyDirection = Canvas.LEFT
-            elif angle < directionAngle:
-                keyDirection = Canvas.RIGHT
-        else:
-            if angle > directionAngle:
-                keyDirection = Canvas.RIGHT
-            elif angle < directionAngle:
-                keyDirection = Canvas.LEFT
+
+function initBasicDirectionAIHelper(this::BasicDirectionAIHelper, name, angleInfo::jOverloadType(:AngleInfo))
+        initFieldsBasicDirectionAIHelper(this)
+        this.name_pBasicDirectionAIHelper = name
+        this.angleInfo_pBasicDirectionAIHelper = angleInfo
+        nothing
+end
+
+function newBasicDirectionAIHelper(name, angleInfo::jOverloadType(:AngleInfo))
+    initializeJavaClass(BasicDirectionAIHelper)
+    this = BasicDirectionAIHelper()
+    initBasicDirectionAIHelper(this, name, angleInfo)
+    this
+end
+
+
+function turnAI(this::BasicDirectionAIHelper, frame)
+        local keyDirection::Int32 = -(1 % Int32)
+        local directionAngle::Int32 = AllBinary.getFrameAngle(AllBinary.getAngleIncrementInfo(this.angleInfo_pBasicDirectionAIHelper), frame)
+        local angle::Int16 = AllBinary.getAngle(this.angleInfo_pBasicDirectionAIHelper)
+        local degrees::Int32 = Base.abs(directionAngle - jNarrow(Int32, angle))
+        if degrees < (180 % Int32)
+            if jNarrow(Int32, angle) > directionAngle
+                keyDirection = staticGet_LEFT(Canvas)
+            elseif jNarrow(Int32, angle) < directionAngle
+                keyDirection = staticGet_RIGHT(Canvas)
+            end
+        else
+            if jNarrow(Int32, angle) > directionAngle
+                keyDirection = staticGet_RIGHT(Canvas)
+            elseif jNarrow(Int32, angle) < directionAngle
+                keyDirection = staticGet_LEFT(Canvas)
+            end
+        end
         return keyDirection
-    
+end
 
-    def getAIKeyPressed(self, frame: int) -> int:
-        from javax.microedition.lcdui.Canvas import Canvas
-        angle: int = ((int(self.angleInfo.getAngleIncrementInfo().getFrameAngle(int(frame))) + 32768) % 65536 - 32768)
-        if self.angleInfo.getAngle() != angle:
-            return self.turnAI(int(frame))
-        else:
-            return Canvas.UP
-    
 
-    def getAIKeyPressedFromDirection(self, geographicMapDirectionData: Direction) -> int:
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.direction.DirectionFactory import DirectionFactory
-        from org.allbinary.math.AngleIncrementInfo import AngleIncrementInfo
-        keyDirection: int = -1
-        angleIncrementInfo: AngleIncrementInfo = self.angleInfo.getAngleIncrementInfo()
-        directionFactory: DirectionFactory = DirectionFactory.getInstance()
-        if geographicMapDirectionData == directionFactory.DOWN:
-            keyDirection = self.getAIKeyPressed(angleIncrementInfo.DOWN_FRAME)
-        elif geographicMapDirectionData == directionFactory.UP:
-            keyDirection = self.getAIKeyPressed(angleIncrementInfo.UP_FRAME)
-        elif geographicMapDirectionData == directionFactory.LEFT:
-            keyDirection = self.getAIKeyPressed(angleIncrementInfo.LEFT_FRAME)
-        elif geographicMapDirectionData == directionFactory.RIGHT:
-            keyDirection = self.getAIKeyPressed(angleIncrementInfo.RIGHT_FRAME)
+function getAIKeyPressed(this::BasicDirectionAIHelper, frame::jOverloadType(:Integer))
+        local angle::Int16 = jNarrow(Int16, AllBinary.getFrameAngle(AllBinary.getAngleIncrementInfo(this.angleInfo_pBasicDirectionAIHelper), AllBinary.intValue(frame)))
+        if AllBinary.getAngle(this.angleInfo_pBasicDirectionAIHelper) != angle
+            return AllBinary.turnAI(this, AllBinary.intValue(frame))
+        else
+            return staticGet_UP(Canvas)
+        end
+end
+
+
+function getAIKeyPressedFromDirection(this::BasicDirectionAIHelper, geographicMapDirectionData::jOverloadType(:Direction))
+        local keyDirection::Int32 = -(1 % Int32)
+        local angleIncrementInfo = AllBinary.getAngleIncrementInfo(this.angleInfo_pBasicDirectionAIHelper)
+        local directionFactory = AllBinary.getInstance(DirectionFactory)
+        if geographicMapDirectionData === directionFactory.DOWN
+            keyDirection = AllBinary.getAIKeyPressed(this, angleIncrementInfo.DOWN_FRAME)
+        elseif geographicMapDirectionData === directionFactory.UP
+            keyDirection = AllBinary.getAIKeyPressed(this, angleIncrementInfo.UP_FRAME)
+        elseif geographicMapDirectionData === directionFactory.LEFT
+            keyDirection = AllBinary.getAIKeyPressed(this, angleIncrementInfo.LEFT_FRAME)
+        elseif geographicMapDirectionData === directionFactory.RIGHT
+            keyDirection = AllBinary.getAIKeyPressed(this, angleIncrementInfo.RIGHT_FRAME)
+        end
         return keyDirection
-    
+end
 
-    def getAngleInfoP(self) -> AngleInfo:
-        from org.allbinary.math.AngleInfo import AngleInfo
-        return self.angleInfo
-    
 
-    def getName(self) -> str:
-        return self.name
-# from javax.microedition.lcdui.Canvas import Canvas
-# from org.allbinary.direction.Direction import Direction
-# from org.allbinary.direction.DirectionFactory import DirectionFactory
-# from org.allbinary.math.AngleIncrementInfo import AngleIncrementInfo
-# from org.allbinary.math.AngleInfo import AngleInfo
+function getAngleInfoP(this::BasicDirectionAIHelper)
+        return this.angleInfo_pBasicDirectionAIHelper
+end
 
+
+function getName(this::BasicDirectionAIHelper)
+        return this.name_pBasicDirectionAIHelper
+end
 

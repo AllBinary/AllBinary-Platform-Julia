@@ -14,29 +14,34 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory
 
 # extends BaseRaceTrackGeographicMap: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RaceTrackGeographicMap <: JObject
-    customMapGenerator::Any
-    RaceTrackGeographicMap() = new()
+    customMapGenerator_pRaceTrackGeographicMap::Any
+    RaceTrackGeographicMap() = new(nothing)
 end
 
 
 function initFieldsRaceTrackGeographicMap(this::RaceTrackGeographicMap)
-    this.customMapGenerator = nothing
     
     nothing
 end
 
 
-function initRaceTrackGeographicMap(this::RaceTrackGeographicMap, raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory, customMapGeneratorBaseFactory)
-        initBaseRaceTrackGeographicMap(this, raceTrackInfo, raceTrackData, AllBinary.getInstance(tiledLayerFactoryInterface, raceTrackInfo, raceTrackData), AllBinary.getInstance(newBasicGeographicMapFactory(), raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
+function initRaceTrackGeographicMap(this::RaceTrackGeographicMap, raceTrackInfo::jOverloadType(:RaceTrackInfo), raceTrackData::jOverloadType(:RaceTrackData), tiledLayerFactoryInterface::jOverloadType(:AllBinaryTiledLayerFactoryInterface), geographicMapCellPositionFactoryInterface::jOverloadType(:GeographicMapCellPositionFactoryInterface), geographicMapCellPositionBaseFactory::jOverloadType(:GeographicMapCellPositionBaseFactory), geographicMapCellTypeFactory::jOverloadType(:GeographicMapCellTypeFactory), customMapGeneratorBaseFactory::jOverloadType(:CustomMapGeneratorBaseFactory))
+        jInitBase(:BaseRaceTrackGeographicMap, this, raceTrackInfo, raceTrackData, AllBinary.getInstance(tiledLayerFactoryInterface, raceTrackInfo, raceTrackData), AllBinary.getInstance(AllBinary.newBasicGeographicMapFactory(), raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
         initFieldsRaceTrackGeographicMap(this)
-        this.customMapGenerator = AllBinary.create(customMapGeneratorBaseFactory, this)
+        this.customMapGenerator_pRaceTrackGeographicMap = AllBinary.create(customMapGeneratorBaseFactory, this)
         nothing
 end
 
-function newRaceTrackGeographicMap(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory, customMapGeneratorBaseFactory)
+function newRaceTrackGeographicMap(raceTrackInfo::jOverloadType(:RaceTrackInfo), raceTrackData::jOverloadType(:RaceTrackData), tiledLayerFactoryInterface::jOverloadType(:AllBinaryTiledLayerFactoryInterface), geographicMapCellPositionFactoryInterface::jOverloadType(:GeographicMapCellPositionFactoryInterface), geographicMapCellPositionBaseFactory::jOverloadType(:GeographicMapCellPositionBaseFactory), geographicMapCellTypeFactory::jOverloadType(:GeographicMapCellTypeFactory), customMapGeneratorBaseFactory::jOverloadType(:CustomMapGeneratorBaseFactory))
+    initializeJavaClass(RaceTrackGeographicMap)
     this = RaceTrackGeographicMap()
     initRaceTrackGeographicMap(this, raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory, customMapGeneratorBaseFactory)
     this
@@ -44,28 +49,28 @@ end
 
 
 function getCustomMapGenerator(this::RaceTrackGeographicMap)
-        return this.customMapGenerator
+        return this.customMapGenerator_pRaceTrackGeographicMap
 end
 
 
-function isValid(this::RaceTrackGeographicMap, geographicMapCellPosition)
-        local customMapArray = AllBinary.getCustomMapArray(this.customMapGenerator)
-        if AllBinary.getColumn(geographicMapCellPosition) >= jArrayLength(customMapArray[Int32(0) + 1])
-            stringBuffer = newStringMaker()
+function isValid(this::RaceTrackGeographicMap, geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
+        local customMapArray = AllBinary.getCustomMapArray(this.customMapGenerator_pRaceTrackGeographicMap)
+        if AllBinary.getColumn(geographicMapCellPosition) >= jArrayLength(customMapArray[(0 % Int32) + 1])
+            stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, "Column: ")
-            AllBinary.appendint(stringBuffer, ((AllBinary.getColumn(geographicMapCellPosition)) % Int32))
+            AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.getColumn(geographicMapCellPosition)))
             AllBinary.append(stringBuffer, " not in: ")
-            AllBinary.appendint(stringBuffer, jArrayLength(customMapArray[Int32(0) + 1]))
+            AllBinary.appendint(stringBuffer, jArrayLength(customMapArray[(0 % Int32) + 1]))
             AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, this.commonStrings.IS_VALID)
-            if AllBinary.getColumn(geographicMapCellPosition) == jArrayLength(customMapArray[Int32(0) + 1])
+            if AllBinary.getColumn(geographicMapCellPosition) == jArrayLength(customMapArray[(0 % Int32) + 1])
                 return true
             else
                 return false
             end
         elseif AllBinary.getRow(geographicMapCellPosition) > jArrayLength(customMapArray)
-            local stringBuffer = newStringMaker()
+            local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, "Row: ")
-            AllBinary.appendint(stringBuffer, ((AllBinary.getRow(geographicMapCellPosition)) % Int32))
+            AllBinary.appendint(stringBuffer, jNarrow(Int32, AllBinary.getRow(geographicMapCellPosition)))
             AllBinary.append(stringBuffer, " not in: ")
             AllBinary.appendint(stringBuffer, jArrayLength(customMapArray))
             AllBinary.putF(this.logUtil, AllBinary.toString(stringBuffer), this, this.commonStrings.IS_VALID)

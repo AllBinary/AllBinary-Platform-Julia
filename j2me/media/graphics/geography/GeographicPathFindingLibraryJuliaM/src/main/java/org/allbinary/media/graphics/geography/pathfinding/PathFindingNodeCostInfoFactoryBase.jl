@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-interfaces PathFindingNodeCostInfoFactoryBase PathFindingNodeCostInfoFactoryBaseInterface
 
 mutable struct PathFindingNodeCostInfoFactoryBase <: JObject
     PathFindingNodeCostInfoFactoryBase() = new()
@@ -24,7 +27,7 @@ const PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTOR
 function staticGet_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(::Type{PathFindingNodeCostInfoFactoryBase})
     if !PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet[]
         PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet[] = true
-        PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue[] = newPathFindingNodeCostInfoFactoryBase()
+        PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue[] = AllBinary.newPathFindingNodeCostInfoFactoryBase()
     end
     PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue[]
 end
@@ -48,13 +51,13 @@ function newPathFindingNodeCostInfoFactoryBase()
 end
 
 
-function create(this::PathFindingNodeCostInfoFactoryBase, geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
+function create(this::PathFindingNodeCostInfoFactoryBase, geographicMapInterface::jOverloadType(:BasicGeographicMap), comingFromGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), costFromStart, costToEnd)
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function getTotalCost(this::PathFindingNodeCostInfoFactoryBase, geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition)
+function getTotalCost(this::PathFindingNodeCostInfoFactoryBase, geographicMapInterface::jOverloadType(:BasicGeographicMap), comingFromGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         throw(jNewException("RuntimeException", ""))
 end
 

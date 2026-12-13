@@ -17,7 +17,7 @@
 
 mutable struct PathData <: JObject
     OFFSET::Int32
-    PathData() = new()
+    PathData() = new(Int32(0))
 end
 
 const PathData_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const PathData_instanceSet = Ref(false)
 function staticGet_instance(::Type{PathData})
     if !PathData_instanceSet[]
         PathData_instanceSet[] = true
-        PathData_instanceValue[] = newPathData()
+        PathData_instanceValue[] = AllBinary.newPathData()
     end
     PathData_instanceValue[]
 end
@@ -35,8 +35,7 @@ function staticSet_instance(::Type{PathData}, value)
 end
 
 function initFieldsPathData(this::PathData)
-    this.OFFSET = Int32(0)
-    this.OFFSET = Int32(400)
+    this.OFFSET = (400 % Int32)
     nothing
 end
 

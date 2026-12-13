@@ -14,63 +14,57 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.NullImage
+# java-import org.allbinary.graphics.CellPosition
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct RaceTrackData <: JObject
-    tileSetImage::Any
-    miniTileSetImage::Any
-    cellWidth::Int32
-    cellHeight::Int32
-    miniCellWidth::Int32
-    miniCellHeight::Int32
-    mapArray::Any
-    cellTypeIdToGeographicMapCellTypeArray::Any
-    NO_OVER_PASSES_ARRAY::Any
-    overPassGeographicMapCellPositionArray::Any
-    id::Any
-    RaceTrackData() = new()
+    tileSetImage_pRaceTrackData::Any
+    miniTileSetImage_pRaceTrackData::Any
+    cellWidth_pRaceTrackData::Int32
+    cellHeight_pRaceTrackData::Int32
+    miniCellWidth_pRaceTrackData::Int32
+    miniCellHeight_pRaceTrackData::Int32
+    mapArray_pRaceTrackData::Any
+    cellTypeIdToGeographicMapCellTypeArray_pRaceTrackData::Any
+    NO_OVER_PASSES_ARRAY_pRaceTrackData::Any
+    overPassGeographicMapCellPositionArray_pRaceTrackData::Any
+    id_pRaceTrackData::Any
+    RaceTrackData() = new(nothing, nothing, Int32(0), Int32(0), Int32(0), Int32(0), nothing, nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsRaceTrackData(this::RaceTrackData)
-    this.tileSetImage = nothing
-    this.miniTileSetImage = nothing
-    this.cellWidth = Int32(0)
-    this.cellHeight = Int32(0)
-    this.miniCellWidth = Int32(0)
-    this.miniCellHeight = Int32(0)
-    this.mapArray = nothing
-    this.cellTypeIdToGeographicMapCellTypeArray = nothing
-    this.NO_OVER_PASSES_ARRAY = nothing
-    this.overPassGeographicMapCellPositionArray = nothing
-    this.id = nothing
-    this.tileSetImage = staticGet_NULL_IMAGE(NullImage)
-    this.miniTileSetImage = staticGet_NULL_IMAGE(NullImage)
-    this.cellWidth = Int32(0)
-    this.cellHeight = Int32(0)
-    this.miniCellWidth = Int32(0)
-    this.miniCellHeight = Int32(0)
-    this.mapArray = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY_ARRAY
-    this.cellTypeIdToGeographicMapCellTypeArray = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY
-    this.NO_OVER_PASSES_ARRAY = jNewArray(Any, Int32(0), nothing)
-    this.overPassGeographicMapCellPositionArray = this.NO_OVER_PASSES_ARRAY
+    this.tileSetImage_pRaceTrackData = staticGet_NULL_IMAGE(NullImage)
+    this.miniTileSetImage_pRaceTrackData = staticGet_NULL_IMAGE(NullImage)
+    this.cellWidth_pRaceTrackData = (0 % Int32)
+    this.cellHeight_pRaceTrackData = (0 % Int32)
+    this.miniCellWidth_pRaceTrackData = (0 % Int32)
+    this.miniCellHeight_pRaceTrackData = (0 % Int32)
+    this.mapArray_pRaceTrackData = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY_ARRAY
+    this.cellTypeIdToGeographicMapCellTypeArray_pRaceTrackData = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY
+    this.NO_OVER_PASSES_ARRAY_pRaceTrackData = jNewArray(Any, (0 % Int32), nothing)
+    this.overPassGeographicMapCellPositionArray_pRaceTrackData = this.NO_OVER_PASSES_ARRAY_pRaceTrackData
     
     nothing
 end
 
 
-function initRaceTrackData(this::RaceTrackData, id, cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray)
+function initRaceTrackData(this::RaceTrackData, id::jOverloadType(:Integer), cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray)
         initFieldsRaceTrackData(this)
-        this.id = id
-        this.cellWidth = cellWidth
-        this.cellHeight = cellHeight
-        this.miniCellWidth = miniCellWidth
-        this.miniCellHeight = miniCellHeight
-        this.mapArray = mapArray
-        this.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
+        this.id_pRaceTrackData = id
+        this.cellWidth_pRaceTrackData = cellWidth
+        this.cellHeight_pRaceTrackData = cellHeight
+        this.miniCellWidth_pRaceTrackData = miniCellWidth
+        this.miniCellHeight_pRaceTrackData = miniCellHeight
+        this.mapArray_pRaceTrackData = mapArray
+        this.cellTypeIdToGeographicMapCellTypeArray_pRaceTrackData = cellTypeIdToGeographicMapCellTypeArray
         nothing
 end
 
-function newRaceTrackData(id, cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray)
+function newRaceTrackData(id::jOverloadType(:Integer), cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray)
+    initializeJavaClass(RaceTrackData)
     this = RaceTrackData()
     initRaceTrackData(this, id, cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray)
     this
@@ -78,111 +72,111 @@ end
 
 
 function setMapArray(this::RaceTrackData, mapArray)
-        this.mapArray = mapArray
+        this.mapArray_pRaceTrackData = mapArray
         nothing
 end
 
 
 function getMapArray(this::RaceTrackData)
-        return this.mapArray
+        return this.mapArray_pRaceTrackData
 end
 
 
 function setCellTypeIdToGeographicMapCellTypeArray(this::RaceTrackData, cellTypeIdToGeographicMapCellTypeArray)
-        this.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
+        this.cellTypeIdToGeographicMapCellTypeArray_pRaceTrackData = cellTypeIdToGeographicMapCellTypeArray
         nothing
 end
 
 
 function getCellTypeIdToGeographicMapCellTypeArray(this::RaceTrackData)
-        return this.cellTypeIdToGeographicMapCellTypeArray
+        return this.cellTypeIdToGeographicMapCellTypeArray_pRaceTrackData
 end
 
 
 function setCellWidth(this::RaceTrackData, cellWidth)
-        this.cellWidth = cellWidth
+        this.cellWidth_pRaceTrackData = cellWidth
         nothing
 end
 
 
 function getCellWidth(this::RaceTrackData)
-        return this.cellWidth
+        return this.cellWidth_pRaceTrackData
 end
 
 
 function setCellHeight(this::RaceTrackData, cellHeight)
-        this.cellHeight = cellHeight
+        this.cellHeight_pRaceTrackData = cellHeight
         nothing
 end
 
 
 function getCellHeight(this::RaceTrackData)
-        return this.cellHeight
+        return this.cellHeight_pRaceTrackData
 end
 
 
 function getOverPassGeographicMapCellPositionArray(this::RaceTrackData)
-        return this.overPassGeographicMapCellPositionArray
+        return this.overPassGeographicMapCellPositionArray_pRaceTrackData
 end
 
 
 function setOverPassGeographicMapCellPositionArray(this::RaceTrackData, overPassGeographicMapCellPositionArray)
-        this.overPassGeographicMapCellPositionArray = overPassGeographicMapCellPositionArray
+        this.overPassGeographicMapCellPositionArray_pRaceTrackData = overPassGeographicMapCellPositionArray
         nothing
 end
 
 
 function getTileSetImage(this::RaceTrackData)
-        return this.tileSetImage
+        return this.tileSetImage_pRaceTrackData
 end
 
 
-function setTileSetImage(this::RaceTrackData, tileSetImage)
-        this.tileSetImage = tileSetImage
+function setTileSetImage(this::RaceTrackData, tileSetImage::jOverloadType(:Image))
+        this.tileSetImage_pRaceTrackData = tileSetImage
         nothing
 end
 
 
 function getMiniTileSetImage(this::RaceTrackData)
-        return this.miniTileSetImage
+        return this.miniTileSetImage_pRaceTrackData
 end
 
 
-function setMiniTileSetImage(this::RaceTrackData, miniTileSetImage)
-        this.miniTileSetImage = miniTileSetImage
+function setMiniTileSetImage(this::RaceTrackData, miniTileSetImage::jOverloadType(:Image))
+        this.miniTileSetImage_pRaceTrackData = miniTileSetImage
         nothing
 end
 
 
 function getMiniCellWidth(this::RaceTrackData)
-        return this.miniCellWidth
+        return this.miniCellWidth_pRaceTrackData
 end
 
 
 function setMiniCellWidth(this::RaceTrackData, miniCellWidth)
-        this.miniCellWidth = miniCellWidth
+        this.miniCellWidth_pRaceTrackData = miniCellWidth
         nothing
 end
 
 
 function getMiniCellHeight(this::RaceTrackData)
-        return this.miniCellHeight
+        return this.miniCellHeight_pRaceTrackData
 end
 
 
 function setMiniCellHeight(this::RaceTrackData, miniCellHeight)
-        this.miniCellHeight = miniCellHeight
+        this.miniCellHeight_pRaceTrackData = miniCellHeight
         nothing
 end
 
 
-function setId(this::RaceTrackData, id)
-        this.id = id
+function setId(this::RaceTrackData, id::jOverloadType(:Integer))
+        this.id_pRaceTrackData = id
         nothing
 end
 
 
 function getId(this::RaceTrackData)
-        return this.id
+        return this.id_pRaceTrackData
 end
 

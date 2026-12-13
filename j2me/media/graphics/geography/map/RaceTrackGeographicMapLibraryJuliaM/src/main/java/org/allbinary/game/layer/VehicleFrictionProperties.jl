@@ -14,22 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.game.physics.FrictionProperties
+# java-import org.allbinary.game.physics.friction.FrictionData
 
 # extends FrictionProperties: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct VehicleFrictionProperties <: JObject
-    TIRE_FRICTION_NOMINATOR::Int32
-    BRAKE_FRICTION_NOMINATOR::Int32
-    AIR_FRICTION_NOMINATOR::Int32
-    CRASH_FRICTION_NOMINATOR::Int32
-    VehicleFrictionProperties() = new()
+    TIRE_FRICTION_NOMINATOR_pVehicleFrictionProperties::Int32
+    BRAKE_FRICTION_NOMINATOR_pVehicleFrictionProperties::Int32
+    AIR_FRICTION_NOMINATOR_pVehicleFrictionProperties::Int32
+    CRASH_FRICTION_NOMINATOR_pVehicleFrictionProperties::Int32
+    VehicleFrictionProperties() = new(Int32(0), Int32(0), Int32(0), Int32(0))
 end
 
 
 function initFieldsVehicleFrictionProperties(this::VehicleFrictionProperties)
-    this.TIRE_FRICTION_NOMINATOR = Int32(0)
-    this.BRAKE_FRICTION_NOMINATOR = Int32(0)
-    this.AIR_FRICTION_NOMINATOR = Int32(0)
-    this.CRASH_FRICTION_NOMINATOR = Int32(0)
     
     
     
@@ -39,16 +37,17 @@ end
 
 
 function initVehicleFrictionProperties(this::VehicleFrictionProperties, tireFriction, brakeFriction, airFriction, crashFriction)
-        initFrictionProperties(this)
+        jInitBase(:FrictionProperties, this)
         initFieldsVehicleFrictionProperties(this)
-        this.TIRE_FRICTION_NOMINATOR = AllBinary.getFrictionDenominator(FrictionData) - tireFriction
-        this.BRAKE_FRICTION_NOMINATOR = AllBinary.getFrictionDenominator(FrictionData) - brakeFriction
-        this.AIR_FRICTION_NOMINATOR = AllBinary.getFrictionDenominator(FrictionData) - airFriction
-        this.CRASH_FRICTION_NOMINATOR = AllBinary.getFrictionDenominator(FrictionData) - crashFriction
+        this.TIRE_FRICTION_NOMINATOR_pVehicleFrictionProperties = AllBinary.getFrictionDenominator(FrictionData) - tireFriction
+        this.BRAKE_FRICTION_NOMINATOR_pVehicleFrictionProperties = AllBinary.getFrictionDenominator(FrictionData) - brakeFriction
+        this.AIR_FRICTION_NOMINATOR_pVehicleFrictionProperties = AllBinary.getFrictionDenominator(FrictionData) - airFriction
+        this.CRASH_FRICTION_NOMINATOR_pVehicleFrictionProperties = AllBinary.getFrictionDenominator(FrictionData) - crashFriction
         nothing
 end
 
 function newVehicleFrictionProperties(tireFriction, brakeFriction, airFriction, crashFriction)
+    initializeJavaClass(VehicleFrictionProperties)
     this = VehicleFrictionProperties()
     initVehicleFrictionProperties(this, tireFriction, brakeFriction, airFriction, crashFriction)
     this
@@ -56,21 +55,21 @@ end
 
 
 function getTireFrictionNominator(this::VehicleFrictionProperties)
-        return this.TIRE_FRICTION_NOMINATOR
+        return this.TIRE_FRICTION_NOMINATOR_pVehicleFrictionProperties
 end
 
 
 function getBrakeFrictionNominator(this::VehicleFrictionProperties)
-        return this.BRAKE_FRICTION_NOMINATOR
+        return this.BRAKE_FRICTION_NOMINATOR_pVehicleFrictionProperties
 end
 
 
 function getAirFrictionNominator(this::VehicleFrictionProperties)
-        return this.AIR_FRICTION_NOMINATOR
+        return this.AIR_FRICTION_NOMINATOR_pVehicleFrictionProperties
 end
 
 
 function getCrashFrictionNominator(this::VehicleFrictionProperties)
-        return this.CRASH_FRICTION_NOMINATOR
+        return this.CRASH_FRICTION_NOMINATOR_pVehicleFrictionProperties
 end
 

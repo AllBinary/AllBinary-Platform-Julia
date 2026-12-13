@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 # Java interface PathFindingNodeCostInfoFactoryBaseInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type PathFindingNodeCostInfoFactoryBaseInterface <: JObject end

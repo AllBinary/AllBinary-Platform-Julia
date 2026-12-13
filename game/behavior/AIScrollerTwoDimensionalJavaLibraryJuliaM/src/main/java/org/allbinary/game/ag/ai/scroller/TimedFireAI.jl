@@ -14,12 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.scroller
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.game.ai.BasicAI
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
+# java-import org.allbinary.time.GameTickTimeDelayHelperFactory
+# java-import org.allbinary.time.TimeDelayHelper
 
 # extends BasicAI: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TimedFireAI <: JObject
     maxFireDelayTimeHelper::Any
-    delay::Int32
-    TimedFireAI() = new()
+    delay_pTimedFireAI::Int32
+    TimedFireAI() = new(nothing, Int32(0))
 end
 
 const TimedFireAI_TIMEValue = Ref{Any}(nothing)
@@ -27,7 +35,7 @@ const TimedFireAI_TIMESet = Ref(false)
 function staticGet_TIME(::Type{TimedFireAI})
     if !TimedFireAI_TIMESet[]
         TimedFireAI_TIMESet[] = true
-        TimedFireAI_TIMEValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(1))
+        TimedFireAI_TIMEValue[] = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (1 % Int32))
     end
     TimedFireAI_TIMEValue[]
 end
@@ -37,33 +45,32 @@ function staticSet_TIME(::Type{TimedFireAI}, value)
 end
 
 function initFieldsTimedFireAI(this::TimedFireAI)
-    this.maxFireDelayTimeHelper = nothing
-    this.delay = Int32(0)
-    this.maxFireDelayTimeHelper = newTimeDelayHelper(Int32(0))
+    this.maxFireDelayTimeHelper = AllBinary.newTimeDelayHelper((0 % Int32))
     
     nothing
 end
 
 
-function initTimedFireAI(this::TimedFireAI, delay, ownerLayerInterface, gameInput)
-        initBasicAI(this, ownerLayerInterface, gameInput)
+function initTimedFireAI(this::TimedFireAI, delay, ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        jInitBase(:BasicAI, this, ownerLayerInterface, gameInput)
         initFieldsTimedFireAI(this)
-        this.delay = delay
+        this.delay_pTimedFireAI = delay
         nothing
 end
 
-function newTimedFireAI(delay, ownerLayerInterface, gameInput)
+function newTimedFireAI(delay, ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+    initializeJavaClass(TimedFireAI)
     this = TimedFireAI()
     initTimedFireAI(this, delay, ownerLayerInterface, gameInput)
     this
 end
 
 
-function processAI(this::TimedFireAI, allBinaryLayerManager)
+function processAI(this::TimedFireAI, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         local timeFiredInterface = (AllBinary.getOwnerLayerInterface(this))
-        if AllBinary.isTime(this.maxFireDelayTimeHelper, AllBinary.getInstance(GameTickTimeDelayHelperFactory).startTime) && AllBinary.getLastFireTime(timeFiredInterface) + this.maxFireDelayTimeHelper.delay < AllBinary.getStartTime(this.maxFireDelayTimeHelper)
-            AllBinary.processKeyAI(this, staticGet_KEY_NUM1(Canvas))
-            this.maxFireDelayTimeHelper.delay = this.delay
+        if AllBinary.isTime(this.maxFireDelayTimeHelper, AllBinary.getInstance(GameTickTimeDelayHelperFactory).startTime) && jAdd(AllBinary.getLastFireTime(timeFiredInterface), this.maxFireDelayTimeHelper.delay) < AllBinary.getStartTime(this.maxFireDelayTimeHelper)
+            jSuperInvoke(AllBinary.processKeyAI, BasicAI, this, staticGet_KEY_NUM1(Canvas))
+            this.maxFireDelayTimeHelper.delay = this.delay_pTimedFireAI
         end
         nothing
 end

@@ -14,38 +14,49 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.scroller
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.game.ai.BasicAI
+# java-import org.allbinary.game.identification.BasicGroupFactory
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.game.layer.identification.GroupLayerManagerListener
+# java-import org.allbinary.game.layer.weapon.WeaponLayer
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.logic.math.MathUtil
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
 
 # extends BasicAI: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct FlockingAI <: JObject
-    allowedDistance::Int32
-    FlockingAI() = new()
+    allowedDistance_pFlockingAI::Int32
+    FlockingAI() = new(Int32(0))
 end
 
 
 function initFieldsFlockingAI(this::FlockingAI)
-    this.allowedDistance = Int32(0)
     
     nothing
 end
 
 
-function initFlockingAI(this::FlockingAI, hashtable, ownerLayerInterface, gameInput)
-        initBasicAI(this, ownerLayerInterface, gameInput)
+function initFlockingAI(this::FlockingAI, hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        jInitBase(:BasicAI, this, ownerLayerInterface, gameInput)
         initFieldsFlockingAI(this)
         local allowedDistance = (AllBinary.get(hashtable, staticGet_MAX_DISTANCE(BasePatrolAI)))
-        this.allowedDistance = AllBinary.intValue(allowedDistance)
+        this.allowedDistance_pFlockingAI = AllBinary.intValue(allowedDistance)
         nothing
 end
 
-function newFlockingAI(hashtable, ownerLayerInterface, gameInput)
+function newFlockingAI(hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+    initializeJavaClass(FlockingAI)
     this = FlockingAI()
     initFlockingAI(this, hashtable, ownerLayerInterface, gameInput)
     this
 end
 
 
-function processAI(this::FlockingAI, allBinaryLayerManager)
-        local maxDistance::Int32 = Int32(0)
+function processAI(this::FlockingAI, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
+        local maxDistance::Int32 = (0 % Int32)
         local farAllbinaryLayer = staticGet_NULL_ALLBINARY_LAYER(AllBinaryLayer)
         local groupLayerManagerListener = AllBinary.getInstance(GroupLayerManagerListener)
         local list = AllBinary.getList(groupLayerManagerListener, AllBinary.getInstance(BasicGroupFactory).ENEMY)
@@ -53,7 +64,7 @@ function processAI(this::FlockingAI, allBinaryLayerManager)
         local allBinaryLayer = nothing
         local ownerLayerInterface = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             allBinaryLayer = (AllBinary.get(list, index))
@@ -62,7 +73,7 @@ function processAI(this::FlockingAI, allBinaryLayerManager)
                 if distance > maxDistance
                     maxDistance = distance
                     farAllbinaryLayer = allBinaryLayer
-                    if distance > this.allowedDistance
+                    if distance > this.allowedDistance_pFlockingAI
                         break
                     end
                 end
@@ -72,7 +83,7 @@ function processAI(this::FlockingAI, allBinaryLayerManager)
             end
             end
         end
-        if maxDistance > this.allowedDistance
+        if maxDistance > this.allowedDistance_pFlockingAI
             if farAllbinaryLayer !== staticGet_NULL_ALLBINARY_LAYER(AllBinaryLayer)
                 ownerLayerInterface = AllBinary.getOwnerLayerInterface(this)
                 if AllBinary.getXP(farAllbinaryLayer) < AllBinary.getXP(ownerLayerInterface)
@@ -90,12 +101,12 @@ function processAI(this::FlockingAI, allBinaryLayerManager)
 end
 
 
-function getXYDistance(this::FlockingAI, allBinaryLayer)
+function getXYDistance(this::FlockingAI, allBinaryLayer::jOverloadType(:AllBinaryLayer))
         local ownerLayerInterface = AllBinary.getOwnerLayerInterface(this)
-        local xTotalDistance::Int32 = (AllBinary.getXP(allBinaryLayer) + AllBinary.getHalfWidth(allBinaryLayer)) - (AllBinary.getXP(ownerLayerInterface) + AllBinary.getHalfWidth(ownerLayerInterface))
-        local yTotalDistance::Int32 = (AllBinary.getYP(allBinaryLayer) + AllBinary.getHalfHeight(allBinaryLayer)) - (AllBinary.getYP(ownerLayerInterface) + AllBinary.getHalfHeight(ownerLayerInterface))
+        local xTotalDistance::Int32 = (jAdd(AllBinary.getXP(allBinaryLayer), AllBinary.getHalfWidth(allBinaryLayer))) - (jAdd(AllBinary.getXP(ownerLayerInterface), AllBinary.getHalfWidth(ownerLayerInterface)))
+        local yTotalDistance::Int32 = (jAdd(AllBinary.getYP(allBinaryLayer), AllBinary.getHalfHeight(allBinaryLayer))) - (jAdd(AllBinary.getYP(ownerLayerInterface), AllBinary.getHalfHeight(ownerLayerInterface)))
         local mathUtil = AllBinary.getInstance(MathUtil)
-        local totalDistance::Int32 = AllBinary.abs(mathUtil, xTotalDistance) + AllBinary.abs(mathUtil, yTotalDistance)
+        local totalDistance::Int32 = jAdd(AllBinary.abs(mathUtil, xTotalDistance), AllBinary.abs(mathUtil, yTotalDistance))
         return totalDistance
 end
 

@@ -14,15 +14,26 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.game.layer.AllBinaryTiledLayer
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory
+# java-import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo
+# java-import org.allbinary.media.graphics.geography.pathfinding.PathFindingNode
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface
+# java-import org.allbinary.string.CommonSeps
+# java-interfaces RaceTrackGeographicMapCellPositionFactoryInitVisitor GeographicMapCellPositionFactoryInitVisitorInterface
 
 mutable struct BasePathFindingInfoFactory <: JObject
     logUtil::Any
-    BasePathFindingInfoFactory() = new()
+    BasePathFindingInfoFactory() = new(nothing)
 end
 
 
 function initFieldsBasePathFindingInfoFactory(this::BasePathFindingInfoFactory)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
@@ -38,26 +49,20 @@ function newBasePathFindingInfoFactory()
 end
 
 
-function init(this::BasePathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray)
+function init(this::BasePathFindingInfoFactory, geographicMapInterface::jOverloadType(:BasicGeographicMap), pathFindingInfo::jOverloadType(:PathFindingInfo), mapArray)
         #= Java local class: move it to the top level
 mutable struct RaceTrackGeographicMapCellPositionFactoryInitVisitor <: JObject
-    startLineId::Int32
-    finishLineId::Int32
-    pathFindingInfoFactory::Any
-    geographicMapInterface::Any
-    pathFindingInfo::Any
-    mapArray::Any
-    RaceTrackGeographicMapCellPositionFactoryInitVisitor() = new()
+    startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor::Int32
+    finishLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor::Int32
+    pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor::Any
+    geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor::Any
+    pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor::Any
+    mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor::Any
+    RaceTrackGeographicMapCellPositionFactoryInitVisitor() = new(Int32(0), Int32(0), nothing, nothing, nothing, nothing)
 end
 
 
 function initFieldsRaceTrackGeographicMapCellPositionFactoryInitVisitor(this::RaceTrackGeographicMapCellPositionFactoryInitVisitor)
-    this.startLineId = Int32(0)
-    this.finishLineId = Int32(0)
-    this.pathFindingInfoFactory = nothing
-    this.geographicMapInterface = nothing
-    this.pathFindingInfo = nothing
-    this.mapArray = nothing
             
             
             
@@ -68,42 +73,43 @@ function initFieldsRaceTrackGeographicMapCellPositionFactoryInitVisitor(this::Ra
 end
         
 
-function initRaceTrackGeographicMapCellPositionFactoryInitVisitor(this::RaceTrackGeographicMapCellPositionFactoryInitVisitor, pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray)
+function initRaceTrackGeographicMapCellPositionFactoryInitVisitor(this::RaceTrackGeographicMapCellPositionFactoryInitVisitor, pathFindingInfoFactory::jOverloadType(:BasePathFindingInfoFactory), geographicMapInterface::jOverloadType(:BasicGeographicMap), pathFindingInfo::jOverloadType(:PathFindingInfo), mapArray)
         initFieldsRaceTrackGeographicMapCellPositionFactoryInitVisitor(this)
-                this.pathFindingInfoFactory = pathFindingInfoFactory
-                this.geographicMapInterface = geographicMapInterface
-                this.pathFindingInfo = pathFindingInfo
-                this.mapArray = mapArray
+                this.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = pathFindingInfoFactory
+                this.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = geographicMapInterface
+                this.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = pathFindingInfo
+                this.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = mapArray
                 local raceTrackGeographicMapCellTypeFactory = AllBinary.getGeographicMapCellTypeFactory(geographicMapInterface)
-                this.startLineId = AllBinary.getStartType(raceTrackGeographicMapCellTypeFactory)
-                this.finishLineId = AllBinary.getEndType(raceTrackGeographicMapCellTypeFactory)
+                this.startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = AllBinary.getStartType(raceTrackGeographicMapCellTypeFactory)
+                this.finishLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = AllBinary.getEndType(raceTrackGeographicMapCellTypeFactory)
         nothing
 end
 
-function newRaceTrackGeographicMapCellPositionFactoryInitVisitor(pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray)
+function newRaceTrackGeographicMapCellPositionFactoryInitVisitor(pathFindingInfoFactory::jOverloadType(:BasePathFindingInfoFactory), geographicMapInterface::jOverloadType(:BasicGeographicMap), pathFindingInfo::jOverloadType(:PathFindingInfo), mapArray)
+    initializeJavaClass(RaceTrackGeographicMapCellPositionFactoryInitVisitor)
     this = RaceTrackGeographicMapCellPositionFactoryInitVisitor()
     initRaceTrackGeographicMapCellPositionFactoryInitVisitor(this, pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray)
     this
 end
         
 
-function visit(this::RaceTrackGeographicMapCellPositionFactoryInitVisitor, tiledLayer, cellPosition)
+function visit(this::RaceTrackGeographicMapCellPositionFactoryInitVisitor, tiledLayer::jOverloadType(:AllBinaryTiledLayer), cellPosition::jOverloadType(:GeographicMapCellPosition))
                 local row::Int32 = AllBinary.getRow(cellPosition)
                 local column::Int32 = AllBinary.getColumn(cellPosition)
                 try
-                    local cellTypeId::Int32 = this.mapArray[row + 1][column + 1]
-                    local geographicCellType::Int32 = AllBinary.getCellTypeFromMapCellTypeInt(this.geographicMapInterface, cellTypeId)
-                    if geographicCellType == this.startLineId
-                        AllBinary.addStartPathFindingNode(this.pathFindingInfoFactory, this.pathFindingInfo, cellPosition)
+                    local cellTypeId::Int32 = this.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor[row + 1][column + 1]
+                    local geographicCellType::Int32 = AllBinary.getCellTypeFromMapCellTypeInt(this.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, cellTypeId)
+                    if geographicCellType == this.startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor
+                        AllBinary.addStartPathFindingNode(this.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, this.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, cellPosition)
                     end
-                    if geographicCellType == this.finishLineId
-                        if geographicCellType == this.startLineId
-                            AllBinary.addEndPathFindingNode(this.pathFindingInfoFactory, this.pathFindingInfo, AllBinary.getInstance(AllBinary.getGeographicMapCellPositionFactoryInterface(this.geographicMapInterface), this.geographicMapInterface, AllBinary.getColumn(cellPosition), AllBinary.getRow(cellPosition), AllBinary.getColumns(tiledLayer), AllBinary.getRows(tiledLayer), AllBinary.getCellWidth(tiledLayer), AllBinary.getCellHeight(tiledLayer)))
+                    if geographicCellType == this.finishLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor
+                        if geographicCellType == this.startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor
+                            AllBinary.addEndPathFindingNode(this.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, this.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, AllBinary.getInstance(AllBinary.getGeographicMapCellPositionFactoryInterface(this.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor), this.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, AllBinary.getColumn(cellPosition), AllBinary.getRow(cellPosition), AllBinary.getColumns(tiledLayer), AllBinary.getRows(tiledLayer), AllBinary.getCellWidth(tiledLayer), AllBinary.getCellHeight(tiledLayer)))
                         else
-                            AllBinary.addEndPathFindingNode(this.pathFindingInfoFactory, this.pathFindingInfo, cellPosition)
+                            AllBinary.addEndPathFindingNode(this.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, this.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, cellPosition)
                         end
                     end
-                    local raceTrackGeographicMapCellTypeFactory = AllBinary.getGeographicMapCellTypeFactory(this.geographicMapInterface)
+                    local raceTrackGeographicMapCellTypeFactory = AllBinary.getGeographicMapCellTypeFactory(this.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor)
                     local geographicMapCellTypeFactory = AllBinary.getInstance(GeographicMapCellTypeFactory)
                     if AllBinary.isPath(raceTrackGeographicMapCellTypeFactory, AllBinary.get(geographicMapCellTypeFactory, geographicCellType))
                         AllBinary.track(AllBinary.getInstance(RaceTrackRoadsGeographicMapCellHistoryFactory), cellPosition)
@@ -112,30 +118,30 @@ function visit(this::RaceTrackGeographicMapCellPositionFactoryInitVisitor, tiled
                     end
                 catch e
                     local commonSeps = AllBinary.getInstance(CommonSeps)
-                    AllBinary.put(this.pathFindingInfoFactory.logUtil, AllBinary.toString(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.appendint(AllBinary.append(newStringMaker(), commonSeps.BRACKET_OPEN), row), commonSeps.BRACKET_CLOSE), commonSeps.BRACKET_OPEN), column), "] in ["), jArrayLength(this.mapArray)), commonSeps.BRACKET_CLOSE), commonSeps.BRACKET_OPEN), jArrayLength(this.mapArray[Int32(0) + 1])), commonSeps.BRACKET_CLOSE)), this, "visit", e)
+                    AllBinary.put(this.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor.logUtil, AllBinary.toString(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), commonSeps.BRACKET_OPEN), row), commonSeps.BRACKET_CLOSE), commonSeps.BRACKET_OPEN), column), "] in ["), jArrayLength(this.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor)), commonSeps.BRACKET_CLOSE), commonSeps.BRACKET_OPEN), jArrayLength(this.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor[(0 % Int32) + 1])), commonSeps.BRACKET_CLOSE)), this, "visit", e)
                     throw(e)
                 end
         nothing
 end
 =#
-        AllBinary.visit(AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface), newRaceTrackGeographicMapCellPositionFactoryInitVisitor(this, geographicMapInterface, pathFindingInfo, mapArray))
+        AllBinary.visit(AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface), AllBinary.newRaceTrackGeographicMapCellPositionFactoryInitVisitor(this, geographicMapInterface, pathFindingInfo, mapArray))
         nothing
 end
 
 
-function addStartPathFindingNode(this::BasePathFindingInfoFactory, pathFindingInfo, startGeographicMapCellPosition)
-        AllBinary.addStartPathFindingNode(pathFindingInfo, newPathFindingNode(AllBinary.getInstance(NullUtil).NULL_OBJECT, startGeographicMapCellPosition))
+function addStartPathFindingNode(this::BasePathFindingInfoFactory, pathFindingInfo::jOverloadType(:PathFindingInfo), startGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
+        AllBinary.addStartPathFindingNode(pathFindingInfo, AllBinary.newPathFindingNode(AllBinary.getInstance(NullUtil).NULL_OBJECT, startGeographicMapCellPosition))
         nothing
 end
 
 
-function addEndPathFindingNode(this::BasePathFindingInfoFactory, pathFindingInfo, endGeographicMapCellPosition)
-        AllBinary.addEndPathFindingNode(pathFindingInfo, newPathFindingNode(AllBinary.getInstance(NullUtil).NULL_OBJECT, endGeographicMapCellPosition))
+function addEndPathFindingNode(this::BasePathFindingInfoFactory, pathFindingInfo::jOverloadType(:PathFindingInfo), endGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
+        AllBinary.addEndPathFindingNode(pathFindingInfo, AllBinary.newPathFindingNode(AllBinary.getInstance(NullUtil).NULL_OBJECT, endGeographicMapCellPosition))
         nothing
 end
 
 
-function getInstancePathFindingInfo(this::BasePathFindingInfoFactory, geographicMapInterface, graphArray)
+function getInstancePathFindingInfo(this::BasePathFindingInfoFactory, geographicMapInterface::jOverloadType(:BasicGeographicMap), graphArray)
         throw(jNewException("RuntimeException", ""))
 end
 

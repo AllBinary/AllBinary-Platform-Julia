@@ -14,10 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct OpenGLImageSpecificFactory <: JObject
     updating::Bool
-    OpenGLImageSpecificFactory() = new()
+    OpenGLImageSpecificFactory() = new(false)
 end
 
 const OpenGLImageSpecificFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +28,7 @@ const OpenGLImageSpecificFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLImageSpecificFactory})
     if !OpenGLImageSpecificFactory_instanceSet[]
         OpenGLImageSpecificFactory_instanceSet[] = true
-        OpenGLImageSpecificFactory_instanceValue[] = newOpenGLImageSpecificFactory()
+        OpenGLImageSpecificFactory_instanceValue[] = AllBinary.newOpenGLImageSpecificFactory()
     end
     OpenGLImageSpecificFactory_instanceValue[]
 end
@@ -35,7 +38,6 @@ function staticSet_instance(::Type{OpenGLImageSpecificFactory}, value)
 end
 
 function initFieldsOpenGLImageSpecificFactory(this::OpenGLImageSpecificFactory)
-    this.updating = false
     this.updating = false
     nothing
 end

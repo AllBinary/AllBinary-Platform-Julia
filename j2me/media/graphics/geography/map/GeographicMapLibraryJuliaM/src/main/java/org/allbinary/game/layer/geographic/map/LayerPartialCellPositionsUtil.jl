@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.geographic.map
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory
 
 mutable struct LayerPartialCellPositionsUtil <: JObject
     LayerPartialCellPositionsUtil() = new()
@@ -24,7 +29,7 @@ const LayerPartialCellPositionsUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{LayerPartialCellPositionsUtil})
     if !LayerPartialCellPositionsUtil_instanceSet[]
         LayerPartialCellPositionsUtil_instanceSet[] = true
-        LayerPartialCellPositionsUtil_instanceValue[] = newLayerPartialCellPositionsUtil()
+        LayerPartialCellPositionsUtil_instanceValue[] = AllBinary.newLayerPartialCellPositionsUtil()
     end
     LayerPartialCellPositionsUtil_instanceValue[]
 end
@@ -48,12 +53,12 @@ function newLayerPartialCellPositionsUtil()
 end
 
 
-function getAll(this::LayerPartialCellPositionsUtil, geographicMapInterface, layerInterface, reusableList)
+function getAll(this::LayerPartialCellPositionsUtil, geographicMapInterface::jOverloadType(:BasicGeographicMap), layerInterface::jOverloadType(:AllBinaryLayer), reusableList::jOverloadType(:BasicArrayList))
         AllBinary.clear(reusableList)
         local topLeftGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface), AllBinary.getYP(layerInterface))
-        local topRightGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface) + AllBinary.getWidth(layerInterface), AllBinary.getYP(layerInterface))
-        local bottomLeftGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface), AllBinary.getYP(layerInterface) + AllBinary.getHeight(layerInterface))
-        local bottomRightGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface) + AllBinary.getWidth(layerInterface), AllBinary.getYP(layerInterface) + AllBinary.getHeight(layerInterface))
+        local topRightGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, jAdd(AllBinary.getXP(layerInterface), AllBinary.getWidth(layerInterface)), AllBinary.getYP(layerInterface))
+        local bottomLeftGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface), jAdd(AllBinary.getYP(layerInterface), AllBinary.getHeight(layerInterface)))
+        local bottomRightGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, jAdd(AllBinary.getXP(layerInterface), AllBinary.getWidth(layerInterface)), jAdd(AllBinary.getYP(layerInterface), AllBinary.getHeight(layerInterface)))
         if topLeftGeographicMapCellPosition !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
             AllBinary.add(reusableList, topLeftGeographicMapCellPosition)
         end
@@ -70,12 +75,12 @@ function getAll(this::LayerPartialCellPositionsUtil, geographicMapInterface, lay
 end
 
 
-function getAllDXY(this::LayerPartialCellPositionsUtil, geographicMapInterface, layerInterface, dx, dy, reusableList)
+function getAllDXY(this::LayerPartialCellPositionsUtil, geographicMapInterface::jOverloadType(:BasicGeographicMap), layerInterface::jOverloadType(:AllBinaryLayer), dx, dy, reusableList::jOverloadType(:BasicArrayList))
         AllBinary.clear(reusableList)
-        local topLeftGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface) + dx, AllBinary.getYP(layerInterface) + dy)
-        local topRightGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface) + AllBinary.getWidth(layerInterface) + dx, AllBinary.getYP(layerInterface) + dy)
-        local bottomLeftGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface) + dx, AllBinary.getYP(layerInterface) + AllBinary.getHeight(layerInterface) + dy)
-        local bottomRightGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, AllBinary.getXP(layerInterface) + AllBinary.getWidth(layerInterface) + dx, AllBinary.getYP(layerInterface) + AllBinary.getHeight(layerInterface) + dy)
+        local topLeftGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, jAdd(AllBinary.getXP(layerInterface), dx), jAdd(AllBinary.getYP(layerInterface), dy))
+        local topRightGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, jAdd(jAdd(AllBinary.getXP(layerInterface), AllBinary.getWidth(layerInterface)), dx), jAdd(AllBinary.getYP(layerInterface), dy))
+        local bottomLeftGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, jAdd(AllBinary.getXP(layerInterface), dx), jAdd(jAdd(AllBinary.getYP(layerInterface), AllBinary.getHeight(layerInterface)), dy))
+        local bottomRightGeographicMapCellPosition = AllBinary.getCellPositionAtXYNoThrow(geographicMapInterface, jAdd(jAdd(AllBinary.getXP(layerInterface), AllBinary.getWidth(layerInterface)), dx), jAdd(jAdd(AllBinary.getYP(layerInterface), AllBinary.getHeight(layerInterface)), dy))
         if topLeftGeographicMapCellPosition !== staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
             AllBinary.add(reusableList, topLeftGeographicMapCellPosition)
         end

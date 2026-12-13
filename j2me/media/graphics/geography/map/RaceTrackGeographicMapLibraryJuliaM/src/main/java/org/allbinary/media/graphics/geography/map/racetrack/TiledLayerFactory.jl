@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import javax.microedition.lcdui.game.TiledLayer
 
 mutable struct TiledLayerFactory <: JObject
     TiledLayerFactory() = new()
@@ -35,14 +36,14 @@ function newTiledLayerFactory()
 end
 
 
-function getInstance(this::TiledLayerFactory, raceTrackData)
+function getInstance(this::TiledLayerFactory, raceTrackData::jOverloadType(:RaceTrackData))
         local mapArray = AllBinary.getMapArray(raceTrackData)
-        return newTiledLayer(jArrayLength(mapArray[Int32(0) + 1]), jArrayLength(mapArray), AllBinary.getTileSetImage(raceTrackData), AllBinary.getCellWidth(raceTrackData), AllBinary.getCellHeight(raceTrackData))
+        return AllBinary.newTiledLayer(jArrayLength(mapArray[(0 % Int32) + 1]), jArrayLength(mapArray), AllBinary.getTileSetImage(raceTrackData), AllBinary.getCellWidth(raceTrackData), AllBinary.getCellHeight(raceTrackData))
 end
 
 
-function getMiniInstance(this::TiledLayerFactory, raceTrackData)
+function getMiniInstance(this::TiledLayerFactory, raceTrackData::jOverloadType(:RaceTrackData))
         local mapArray = AllBinary.getMapArray(raceTrackData)
-        return newTiledLayer(jArrayLength(mapArray[Int32(0) + 1]), jArrayLength(mapArray), AllBinary.getMiniTileSetImage(raceTrackData), AllBinary.getMiniCellWidth(raceTrackData), AllBinary.getMiniCellHeight(raceTrackData))
+        return AllBinary.newTiledLayer(jArrayLength(mapArray[(0 % Int32) + 1]), jArrayLength(mapArray), AllBinary.getMiniTileSetImage(raceTrackData), AllBinary.getMiniCellWidth(raceTrackData), AllBinary.getMiniCellHeight(raceTrackData))
 end
 

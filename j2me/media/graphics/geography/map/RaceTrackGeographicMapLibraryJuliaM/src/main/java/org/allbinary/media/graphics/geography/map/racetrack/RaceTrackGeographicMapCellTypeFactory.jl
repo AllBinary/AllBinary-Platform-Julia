@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellType
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory
 
 # extends GeographicMapCellTypeFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RaceTrackGeographicMapCellTypeFactory <: JObject
@@ -28,7 +30,7 @@ mutable struct RaceTrackGeographicMapCellTypeFactory <: JObject
     START_LINE_ROAD_CELL_TYPE::Any
     DEFAULT_FINISH_LINE_ROAD_CELL_TYPE::Any
     FINISH_LINE_ROAD_CELL_TYPE::Any
-    RaceTrackGeographicMapCellTypeFactory() = new()
+    RaceTrackGeographicMapCellTypeFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const RaceTrackGeographicMapCellTypeFactory_instanceCValue = Ref{Any}(nothing)
@@ -36,7 +38,7 @@ const RaceTrackGeographicMapCellTypeFactory_instanceCSet = Ref(false)
 function staticGet_instanceC(::Type{RaceTrackGeographicMapCellTypeFactory})
     if !RaceTrackGeographicMapCellTypeFactory_instanceCSet[]
         RaceTrackGeographicMapCellTypeFactory_instanceCSet[] = true
-        RaceTrackGeographicMapCellTypeFactory_instanceCValue[] = newRaceTrackGeographicMapCellTypeFactory()
+        RaceTrackGeographicMapCellTypeFactory_instanceCValue[] = AllBinary.newRaceTrackGeographicMapCellTypeFactory()
     end
     RaceTrackGeographicMapCellTypeFactory_instanceCValue[]
 end
@@ -46,18 +48,7 @@ function staticSet_instanceC(::Type{RaceTrackGeographicMapCellTypeFactory}, valu
 end
 
 function initFieldsRaceTrackGeographicMapCellTypeFactory(this::RaceTrackGeographicMapCellTypeFactory)
-    this.EMPTY_CELL_TYPE = nothing
-    this.EASY_CELL_TYPE = nothing
-    this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = nothing
-    this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = nothing
-    this.TOP_LEFT_TURN_ROAD_CELL_TYPE = nothing
-    this.TOP_RIGHT_TURN_ROAD_CELL_TYPE = nothing
-    this.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = nothing
-    this.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = nothing
-    this.START_LINE_ROAD_CELL_TYPE = nothing
-    this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = nothing
-    this.FINISH_LINE_ROAD_CELL_TYPE = nothing
-    this.EMPTY_CELL_TYPE = newGeographicMapCellType(Int32(0), -Int32(1))
+    this.EMPTY_CELL_TYPE = AllBinary.newGeographicMapCellType((0 % Int32), -(1 % Int32))
     this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE
     
     
@@ -78,7 +69,7 @@ end
 
 
 function initRaceTrackGeographicMapCellTypeFactory(this::RaceTrackGeographicMapCellTypeFactory)
-        initGeographicMapCellTypeFactory(this)
+        jInitBase(:GeographicMapCellTypeFactory, this)
         initFieldsRaceTrackGeographicMapCellTypeFactory(this)
         local raceTrackGeographicMapCellTypes = AllBinary.getInstance(RaceTrackGeographicMapCellTypes)
         this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE
@@ -93,6 +84,7 @@ function initRaceTrackGeographicMapCellTypeFactory(this::RaceTrackGeographicMapC
 end
 
 function newRaceTrackGeographicMapCellTypeFactory()
+    initializeJavaClass(RaceTrackGeographicMapCellTypeFactory)
     this = RaceTrackGeographicMapCellTypeFactory()
     initRaceTrackGeographicMapCellTypeFactory(this)
     this
@@ -114,7 +106,7 @@ function getEmptyType(this::RaceTrackGeographicMapCellTypeFactory)
 end
 
 
-function isPath(this::RaceTrackGeographicMapCellTypeFactory, cellType)
+function isPath(this::RaceTrackGeographicMapCellTypeFactory, cellType::jOverloadType(:GeographicMapCellType))
         if cellType !== this.EMPTY_CELL_TYPE && cellType !== this.EASY_CELL_TYPE
             return true
         end

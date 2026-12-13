@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.game.configuration.feature.GameFeature
 
 # extends GameFeature: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RaceTrackGameFeature <: JObject
@@ -25,7 +26,7 @@ const RaceTrackGameFeature_MINI_MAPSet = Ref(false)
 function staticGet_MINI_MAP(::Type{RaceTrackGameFeature})
     if !RaceTrackGameFeature_MINI_MAPSet[]
         RaceTrackGameFeature_MINI_MAPSet[] = true
-        RaceTrackGameFeature_MINI_MAPValue[] = newRaceTrackGameFeature("Mini Map")
+        RaceTrackGameFeature_MINI_MAPValue[] = AllBinary.newRaceTrackGameFeature("Mini Map")
     end
     RaceTrackGameFeature_MINI_MAPValue[]
 end
@@ -38,7 +39,7 @@ const RaceTrackGameFeature_AUTO_FINISH_AISet = Ref(false)
 function staticGet_AUTO_FINISH_AI(::Type{RaceTrackGameFeature})
     if !RaceTrackGameFeature_AUTO_FINISH_AISet[]
         RaceTrackGameFeature_AUTO_FINISH_AISet[] = true
-        RaceTrackGameFeature_AUTO_FINISH_AIValue[] = newRaceTrackGameFeature("Auto Finish AI")
+        RaceTrackGameFeature_AUTO_FINISH_AIValue[] = AllBinary.newRaceTrackGameFeature("Auto Finish AI")
     end
     RaceTrackGameFeature_AUTO_FINISH_AIValue[]
 end
@@ -53,11 +54,12 @@ end
 
 
 function initRaceTrackGameFeature(this::RaceTrackGameFeature, name)
-        initGameFeature(this, name)
+        jInitBase(:GameFeature, this, name)
         nothing
 end
 
 function newRaceTrackGameFeature(name)
+    initializeJavaClass(RaceTrackGameFeature)
     this = RaceTrackGameFeature()
     initRaceTrackGameFeature(this, name)
     this

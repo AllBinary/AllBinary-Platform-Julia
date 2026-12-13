@@ -14,6 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.game.layer.AllBinaryTiledLayer
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.layer.Layer
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellType
+# java-interfaces NullRaceTrackGeographicMap RaceTrackGeographicMapInterface
 
 mutable struct NullRaceTrackGeographicMap <: JObject
     NullRaceTrackGeographicMap() = new()
@@ -24,7 +32,7 @@ const NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPSet = Ref(false)
 function staticGet_NULL_RACE_TRACK_GEOGRAPHIC_MAP(::Type{NullRaceTrackGeographicMap})
     if !NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPSet[]
         NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPSet[] = true
-        NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPValue[] = newNullRaceTrackGeographicMap()
+        NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPValue[] = AllBinary.newNullRaceTrackGeographicMap()
     end
     NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPValue[]
 end
@@ -69,7 +77,7 @@ function getAllBinaryTiledLayer(this::NullRaceTrackGeographicMap)
 end
 
 
-function getCellPositionsAt(this::NullRaceTrackGeographicMap, layer, currentCellPositionArray, cellPositionArray)
+function getCellPositionsAt(this::NullRaceTrackGeographicMap, layer::jOverloadType(:Layer), currentCellPositionArray, cellPositionArray)
         throw(jNewException("RuntimeException", ""))
 end
 
@@ -94,7 +102,7 @@ function getCellTypeAtXY(this::NullRaceTrackGeographicMap, x, y)
 end
 
 
-function getCellTypeAt(this::NullRaceTrackGeographicMap, geographicMapCellPosition)
+function getCellTypeAt(this::NullRaceTrackGeographicMap, geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         throw(jNewException("RuntimeException", ""))
 end
 
@@ -124,7 +132,7 @@ function getRaceTrackInfo(this::NullRaceTrackGeographicMap)
 end
 
 
-function setRaceTrackInfo(this::NullRaceTrackGeographicMap, aRaceTrackInfo)
+function setRaceTrackInfo(this::NullRaceTrackGeographicMap, aRaceTrackInfo::jOverloadType(:RaceTrackInfo))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
@@ -135,7 +143,7 @@ function getRaceTrackData(this::NullRaceTrackGeographicMap)
 end
 
 
-function setRaceTrackData(this::NullRaceTrackGeographicMap, raceTrackData)
+function setRaceTrackData(this::NullRaceTrackGeographicMap, raceTrackData::jOverloadType(:RaceTrackData))
         throw(jNewException("RuntimeException", ""))
         nothing
 end

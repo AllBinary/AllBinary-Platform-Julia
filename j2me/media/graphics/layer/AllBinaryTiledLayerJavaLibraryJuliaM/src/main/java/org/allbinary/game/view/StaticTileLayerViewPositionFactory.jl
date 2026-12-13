@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.view
+# java-import org.allbinary.view.ViewPositionBase
+# java-import org.allbinary.view.ViewPositionFactoryInterface
+# java-interfaces StaticTileLayerViewPositionFactory ViewPositionFactoryInterface
 
 mutable struct StaticTileLayerViewPositionFactory <: JObject
     StaticTileLayerViewPositionFactory() = new()
@@ -36,6 +39,6 @@ end
 
 
 function getInstance(this::StaticTileLayerViewPositionFactory)
-        return newStaticTileLayerIntoPositionViewPosition()
+        return AllBinary.newStaticTileLayerIntoPositionViewPosition()
 end
 

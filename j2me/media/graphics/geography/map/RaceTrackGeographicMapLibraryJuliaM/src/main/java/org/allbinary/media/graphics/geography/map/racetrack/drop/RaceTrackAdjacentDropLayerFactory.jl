@@ -14,11 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.util.BasicArrayListUtil
+# java-import org.allbinary.layer.LayerInterfaceFactoryInterface
 
 mutable struct RaceTrackAdjacentDropLayerFactory <: JObject
-    list::Any
-    basicArrayListUtil::Any
-    RaceTrackAdjacentDropLayerFactory() = new()
+    list_pRaceTrackAdjacentDropLayerFactory::Any
+    basicArrayListUtil_pRaceTrackAdjacentDropLayerFactory::Any
+    RaceTrackAdjacentDropLayerFactory() = new(nothing, nothing)
 end
 
 const RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue = Ref{Any}(nothing)
@@ -26,7 +30,7 @@ const RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYSet = Ref(false)
 function staticGet_DROP_LAYER_FACTORY(::Type{RaceTrackAdjacentDropLayerFactory})
     if !RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYSet[]
         RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYSet[] = true
-        RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue[] = newRaceTrackAdjacentDropLayerFactory()
+        RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue[] = AllBinary.newRaceTrackAdjacentDropLayerFactory()
     end
     RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue[]
 end
@@ -36,10 +40,8 @@ function staticSet_DROP_LAYER_FACTORY(::Type{RaceTrackAdjacentDropLayerFactory},
 end
 
 function initFieldsRaceTrackAdjacentDropLayerFactory(this::RaceTrackAdjacentDropLayerFactory)
-    this.list = nothing
-    this.basicArrayListUtil = nothing
-    this.list = newBasicArrayListD()
-    this.basicArrayListUtil = AllBinary.getInstance(BasicArrayListUtil)
+    this.list_pRaceTrackAdjacentDropLayerFactory = AllBinary.newBasicArrayListD()
+    this.basicArrayListUtil_pRaceTrackAdjacentDropLayerFactory = AllBinary.getInstance(BasicArrayListUtil)
     nothing
 end
 
@@ -51,6 +53,7 @@ function initRaceTrackAdjacentDropLayerFactory(this::RaceTrackAdjacentDropLayerF
 end
 
 function newRaceTrackAdjacentDropLayerFactory()
+    initializeJavaClass(RaceTrackAdjacentDropLayerFactory)
     this = RaceTrackAdjacentDropLayerFactory()
     initRaceTrackAdjacentDropLayerFactory(this)
     this
@@ -58,7 +61,7 @@ end
 
 
 function clear(this::RaceTrackAdjacentDropLayerFactory)
-        AllBinary.clear(this.list)
+        AllBinary.clear(this.list_pRaceTrackAdjacentDropLayerFactory)
         nothing
 end
 
@@ -69,17 +72,17 @@ end
 
 
 function getSize(this::RaceTrackAdjacentDropLayerFactory)
-        return AllBinary.size(this.list)
+        return AllBinary.size(this.list_pRaceTrackAdjacentDropLayerFactory)
 end
 
 
 function getRandomInstance(this::RaceTrackAdjacentDropLayerFactory)
-        return (AllBinary.getRandom(this.basicArrayListUtil, this.list))
+        return (AllBinary.getRandom(this.basicArrayListUtil_pRaceTrackAdjacentDropLayerFactory, this.list_pRaceTrackAdjacentDropLayerFactory))
 end
 
 
-function add(this::RaceTrackAdjacentDropLayerFactory, layerInterfaceFactoryInterface)
-        AllBinary.add(this.list, layerInterfaceFactoryInterface)
+function add(this::RaceTrackAdjacentDropLayerFactory, layerInterfaceFactoryInterface::jOverloadType(:LayerInterfaceFactoryInterface))
+        AllBinary.add(this.list_pRaceTrackAdjacentDropLayerFactory, layerInterfaceFactoryInterface)
         nothing
 end
 

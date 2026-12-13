@@ -14,18 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-import org.allbinary.graphics.CellPosition
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.PointFactory
 
 # extends CellPosition: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GeographicMapCellPosition <: JObject
-    point::Any
-    midPoint::Any
-    GeographicMapCellPosition() = new()
+    point_pGeographicMapCellPosition::Any
+    midPoint_pGeographicMapCellPosition::Any
+    GeographicMapCellPosition() = new(nothing, nothing)
 end
 
 
 function initFieldsGeographicMapCellPosition(this::GeographicMapCellPosition)
-    this.point = nothing
-    this.midPoint = nothing
     
     
     nothing
@@ -33,17 +34,18 @@ end
 
 
 function initGeographicMapCellPosition(this::GeographicMapCellPosition, column, row, columns, rows, width, height)
-        initCellPosition(this, column, row, columns, rows)
+        jInitBase(:CellPosition, this, column, row, columns, rows)
         initFieldsGeographicMapCellPosition(this)
         local x::Int32 = AllBinary.getColumn(this) * width
         local y::Int32 = AllBinary.getRow(this) * height
         local pointFactory = AllBinary.getInstance(PointFactory)
-        this.point = AllBinary.createXY(pointFactory, x, y)
-        this.midPoint = AllBinary.createXY(pointFactory, x + (width >> Int32(1)), y + (height >> Int32(1)))
+        this.point_pGeographicMapCellPosition = AllBinary.createXY(pointFactory, x, y)
+        this.midPoint_pGeographicMapCellPosition = AllBinary.createXY(pointFactory, x + (width >> (1 % Int32)), y + (height >> (1 % Int32)))
         nothing
 end
 
 function newGeographicMapCellPosition(column, row, columns, rows, width, height)
+    initializeJavaClass(GeographicMapCellPosition)
     this = GeographicMapCellPosition()
     initGeographicMapCellPosition(this, column, row, columns, rows, width, height)
     this
@@ -51,17 +53,17 @@ end
 
 
 function getPoint(this::GeographicMapCellPosition)
-        return this.point
+        return this.point_pGeographicMapCellPosition
 end
 
 
 function getMidPoint(this::GeographicMapCellPosition)
-        return this.midPoint
+        return this.midPoint_pGeographicMapCellPosition
 end
 
 
-function setMidPoint(this::GeographicMapCellPosition, midPoint)
-        this.midPoint = midPoint
+function setMidPoint(this::GeographicMapCellPosition, midPoint::jOverloadType(:GPoint))
+        this.midPoint_pGeographicMapCellPosition = midPoint
         nothing
 end
 

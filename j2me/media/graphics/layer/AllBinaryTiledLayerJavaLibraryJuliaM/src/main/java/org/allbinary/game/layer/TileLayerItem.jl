@@ -14,85 +14,91 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Screen
+# java-import org.allbinary.graphics.form.item.ABCustomItem
+# java-import org.allbinary.graphics.form.item.ABCustomItemInterface
+# java-import org.allbinary.graphics.color.BasicColor
+# java-interfaces TileLayerItem ABCustomItemInterface
 
 # extends ABCustomItem: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TileLayerItem <: JObject
-    tiledLayer::Any
-    TileLayerItem() = new()
+    tiledLayer_pTileLayerItem::Any
+    TileLayerItem() = new(nothing)
 end
 
 
 function initFieldsTileLayerItem(this::TileLayerItem)
-    this.tiledLayer = nothing
     
     nothing
 end
 
 
-function initTileLayerItem(this::TileLayerItem, label, tiledLayer, layout, altText, backgroundBasicColor, foregroundBasicColor)
-        initABCustomItem(this, label, backgroundBasicColor, foregroundBasicColor)
+function initTileLayerItem(this::TileLayerItem, label, tiledLayer::jOverloadType(:AllBinaryTiledLayer), layout, altText, backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+        jInitBase(:ABCustomItem, this, label, backgroundBasicColor, foregroundBasicColor)
         initFieldsTileLayerItem(this)
-        this.tiledLayer = tiledLayer
+        this.tiledLayer_pTileLayerItem = tiledLayer
         nothing
 end
 
-function newTileLayerItem(label, tiledLayer, layout, altText, backgroundBasicColor, foregroundBasicColor)
+function newTileLayerItem(label, tiledLayer::jOverloadType(:AllBinaryTiledLayer), layout, altText, backgroundBasicColor::jOverloadType(:BasicColor), foregroundBasicColor::jOverloadType(:BasicColor))
+    initializeJavaClass(TileLayerItem)
     this = TileLayerItem()
     initTileLayerItem(this, label, tiledLayer, layout, altText, backgroundBasicColor, foregroundBasicColor)
     this
 end
 
 
-function setOwner(this::TileLayerItem, owner)
+function setOwner(this::TileLayerItem, owner::jOverloadType(:Screen))
         nothing
         nothing
 end
 
 
 function getMinimumWidth(this::TileLayerItem)
-        return AllBinary.getWidth(this.tiledLayer)
+        return AllBinary.getWidth(this.tiledLayer_pTileLayerItem)
 end
 
 
 function getMinimumHeight(this::TileLayerItem)
-        return AllBinary.getHeight(this.tiledLayer)
+        return AllBinary.getHeight(this.tiledLayer_pTileLayerItem)
 end
 
 
 function getMinContentHeight(this::TileLayerItem)
-        return AllBinary.getHeight(this.tiledLayer)
+        return AllBinary.getHeight(this.tiledLayer_pTileLayerItem)
 end
 
 
 function getMinContentWidth(this::TileLayerItem)
-        return AllBinary.getWidth(this.tiledLayer)
+        return AllBinary.getWidth(this.tiledLayer_pTileLayerItem)
 end
 
 
 function getPrefContentHeight(this::TileLayerItem, width)
-        return AllBinary.getHeight(this.tiledLayer)
+        return AllBinary.getHeight(this.tiledLayer_pTileLayerItem)
 end
 
 
 function getPrefContentWidth(this::TileLayerItem, height)
-        return AllBinary.getWidth(this.tiledLayer)
+        return AllBinary.getWidth(this.tiledLayer_pTileLayerItem)
 end
 
 
-function paintXY(this::TileLayerItem, graphics, x, y)
-        AllBinary.setPosition(this.tiledLayer, x, y, AllBinary.getZP(this.tiledLayer))
-        AllBinary.paint(this.tiledLayer, graphics)
+function paintXY(this::TileLayerItem, graphics::jOverloadType(:Graphics), x, y)
+        AllBinary.setPosition(this.tiledLayer_pTileLayerItem, x, y, AllBinary.getZP(this.tiledLayer_pTileLayerItem))
+        AllBinary.paint(this.tiledLayer_pTileLayerItem, graphics)
         nothing
 end
 
 
-function paintUnselected(this::TileLayerItem, graphics, x, y)
+function paintUnselected(this::TileLayerItem, graphics::jOverloadType(:Graphics), x, y)
         nothing
         nothing
 end
 
 
 function getLabel(this::TileLayerItem)
-        return AllBinary.getLabel(this)
+        return jSuperInvoke(AllBinary.getLabel, ABCustomItem, this)
 end
 

@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.terrain
+# java-import org.allbinary.math.Angle
+# java-import org.allbinary.math.AngleFactory
 
 mutable struct BasicTerrainInfo <: JObject
     angle::Any
-    BasicTerrainInfo() = new()
+    BasicTerrainInfo() = new(nothing)
 end
 
 const BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOSet = Ref(false)
 function staticGet_NULL_BASIC_TERRAIN_INFO(::Type{BasicTerrainInfo})
     if !BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOSet[]
         BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOSet[] = true
-        BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOValue[] = newBasicTerrainInfo(AllBinary.getInstance(AngleFactory).NOT_ANGLE)
+        BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOValue[] = AllBinary.newBasicTerrainInfo(AllBinary.getInstance(AngleFactory).NOT_ANGLE)
     end
     BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOValue[]
 end
@@ -35,19 +37,19 @@ function staticSet_NULL_BASIC_TERRAIN_INFO(::Type{BasicTerrainInfo}, value)
 end
 
 function initFieldsBasicTerrainInfo(this::BasicTerrainInfo)
-    this.angle = nothing
     
     nothing
 end
 
 
-function initBasicTerrainInfo(this::BasicTerrainInfo, angle)
+function initBasicTerrainInfo(this::BasicTerrainInfo, angle::jOverloadType(:Angle))
         initFieldsBasicTerrainInfo(this)
         this.angle = angle
         nothing
 end
 
-function newBasicTerrainInfo(angle)
+function newBasicTerrainInfo(angle::jOverloadType(:Angle))
+    initializeJavaClass(BasicTerrainInfo)
     this = BasicTerrainInfo()
     initBasicTerrainInfo(this, angle)
     this
@@ -59,7 +61,7 @@ function getAngle(this::BasicTerrainInfo)
 end
 
 
-function setAngle(this::BasicTerrainInfo, angle)
+function setAngle(this::BasicTerrainInfo, angle::jOverloadType(:Angle))
         this.angle = angle
         nothing
 end

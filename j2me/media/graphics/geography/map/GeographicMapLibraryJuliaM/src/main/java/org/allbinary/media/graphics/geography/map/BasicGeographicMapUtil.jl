@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-import org.allbinary.layer.Layer
+# java-import org.allbinary.logic.communication.log.LogUtil
 
 mutable struct BasicGeographicMapUtil <: JObject
     logUtil::Any
-    BasicGeographicMapUtil() = new()
+    BasicGeographicMapUtil() = new(nothing)
 end
 
 const BasicGeographicMapUtil_instanceValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const BasicGeographicMapUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{BasicGeographicMapUtil})
     if !BasicGeographicMapUtil_instanceSet[]
         BasicGeographicMapUtil_instanceSet[] = true
-        BasicGeographicMapUtil_instanceValue[] = newBasicGeographicMapUtil()
+        BasicGeographicMapUtil_instanceValue[] = AllBinary.newBasicGeographicMapUtil()
     end
     BasicGeographicMapUtil_instanceValue[]
 end
@@ -35,7 +37,6 @@ function staticSet_instance(::Type{BasicGeographicMapUtil}, value)
 end
 
 function initFieldsBasicGeographicMapUtil(this::BasicGeographicMapUtil)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
@@ -56,16 +57,16 @@ function getInstance(::Type{BasicGeographicMapUtil})
 end
 
 
-function getBorderingRow(this::BasicGeographicMapUtil, direction, oldGeographicMapCellPosition)
-        local LOCATION_CHANGE::Int32 = Int32(1)
+function getBorderingRow(this::BasicGeographicMapUtil, direction, oldGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
+        local LOCATION_CHANGE::Int32 = (1 % Int32)
         let selector = direction
-            if selector == Int32(0)
+            if selector == (0 % Int32)
                 return AllBinary.getRow(oldGeographicMapCellPosition)
-            elseif selector == Int32(1)
+            elseif selector == (1 % Int32)
                 return AllBinary.getRow(oldGeographicMapCellPosition)
-            elseif selector == Int32(2)
-                return AllBinary.getRow(oldGeographicMapCellPosition) + LOCATION_CHANGE
-            elseif selector == Int32(3)
+            elseif selector == (2 % Int32)
+                return jAdd(AllBinary.getRow(oldGeographicMapCellPosition), LOCATION_CHANGE)
+            elseif selector == (3 % Int32)
                 return AllBinary.getRow(oldGeographicMapCellPosition) - LOCATION_CHANGE
             else
                 throw(jNewException("Exception", "Only Four Directions"))
@@ -74,16 +75,16 @@ function getBorderingRow(this::BasicGeographicMapUtil, direction, oldGeographicM
 end
 
 
-function getBorderingColumn(this::BasicGeographicMapUtil, direction, oldGeographicMapCellPosition)
-        local LOCATION_CHANGE::Int32 = Int32(1)
+function getBorderingColumn(this::BasicGeographicMapUtil, direction, oldGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
+        local LOCATION_CHANGE::Int32 = (1 % Int32)
         let selector = direction
-            if selector == Int32(0)
+            if selector == (0 % Int32)
                 return AllBinary.getColumn(oldGeographicMapCellPosition) - LOCATION_CHANGE
-            elseif selector == Int32(1)
-                return AllBinary.getColumn(oldGeographicMapCellPosition) + LOCATION_CHANGE
-            elseif selector == Int32(2)
+            elseif selector == (1 % Int32)
+                return jAdd(AllBinary.getColumn(oldGeographicMapCellPosition), LOCATION_CHANGE)
+            elseif selector == (2 % Int32)
                 return AllBinary.getColumn(oldGeographicMapCellPosition)
-            elseif selector == Int32(3)
+            elseif selector == (3 % Int32)
                 return AllBinary.getColumn(oldGeographicMapCellPosition)
             else
                 throw(jNewException("Exception", "Only Four Directions"))
@@ -92,7 +93,7 @@ function getBorderingColumn(this::BasicGeographicMapUtil, direction, oldGeograph
 end
 
 
-function isSameCellPosition(this::BasicGeographicMapUtil, fromGeographicMapCellPosition, toGeographicMapCellPosition)
+function isSameCellPosition(this::BasicGeographicMapUtil, fromGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), toGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         local fromColumn::Int32 = AllBinary.getColumn(fromGeographicMapCellPosition)
         local fromRow::Int32 = AllBinary.getRow(fromGeographicMapCellPosition)
         local goColumn::Int32 = AllBinary.getColumn(toGeographicMapCellPosition)
@@ -107,14 +108,14 @@ end
 
 function createAllBinaryTiledLayerArray(this::BasicGeographicMapUtil, geographicMapInterfaceArray)
         local tiledLayerArray = jNewArray(Any, jArrayLength(geographicMapInterfaceArray), nothing)
-        return AllBinary.getAllBinaryTiledLayerArray(this, geographicMapInterfaceArray, tiledLayerArray, Int32(0))
+        return AllBinary.getAllBinaryTiledLayerArray(this, geographicMapInterfaceArray, tiledLayerArray, (0 % Int32))
 end
 
 
 function getAllBinaryTiledLayerArray(this::BasicGeographicMapUtil, geographicMapInterfaceArray, tiledLayerArray, startIndex)
         local geographicMapInterface = nothing
         local size::Int32 = jArrayLength(geographicMapInterfaceArray)
-        local count::Int32 = Int32(0)
+        local count::Int32 = (0 % Int32)
         let
             local index::Int32 = size + startIndex
             while (index -= Int32(1)) >= startIndex
@@ -134,7 +135,7 @@ function move(this::BasicGeographicMapUtil, geographicMapInterfaceArray, dx, dy)
         local size::Int32 = jArrayLength(geographicMapInterfaceArray)
         let
             local index::Int32 = size
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             geographicMapInterface = geographicMapInterfaceArray[index + 1]
             AllBinary.moveDXY(AllBinary.getAllBinaryTiledLayer(geographicMapInterface), dx, dy)
@@ -151,7 +152,7 @@ function setPosition(this::BasicGeographicMapUtil, geographicMapInterfaceArray, 
         local size::Int32 = jArrayLength(geographicMapInterfaceArray)
         let
             local index::Int32 = size
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             geographicMapInterface = geographicMapInterfaceArray[index + 1]
             AllBinary.setPosition(AllBinary.getAllBinaryTiledLayer(geographicMapInterface), x, y, AllBinary.getZP(AllBinary.getAllBinaryTiledLayer(geographicMapInterface)))

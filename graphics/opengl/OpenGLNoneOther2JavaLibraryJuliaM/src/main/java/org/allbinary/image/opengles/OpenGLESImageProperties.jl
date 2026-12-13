@@ -26,27 +26,17 @@ mutable struct OpenGLESImageProperties <: JObject
     greenf::Float32
     bluef::Float32
     alphaf::Float32
-    OpenGLESImageProperties() = new()
+    OpenGLESImageProperties() = new(Int32(0), 0.0f0, 0.0f0, 0.0f0, 0.0f0, Int32(0), 0.0f0, 0.0f0, 0.0f0, 0.0f0)
 end
 
 
 function initFieldsOpenGLESImageProperties(this::OpenGLESImageProperties)
-    this.textureID = Int32(0)
-    this.scaleX = 0.0f0
-    this.scaleY = 0.0f0
-    this.scaleX2 = 0.0f0
-    this.scaleY2 = 0.0f0
-    this.angle = Int32(0)
-    this.redf = 0.0f0
-    this.greenf = 0.0f0
-    this.bluef = 0.0f0
-    this.alphaf = 0.0f0
-    this.textureID = -Int32(1)
+    this.textureID = -(1 % Int32)
     this.scaleX = 1.0f0
     this.scaleY = 1.0f0
     this.scaleX2 = 1.0f0
     this.scaleY2 = 1.0f0
-    this.angle = Int32(0)
+    
     this.redf = 1.0f0
     this.greenf = 1.0f0
     this.bluef = 1.0f0

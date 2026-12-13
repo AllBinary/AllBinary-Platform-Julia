@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.util.BasicArrayList
 
 mutable struct GeographicPathFinderBase <: JObject
     commonStrings::Any
-    GeographicPathFinderBase() = new()
+    GeographicPathFinderBase() = new(nothing)
 end
 
 const GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASESet = Ref(false)
 function staticGet_NULL_GEOGRAPHIC_PATH_FINDER_BASE(::Type{GeographicPathFinderBase})
     if !GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASESet[]
         GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASESet[] = true
-        GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue[] = newGeographicPathFinderBase()
+        GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue[] = AllBinary.newGeographicPathFinderBase()
     end
     GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue[]
 end
@@ -35,7 +37,6 @@ function staticSet_NULL_GEOGRAPHIC_PATH_FINDER_BASE(::Type{GeographicPathFinderB
 end
 
 function initFieldsGeographicPathFinderBase(this::GeographicPathFinderBase)
-    this.commonStrings = nothing
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     nothing
 end
@@ -51,12 +52,12 @@ function newGeographicPathFinderBase()
 end
 
 
-function searchTotalPath(this::GeographicPathFinderBase, startPathFindingNodeList, endPathFindingNodeList, totalPaths)
+function searchTotalPath(this::GeographicPathFinderBase, startPathFindingNodeList::jOverloadType(:BasicArrayList), endPathFindingNodeList::jOverloadType(:BasicArrayList), totalPaths)
         throw(jNewException("RuntimeException", ""))
 end
 
 
-function searchTotalPathN(this::GeographicPathFinderBase, startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState)
+function searchTotalPathN(this::GeographicPathFinderBase, startPathFindingNodeList::jOverloadType(:BasicArrayList), endPathFindingNodeList::jOverloadType(:BasicArrayList), totalPaths, multipassState::jOverloadType(:MultipassState))
         throw(jNewException("RuntimeException", ""))
 end
 

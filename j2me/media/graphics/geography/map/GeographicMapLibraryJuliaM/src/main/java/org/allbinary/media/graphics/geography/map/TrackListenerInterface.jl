@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-import org.allbinary.layer.AllBinaryLayer
 
 # Java interface TrackListenerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type TrackListenerInterface <: JObject end

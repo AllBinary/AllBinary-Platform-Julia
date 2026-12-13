@@ -25,7 +25,7 @@ const CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCSet = Ref(false)
 function staticGet_instanceC(::Type{CloseLoopRaceTrackGeographicMapCellTypeFactory})
     if !CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCSet[]
         CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCSet[] = true
-        CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCValue[] = newCloseLoopRaceTrackGeographicMapCellTypeFactory()
+        CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCValue[] = AllBinary.newCloseLoopRaceTrackGeographicMapCellTypeFactory()
     end
     CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCValue[]
 end
@@ -45,7 +45,7 @@ end
 
 
 function initCloseLoopRaceTrackGeographicMapCellTypeFactory(this::CloseLoopRaceTrackGeographicMapCellTypeFactory)
-        initRaceTrackGeographicMapCellTypeFactory(this)
+        jInitBase(:RaceTrackGeographicMapCellTypeFactory, this)
         initFieldsCloseLoopRaceTrackGeographicMapCellTypeFactory(this)
         this.EMPTY_CELL_TYPE = AllBinary.getInstance(EmptyRaceRaceTrackGeographicMapCellTypeFactory).EMPTY_CELL_TYPE
         this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE
@@ -54,6 +54,7 @@ function initCloseLoopRaceTrackGeographicMapCellTypeFactory(this::CloseLoopRaceT
 end
 
 function newCloseLoopRaceTrackGeographicMapCellTypeFactory()
+    initializeJavaClass(CloseLoopRaceTrackGeographicMapCellTypeFactory)
     this = CloseLoopRaceTrackGeographicMapCellTypeFactory()
     initCloseLoopRaceTrackGeographicMapCellTypeFactory(this)
     this

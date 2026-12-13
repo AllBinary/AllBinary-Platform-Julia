@@ -14,6 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.scroller
+# java-import org.allbinary.ai.ArtificialIntelligenceInterface
+# java-import org.allbinary.game.ag.ai.ArrayAI
+# java-import org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.util.ABHashtable
+# java-interfaces RandomPatrolFlockingFiringAIFactory ArtificialIntelligenceInterfaceFactoryInterface
 
 mutable struct RandomPatrolFlockingFiringAIFactory <: JObject
     RandomPatrolFlockingFiringAIFactory() = new()
@@ -35,10 +42,10 @@ function newRandomPatrolFlockingFiringAIFactory()
 end
 
 
-function getInstance(this::RandomPatrolFlockingFiringAIFactory, hashtable, ownerLayerInterface, gameInput)
-        local artificialIntelligenceInterface = jNewArray(Any, Int32(2), nothing)
-        artificialIntelligenceInterface[Int32(0) + 1] = newRandomPatrolAI(hashtable, ownerLayerInterface, gameInput)
-        artificialIntelligenceInterface[Int32(1) + 1] = newTimedFireAI(Int32(1800), ownerLayerInterface, gameInput)
-        return newArrayAI(artificialIntelligenceInterface, ownerLayerInterface, gameInput)
+function getInstance(this::RandomPatrolFlockingFiringAIFactory, hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        local artificialIntelligenceInterface = jNewArray(Any, (2 % Int32), nothing)
+        artificialIntelligenceInterface[(0 % Int32) + 1] = AllBinary.newRandomPatrolAI(hashtable, ownerLayerInterface, gameInput)
+        artificialIntelligenceInterface[(1 % Int32) + 1] = AllBinary.newTimedFireAI((1800 % Int32), ownerLayerInterface, gameInput)
+        return AllBinary.newArrayAI(artificialIntelligenceInterface, ownerLayerInterface, gameInput)
 end
 

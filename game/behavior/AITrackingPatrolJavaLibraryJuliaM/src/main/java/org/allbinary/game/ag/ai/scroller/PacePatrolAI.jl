@@ -14,64 +14,80 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.scroller
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.direction.Direction
+# java-import org.allbinary.direction.DirectionCompositeInterface
+# java-import org.allbinary.direction.DirectionFactory
+# java-import org.allbinary.game.input.GameInput
+# java-import org.allbinary.game.tracking.TrackingEvent
+# java-import org.allbinary.game.tracking.TrackingEventHandler
+# java-import org.allbinary.game.tracking.TrackingEventListenerInterface
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.LayerInterface
+# java-import org.allbinary.logic.communication.log.ForcedLogUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-interfaces PacePatrolAI TrackingEventListenerInterface
 
 # extends BasePatrolAI: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PacePatrolAI <: JObject
     trackingList::Any
     firingDistance::Int32
     isFollowLimitedByTerrain::Bool
-    PacePatrolAI() = new()
+    PacePatrolAI() = new(nothing, Int32(0), false)
 end
 
 
 function initFieldsPacePatrolAI(this::PacePatrolAI)
-    this.trackingList = nothing
-    this.firingDistance = Int32(0)
-    this.isFollowLimitedByTerrain = false
     
-    this.firingDistance = Int32(0)
+    
     this.isFollowLimitedByTerrain = false
     nothing
 end
 
 
-function initPacePatrolAI(this::PacePatrolAI, hashtable, ownerLayerInterface, gameInput)
-        initBasePatrolAI(this, hashtable, ownerLayerInterface, gameInput)
+function initPacePatrolAI(this::PacePatrolAI, hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+        jInitBase(:BasePatrolAI, this, hashtable, ownerLayerInterface, gameInput)
         initFieldsPacePatrolAI(this)
         AllBinary.addListenerInterface(AllBinary.getInstance(TrackingEventHandler), this)
-        this.trackingList = newBasicArrayListD()
+        this.trackingList = AllBinary.newBasicArrayListD()
         nothing
 end
 
-function newPacePatrolAI(hashtable, ownerLayerInterface, gameInput)
+function newPacePatrolAI(hashtable::jOverloadType(:ABHashtable), ownerLayerInterface::jOverloadType(:AllBinaryLayer), gameInput::jOverloadType(:GameInput))
+    initializeJavaClass(PacePatrolAI)
     this = PacePatrolAI()
     initPacePatrolAI(this, hashtable, ownerLayerInterface, gameInput)
     this
 end
 
 
-function processAI(this::PacePatrolAI, allBinaryLayerManager)
+function processAI(this::PacePatrolAI, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         AllBinary.update(this)
         local direction = AllBinary.setFiringDirectionForTargetIfInRange(this)
         local directionFactory = AllBinary.getInstance(DirectionFactory)
         if direction === directionFactory.LEFT
             if this.lastKeyDirection != this.keyDirection || !this.isFollowLimitedByTerrain
-                AllBinary.processKeyAI(this, staticGet_LEFT(Canvas))
+                jSuperInvoke(AllBinary.processKeyAI, BasePatrolAI, this, staticGet_LEFT(Canvas))
             end
             this.keyDirection = staticGet_LEFT(Canvas)
             this.lastKeyDirection = this.keyDirection
-            this.xTotalDistance = Int32(0)
-            AllBinary.processKeyAI(this, staticGet_KEY_NUM1(Canvas))
+            this.xTotalDistance = (0 % Int32)
+            jSuperInvoke(AllBinary.processKeyAI, BasePatrolAI, this, staticGet_KEY_NUM1(Canvas))
         elseif direction === directionFactory.RIGHT
             if this.lastKeyDirection != this.keyDirection || !this.isFollowLimitedByTerrain
-                AllBinary.processKeyAI(this, staticGet_RIGHT(Canvas))
+                jSuperInvoke(AllBinary.processKeyAI, BasePatrolAI, this, staticGet_RIGHT(Canvas))
             end
             this.keyDirection = staticGet_RIGHT(Canvas)
             this.lastKeyDirection = this.keyDirection
-            this.xTotalDistance = Int32(0)
-            AllBinary.processKeyAI(this, staticGet_KEY_NUM1(Canvas))
+            this.xTotalDistance = (0 % Int32)
+            jSuperInvoke(AllBinary.processKeyAI, BasePatrolAI, this, staticGet_KEY_NUM1(Canvas))
         else
-            AllBinary.processKeyAI(this, this.keyDirection)
+            jSuperInvoke(AllBinary.processKeyAI, BasePatrolAI, this, this.keyDirection)
         end
         nothing
 end
@@ -86,10 +102,10 @@ function setFiringDirectionForTargetIfInRange(this::PacePatrolAI)
         local directionCompositeInterface = nothing
         local size::Int32 = AllBinary.size(this.trackingList)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
-            lastTrackingEvent = (AllBinary.get(this.trackingList, Int32(0)))
+            lastTrackingEvent = (AllBinary.get(this.trackingList, (0 % Int32)))
             lastTrackingLayerInterface = AllBinary.getLayerInterface(lastTrackingEvent)
             local x::Int32 = AllBinary.getXP(lastTrackingLayerInterface)
             local y::Int32 = AllBinary.getYP(lastTrackingLayerInterface)
@@ -97,12 +113,12 @@ function setFiringDirectionForTargetIfInRange(this::PacePatrolAI)
             local xDistance::Int32 = AllBinary.getXP(ownerLayerInterface) - x - AllBinary.getWidth(ownerLayerInterface)
             local absXDistance::Int32 = Base.abs(xDistance)
             local absYDistance::Int32 = Base.abs(yDistance)
-            if absYDistance <= Int32(100)
-                if absXDistance < AllBinary.getFiringDistance(this) ÷ Int32(2)
+            if absYDistance <= (100 % Int32)
+                if absXDistance < jDivide(AllBinary.getFiringDistance(this), (2 % Int32))
                     directionCompositeInterface = (AllBinary.getOwnerLayerInterface(this))
-                    if xDistance < Int32(0) && AllBinary.getDirection(directionCompositeInterface) == directionFactory.RIGHT
+                    if xDistance < (0 % Int32) && AllBinary.getDirection(directionCompositeInterface) == directionFactory.RIGHT
                         direction = directionFactory.RIGHT
-                    elseif xDistance > Int32(0) && AllBinary.getDirection(directionCompositeInterface) == directionFactory.LEFT
+                    elseif xDistance > (0 % Int32) && AllBinary.getDirection(directionCompositeInterface) == directionFactory.LEFT
                         direction = directionFactory.LEFT
                     end
                 end
@@ -122,13 +138,13 @@ function disable(this::PacePatrolAI)
 end
 
 
-function onEvent(this::PacePatrolAI, eventObject)
+function onEvent(this::PacePatrolAI, eventObject::jOverloadType(:AllBinaryEventObject))
         AllBinary.log(ForcedLogUtil, AllBinary.getInstance(EventStrings).PERFORMANCE_MESSAGE, this)
         nothing
 end
 
 
-function onMovement(this::PacePatrolAI, trackingEvent)
+function onMovement(this::PacePatrolAI, trackingEvent::jOverloadType(:TrackingEvent))
         AllBinary.clear(this.trackingList)
         AllBinary.add(this.trackingList, trackingEvent)
         nothing

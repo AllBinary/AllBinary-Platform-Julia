@@ -14,11 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.platform.graphics
+# java-import javax.microedition.lcdui.Image
+# java-import javax.microedition.lcdui.NullImage
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.graphics.color.BasicColorFactory
 
 mutable struct PlatformBitmapBase <: JObject
     alpha::Int32
     basicColor::Any
-    PlatformBitmapBase() = new()
+    PlatformBitmapBase() = new(Int32(0), nothing)
 end
 
 const PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASEValue = Ref{Any}(nothing)
@@ -26,7 +30,7 @@ const PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASESet = Ref(false)
 function staticGet_NULL_PLATFORM_BITMAP_BASE(::Type{PlatformBitmapBase})
     if !PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASESet[]
         PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASESet[] = true
-        PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASEValue[] = newPlatformBitmapBase()
+        PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASEValue[] = AllBinary.newPlatformBitmapBase()
     end
     PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASEValue[]
 end
@@ -36,9 +40,7 @@ function staticSet_NULL_PLATFORM_BITMAP_BASE(::Type{PlatformBitmapBase}, value)
 end
 
 function initFieldsPlatformBitmapBase(this::PlatformBitmapBase)
-    this.alpha = Int32(0)
-    this.basicColor = nothing
-    this.alpha = Int32(255)
+    this.alpha = (255 % Int32)
     this.basicColor = AllBinary.getInstance(BasicColorFactory).NULL_COLOR
     nothing
 end
@@ -55,12 +57,12 @@ end
 
 
 function getWidth(this::PlatformBitmapBase)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 
 function getHeight(this::PlatformBitmapBase)
-        return Int32(0)
+        return (0 % Int32)
 end
 
 

@@ -14,10 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
+# java-import org.allbinary.game.paint.FullScreenPaintable
+# java-import org.allbinary.graphics.paint.Paintable
 
 mutable struct FullScreenPaintableFactory <: JObject
     paintable::Any
-    FullScreenPaintableFactory() = new()
+    FullScreenPaintableFactory() = new(nothing)
 end
 
 const FullScreenPaintableFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +27,7 @@ const FullScreenPaintableFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{FullScreenPaintableFactory})
     if !FullScreenPaintableFactory_instanceSet[]
         FullScreenPaintableFactory_instanceSet[] = true
-        FullScreenPaintableFactory_instanceValue[] = newFullScreenPaintableFactory()
+        FullScreenPaintableFactory_instanceValue[] = AllBinary.newFullScreenPaintableFactory()
     end
     FullScreenPaintableFactory_instanceValue[]
 end
@@ -35,7 +37,6 @@ function staticSet_instance(::Type{FullScreenPaintableFactory}, value)
 end
 
 function initFieldsFullScreenPaintableFactory(this::FullScreenPaintableFactory)
-    this.paintable = nothing
     this.paintable = AllBinary.getInstance(FullScreenPaintable)
     nothing
 end

@@ -14,28 +14,29 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.graphics.paint.PaintableInterface
+# java-import org.allbinary.layer.Layer
+# java-import org.allbinary.layer.NamedInterface
+# java-import org.allbinary.string.CommonStrings
+# java-interfaces AllBinaryTiledLayer NamedInterface PaintableInterface
 
 # extends Layer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AllBinaryTiledLayer <: JObject
-    cellWidth::Int32
-    cellHeight::Int32
-    halfWidth::Int32
-    halfHeight::Int32
-    halfCellWidth::Int32
-    halfCellHeight::Int32
-    dataId::Any
-    AllBinaryTiledLayer() = new()
+    cellWidth_pAllBinaryTiledLayer::Int32
+    cellHeight_pAllBinaryTiledLayer::Int32
+    halfWidth_pAllBinaryTiledLayer::Int32
+    halfHeight_pAllBinaryTiledLayer::Int32
+    halfCellWidth_pAllBinaryTiledLayer::Int32
+    halfCellHeight_pAllBinaryTiledLayer::Int32
+    dataId_pAllBinaryTiledLayer::Any
+    AllBinaryTiledLayer() = new(Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), Int32(0), nothing)
 end
 
 
 function initFieldsAllBinaryTiledLayer(this::AllBinaryTiledLayer)
-    this.cellWidth = Int32(0)
-    this.cellHeight = Int32(0)
-    this.halfWidth = Int32(0)
-    this.halfHeight = Int32(0)
-    this.halfCellWidth = Int32(0)
-    this.halfCellHeight = Int32(0)
-    this.dataId = nothing
     
     
     
@@ -47,23 +48,24 @@ function initFieldsAllBinaryTiledLayer(this::AllBinaryTiledLayer)
 end
 
 
-function initAllBinaryTiledLayer(this::AllBinaryTiledLayer, dataId, width, height, cellWidth, cellHeight)
-        initLayer(this, Int32(0), Int32(0))
+function initAllBinaryTiledLayer(this::AllBinaryTiledLayer, dataId::jOverloadType(:Integer), width, height, cellWidth, cellHeight)
+        jInitBase(:Layer, this, (0 % Int32), (0 % Int32))
         initFieldsAllBinaryTiledLayer(this)
-        this.dataId = dataId
+        this.dataId_pAllBinaryTiledLayer = dataId
         AllBinary.setLayerWidth(this, width)
         AllBinary.setLayerHeight(this, height)
-        AllBinary.setPosition(this, Int32(0), Int32(0), Int32(0))
-        this.cellWidth = cellWidth
-        this.cellHeight = cellHeight
-        this.halfWidth = (AllBinary.getWidth(this) >> Int32(1))
-        this.halfHeight = (AllBinary.getHeight(this) >> Int32(1))
-        this.halfCellWidth = (cellWidth >> Int32(1))
-        this.halfCellHeight = (cellHeight >> Int32(1))
+        jSuperInvoke(AllBinary.setPosition, Layer, this, (0 % Int32), (0 % Int32), (0 % Int32))
+        this.cellWidth_pAllBinaryTiledLayer = cellWidth
+        this.cellHeight_pAllBinaryTiledLayer = cellHeight
+        this.halfWidth_pAllBinaryTiledLayer = (AllBinary.getWidth(this) >> (1 % Int32))
+        this.halfHeight_pAllBinaryTiledLayer = (AllBinary.getHeight(this) >> (1 % Int32))
+        this.halfCellWidth_pAllBinaryTiledLayer = (cellWidth >> (1 % Int32))
+        this.halfCellHeight_pAllBinaryTiledLayer = (cellHeight >> (1 % Int32))
         nothing
 end
 
-function newAllBinaryTiledLayer(dataId, width, height, cellWidth, cellHeight)
+function newAllBinaryTiledLayer(dataId::jOverloadType(:Integer), width, height, cellWidth, cellHeight)
+    initializeJavaClass(AllBinaryTiledLayer)
     this = AllBinaryTiledLayer()
     initAllBinaryTiledLayer(this, dataId, width, height, cellWidth, cellHeight)
     this
@@ -71,11 +73,11 @@ end
 
 
 function setCells(this::AllBinaryTiledLayer, mapTwoDArray)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "Start: r: ")
         AllBinary.appendint(stringBuffer, jArrayLength(mapTwoDArray))
         AllBinary.append(stringBuffer, " c: ")
-        AllBinary.appendint(stringBuffer, jArrayLength(mapTwoDArray[Int32(0) + 1]))
+        AllBinary.appendint(stringBuffer, jArrayLength(mapTwoDArray[(0 % Int32) + 1]))
         AllBinary.append(stringBuffer, " rows: ")
         AllBinary.appendint(stringBuffer, AllBinary.getRows(this))
         AllBinary.append(stringBuffer, " columns: ")
@@ -84,11 +86,11 @@ function setCells(this::AllBinaryTiledLayer, mapTwoDArray)
         local rows::Int32 = AllBinary.getRows(this)
         local columns::Int32 = AllBinary.getColumns(this)
         let
-            local col::Int32 = Int32(0)
+            local col::Int32 = (0 % Int32)
             while col < columns
             try
             let
-                local row::Int32 = Int32(0)
+                local row::Int32 = (0 % Int32)
                 while row < rows
                 try
                 AllBinary.setCell(this, col, row, mapTwoDArray[row + 1][col + 1])
@@ -110,11 +112,11 @@ function updateCells(this::AllBinaryTiledLayer, mapTwoDArray, fromTileId, toTile
         local rows::Int32 = AllBinary.getRows(this)
         local columns::Int32 = AllBinary.getColumns(this)
         let
-            local col::Int32 = Int32(0)
+            local col::Int32 = (0 % Int32)
             while col < columns
             try
             let
-                local row::Int32 = Int32(0)
+                local row::Int32 = (0 % Int32)
                 while row < rows
                 try
                 if fromTileId == mapTwoDArray[row + 1][col + 1]
@@ -136,59 +138,59 @@ end
 
 
 function getName(this::AllBinaryTiledLayer)
-        return jClassName(this)
+        return getName(getClass(this))
 end
 
 
-function paint(this::AllBinaryTiledLayer, graphics)
+function paint(this::AllBinaryTiledLayer, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
 
 
-function paintThreed(this::AllBinaryTiledLayer, graphics)
+function paintThreed(this::AllBinaryTiledLayer, graphics::jOverloadType(:Graphics))
         nothing
         nothing
 end
 
 
 function getX2(this::AllBinaryTiledLayer)
-        return this.x + AllBinary.getWidth(this)
+        return jAdd(this.x, AllBinary.getWidth(this))
 end
 
 
 function getY2(this::AllBinaryTiledLayer)
-        return this.y + AllBinary.getHeight(this)
+        return jAdd(this.y, AllBinary.getHeight(this))
 end
 
 
 function getZ2(this::AllBinaryTiledLayer)
-        return (((this.z + AllBinary.getDepth(this))) % Int32)
+        return jNarrow(Int32, (jAdd(this.z, AllBinary.getDepth(this))))
 end
 
 
 function getCellWidth(this::AllBinaryTiledLayer)
-        return this.cellWidth
+        return this.cellWidth_pAllBinaryTiledLayer
 end
 
 
 function getCellHeight(this::AllBinaryTiledLayer)
-        return this.cellHeight
+        return this.cellHeight_pAllBinaryTiledLayer
 end
 
 
 function getCell(this::AllBinaryTiledLayer, col, row)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 
 function getColumns(this::AllBinaryTiledLayer)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 
 function getRows(this::AllBinaryTiledLayer)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 
 
@@ -199,32 +201,32 @@ end
 
 
 function getHalfWidth(this::AllBinaryTiledLayer)
-        return this.halfWidth
+        return this.halfWidth_pAllBinaryTiledLayer
 end
 
 
 function getHalfHeight(this::AllBinaryTiledLayer)
-        return this.halfHeight
+        return this.halfHeight_pAllBinaryTiledLayer
 end
 
 
 function getDataId(this::AllBinaryTiledLayer)
-        return this.dataId
+        return this.dataId_pAllBinaryTiledLayer
 end
 
 
 function getHalfCellWidth(this::AllBinaryTiledLayer)
-        return this.halfCellWidth
+        return this.halfCellWidth_pAllBinaryTiledLayer
 end
 
 
 function getHalfCellHeight(this::AllBinaryTiledLayer)
-        return this.halfCellHeight
+        return this.halfCellHeight_pAllBinaryTiledLayer
 end
 
 
 function isOnTileLayer(this::AllBinaryTiledLayer, column, row)
-        if AllBinary.getColumns(this) > column && AllBinary.getRows(this) > row && row >= Int32(0) && column >= Int32(0)
+        if AllBinary.getColumns(this) > column && AllBinary.getRows(this) > row && row >= (0 % Int32) && column >= (0 % Int32)
             return true
         else
             return false

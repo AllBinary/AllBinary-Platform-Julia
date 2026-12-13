@@ -14,14 +14,20 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-import org.allbinary.game.layer.AllBinaryTiledLayer
+# java-import org.allbinary.graphics.color.BasicColor
+# java-import org.allbinary.layer.Layer
+# java-import org.allbinary.logic.math.MathUtil
+# java-import org.allbinary.util.BasicArrayList
+# java-interfaces BasicGeographicMap GeographicMapInterface
 
 # extends SimpleGeographicMap: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct BasicGeographicMap <: JObject
-    mathUtil::Any
-    geographicMapCellPositionFactory::Any
-    geographicMapCellPositionFactoryInterface::Any
-    geographicMapCellTypeFactory::Any
-    BasicGeographicMap() = new()
+    mathUtil_pBasicGeographicMap::Any
+    geographicMapCellPositionFactory_pBasicGeographicMap::Any
+    geographicMapCellPositionFactoryInterface_pBasicGeographicMap::Any
+    geographicMapCellTypeFactory_pBasicGeographicMap::Any
+    BasicGeographicMap() = new(nothing, nothing, nothing, nothing)
 end
 
 const BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue = Ref{Any}(nothing)
@@ -29,7 +35,7 @@ const BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYSet = Ref(false)
 function staticGet_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(::Type{BasicGeographicMap})
     if !BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYSet[]
         BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYSet[] = true
-        BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue[] = jNewArray(Any, Int32(0), nothing)
+        BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue[] = jNewArray(Any, (0 % Int32), nothing)
     end
     BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue[]
 end
@@ -39,11 +45,7 @@ function staticSet_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(::Type{BasicGeographicMap}, v
 end
 
 function initFieldsBasicGeographicMap(this::BasicGeographicMap)
-    this.mathUtil = nothing
-    this.geographicMapCellPositionFactory = nothing
-    this.geographicMapCellPositionFactoryInterface = nothing
-    this.geographicMapCellTypeFactory = nothing
-    this.mathUtil = AllBinary.getInstance(MathUtil)
+    this.mathUtil_pBasicGeographicMap = AllBinary.getInstance(MathUtil)
     
     
     
@@ -51,32 +53,33 @@ function initFieldsBasicGeographicMap(this::BasicGeographicMap)
 end
 
 
-function initBasicGeographicMap(this::BasicGeographicMap, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
-        initSimpleGeographicMap(this, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
+function initBasicGeographicMap(this::BasicGeographicMap, id::jOverloadType(:Integer), name, cellTypeIdToGeographicMapCellType, tiledLayer::jOverloadType(:AllBinaryTiledLayer), foregroundBasicColor::jOverloadType(:BasicColor), backgroundBasicColor::jOverloadType(:BasicColor), geographicMapCellPositionFactoryInterface::jOverloadType(:GeographicMapCellPositionFactoryInterface), geographicMapCellPositionBaseFactory::jOverloadType(:GeographicMapCellPositionBaseFactory), geographicMapCellTypeFactory::jOverloadType(:GeographicMapCellTypeFactory))
+        jInitBase(:SimpleGeographicMap, this, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
         initFieldsBasicGeographicMap(this)
-        this.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface
-        this.geographicMapCellPositionFactory = AllBinary.getInstance(geographicMapCellPositionBaseFactory, this)
-        this.geographicMapCellTypeFactory = geographicMapCellTypeFactory
+        this.geographicMapCellPositionFactoryInterface_pBasicGeographicMap = geographicMapCellPositionFactoryInterface
+        this.geographicMapCellPositionFactory_pBasicGeographicMap = AllBinary.getInstance(geographicMapCellPositionBaseFactory, this)
+        this.geographicMapCellTypeFactory_pBasicGeographicMap = geographicMapCellTypeFactory
         nothing
 end
 
-function newBasicGeographicMap(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
+function newBasicGeographicMap(id::jOverloadType(:Integer), name, cellTypeIdToGeographicMapCellType, tiledLayer::jOverloadType(:AllBinaryTiledLayer), foregroundBasicColor::jOverloadType(:BasicColor), backgroundBasicColor::jOverloadType(:BasicColor), geographicMapCellPositionFactoryInterface::jOverloadType(:GeographicMapCellPositionFactoryInterface), geographicMapCellPositionBaseFactory::jOverloadType(:GeographicMapCellPositionBaseFactory), geographicMapCellTypeFactory::jOverloadType(:GeographicMapCellTypeFactory))
+    initializeJavaClass(BasicGeographicMap)
     this = BasicGeographicMap()
     initBasicGeographicMap(this, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
     this
 end
 
 
-function getCellPosition(this::BasicGeographicMap, direction, oldGeographicMapCellPosition)
+function getCellPosition(this::BasicGeographicMap, direction, oldGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         let selector = direction
-            if selector == Int32(0)
-                return AllBinary.getAt(this.geographicMapCellPositionFactory, AllBinary.getColumn(oldGeographicMapCellPosition) - Int32(1), AllBinary.getRow(oldGeographicMapCellPosition))
-            elseif selector == Int32(1)
-                return AllBinary.getAt(this.geographicMapCellPositionFactory, AllBinary.getColumn(oldGeographicMapCellPosition) + Int32(1), AllBinary.getRow(oldGeographicMapCellPosition))
-            elseif selector == Int32(2)
-                return AllBinary.getAt(this.geographicMapCellPositionFactory, AllBinary.getColumn(oldGeographicMapCellPosition), AllBinary.getRow(oldGeographicMapCellPosition) - Int32(1))
-            elseif selector == Int32(3)
-                return AllBinary.getAt(this.geographicMapCellPositionFactory, AllBinary.getColumn(oldGeographicMapCellPosition), AllBinary.getRow(oldGeographicMapCellPosition) + Int32(1))
+            if selector == (0 % Int32)
+                return AllBinary.getAt(this.geographicMapCellPositionFactory_pBasicGeographicMap, AllBinary.getColumn(oldGeographicMapCellPosition) - (1 % Int32), AllBinary.getRow(oldGeographicMapCellPosition))
+            elseif selector == (1 % Int32)
+                return AllBinary.getAt(this.geographicMapCellPositionFactory_pBasicGeographicMap, jAdd(AllBinary.getColumn(oldGeographicMapCellPosition), (1 % Int32)), AllBinary.getRow(oldGeographicMapCellPosition))
+            elseif selector == (2 % Int32)
+                return AllBinary.getAt(this.geographicMapCellPositionFactory_pBasicGeographicMap, AllBinary.getColumn(oldGeographicMapCellPosition), AllBinary.getRow(oldGeographicMapCellPosition) - (1 % Int32))
+            elseif selector == (3 % Int32)
+                return AllBinary.getAt(this.geographicMapCellPositionFactory_pBasicGeographicMap, AllBinary.getColumn(oldGeographicMapCellPosition), jAdd(AllBinary.getRow(oldGeographicMapCellPosition), (1 % Int32)))
             else
                 throw(jNewException("Exception", "Only Four Directions"))
             end
@@ -84,29 +87,29 @@ function getCellPosition(this::BasicGeographicMap, direction, oldGeographicMapCe
 end
 
 
-function getCellPositionNoThrow(this::BasicGeographicMap, direction, oldGeographicMapCellPosition)
+function getCellPositionNoThrow(this::BasicGeographicMap, direction, oldGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         let selector = direction
-            if selector == Int32(0)
-                if AllBinary.getColumn(oldGeographicMapCellPosition) - Int32(1) >= Int32(0)
-                    return AllBinary.getAt(this.geographicMapCellPositionFactory, AllBinary.getColumn(oldGeographicMapCellPosition) - Int32(1), AllBinary.getRow(oldGeographicMapCellPosition))
+            if selector == (0 % Int32)
+                if AllBinary.getColumn(oldGeographicMapCellPosition) - (1 % Int32) >= (0 % Int32)
+                    return AllBinary.getAt(this.geographicMapCellPositionFactory_pBasicGeographicMap, AllBinary.getColumn(oldGeographicMapCellPosition) - (1 % Int32), AllBinary.getRow(oldGeographicMapCellPosition))
                 else
                     return staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
                 end
-            elseif selector == Int32(1)
-                if AllBinary.getColumn(oldGeographicMapCellPosition) + Int32(1) < AllBinary.getColumns(AllBinary.getAllBinaryTiledLayer(this))
-                    return AllBinary.getAt(this.geographicMapCellPositionFactory, AllBinary.getColumn(oldGeographicMapCellPosition) + Int32(1), AllBinary.getRow(oldGeographicMapCellPosition))
+            elseif selector == (1 % Int32)
+                if jAdd(AllBinary.getColumn(oldGeographicMapCellPosition), (1 % Int32)) < AllBinary.getColumns(AllBinary.getAllBinaryTiledLayer(this))
+                    return AllBinary.getAt(this.geographicMapCellPositionFactory_pBasicGeographicMap, jAdd(AllBinary.getColumn(oldGeographicMapCellPosition), (1 % Int32)), AllBinary.getRow(oldGeographicMapCellPosition))
                 else
                     return staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
                 end
-            elseif selector == Int32(2)
-                if AllBinary.getRow(oldGeographicMapCellPosition) - Int32(1) >= Int32(0)
-                    return AllBinary.getAt(this.geographicMapCellPositionFactory, AllBinary.getColumn(oldGeographicMapCellPosition), AllBinary.getRow(oldGeographicMapCellPosition) - Int32(1))
+            elseif selector == (2 % Int32)
+                if AllBinary.getRow(oldGeographicMapCellPosition) - (1 % Int32) >= (0 % Int32)
+                    return AllBinary.getAt(this.geographicMapCellPositionFactory_pBasicGeographicMap, AllBinary.getColumn(oldGeographicMapCellPosition), AllBinary.getRow(oldGeographicMapCellPosition) - (1 % Int32))
                 else
                     return staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
                 end
-            elseif selector == Int32(3)
-                if AllBinary.getRow(oldGeographicMapCellPosition) + Int32(1) < AllBinary.getRows(AllBinary.getAllBinaryTiledLayer(this))
-                    return AllBinary.getAt(this.geographicMapCellPositionFactory, AllBinary.getColumn(oldGeographicMapCellPosition), AllBinary.getRow(oldGeographicMapCellPosition) + Int32(1))
+            elseif selector == (3 % Int32)
+                if jAdd(AllBinary.getRow(oldGeographicMapCellPosition), (1 % Int32)) < AllBinary.getRows(AllBinary.getAllBinaryTiledLayer(this))
+                    return AllBinary.getAt(this.geographicMapCellPositionFactory_pBasicGeographicMap, AllBinary.getColumn(oldGeographicMapCellPosition), jAdd(AllBinary.getRow(oldGeographicMapCellPosition), (1 % Int32)))
                 else
                     return staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
                 end
@@ -117,10 +120,10 @@ function getCellPositionNoThrow(this::BasicGeographicMap, direction, oldGeograph
 end
 
 
-function isOfFourDirections(this::BasicGeographicMap, oldGeographicMapCellPosition, newGeographicMapCellPosition)
+function isOfFourDirections(this::BasicGeographicMap, oldGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), newGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         let
-            local index::Int32 = Int32(0)
-            while index < Int32(4)
+            local index::Int32 = (0 % Int32)
+            while index < (4 % Int32)
             try
             if newGeographicMapCellPosition === AllBinary.getCellPositionNoThrow(this, index, oldGeographicMapCellPosition)
                 return true
@@ -136,19 +139,19 @@ end
 
 function getCellPositionAtXY(this::BasicGeographicMap, x, y)
         local allBinaryTiledLayer = AllBinary.getAllBinaryTiledLayer(this)
-        local i_column::Int32 = AllBinary.abs(this.mathUtil, x ÷ AllBinary.getCellHeight(allBinaryTiledLayer))
-        local i_row::Int32 = AllBinary.abs(this.mathUtil, y ÷ AllBinary.getCellWidth(allBinaryTiledLayer))
-        return AllBinary.getAt(this.geographicMapCellPositionFactory, i_column, i_row)
+        local i_column::Int32 = AllBinary.abs(this.mathUtil_pBasicGeographicMap, jDivide(x, AllBinary.getCellHeight(allBinaryTiledLayer)))
+        local i_row::Int32 = AllBinary.abs(this.mathUtil_pBasicGeographicMap, jDivide(y, AllBinary.getCellWidth(allBinaryTiledLayer)))
+        return AllBinary.getAt(this.geographicMapCellPositionFactory_pBasicGeographicMap, i_column, i_row)
 end
 
 
 function getCellPositionAtXYNoThrow(this::BasicGeographicMap, x, y)
         local allBinaryTiledLayer = AllBinary.getAllBinaryTiledLayer(this)
-        local i_column::Int32 = AllBinary.abs(this.mathUtil, x ÷ AllBinary.getCellHeight(allBinaryTiledLayer))
-        local i_row::Int32 = AllBinary.abs(this.mathUtil, y ÷ AllBinary.getCellWidth(allBinaryTiledLayer))
+        local i_column::Int32 = AllBinary.abs(this.mathUtil_pBasicGeographicMap, jDivide(x, AllBinary.getCellHeight(allBinaryTiledLayer)))
+        local i_row::Int32 = AllBinary.abs(this.mathUtil_pBasicGeographicMap, jDivide(y, AllBinary.getCellWidth(allBinaryTiledLayer)))
         if AllBinary.getColumns(allBinaryTiledLayer) > i_column && AllBinary.getRows(allBinaryTiledLayer) > i_row
             try
-                return AllBinary.getAt(this.geographicMapCellPositionFactory, i_column, i_row)
+                return AllBinary.getAt(this.geographicMapCellPositionFactory_pBasicGeographicMap, i_column, i_row)
             catch e
                 return staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
             end
@@ -158,7 +161,7 @@ function getCellPositionAtXYNoThrow(this::BasicGeographicMap, x, y)
 end
 
 
-function isOnMap(this::BasicGeographicMap, geographicMapCellPosition)
+function isOnMap(this::BasicGeographicMap, geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         local allBinaryTiledLayer = AllBinary.getAllBinaryTiledLayer(this)
         local i_column::Int32 = AllBinary.getColumn(geographicMapCellPosition)
         local i_row::Int32 = AllBinary.getRow(geographicMapCellPosition)
@@ -170,13 +173,13 @@ function isOnMap(this::BasicGeographicMap, geographicMapCellPosition)
 end
 
 
-function getCellPositionAtNoThrow(this::BasicGeographicMap, x, y, x2, y2, geographicMapCellPositionList)
+function getCellPositionAtNoThrow(this::BasicGeographicMap, x, y, x2, y2, geographicMapCellPositionList::jOverloadType(:BasicArrayList))
         AllBinary.clear(geographicMapCellPositionList)
         local allBinaryTiledLayer = AllBinary.getAllBinaryTiledLayer(this)
-        local i_columnMin::Int32 = AllBinary.abs(this.mathUtil, x ÷ AllBinary.getCellHeight(allBinaryTiledLayer))
-        local i_rowMin::Int32 = AllBinary.abs(this.mathUtil, y ÷ AllBinary.getCellWidth(allBinaryTiledLayer))
-        local i_columnMax::Int32 = AllBinary.abs(this.mathUtil, x2 ÷ AllBinary.getCellHeight(allBinaryTiledLayer)) + Int32(1)
-        local i_rowMax::Int32 = AllBinary.abs(this.mathUtil, y2 ÷ AllBinary.getCellWidth(allBinaryTiledLayer)) + Int32(1)
+        local i_columnMin::Int32 = AllBinary.abs(this.mathUtil_pBasicGeographicMap, jDivide(x, AllBinary.getCellHeight(allBinaryTiledLayer)))
+        local i_rowMin::Int32 = AllBinary.abs(this.mathUtil_pBasicGeographicMap, jDivide(y, AllBinary.getCellWidth(allBinaryTiledLayer)))
+        local i_columnMax::Int32 = jAdd(AllBinary.abs(this.mathUtil_pBasicGeographicMap, jDivide(x2, AllBinary.getCellHeight(allBinaryTiledLayer))), (1 % Int32))
+        local i_rowMax::Int32 = jAdd(AllBinary.abs(this.mathUtil_pBasicGeographicMap, jDivide(y2, AllBinary.getCellWidth(allBinaryTiledLayer))), (1 % Int32))
         let
             local columnIndex::Int32 = i_columnMin
             while columnIndex < i_columnMax
@@ -186,7 +189,7 @@ function getCellPositionAtNoThrow(this::BasicGeographicMap, x, y, x2, y2, geogra
                 while rowIndex < i_rowMax
                 try
                 if AllBinary.getColumns(allBinaryTiledLayer) > columnIndex && AllBinary.getRows(allBinaryTiledLayer) > rowIndex
-                    AllBinary.add(geographicMapCellPositionList, AllBinary.getAt(this.geographicMapCellPositionFactory, columnIndex, rowIndex))
+                    AllBinary.add(geographicMapCellPositionList, AllBinary.getAt(this.geographicMapCellPositionFactory_pBasicGeographicMap, columnIndex, rowIndex))
                 end
                 finally
                     rowIndex += Int32(1)
@@ -202,18 +205,18 @@ function getCellPositionAtNoThrow(this::BasicGeographicMap, x, y, x2, y2, geogra
 end
 
 
-function getCellPositionsAt(this::BasicGeographicMap, layer, currentCellPositionArray, cellPositionArray)
+function getCellPositionsAt(this::BasicGeographicMap, layer::jOverloadType(:Layer), currentCellPositionArray, cellPositionArray)
         local hasChanged::Bool = false
         local size::Int32 = jArrayLength(cellPositionArray)
-        local size2::Int32 = jArrayLength(cellPositionArray[Int32(0) + 1])
-        local xPortion::Int32 = AllBinary.getXP(layer) ÷ (size - Int32(1))
-        local yPortion::Int32 = AllBinary.getYP(layer) ÷ (size - Int32(1))
+        local size2::Int32 = jArrayLength(cellPositionArray[(0 % Int32) + 1])
+        local xPortion::Int32 = jDivide(AllBinary.getXP(layer), (size - (1 % Int32)))
+        local yPortion::Int32 = jDivide(AllBinary.getYP(layer), (size - (1 % Int32)))
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             let
-                local index2::Int32 = Int32(0)
+                local index2::Int32 = (0 % Int32)
                 while index2 < size2
                 try
                 local x::Int32 = xPortion * index
@@ -243,57 +246,57 @@ end
 
 
 function getGeographicMapCellPositionFactory(this::BasicGeographicMap)
-        return this.geographicMapCellPositionFactory
+        return this.geographicMapCellPositionFactory_pBasicGeographicMap
 end
 
 
 function getGeographicMapCellPositionFactoryInterface(this::BasicGeographicMap)
-        return this.geographicMapCellPositionFactoryInterface
+        return this.geographicMapCellPositionFactoryInterface_pBasicGeographicMap
 end
 
 
 function getGeographicMapCellTypeFactory(this::BasicGeographicMap)
-        return this.geographicMapCellTypeFactory
+        return this.geographicMapCellTypeFactory_pBasicGeographicMap
 end
 
 
 function getId(this::BasicGeographicMap)
-        return AllBinary.getId(this)
+        return jSuperInvoke(AllBinary.getId, SimpleGeographicMap, this)
 end
 
 
 function getName(this::BasicGeographicMap)
-        return AllBinary.getName(this)
+        return jSuperInvoke(AllBinary.getName, SimpleGeographicMap, this)
 end
 
 
 function reset(this::BasicGeographicMap)
-        AllBinary.reset(this)
+        jSuperInvoke(AllBinary.reset, SimpleGeographicMap, this)
         nothing
 end
 
 
 function getAllBinaryTiledLayer(this::BasicGeographicMap)
-        return AllBinary.getAllBinaryTiledLayer(this)
+        return jSuperInvoke(AllBinary.getAllBinaryTiledLayer, SimpleGeographicMap, this)
 end
 
 
 function getCellTypeFromMapCellTypeInt(this::BasicGeographicMap, cellTypeId)
-        return AllBinary.getCellTypeFromMapCellTypeInt(this, cellTypeId)
+        return jSuperInvoke(AllBinary.getCellTypeFromMapCellTypeInt, SimpleGeographicMap, this, cellTypeId)
 end
 
 
-function getCellTypeAt(this::BasicGeographicMap, cellPosition)
-        return AllBinary.getCellTypeAt(this, cellPosition)
+function getCellTypeAt(this::BasicGeographicMap, cellPosition::jOverloadType(:GeographicMapCellPosition))
+        return jSuperInvoke(AllBinary.getCellTypeAt, SimpleGeographicMap, this, cellPosition)
 end
 
 
 function getForegroundBasicColor(this::BasicGeographicMap)
-        return AllBinary.getForegroundBasicColor(this)
+        return jSuperInvoke(AllBinary.getForegroundBasicColor, SimpleGeographicMap, this)
 end
 
 
 function getBackgroundBasicColor(this::BasicGeographicMap)
-        return AllBinary.getBackgroundBasicColor(this)
+        return jSuperInvoke(AllBinary.getBackgroundBasicColor, SimpleGeographicMap, this)
 end
 

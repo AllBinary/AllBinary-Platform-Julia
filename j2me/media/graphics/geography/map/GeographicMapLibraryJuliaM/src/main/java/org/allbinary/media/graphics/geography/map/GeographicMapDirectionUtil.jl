@@ -14,12 +14,16 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.direction.Direction
+# java-import org.allbinary.direction.DirectionFactory
+# java-import org.allbinary.graphics.CellPosition
 
 mutable struct GeographicMapDirectionUtil <: JObject
-    MESSAGE::Any
-    ERROR::Any
-    EQUAL::Any
-    GeographicMapDirectionUtil() = new()
+    MESSAGE_pGeographicMapDirectionUtil::Any
+    ERROR_pGeographicMapDirectionUtil::Any
+    EQUAL_pGeographicMapDirectionUtil::Any
+    GeographicMapDirectionUtil() = new(nothing, nothing, nothing)
 end
 
 const GeographicMapDirectionUtil_instanceValue = Ref{Any}(nothing)
@@ -27,7 +31,7 @@ const GeographicMapDirectionUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{GeographicMapDirectionUtil})
     if !GeographicMapDirectionUtil_instanceSet[]
         GeographicMapDirectionUtil_instanceSet[] = true
-        GeographicMapDirectionUtil_instanceValue[] = newGeographicMapDirectionUtil()
+        GeographicMapDirectionUtil_instanceValue[] = AllBinary.newGeographicMapDirectionUtil()
     end
     GeographicMapDirectionUtil_instanceValue[]
 end
@@ -37,12 +41,9 @@ function staticSet_instance(::Type{GeographicMapDirectionUtil}, value)
 end
 
 function initFieldsGeographicMapDirectionUtil(this::GeographicMapDirectionUtil)
-    this.MESSAGE = nothing
-    this.ERROR = nothing
-    this.EQUAL = nothing
-    this.MESSAGE = "Cell Position should have been cached!!!"
-    this.ERROR = "Error: "
-    this.EQUAL = " == "
+    this.MESSAGE_pGeographicMapDirectionUtil = "Cell Position should have been cached!!!"
+    this.ERROR_pGeographicMapDirectionUtil = "Error: "
+    this.EQUAL_pGeographicMapDirectionUtil = " == "
     nothing
 end
 
@@ -59,75 +60,76 @@ function initGeographicMapDirectionUtil(this::GeographicMapDirectionUtil)
 end
 
 function newGeographicMapDirectionUtil()
+    initializeJavaClass(GeographicMapDirectionUtil)
     this = GeographicMapDirectionUtil()
     initGeographicMapDirectionUtil(this)
     this
 end
 
 
-function getDirectionFromCellPositionToAdjacentCellPosition(this::GeographicMapDirectionUtil, fromGeographicMapCellPosition, toGeographicMapCellPosition)
+function getDirectionFromCellPositionToAdjacentCellPosition(this::GeographicMapDirectionUtil, fromGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), toGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         local fromColumn::Int32 = AllBinary.getColumn(fromGeographicMapCellPosition)
         local fromRow::Int32 = AllBinary.getRow(fromGeographicMapCellPosition)
         local goColumn::Int32 = AllBinary.getColumn(toGeographicMapCellPosition)
         local goRow::Int32 = AllBinary.getRow(toGeographicMapCellPosition)
         local directionFactory = AllBinary.getInstance(DirectionFactory)
-        if fromColumn - Int32(1) == goColumn
+        if fromColumn - (1 % Int32) == goColumn
             return directionFactory.LEFT
-        elseif fromColumn + Int32(1) == goColumn
+        elseif fromColumn + (1 % Int32) == goColumn
             return directionFactory.RIGHT
-        elseif fromRow - Int32(1) == goRow
+        elseif fromRow - (1 % Int32) == goRow
             return directionFactory.UP
-        elseif fromRow + Int32(1) == goRow
+        elseif fromRow + (1 % Int32) == goRow
             return directionFactory.DOWN
         elseif fromGeographicMapCellPosition === toGeographicMapCellPosition
             return directionFactory.NO_DIRECTION
         elseif fromRow == goRow && fromColumn == goColumn
-            throw(jNewException("Exception", this.MESSAGE))
+            throw(jNewException("Exception", this.MESSAGE_pGeographicMapDirectionUtil))
         end
         return directionFactory.NOT_BORDERED_WITH
 end
 
 
-function getEightDirectionFromCellPositionToAdjacentCellPosition(this::GeographicMapDirectionUtil, fromGeographicMapCellPosition, toGeographicMapCellPosition)
+function getEightDirectionFromCellPositionToAdjacentCellPosition(this::GeographicMapDirectionUtil, fromGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), toGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         local fromColumn::Int32 = AllBinary.getColumn(fromGeographicMapCellPosition)
         local fromRow::Int32 = AllBinary.getRow(fromGeographicMapCellPosition)
         local goColumn::Int32 = AllBinary.getColumn(toGeographicMapCellPosition)
         local goRow::Int32 = AllBinary.getRow(toGeographicMapCellPosition)
         local directionFactory = AllBinary.getInstance(DirectionFactory)
         if fromRow == goRow
-            if fromColumn - Int32(1) == goColumn
+            if fromColumn - (1 % Int32) == goColumn
                 return directionFactory.LEFT
-            elseif fromColumn + Int32(1) == goColumn
+            elseif fromColumn + (1 % Int32) == goColumn
                 return directionFactory.RIGHT
             end
-        elseif fromRow - Int32(1) == goRow
+        elseif fromRow - (1 % Int32) == goRow
             if fromColumn == goColumn
                 return directionFactory.UP
             end
-            if fromColumn - Int32(1) == goColumn
+            if fromColumn - (1 % Int32) == goColumn
                 return directionFactory.UP_LEFT
-            elseif fromColumn + Int32(1) == goColumn
+            elseif fromColumn + (1 % Int32) == goColumn
                 return directionFactory.UP_RIGHT
             end
-        elseif fromRow + Int32(1) == goRow
+        elseif fromRow + (1 % Int32) == goRow
             if fromColumn == goColumn
                 return directionFactory.DOWN
             end
-            if fromColumn - Int32(1) == goColumn
+            if fromColumn - (1 % Int32) == goColumn
                 return directionFactory.DOWN_LEFT
-            elseif fromColumn + Int32(1) == goColumn
+            elseif fromColumn + (1 % Int32) == goColumn
                 return directionFactory.DOWN_RIGHT
             end
         elseif fromGeographicMapCellPosition === toGeographicMapCellPosition
             return directionFactory.NO_DIRECTION
         elseif fromRow == goRow && fromColumn == goColumn
-            throw(jNewException("Exception", this.MESSAGE))
+            throw(jNewException("Exception", this.MESSAGE_pGeographicMapDirectionUtil))
         end
         return directionFactory.NOT_BORDERED_WITH
 end
 
 
-function getDirectionFromCellPositionToCellPosition(this::GeographicMapDirectionUtil, fromGeographicMapCellPosition, toGeographicMapCellPosition)
+function getDirectionFromCellPositionToCellPosition(this::GeographicMapDirectionUtil, fromGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), toGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         local fromColumn::Int32 = AllBinary.getColumn(fromGeographicMapCellPosition)
         local fromRow::Int32 = AllBinary.getRow(fromGeographicMapCellPosition)
         local goColumn::Int32 = AllBinary.getColumn(toGeographicMapCellPosition)
@@ -142,14 +144,14 @@ function getDirectionFromCellPositionToCellPosition(this::GeographicMapDirection
         elseif fromRow < goRow
             return directionFactory.DOWN
         end
-        local stringMaker = newStringMaker()
+        local stringMaker = AllBinary.newStringMaker()
         local string = AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.append(stringMaker, AllBinary.toStringCellPosition(CellPosition, fromGeographicMapCellPosition)), " == "), AllBinary.toStringCellPosition(CellPosition, toGeographicMapCellPosition)))
-        AllBinary.delete(stringMaker, Int32(0), AllBinary.length(stringMaker))
+        AllBinary.delete(stringMaker, (0 % Int32), AllBinary.length(stringMaker))
         throw(jNewException("Exception", AllBinary.toString(AllBinary.append(AllBinary.append(stringMaker, "Error: "), string))))
 end
 
 
-function getEightDirectionFromCellPositionToCellPosition(this::GeographicMapDirectionUtil, fromGeographicMapCellPosition, toGeographicMapCellPosition)
+function getEightDirectionFromCellPositionToCellPosition(this::GeographicMapDirectionUtil, fromGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), toGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         local fromColumn::Int32 = AllBinary.getColumn(fromGeographicMapCellPosition)
         local fromRow::Int32 = AllBinary.getRow(fromGeographicMapCellPosition)
         local goColumn::Int32 = AllBinary.getColumn(toGeographicMapCellPosition)
@@ -180,10 +182,10 @@ function getEightDirectionFromCellPositionToCellPosition(this::GeographicMapDire
                 return directionFactory.DOWN
             end
         end
-        local stringBuffer = newStringMaker()
-        AllBinary.append(stringBuffer, this.ERROR)
+        local stringBuffer = AllBinary.newStringMaker()
+        AllBinary.append(stringBuffer, this.ERROR_pGeographicMapDirectionUtil)
         AllBinary.append(stringBuffer, AllBinary.toStringCellPosition(CellPosition, fromGeographicMapCellPosition))
-        AllBinary.append(stringBuffer, this.EQUAL)
+        AllBinary.append(stringBuffer, this.EQUAL_pGeographicMapDirectionUtil)
         AllBinary.append(stringBuffer, AllBinary.toStringCellPosition(CellPosition, toGeographicMapCellPosition))
         throw(jNewException("Exception", AllBinary.toString(stringBuffer)))
 end

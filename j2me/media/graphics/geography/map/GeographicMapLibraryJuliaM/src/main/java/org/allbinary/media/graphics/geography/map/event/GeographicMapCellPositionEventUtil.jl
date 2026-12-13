@@ -14,46 +14,47 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.event
+# java-import org.allbinary.graphics.CellPositionFactory
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking
 
 mutable struct GeographicMapCellPositionEventUtil <: JObject
-    geographicMapCellPositionEvent::Any
-    geographicMapCellPositionEventHandler::Any
-    GeographicMapCellPositionEventUtil() = new()
+    geographicMapCellPositionEvent_pGeographicMapCellPositionEventUtil::Any
+    geographicMapCellPositionEventHandler_pGeographicMapCellPositionEventUtil::Any
+    GeographicMapCellPositionEventUtil() = new(nothing, nothing)
 end
 
 
 function initFieldsGeographicMapCellPositionEventUtil(this::GeographicMapCellPositionEventUtil)
-    this.geographicMapCellPositionEvent = nothing
-    this.geographicMapCellPositionEventHandler = nothing
     
-    this.geographicMapCellPositionEventHandler = AllBinary.getInstance(GeographicMapCellPositionEventHandler)
+    this.geographicMapCellPositionEventHandler_pGeographicMapCellPositionEventUtil = AllBinary.getInstance(GeographicMapCellPositionEventHandler)
     nothing
 end
 
 
 function initGeographicMapCellPositionEventUtil(this::GeographicMapCellPositionEventUtil, anyType)
         initFieldsGeographicMapCellPositionEventUtil(this)
-        this.geographicMapCellPositionEvent = newGeographicMapCellPositionEvent(anyType, AllBinary.getInstance(CellPositionFactory).NONE)
+        this.geographicMapCellPositionEvent_pGeographicMapCellPositionEventUtil = AllBinary.newGeographicMapCellPositionEvent(anyType, AllBinary.getInstance(CellPositionFactory).NONE)
         nothing
 end
 
 function newGeographicMapCellPositionEventUtil(anyType)
+    initializeJavaClass(GeographicMapCellPositionEventUtil)
     this = GeographicMapCellPositionEventUtil()
     initGeographicMapCellPositionEventUtil(this, anyType)
     this
 end
 
 
-function update(this::GeographicMapCellPositionEventUtil, geographicMapCellPositionTracking)
-        AllBinary.setGeographicMapCellPosition(this.geographicMapCellPositionEvent, AllBinary.getCurrentGeographicMapCellPosition(geographicMapCellPositionTracking))
-        AllBinary.fireEvent(this.geographicMapCellPositionEventHandler, this.geographicMapCellPositionEvent)
+function update(this::GeographicMapCellPositionEventUtil, geographicMapCellPositionTracking::jOverloadType(:GeographicMapCellPositionTracking))
+        AllBinary.setGeographicMapCellPosition(this.geographicMapCellPositionEvent_pGeographicMapCellPositionEventUtil, AllBinary.getCurrentGeographicMapCellPosition(geographicMapCellPositionTracking))
+        AllBinary.fireEvent(this.geographicMapCellPositionEventHandler_pGeographicMapCellPositionEventUtil, this.geographicMapCellPositionEvent_pGeographicMapCellPositionEventUtil)
         nothing
 end
 
 
-function remove(this::GeographicMapCellPositionEventUtil, geographicMapCellPositionTracking)
-        AllBinary.setGeographicMapCellPosition(this.geographicMapCellPositionEvent, AllBinary.getCurrentGeographicMapCellPosition(geographicMapCellPositionTracking))
-        AllBinary.fireRemoveEvent(this.geographicMapCellPositionEventHandler, this.geographicMapCellPositionEvent)
+function remove(this::GeographicMapCellPositionEventUtil, geographicMapCellPositionTracking::jOverloadType(:GeographicMapCellPositionTracking))
+        AllBinary.setGeographicMapCellPosition(this.geographicMapCellPositionEvent_pGeographicMapCellPositionEventUtil, AllBinary.getCurrentGeographicMapCellPosition(geographicMapCellPositionTracking))
+        AllBinary.fireRemoveEvent(this.geographicMapCellPositionEventHandler_pGeographicMapCellPositionEventUtil, this.geographicMapCellPositionEvent_pGeographicMapCellPositionEventUtil)
         nothing
 end
 

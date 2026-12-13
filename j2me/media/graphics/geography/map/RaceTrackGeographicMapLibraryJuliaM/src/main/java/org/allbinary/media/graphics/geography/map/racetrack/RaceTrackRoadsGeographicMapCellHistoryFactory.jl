@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
 
 mutable struct RaceTrackRoadsGeographicMapCellHistoryFactory <: JObject
     RaceTrackRoadsGeographicMapCellHistoryFactory() = new()
@@ -24,7 +25,7 @@ const RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet 
 function staticGet_geographicMapCellHistory(::Type{RaceTrackRoadsGeographicMapCellHistoryFactory})
     if !RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet[]
         RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet[] = true
-        RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue[] = newGeographicMapCellHistory()
+        RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue[] = AllBinary.newGeographicMapCellHistory()
     end
     RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue[]
 end
@@ -45,6 +46,7 @@ function initRaceTrackRoadsGeographicMapCellHistoryFactory(this::RaceTrackRoadsG
 end
 
 function newRaceTrackRoadsGeographicMapCellHistoryFactory()
+    initializeJavaClass(RaceTrackRoadsGeographicMapCellHistoryFactory)
     this = RaceTrackRoadsGeographicMapCellHistoryFactory()
     initRaceTrackRoadsGeographicMapCellHistoryFactory(this)
     this

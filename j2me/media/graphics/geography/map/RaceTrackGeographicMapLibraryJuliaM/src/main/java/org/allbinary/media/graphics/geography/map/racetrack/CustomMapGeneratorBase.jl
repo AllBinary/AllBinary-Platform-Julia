@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
+# java-import org.allbinary.logic.NullUtil
 
 mutable struct CustomMapGeneratorBase <: JObject
     CustomMapGeneratorBase() = new()
@@ -47,6 +48,6 @@ end
 
 
 function getCustomType(this::CustomMapGeneratorBase, column, row, currentType)
-        return -Int32(1)
+        return -(1 % Int32)
 end
 

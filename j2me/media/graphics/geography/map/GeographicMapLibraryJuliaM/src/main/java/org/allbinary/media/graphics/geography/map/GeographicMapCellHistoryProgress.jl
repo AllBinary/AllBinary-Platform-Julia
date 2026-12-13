@@ -14,33 +14,33 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-import org.allbinary.logic.NullUtil
 
 # extends GeographicMapCellHistoryProgressBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GeographicMapCellHistoryProgress <: JObject
-    totalVisitedArray::Any
-    geographicMapCellHistoryArray::Any
-    GeographicMapCellHistoryProgress() = new()
+    totalVisitedArray_pGeographicMapCellHistoryProgress::Any
+    geographicMapCellHistoryArray_pGeographicMapCellHistoryProgress::Any
+    GeographicMapCellHistoryProgress() = new(nothing, nothing)
 end
 
 
 function initFieldsGeographicMapCellHistoryProgress(this::GeographicMapCellHistoryProgress)
-    this.totalVisitedArray = nothing
-    this.geographicMapCellHistoryArray = nothing
-    this.totalVisitedArray = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY
-    this.geographicMapCellHistoryArray = staticGet_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(GeographicMapCellHistory)
+    this.totalVisitedArray_pGeographicMapCellHistoryProgress = AllBinary.getInstance(NullUtil).NULL_INT_ARRAY
+    this.geographicMapCellHistoryArray_pGeographicMapCellHistoryProgress = staticGet_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(GeographicMapCellHistory)
     nothing
 end
 
 
 function initGeographicMapCellHistoryProgress(this::GeographicMapCellHistoryProgress, geographicMapCellHistoryArray)
-        initGeographicMapCellHistoryProgressBase(this)
+        jInitBase(:GeographicMapCellHistoryProgressBase, this)
         initFieldsGeographicMapCellHistoryProgress(this)
-        this.geographicMapCellHistoryArray = geographicMapCellHistoryArray
+        this.geographicMapCellHistoryArray_pGeographicMapCellHistoryProgress = geographicMapCellHistoryArray
         AllBinary.init(this)
         nothing
 end
 
 function newGeographicMapCellHistoryProgress(geographicMapCellHistoryArray)
+    initializeJavaClass(GeographicMapCellHistoryProgress)
     this = GeographicMapCellHistoryProgress()
     initGeographicMapCellHistoryProgress(this, geographicMapCellHistoryArray)
     this
@@ -48,25 +48,25 @@ end
 
 
 function init(this::GeographicMapCellHistoryProgress)
-        this.totalVisitedArray = jNewArray(Int32, jArrayLength(this.geographicMapCellHistoryArray), Int32(0))
+        this.totalVisitedArray_pGeographicMapCellHistoryProgress = jNewArray(Int32, jArrayLength(this.geographicMapCellHistoryArray_pGeographicMapCellHistoryProgress), Int32(0))
         nothing
 end
 
 
 function isAnyProgress(this::GeographicMapCellHistoryProgress)
         local isProgressing::Bool = false
-        local size::Int32 = jArrayLength(this.geographicMapCellHistoryArray)
+        local size::Int32 = jArrayLength(this.geographicMapCellHistoryArray_pGeographicMapCellHistoryProgress)
         local currentTotalVisited::Int32 = Int32(0)
         local totalVisited::Int32 = Int32(0)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
-            totalVisited = AllBinary.getTotalVisited(this.geographicMapCellHistoryArray[index + 1])
-            currentTotalVisited = this.totalVisitedArray[index + 1]
+            totalVisited = AllBinary.getTotalVisited(this.geographicMapCellHistoryArray_pGeographicMapCellHistoryProgress[index + 1])
+            currentTotalVisited = this.totalVisitedArray_pGeographicMapCellHistoryProgress[index + 1]
             if currentTotalVisited < totalVisited
                 isProgressing = true
-                this.totalVisitedArray[index + 1] = totalVisited
+                this.totalVisitedArray_pGeographicMapCellHistoryProgress[index + 1] = totalVisited
             end
             finally
                 index += Int32(1)

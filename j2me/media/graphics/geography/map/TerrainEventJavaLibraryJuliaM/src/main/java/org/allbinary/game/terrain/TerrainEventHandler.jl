@@ -14,11 +14,19 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.terrain
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.EventStrings
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
+# java-import org.allbinary.util.ABHashtable
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TerrainEventHandler <: JObject
     list::Any
-    TerrainEventHandler() = new()
+    TerrainEventHandler() = new(nothing)
 end
 
 const TerrainEventHandler_hashtableValue = Ref{Any}(nothing)
@@ -36,8 +44,7 @@ function staticSet_hashtable(::Type{TerrainEventHandler}, value)
 end
 
 function initFieldsTerrainEventHandler(this::TerrainEventHandler)
-    this.list = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -51,7 +58,7 @@ end
 function getInstance(::Type{TerrainEventHandler}, anyType)
         local eventHandlerCanBeNull = AllBinary.get(staticGet_hashtable(TerrainEventHandler), anyType)
         if eventHandlerCanBeNull === nothing
-            eventHandlerCanBeNull = newTerrainEventHandler()
+            eventHandlerCanBeNull = AllBinary.newTerrainEventHandler()
             AllBinary.put(staticGet_hashtable(TerrainEventHandler), anyType, eventHandlerCanBeNull)
         end
         return (eventHandlerCanBeNull)
@@ -59,20 +66,21 @@ end
 
 
 function initTerrainEventHandler(this::TerrainEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsTerrainEventHandler(this)
         nothing
         nothing
 end
 
 function newTerrainEventHandler()
+    initializeJavaClass(TerrainEventHandler)
     this = TerrainEventHandler()
     initTerrainEventHandler(this)
     this
 end
 
 
-function addListener(this::TerrainEventHandler, terrainEventListener)
+function addListener(this::TerrainEventHandler, terrainEventListener::jOverloadType(:TerrainEventListener))
         if !AllBinary.contains(this.list, terrainEventListener)
             AllBinary.add(this.list, terrainEventListener)
         end
@@ -82,22 +90,22 @@ end
 
 function removeAllListeners(this::TerrainEventHandler)
         AllBinary.clear(this.list)
-        AllBinary.removeAllListeners(this)
+        jSuperInvoke(AllBinary.removeAllListeners, BasicEventHandler, this)
         nothing
 end
 
 
-function removeListener(this::TerrainEventHandler, eventListenerInterface)
+function removeListener(this::TerrainEventHandler, eventListenerInterface::jOverloadType(:EventListenerInterface))
         AllBinary.remove(this.list, eventListenerInterface)
-        AllBinary.removeListener(this, eventListenerInterface)
+        jSuperInvoke(AllBinary.removeListener, BasicEventHandler, this, eventListenerInterface)
         nothing
 end
 
 
-function fireEvent(this::TerrainEventHandler, eventObject)
+function fireEvent(this::TerrainEventHandler, eventObject::jOverloadType(:AllBinaryEventObject))
         let
             local index::Int32 = AllBinary.size(this.list)
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             try
                 local terrainEventListener = (AllBinary.get(this.list, index))
@@ -109,12 +117,12 @@ function fireEvent(this::TerrainEventHandler, eventObject)
             end
             end
         end
-        AllBinary.fireEvent(this, eventObject)
+        jSuperInvoke(AllBinary.fireEvent, BasicEventHandler, this, eventObject)
         nothing
 end
 
 
-function process(this::TerrainEventHandler, eventObject, eventListenerInterface)
+function process(this::TerrainEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local terrainEventListenerInterface = (eventListenerInterface)
         AllBinary.onTerrainEvent(terrainEventListenerInterface, (eventObject))
         nothing

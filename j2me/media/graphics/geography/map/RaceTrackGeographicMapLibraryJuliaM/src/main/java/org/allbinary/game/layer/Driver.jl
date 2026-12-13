@@ -14,12 +14,13 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.logic.math.SmallIntegerSingletonFactory
 
 mutable struct Driver <: JObject
-    turnSpeed::Any
-    trackPathSelectionSkill::Any
-    aggression::Any
-    Driver() = new()
+    turnSpeed_pDriver::Any
+    trackPathSelectionSkill_pDriver::Any
+    aggression_pDriver::Any
+    Driver() = new(nothing, nothing, nothing)
 end
 
 const Driver_NULL_DRIVERValue = Ref{Any}(nothing)
@@ -27,7 +28,7 @@ const Driver_NULL_DRIVERSet = Ref(false)
 function staticGet_NULL_DRIVER(::Type{Driver})
     if !Driver_NULL_DRIVERSet[]
         Driver_NULL_DRIVERSet[] = true
-        Driver_NULL_DRIVERValue[] = newDriver(AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0)), AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0)), newAggression(AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0)), AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0)), AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0))))
+        Driver_NULL_DRIVERValue[] = AllBinary.newDriver(AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (0 % Int32)), AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (0 % Int32)), AllBinary.newAggression(AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (0 % Int32)), AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (0 % Int32)), AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (0 % Int32))))
     end
     Driver_NULL_DRIVERValue[]
 end
@@ -37,25 +38,23 @@ function staticSet_NULL_DRIVER(::Type{Driver}, value)
 end
 
 function initFieldsDriver(this::Driver)
-    this.turnSpeed = nothing
-    this.trackPathSelectionSkill = nothing
-    this.aggression = nothing
-    this.turnSpeed = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0))
-    this.trackPathSelectionSkill = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), Int32(0))
+    this.turnSpeed_pDriver = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (0 % Int32))
+    this.trackPathSelectionSkill_pDriver = AllBinary.getAt(AllBinary.getInstance(SmallIntegerSingletonFactory), (0 % Int32))
     
     nothing
 end
 
 
-function initDriver(this::Driver, turnSpeed, trackPathSelectionSkill, aggression)
+function initDriver(this::Driver, turnSpeed::jOverloadType(:Integer), trackPathSelectionSkill::jOverloadType(:Integer), aggression::jOverloadType(:Aggression))
         initFieldsDriver(this)
         AllBinary.setTurnSpeed(this, turnSpeed)
         AllBinary.setTrackPathSelectionSkill(this, trackPathSelectionSkill)
-        this.aggression = aggression
+        this.aggression_pDriver = aggression
         nothing
 end
 
-function newDriver(turnSpeed, trackPathSelectionSkill, aggression)
+function newDriver(turnSpeed::jOverloadType(:Integer), trackPathSelectionSkill::jOverloadType(:Integer), aggression::jOverloadType(:Aggression))
+    initializeJavaClass(Driver)
     this = Driver()
     initDriver(this, turnSpeed, trackPathSelectionSkill, aggression)
     this
@@ -63,34 +62,34 @@ end
 
 
 function getTurnSpeed(this::Driver)
-        return this.turnSpeed
+        return this.turnSpeed_pDriver
 end
 
 
-function setTurnSpeed(this::Driver, turnSpeed)
-        this.turnSpeed = turnSpeed
+function setTurnSpeed(this::Driver, turnSpeed::jOverloadType(:Integer))
+        this.turnSpeed_pDriver = turnSpeed
         nothing
 end
 
 
 function getTrackPathSelectionSkill(this::Driver)
-        return this.trackPathSelectionSkill
+        return this.trackPathSelectionSkill_pDriver
 end
 
 
-function setTrackPathSelectionSkill(this::Driver, trackPathSelectionSkill)
-        this.trackPathSelectionSkill = trackPathSelectionSkill
+function setTrackPathSelectionSkill(this::Driver, trackPathSelectionSkill::jOverloadType(:Integer))
+        this.trackPathSelectionSkill_pDriver = trackPathSelectionSkill
         nothing
 end
 
 
 function getAggression(this::Driver)
-        return this.aggression
+        return this.aggression_pDriver
 end
 
 
-function setAggression(this::Driver, aggression)
-        this.aggression = aggression
+function setAggression(this::Driver, aggression::jOverloadType(:Aggression))
+        this.aggression_pDriver = aggression
         nothing
 end
 

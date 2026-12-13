@@ -24,7 +24,7 @@ mutable struct RaceTrackGeographicMapCellTypes <: JObject
     VERTICAL_STRAIGHT_ROAD_CELL_TYPE::Any
     START_LINE_ROAD_CELL_TYPE::Any
     DEFAULT_FINISH_LINE_ROAD_CELL_TYPE::Any
-    RaceTrackGeographicMapCellTypes() = new()
+    RaceTrackGeographicMapCellTypes() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const RaceTrackGeographicMapCellTypes_instanceValue = Ref{Any}(nothing)
@@ -32,7 +32,7 @@ const RaceTrackGeographicMapCellTypes_instanceSet = Ref(false)
 function staticGet_instance(::Type{RaceTrackGeographicMapCellTypes})
     if !RaceTrackGeographicMapCellTypes_instanceSet[]
         RaceTrackGeographicMapCellTypes_instanceSet[] = true
-        RaceTrackGeographicMapCellTypes_instanceValue[] = newRaceTrackGeographicMapCellTypes()
+        RaceTrackGeographicMapCellTypes_instanceValue[] = AllBinary.newRaceTrackGeographicMapCellTypes()
     end
     RaceTrackGeographicMapCellTypes_instanceValue[]
 end
@@ -42,14 +42,6 @@ function staticSet_instance(::Type{RaceTrackGeographicMapCellTypes}, value)
 end
 
 function initFieldsRaceTrackGeographicMapCellTypes(this::RaceTrackGeographicMapCellTypes)
-    this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = nothing
-    this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = nothing
-    this.TOP_LEFT_TURN_ROAD_CELL_TYPE = nothing
-    this.TOP_RIGHT_TURN_ROAD_CELL_TYPE = nothing
-    this.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = nothing
-    this.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = nothing
-    this.START_LINE_ROAD_CELL_TYPE = nothing
-    this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = nothing
     
     
     
@@ -69,18 +61,19 @@ end
 
 function initRaceTrackGeographicMapCellTypes(this::RaceTrackGeographicMapCellTypes)
         initFieldsRaceTrackGeographicMapCellTypes(this)
-        this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = newRaceTrackGeographicMapCellType("Bottom Left Turn", Int32(1), Int32(1), Int32(0))
-        this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = newRaceTrackGeographicMapCellType("Bottom Right Turn", Int32(2), Int32(1), Int32(0))
-        this.TOP_LEFT_TURN_ROAD_CELL_TYPE = newRaceTrackGeographicMapCellType("Top Left Turn", Int32(3), Int32(1), Int32(0))
-        this.TOP_RIGHT_TURN_ROAD_CELL_TYPE = newRaceTrackGeographicMapCellType("Top Right Turne", Int32(4), Int32(1), Int32(0))
-        this.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = newRaceTrackGeographicMapCellType("Horizontal Straight", Int32(5), Int32(1), Int32(0))
-        this.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = newRaceTrackGeographicMapCellType("Vertical Straight", Int32(6), Int32(1), Int32(0))
-        this.START_LINE_ROAD_CELL_TYPE = newRaceTrackGeographicMapCellType("Start Line", Int32(7), Int32(1), Int32(0))
-        this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = newRaceTrackGeographicMapCellType("Finish Line", Int32(8), Int32(1), Int32(0))
+        this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = AllBinary.newRaceTrackGeographicMapCellType("Bottom Left Turn", (1 % Int32), (1 % Int32), (0 % Int32))
+        this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = AllBinary.newRaceTrackGeographicMapCellType("Bottom Right Turn", (2 % Int32), (1 % Int32), (0 % Int32))
+        this.TOP_LEFT_TURN_ROAD_CELL_TYPE = AllBinary.newRaceTrackGeographicMapCellType("Top Left Turn", (3 % Int32), (1 % Int32), (0 % Int32))
+        this.TOP_RIGHT_TURN_ROAD_CELL_TYPE = AllBinary.newRaceTrackGeographicMapCellType("Top Right Turne", (4 % Int32), (1 % Int32), (0 % Int32))
+        this.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = AllBinary.newRaceTrackGeographicMapCellType("Horizontal Straight", (5 % Int32), (1 % Int32), (0 % Int32))
+        this.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = AllBinary.newRaceTrackGeographicMapCellType("Vertical Straight", (6 % Int32), (1 % Int32), (0 % Int32))
+        this.START_LINE_ROAD_CELL_TYPE = AllBinary.newRaceTrackGeographicMapCellType("Start Line", (7 % Int32), (1 % Int32), (0 % Int32))
+        this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = AllBinary.newRaceTrackGeographicMapCellType("Finish Line", (8 % Int32), (1 % Int32), (0 % Int32))
         nothing
 end
 
 function newRaceTrackGeographicMapCellTypes()
+    initializeJavaClass(RaceTrackGeographicMapCellTypes)
     this = RaceTrackGeographicMapCellTypes()
     initRaceTrackGeographicMapCellTypes(this)
     this

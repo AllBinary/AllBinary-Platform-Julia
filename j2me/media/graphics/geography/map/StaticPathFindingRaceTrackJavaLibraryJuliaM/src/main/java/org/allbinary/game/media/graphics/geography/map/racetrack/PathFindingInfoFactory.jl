@@ -14,6 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.media.graphics.geography.map.racetrack
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.logic.communication.log.PreLogUtil
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory
+# java-import org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory
+# java-import org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo
+# java-import org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase
+# java-import org.allbinary.util.BasicArrayListS
 
 # extends BasePathFindingInfoFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PathFindingInfoFactory <: JObject
@@ -25,7 +33,7 @@ const PathFindingInfoFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{PathFindingInfoFactory})
     if !PathFindingInfoFactory_instanceSet[]
         PathFindingInfoFactory_instanceSet[] = true
-        PathFindingInfoFactory_instanceValue[] = newPathFindingInfoFactory()
+        PathFindingInfoFactory_instanceValue[] = AllBinary.newPathFindingInfoFactory()
     end
     PathFindingInfoFactory_instanceValue[]
 end
@@ -45,23 +53,24 @@ end
 
 
 function initPathFindingInfoFactory(this::PathFindingInfoFactory)
-        initBasePathFindingInfoFactory(this)
+        jInitBase(:BasePathFindingInfoFactory, this)
         initFieldsPathFindingInfoFactory(this)
         nothing
         nothing
 end
 
 function newPathFindingInfoFactory()
+    initializeJavaClass(PathFindingInfoFactory)
     this = PathFindingInfoFactory()
     initPathFindingInfoFactory(this)
     this
 end
 
 
-function getInstancePathFindingInfo(this::PathFindingInfoFactory, geographicMapInterface, graphArray)
+function getInstancePathFindingInfo(this::PathFindingInfoFactory, geographicMapInterface::jOverloadType(:BasicGeographicMap), graphArray)
         local commonStrings = AllBinary.getInstance(CommonStrings)
         AllBinary.put(PreLogUtil, commonStrings.START, this, commonStrings.GET_INSTANCE)
-        local pathFindingInfo = newPathFindingInfo(newPathFindingNodeCostInfoFactoryBase(), newBasicArrayListS(Int32(1)), newBasicArrayListS(Int32(1)))
+        local pathFindingInfo = AllBinary.newPathFindingInfo(AllBinary.newPathFindingNodeCostInfoFactoryBase(), AllBinary.newBasicArrayListS((1 % Int32)), AllBinary.newBasicArrayListS((1 % Int32)))
         AllBinary.init(AllBinary.getInstance(RaceTrackRoadsGeographicMapCellHistoryFactory))
         AllBinary.init(this, geographicMapInterface, pathFindingInfo, graphArray)
         return pathFindingInfo

@@ -35,12 +35,12 @@ function newMultiGeographicMapBehavior()
 end
 
 
-function getCellTypeAt(this::MultiGeographicMapBehavior, geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition)
+function getCellTypeAt(this::MultiGeographicMapBehavior, geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         local size::Int32 = jArrayLength(geographicMapInterfaceArray)
         local cellType = staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE(GeographicMapCellType)
         let
             local index::Int32 = size
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             cellType = AllBinary.getCellTypeAt(geographicMapInterfaceArray[index + 1], geographicMapCellPosition)
             geographicMapCellTypeArray[index + 1] = cellType

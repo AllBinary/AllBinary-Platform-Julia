@@ -24,7 +24,7 @@ const FrictionData_FRICTION_DENOMINATORSet = Ref(false)
 function staticGet_FRICTION_DENOMINATOR(::Type{FrictionData})
     if !FrictionData_FRICTION_DENOMINATORSet[]
         FrictionData_FRICTION_DENOMINATORSet[] = true
-        FrictionData_FRICTION_DENOMINATORValue[] = Int32(100)
+        FrictionData_FRICTION_DENOMINATORValue[] = (100 % Int32)
     end
     FrictionData_FRICTION_DENOMINATORValue[]
 end
@@ -45,6 +45,7 @@ function initFrictionData(this::FrictionData)
 end
 
 function newFrictionData()
+    initializeJavaClass(FrictionData)
     this = FrictionData()
     initFrictionData(this)
     this

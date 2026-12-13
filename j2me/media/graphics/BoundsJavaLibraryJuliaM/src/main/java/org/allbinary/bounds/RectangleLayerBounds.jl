@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.bounds
+# java-import org.allbinary.graphics.Rectangle
 
 # extends LayerBounds: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RectangleLayerBounds <: JObject
@@ -26,19 +27,20 @@ function initFieldsRectangleLayerBounds(this::RectangleLayerBounds)
 end
 
 
-function initRectangleLayerBounds(this::RectangleLayerBounds, rectangle)
-        initLayerBounds(this, rectangle)
+function initRectangleLayerBounds(this::RectangleLayerBounds, rectangle::jOverloadType(:Rectangle))
+        jInitBase(:LayerBounds, this, rectangle)
         nothing
 end
 
-function newRectangleLayerBounds(rectangle)
+function newRectangleLayerBounds(rectangle::jOverloadType(:Rectangle))
+    initializeJavaClass(RectangleLayerBounds)
     this = RectangleLayerBounds()
     initRectangleLayerBounds(this, rectangle)
     this
 end
 
 
-function visit(this::RectangleLayerBounds, boundsVisitorInterface)
+function visit(this::RectangleLayerBounds, boundsVisitorInterface::jOverloadType(:BoundsVisitorInterface))
         if AllBinary.getX(boundsVisitorInterface) > AllBinary.getMaxX(this.rectangle)
             AllBinary.maxX(boundsVisitorInterface)
         end

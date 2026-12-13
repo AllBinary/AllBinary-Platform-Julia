@@ -24,7 +24,7 @@ const CustomMapGeneratorBaseFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{CustomMapGeneratorBaseFactory})
     if !CustomMapGeneratorBaseFactory_instanceSet[]
         CustomMapGeneratorBaseFactory_instanceSet[] = true
-        CustomMapGeneratorBaseFactory_instanceValue[] = newCustomMapGeneratorBaseFactory()
+        CustomMapGeneratorBaseFactory_instanceValue[] = AllBinary.newCustomMapGeneratorBaseFactory()
     end
     CustomMapGeneratorBaseFactory_instanceValue[]
 end
@@ -50,13 +50,14 @@ function initCustomMapGeneratorBaseFactory(this::CustomMapGeneratorBaseFactory)
 end
 
 function newCustomMapGeneratorBaseFactory()
+    initializeJavaClass(CustomMapGeneratorBaseFactory)
     this = CustomMapGeneratorBaseFactory()
     initCustomMapGeneratorBaseFactory(this)
     this
 end
 
 
-function create(this::CustomMapGeneratorBaseFactory, raceTrackGeographicMap)
-        return newCustomMapGeneratorBase()
+function create(this::CustomMapGeneratorBaseFactory, raceTrackGeographicMap::jOverloadType(:RaceTrackGeographicMap))
+        return AllBinary.newCustomMapGeneratorBase()
 end
 

@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
+# java-import org.allbinary.util.BasicArrayList
 
 # Java interface PathGeneratorInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type PathGeneratorInterface <: JObject end

@@ -10,7 +10,7 @@ const OpenGLESNullGraphicsFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{OpenGLESNullGraphicsFactory})
     if !OpenGLESNullGraphicsFactory_instanceSet[]
         OpenGLESNullGraphicsFactory_instanceSet[] = true
-        OpenGLESNullGraphicsFactory_instanceValue[] = newOpenGLESGraphics()
+        OpenGLESNullGraphicsFactory_instanceValue[] = AllBinary.newOpenGLESGraphics()
     end
     OpenGLESNullGraphicsFactory_instanceValue[]
 end

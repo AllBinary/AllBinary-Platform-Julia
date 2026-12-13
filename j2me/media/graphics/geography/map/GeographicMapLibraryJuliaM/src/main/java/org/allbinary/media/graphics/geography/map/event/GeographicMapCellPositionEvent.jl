@@ -14,29 +14,35 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.event
+# java-import org.allbinary.graphics.CellPosition
+# java-import org.allbinary.graphics.CellPositionFactory
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 # extends AllBinaryEventObject: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct GeographicMapCellPositionEvent <: JObject
-    geographicMapCellPosition::Any
-    GeographicMapCellPositionEvent() = new()
+    geographicMapCellPosition_pGeographicMapCellPositionEvent::Any
+    GeographicMapCellPositionEvent() = new(nothing)
 end
 
 
 function initFieldsGeographicMapCellPositionEvent(this::GeographicMapCellPositionEvent)
-    this.geographicMapCellPosition = nothing
-    this.geographicMapCellPosition = AllBinary.getInstance(CellPositionFactory).NONE
+    this.geographicMapCellPosition_pGeographicMapCellPositionEvent = AllBinary.getInstance(CellPositionFactory).NONE
     nothing
 end
 
 
-function initGeographicMapCellPositionEvent(this::GeographicMapCellPositionEvent, anyType, geographicMapCellPosition)
-        initAllBinaryEventObject(this, anyType)
+function initGeographicMapCellPositionEvent(this::GeographicMapCellPositionEvent, anyType, geographicMapCellPosition::jOverloadType(:CellPosition))
+        jInitBase(:AllBinaryEventObject, this, anyType)
         initFieldsGeographicMapCellPositionEvent(this)
-        this.geographicMapCellPosition = geographicMapCellPosition
+        this.geographicMapCellPosition_pGeographicMapCellPositionEvent = geographicMapCellPosition
         nothing
 end
 
-function newGeographicMapCellPositionEvent(anyType, geographicMapCellPosition)
+function newGeographicMapCellPositionEvent(anyType, geographicMapCellPosition::jOverloadType(:CellPosition))
+    initializeJavaClass(GeographicMapCellPositionEvent)
     this = GeographicMapCellPositionEvent()
     initGeographicMapCellPositionEvent(this, anyType, geographicMapCellPosition)
     this
@@ -49,19 +55,19 @@ function init(this::GeographicMapCellPositionEvent, anyType)
 end
 
 
-function setGeographicMapCellPosition(this::GeographicMapCellPositionEvent, geographicMapCellPosition)
-        this.geographicMapCellPosition = geographicMapCellPosition
+function setGeographicMapCellPosition(this::GeographicMapCellPositionEvent, geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
+        this.geographicMapCellPosition_pGeographicMapCellPositionEvent = geographicMapCellPosition
         nothing
 end
 
 
 function getGeographicMapCellPosition(this::GeographicMapCellPositionEvent)
-        return (this.geographicMapCellPosition)
+        return (this.geographicMapCellPosition_pGeographicMapCellPositionEvent)
 end
 
 
 function toString(this::GeographicMapCellPositionEvent)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "CellPositionEvent: ")
         AllBinary.append(stringBuffer, "\nGeographicMapCellPosition: ")
         AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), AllBinary.getGeographicMapCellPosition(this)))

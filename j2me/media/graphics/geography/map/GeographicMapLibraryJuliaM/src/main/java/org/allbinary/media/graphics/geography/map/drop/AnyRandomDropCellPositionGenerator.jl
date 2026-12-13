@@ -14,25 +14,33 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.drop
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
+# java-import org.allbinary.game.layer.AllBinaryTiledLayer
+# java-import org.allbinary.game.rand.MyRandomFactory
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.logic.NullUtil
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
 
 # extends BaseDropCellPositionGenerator: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct AnyRandomDropCellPositionGenerator <: JObject
     list::Any
     geographicMapInterface::Any
-    AnyRandomDropCellPositionGenerator() = new()
+    AnyRandomDropCellPositionGenerator() = new(nothing, nothing)
 end
 
 
 function initFieldsAnyRandomDropCellPositionGenerator(this::AnyRandomDropCellPositionGenerator)
-    this.list = nothing
-    this.geographicMapInterface = nothing
-    this.list = newBasicArrayListD()
+    this.list = AllBinary.newBasicArrayListD()
     this.geographicMapInterface = AllBinary.getInstance(NullUtil).NULL_OBJECT
     nothing
 end
 
 function initAnyRandomDropCellPositionGenerator(this::AnyRandomDropCellPositionGenerator)
-    initBaseDropCellPositionGenerator(this)
+    jInitBase(:BaseDropCellPositionGenerator, this)
     initFieldsAnyRandomDropCellPositionGenerator(this)
 end
 
@@ -43,7 +51,7 @@ function newAnyRandomDropCellPositionGenerator()
 end
 
 
-function update(this::AnyRandomDropCellPositionGenerator, allBinaryGameLayerManager, geographicMapInterface)
+function update(this::AnyRandomDropCellPositionGenerator, allBinaryGameLayerManager::jOverloadType(:AllBinaryGameLayerManager), geographicMapInterface::jOverloadType(:BasicGeographicMap))
         this.geographicMapInterface = geographicMapInterface
         local basicGeographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface)
         local randomFactory = AllBinary.getInstance(MyRandomFactory)
@@ -54,7 +62,7 @@ function update(this::AnyRandomDropCellPositionGenerator, allBinaryGameLayerMana
         local geographicMapCellPosition = nothing
         let
             local index::Int32 = total
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             randomColumn = AllBinary.getAbsoluteNextInt(randomFactory, AllBinary.getColumns(tiledLayer))
             randomRow = AllBinary.getAbsoluteNextInt(randomFactory, AllBinary.getRows(tiledLayer))
@@ -70,7 +78,7 @@ function update(this::AnyRandomDropCellPositionGenerator, allBinaryGameLayerMana
 end
 
 
-function processTick(this::AnyRandomDropCellPositionGenerator, allBinaryLayerManager)
+function processTick(this::AnyRandomDropCellPositionGenerator, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         nothing
         nothing
 end

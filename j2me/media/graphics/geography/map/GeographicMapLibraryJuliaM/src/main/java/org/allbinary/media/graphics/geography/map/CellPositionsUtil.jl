@@ -14,11 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.game.layer.AllBinaryTiledLayer
+# java-import org.allbinary.util.BasicArrayListS
 
 mutable struct CellPositionsUtil <: JObject
-    reusableSingleThreadedSurroundingList::Any
-    surroundArray::Any
-    CellPositionsUtil() = new()
+    reusableSingleThreadedSurroundingList_pCellPositionsUtil::Any
+    surroundArray_pCellPositionsUtil::Any
+    CellPositionsUtil() = new(nothing, nothing)
 end
 
 const CellPositionsUtil_instanceValue = Ref{Any}(nothing)
@@ -26,7 +29,7 @@ const CellPositionsUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{CellPositionsUtil})
     if !CellPositionsUtil_instanceSet[]
         CellPositionsUtil_instanceSet[] = true
-        CellPositionsUtil_instanceValue[] = newCellPositionsUtil()
+        CellPositionsUtil_instanceValue[] = AllBinary.newCellPositionsUtil()
     end
     CellPositionsUtil_instanceValue[]
 end
@@ -36,10 +39,8 @@ function staticSet_instance(::Type{CellPositionsUtil}, value)
 end
 
 function initFieldsCellPositionsUtil(this::CellPositionsUtil)
-    this.reusableSingleThreadedSurroundingList = nothing
-    this.surroundArray = nothing
-    this.reusableSingleThreadedSurroundingList = newBasicArrayListS(Int32(8))
-    this.surroundArray = Vector{Int32}[Int32[-Int32(1), -Int32(1)], Int32[Int32(0), -Int32(1)], Int32[Int32(1), -Int32(1)], Int32[-Int32(1), Int32(1)], Int32[Int32(0), Int32(1)], Int32[Int32(1), Int32(1)], Int32[Int32(1), Int32(0)], Int32[-Int32(1), Int32(0)]]
+    this.reusableSingleThreadedSurroundingList_pCellPositionsUtil = AllBinary.newBasicArrayListS((8 % Int32))
+    this.surroundArray_pCellPositionsUtil = Vector{Int32}[Int32[-(1 % Int32), -(1 % Int32)], Int32[(0 % Int32), -(1 % Int32)], Int32[(1 % Int32), -(1 % Int32)], Int32[-(1 % Int32), (1 % Int32)], Int32[(0 % Int32), (1 % Int32)], Int32[(1 % Int32), (1 % Int32)], Int32[(1 % Int32), (0 % Int32)], Int32[-(1 % Int32), (0 % Int32)]]
     nothing
 end
 
@@ -59,23 +60,23 @@ function getInstance(::Type{CellPositionsUtil})
 end
 
 
-function getAll(this::CellPositionsUtil, geographicMapInterface, topRightGeographicMapCellPosition, columns, rows, reusableList)
+function getAll(this::CellPositionsUtil, geographicMapInterface::jOverloadType(:BasicGeographicMap), topRightGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), columns, rows, reusableList::jOverloadType(:BasicArrayList))
         AllBinary.clear(reusableList)
         local geographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface)
-        local lastColumn::Int32 = AllBinary.getColumn(topRightGeographicMapCellPosition) + columns
-        local lastRow::Int32 = AllBinary.getRow(topRightGeographicMapCellPosition) + rows
-        if (columns > Int32(1) && lastColumn > AllBinary.getColumns(AllBinary.getAllBinaryTiledLayer(geographicMapInterface))) || (rows > Int32(1) && lastRow > AllBinary.getRows(AllBinary.getAllBinaryTiledLayer(geographicMapInterface)))
+        local lastColumn::Int32 = jAdd(AllBinary.getColumn(topRightGeographicMapCellPosition), columns)
+        local lastRow::Int32 = jAdd(AllBinary.getRow(topRightGeographicMapCellPosition), rows)
+        if (columns > (1 % Int32) && lastColumn > AllBinary.getColumns(AllBinary.getAllBinaryTiledLayer(geographicMapInterface))) || (rows > (1 % Int32) && lastRow > AllBinary.getRows(AllBinary.getAllBinaryTiledLayer(geographicMapInterface)))
             return reusableList
         end
         let
-            local rowIndex::Int32 = Int32(0)
+            local rowIndex::Int32 = (0 % Int32)
             while rowIndex < rows
             try
             let
-                local columnIndex::Int32 = Int32(0)
+                local columnIndex::Int32 = (0 % Int32)
                 while columnIndex < columns
                 try
-                local geographicMapCellPosition = AllBinary.getAt(geographicMapCellPositionFactory, AllBinary.getColumn(topRightGeographicMapCellPosition) + columnIndex, AllBinary.getRow(topRightGeographicMapCellPosition) + rowIndex)
+                local geographicMapCellPosition = AllBinary.getAt(geographicMapCellPositionFactory, jAdd(AllBinary.getColumn(topRightGeographicMapCellPosition), columnIndex), jAdd(AllBinary.getRow(topRightGeographicMapCellPosition), rowIndex))
                 AllBinary.add(reusableList, geographicMapCellPosition)
                 finally
                     columnIndex += Int32(1)
@@ -91,17 +92,17 @@ function getAll(this::CellPositionsUtil, geographicMapInterface, topRightGeograp
 end
 
 
-function getAllSurrounding(this::CellPositionsUtil, geographicMapInterface, occupyList, reusableList)
+function getAllSurrounding(this::CellPositionsUtil, geographicMapInterface::jOverloadType(:BasicGeographicMap), occupyList::jOverloadType(:BasicArrayList), reusableList::jOverloadType(:BasicArrayList))
         AllBinary.clear(reusableList)
         let
-            local index::Int32 = AllBinary.size(occupyList) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = AllBinary.size(occupyList) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             local layerGeographicMapCellPosition = (AllBinary.get(occupyList, index))
-            local surroundingGeographicMapCellPositionList = AllBinary.getAllSurroundingAt(this, geographicMapInterface, layerGeographicMapCellPosition, this.reusableSingleThreadedSurroundingList)
+            local surroundingGeographicMapCellPositionList = AllBinary.getAllSurroundingAt(this, geographicMapInterface, layerGeographicMapCellPosition, this.reusableSingleThreadedSurroundingList_pCellPositionsUtil)
             let
-                local index2::Int32 = AllBinary.size(surroundingGeographicMapCellPositionList) - Int32(1)
-                while index2 >= Int32(0)
+                local index2::Int32 = AllBinary.size(surroundingGeographicMapCellPositionList) - (1 % Int32)
+                while index2 >= (0 % Int32)
                 try
                 local geographicMapCellPosition = (AllBinary.get(surroundingGeographicMapCellPositionList, index2))
                 if !AllBinary.contains(reusableList, geographicMapCellPosition) && !AllBinary.contains(occupyList, geographicMapCellPosition)
@@ -121,18 +122,18 @@ function getAllSurrounding(this::CellPositionsUtil, geographicMapInterface, occu
 end
 
 
-function getAllSurroundingAt(this::CellPositionsUtil, geographicMapInterface, layerGeographicMapCellPosition, reusableSurroundingList)
+function getAllSurroundingAt(this::CellPositionsUtil, geographicMapInterface::jOverloadType(:BasicGeographicMap), layerGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), reusableSurroundingList::jOverloadType(:BasicArrayList))
         AllBinary.clear(reusableSurroundingList)
         local geographicMapCellPositionFactory = AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface)
         local tiledLayer = AllBinary.getAllBinaryTiledLayer(geographicMapInterface)
         local row::Int32 = Int32(0)
         local column::Int32 = Int32(0)
         let
-            local index::Int32 = Int32(0)
-            while index < Int32(8)
+            local index::Int32 = (0 % Int32)
+            while index < (8 % Int32)
             try
-            column = AllBinary.getColumn(layerGeographicMapCellPosition) + this.surroundArray[index + 1][Int32(0) + 1]
-            row = AllBinary.getRow(layerGeographicMapCellPosition) + this.surroundArray[index + 1][Int32(1) + 1]
+            column = jAdd(AllBinary.getColumn(layerGeographicMapCellPosition), this.surroundArray_pCellPositionsUtil[index + 1][(0 % Int32) + 1])
+            row = jAdd(AllBinary.getRow(layerGeographicMapCellPosition), this.surroundArray_pCellPositionsUtil[index + 1][(1 % Int32) + 1])
             if AllBinary.isOnTileLayer(tiledLayer, column, row)
                 local geographicMapCellPosition = AllBinary.getAt(geographicMapCellPositionFactory, column, row)
                 AllBinary.add(reusableSurroundingList, geographicMapCellPosition)

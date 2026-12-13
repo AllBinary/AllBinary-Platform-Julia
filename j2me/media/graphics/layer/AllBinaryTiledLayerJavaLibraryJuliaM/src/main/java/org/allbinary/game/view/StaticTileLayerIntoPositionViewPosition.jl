@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.view
+# java-import org.allbinary.game.layer.AllBinaryTiledLayer
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.layer.Layer
+# java-import org.allbinary.layer.NullLayer
+# java-import org.allbinary.view.ViewPosition
 
 # extends ViewPosition: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct StaticTileLayerIntoPositionViewPosition <: JObject
@@ -53,11 +58,12 @@ end
 
 
 function initStaticTileLayerIntoPositionViewPosition(this::StaticTileLayerIntoPositionViewPosition)
-        initViewPosition(this, Int32(0), Int32(0), Int32(0))
+        jInitBase(:ViewPosition, this, (0 % Int32), (0 % Int32), (0 % Int32))
         nothing
 end
 
 function newStaticTileLayerIntoPositionViewPosition()
+    initializeJavaClass(StaticTileLayerIntoPositionViewPosition)
     this = StaticTileLayerIntoPositionViewPosition()
     initStaticTileLayerIntoPositionViewPosition(this)
     this
@@ -65,21 +71,21 @@ end
 
 
 function getX(this::StaticTileLayerIntoPositionViewPosition)
-        return AllBinary.getX(this) - AllBinary.getXP(staticGet_tiledLayer(StaticTileLayerIntoPositionViewPosition))
+        return jSuperInvoke(AllBinary.getX, ViewPosition, this) - AllBinary.getXP(staticGet_tiledLayer(StaticTileLayerIntoPositionViewPosition))
 end
 
 
 function getY(this::StaticTileLayerIntoPositionViewPosition)
-        return AllBinary.getY(this) - AllBinary.getYP(staticGet_tiledLayer(StaticTileLayerIntoPositionViewPosition))
+        return jSuperInvoke(AllBinary.getY, ViewPosition, this) - AllBinary.getYP(staticGet_tiledLayer(StaticTileLayerIntoPositionViewPosition))
 end
 
 
 function getZ(this::StaticTileLayerIntoPositionViewPosition)
-        return AllBinary.getZ(this) - AllBinary.getZP(staticGet_tiledLayer(StaticTileLayerIntoPositionViewPosition))
+        return jSuperInvoke(AllBinary.getZ, ViewPosition, this) - AllBinary.getZP(staticGet_tiledLayer(StaticTileLayerIntoPositionViewPosition))
 end
 
 
-function setTiledLayer(::Type{StaticTileLayerIntoPositionViewPosition}, tiledLayer)
+function setTiledLayer(::Type{StaticTileLayerIntoPositionViewPosition}, tiledLayer::jOverloadType(:AllBinaryTiledLayer))
         staticSet_tiledLayer(StaticTileLayerIntoPositionViewPosition, tiledLayer)
         nothing
 end

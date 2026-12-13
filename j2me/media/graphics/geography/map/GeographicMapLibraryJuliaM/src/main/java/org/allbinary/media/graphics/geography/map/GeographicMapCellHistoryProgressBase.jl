@@ -24,7 +24,7 @@ const GeographicMapCellHistoryProgressBase_instanceSet = Ref(false)
 function staticGet_instance(::Type{GeographicMapCellHistoryProgressBase})
     if !GeographicMapCellHistoryProgressBase_instanceSet[]
         GeographicMapCellHistoryProgressBase_instanceSet[] = true
-        GeographicMapCellHistoryProgressBase_instanceValue[] = newGeographicMapCellHistoryProgressBase()
+        GeographicMapCellHistoryProgressBase_instanceValue[] = AllBinary.newGeographicMapCellHistoryProgressBase()
     end
     GeographicMapCellHistoryProgressBase_instanceValue[]
 end
@@ -50,6 +50,7 @@ function initGeographicMapCellHistoryProgressBase(this::GeographicMapCellHistory
 end
 
 function newGeographicMapCellHistoryProgressBase()
+    initializeJavaClass(GeographicMapCellHistoryProgressBase)
     this = GeographicMapCellHistoryProgressBase()
     initGeographicMapCellHistoryProgressBase(this)
     this

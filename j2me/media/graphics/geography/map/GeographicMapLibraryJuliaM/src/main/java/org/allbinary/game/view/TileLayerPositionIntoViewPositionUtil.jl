@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.view
+# java-import org.allbinary.game.view.TileLayerPositionIntoViewPosition
+# java-import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas
+# java-import org.allbinary.game.layer.AllBinaryTiledLayer
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface
 
 mutable struct TileLayerPositionIntoViewPositionUtil <: JObject
     TileLayerPositionIntoViewPositionUtil() = new()
@@ -35,9 +40,9 @@ function newTileLayerPositionIntoViewPositionUtil()
 end
 
 
-function init(::Type{TileLayerPositionIntoViewPositionUtil}, gameCanvasInterface, viewPosition)
+function init(::Type{TileLayerPositionIntoViewPositionUtil}, gameCanvasInterface::jOverloadType(:AllBinaryGameCanvas), viewPosition::jOverloadType(:TileLayerPositionIntoViewPosition))
         local geographicMapCompositeInterface = (AllBinary.getLayerManager(gameCanvasInterface))
-        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[Int32(0) + 1]
+        local geographicMapInterface = AllBinary.getGeographicMapInterface(geographicMapCompositeInterface)[(0 % Int32) + 1]
         local tiledLayer = AllBinary.getAllBinaryTiledLayer(geographicMapInterface)
         AllBinary.setTiledLayer(viewPosition, tiledLayer)
         nothing

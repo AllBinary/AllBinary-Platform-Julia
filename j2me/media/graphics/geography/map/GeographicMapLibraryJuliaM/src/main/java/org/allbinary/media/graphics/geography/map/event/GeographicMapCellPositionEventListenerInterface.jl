@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.event
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces GeographicMapCellPositionEventListenerInterface EventListenerInterface
 
 # Java interface GeographicMapCellPositionEventListenerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type GeographicMapCellPositionEventListenerInterface <: JObject end
