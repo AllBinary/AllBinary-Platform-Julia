@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.layer.LayerInterfaceFactoryInterface
+# java-interfaces CostLayerInterfaceFactoryInterface LayerInterfaceFactoryInterface
 
 # Java interface CostLayerInterfaceFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type CostLayerInterfaceFactoryInterface <: JObject end

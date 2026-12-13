@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.logic.util.visitor.Visitor
+# java-interfaces SelectRTSLayerVisitorFactory SelectRTSLayerVisitorFactoryInterface
 
 mutable struct SelectRTSLayerVisitorFactory <: JObject
     SelectRTSLayerVisitorFactory() = new()
@@ -24,7 +26,7 @@ const SelectRTSLayerVisitorFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{SelectRTSLayerVisitorFactory})
     if !SelectRTSLayerVisitorFactory_instanceSet[]
         SelectRTSLayerVisitorFactory_instanceSet[] = true
-        SelectRTSLayerVisitorFactory_instanceValue[] = newSelectRTSLayerVisitorFactory()
+        SelectRTSLayerVisitorFactory_instanceValue[] = AllBinary.newSelectRTSLayerVisitorFactory()
     end
     SelectRTSLayerVisitorFactory_instanceValue[]
 end
@@ -50,13 +52,14 @@ function initSelectRTSLayerVisitorFactory(this::SelectRTSLayerVisitorFactory)
 end
 
 function newSelectRTSLayerVisitorFactory()
+    initializeJavaClass(SelectRTSLayerVisitorFactory)
     this = SelectRTSLayerVisitorFactory()
     initSelectRTSLayerVisitorFactory(this)
     this
 end
 
 
-function create(this::SelectRTSLayerVisitorFactory, selectedRTSLayersPlayerGameInput)
-        return newSelectRTSLayerVisitor()
+function create(this::SelectRTSLayerVisitorFactory, selectedRTSLayersPlayerGameInput::jOverloadType(:SelectedRTSLayersPlayerGameInput))
+        return AllBinary.newSelectRTSLayerVisitor()
 end
 

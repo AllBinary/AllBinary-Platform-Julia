@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.capital.event
+# java-import org.allbinary.game.identification.Group
 
 mutable struct CapitalEventHandlerFactory <: JObject
     CapitalEventHandlerFactory() = new()
@@ -22,16 +23,29 @@ end
 const CapitalEventHandlerFactory_capitalEventHandlerArrayValue = Ref{Any}(nothing)
 const CapitalEventHandlerFactory_capitalEventHandlerArraySet = Ref(false)
 function staticGet_capitalEventHandlerArray(::Type{CapitalEventHandlerFactory})
+    initializeJavaClass(CapitalEventHandlerFactory)
     if !CapitalEventHandlerFactory_capitalEventHandlerArraySet[]
         CapitalEventHandlerFactory_capitalEventHandlerArraySet[] = true
-        CapitalEventHandlerFactory_capitalEventHandlerArrayValue[] = jNewArray(Any, Int32(10), nothing)
+        CapitalEventHandlerFactory_capitalEventHandlerArrayValue[] = jNewArray(Any, (10 % Int32), nothing)
     end
     CapitalEventHandlerFactory_capitalEventHandlerArrayValue[]
 end
 function staticSet_capitalEventHandlerArray(::Type{CapitalEventHandlerFactory}, value)
+    initializeJavaClass(CapitalEventHandlerFactory)
     CapitalEventHandlerFactory_capitalEventHandlerArraySet[] = true
     CapitalEventHandlerFactory_capitalEventHandlerArrayValue[] = value
 end
+const CapitalEventHandlerFactory_javaInit = JClassInit()
+function initializeJavaClass(::Type{CapitalEventHandlerFactory})
+    jInitialize!(CapitalEventHandlerFactory_javaInit) do
+        CapitalEventHandlerFactory_capitalEventHandlerArrayValue[] = nothing
+        CapitalEventHandlerFactory_capitalEventHandlerArraySet[] = true
+        CapitalEventHandlerFactory_capitalEventHandlerArrayValue[] = jNewArray(Any, (10 % Int32), nothing)
+        staticInitializerCapitalEventHandlerFactory_1()
+    end
+    nothing
+end
+
 
 function initFieldsCapitalEventHandlerFactory(this::CapitalEventHandlerFactory)
     nothing
@@ -49,12 +63,12 @@ end
 
 
 # Java initializer: call it from the static field getters or the init function
-function staticInitializerCapitalEventHandlerFactory()
+function staticInitializerCapitalEventHandlerFactory_1()
         let
-            local index::Int32 = jArrayLength(staticGet_capitalEventHandlerArray(CapitalEventHandlerFactory)) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(staticGet_capitalEventHandlerArray(CapitalEventHandlerFactory)) - (1 % Int32)
+            while index >= (0 % Int32)
             try
-            staticGet_capitalEventHandlerArray(CapitalEventHandlerFactory)[index + 1] = newCapitalEventHandler()
+            staticGet_capitalEventHandlerArray(CapitalEventHandlerFactory)[index + 1] = AllBinary.newCapitalEventHandler()
             finally
                 index -= Int32(1)
             end
@@ -64,16 +78,18 @@ function staticInitializerCapitalEventHandlerFactory()
 end
 
 
-function getInstance(::Type{CapitalEventHandlerFactory}, groupInterface)
-        local groupId::Int32 = ((AllBinary.getGroupId(groupInterface)) % Int32)
+function getInstance(::Type{CapitalEventHandlerFactory}, groupInterface::jOverloadType(:Group))
+        initializeJavaClass(CapitalEventHandlerFactory)
+        local groupId::Int32 = jNarrow(Int32, AllBinary.getGroupId(groupInterface))
         return staticGet_capitalEventHandlerArray(CapitalEventHandlerFactory)[groupId + 1]
 end
 
 
 function removeAll(::Type{CapitalEventHandlerFactory})
+        initializeJavaClass(CapitalEventHandlerFactory)
         let
-            local index::Int32 = jArrayLength(staticGet_capitalEventHandlerArray(CapitalEventHandlerFactory)) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = jArrayLength(staticGet_capitalEventHandlerArray(CapitalEventHandlerFactory)) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             AllBinary.removeAllListeners(staticGet_capitalEventHandlerArray(CapitalEventHandlerFactory)[index + 1])
             finally

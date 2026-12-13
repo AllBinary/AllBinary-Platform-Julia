@@ -24,7 +24,7 @@ const RTSLayer2LogHelper_instanceSet = Ref(false)
 function staticGet_instance(::Type{RTSLayer2LogHelper})
     if !RTSLayer2LogHelper_instanceSet[]
         RTSLayer2LogHelper_instanceSet[] = true
-        RTSLayer2LogHelper_instanceValue[] = newRTSLayer2LogHelper()
+        RTSLayer2LogHelper_instanceValue[] = AllBinary.newRTSLayer2LogHelper()
     end
     RTSLayer2LogHelper_instanceValue[]
 end
@@ -53,49 +53,49 @@ function getInstance(::Type{RTSLayer2LogHelper})
 end
 
 
-function steeringUp(this::RTSLayer2LogHelper, pathFindingLayerInterface)
+function steeringUp(this::RTSLayer2LogHelper, pathFindingLayerInterface::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function steeringFireOrStop(this::RTSLayer2LogHelper, pathFindingLayerInterface)
+function steeringFireOrStop(this::RTSLayer2LogHelper, pathFindingLayerInterface::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function buildingAbove(this::RTSLayer2LogHelper, pathFindingLayerInterface)
+function buildingAbove(this::RTSLayer2LogHelper, pathFindingLayerInterface::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function buildingChaseLeft(this::RTSLayer2LogHelper, pathFindingLayerInterface, angle)
+function buildingChaseLeft(this::RTSLayer2LogHelper, pathFindingLayerInterface::jOverloadType(:PathFindingLayerInterface), angle)
         nothing
         nothing
 end
 
 
-function buildingChaseRight(this::RTSLayer2LogHelper, pathFindingLayerInterface, angle)
+function buildingChaseRight(this::RTSLayer2LogHelper, pathFindingLayerInterface::jOverloadType(:PathFindingLayerInterface), angle)
         nothing
         nothing
 end
 
 
-function buildingDown(this::RTSLayer2LogHelper, pathFindingLayerInterface)
+function buildingDown(this::RTSLayer2LogHelper, pathFindingLayerInterface::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function buildingChaseDown(this::RTSLayer2LogHelper, pathFindingLayerInterface, angle)
+function buildingChaseDown(this::RTSLayer2LogHelper, pathFindingLayerInterface::jOverloadType(:PathFindingLayerInterface), angle)
         nothing
         nothing
 end
 
 
-function buildingChaseUp(this::RTSLayer2LogHelper, pathFindingLayerInterface, angle)
+function buildingChaseUp(this::RTSLayer2LogHelper, pathFindingLayerInterface::jOverloadType(:PathFindingLayerInterface), angle)
         nothing
         nothing
 end

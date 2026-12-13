@@ -14,22 +14,25 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.util.BasicArrayListUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
 
 # extends BaseTouchInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RTSTouchButtonsBuilder <: JObject
     logUtil::Any
-    RTSTouchButtonsBuilder() = new()
+    RTSTouchButtonsBuilder() = new(nothing)
 end
 
 
 function initFieldsRTSTouchButtonsBuilder(this::RTSTouchButtonsBuilder)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
 
 function initRTSTouchButtonsBuilder(this::RTSTouchButtonsBuilder)
-    initBaseTouchInput(this)
+    jInitBase(:BaseTouchInput, this)
     initFieldsRTSTouchButtonsBuilder(this)
 end
 
@@ -43,10 +46,10 @@ end
 function getList(this::RTSTouchButtonsBuilder)
         try
             AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
-            local list = newBasicArrayListD()
-            AllBinary.addAllList(list, AllBinary.getList(newBasicTouchButtonsBuilder()))
-            AllBinary.addAllList(list, AllBinary.getList(newBuildingScrollTouchButtonsBuilder()))
-            AllBinary.addAllList(list, AllBinary.getList(newUpgradeDowngradeTouchButtonsBuilder()))
+            local list = AllBinary.newBasicArrayListD()
+            AllBinary.addAllList(list, AllBinary.getList(AllBinary.newBasicTouchButtonsBuilder()))
+            AllBinary.addAllList(list, AllBinary.getList(AllBinary.newBuildingScrollTouchButtonsBuilder()))
+            AllBinary.addAllList(list, AllBinary.getList(AllBinary.newUpgradeDowngradeTouchButtonsBuilder()))
             return list
         catch e
             AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)

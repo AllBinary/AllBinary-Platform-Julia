@@ -14,6 +14,12 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.game.combat.destroy.DestroyableInterface
+# java-import org.allbinary.game.identification.GroupInterfaceCompositeInterface
+# java-import org.allbinary.game.input.GameKeyEventSourceInterface
+# java-import org.allbinary.game.layer.waypoint.WaypointLayerInterface
+# java-import org.allbinary.util.BasicArrayList
+# java-interfaces PathFindingLayerInterface WaypointLayerInterface GameKeyEventSourceInterface GroupInterfaceCompositeInterface DestroyableInterface
 
 # Java interface PathFindingLayerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type PathFindingLayerInterface <: JObject end

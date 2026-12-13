@@ -13,6 +13,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.capital.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CapitalEventHandler <: JObject
@@ -26,20 +29,21 @@ end
 
 
 function initCapitalEventHandler(this::CapitalEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsCapitalEventHandler(this)
         nothing
         nothing
 end
 
 function newCapitalEventHandler()
+    initializeJavaClass(CapitalEventHandler)
     this = CapitalEventHandler()
     initCapitalEventHandler(this)
     this
 end
 
 
-function process(this::CapitalEventHandler, eventObject, eventListenerInterface)
+function process(this::CapitalEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local capitalEventListenerInterface = ((eventListenerInterface))
         AllBinary.onCapitalChangeEvent(capitalEventListenerInterface, (eventObject))
         nothing

@@ -14,16 +14,18 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 mutable struct PlayerOwnedRTSLayers <: JObject
     rtsLayerList::Any
-    PlayerOwnedRTSLayers() = new()
+    PlayerOwnedRTSLayers() = new(nothing)
 end
 
 
 function initFieldsPlayerOwnedRTSLayers(this::PlayerOwnedRTSLayers)
-    this.rtsLayerList = nothing
-    this.rtsLayerList = newBasicArrayListD()
+    this.rtsLayerList = AllBinary.newBasicArrayListD()
     nothing
 end
 
@@ -39,7 +41,7 @@ end
 
 
 function toString(this::PlayerOwnedRTSLayers)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, "All: ")
         AllBinary.appendint(stringBuffer, AllBinary.size(this.rtsLayerList))
         return AllBinary.toString(stringBuffer)

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.font
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
 
 mutable struct FontDebugFactory <: JObject
     FontDebugFactory() = new()
@@ -24,7 +26,7 @@ const FontDebugFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{FontDebugFactory})
     if !FontDebugFactory_instanceSet[]
         FontDebugFactory_instanceSet[] = true
-        FontDebugFactory_instanceValue[] = newFontDebugFactory()
+        FontDebugFactory_instanceValue[] = AllBinary.newFontDebugFactory()
     end
     FontDebugFactory_instanceValue[]
 end
@@ -53,7 +55,7 @@ function getInstance(::Type{FontDebugFactory})
 end
 
 
-function setFont(this::FontDebugFactory, font, graphics)
+function setFont(this::FontDebugFactory, font::jOverloadType(:Font), graphics::jOverloadType(:Graphics))
         AllBinary.setFont(graphics, font)
         nothing
 end

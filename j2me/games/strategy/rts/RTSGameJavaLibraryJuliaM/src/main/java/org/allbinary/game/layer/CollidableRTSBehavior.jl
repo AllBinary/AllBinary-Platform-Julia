@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.game.collision.CollisionType
+# java-import org.allbinary.game.collision.CollisionTypeFactory
+# java-import org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior
 
 # extends CollidableDestroyableDamageableBehavior: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct CollidableRTSBehavior <: JObject
@@ -27,24 +30,25 @@ end
 
 
 function initCollidableRTSBehavior(this::CollidableRTSBehavior, collidable)
-        initCollidableDestroyableDamageableBehavior(this, collidable)
+        jInitBase(:CollidableDestroyableDamageableBehavior, this, collidable)
         nothing
 end
 
 function newCollidableRTSBehavior(collidable)
+    initializeJavaClass(CollidableRTSBehavior)
     this = CollidableRTSBehavior()
     initCollidableRTSBehavior(this, collidable)
     this
 end
 
 
-function isCollision(this::CollidableRTSBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function isCollision(this::CollidableRTSBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableCompositeLayer))
         local collisionTypeFactory = AllBinary.getInstance(CollisionTypeFactory)
         local collisionType = AllBinary.getCollisionTypeWith(AllBinary.getCollidableInferface(collidableInterfaceCompositeInterface), ownerLayer)
         if collisionType === collisionTypeFactory.PICKUP
             nothing
         elseif collisionType === collisionTypeFactory.COLLISION
-            return AllBinary.isCollision(this, ownerLayer, collidableInterfaceCompositeInterface)
+            return jSuperInvoke(AllBinary.isCollision, CollidableDestroyableDamageableBehavior, this, ownerLayer, collidableInterfaceCompositeInterface)
         else
             if AllBinary.getX2(collidableInterfaceCompositeInterface) <= AllBinary.getXP(ownerLayer) || AllBinary.getY2(collidableInterfaceCompositeInterface) <= AllBinary.getYP(ownerLayer) || AllBinary.getYP(collidableInterfaceCompositeInterface) >= AllBinary.getY2(ownerLayer) || AllBinary.getXP(collidableInterfaceCompositeInterface) >= AllBinary.getX2(ownerLayer)
                 return false
@@ -56,13 +60,13 @@ function isCollision(this::CollidableRTSBehavior, ownerLayer, collidableInterfac
 end
 
 
-function collide(this::CollidableRTSBehavior, ownerLayer, collidableInterfaceCompositeInterface)
+function collide(this::CollidableRTSBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterfaceCompositeInterface::jOverloadType(:CollidableCompositeLayer))
         local collisionTypeFactory = AllBinary.getInstance(CollisionTypeFactory)
         local collisionType = AllBinary.getCollisionTypeWith(AllBinary.getCollidableInferface(collidableInterfaceCompositeInterface), ownerLayer)
         if collisionType === collisionTypeFactory.PICKUP
             nothing
         elseif collisionType === collisionTypeFactory.COLLISION
-            AllBinary.collide(this, ownerLayer, collidableInterfaceCompositeInterface)
+            jSuperInvoke(AllBinary.collide, CollidableDestroyableDamageableBehavior, this, ownerLayer, collidableInterfaceCompositeInterface)
         else
             AllBinary.collideNone(this, ownerLayer, collidableInterfaceCompositeInterface)
         end
@@ -70,7 +74,7 @@ function collide(this::CollidableRTSBehavior, ownerLayer, collidableInterfaceCom
 end
 
 
-function collideNone(this::CollidableRTSBehavior, ownerLayer, collidableInterface)
+function collideNone(this::CollidableRTSBehavior, ownerLayer::jOverloadType(:CollidableCompositeLayer), collidableInterface::jOverloadType(:CollidableCompositeLayer))
         nothing
         nothing
 end

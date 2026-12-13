@@ -14,12 +14,26 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.game.identification.GroupCommonFactory
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.direction.DirectionFactory
+# java-import org.allbinary.game.GameInfo
+# java-import org.allbinary.game.combat.weapon.WeaponProperties
+# java-import org.allbinary.game.identification.BasicGroupFactory
+# java-import org.allbinary.game.part.PartInterface
+# java-import org.allbinary.game.part.weapon.BasicWeaponPart
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap
+# java-import org.allbinary.util.ABHashtable
 
 mutable struct RTSLayerUtil <: JObject
     logUtil::Any
-    groupCommonFactory::Any
-    MAX_RELOAD_TIME::Int64
-    RTSLayerUtil() = new()
+    groupCommonFactory_pRTSLayerUtil::Any
+    MAX_RELOAD_TIME_pRTSLayerUtil::Int64
+    RTSLayerUtil() = new(nothing, nothing, Int64(0))
 end
 
 const RTSLayerUtil_instanceValue = Ref{Any}(nothing)
@@ -27,7 +41,7 @@ const RTSLayerUtil_instanceSet = Ref(false)
 function staticGet_instance(::Type{RTSLayerUtil})
     if !RTSLayerUtil_instanceSet[]
         RTSLayerUtil_instanceSet[] = true
-        RTSLayerUtil_instanceValue[] = newRTSLayerUtil()
+        RTSLayerUtil_instanceValue[] = AllBinary.newRTSLayerUtil()
     end
     RTSLayerUtil_instanceValue[]
 end
@@ -37,12 +51,9 @@ function staticSet_instance(::Type{RTSLayerUtil}, value)
 end
 
 function initFieldsRTSLayerUtil(this::RTSLayerUtil)
-    this.logUtil = nothing
-    this.groupCommonFactory = nothing
-    this.MAX_RELOAD_TIME = Int64(0)
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.groupCommonFactory = AllBinary.getInstance(GroupCommonFactory)
-    this.MAX_RELOAD_TIME = ((staticGet_MAX_VALUE(Integer)) % Int64) ÷ Int64(100000)
+    this.groupCommonFactory_pRTSLayerUtil = AllBinary.getInstance(GroupCommonFactory)
+    this.MAX_RELOAD_TIME_pRTSLayerUtil = jDivide(jNarrow(Int64, staticGet_MAX_VALUE(Integer)), Int64(100000))
     nothing
 end
 
@@ -62,29 +73,29 @@ function getInstance(::Type{RTSLayerUtil})
 end
 
 
-function createWeaponProperties(this::RTSLayerUtil, weaponProperties, currentLevel, lastLevel)
+function createWeaponProperties(this::RTSLayerUtil, weaponProperties::jOverloadType(:WeaponProperties), currentLevel, lastLevel)
         local reloadTime::Int64 = AllBinary.getReloadTime(weaponProperties)
         if lastLevel > currentLevel
             reloadTime = reloadTime + Int64(50)
         elseif lastLevel < currentLevel
             reloadTime = reloadTime - Int64(50)
         end
-        local newWeaponProperties = newWeaponProperties(reloadTime, AllBinary.getTargetingTime(weaponProperties), AllBinary.getUnscaled(AllBinary.getSpeed(weaponProperties)), AllBinary.getDamage(weaponProperties) ÷ lastLevel * currentLevel, AllBinary.getDissipation(weaponProperties))
+        local newWeaponProperties = AllBinary.newWeaponProperties(reloadTime, AllBinary.getTargetingTime(weaponProperties), AllBinary.getUnscaled(AllBinary.getSpeed(weaponProperties)), jDivide(AllBinary.getDamage(weaponProperties), lastLevel) * currentLevel, AllBinary.getDissipation(weaponProperties))
         return newWeaponProperties
 end
 
 
-function downgrade(this::RTSLayerUtil, rtsLayer)
-        AllBinary.setLevel(rtsLayer, AllBinary.getLevel(rtsLayer) - Int32(1))
+function downgrade(this::RTSLayerUtil, rtsLayer::jOverloadType(:RTSLayer))
+        AllBinary.setLevel(rtsLayer, AllBinary.getLevel(rtsLayer) - (1 % Int32))
         local partInterfaceArray = AllBinary.getPartInterfaceArray(rtsLayer)
         local size::Int32 = jArrayLength(partInterfaceArray)
         local partInterface = nothing
         let
             local index::Int32 = size
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             partInterface = (partInterfaceArray[index + 1])
-            AllBinary.setWeaponProperties(partInterface, AllBinary.createWeaponProperties(this, AllBinary.getWeaponProperties(partInterface), AllBinary.getLevel(rtsLayer), AllBinary.getLevel(rtsLayer) + Int32(1)))
+            AllBinary.setWeaponProperties(partInterface, AllBinary.createWeaponProperties(this, AllBinary.getWeaponProperties(partInterface), AllBinary.getLevel(rtsLayer), jAdd(AllBinary.getLevel(rtsLayer), (1 % Int32))))
             finally
             end
             end
@@ -94,17 +105,17 @@ function downgrade(this::RTSLayerUtil, rtsLayer)
 end
 
 
-function upgrade(this::RTSLayerUtil, rtsLayer)
-        AllBinary.setLevel(rtsLayer, AllBinary.getLevel(rtsLayer) + Int32(1))
+function upgrade(this::RTSLayerUtil, rtsLayer::jOverloadType(:RTSLayer))
+        AllBinary.setLevel(rtsLayer, jAdd(AllBinary.getLevel(rtsLayer), (1 % Int32)))
         local partInterfaceArray = AllBinary.getPartInterfaceArray(rtsLayer)
         local size::Int32 = jArrayLength(partInterfaceArray)
         local partInterface = nothing
         let
             local index::Int32 = size
-            while (index -= Int32(1)) >= Int32(0)
+            while (index -= Int32(1)) >= (0 % Int32)
             try
             partInterface = (partInterfaceArray[index + 1])
-            AllBinary.setWeaponProperties(partInterface, AllBinary.createWeaponProperties(this, AllBinary.getWeaponProperties(partInterface), AllBinary.getLevel(rtsLayer), AllBinary.getLevel(rtsLayer) - Int32(1)))
+            AllBinary.setWeaponProperties(partInterface, AllBinary.createWeaponProperties(this, AllBinary.getWeaponProperties(partInterface), AllBinary.getLevel(rtsLayer), AllBinary.getLevel(rtsLayer) - (1 % Int32)))
             finally
             end
             end
@@ -115,26 +126,26 @@ end
 
 
 function getCostExponential(this::RTSLayerUtil, cost)
-        return ((cost * cost * cost) ÷ (cost * Int64(1000)))
+        return (jDivide((cost * cost * cost), (cost * Int64(1000))))
 end
 
 
-function getWeaponPropertiesCost(this::RTSLayerUtil, weaponProperties)
-        local cost::Int64 = (AllBinary.getDamage(weaponProperties) + AllBinary.getRange(weaponProperties) + ((this.MAX_RELOAD_TIME ÷ AllBinary.getReloadTime(weaponProperties)) >> Int32(1)))
+function getWeaponPropertiesCost(this::RTSLayerUtil, weaponProperties::jOverloadType(:WeaponProperties))
+        local cost::Int64 = (jAdd(jAdd(AllBinary.getDamage(weaponProperties), AllBinary.getRange(weaponProperties)), ((jDivide(this.MAX_RELOAD_TIME_pRTSLayerUtil, AllBinary.getReloadTime(weaponProperties))) >> (1 % Int32))))
         cost = AllBinary.getCostExponential(this, cost)
-        return ((cost) % Int32)
+        return jNarrow(Int32, cost)
 end
 
 
-function getCost(this::RTSLayerUtil, rtsLayer)
-        local total::Int32 = Int32(0)
+function getCost(this::RTSLayerUtil, rtsLayer::jOverloadType(:RTSLayer))
+        local total::Int32 = (0 % Int32)
         local partInterfaceArray = AllBinary.getPartInterfaceArray(rtsLayer)
         local size::Int32 = jArrayLength(partInterfaceArray)
         local partInterface = nothing
         local weaponProperties = nothing
         let
-            local index::Int32 = size - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = size - (1 % Int32)
+            while index >= (0 % Int32)
             try
             partInterface = (partInterfaceArray[index + 1])
             weaponProperties = AllBinary.getWeaponProperties(partInterface)
@@ -148,21 +159,21 @@ function getCost(this::RTSLayerUtil, rtsLayer)
 end
 
 
-function getDowngradeCost(this::RTSLayerUtil, rtsLayer)
+function getDowngradeCost(this::RTSLayerUtil, rtsLayer::jOverloadType(:RTSLayer))
         local partInterfaceArray = AllBinary.getPartInterfaceArray(rtsLayer)
         local size::Int32 = jArrayLength(partInterfaceArray)
-        local downgradeCost::Int32 = Int32(0)
+        local downgradeCost::Int32 = (0 % Int32)
         local partInterface = nothing
         local weaponProperties = nothing
         local downgradeWeaponCost::Int32 = Int32(0)
         local currentWeaponCost::Int32 = Int32(0)
         let
-            local index::Int32 = size - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = size - (1 % Int32)
+            while index >= (0 % Int32)
             try
             partInterface = (partInterfaceArray[index + 1])
             weaponProperties = AllBinary.getWeaponProperties(partInterface)
-            downgradeWeaponCost = AllBinary.getWeaponPropertiesCost(this, AllBinary.createWeaponProperties(this, weaponProperties, AllBinary.getLevel(rtsLayer) - Int32(1), AllBinary.getLevel(rtsLayer)))
+            downgradeWeaponCost = AllBinary.getWeaponPropertiesCost(this, AllBinary.createWeaponProperties(this, weaponProperties, AllBinary.getLevel(rtsLayer) - (1 % Int32), AllBinary.getLevel(rtsLayer)))
             currentWeaponCost = AllBinary.getWeaponPropertiesCost(this, weaponProperties)
             downgradeCost += (currentWeaponCost - downgradeWeaponCost)
             finally
@@ -170,14 +181,14 @@ function getDowngradeCost(this::RTSLayerUtil, rtsLayer)
             end
             end
         end
-        downgradeCost = downgradeCost * Int32(9) ÷ Int32(10)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Total Cost: "), downgradeCost)), this, "getDowngradeCost")
+        downgradeCost = jDivide(downgradeCost * (9 % Int32), (10 % Int32))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "Total Cost: "), downgradeCost)), this, "getDowngradeCost")
         return downgradeCost
 end
 
 
-function getUpgradeCost(this::RTSLayerUtil, rtsLayer)
-        local upgradeCost::Int32 = Int32(0)
+function getUpgradeCost(this::RTSLayerUtil, rtsLayer::jOverloadType(:RTSLayer))
+        local upgradeCost::Int32 = (0 % Int32)
         local partInterfaceArray = AllBinary.getPartInterfaceArray(rtsLayer)
         local size::Int32 = jArrayLength(partInterfaceArray)
         local partInterface = nothing
@@ -185,12 +196,12 @@ function getUpgradeCost(this::RTSLayerUtil, rtsLayer)
         local upgradedWeaponCost::Int32 = Int32(0)
         local currentWeaponCost::Int32 = Int32(0)
         let
-            local index::Int32 = size - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = size - (1 % Int32)
+            while index >= (0 % Int32)
             try
             partInterface = (partInterfaceArray[index + 1])
             weaponProperties = AllBinary.getWeaponProperties(partInterface)
-            upgradedWeaponCost = AllBinary.getWeaponPropertiesCost(this, AllBinary.createWeaponProperties(this, weaponProperties, AllBinary.getLevel(rtsLayer) + Int32(1), AllBinary.getLevel(rtsLayer)))
+            upgradedWeaponCost = AllBinary.getWeaponPropertiesCost(this, AllBinary.createWeaponProperties(this, weaponProperties, jAdd(AllBinary.getLevel(rtsLayer), (1 % Int32)), AllBinary.getLevel(rtsLayer)))
             currentWeaponCost = AllBinary.getWeaponPropertiesCost(this, weaponProperties)
             upgradeCost += (upgradedWeaponCost - currentWeaponCost)
             finally
@@ -198,16 +209,16 @@ function getUpgradeCost(this::RTSLayerUtil, rtsLayer)
             end
             end
         end
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(newStringMaker(), "Total Cost: "), upgradeCost)), this, "getUpgradeCost")
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.newStringMaker(), "Total Cost: "), upgradeCost)), this, "getUpgradeCost")
         return upgradeCost
 end
 
 
-function destroyAndClear(this::RTSLayerUtil, list)
+function destroyAndClear(this::RTSLayerUtil, list::jOverloadType(:BasicArrayList))
         local rtsLayer = nothing
         let
-            local index::Int32 = AllBinary.size(list) - Int32(1)
-            while index >= Int32(0)
+            local index::Int32 = AllBinary.size(list) - (1 % Int32)
+            while index >= (0 % Int32)
             try
             rtsLayer = (AllBinary.get(list, index))
             AllBinary.setDestroyed(rtsLayer, true)
@@ -221,13 +232,13 @@ function destroyAndClear(this::RTSLayerUtil, list)
 end
 
 
-function createFakeRTSLayerHashtable(this::RTSLayerUtil, baseRaceTrackGeographicMap)
+function createFakeRTSLayerHashtable(this::RTSLayerUtil, baseRaceTrackGeographicMap::jOverloadType(:BaseRaceTrackGeographicMap))
         local hashtable = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
-        local layerManager = newFakeLayerManager(staticGet_NONE(GameInfo))
+        local layerManager = AllBinary.newFakeLayerManager(staticGet_NONE(GameInfo))
         AllBinary.setGeographicMapInterface(layerManager, Any[baseRaceTrackGeographicMap])
         AllBinary.put(hashtable, staticGet_ID(AllBinaryGameLayerManager), layerManager)
         AllBinary.put(hashtable, AllBinary.getInstance(DirectionFactory).NAME, AllBinary.getInstance(DirectionFactory).LEFT)
-        AllBinary.put(hashtable, this.groupCommonFactory.ID, AllBinary.getInstance(BasicGroupFactory).NONE_ARRAY)
+        AllBinary.put(hashtable, this.groupCommonFactory_pRTSLayerUtil.ID, AllBinary.getInstance(BasicGroupFactory).NONE_ARRAY)
         return hashtable
 end
 

@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.resource
+# java-import org.allbinary.input.motion.button.TouchButtonBlankResource
+# java-import org.allbinary.input.motion.button.TouchButtonResource
 
 # extends TouchButtonResource: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TouchButtonDowngradeResource <: JObject
@@ -25,7 +27,7 @@ const TouchButtonDowngradeResource_instanceSet = Ref(false)
 function staticGet_instance(::Type{TouchButtonDowngradeResource})
     if !TouchButtonDowngradeResource_instanceSet[]
         TouchButtonDowngradeResource_instanceSet[] = true
-        TouchButtonDowngradeResource_instanceValue[] = newTouchButtonDowngradeResource()
+        TouchButtonDowngradeResource_instanceValue[] = AllBinary.newTouchButtonDowngradeResource()
     end
     TouchButtonDowngradeResource_instanceValue[]
 end
@@ -45,11 +47,12 @@ end
 
 
 function initTouchButtonDowngradeResource(this::TouchButtonDowngradeResource)
-        initTouchButtonResource(this, "/touch_button_downgrade_64_by_64.png", "/touch_button_downgrade_hint_64_by_64.png")
+        jInitBase(:TouchButtonResource, this, "/touch_button_downgrade_64_by_64.png", "/touch_button_downgrade_hint_64_by_64.png")
         nothing
 end
 
 function newTouchButtonDowngradeResource()
+    initializeJavaClass(TouchButtonDowngradeResource)
     this = TouchButtonDowngradeResource()
     initTouchButtonDowngradeResource(this)
     this

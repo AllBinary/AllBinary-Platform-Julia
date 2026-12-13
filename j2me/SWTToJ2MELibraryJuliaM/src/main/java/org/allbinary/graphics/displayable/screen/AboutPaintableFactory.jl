@@ -14,10 +14,14 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
+# java-import org.allbinary.game.paint.AboutPaintable
+# java-import org.allbinary.graphics.paint.NullPaintable
+# java-import org.allbinary.graphics.paint.Paintable
+# java-import org.allbinary.logic.string.StringUtil
 
 mutable struct AboutPaintableFactory <: JObject
     paintableArray::Any
-    AboutPaintableFactory() = new()
+    AboutPaintableFactory() = new(nothing)
 end
 
 const AboutPaintableFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +29,7 @@ const AboutPaintableFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{AboutPaintableFactory})
     if !AboutPaintableFactory_instanceSet[]
         AboutPaintableFactory_instanceSet[] = true
-        AboutPaintableFactory_instanceValue[] = newAboutPaintableFactory()
+        AboutPaintableFactory_instanceValue[] = AllBinary.newAboutPaintableFactory()
     end
     AboutPaintableFactory_instanceValue[]
 end
@@ -35,7 +39,6 @@ function staticSet_instance(::Type{AboutPaintableFactory}, value)
 end
 
 function initFieldsAboutPaintableFactory(this::AboutPaintableFactory)
-    this.paintableArray = nothing
     this.paintableArray = Any[AllBinary.getInstance(NullPaintable)]
     nothing
 end
@@ -55,6 +58,7 @@ function initAboutPaintableFactory(this::AboutPaintableFactory)
 end
 
 function newAboutPaintableFactory()
+    initializeJavaClass(AboutPaintableFactory)
     this = AboutPaintableFactory()
     initAboutPaintableFactory(this)
     this

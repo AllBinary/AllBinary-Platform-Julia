@@ -14,22 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
 
 # extends BaseTouchInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TouchButtonsListBuilder <: JObject
-    baseTouchInputList::Any
-    TouchButtonsListBuilder() = new()
+    baseTouchInputList_pTouchButtonsListBuilder::Any
+    TouchButtonsListBuilder() = new(nothing)
 end
 
 
 function initFieldsTouchButtonsListBuilder(this::TouchButtonsListBuilder)
-    this.baseTouchInputList = nothing
-    this.baseTouchInputList = newBasicArrayListD()
+    this.baseTouchInputList_pTouchButtonsListBuilder = AllBinary.newBasicArrayListD()
     nothing
 end
 
 function initTouchButtonsListBuilder(this::TouchButtonsListBuilder)
-    initBaseTouchInput(this)
+    jInitBase(:BaseTouchInput, this)
     initFieldsTouchButtonsListBuilder(this)
 end
 
@@ -40,14 +41,14 @@ function newTouchButtonsListBuilder()
 end
 
 
-function addList(this::TouchButtonsListBuilder, list)
-        local size::Int32 = AllBinary.size(this.baseTouchInputList)
+function addList(this::TouchButtonsListBuilder, list::jOverloadType(:BasicArrayList))
+        local size::Int32 = AllBinary.size(this.baseTouchInputList_pTouchButtonsListBuilder)
         local baseTouchInput = nothing
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
-            baseTouchInput = (AllBinary.get(this.baseTouchInputList, index))
+            baseTouchInput = (AllBinary.get(this.baseTouchInputList_pTouchButtonsListBuilder, index))
             AllBinary.addAllList(list, AllBinary.getList(baseTouchInput))
             finally
                 index += Int32(1)
@@ -58,8 +59,8 @@ function addList(this::TouchButtonsListBuilder, list)
 end
 
 
-function add(this::TouchButtonsListBuilder, baseTouchInput)
-        AllBinary.add(this.baseTouchInputList, baseTouchInput)
+function add(this::TouchButtonsListBuilder, baseTouchInput::jOverloadType(:BaseTouchInput))
+        AllBinary.add(this.baseTouchInputList_pTouchButtonsListBuilder, baseTouchInput)
         nothing
 end
 

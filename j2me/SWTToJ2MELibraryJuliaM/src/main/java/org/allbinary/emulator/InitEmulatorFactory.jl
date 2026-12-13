@@ -16,8 +16,8 @@
 # package org.allbinary.emulator
 
 mutable struct InitEmulatorFactory <: JObject
-    initEmulator::Bool
-    InitEmulatorFactory() = new()
+    initEmulator_pInitEmulatorFactory::Bool
+    InitEmulatorFactory() = new(false)
 end
 
 const InitEmulatorFactory_instanceValue = Ref{Any}(nothing)
@@ -25,7 +25,7 @@ const InitEmulatorFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{InitEmulatorFactory})
     if !InitEmulatorFactory_instanceSet[]
         InitEmulatorFactory_instanceSet[] = true
-        InitEmulatorFactory_instanceValue[] = newInitEmulatorFactory()
+        InitEmulatorFactory_instanceValue[] = AllBinary.newInitEmulatorFactory()
     end
     InitEmulatorFactory_instanceValue[]
 end
@@ -35,8 +35,7 @@ function staticSet_instance(::Type{InitEmulatorFactory}, value)
 end
 
 function initFieldsInitEmulatorFactory(this::InitEmulatorFactory)
-    this.initEmulator = false
-    this.initEmulator = false
+    this.initEmulator_pInitEmulatorFactory = false
     nothing
 end
 
@@ -57,12 +56,12 @@ end
 
 
 function setInitEmulator(this::InitEmulatorFactory, initEmulator)
-        this.initEmulator = initEmulator
+        this.initEmulator_pInitEmulatorFactory = initEmulator
         nothing
 end
 
 
 function isInitEmulator(this::InitEmulatorFactory)
-        return this.initEmulator
+        return this.initEmulator_pInitEmulatorFactory
 end
 

@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.string.CommonSeps
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.math.PositionStrings
+# java-import org.allbinary.util.ABHashtable
 
 mutable struct LayerUtil <: JObject
     LayerUtil() = new()
@@ -48,10 +53,10 @@ function newLayerUtil()
 end
 
 
-function toString(::Type{LayerUtil}, hashtable, x, y, z)
+function toString(::Type{LayerUtil}, hashtable::jOverloadType(:ABHashtable), x, y, z)
         local commonSeps = AllBinary.getInstance(CommonSeps)
         local positionStrings = AllBinary.getInstance(PositionStrings)
-        local stringBuffer = newStringMaker()
+        local stringBuffer = AllBinary.newStringMaker()
         AllBinary.append(stringBuffer, staticGet_HASHTABLE(LayerUtil))
         AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), hashtable))
         AllBinary.append(stringBuffer, commonSeps.SPACE)

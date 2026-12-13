@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 # Java interface LayerPositionFinderInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type LayerPositionFinderInterface <: JObject end

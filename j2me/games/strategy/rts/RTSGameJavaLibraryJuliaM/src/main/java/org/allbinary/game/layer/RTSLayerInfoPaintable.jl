@@ -14,29 +14,32 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.paint.InitUpdatePaintable
+# java-import org.allbinary.graphics.paint.NullInitUpdatePaintable
 
 # extends InitUpdatePaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RTSLayerInfoPaintable <: JObject
-    initUpdatePaintable::Any
-    RTSLayerInfoPaintable() = new()
+    initUpdatePaintable_pRTSLayerInfoPaintable::Any
+    RTSLayerInfoPaintable() = new(nothing)
 end
 
 
 function initFieldsRTSLayerInfoPaintable(this::RTSLayerInfoPaintable)
-    this.initUpdatePaintable = nothing
-    this.initUpdatePaintable = AllBinary.getInstance(NullInitUpdatePaintable)
+    this.initUpdatePaintable_pRTSLayerInfoPaintable = AllBinary.getInstance(NullInitUpdatePaintable)
     nothing
 end
 
 
 function initRTSLayerInfoPaintable(this::RTSLayerInfoPaintable)
-        initInitUpdatePaintable(this)
+        jInitBase(:InitUpdatePaintable, this)
         initFieldsRTSLayerInfoPaintable(this)
         nothing
         nothing
 end
 
 function newRTSLayerInfoPaintable()
+    initializeJavaClass(RTSLayerInfoPaintable)
     this = RTSLayerInfoPaintable()
     initRTSLayerInfoPaintable(this)
     this
@@ -44,26 +47,26 @@ end
 
 
 function update(this::RTSLayerInfoPaintable)
-        AllBinary.update(this.initUpdatePaintable)
+        AllBinary.update(this.initUpdatePaintable_pRTSLayerInfoPaintable)
         nothing
 end
 
 
-function paint(this::RTSLayerInfoPaintable, graphics)
-        AllBinary.paint(this.initUpdatePaintable, graphics)
+function paint(this::RTSLayerInfoPaintable, graphics::jOverloadType(:Graphics))
+        AllBinary.paint(this.initUpdatePaintable_pRTSLayerInfoPaintable, graphics)
         nothing
 end
 
 
-function updateRTSLayerInfoInit(this::RTSLayerInfoPaintable, hudPaintable)
-        this.initUpdatePaintable = hudPaintable
+function updateRTSLayerInfoInit(this::RTSLayerInfoPaintable, hudPaintable::jOverloadType(:InitUpdatePaintable))
+        this.initUpdatePaintable_pRTSLayerInfoPaintable = hudPaintable
         nothing
 end
 
 
-function updateRTSLayerInfoSelection(this::RTSLayerInfoPaintable, hudPaintable)
+function updateRTSLayerInfoSelection(this::RTSLayerInfoPaintable, hudPaintable::jOverloadType(:SelectionHudPaintable))
         AllBinary.updateSelectionInfo(hudPaintable)
-        this.initUpdatePaintable = hudPaintable
+        this.initUpdatePaintable_pRTSLayerInfoPaintable = hudPaintable
         nothing
 end
 

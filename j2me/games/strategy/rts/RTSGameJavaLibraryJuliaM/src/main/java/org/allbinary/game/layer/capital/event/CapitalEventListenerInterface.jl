@@ -13,6 +13,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.capital.event
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces CapitalEventListenerInterface EventListenerInterface
 
 # Java interface CapitalEventListenerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type CapitalEventListenerInterface <: JObject end

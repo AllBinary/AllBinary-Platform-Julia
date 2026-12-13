@@ -14,58 +14,63 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.item
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
+# java-import javax.microedition.lcdui.Image
+# java-import org.allbinary.animation.Animation
+# java-import org.allbinary.graphics.font.MyFontProcessor
+# java-import org.allbinary.graphics.font.UpdateMyFontInterface
+# java-import org.allbinary.graphics.font.UpdateMyFontProcessor
+# java-interfaces RTSLayerTextAnimation UpdateMyFontInterface
 
 # extends Animation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RTSLayerTextAnimation <: JObject
-    image::Any
-    text::Any
-    myFontProcessor::Any
-    fontHeight::Int32
-    RTSLayerTextAnimation() = new()
+    image_pRTSLayerTextAnimation::Any
+    text_pRTSLayerTextAnimation::Any
+    myFontProcessor_pRTSLayerTextAnimation::Any
+    fontHeight_pRTSLayerTextAnimation::Int32
+    RTSLayerTextAnimation() = new(nothing, nothing, nothing, Int32(0))
 end
 
 
 function initFieldsRTSLayerTextAnimation(this::RTSLayerTextAnimation)
-    this.image = nothing
-    this.text = nothing
-    this.myFontProcessor = nothing
-    this.fontHeight = Int32(0)
     
     
-    this.myFontProcessor = newUpdateMyFontProcessor(this)
-    this.fontHeight = Int32(0)
+    this.myFontProcessor_pRTSLayerTextAnimation = AllBinary.newUpdateMyFontProcessor(this)
+    this.fontHeight_pRTSLayerTextAnimation = (0 % Int32)
     nothing
 end
 
 
-function initRTSLayerTextAnimation(this::RTSLayerTextAnimation, text, image)
-        initAnimation(this)
+function initRTSLayerTextAnimation(this::RTSLayerTextAnimation, text, image::jOverloadType(:Image))
+        jInitBase(:Animation, this)
         initFieldsRTSLayerTextAnimation(this)
-        this.text = text
-        this.image = image
+        this.text_pRTSLayerTextAnimation = text
+        this.image_pRTSLayerTextAnimation = image
         nothing
 end
 
-function newRTSLayerTextAnimation(text, image)
+function newRTSLayerTextAnimation(text, image::jOverloadType(:Image))
+    initializeJavaClass(RTSLayerTextAnimation)
     this = RTSLayerTextAnimation()
     initRTSLayerTextAnimation(this, text, image)
     this
 end
 
 
-function updateMeasurement(this::RTSLayerTextAnimation, graphics)
+function updateMeasurement(this::RTSLayerTextAnimation, graphics::jOverloadType(:Graphics))
         local font = AllBinary.getFont(graphics)
-        this.fontHeight = AllBinary.getHeight(font)
-        this.myFontProcessor = AllBinary.getInstance(MyFontProcessor)
+        this.fontHeight_pRTSLayerTextAnimation = AllBinary.getHeight(font)
+        this.myFontProcessor_pRTSLayerTextAnimation = AllBinary.getInstance(MyFontProcessor)
         nothing
 end
 
 
-function paintXY(this::RTSLayerTextAnimation, graphics, x, y)
-        AllBinary.process(this.myFontProcessor, graphics)
-        AllBinary.paintXY(this, graphics, x, y)
-        local adjustedCostY::Int32 = AllBinary.getHeight(this.image) - this.fontHeight
-        AllBinary.drawString(graphics, this.text, x, y + adjustedCostY, Int32(0))
+function paintXY(this::RTSLayerTextAnimation, graphics::jOverloadType(:Graphics), x, y)
+        AllBinary.process(this.myFontProcessor_pRTSLayerTextAnimation, graphics)
+        jSuperInvoke(AllBinary.paintXY, Animation, this, graphics, x, y)
+        local adjustedCostY::Int32 = AllBinary.getHeight(this.image_pRTSLayerTextAnimation) - this.fontHeight_pRTSLayerTextAnimation
+        AllBinary.drawString(graphics, this.text_pRTSLayerTextAnimation, x, y + adjustedCostY, (0 % Int32))
         nothing
 end
 

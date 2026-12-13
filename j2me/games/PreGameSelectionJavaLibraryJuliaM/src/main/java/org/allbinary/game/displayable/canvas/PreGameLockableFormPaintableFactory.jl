@@ -14,36 +14,40 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+# java-import org.allbinary.graphics.form.ItemPaintable
+# java-import org.allbinary.graphics.form.ItemPaintableFactory
+# java-import org.allbinary.graphics.form.PaintableForm
+# java-import org.allbinary.graphics.form.ScrollCurrentSelectionForm
 
 # extends ItemPaintableFactory: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct PreGameLockableFormPaintableFactory <: JObject
-    lockedIndex::Int32
-    PreGameLockableFormPaintableFactory() = new()
+    lockedIndex_pPreGameLockableFormPaintableFactory::Int32
+    PreGameLockableFormPaintableFactory() = new(Int32(0))
 end
 
 
 function initFieldsPreGameLockableFormPaintableFactory(this::PreGameLockableFormPaintableFactory)
-    this.lockedIndex = Int32(0)
     
     nothing
 end
 
 
 function initPreGameLockableFormPaintableFactory(this::PreGameLockableFormPaintableFactory, lockedIndex)
-        initItemPaintableFactory(this)
+        jInitBase(:ItemPaintableFactory, this)
         initFieldsPreGameLockableFormPaintableFactory(this)
-        this.lockedIndex = lockedIndex
+        this.lockedIndex_pPreGameLockableFormPaintableFactory = lockedIndex
         nothing
 end
 
 function newPreGameLockableFormPaintableFactory(lockedIndex)
+    initializeJavaClass(PreGameLockableFormPaintableFactory)
     this = PreGameLockableFormPaintableFactory()
     initPreGameLockableFormPaintableFactory(this, lockedIndex)
     this
 end
 
 
-function getInstanceItemPaintable(this::PreGameLockableFormPaintableFactory, paintableForm)
-        return newPreGameLockablePaintable((paintableForm), this.lockedIndex)
+function getInstanceItemPaintable(this::PreGameLockableFormPaintableFactory, paintableForm::jOverloadType(:PaintableForm))
+        return AllBinary.newPreGameLockablePaintable((paintableForm), this.lockedIndex_pPreGameLockableFormPaintableFactory)
 end
 

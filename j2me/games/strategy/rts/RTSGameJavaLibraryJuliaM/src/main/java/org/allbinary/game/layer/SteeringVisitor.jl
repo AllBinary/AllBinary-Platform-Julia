@@ -14,22 +14,24 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.logic.util.visitor.Visitor
 
 # extends Visitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SteeringVisitor <: JObject
-    list::Any
-    SteeringVisitor() = new()
+    list_pSteeringVisitor::Any
+    SteeringVisitor() = new(nothing)
 end
 
 
 function initFieldsSteeringVisitor(this::SteeringVisitor)
-    this.list = nothing
-    this.list = newBasicArrayListD()
+    this.list_pSteeringVisitor = AllBinary.newBasicArrayListD()
     nothing
 end
 
 function initSteeringVisitor(this::SteeringVisitor)
-    initVisitor(this)
+    jInitBase(:Visitor, this)
     initFieldsSteeringVisitor(this)
 end
 
@@ -41,6 +43,6 @@ end
 
 
 function getList(this::SteeringVisitor)
-        return this.list
+        return this.list_pSteeringVisitor
 end
 

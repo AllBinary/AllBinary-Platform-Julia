@@ -14,54 +14,66 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import javax.microedition.lcdui.Canvas
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil
+# java-import org.allbinary.logic.system.security.licensing.LockedUtil
+# java-import org.allbinary.canvas.Processor
+# java-import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas
+# java-import org.allbinary.game.displayable.canvas.PreGameSelectorPaintable
+# java-import org.allbinary.game.input.event.GameKeyEventHandler
+# java-import org.allbinary.game.input.event.GameKeyEventUtil
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.media.audio.SecondaryPlayerQueueFactory
+# java-import org.allbinary.media.audio.SelectSound
+# java-import org.allbinary.media.graphics.geography.map.racetrack.MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface
+# java-import org.allbinary.thread.ABRunnable
+# java-import org.allbinary.thread.ThreadObjectUtil
+# java-import org.allbinary.time.TimeDelayHelper
+# java-interfaces MapSelectionGameInputProcessor GameInputProcessorInterface PlayerGameInputCompositeInterface
 
 # extends Processor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MapSelectionGameInputProcessor <: JObject
     logUtil::Any
-    gameCanvas::Any
-    raceTrackGeographicMapInterfaceFactoryInterface::Any
-    preGameSelectorPaintable::Any
-    inputTimeHelper::Any
-    playerGameInput::Any
-    lockedIndex::Int32
-    abRunnable::Any
-    MapSelectionGameInputProcessor() = new()
+    gameCanvas_pMapSelectionGameInputProcessor::Any
+    raceTrackGeographicMapInterfaceFactoryInterface_pMapSelectionGameInputProcessor::Any
+    preGameSelectorPaintable_pMapSelectionGameInputProcessor::Any
+    inputTimeHelper_pMapSelectionGameInputProcessor::Any
+    playerGameInput_pMapSelectionGameInputProcessor::Any
+    lockedIndex_pMapSelectionGameInputProcessor::Int32
+    abRunnable_pMapSelectionGameInputProcessor::Any
+    MapSelectionGameInputProcessor() = new(nothing, nothing, nothing, nothing, nothing, nothing, Int32(0), nothing)
 end
 
 
 function initFieldsMapSelectionGameInputProcessor(this::MapSelectionGameInputProcessor)
-    this.logUtil = nothing
-    this.gameCanvas = nothing
-    this.raceTrackGeographicMapInterfaceFactoryInterface = nothing
-    this.preGameSelectorPaintable = nothing
-    this.inputTimeHelper = nothing
-    this.playerGameInput = nothing
-    this.lockedIndex = Int32(0)
-    this.abRunnable = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     
     
     
-    this.inputTimeHelper = newTimeDelayHelper(Int32(650))
+    this.inputTimeHelper_pMapSelectionGameInputProcessor = AllBinary.newTimeDelayHelper((650 % Int32))
     
     
-    this.abRunnable = newMapSelectionRunnable(this)
+    this.abRunnable_pMapSelectionGameInputProcessor = jNewInner(jEnclosing(this, MapSelectionGameInputProcessor), AllBinary.newMapSelectionRunnable, this)
     nothing
 end
 
 
-function initMapSelectionGameInputProcessor(this::MapSelectionGameInputProcessor, gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex)
-        initProcessor(this)
+function initMapSelectionGameInputProcessor(this::MapSelectionGameInputProcessor, gameCanvas::jOverloadType(:AllBinaryGameCanvas), raceTrackGeographicMapInterfaceFactoryInterface::jOverloadType(:MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface), mapSelectorPaintable::jOverloadType(:PreGameSelectorPaintable), lockedIndex)
+        jInitBase(:Processor, this)
         initFieldsMapSelectionGameInputProcessor(this)
-        this.gameCanvas = gameCanvas
-        this.raceTrackGeographicMapInterfaceFactoryInterface = raceTrackGeographicMapInterfaceFactoryInterface
-        this.preGameSelectorPaintable = mapSelectorPaintable
-        this.playerGameInput = newGameInputProcessorComposite("Map Selection", this)
-        this.lockedIndex = lockedIndex
+        this.gameCanvas_pMapSelectionGameInputProcessor = gameCanvas
+        this.raceTrackGeographicMapInterfaceFactoryInterface_pMapSelectionGameInputProcessor = raceTrackGeographicMapInterfaceFactoryInterface
+        this.preGameSelectorPaintable_pMapSelectionGameInputProcessor = mapSelectorPaintable
+        this.playerGameInput_pMapSelectionGameInputProcessor = AllBinary.newGameInputProcessorComposite("Map Selection", this)
+        this.lockedIndex_pMapSelectionGameInputProcessor = lockedIndex
         nothing
 end
 
-function newMapSelectionGameInputProcessor(gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex)
+function newMapSelectionGameInputProcessor(gameCanvas::jOverloadType(:AllBinaryGameCanvas), raceTrackGeographicMapInterfaceFactoryInterface::jOverloadType(:MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface), mapSelectorPaintable::jOverloadType(:PreGameSelectorPaintable), lockedIndex)
+    initializeJavaClass(MapSelectionGameInputProcessor)
     this = MapSelectionGameInputProcessor()
     initMapSelectionGameInputProcessor(this, gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex)
     this
@@ -74,26 +86,26 @@ function process(this::MapSelectionGameInputProcessor)
 end
 
 
-function onInput(this::MapSelectionGameInputProcessor, list)
+function onInput(this::MapSelectionGameInputProcessor, list::jOverloadType(:BasicArrayList))
         local size::Int32 = AllBinary.size(list)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             local anyType = AllBinary.get(list, index)
             local key::Int32 = AllBinary.getKey(GameKeyEventUtil, anyType)
             if key == staticGet_LEFT(Canvas) || key == staticGet_RIGHT(Canvas) || key == staticGet_UP(Canvas) || key == staticGet_DOWN(Canvas)
-                if AllBinary.isTimeTNT(this.inputTimeHelper)
+                if AllBinary.isTimeTNT(this.inputTimeHelper_pMapSelectionGameInputProcessor)
                     AllBinary.add(AllBinary.getInstance(SecondaryPlayerQueueFactory), AllBinary.getInstance(SelectSound))
-                    AllBinary.processInputKey(AllBinary.getPreGameSelectionForm(this.preGameSelectorPaintable), key)
+                    AllBinary.processInputKey(AllBinary.getPreGameSelectionForm(this.preGameSelectorPaintable_pMapSelectionGameInputProcessor), key)
                     break
                 end
             elseif key == staticGet_KEY_NUM0(Canvas)
-                local selectedIndex::Int32 = AllBinary.getSelectedIndex(AllBinary.getPreGameSelectionForm(this.preGameSelectorPaintable))
-                if selectedIndex < this.lockedIndex || !AllBinary.isLocked(AllBinary.getInstance(LockedUtil))
-                    if !AllBinary.isRunning(this.abRunnable)
-                        AllBinary.setRunning(this.abRunnable, true)
-                        AllBinary.processThread(AllBinary.getInstance(ThreadObjectUtil), this.abRunnable)
+                local selectedIndex::Int32 = AllBinary.getSelectedIndex(AllBinary.getPreGameSelectionForm(this.preGameSelectorPaintable_pMapSelectionGameInputProcessor))
+                if selectedIndex < this.lockedIndex_pMapSelectionGameInputProcessor || !AllBinary.isLocked(AllBinary.getInstance(LockedUtil))
+                    if !AllBinary.isRunning(this.abRunnable_pMapSelectionGameInputProcessor)
+                        AllBinary.setRunning(this.abRunnable_pMapSelectionGameInputProcessor, true)
+                        AllBinary.processThread(AllBinary.getInstance(ThreadObjectUtil), this.abRunnable_pMapSelectionGameInputProcessor)
                     end
                     break
                 else
@@ -110,7 +122,7 @@ function onInput(this::MapSelectionGameInputProcessor, list)
 end
 
 
-function processInput(this::MapSelectionGameInputProcessor, layerManager)
+function processInput(this::MapSelectionGameInputProcessor, layerManager::jOverloadType(:AllBinaryLayerManager))
         nothing
         nothing
 end
@@ -128,31 +140,32 @@ end
 
 
 function getPlayerGameInput(this::MapSelectionGameInputProcessor)
-        return this.playerGameInput
+        return this.playerGameInput_pMapSelectionGameInputProcessor
 end
 
 # extends ABRunnable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct MapSelectionRunnable <: JObject
-    inputProcessor::Any
-    MapSelectionRunnable() = new()
+    inputProcessor_pMapSelectionRunnable::Any
+    jOuter::Any
+    MapSelectionRunnable() = new(nothing, jCurrentOuter())
 end
 
 
 function initFieldsMapSelectionRunnable(this::MapSelectionRunnable)
-    this.inputProcessor = nothing
         
     nothing
 end
     
 
-function initMapSelectionRunnable(this::MapSelectionRunnable, inputProcessor)
-        initABRunnable(this)
+function initMapSelectionRunnable(this::MapSelectionRunnable, inputProcessor::jOverloadType(:MapSelectionGameInputProcessor))
+        jInitBase(:ABRunnable, this)
         initFieldsMapSelectionRunnable(this)
-            this.inputProcessor = inputProcessor
+            this.inputProcessor_pMapSelectionRunnable = inputProcessor
         nothing
 end
 
-function newMapSelectionRunnable(inputProcessor)
+function newMapSelectionRunnable(inputProcessor::jOverloadType(:MapSelectionGameInputProcessor))
+    initializeJavaClass(MapSelectionRunnable)
     this = MapSelectionRunnable()
     initMapSelectionRunnable(this, inputProcessor)
     this
@@ -163,11 +176,11 @@ function run(this::MapSelectionRunnable)
             try
                 AllBinary.setRunning(this, true)
                 AllBinary.add(AllBinary.getInstance(SecondaryPlayerQueueFactory), AllBinary.getInstance(SelectSound))
-                local track::Int32 = AllBinary.getSelectedIndex(AllBinary.getPreGameSelectionForm(this.inputProcessor.preGameSelectorPaintable)) + Int32(1)
-                local wave::Int32 = AllBinary.getFirstWaveWithTrack(this.inputProcessor.raceTrackGeographicMapInterfaceFactoryInterface, track)
-                AllBinary.setCurrentLevel(AllBinary.getGameInfo(AllBinary.getLayerManager(this.inputProcessor.gameCanvas)), wave)
-                AllBinary.buildGameInit(this.inputProcessor.gameCanvas, false)
-                AllBinary.removeListener(AllBinary.getInstance(GameKeyEventHandler), AllBinary.getPlayerGameInput(this.inputProcessor))
+                local track::Int32 = jAdd(AllBinary.getSelectedIndex(AllBinary.getPreGameSelectionForm(this.inputProcessor_pMapSelectionRunnable.preGameSelectorPaintable)), (1 % Int32))
+                local wave::Int32 = AllBinary.getFirstWaveWithTrack(this.inputProcessor_pMapSelectionRunnable.raceTrackGeographicMapInterfaceFactoryInterface, track)
+                AllBinary.setCurrentLevel(AllBinary.getGameInfo(AllBinary.getLayerManager(this.inputProcessor_pMapSelectionRunnable.gameCanvas)), wave)
+                AllBinary.buildGameInit(this.inputProcessor_pMapSelectionRunnable.gameCanvas, false)
+                AllBinary.removeListener(AllBinary.getInstance(GameKeyEventHandler), AllBinary.getPlayerGameInput(this.inputProcessor_pMapSelectionRunnable))
                 AllBinary.setRunning(this, false)
             catch e
                 AllBinary.setRunning(this, false)

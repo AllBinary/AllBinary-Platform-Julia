@@ -14,29 +14,32 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.string.CommonStrings
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
 
 # extends WaypointPathRunnableBase: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct WaypointPathRunnable <: JObject
     logUtil::Any
-    WaypointPathRunnable() = new()
+    WaypointPathRunnable() = new(nothing)
 end
 
 
 function initFieldsWaypointPathRunnable(this::WaypointPathRunnable)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
 
 
 function initWaypointPathRunnable(this::WaypointPathRunnable)
-        initWaypointPathRunnableBase(this)
+        jInitBase(:WaypointPathRunnableBase, this)
         initFieldsWaypointPathRunnable(this)
         nothing
         nothing
 end
 
 function newWaypointPathRunnable()
+    initializeJavaClass(WaypointPathRunnable)
     this = WaypointPathRunnable()
     initWaypointPathRunnable(this)
     this
@@ -53,7 +56,7 @@ function run(this::WaypointPathRunnable)
             end
             AllBinary.setWaypointPathsList(waypointBehavior, AllBinary.getPathsListRunnable(AllBinary.getWaypoint(AllBinary.getWaypointBehavior(this.targetPathFindingLayer)), geographicMapCellPosition))
             AllBinary.end_(AllBinary.getWaypointRunnableLogHelper(this.pathFindingLayer), this.pathFindingLayer)
-            AllBinary.sleep(Thread, Int64(15) + (this.priorityP * Int32(2)))
+            AllBinary.sleep(Thread, jAdd(Int64(15), (this.priorityP * (2 % Int32))))
         catch e
             local commonStrings = AllBinary.getInstance(CommonStrings)
             AllBinary.put(this.logUtil, commonStrings.EXCEPTION, this, commonStrings.RUN, e)

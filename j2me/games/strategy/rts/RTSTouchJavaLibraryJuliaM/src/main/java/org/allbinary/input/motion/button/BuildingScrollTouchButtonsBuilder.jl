@@ -14,22 +14,25 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.util.BasicArrayListUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
 
 # extends BaseTouchInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct BuildingScrollTouchButtonsBuilder <: JObject
     logUtil::Any
-    BuildingScrollTouchButtonsBuilder() = new()
+    BuildingScrollTouchButtonsBuilder() = new(nothing)
 end
 
 
 function initFieldsBuildingScrollTouchButtonsBuilder(this::BuildingScrollTouchButtonsBuilder)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
 
 function initBuildingScrollTouchButtonsBuilder(this::BuildingScrollTouchButtonsBuilder)
-    initBaseTouchInput(this)
+    jInitBase(:BaseTouchInput, this)
     initFieldsBuildingScrollTouchButtonsBuilder(this)
 end
 
@@ -43,10 +46,10 @@ end
 function getList(this::BuildingScrollTouchButtonsBuilder)
         try
             AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
-            local list = newBasicArrayListD()
-            local touchButtonLocationHelper = newTouchButtonLocationHelper()
+            local list = AllBinary.newBasicArrayListD()
+            local touchButtonLocationHelper = AllBinary.newTouchButtonLocationHelper()
             local commonButtons = AllBinary.getInstance(CommonButtons)
-            local basicTouchButtonCellPositionFactory = newBasicTouchButtonCellPositionFactory()
+            local basicTouchButtonCellPositionFactory = AllBinary.newBasicTouchButtonCellPositionFactory()
             local LEFT = AllBinary.createButton(TouchButton, AllBinary.getInstance(BasicTouchInputFactory).LEFT, AllBinary.getInstance(TouchButtonStrafeLeftResource), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.TOP_LEFT, AllBinary.getColumnsRemainderHalf(touchButtonLocationHelper), AllBinary.getRowsRemainderHalf(touchButtonLocationHelper))
             local RIGHT = AllBinary.createButton(TouchButton, AllBinary.getInstance(BasicTouchInputFactory).RIGHT, AllBinary.getInstance(TouchButtonStrafeRightResource), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.TOP_RIGHT, AllBinary.getColumnsRemainderHalf(touchButtonLocationHelper), AllBinary.getRowsRemainderHalf(touchButtonLocationHelper))
             AllBinary.add(list, LEFT)

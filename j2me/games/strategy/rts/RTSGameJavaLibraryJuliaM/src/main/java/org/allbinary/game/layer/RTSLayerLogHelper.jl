@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.math.AngleInfo
+# java-import org.allbinary.math.NamedAngle
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.util.BasicArrayList
 
 mutable struct RTSLayerLogHelper <: JObject
     RTSLayerLogHelper() = new()
@@ -24,7 +29,7 @@ const RTSLayerLogHelper_instanceSet = Ref(false)
 function staticGet_instance(::Type{RTSLayerLogHelper})
     if !RTSLayerLogHelper_instanceSet[]
         RTSLayerLogHelper_instanceSet[] = true
-        RTSLayerLogHelper_instanceValue[] = newRTSLayerLogHelper()
+        RTSLayerLogHelper_instanceValue[] = AllBinary.newRTSLayerLogHelper()
     end
     RTSLayerLogHelper_instanceValue[]
 end
@@ -53,97 +58,97 @@ function getInstance(::Type{RTSLayerLogHelper})
 end
 
 
-function setClosestGeographicMapCellHistory(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer, pathsList)
+function setClosestGeographicMapCellHistory(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), pathsList::jOverloadType(:BasicArrayList))
         nothing
         nothing
 end
 
 
-function trackTo(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason)
+function trackTo(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), nextUnvisitedPathGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), dx, dy, reason)
         nothing
         nothing
 end
 
 
-function turnTo(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer, dx, dy, angleInfo, angle, movementAngle, evading, targetAngle)
+function turnTo(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), dx, dy, angleInfo::jOverloadType(:AngleInfo), angle, movementAngle::jOverloadType(:NamedAngle), evading, targetAngle)
         nothing
         nothing
 end
 
 
-function doneMoving(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+function doneMoving(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function closeEnough(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+function closeEnough(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function movingLeft(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+function movingLeft(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function movingRight(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+function movingRight(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function movingUp(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+function movingUp(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function movingDown(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+function movingDown(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function currentMoveEnded(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+function currentMoveEnded(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function evade(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+function evade(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function rotateLeft(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+function rotateLeft(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function rotateRight(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+function rotateRight(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function handle(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer, movementAngle)
+function handle(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), movementAngle::jOverloadType(:NamedAngle))
         nothing
         nothing
 end
 
 
-function noRotation(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer)
+function noRotation(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function notOnPath(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer, geographicMapCellHistory, currentGeographicMapCellPosition, pathList)
+function notOnPath(this::RTSLayerLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), geographicMapCellHistory::jOverloadType(:GeographicMapCellHistory), currentGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), pathList::jOverloadType(:BasicArrayList))
         nothing
         nothing
 end

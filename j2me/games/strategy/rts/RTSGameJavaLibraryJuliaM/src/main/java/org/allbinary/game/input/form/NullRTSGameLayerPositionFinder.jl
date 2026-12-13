@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
+# java-import org.allbinary.game.input.LayerPositionFinderInterface
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory
+# java-interfaces NullRTSGameLayerPositionFinder LayerPositionFinderInterface
 
 mutable struct NullRTSGameLayerPositionFinder <: JObject
     NullRTSGameLayerPositionFinder() = new()
@@ -24,7 +29,7 @@ const NullRTSGameLayerPositionFinder_instanceSet = Ref(false)
 function staticGet_instance(::Type{NullRTSGameLayerPositionFinder})
     if !NullRTSGameLayerPositionFinder_instanceSet[]
         NullRTSGameLayerPositionFinder_instanceSet[] = true
-        NullRTSGameLayerPositionFinder_instanceValue[] = newNullRTSGameLayerPositionFinder()
+        NullRTSGameLayerPositionFinder_instanceValue[] = AllBinary.newNullRTSGameLayerPositionFinder()
     end
     NullRTSGameLayerPositionFinder_instanceValue[]
 end
@@ -50,13 +55,14 @@ function initNullRTSGameLayerPositionFinder(this::NullRTSGameLayerPositionFinder
 end
 
 function newNullRTSGameLayerPositionFinder()
+    initializeJavaClass(NullRTSGameLayerPositionFinder)
     this = NullRTSGameLayerPositionFinder()
     initNullRTSGameLayerPositionFinder(this)
     this
 end
 
 
-function getLayerInterface(this::NullRTSGameLayerPositionFinder, geographicMapCellPosition)
+function getLayerInterface(this::NullRTSGameLayerPositionFinder, geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         local layerInterface = AllBinary.getLayerInterface(AllBinary.getInstance(DropCellPositionHistory), geographicMapCellPosition)
         return layerInterface
 end

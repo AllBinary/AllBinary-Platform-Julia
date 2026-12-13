@@ -13,6 +13,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.rts.technology.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-interfaces TechEventListenerInterface EventListenerInterface
 
 # Java interface TechEventListenerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type TechEventListenerInterface <: JObject end

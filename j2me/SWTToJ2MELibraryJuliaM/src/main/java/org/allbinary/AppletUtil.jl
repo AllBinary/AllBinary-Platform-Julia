@@ -46,6 +46,7 @@ function initAppletUtil(this::AppletUtil)
 end
 
 function newAppletUtil()
+    initializeJavaClass(AppletUtil)
     this = AppletUtil()
     initAppletUtil(this)
     this

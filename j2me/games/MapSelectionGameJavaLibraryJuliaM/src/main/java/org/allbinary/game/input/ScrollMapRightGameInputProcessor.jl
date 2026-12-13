@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.layer.AllBinaryLayerManager
 
 # extends ScrollMapGameInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ScrollMapRightGameInputProcessor <: JObject
@@ -26,19 +28,20 @@ function initFieldsScrollMapRightGameInputProcessor(this::ScrollMapRightGameInpu
 end
 
 
-function initScrollMapRightGameInputProcessor(this::ScrollMapRightGameInputProcessor, scrollMapPlayerGameInput)
-        initScrollMapGameInputProcessor(this, scrollMapPlayerGameInput)
+function initScrollMapRightGameInputProcessor(this::ScrollMapRightGameInputProcessor, scrollMapPlayerGameInput::jOverloadType(:ScrollMapPlayerGameInput))
+        jInitBase(:ScrollMapGameInputProcessor, this, scrollMapPlayerGameInput)
         nothing
 end
 
-function newScrollMapRightGameInputProcessor(scrollMapPlayerGameInput)
+function newScrollMapRightGameInputProcessor(scrollMapPlayerGameInput::jOverloadType(:ScrollMapPlayerGameInput))
+    initializeJavaClass(ScrollMapRightGameInputProcessor)
     this = ScrollMapRightGameInputProcessor()
     initScrollMapRightGameInputProcessor(this, scrollMapPlayerGameInput)
     this
 end
 
 
-function processEvent(this::ScrollMapRightGameInputProcessor, allbinaryLayerManager, gameKeyEvent)
+function processEvent(this::ScrollMapRightGameInputProcessor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         AllBinary.right(this.scrollMapPlayerGameInput)
         nothing
 end

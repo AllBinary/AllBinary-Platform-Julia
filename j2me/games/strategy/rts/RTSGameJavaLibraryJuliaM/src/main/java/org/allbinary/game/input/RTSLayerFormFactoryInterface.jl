@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.layer.RTSLayer
+# java-import org.allbinary.graphics.form.ScrollSelectionForm
 
 # Java interface RTSLayerFormFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type RTSLayerFormFactoryInterface <: JObject end

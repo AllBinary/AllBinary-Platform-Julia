@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.graphics.form.ScrollSelectionForm
 
 # Java interface BuildMenuCompositeInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type BuildMenuCompositeInterface <: JObject end

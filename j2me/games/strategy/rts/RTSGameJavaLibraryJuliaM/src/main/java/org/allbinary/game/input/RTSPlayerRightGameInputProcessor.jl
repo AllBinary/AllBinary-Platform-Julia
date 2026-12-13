@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.layer.AllBinaryLayerManager
 
 # extends RTSPlayerGameInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RTSPlayerRightGameInputProcessor <: JObject
@@ -26,19 +28,20 @@ function initFieldsRTSPlayerRightGameInputProcessor(this::RTSPlayerRightGameInpu
 end
 
 
-function initRTSPlayerRightGameInputProcessor(this::RTSPlayerRightGameInputProcessor, rtsPlayerGameInput)
-        initRTSPlayerGameInputProcessor(this, rtsPlayerGameInput)
+function initRTSPlayerRightGameInputProcessor(this::RTSPlayerRightGameInputProcessor, rtsPlayerGameInput::jOverloadType(:RTSPlayerGameInput))
+        jInitBase(:RTSPlayerGameInputProcessor, this, rtsPlayerGameInput)
         nothing
 end
 
-function newRTSPlayerRightGameInputProcessor(rtsPlayerGameInput)
+function newRTSPlayerRightGameInputProcessor(rtsPlayerGameInput::jOverloadType(:RTSPlayerGameInput))
+    initializeJavaClass(RTSPlayerRightGameInputProcessor)
     this = RTSPlayerRightGameInputProcessor()
     initRTSPlayerRightGameInputProcessor(this, rtsPlayerGameInput)
     this
 end
 
 
-function processEvent(this::RTSPlayerRightGameInputProcessor, allbinaryLayerManager, gameKeyEvent)
+function processEvent(this::RTSPlayerRightGameInputProcessor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         AllBinary.right(this.rtsPlayerGameInput)
         nothing
 end

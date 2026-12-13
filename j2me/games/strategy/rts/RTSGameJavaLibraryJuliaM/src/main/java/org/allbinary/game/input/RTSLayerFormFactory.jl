@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.layer.RTSLayer
+# java-import org.allbinary.graphics.form.ScrollSelectionForm
+# java-interfaces RTSLayerFormFactory RTSLayerFormFactoryInterface
 
 mutable struct RTSLayerFormFactory <: JObject
     RTSLayerFormFactory() = new()
@@ -35,7 +38,7 @@ function newRTSLayerFormFactory()
 end
 
 
-function getInstance(this::RTSLayerFormFactory, rtsLayer)
+function getInstance(this::RTSLayerFormFactory, rtsLayer::jOverloadType(:RTSLayer))
         throw(jNewException("RuntimeException", ""))
 end
 

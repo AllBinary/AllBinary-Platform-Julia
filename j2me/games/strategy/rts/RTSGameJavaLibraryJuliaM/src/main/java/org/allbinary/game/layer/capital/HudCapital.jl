@@ -14,29 +14,30 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.capital
+# java-import org.allbinary.game.ag.layer.hud.basic.NumberStringHud
 
 # extends Capital: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct HudCapital <: JObject
-    capitalGraphic::Any
-    HudCapital() = new()
+    capitalGraphic_pHudCapital::Any
+    HudCapital() = new(nothing)
 end
 
 
 function initFieldsHudCapital(this::HudCapital)
-    this.capitalGraphic = nothing
     
     nothing
 end
 
 
-function initHudCapital(this::HudCapital, moneyGraphic)
-        initCapital(this)
+function initHudCapital(this::HudCapital, moneyGraphic::jOverloadType(:NumberStringHud))
+        jInitBase(:Capital, this)
         initFieldsHudCapital(this)
-        this.capitalGraphic = moneyGraphic
+        this.capitalGraphic_pHudCapital = moneyGraphic
         nothing
 end
 
-function newHudCapital(moneyGraphic)
+function newHudCapital(moneyGraphic::jOverloadType(:NumberStringHud))
+    initializeJavaClass(HudCapital)
     this = HudCapital()
     initHudCapital(this, moneyGraphic)
     this
@@ -44,20 +45,20 @@ end
 
 
 function removeMoney(this::HudCapital, points)
-        AllBinary.removeMoney(this, points)
-        AllBinary.reduce(this.capitalGraphic, points)
+        jSuperInvoke(AllBinary.removeMoney, Capital, this, points)
+        AllBinary.reduce(this.capitalGraphic_pHudCapital, points)
         nothing
 end
 
 
 function getTotalMoney(this::HudCapital)
-        return AllBinary.get(this.capitalGraphic)
+        return AllBinary.get(this.capitalGraphic_pHudCapital)
 end
 
 
 function addMoney(this::HudCapital, points)
-        AllBinary.addMoney(this, points)
-        AllBinary.add(this.capitalGraphic, points)
+        jSuperInvoke(AllBinary.addMoney, Capital, this, points)
+        AllBinary.add(this.capitalGraphic_pHudCapital, points)
         nothing
 end
 

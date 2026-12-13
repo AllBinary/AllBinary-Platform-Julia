@@ -18,25 +18,25 @@
 # extends GameInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct ScrollMapGameInputProcessor <: JObject
     scrollMapPlayerGameInput::Any
-    ScrollMapGameInputProcessor() = new()
+    ScrollMapGameInputProcessor() = new(nothing)
 end
 
 
 function initFieldsScrollMapGameInputProcessor(this::ScrollMapGameInputProcessor)
-    this.scrollMapPlayerGameInput = nothing
     
     nothing
 end
 
 
-function initScrollMapGameInputProcessor(this::ScrollMapGameInputProcessor, scrollMapPlayerGameInput)
-        initGameInputProcessor(this)
+function initScrollMapGameInputProcessor(this::ScrollMapGameInputProcessor, scrollMapPlayerGameInput::jOverloadType(:ScrollMapPlayerGameInput))
+        jInitBase(:GameInputProcessor, this)
         initFieldsScrollMapGameInputProcessor(this)
         this.scrollMapPlayerGameInput = scrollMapPlayerGameInput
         nothing
 end
 
-function newScrollMapGameInputProcessor(scrollMapPlayerGameInput)
+function newScrollMapGameInputProcessor(scrollMapPlayerGameInput::jOverloadType(:ScrollMapPlayerGameInput))
+    initializeJavaClass(ScrollMapGameInputProcessor)
     this = ScrollMapGameInputProcessor()
     initScrollMapGameInputProcessor(this, scrollMapPlayerGameInput)
     this

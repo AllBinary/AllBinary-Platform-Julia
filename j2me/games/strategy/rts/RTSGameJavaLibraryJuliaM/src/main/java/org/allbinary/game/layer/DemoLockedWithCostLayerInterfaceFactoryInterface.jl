@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-interfaces DemoLockedWithCostLayerInterfaceFactoryInterface CostLayerInterfaceFactoryInterface
 
 # Java interface DemoLockedWithCostLayerInterfaceFactoryInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type DemoLockedWithCostLayerInterfaceFactoryInterface <: JObject end

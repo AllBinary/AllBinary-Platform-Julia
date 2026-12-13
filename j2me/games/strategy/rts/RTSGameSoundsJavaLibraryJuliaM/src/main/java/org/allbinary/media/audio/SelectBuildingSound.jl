@@ -13,6 +13,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import org.allbinary.media.audio.CompositeSound
+# java-import org.allbinary.media.audio.Sound
 
 # extends CompositeSound: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SelectBuildingSound <: JObject
@@ -24,7 +26,7 @@ const SelectBuildingSound_soundInterfaceSet = Ref(false)
 function staticGet_soundInterface(::Type{SelectBuildingSound})
     if !SelectBuildingSound_soundInterfaceSet[]
         SelectBuildingSound_soundInterfaceSet[] = true
-        SelectBuildingSound_soundInterfaceValue[] = newSelectBuildingSound()
+        SelectBuildingSound_soundInterfaceValue[] = AllBinary.newSelectBuildingSound()
     end
     SelectBuildingSound_soundInterfaceValue[]
 end
@@ -39,11 +41,12 @@ end
 
 
 function initSelectBuildingSound(this::SelectBuildingSound)
-        initCompositeSound(this, "resource:/wav/select_building.wav")
+        jInitBase(:CompositeSound, this, "resource:/wav/select_building.wav")
         nothing
 end
 
 function newSelectBuildingSound()
+    initializeJavaClass(SelectBuildingSound)
     this = SelectBuildingSound()
     initSelectBuildingSound(this)
     this

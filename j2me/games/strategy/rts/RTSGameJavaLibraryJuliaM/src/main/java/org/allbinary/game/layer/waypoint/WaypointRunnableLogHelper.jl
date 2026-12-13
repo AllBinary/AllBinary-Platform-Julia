@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
+# java-import org.allbinary.game.layer.PathFindingLayerInterface
 
 mutable struct WaypointRunnableLogHelper <: JObject
     WaypointRunnableLogHelper() = new()
@@ -24,7 +25,7 @@ const WaypointRunnableLogHelper_instanceSet = Ref(false)
 function staticGet_instance(::Type{WaypointRunnableLogHelper})
     if !WaypointRunnableLogHelper_instanceSet[]
         WaypointRunnableLogHelper_instanceSet[] = true
-        WaypointRunnableLogHelper_instanceValue[] = newWaypointRunnableLogHelper()
+        WaypointRunnableLogHelper_instanceValue[] = AllBinary.newWaypointRunnableLogHelper()
     end
     WaypointRunnableLogHelper_instanceValue[]
 end
@@ -53,13 +54,13 @@ function getInstance(::Type{WaypointRunnableLogHelper})
 end
 
 
-function start(this::WaypointRunnableLogHelper, pathFindingLayerInterface)
+function start(this::WaypointRunnableLogHelper, pathFindingLayerInterface::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function end_(this::WaypointRunnableLogHelper, pathFindingLayerInterface)
+function end_(this::WaypointRunnableLogHelper, pathFindingLayerInterface::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end

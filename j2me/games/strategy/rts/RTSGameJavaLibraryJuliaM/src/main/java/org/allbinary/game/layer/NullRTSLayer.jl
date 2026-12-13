@@ -14,6 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud
+# java-import org.allbinary.game.combat.destroy.event.DestroyedEvent
+# java-import org.allbinary.game.input.PlayerGameInput
+# java-import org.allbinary.game.input.form.NullRTSFormInputFactory
+# java-import org.allbinary.game.input.form.RTSFormInput
+# java-import org.allbinary.game.layer.capital.Capital
+# java-import org.allbinary.graphics.form.ScrollSelectionForm
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.media.audio.Sound
+# java-interfaces NullRTSLayer RTSPlayerLayerInterface
 
 # extends NullPathFindingLayer: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NullRTSLayer <: JObject
@@ -25,7 +36,7 @@ const NullRTSLayer_NULL_RTS_LAYERSet = Ref(false)
 function staticGet_NULL_RTS_LAYER(::Type{NullRTSLayer})
     if !NullRTSLayer_NULL_RTS_LAYERSet[]
         NullRTSLayer_NULL_RTS_LAYERSet[] = true
-        NullRTSLayer_NULL_RTS_LAYERValue[] = newNullRTSLayer()
+        NullRTSLayer_NULL_RTS_LAYERValue[] = AllBinary.newNullRTSLayer()
     end
     NullRTSLayer_NULL_RTS_LAYERValue[]
 end
@@ -39,7 +50,7 @@ function initFieldsNullRTSLayer(this::NullRTSLayer)
 end
 
 function initNullRTSLayer(this::NullRTSLayer)
-    initNullPathFindingLayer(this)
+    jInitBase(:NullPathFindingLayer, this)
     initFieldsNullRTSLayer(this)
 end
 
@@ -55,7 +66,7 @@ function getName(this::NullRTSLayer)
 end
 
 
-function processInput(this::NullRTSLayer, layerManager)
+function processInput(this::NullRTSLayer, layerManager::jOverloadType(:AllBinaryLayerManager))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
@@ -77,7 +88,7 @@ function getCurrentScrollSelectionForm(this::NullRTSLayer)
 end
 
 
-function setCurrentScrollSelectionForm(this::NullRTSLayer, currentScrollSelectionForm)
+function setCurrentScrollSelectionForm(this::NullRTSLayer, currentScrollSelectionForm::jOverloadType(:ScrollSelectionForm))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
@@ -93,19 +104,19 @@ function getPlayerGameInput(this::NullRTSLayer)
 end
 
 
-function onEvent(this::NullRTSLayer, eventObject)
+function onEvent(this::NullRTSLayer, eventObject::jOverloadType(:AllBinaryEventObject))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function onDestroyed(this::NullRTSLayer, destroyedEvent)
+function onDestroyed(this::NullRTSLayer, destroyedEvent::jOverloadType(:DestroyedEvent))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function processTick(this::NullRTSLayer, allBinaryLayerManager)
+function processTick(this::NullRTSLayer, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
@@ -121,7 +132,7 @@ function getRTSFormInput(this::NullRTSLayer)
 end
 
 
-function add(this::NullRTSLayer, sound)
+function add(this::NullRTSLayer, sound::jOverloadType(:Sound))
         throw(jNewException("RuntimeException", ""))
         nothing
 end

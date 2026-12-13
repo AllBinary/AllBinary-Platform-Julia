@@ -16,14 +16,13 @@
 # package org.allbinary.game.layer.capital
 
 mutable struct Capital <: JObject
-    value::Int32
-    Capital() = new()
+    value_pCapital::Int32
+    Capital() = new(Int32(0))
 end
 
 
 function initFieldsCapital(this::Capital)
-    this.value = Int32(0)
-    this.value = Int32(0)
+    
     nothing
 end
 
@@ -35,6 +34,7 @@ function initCapital(this::Capital)
 end
 
 function newCapital()
+    initializeJavaClass(Capital)
     this = Capital()
     initCapital(this)
     this
@@ -42,18 +42,18 @@ end
 
 
 function getTotalMoney(this::Capital)
-        return this.value
+        return this.value_pCapital
 end
 
 
 function removeMoney(this::Capital, points)
-        this.value -= points
+        this.value_pCapital -= points
         nothing
 end
 
 
 function addMoney(this::Capital, points)
-        this.value += points
+        this.value_pCapital += points
         nothing
 end
 

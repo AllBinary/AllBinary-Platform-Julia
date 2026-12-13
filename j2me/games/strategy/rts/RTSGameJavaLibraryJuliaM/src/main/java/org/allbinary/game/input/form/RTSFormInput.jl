@@ -14,40 +14,51 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
+# java-import org.allbinary.game.identification.GroupCommonFactory
+# java-import org.allbinary.game.layer.RTSLayer
+# java-import org.allbinary.game.layer.RTSPlayerLayerInterface
+# java-import org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem
+# java-import org.allbinary.graphics.form.item.ABCustomItem
+# java-import org.allbinary.logic.communication.log.LogUtil
+# java-import org.allbinary.direction.DirectionFactory
+# java-import org.allbinary.game.identification.Group
+# java-import org.allbinary.game.layer.AllBinaryGameLayerManager
+# java-import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.graphics.form.ScrollSelectionForm
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.layer.LayerInterfaceFactoryInterface
+# java-import org.allbinary.logic.StdUtil
+# java-import org.allbinary.logic.string.StringMaker
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory
+# java-import org.allbinary.util.ABHashtable
 
 mutable struct RTSFormInput <: JObject
     logUtil::Any
-    groupCommonFactory::Any
-    hashtable::Any
+    groupCommonFactory_pRTSFormInput::Any
+    hashtable_pRTSFormInput::Any
     newUnconstructedRTSLayerInterfaceArray::Any
     groupInterfaceArray::Any
-    selectedGeographicCellPosition::Any
-    stickyItemSelected::Bool
-    selectedStickyItemIndex::Int32
-    selectedStickyItem::Any
-    RTSFormInput() = new()
+    selectedGeographicCellPosition_pRTSFormInput::Any
+    stickyItemSelected_pRTSFormInput::Bool
+    selectedStickyItemIndex_pRTSFormInput::Int32
+    selectedStickyItem_pRTSFormInput::Any
+    RTSFormInput() = new(nothing, nothing, nothing, nothing, nothing, nothing, false, Int32(0), nothing)
 end
 
 
 function initFieldsRTSFormInput(this::RTSFormInput)
-    this.logUtil = nothing
-    this.groupCommonFactory = nothing
-    this.hashtable = nothing
-    this.newUnconstructedRTSLayerInterfaceArray = nothing
-    this.groupInterfaceArray = nothing
-    this.selectedGeographicCellPosition = nothing
-    this.stickyItemSelected = false
-    this.selectedStickyItemIndex = Int32(0)
-    this.selectedStickyItem = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
-    this.groupCommonFactory = AllBinary.getInstance(GroupCommonFactory)
-    this.hashtable = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
-    this.newUnconstructedRTSLayerInterfaceArray = jNewArray(Any, Int32(7), nothing)
+    this.groupCommonFactory_pRTSFormInput = AllBinary.getInstance(GroupCommonFactory)
+    this.hashtable_pRTSFormInput = AllBinary.createHashtable(AllBinary.getInstance(StdUtil))
+    this.newUnconstructedRTSLayerInterfaceArray = jNewArray(Any, (7 % Int32), nothing)
     
-    this.selectedGeographicCellPosition = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
-    this.stickyItemSelected = false
-    this.selectedStickyItemIndex = Int32(0)
-    this.selectedStickyItem = AllBinary.getNullInstance(ABCustomItem)
+    this.selectedGeographicCellPosition_pRTSFormInput = staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION(SimpleGeographicMapCellPositionFactory)
+    
+    
+    this.selectedStickyItem_pRTSFormInput = AllBinary.getNullInstance(ABCustomItem)
     nothing
 end
 
@@ -56,7 +67,7 @@ function initRTSFormInput(this::RTSFormInput, groupInterfaceArray)
         initFieldsRTSFormInput(this)
         local size::Int32 = jArrayLength(this.newUnconstructedRTSLayerInterfaceArray)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
             this.newUnconstructedRTSLayerInterfaceArray[index + 1] = AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
@@ -66,29 +77,30 @@ function initRTSFormInput(this::RTSFormInput, groupInterfaceArray)
             end
         end
         this.groupInterfaceArray = groupInterfaceArray
-        AllBinary.put(this.hashtable, AllBinary.getInstance(DirectionFactory).NAME, AllBinary.getInstance(DirectionFactory).DOWN)
+        AllBinary.put(this.hashtable_pRTSFormInput, AllBinary.getInstance(DirectionFactory).NAME, AllBinary.getInstance(DirectionFactory).DOWN)
         if groupInterfaceArray !== nothing
-            AllBinary.put(this.hashtable, this.groupCommonFactory.ID, groupInterfaceArray)
+            AllBinary.put(this.hashtable_pRTSFormInput, this.groupCommonFactory_pRTSFormInput.ID, groupInterfaceArray)
         end
         nothing
 end
 
 function newRTSFormInput(groupInterfaceArray)
+    initializeJavaClass(RTSFormInput)
     this = RTSFormInput()
     initRTSFormInput(this, groupInterfaceArray)
     this
 end
 
 
-function setAllBinaryGameLayerManager(this::RTSFormInput, allBinaryGameLayerManager)
+function setAllBinaryGameLayerManager(this::RTSFormInput, allBinaryGameLayerManager::jOverloadType(:AllBinaryGameLayerManager))
         nothing
         nothing
 end
 
 
-function processAtPoint(this::RTSFormInput, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
+function processAtPoint(this::RTSFormInput, associatedRtsLayer::jOverloadType(:CollidableDestroyableDamageableLayer), rtsPlayerLayerInterface::jOverloadType(:RTSPlayerLayerInterface), layerManager::jOverloadType(:AllBinaryLayerManager), point::jOverloadType(:GPoint))
         local index::Int32 = AllBinary.getIndexAt(this, rtsPlayerLayerInterface, point)
-        if index < Int32(0)
+        if index < (0 % Int32)
             return
         end
         local scrollSelectionForm = AllBinary.getCurrentScrollSelectionForm(rtsPlayerLayerInterface)
@@ -101,21 +113,21 @@ function processAtPoint(this::RTSFormInput, associatedRtsLayer, rtsPlayerLayerIn
 end
 
 
-function process(this::RTSFormInput, layerManager)
+function process(this::RTSFormInput, layerManager::jOverloadType(:AllBinaryLayerManager))
         AllBinary.setAllBinaryGameLayerManager(this, (layerManager))
         nothing
 end
 
 
-function processGameSpecific(this::RTSFormInput, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
+function processGameSpecific(this::RTSFormInput, associatedRtsLayer::jOverloadType(:CollidableDestroyableDamageableLayer), rtsPlayerLayerInterface::jOverloadType(:RTSPlayerLayerInterface), layerManager::jOverloadType(:AllBinaryLayerManager), item::jOverloadType(:ABCustomItem), index)
         nothing
         nothing
 end
 
 
-function processSticky(this::RTSFormInput, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
+function processSticky(this::RTSFormInput, associatedRtsLayer::jOverloadType(:CollidableDestroyableDamageableLayer), rtsPlayerLayerInterface::jOverloadType(:RTSPlayerLayerInterface), layerManager::jOverloadType(:AllBinaryLayerManager), point::jOverloadType(:GPoint))
         local index::Int32 = AllBinary.getIndexAt(this, rtsPlayerLayerInterface, point)
-        if index < Int32(0)
+        if index < (0 % Int32)
             return false
         end
         local scrollSelectionForm = AllBinary.getCurrentScrollSelectionForm(rtsPlayerLayerInterface)
@@ -128,32 +140,32 @@ function processSticky(this::RTSFormInput, associatedRtsLayer, rtsPlayerLayerInt
 end
 
 
-function processStickyGameSpecific(this::RTSFormInput, associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
+function processStickyGameSpecific(this::RTSFormInput, associatedRtsLayer::jOverloadType(:CollidableDestroyableDamageableLayer), rtsPlayerLayerInterface::jOverloadType(:RTSPlayerLayerInterface), layerManager::jOverloadType(:AllBinaryLayerManager), item::jOverloadType(:ABCustomItem), index)
         nothing
         nothing
 end
 
 
-function getItemAt(this::RTSFormInput, rtsPlayerLayerInterface, point)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Point: "), AllBinary.toString(AllBinary.getInstance(StringUtil), point))), this, "getItemAt")
+function getItemAt(this::RTSFormInput, rtsPlayerLayerInterface::jOverloadType(:RTSPlayerLayerInterface), point::jOverloadType(:GPoint))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Point: "), AllBinary.toString(AllBinary.getInstance(StringUtil), point))), this, "getItemAt")
         local scrollSelectionForm = AllBinary.getCurrentScrollSelectionForm(rtsPlayerLayerInterface)
         return AllBinary.getSelectedItem(scrollSelectionForm, point)
 end
 
 
-function getIndexAt(this::RTSFormInput, rtsPlayerLayerInterface, point)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Point: "), AllBinary.toString(AllBinary.getInstance(StringUtil), point))), this, "getItemAt")
+function getIndexAt(this::RTSFormInput, rtsPlayerLayerInterface::jOverloadType(:RTSPlayerLayerInterface), point::jOverloadType(:GPoint))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Point: "), AllBinary.toString(AllBinary.getInstance(StringUtil), point))), this, "getItemAt")
         local scrollSelectionForm = AllBinary.getCurrentScrollSelectionForm(rtsPlayerLayerInterface)
         return AllBinary.getSelectedIndexForPoint(scrollSelectionForm, point)
 end
 
 
-function getInstance(this::RTSFormInput, layerManager, aItem, geographicMapCellPosition)
+function getInstance(this::RTSFormInput, layerManager::jOverloadType(:AllBinaryLayerManager), aItem::jOverloadType(:ABCustomItem), geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         local item = (aItem)
         local layerInterfaceFactoryInterface = AllBinary.getLayerInterfaceFactoryInterface(item)
         local cellPoint = AllBinary.getPoint(geographicMapCellPosition)
         if layerInterfaceFactoryInterface !== nothing
-            AllBinary.put(this.hashtable, staticGet_ID(AllBinaryGameLayerManager), layerManager)
+            AllBinary.put(this.hashtable_pRTSFormInput, staticGet_ID(AllBinaryGameLayerManager), layerManager)
             return (AllBinary.getNextInstance(layerInterfaceFactoryInterface, AllBinary.getHashtable(this), AllBinary.getX(cellPoint), AllBinary.getY(cellPoint), AllBinary.getZ(cellPoint)))
         end
         return AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
@@ -161,51 +173,51 @@ end
 
 
 function getSelectedGeographicCellPosition(this::RTSFormInput)
-        return this.selectedGeographicCellPosition
+        return this.selectedGeographicCellPosition_pRTSFormInput
 end
 
 
-function setSelectedGeographicCellPosition(this::RTSFormInput, selectedGeographicCellPosition)
-        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(newStringMaker(), "Selected GeographicMapCellPosition: "), AllBinary.toString(selectedGeographicCellPosition))), this, "setSelectedGeographicCellPosition")
-        this.selectedGeographicCellPosition = selectedGeographicCellPosition
+function setSelectedGeographicCellPosition(this::RTSFormInput, selectedGeographicCellPosition::jOverloadType(:GeographicMapCellPosition))
+        AllBinary.putF(this.logUtil, AllBinary.toString(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), "Selected GeographicMapCellPosition: "), AllBinary.toString(selectedGeographicCellPosition))), this, "setSelectedGeographicCellPosition")
+        this.selectedGeographicCellPosition_pRTSFormInput = selectedGeographicCellPosition
         nothing
 end
 
 
 function isStickyItemSelected(this::RTSFormInput)
-        return this.stickyItemSelected
+        return this.stickyItemSelected_pRTSFormInput
 end
 
 
 function setStickyItemSelected(this::RTSFormInput, stickyItemSelected)
-        this.stickyItemSelected = stickyItemSelected
+        this.stickyItemSelected_pRTSFormInput = stickyItemSelected
         nothing
 end
 
 
 function getSelectedStickyItem(this::RTSFormInput)
-        return this.selectedStickyItem
+        return this.selectedStickyItem_pRTSFormInput
 end
 
 
-function setSelectedStickyItem(this::RTSFormInput, selectedStickyItem)
-        this.selectedStickyItem = selectedStickyItem
+function setSelectedStickyItem(this::RTSFormInput, selectedStickyItem::jOverloadType(:ABCustomItem))
+        this.selectedStickyItem_pRTSFormInput = selectedStickyItem
         nothing
 end
 
 
 function getSelectedStickyItemIndex(this::RTSFormInput)
-        return this.selectedStickyItemIndex
+        return this.selectedStickyItemIndex_pRTSFormInput
 end
 
 
 function setSelectedStickyItemIndex(this::RTSFormInput, selectedStickyItemIndex)
-        this.selectedStickyItemIndex = selectedStickyItemIndex
+        this.selectedStickyItemIndex_pRTSFormInput = selectedStickyItemIndex
         nothing
 end
 
 
 function getHashtable(this::RTSFormInput)
-        return this.hashtable
+        return this.hashtable_pRTSFormInput
 end
 

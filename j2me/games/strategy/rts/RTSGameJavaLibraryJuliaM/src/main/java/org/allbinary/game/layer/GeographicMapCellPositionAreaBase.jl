@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.util.BasicArrayList
+# java-interfaces GeographicMapCellPositionAreaBase GeographicMapCellPositionAreaInterface
 
 mutable struct GeographicMapCellPositionAreaBase <: JObject
     GeographicMapCellPositionAreaBase() = new()
@@ -24,7 +28,7 @@ const GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESe
 function staticGet_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(::Type{GeographicMapCellPositionAreaBase})
     if !GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet[]
         GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet[] = true
-        GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue[] = newGeographicMapCellPositionAreaBase()
+        GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue[] = AllBinary.newGeographicMapCellPositionAreaBase()
     end
     GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue[]
 end
@@ -63,7 +67,7 @@ function getSurroundingGeographicMapCellPositionList(this::GeographicMapCellPosi
 end
 
 
-function update(this::GeographicMapCellPositionAreaBase, geographicMapInterface)
+function update(this::GeographicMapCellPositionAreaBase, geographicMapInterface::jOverloadType(:BasicGeographicMap))
         throw(jNewException("RuntimeException", ""))
         nothing
 end

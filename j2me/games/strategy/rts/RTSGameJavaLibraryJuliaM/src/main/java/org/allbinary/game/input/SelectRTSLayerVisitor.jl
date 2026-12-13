@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.logic.util.visitor.Visitor
 
 # extends Visitor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SelectRTSLayerVisitor <: JObject
@@ -27,13 +28,14 @@ end
 
 
 function initSelectRTSLayerVisitor(this::SelectRTSLayerVisitor)
-        initVisitor(this)
+        jInitBase(:Visitor, this)
         initFieldsSelectRTSLayerVisitor(this)
         nothing
         nothing
 end
 
 function newSelectRTSLayerVisitor()
+    initializeJavaClass(SelectRTSLayerVisitor)
     this = SelectRTSLayerVisitor()
     initSelectRTSLayerVisitor(this)
     this

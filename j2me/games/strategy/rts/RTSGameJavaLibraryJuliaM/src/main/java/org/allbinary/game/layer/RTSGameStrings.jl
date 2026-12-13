@@ -32,7 +32,7 @@ mutable struct RTSGameStrings <: JObject
     SELECT_BUILD_SPOT::Any
     BUILD_ON_PATH::Any
     DRAGGABLE::Any
-    RTSGameStrings() = new()
+    RTSGameStrings() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const RTSGameStrings_instanceValue = Ref{Any}(nothing)
@@ -40,7 +40,7 @@ const RTSGameStrings_instanceSet = Ref(false)
 function staticGet_instance(::Type{RTSGameStrings})
     if !RTSGameStrings_instanceSet[]
         RTSGameStrings_instanceSet[] = true
-        RTSGameStrings_instanceValue[] = newRTSGameStrings()
+        RTSGameStrings_instanceValue[] = AllBinary.newRTSGameStrings()
     end
     RTSGameStrings_instanceValue[]
 end
@@ -50,22 +50,6 @@ function staticSet_instance(::Type{RTSGameStrings}, value)
 end
 
 function initFieldsRTSGameStrings(this::RTSGameStrings)
-    this.DRAG_TO_SPOT = nothing
-    this.NOT_YOURS = nothing
-    this.NEW_UNIT = nothing
-    this.NEW_WAYPOINT = nothing
-    this.BUILDING = nothing
-    this.UPGRADE = nothing
-    this.DOWNGRADE = nothing
-    this.NO_MONEY = nothing
-    this.SPOT_TAKEN = nothing
-    this.BUILDING_COLLISION = nothing
-    this.STRUCTURE_TO_CLOSE = nothing
-    this.MAP_EDGE = nothing
-    this.ROAD_COLLISION = nothing
-    this.SELECT_BUILD_SPOT = nothing
-    this.BUILD_ON_PATH = nothing
-    this.DRAGGABLE = nothing
     this.DRAG_TO_SPOT = "Please Drag"
     this.NOT_YOURS = "Not Yours"
     this.NEW_UNIT = "New Unit"

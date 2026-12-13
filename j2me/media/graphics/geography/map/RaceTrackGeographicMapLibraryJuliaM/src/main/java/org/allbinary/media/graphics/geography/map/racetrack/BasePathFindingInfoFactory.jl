@@ -50,7 +50,28 @@ end
 
 
 function init(this::BasePathFindingInfoFactory, geographicMapInterface::jOverloadType(:BasicGeographicMap), pathFindingInfo::jOverloadType(:PathFindingInfo), mapArray)
-        #= Java local class: move it to the top level
+        # Java local class RaceTrackGeographicMapCellPositionFactoryInitVisitor: defined at the top level of this file
+        AllBinary.visit(AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface), AllBinary.newRaceTrackGeographicMapCellPositionFactoryInitVisitor(this, geographicMapInterface, pathFindingInfo, mapArray))
+        nothing
+end
+
+
+function addStartPathFindingNode(this::BasePathFindingInfoFactory, pathFindingInfo::jOverloadType(:PathFindingInfo), startGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
+        AllBinary.addStartPathFindingNode(pathFindingInfo, AllBinary.newPathFindingNode(AllBinary.getInstance(NullUtil).NULL_OBJECT, startGeographicMapCellPosition))
+        nothing
+end
+
+
+function addEndPathFindingNode(this::BasePathFindingInfoFactory, pathFindingInfo::jOverloadType(:PathFindingInfo), endGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
+        AllBinary.addEndPathFindingNode(pathFindingInfo, AllBinary.newPathFindingNode(AllBinary.getInstance(NullUtil).NULL_OBJECT, endGeographicMapCellPosition))
+        nothing
+end
+
+
+function getInstancePathFindingInfo(this::BasePathFindingInfoFactory, geographicMapInterface::jOverloadType(:BasicGeographicMap), graphArray)
+        throw(jNewException("RuntimeException", ""))
+end
+
 mutable struct RaceTrackGeographicMapCellPositionFactoryInitVisitor <: JObject
     startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor::Int32
     finishLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor::Int32
@@ -122,26 +143,5 @@ function visit(this::RaceTrackGeographicMapCellPositionFactoryInitVisitor, tiled
                     throw(e)
                 end
         nothing
-end
-=#
-        AllBinary.visit(AllBinary.getGeographicMapCellPositionFactory(geographicMapInterface), AllBinary.newRaceTrackGeographicMapCellPositionFactoryInitVisitor(this, geographicMapInterface, pathFindingInfo, mapArray))
-        nothing
-end
-
-
-function addStartPathFindingNode(this::BasePathFindingInfoFactory, pathFindingInfo::jOverloadType(:PathFindingInfo), startGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
-        AllBinary.addStartPathFindingNode(pathFindingInfo, AllBinary.newPathFindingNode(AllBinary.getInstance(NullUtil).NULL_OBJECT, startGeographicMapCellPosition))
-        nothing
-end
-
-
-function addEndPathFindingNode(this::BasePathFindingInfoFactory, pathFindingInfo::jOverloadType(:PathFindingInfo), endGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
-        AllBinary.addEndPathFindingNode(pathFindingInfo, AllBinary.newPathFindingNode(AllBinary.getInstance(NullUtil).NULL_OBJECT, endGeographicMapCellPosition))
-        nothing
-end
-
-
-function getInstancePathFindingInfo(this::BasePathFindingInfoFactory, geographicMapInterface::jOverloadType(:BasicGeographicMap), graphArray)
-        throw(jNewException("RuntimeException", ""))
 end
 

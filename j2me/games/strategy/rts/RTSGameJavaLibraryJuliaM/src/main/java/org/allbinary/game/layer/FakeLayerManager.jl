@@ -13,31 +13,36 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.game.GameInfo
+# java-import org.allbinary.graphics.color.BasicColorFactory
+# java-import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellType
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface
+# java-interfaces FakeLayerManager GeographicMapCompositeInterface
 
 # extends AllBinaryGameLayerManager: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct FakeLayerManager <: JObject
-    geographicMapInterfaceArray::Any
-    cachedGeographicMapCellTypes::Any
-    FakeLayerManager() = new()
+    geographicMapInterfaceArray_pFakeLayerManager::Any
+    cachedGeographicMapCellTypes_pFakeLayerManager::Any
+    FakeLayerManager() = new(nothing, nothing)
 end
 
 
 function initFieldsFakeLayerManager(this::FakeLayerManager)
-    this.geographicMapInterfaceArray = nothing
-    this.cachedGeographicMapCellTypes = nothing
-    this.geographicMapInterfaceArray = staticGet_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(BasicGeographicMap)
-    this.cachedGeographicMapCellTypes = staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(GeographicMapCellType)
+    this.geographicMapInterfaceArray_pFakeLayerManager = staticGet_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(BasicGeographicMap)
+    this.cachedGeographicMapCellTypes_pFakeLayerManager = staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(GeographicMapCellType)
     nothing
 end
 
 
-function initFakeLayerManager(this::FakeLayerManager, gameInfo)
-        initAllBinaryGameLayerManager(this, AllBinary.getInstance(BasicColorFactory).BLACK, AllBinary.getInstance(BasicColorFactory).WHITE, gameInfo)
+function initFakeLayerManager(this::FakeLayerManager, gameInfo::jOverloadType(:GameInfo))
+        jInitBase(:AllBinaryGameLayerManager, this, AllBinary.getInstance(BasicColorFactory).BLACK, AllBinary.getInstance(BasicColorFactory).WHITE, gameInfo)
         initFieldsFakeLayerManager(this)
         nothing
 end
 
-function newFakeLayerManager(gameInfo)
+function newFakeLayerManager(gameInfo::jOverloadType(:GameInfo))
+    initializeJavaClass(FakeLayerManager)
     this = FakeLayerManager()
     initFakeLayerManager(this, gameInfo)
     this
@@ -45,18 +50,18 @@ end
 
 
 function getGeographicMapInterface(this::FakeLayerManager)
-        return this.geographicMapInterfaceArray
+        return this.geographicMapInterfaceArray_pFakeLayerManager
 end
 
 
 function setGeographicMapInterface(this::FakeLayerManager, geographicMapInterfaceArray)
-        this.geographicMapInterfaceArray = geographicMapInterfaceArray
-        this.cachedGeographicMapCellTypes = jNewArray(Any, jArrayLength(this.geographicMapInterfaceArray), nothing)
+        this.geographicMapInterfaceArray_pFakeLayerManager = geographicMapInterfaceArray
+        this.cachedGeographicMapCellTypes_pFakeLayerManager = jNewArray(Any, jArrayLength(this.geographicMapInterfaceArray_pFakeLayerManager), nothing)
         nothing
 end
 
 
 function geographicMapCellTypeArray(this::FakeLayerManager)
-        return this.cachedGeographicMapCellTypes
+        return this.cachedGeographicMapCellTypes_pFakeLayerManager
 end
 

@@ -16,9 +16,9 @@
 # package org.allbinary.graphics
 
 mutable struct RendererStateFactory <: JObject
-    loaded::Bool
-    surfaceChanged::Bool
-    RendererStateFactory() = new()
+    loaded_pRendererStateFactory::Bool
+    surfaceChanged_pRendererStateFactory::Bool
+    RendererStateFactory() = new(false, false)
 end
 
 const RendererStateFactory_instanceValue = Ref{Any}(nothing)
@@ -26,7 +26,7 @@ const RendererStateFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{RendererStateFactory})
     if !RendererStateFactory_instanceSet[]
         RendererStateFactory_instanceSet[] = true
-        RendererStateFactory_instanceValue[] = newRendererStateFactory()
+        RendererStateFactory_instanceValue[] = AllBinary.newRendererStateFactory()
     end
     RendererStateFactory_instanceValue[]
 end
@@ -36,10 +36,8 @@ function staticSet_instance(::Type{RendererStateFactory}, value)
 end
 
 function initFieldsRendererStateFactory(this::RendererStateFactory)
-    this.loaded = false
-    this.surfaceChanged = false
-    this.loaded = false
-    this.surfaceChanged = false
+    this.loaded_pRendererStateFactory = false
+    this.surfaceChanged_pRendererStateFactory = false
     nothing
 end
 
@@ -60,23 +58,23 @@ end
 
 
 function setLoaded(this::RendererStateFactory, loaded)
-        this.loaded = loaded
+        this.loaded_pRendererStateFactory = loaded
         nothing
 end
 
 
 function isLoaded(this::RendererStateFactory)
-        return this.loaded
+        return this.loaded_pRendererStateFactory
 end
 
 
 function setSurfaceChanged(this::RendererStateFactory, initialized)
-        this.surfaceChanged = initialized
+        this.surfaceChanged_pRendererStateFactory = initialized
         nothing
 end
 
 
 function isSurfaceChanged(this::RendererStateFactory)
-        return this.surfaceChanged
+        return this.surfaceChanged_pRendererStateFactory
 end
 

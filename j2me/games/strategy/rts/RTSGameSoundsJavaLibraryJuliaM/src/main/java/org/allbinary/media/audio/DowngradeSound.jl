@@ -13,6 +13,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+# java-import org.allbinary.media.audio.CompositeSound
+# java-import org.allbinary.media.audio.Sound
 
 # extends CompositeSound: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct DowngradeSound <: JObject
@@ -24,7 +26,7 @@ const DowngradeSound_soundInterfaceSet = Ref(false)
 function staticGet_soundInterface(::Type{DowngradeSound})
     if !DowngradeSound_soundInterfaceSet[]
         DowngradeSound_soundInterfaceSet[] = true
-        DowngradeSound_soundInterfaceValue[] = newDowngradeSound()
+        DowngradeSound_soundInterfaceValue[] = AllBinary.newDowngradeSound()
     end
     DowngradeSound_soundInterfaceValue[]
 end
@@ -39,11 +41,12 @@ end
 
 
 function initDowngradeSound(this::DowngradeSound)
-        initCompositeSound(this, "resource:/wav/downgrade.wav")
+        jInitBase(:CompositeSound, this, "resource:/wav/downgrade.wav")
         nothing
 end
 
 function newDowngradeSound()
+    initializeJavaClass(DowngradeSound)
     this = DowngradeSound()
     initDowngradeSound(this)
     this

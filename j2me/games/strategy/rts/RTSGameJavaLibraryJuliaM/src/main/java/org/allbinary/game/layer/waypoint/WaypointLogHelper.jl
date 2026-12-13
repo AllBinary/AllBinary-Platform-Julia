@@ -14,6 +14,11 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
+# java-import org.allbinary.game.layer.PathFindingLayerInterface
+# java-import org.allbinary.game.layer.WaypointBehaviorBase
+# java-import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.util.BasicArrayList
 
 mutable struct WaypointLogHelper <: JObject
     WaypointLogHelper() = new()
@@ -24,7 +29,7 @@ const WaypointLogHelper_instanceSet = Ref(false)
 function staticGet_instance(::Type{WaypointLogHelper})
     if !WaypointLogHelper_instanceSet[]
         WaypointLogHelper_instanceSet[] = true
-        WaypointLogHelper_instanceValue[] = newWaypointLogHelper()
+        WaypointLogHelper_instanceValue[] = AllBinary.newWaypointLogHelper()
     end
     WaypointLogHelper_instanceValue[]
 end
@@ -53,67 +58,67 @@ function getInstance(::Type{WaypointLogHelper})
 end
 
 
-function onWaypointEvent(this::WaypointLogHelper, associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
+function onWaypointEvent(this::WaypointLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), advancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function addWaypointFromBuilding(this::WaypointLogHelper, associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
+function addWaypointFromBuilding(this::WaypointLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), advancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function addWaypointFromBuildingList(this::WaypointLogHelper, associatedAdvancedRTSGameLayer, advancedRTSGameLayer, list)
+function addWaypointFromBuildingList(this::WaypointLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), advancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), list::jOverloadType(:BasicArrayList))
         nothing
         nothing
 end
 
 
-function insertWaypoint(this::WaypointLogHelper, associatedAdvancedRTSGameLayer, index, rtsLayer, waypointName)
+function insertWaypoint(this::WaypointLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), index, rtsLayer::jOverloadType(:CollidableDestroyableDamageableLayer), waypointName)
         nothing
         nothing
 end
 
 
-function insertWaypointList(this::WaypointLogHelper, associatedAdvancedRTSGameLayer, index, rtsLayer, waypointName, list)
+function insertWaypointList(this::WaypointLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), index, rtsLayer::jOverloadType(:CollidableDestroyableDamageableLayer), waypointName, list::jOverloadType(:BasicArrayList))
         nothing
         nothing
 end
 
 
-function setRandomGeographicMapCellHistoryList(this::WaypointLogHelper, associatedAdvancedRTSGameLayer, pathsList)
+function setRandomGeographicMapCellHistoryList(this::WaypointLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), pathsList::jOverloadType(:BasicArrayList))
         nothing
         nothing
 end
 
 
-function moveAwayFromBuilding(this::WaypointLogHelper, associatedAdvancedRTSGameLayer)
+function moveAwayFromBuilding(this::WaypointLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function needToMove(this::WaypointLogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior)
+function needToMove(this::WaypointLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), unitWaypointBehavior::jOverloadType(:WaypointBehaviorBase))
         nothing
         nothing
 end
 
 
-function setRandomGeographicMapCellHistory(this::WaypointLogHelper, associatedAdvancedRTSGameLayer)
+function setRandomGeographicMapCellHistory(this::WaypointLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function setCurrentPathGeographicMapCellPosition(this::WaypointLogHelper, associatedAdvancedRTSGameLayer, existingCurrentPathGeographicMapCellPosition, currentPathGeographicMapCellPosition)
+function setCurrentPathGeographicMapCellPosition(this::WaypointLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), existingCurrentPathGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), currentPathGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         nothing
         nothing
 end
 
 
-function setNextUnvisitedPathGeographicMapCellPosition(this::WaypointLogHelper, associatedAdvancedRTSGameLayer, existingNextUnvisitedPathGeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition)
+function setNextUnvisitedPathGeographicMapCellPosition(this::WaypointLogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), existingNextUnvisitedPathGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition), nextUnvisitedPathGeographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         nothing
         nothing
 end

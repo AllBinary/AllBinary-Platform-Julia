@@ -14,36 +14,43 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
+# java-import org.allbinary.game.layer.waypoint.WaypointBase
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.game.tick.TickableInterface
+# java-import org.allbinary.layer.AllBinaryLayerManager
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.util.BasicArrayListS
+# java-interfaces WaypointBehaviorBase TickableInterface
 
 mutable struct WaypointBehaviorBase <: JObject
-    ownedWaypointList::Any
+    ownedWaypointList_pWaypointBehaviorBase::Any
     waypointOverridesAttacking::Bool
-    waypoint::Any
-    steeringVisitorList::Any
-    WaypointBehaviorBase() = new()
+    waypoint_pWaypointBehaviorBase::Any
+    steeringVisitorList_pWaypointBehaviorBase::Any
+    WaypointBehaviorBase() = new(nothing, false, nothing, nothing)
 end
 
 
 function initFieldsWaypointBehaviorBase(this::WaypointBehaviorBase)
-    this.ownedWaypointList = nothing
-    this.waypointOverridesAttacking = false
-    this.waypoint = nothing
-    this.steeringVisitorList = nothing
     
     this.waypointOverridesAttacking = true
-    this.waypoint = staticGet_NULL_WAYPOINT_BASE(WaypointBase)
-    this.steeringVisitorList = newBasicArrayListD()
+    this.waypoint_pWaypointBehaviorBase = staticGet_NULL_WAYPOINT_BASE(WaypointBase)
+    this.steeringVisitorList_pWaypointBehaviorBase = AllBinary.newBasicArrayListD()
     nothing
 end
 
 
 function initWaypointBehaviorBase(this::WaypointBehaviorBase)
         initFieldsWaypointBehaviorBase(this)
-        this.ownedWaypointList = newBasicArrayListS(Int32(1))
+        this.ownedWaypointList_pWaypointBehaviorBase = AllBinary.newBasicArrayListS((1 % Int32))
         nothing
 end
 
 function newWaypointBehaviorBase()
+    initializeJavaClass(WaypointBehaviorBase)
     this = WaypointBehaviorBase()
     initWaypointBehaviorBase(this)
     this
@@ -51,7 +58,7 @@ end
 
 
 function getName(this::WaypointBehaviorBase)
-        return jClassName(this)
+        return getName(getClass(this))
 end
 
 
@@ -60,30 +67,30 @@ function isRunning(this::WaypointBehaviorBase)
 end
 
 
-function processTick(this::WaypointBehaviorBase, allBinaryLayerManager)
+function processTick(this::WaypointBehaviorBase, allBinaryLayerManager::jOverloadType(:AllBinaryLayerManager))
         nothing
         nothing
 end
 
 
 function getOwnedWaypointList(this::WaypointBehaviorBase)
-        return this.ownedWaypointList
+        return this.ownedWaypointList_pWaypointBehaviorBase
 end
 
 
 function getWaypoint(this::WaypointBehaviorBase)
-        return this.waypoint
+        return this.waypoint_pWaypointBehaviorBase
 end
 
 
-function setWaypoint(this::WaypointBehaviorBase, waypoint)
-        this.waypoint = waypoint
+function setWaypoint(this::WaypointBehaviorBase, waypoint::jOverloadType(:WaypointBase))
+        this.waypoint_pWaypointBehaviorBase = waypoint
         nothing
 end
 
 
 function getSteeringVisitorList(this::WaypointBehaviorBase)
-        return this.steeringVisitorList
+        return this.steeringVisitorList_pWaypointBehaviorBase
 end
 
 
@@ -97,7 +104,7 @@ function isWaypointListEmptyOrOnlyTargets(this::WaypointBehaviorBase)
 end
 
 
-function isInSensorRange(this::WaypointBehaviorBase, layerInterface, targetDistance)
+function isInSensorRange(this::WaypointBehaviorBase, layerInterface::jOverloadType(:CollidableDestroyableDamageableLayer), targetDistance)
         throw(jNewException("RuntimeException", ""))
 end
 
@@ -142,7 +149,7 @@ function needToMove(this::WaypointBehaviorBase)
 end
 
 
-function setWaypointPathsList(this::WaypointBehaviorBase, waypointPathsList)
+function setWaypointPathsList(this::WaypointBehaviorBase, waypointPathsList::jOverloadType(:BasicArrayList))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
@@ -153,13 +160,13 @@ function getWaypointPathsList(this::WaypointBehaviorBase)
 end
 
 
-function setTarget(this::WaypointBehaviorBase, layerInterface)
+function setTarget(this::WaypointBehaviorBase, layerInterface::jOverloadType(:PathFindingLayerInterface))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function setTargetWithDistance(this::WaypointBehaviorBase, layerInterface, anotherTargetDistance)
+function setTargetWithDistance(this::WaypointBehaviorBase, layerInterface::jOverloadType(:PathFindingLayerInterface), anotherTargetDistance)
         throw(jNewException("RuntimeException", ""))
         nothing
 end

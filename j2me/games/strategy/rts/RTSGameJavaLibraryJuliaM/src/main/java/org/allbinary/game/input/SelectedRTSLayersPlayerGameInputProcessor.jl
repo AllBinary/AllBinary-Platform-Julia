@@ -18,25 +18,25 @@
 # extends GameInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SelectedRTSLayersPlayerGameInputProcessor <: JObject
     selectedRTSLayersPlayerGameInput::Any
-    SelectedRTSLayersPlayerGameInputProcessor() = new()
+    SelectedRTSLayersPlayerGameInputProcessor() = new(nothing)
 end
 
 
 function initFieldsSelectedRTSLayersPlayerGameInputProcessor(this::SelectedRTSLayersPlayerGameInputProcessor)
-    this.selectedRTSLayersPlayerGameInput = nothing
     
     nothing
 end
 
 
-function initSelectedRTSLayersPlayerGameInputProcessor(this::SelectedRTSLayersPlayerGameInputProcessor, selectedRTSLayersPlayerGameInput)
-        initGameInputProcessor(this)
+function initSelectedRTSLayersPlayerGameInputProcessor(this::SelectedRTSLayersPlayerGameInputProcessor, selectedRTSLayersPlayerGameInput::jOverloadType(:SelectedRTSLayersPlayerGameInput))
+        jInitBase(:GameInputProcessor, this)
         initFieldsSelectedRTSLayersPlayerGameInputProcessor(this)
         this.selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput
         nothing
 end
 
-function newSelectedRTSLayersPlayerGameInputProcessor(selectedRTSLayersPlayerGameInput)
+function newSelectedRTSLayersPlayerGameInputProcessor(selectedRTSLayersPlayerGameInput::jOverloadType(:SelectedRTSLayersPlayerGameInput))
+    initializeJavaClass(SelectedRTSLayersPlayerGameInputProcessor)
     this = SelectedRTSLayersPlayerGameInputProcessor()
     initSelectedRTSLayersPlayerGameInputProcessor(this, selectedRTSLayersPlayerGameInput)
     this

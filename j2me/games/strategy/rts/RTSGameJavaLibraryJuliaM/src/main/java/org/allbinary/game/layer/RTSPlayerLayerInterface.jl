@@ -14,6 +14,15 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHudCompositeInterface
+# java-import org.allbinary.game.input.BuildMenuCompositeInterface
+# java-import org.allbinary.game.input.form.RTSFormInput
+# java-import org.allbinary.game.layer.capital.Capital
+# java-import org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface
+# java-import org.allbinary.game.input.PlayerGameInputCompositeInterface
+# java-import org.allbinary.game.tick.TickableInterface
+# java-import org.allbinary.media.audio.Sound
+# java-interfaces RTSPlayerLayerInterface GameNotificationHudCompositeInterface BuildMenuCompositeInterface PlayerGameInputCompositeInterface DestroyedEventListenerInterface TickableInterface PathFindingLayerInterface
 
 # Java interface RTSPlayerLayerInterface: Julia dispatches on the class so an interface is an abstract type
 abstract type RTSPlayerLayerInterface <: JObject end

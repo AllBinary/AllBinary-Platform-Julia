@@ -13,6 +13,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.rts.technology.event
+# java-import org.allbinary.logic.util.event.AllBinaryEventObject
+# java-import org.allbinary.logic.util.event.EventListenerInterface
+# java-import org.allbinary.logic.util.event.handler.BasicEventHandler
 
 # extends BasicEventHandler: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct TechEventHandler <: JObject
@@ -24,7 +27,7 @@ const TechEventHandler_eventHandlerSet = Ref(false)
 function staticGet_eventHandler(::Type{TechEventHandler})
     if !TechEventHandler_eventHandlerSet[]
         TechEventHandler_eventHandlerSet[] = true
-        TechEventHandler_eventHandlerValue[] = newTechEventHandler()
+        TechEventHandler_eventHandlerValue[] = AllBinary.newTechEventHandler()
     end
     TechEventHandler_eventHandlerValue[]
 end
@@ -39,13 +42,14 @@ end
 
 
 function initTechEventHandler(this::TechEventHandler)
-        initBasicEventHandler(this)
+        jInitBase(:BasicEventHandler, this)
         initFieldsTechEventHandler(this)
         nothing
         nothing
 end
 
 function newTechEventHandler()
+    initializeJavaClass(TechEventHandler)
     this = TechEventHandler()
     initTechEventHandler(this)
     this
@@ -57,7 +61,7 @@ function getInstance(::Type{TechEventHandler})
 end
 
 
-function process(this::TechEventHandler, eventObject, eventListenerInterface)
+function process(this::TechEventHandler, eventObject::jOverloadType(:AllBinaryEventObject), eventListenerInterface::jOverloadType(:EventListenerInterface))
         local techEventListenerInterface = ((eventListenerInterface))
         AllBinary.onTechEvent(techEventListenerInterface, eventObject)
         nothing

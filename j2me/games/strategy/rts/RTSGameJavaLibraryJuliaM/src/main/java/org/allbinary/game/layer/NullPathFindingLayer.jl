@@ -14,6 +14,17 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import org.allbinary.animation.caption.CaptionAnimationHelperBase
+# java-import org.allbinary.game.identification.Group
+# java-import org.allbinary.game.layer.waypoint.Waypoint2LogHelper
+# java-import org.allbinary.game.layer.waypoint.WaypointLogHelper
+# java-import org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper
+# java-import org.allbinary.game.tracking.TrackingEvent
+# java-import org.allbinary.layer.AllBinaryLayer
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.util.BasicArrayList
+# java-interfaces NullPathFindingLayer PathFindingLayerInterface
 
 mutable struct NullPathFindingLayer <: JObject
     NullPathFindingLayer() = new()
@@ -24,7 +35,7 @@ const NullPathFindingLayer_NULL_PATH_FINDING_LAYERSet = Ref(false)
 function staticGet_NULL_PATH_FINDING_LAYER(::Type{NullPathFindingLayer})
     if !NullPathFindingLayer_NULL_PATH_FINDING_LAYERSet[]
         NullPathFindingLayer_NULL_PATH_FINDING_LAYERSet[] = true
-        NullPathFindingLayer_NULL_PATH_FINDING_LAYERValue[] = newNullPathFindingLayer()
+        NullPathFindingLayer_NULL_PATH_FINDING_LAYERValue[] = AllBinary.newNullPathFindingLayer()
     end
     NullPathFindingLayer_NULL_PATH_FINDING_LAYERValue[]
 end
@@ -73,7 +84,7 @@ function getHudPaintable(this::NullPathFindingLayer)
 end
 
 
-function handleCost(this::NullPathFindingLayer, ownerLayer)
+function handleCost(this::NullPathFindingLayer, ownerLayer::jOverloadType(:PathFindingLayerInterface))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
@@ -89,30 +100,30 @@ function getRTSLayer2LogHelper(this::NullPathFindingLayer)
 end
 
 
-function setTarget(this::NullPathFindingLayer, targetGameLayer)
+function setTarget(this::NullPathFindingLayer, targetGameLayer::jOverloadType(:PathFindingLayerInterface))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function init(this::NullPathFindingLayer, geographicMapCellHistory, geographicMapCellPositionBasicArrayList)
+function init(this::NullPathFindingLayer, geographicMapCellHistory::jOverloadType(:GeographicMapCellHistory), geographicMapCellPositionBasicArrayList::jOverloadType(:BasicArrayList))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function getMoveOutOfBuildAreaPath(this::NullPathFindingLayer, geographicMapCellPosition)
+function getMoveOutOfBuildAreaPath(this::NullPathFindingLayer, geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         throw(jNewException("RuntimeException", ""))
 end
 
 
-function setClosestGeographicMapCellHistory(this::NullPathFindingLayer, pathsList)
+function setClosestGeographicMapCellHistory(this::NullPathFindingLayer, pathsList::jOverloadType(:BasicArrayList))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
 
 
-function teleportTo(this::NullPathFindingLayer, geographicMapCellPosition)
+function teleportTo(this::NullPathFindingLayer, geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         throw(jNewException("RuntimeException", ""))
         nothing
 end
@@ -156,7 +167,7 @@ function trackToDXY(this::NullPathFindingLayer, dx, dy)
 end
 
 
-function buildingChase(this::NullPathFindingLayer, allbinaryLayer, cellPosition)
+function buildingChase(this::NullPathFindingLayer, allbinaryLayer::jOverloadType(:AllBinaryLayer), cellPosition::jOverloadType(:GeographicMapCellPosition))
         throw(jNewException("RuntimeException", ""))
 end
 

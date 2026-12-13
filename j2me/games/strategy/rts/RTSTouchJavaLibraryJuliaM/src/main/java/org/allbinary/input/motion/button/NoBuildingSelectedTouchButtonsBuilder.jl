@@ -14,22 +14,25 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+# java-import org.allbinary.util.BasicArrayList
+# java-import org.allbinary.util.BasicArrayListD
+# java-import org.allbinary.util.BasicArrayListUtil
+# java-import org.allbinary.logic.communication.log.LogUtil
 
 # extends BaseTouchInput: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct NoBuildingSelectedTouchButtonsBuilder <: JObject
     logUtil::Any
-    NoBuildingSelectedTouchButtonsBuilder() = new()
+    NoBuildingSelectedTouchButtonsBuilder() = new(nothing)
 end
 
 
 function initFieldsNoBuildingSelectedTouchButtonsBuilder(this::NoBuildingSelectedTouchButtonsBuilder)
-    this.logUtil = nothing
     this.logUtil = AllBinary.getInstance(LogUtil)
     nothing
 end
 
 function initNoBuildingSelectedTouchButtonsBuilder(this::NoBuildingSelectedTouchButtonsBuilder)
-    initBaseTouchInput(this)
+    jInitBase(:BaseTouchInput, this)
     initFieldsNoBuildingSelectedTouchButtonsBuilder(this)
 end
 
@@ -43,9 +46,9 @@ end
 function getList(this::NoBuildingSelectedTouchButtonsBuilder)
         try
             AllBinary.putF(this.logUtil, this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
-            local list = newBasicArrayListD()
-            AllBinary.addAllList(list, AllBinary.getList(newBasicTouchButtonsBuilder()))
-            AllBinary.addAllList(list, AllBinary.getList(newBuildingScrollTouchButtonsBuilder()))
+            local list = AllBinary.newBasicArrayListD()
+            AllBinary.addAllList(list, AllBinary.getList(AllBinary.newBasicTouchButtonsBuilder()))
+            AllBinary.addAllList(list, AllBinary.getList(AllBinary.newBuildingScrollTouchButtonsBuilder()))
             return list
         catch e
             AllBinary.put(this.logUtil, this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)

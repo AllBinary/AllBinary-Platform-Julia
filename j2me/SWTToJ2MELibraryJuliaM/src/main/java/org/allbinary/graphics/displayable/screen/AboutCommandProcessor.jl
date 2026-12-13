@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
+# java-import javax.microedition.lcdui.Canvas
+# java-import javax.microedition.lcdui.Command
+# java-import javax.microedition.lcdui.CommandListener
 
 mutable struct AboutCommandProcessor <: JObject
     AboutCommandProcessor() = new()
@@ -24,7 +27,7 @@ const AboutCommandProcessor_instanceSet = Ref(false)
 function staticGet_instance(::Type{AboutCommandProcessor})
     if !AboutCommandProcessor_instanceSet[]
         AboutCommandProcessor_instanceSet[] = true
-        AboutCommandProcessor_instanceValue[] = newAboutCommandProcessor()
+        AboutCommandProcessor_instanceValue[] = AllBinary.newAboutCommandProcessor()
     end
     AboutCommandProcessor_instanceValue[]
 end
@@ -53,7 +56,7 @@ function getInstance(::Type{AboutCommandProcessor})
 end
 
 
-function process(this::AboutCommandProcessor, midletCommandListener, command, canvas)
+function process(this::AboutCommandProcessor, midletCommandListener::jOverloadType(:CommandListener), command::jOverloadType(:Command), canvas::jOverloadType(:Canvas))
         AllBinary.commandAction(midletCommandListener, command, canvas)
         nothing
 end

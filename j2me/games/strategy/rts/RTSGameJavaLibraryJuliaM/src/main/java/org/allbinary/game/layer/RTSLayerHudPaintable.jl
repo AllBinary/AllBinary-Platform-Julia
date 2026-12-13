@@ -14,15 +14,23 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import javax.microedition.lcdui.Font
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.logic.string.StringUtil
+# java-import org.allbinary.AndroidUtil
+# java-import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
+# java-import org.allbinary.game.part.weapon.BasicWeaponPart
+# java-import org.allbinary.graphics.font.UpdateMyFontInterface
+# java-interfaces RTSLayerHudPaintable UpdateMyFontInterface
 
 # extends SelectionHudPaintable: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct RTSLayerHudPaintable <: JObject
-    weaponProperties::Any
-    rtsLayer::Any
+    weaponProperties_pRTSLayerHudPaintable::Any
+    rtsLayer_pRTSLayerHudPaintable::Any
     costY::Int32
     costY1::Int32
-    fontHeight::Int32
-    RTSLayerHudPaintable() = new()
+    fontHeight_pRTSLayerHudPaintable::Int32
+    RTSLayerHudPaintable() = new(nothing, nothing, Int32(0), Int32(0), Int32(0))
 end
 
 const RTSLayerHudPaintable_instanceValue = Ref{Any}(nothing)
@@ -30,7 +38,7 @@ const RTSLayerHudPaintable_instanceSet = Ref(false)
 function staticGet_instance(::Type{RTSLayerHudPaintable})
     if !RTSLayerHudPaintable_instanceSet[]
         RTSLayerHudPaintable_instanceSet[] = true
-        RTSLayerHudPaintable_instanceValue[] = newRTSLayerHudPaintable()
+        RTSLayerHudPaintable_instanceValue[] = AllBinary.newRTSLayerHudPaintable()
     end
     RTSLayerHudPaintable_instanceValue[]
 end
@@ -40,16 +48,11 @@ function staticSet_instance(::Type{RTSLayerHudPaintable}, value)
 end
 
 function initFieldsRTSLayerHudPaintable(this::RTSLayerHudPaintable)
-    this.weaponProperties = nothing
-    this.rtsLayer = nothing
-    this.costY = Int32(0)
-    this.costY1 = Int32(0)
-    this.fontHeight = Int32(0)
-    this.weaponProperties = AllBinary.getArrayInstance(AllBinary.getInstance(StringUtil))
-    this.rtsLayer = AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
-    this.costY = Int32(0)
-    this.costY1 = Int32(0)
-    this.fontHeight = Int32(0)
+    this.weaponProperties_pRTSLayerHudPaintable = AllBinary.getArrayInstance(AllBinary.getInstance(StringUtil))
+    this.rtsLayer_pRTSLayerHudPaintable = AllBinary.getNullInstance(CollidableDestroyableDamageableLayer)
+    
+    
+    
     nothing
 end
 
@@ -60,28 +63,29 @@ end
 
 
 function initRTSLayerHudPaintable(this::RTSLayerHudPaintable)
-        initSelectionHudPaintable(this)
+        jInitBase(:SelectionHudPaintable, this)
         initFieldsRTSLayerHudPaintable(this)
         nothing
         nothing
 end
 
 function newRTSLayerHudPaintable()
+    initializeJavaClass(RTSLayerHudPaintable)
     this = RTSLayerHudPaintable()
     initRTSLayerHudPaintable(this)
     this
 end
 
 
-function updateMeasurement(this::RTSLayerHudPaintable, graphics)
-        AllBinary.updateMeasurement(this, graphics)
+function updateMeasurement(this::RTSLayerHudPaintable, graphics::jOverloadType(:Graphics))
+        jSuperInvoke(AllBinary.updateMeasurement, SelectionHudPaintable, this, graphics)
         local font = AllBinary.getFont(graphics)
-        this.fontHeight = AllBinary.getHeight(font)
-        this.costY1 = (this.y + ((jArrayLength(this.weaponProperties) + Int32(1)) * this.fontHeight))
+        this.fontHeight_pRTSLayerHudPaintable = AllBinary.getHeight(font)
+        this.costY1 = (jAdd(this.y, ((jArrayLength(this.weaponProperties_pRTSLayerHudPaintable) + (1 % Int32)) * this.fontHeight_pRTSLayerHudPaintable)))
         if !AllBinary.isAndroid(AndroidUtil)
             this.costY = this.costY1
         else
-            this.costY = (this.y + ((jArrayLength(this.weaponProperties) + Int32(2)) * this.fontHeight))
+            this.costY = (jAdd(this.y, ((jArrayLength(this.weaponProperties_pRTSLayerHudPaintable) + (2 % Int32)) * this.fontHeight_pRTSLayerHudPaintable)))
         end
         nothing
 end
@@ -89,21 +93,21 @@ end
 
 function updateSelectionInfo(this::RTSLayerHudPaintable)
         AllBinary.setName(this, AllBinary.getName(AllBinary.getRtsLayer(this)))
-        local partInterface = (AllBinary.getPartInterfaceArray(AllBinary.getRtsLayer(this))[Int32(0) + 1])
-        this.weaponProperties = AllBinary.toStringArray(AllBinary.getWeaponProperties(partInterface))
+        local partInterface = (AllBinary.getPartInterfaceArray(AllBinary.getRtsLayer(this))[(0 % Int32) + 1])
+        this.weaponProperties_pRTSLayerHudPaintable = AllBinary.toStringArray(AllBinary.getWeaponProperties(partInterface))
         this.myFontProcessor = this.updateMyFontProcessor
         nothing
 end
 
 
-function paint(this::RTSLayerHudPaintable, graphics)
-        AllBinary.paint(this, graphics)
-        local size::Int32 = jArrayLength(this.weaponProperties)
+function paint(this::RTSLayerHudPaintable, graphics::jOverloadType(:Graphics))
+        jSuperInvoke(AllBinary.paint, SelectionHudPaintable, this, graphics)
+        local size::Int32 = jArrayLength(this.weaponProperties_pRTSLayerHudPaintable)
         let
-            local index::Int32 = Int32(0)
+            local index::Int32 = (0 % Int32)
             while index < size
             try
-            AllBinary.drawString(graphics, this.weaponProperties[index + 1], this.textX, this.y + ((index + Int32(1)) * this.fontHeight), Int32(0))
+            AllBinary.drawString(graphics, this.weaponProperties_pRTSLayerHudPaintable[index + 1], this.textX, jAdd(this.y, ((index + (1 % Int32)) * this.fontHeight_pRTSLayerHudPaintable)), (0 % Int32))
             finally
                 index += Int32(1)
             end
@@ -113,13 +117,13 @@ function paint(this::RTSLayerHudPaintable, graphics)
 end
 
 
-function setRtsLayer(this::RTSLayerHudPaintable, rtsLayer)
-        this.rtsLayer = rtsLayer
+function setRtsLayer(this::RTSLayerHudPaintable, rtsLayer::jOverloadType(:RTSLayer))
+        this.rtsLayer_pRTSLayerHudPaintable = rtsLayer
         nothing
 end
 
 
 function getRtsLayer(this::RTSLayerHudPaintable)
-        return this.rtsLayer
+        return this.rtsLayer_pRTSLayerHudPaintable
 end
 

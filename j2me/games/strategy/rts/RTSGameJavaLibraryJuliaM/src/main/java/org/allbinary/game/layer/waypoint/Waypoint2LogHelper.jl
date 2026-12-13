@@ -14,6 +14,10 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
+# java-import org.allbinary.game.layer.PathFindingLayerInterface
+# java-import org.allbinary.game.layer.WaypointBehaviorBase
+# java-import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+# java-import org.allbinary.util.BasicArrayList
 
 mutable struct Waypoint2LogHelper <: JObject
     Waypoint2LogHelper() = new()
@@ -24,7 +28,7 @@ const Waypoint2LogHelper_instanceSet = Ref(false)
 function staticGet_instance(::Type{Waypoint2LogHelper})
     if !Waypoint2LogHelper_instanceSet[]
         Waypoint2LogHelper_instanceSet[] = true
-        Waypoint2LogHelper_instanceValue[] = newWaypoint2LogHelper()
+        Waypoint2LogHelper_instanceValue[] = AllBinary.newWaypoint2LogHelper()
     end
     Waypoint2LogHelper_instanceValue[]
 end
@@ -53,127 +57,127 @@ function getInstance(::Type{Waypoint2LogHelper})
 end
 
 
-function initRange(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, closeRange, sensorRange)
+function initRange(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), closeRange, sensorRange)
         nothing
         nothing
 end
 
 
-function processPossibleTarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
+function processPossibleTarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), unitWaypointBehavior2::jOverloadType(:WaypointBehaviorBase), layerInterface::jOverloadType(:PathFindingLayerInterface), anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
         nothing
         nothing
 end
 
 
-function processSetTarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance)
+function processSetTarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), unitWaypointBehavior2::jOverloadType(:WaypointBehaviorBase), layerInterface::jOverloadType(:PathFindingLayerInterface), anotherTargetDistance)
         nothing
         nothing
 end
 
 
-function processPossibleTargetCloser(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance)
+function processPossibleTargetCloser(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), unitWaypointBehavior2::jOverloadType(:WaypointBehaviorBase), layerInterface::jOverloadType(:PathFindingLayerInterface), anotherTargetDistance)
         nothing
         nothing
 end
 
 
-function setTarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, layerInterface, anotherTargetDistance)
+function setTarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), unitWaypointBehavior2::jOverloadType(:WaypointBehaviorBase), layerInterface::jOverloadType(:PathFindingLayerInterface), anotherTargetDistance)
         nothing
         nothing
 end
 
 
-function setTargetPath(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer)
+function setTargetPath(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function setTargetPathIgnoreNewPath(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2)
+function setTargetPathIgnoreNewPath(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), unitWaypointBehavior2::jOverloadType(:WaypointBehaviorBase))
         nothing
         nothing
 end
 
 
-function processWaypoint(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, targetLayer, size)
+function processWaypoint(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), unitWaypointBehavior2::jOverloadType(:WaypointBehaviorBase), targetLayer::jOverloadType(:PathFindingLayerInterface), size)
         nothing
         nothing
 end
 
 
-function processWaypointTracked(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2)
+function processWaypointTracked(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), unitWaypointBehavior2::jOverloadType(:WaypointBehaviorBase))
         nothing
         nothing
 end
 
 
-function processWaypointTrackedVisit(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, geographicMapCellPosition)
+function processWaypointTrackedVisit(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), geographicMapCellPosition::jOverloadType(:GeographicMapCellPosition))
         nothing
         nothing
 end
 
 
-function processWaypointTrackedWithoutProgress(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, reason)
+function processWaypointTrackedWithoutProgress(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), reason)
         nothing
         nothing
 end
 
 
-function wander(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer)
+function wander(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function targetDestroyed(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer)
+function targetDestroyed(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function processTargeting(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, dx, dy)
+function processTargeting(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), dx, dy)
         nothing
         nothing
 end
 
 
-function processTargetingNonWayPoint(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, dx, dy)
+function processTargetingNonWayPoint(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), dx, dy)
         nothing
         nothing
 end
 
 
-function removeWaypoint(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, waypointLayer, reason)
+function removeWaypoint(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), unitWaypointBehavior2::jOverloadType(:WaypointBehaviorBase), waypointLayer::jOverloadType(:PathFindingLayerInterface), reason)
         nothing
         nothing
 end
 
 
-function removeWaypointList(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, unitWaypointBehavior2, list)
+function removeWaypointList(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), unitWaypointBehavior2::jOverloadType(:WaypointBehaviorBase), list::jOverloadType(:BasicArrayList))
         nothing
         nothing
 end
 
 
-function removeWaypointClear(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer)
+function removeWaypointClear(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function clearTarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer)
+function clearTarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function addWaypointFromUser(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
+function addWaypointFromUser(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface), advancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end
 
 
-function targetMovedSoRetarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer)
+function targetMovedSoRetarget(this::Waypoint2LogHelper, associatedAdvancedRTSGameLayer::jOverloadType(:PathFindingLayerInterface))
         nothing
         nothing
 end

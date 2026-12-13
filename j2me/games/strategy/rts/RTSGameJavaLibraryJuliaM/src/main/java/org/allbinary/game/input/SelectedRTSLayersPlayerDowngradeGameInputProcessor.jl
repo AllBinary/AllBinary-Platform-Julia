@@ -14,6 +14,8 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+# java-import org.allbinary.game.input.event.GameKeyEvent
+# java-import org.allbinary.layer.AllBinaryLayerManager
 
 # extends SelectedRTSLayersPlayerGameInputProcessor: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct SelectedRTSLayersPlayerDowngradeGameInputProcessor <: JObject
@@ -26,19 +28,20 @@ function initFieldsSelectedRTSLayersPlayerDowngradeGameInputProcessor(this::Sele
 end
 
 
-function initSelectedRTSLayersPlayerDowngradeGameInputProcessor(this::SelectedRTSLayersPlayerDowngradeGameInputProcessor, selectedRTSLayersPlayerGameInput)
-        initSelectedRTSLayersPlayerGameInputProcessor(this, selectedRTSLayersPlayerGameInput)
+function initSelectedRTSLayersPlayerDowngradeGameInputProcessor(this::SelectedRTSLayersPlayerDowngradeGameInputProcessor, selectedRTSLayersPlayerGameInput::jOverloadType(:SelectedRTSLayersPlayerGameInput))
+        jInitBase(:SelectedRTSLayersPlayerGameInputProcessor, this, selectedRTSLayersPlayerGameInput)
         nothing
 end
 
-function newSelectedRTSLayersPlayerDowngradeGameInputProcessor(selectedRTSLayersPlayerGameInput)
+function newSelectedRTSLayersPlayerDowngradeGameInputProcessor(selectedRTSLayersPlayerGameInput::jOverloadType(:SelectedRTSLayersPlayerGameInput))
+    initializeJavaClass(SelectedRTSLayersPlayerDowngradeGameInputProcessor)
     this = SelectedRTSLayersPlayerDowngradeGameInputProcessor()
     initSelectedRTSLayersPlayerDowngradeGameInputProcessor(this, selectedRTSLayersPlayerGameInput)
     this
 end
 
 
-function processEvent(this::SelectedRTSLayersPlayerDowngradeGameInputProcessor, allbinaryLayerManager, gameKeyEvent)
+function processEvent(this::SelectedRTSLayersPlayerDowngradeGameInputProcessor, allbinaryLayerManager::jOverloadType(:AllBinaryLayerManager), gameKeyEvent::jOverloadType(:GameKeyEvent))
         AllBinary.downgrade(this.selectedRTSLayersPlayerGameInput)
         nothing
 end

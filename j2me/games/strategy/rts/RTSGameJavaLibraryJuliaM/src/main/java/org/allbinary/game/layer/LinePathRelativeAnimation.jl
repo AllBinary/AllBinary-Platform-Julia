@@ -14,6 +14,9 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+# java-import javax.microedition.lcdui.Graphics
+# java-import org.allbinary.graphics.GPoint
+# java-import org.allbinary.layer.Layer
 
 # extends LinePathAnimation: Julia concrete types cannot be subclassed so the fields of the base class are repeated
 mutable struct LinePathRelativeAnimation <: JObject
@@ -25,7 +28,7 @@ const LinePathRelativeAnimation_instanceCSet = Ref(false)
 function staticGet_instanceC(::Type{LinePathRelativeAnimation})
     if !LinePathRelativeAnimation_instanceCSet[]
         LinePathRelativeAnimation_instanceCSet[] = true
-        LinePathRelativeAnimation_instanceCValue[] = newLinePathRelativeAnimation()
+        LinePathRelativeAnimation_instanceCValue[] = AllBinary.newLinePathRelativeAnimation()
     end
     LinePathRelativeAnimation_instanceCValue[]
 end
@@ -39,7 +42,7 @@ function initFieldsLinePathRelativeAnimation(this::LinePathRelativeAnimation)
 end
 
 function initLinePathRelativeAnimation(this::LinePathRelativeAnimation)
-    initLinePathAnimation(this)
+    jInitBase(:LinePathAnimation, this)
     initFieldsLinePathRelativeAnimation(this)
 end
 
@@ -55,7 +58,7 @@ function getInstance(::Type{LinePathRelativeAnimation})
 end
 
 
-function paint(this::LinePathRelativeAnimation, graphics, point, nextPoint, tiledLayer)
+function paint(this::LinePathRelativeAnimation, graphics::jOverloadType(:Graphics), point::jOverloadType(:GPoint), nextPoint::jOverloadType(:GPoint), tiledLayer::jOverloadType(:Layer))
         AllBinary.drawLine(graphics, AllBinary.getX(nextPoint) - AllBinary.getXP(tiledLayer), AllBinary.getY(nextPoint) - AllBinary.getYP(tiledLayer), AllBinary.getX(point) - AllBinary.getXP(tiledLayer), AllBinary.getY(point) - AllBinary.getYP(tiledLayer))
         nothing
 end
